@@ -303,7 +303,9 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
      * @param <array> $vtEvents 
      * @return <array> tranformed vtiger Records
      */
-    public function transformToTargetRecord($vtEvents, $user) {
+    // 親（WSAPP_TargetConnector::transformToTargetRecord）は引数 1 つのため、追加の引数は省略可能にしないと
+    // PHP 8 ではシグネチャ不一致の致命的エラーになる。呼び出し元（SynchronizeController）は常に $user を渡す。
+    public function transformToTargetRecord($vtEvents, $user = false) {
         $records = array();
         foreach ($vtEvents as $vtEvent) {
             $newEvent = new Google_Service_Calendar_Event();

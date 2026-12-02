@@ -17,11 +17,23 @@ abstract class WSAPP_BaseConnector {
 		
 	}
 	
-	public function pull(){
+	// pull / push / updateSyncState は子クラスが引数付きで上書きする。
+	// 親を引数なしで宣言していると PHP 8 ではシグネチャ不一致の致命的エラーになるため、
+	// 子クラスが受け付ける引数に合わせて宣言する。
+	/**
+	 * @param WSAPP_SyncStateModel $syncStateModel
+	 * @return mixed
+	 */
+	public function pull(WSAPP_SyncStateModel $syncStateModel){
 		return false;
 	}
 
-	public function push(){
+	/**
+	 * @param mixed $recordList
+	 * @param mixed $syncStateOrUser 同期状態（WSAPP_SyncStateModel）またはユーザー。実装クラスによって異なる
+	 * @return mixed
+	 */
+	public function push($recordList, $syncStateOrUser){
 		return false;
 	}
 
@@ -38,7 +50,11 @@ abstract class WSAPP_BaseConnector {
 	function getSyncState(){
 		return new WSAPP_SyncStateModel();
 	}
-	function updateSyncState(){
+	/**
+	 * @param WSAPP_SyncStateModel $syncStateModel
+	 * @return mixed
+	 */
+	function updateSyncState(WSAPP_SyncStateModel $syncStateModel){
 
 	}
 
