@@ -64,4 +64,8 @@ class Users_ForgotPassword_Action {
 	}
 }
 
-Users_ForgotPassword_Action::run($_REQUEST);
+// このファイルは直接アクセスされるエントリポイント。PHPStan がクラス解決のために読み込んだときは
+// 実行しない（PHPSTAN 定数は phpstan-bootstrap.php で定義）。
+if (!defined('PHPSTAN')) {
+	Users_ForgotPassword_Action::run($_REQUEST);
+}

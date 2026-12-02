@@ -9,6 +9,15 @@
 
 parameters:
     level: 9                             # 0から9まで
+    # クラス・関数を「ファイルを読むだけで」見つけるための探索先。
+    # これが無いと PHPStan は実行時の自動読み込み（Vtiger_Loader::autoLoad）でクラスを探し、
+    # アプリのファイルを実際に include して先頭の処理まで実行してしまい、解析が落ちる。
+    scanDirectories:
+        - modules
+        - include
+        - includes
+        - vtlib
+        - libraries
     bootstrapFiles:
         - phpstan-bootstrap.php
         - vtlib/Vtiger/Utils.php
