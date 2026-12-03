@@ -142,15 +142,20 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 			$potentialQuery		= ' SET potentialfid = CASE ';
 			$projectQuery	= ' projectfid = CASE ';
 
+			// 値はプレースホルダで渡す（modules/Settings/Leads/models/Mapping.php と同じ形）
+			$potentialParams = $projectParams = array();
 			foreach ($updateMappingsList as $mappingDetails) {
 				$mappingId		 = $mappingDetails['mappingId'];
-				$potentialQuery		.= " WHEN cfmid = $mappingId THEN ". $mappingDetails['potential'];
-				$projectQuery	.= " WHEN cfmid = $mappingId THEN ". $mappingDetails['project'];
+				$potentialQuery		.= ' WHEN cfmid = ? THEN ? ';
+				array_push($potentialParams, $mappingId, $mappingDetails['potential']);
+				$projectQuery	.= ' WHEN cfmid = ? THEN ? ';
+				array_push($projectParams, $mappingId, $mappingDetails['project']);
 			}
 			$potentialQuery		.= ' ELSE potentialfid END ';
 			$projectQuery	.= ' ELSE projectfid END ';
 
-			$db->pquery("UPDATE vtiger_convertpotentialmapping $potentialQuery, $projectQuery WHERE editable = ?", array(1));
+			$params = array_merge($potentialParams, $projectParams, array(1));
+			$db->pquery("UPDATE vtiger_convertpotentialmapping $potentialQuery, $projectQuery WHERE editable = ?", $params);
 		}
 	}
 
