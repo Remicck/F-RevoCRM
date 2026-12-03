@@ -48,7 +48,7 @@ F-RevoCRM は vtiger ベースの PHP 製 CRM。`modules/` 配下に機能モジ
 
 - React + TypeScript + Vite。テストは **Vitest**、ビルドは `npm run build`（`tsc && vite build`）。
 - **JSON は必ず型付けする**: レスポンス／データには `src/types` に型定義を置き、`any` を避ける。
-- コミット前に **`npm run lint` / `npm run format`** を通す。
+- コミット前に **`npm run lint` / `npm run typecheck` / `npm run format`** を通す。`typecheck` はテストコードも含めて型を検査する（CI でも実行）。
 
 ### PHPUnit（PHP 側テスト）
 
@@ -60,9 +60,14 @@ F-RevoCRM は vtiger ベースの PHP 製 CRM。`modules/` 配下に機能モジ
 
 ### 静的解析・整形（php-cs-fixer / phpstan）
 
-- **対象は新規・変更したファイルだけ**。既存コードは vtiger 由来で PSR-12 差分と型指摘が大量に出るため、一括適用しない（baseline も持たない）。
+- 整形（php-cs-fixer）は**新規・変更したファイルだけ**に適用する。既存コードは vtiger 由来で PSR-12 差分が大量に出るため、一括適用しない。
 - 整形: `composer cs-check -- <path>` で差分確認 → `composer cs-fix -- <path>` で適用。設定は `.php-cs-fixer.dist.php`（`@PSR12` ベース）。
-- 静的解析: `composer phpstan -- <path>`（level 9）。`phpstan-shim.php` を `auto_prepend_file` で読ませないと `Vtiger_Loader` が `php7_count()` 未定義で落ちるため、素の `vendor/bin/phpstan` ではなく composer script 経由で実行する。
+- 静的解析（PHPStan）は **level 9 を全体にかけ、既存の指摘は `phpstan-baseline.php` で許容する**。CI（`.github/workflows/phpstan.yml`）で PR ごとに実行する。
+  - `composer phpstan`（全体）/ `composer phpstan -- <path>`（指定パスのみ）。`phpstan-shim.php` を `auto_prepend_file` で読ませないと `Vtiger_Loader` が `php7_count()` 未定義で落ちるため、素の `vendor/bin/phpstan` ではなく composer script 経由で実行する。
+  - **新しく書くコードは level 9 で指摘 0 件にする**。baseline に無い指摘が出ると CI が落ちる。
+  - **既存コードの指摘を直したら `composer phpstan:baseline` で baseline を作り直してコミットする**（直した指摘が baseline に残っていると CI が落ちる）。
+  - **新しい指摘を baseline に足して黙らせない**。baseline の件数が base ブランチより増えると CI が落ちる。件数は減る一方にし、0 件で strict（level 9）完了。
+  - 解析はアプリのコードを実行しない前提（`phpstan-bootstrap.php` で `Vtiger_Loader::autoLoad` を外し、`scanDirectories` で静的にクラスを探す）。解析が途中で落ちたら、まず bootstrap がアプリの処理を実行していないか疑う。
 - `strict_param` は**有効化しない**。`in_array` の第 3 引数が強制 true 化され、`Vtiger_Module_Model::isActive()` が常に false を返す事故があった（`.php-cs-fixer.dist.php` のコメント参照）。
 
 ### マイグレーション（DB 変更）
