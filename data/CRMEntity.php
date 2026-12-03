@@ -30,6 +30,38 @@ require_once 'include/RelatedListView.php';
 
 class CRMEntity {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $IsCustomModule;
+	public $_from_workflow;
+	public $_groupinglist;
+	public $checkFlagArr;
+	public $currency_code;
+	public $date_format;
+	public $email1;
+	public $importable_fields;
+	public $invitee_array;
+	public $invitee_parentid;
+	public $invitees_array;
+	public $isLineItemUpdate;
+	public $isWorkFlowFieldUpdate;
+	public $is_allday;
+	public $is_not_invitees_update;
+	public $list_fields_names;
+	public $list_link_field;
+	public $module_list;
+	public $module_name;
+	public $popup_fields;
+	public $queryPlanner;
+	public $related_tables;
+	public $required_fields;
+	public $signature;
+	public $special_functions;
+	public $time_zone;
+	public $userlabel;
+	public $username;
+	public $workflow_skip_field_array;
+	public $workflow_task_id;
+
 	// 以下は各モジュールのクラス（Accounts など）が値を設定し、このクラスの処理から参照するプロパティ。
 	// これまでは宣言されておらず動的プロパティになっていた（PHP 8.2 以降は非推奨）。
 	/** @var PearDatabase */
@@ -3670,6 +3702,9 @@ class CRMEntity {
 }
 
 class TrackableObject implements ArrayAccess, IteratorAggregate {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $changed;
+
 	private $storage;
 	private $trackingEnabled = true;
 	private $tracking;

@@ -13,6 +13,11 @@
  */
 class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $children;
+	public $parent;
+	public $profiles;
+
 	/**
 	 * Function to get the Id
 	 * @return int|float Role Id

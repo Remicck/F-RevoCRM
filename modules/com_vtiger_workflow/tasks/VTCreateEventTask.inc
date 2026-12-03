@@ -26,6 +26,27 @@ require_once('modules/com_vtiger_workflow/VTWorkflowUtils.php');
 require_once('modules/com_vtiger_workflow/VTEmailRecipientsTemplate.inc');
 
 class VTCreateEventTask extends VTTask{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $assigned_user_id;
+	public $calendar_repeat_limit_date;
+	public $description;
+	public $endDatefield;
+	public $endDays;
+	public $endDirection;
+	public $endTime;
+	public $eventName;
+	public $eventType;
+	public $originalUser;
+	public $priority;
+	public $recurringcheck;
+	public $recurringtype;
+	public $startDatefield;
+	public $startDays;
+	public $startDirection;
+	public $startTime;
+	public $status;
+	public $workflowId;
+
 	public $executeImmediately = true;
 
 	/**

@@ -16,6 +16,23 @@ require_once('include/simplehtmldom/simple_html_dom.php');
 require_once('modules/Emails/models/Mailer.php'); 
 
 class VTEmailTask extends VTTask{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $active;
+	public $content;
+	public $contents;
+	public $emailbcc;
+	public $emailcc;
+	public $fromEmail;
+	public $id;
+	public $pdf;
+	public $pdfTemplateId;
+	public $recepient;
+	public $replyTo;
+	public $signature;
+	public $subject;
+	public $summary;
+	public $workflowId;
+
 	// Sending email takes more time, this should be handled via queue all the time.
 	public $executeImmediately = false;
 

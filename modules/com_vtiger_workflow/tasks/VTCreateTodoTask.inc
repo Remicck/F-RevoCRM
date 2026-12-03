@@ -22,6 +22,20 @@ require_once 'include/Webservices/VtigerWebserviceObject.php';
 require_once("modules/Users/Users.php");
 
 class VTCreateTodoTask extends VTTask{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $assigned_user_id;
+	public $datefield;
+	public $days;
+	public $description;
+	public $direction;
+	public $originalUser;
+	public $priority;
+	public $sendNotification;
+	public $status;
+	public $time;
+	public $todo;
+	public $workflowId;
+
 	public $executeImmediately = true;
 
 	/**

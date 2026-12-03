@@ -11,6 +11,10 @@
 
 class Settings_LanguageConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
+    // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    public $id;
+    public $module;
+
     /**
      * Function to get Id of this record instance
      * @return int id

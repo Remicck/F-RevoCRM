@@ -10,6 +10,9 @@
 
 class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $mapping;
+
 	var $name = 'Leads';
 
 	/**

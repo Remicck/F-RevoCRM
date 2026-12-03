@@ -22,6 +22,10 @@ $logsqltm = Logger::getLogger('SQLTIME');
 // Callback class useful to convert PreparedStatement Question Marks to SQL value
 // See function convertPS2Sql in PearDatabase below
 class PreparedQMark2SqlValue {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $ctr;
+	public $vals;
+
 	// Constructor
 	function __construct($vals){
         $this->ctr = 0;

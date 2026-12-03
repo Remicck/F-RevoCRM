@@ -10,6 +10,9 @@
 
 class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $focus;
+
 	/**
 	 * Function to get focus of this object
 	 * @return mixed

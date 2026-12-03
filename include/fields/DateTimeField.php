@@ -11,6 +11,10 @@ require_once 'include/utils/utils.php';
 
 class DateTimeField {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $date;
+	public $time;
+
 	static protected $databaseTimeZone = null;
 	protected $datetime;
 	private static $cache = array();

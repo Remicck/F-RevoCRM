@@ -10,6 +10,9 @@
 
 class PBXManager_List_View extends Vtiger_List_View {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $viewName;
+
 	/**
 	 * @return void
 	 */

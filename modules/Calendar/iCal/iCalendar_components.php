@@ -2,6 +2,9 @@
 require_once('include/utils/utils.php');
 
 class iCalendar_component {
+    // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    public $mapping_arr;
+
     var $name             = NULL;
     var $properties       = NULL;
     var $components       = NULL;

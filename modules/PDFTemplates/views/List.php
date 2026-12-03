@@ -10,6 +10,13 @@
 
 class PDFTemplates_List_View extends Vtiger_Index_View {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $listViewCount;
+	public $listViewEntries;
+	public $listViewHeaders;
+	public $listViewLinks;
+	public $pagingModel;
+
 	function __construct() {
 		parent::__construct();
 	}

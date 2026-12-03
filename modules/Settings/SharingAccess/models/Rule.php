@@ -13,6 +13,10 @@
  */
 class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $module;
+	public $rule_details;
+
 	const RULE_TYPE_GROUPS = 'GRP';
 	const RULE_TYPE_ROLE = 'ROLE';
 	const RULE_TYPE_ROLE_AND_SUBORDINATES = 'RS';

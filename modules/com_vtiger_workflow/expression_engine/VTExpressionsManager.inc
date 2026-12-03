@@ -9,6 +9,9 @@
  ******************************************************************************/
 require_once("include/events/SqlResultIterator.inc");
 class VTExpressionsManager{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $adb;
+
 	/**
 	 * @param PearDatabase $adb
 	 */

@@ -9,6 +9,10 @@
  *************************************************************************************/
 
 	class VTEventCondition{
+		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		public $data;
+		public $expr;
+
 		function __construct($expr){
 			if($expr!=''){
 				$parser = $this->getParser($expr);

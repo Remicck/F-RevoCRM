@@ -10,6 +10,9 @@
 
 Class Settings_Groups_Edit_View extends Settings_Vtiger_Index_View {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $listViewLinks;
+
 	/**
 	 * @return void
 	 */

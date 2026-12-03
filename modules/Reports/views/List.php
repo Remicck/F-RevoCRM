@@ -10,6 +10,9 @@
 
 class Reports_List_View extends Vtiger_Index_View {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $pagingModel;
+
 	protected $listViewHeaders = false;
 	protected $listViewEntries = false;
 	protected $listViewCount   = false;

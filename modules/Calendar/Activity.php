@@ -25,6 +25,10 @@ require_once('modules/Calendar/CalendarCommon.php');
 
 // Task is used to store customer information.
 class Activity extends CRMEntity {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $workflow_skip_field_array;
+	public $workflow_task_id;
+
 	var $log;
 	var $db;
 	var $table_name = "vtiger_activity";

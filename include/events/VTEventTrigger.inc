@@ -11,6 +11,10 @@
 	require_once("include/events/SqlResultIterator.inc");
 	class VTEventTrigger{
 
+		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		public $adb;
+		public $name;
+
 		/* EventTrigger cache management */
 		private static $cache = array();
 		private static $cacheLookupType = '';

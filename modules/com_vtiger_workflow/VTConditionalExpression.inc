@@ -8,6 +8,10 @@
  * All Rights Reserved.
  ************************************************************************************/
 	class VTConditionalExpression{
+		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		public $env;
+		public $expTree;
+
 		public function __construct($expression){
 			$parser = new VTConditionalParser($expression);
 			$this->expTree = $parser->parse();
@@ -67,6 +71,10 @@ class VTParseFailed extends Exception { }
 class VTConditionalParser{
 	
 		
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $pos;
+	public $tokens;
+
 	public function __construct($expr){
 		$this->tokens = $this->getTokens($expr);
 		$this->pos = 0;

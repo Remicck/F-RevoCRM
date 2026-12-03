@@ -8,6 +8,9 @@
  * All Rights Reserved.
  ******************************************************************************/
 class VTExpressionTreeNode{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $arr;
+
 	function __construct($arr){
 		$this->arr = $arr;
 	}
@@ -24,6 +27,9 @@ class VTExpressionTreeNode{
 
 
 class VTExpressionSymbol{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $value;
+
 	/**
 	 * @param string $value
 	 */
@@ -37,6 +43,10 @@ class VTExpressionSymbol{
 }
 
 class VTExpressionParser{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $tokenQueue;
+	public $tokens;
+
 	/**
 	 * @param VTExpressionSpaceFilter $tokens
 	 */

@@ -13,6 +13,9 @@
  */
 class CustomView_Record_Model extends Vtiger_Base_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $module;
+
 	// Constants to identify different status of the custom view
 	const CV_STATUS_DEFAULT = 0;
 	const CV_STATUS_PRIVATE = 1;

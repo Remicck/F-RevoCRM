@@ -12,6 +12,10 @@ vimport('~~/modules/WSAPP/synclib/models/SyncRecordModel.php');
 
 class Google_Calendar_Model extends WSAPP_SyncRecordModel {
     
+    // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    public $endDate;
+    public $startDate;
+
     public $startUTC;
     public $endUTC;
 

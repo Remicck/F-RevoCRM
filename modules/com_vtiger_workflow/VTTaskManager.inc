@@ -12,6 +12,9 @@
 	 * Functionality to save and retrieve Tasks from the database.
 	 */
 	class VTTaskManager{
+		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		public $adb;
+
 		/**
 		 * @param PearDatabase $adb
 		 */
@@ -176,6 +179,11 @@
 	}
 
 	abstract class VTTask{
+		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		public $contents;
+		public $relatedInfo;
+		public $workflowId;
+
 		public abstract function doTask($data);
 		public abstract function getFieldNames();
 

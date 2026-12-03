@@ -9,6 +9,9 @@
  ************************************************************************************/
 
 class Services extends CRMEntity {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $isWorkFlowFieldUpdate;
+
 	var $db, $log; // Used in class functions of CRMEntity
 
 	var $table_name = 'vtiger_service';

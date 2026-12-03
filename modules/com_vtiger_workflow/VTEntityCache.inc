@@ -11,6 +11,12 @@ require_once 'data/VTEntityDelta.php';
 require_once 'includes/runtime/Cache.php';
 
 class VTWorkflowEntity{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $data;
+	public $id;
+	public $moduleName;
+	public $user;
+
 	/**
 	 * @param int|string $id
 	 */
@@ -135,6 +141,10 @@ class VTWorkflowEntity{
 }
 
 class VTEntityCache{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $cache;
+	public $user;
+
 	function __construct($user){
 		$this->user = $user;
 		$this->cache = array();

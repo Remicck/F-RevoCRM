@@ -32,6 +32,9 @@ require_once('VTWorkflowUtils.php');
 
 class VTWorkflowEventHandler extends VTEventHandler {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $workflows;
+
 	/**
 	 * Push tasks to the task queue if the conditions are true
 	 * @param VTEntityData $entityData A VTEntityData object representing the entity.

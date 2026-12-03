@@ -20,6 +20,9 @@ require_once 'include/Webservices/RelatedModuleMeta.php';
  * @author MAK
  */
 class QueryGenerator {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $referenceModuleField;
+
 	protected $module;
 	protected $customViewColumnList;
 	protected $stdFilterList;

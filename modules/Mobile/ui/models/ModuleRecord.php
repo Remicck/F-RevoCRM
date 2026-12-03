@@ -11,6 +11,9 @@
 include_once dirname(__FILE__) . '/Block.php';
 
 class Mobile_UI_ModuleRecordModel {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $data;
+
 	private $_id;
 	private $_blocks = array();
 	

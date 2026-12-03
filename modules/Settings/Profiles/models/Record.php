@@ -13,6 +13,14 @@
  */
 class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $global_permissions;
+	public $module_permissions;
+	public $profile_action_permissions;
+	public $profile_tab_field_permissions;
+	public $profile_tab_permissions;
+	public $profile_utility_permissions;
+
 	const PROFILE_FIELD_INACTIVE = 0;
 	const PROFILE_FIELD_READONLY = 1;
 	const PROFILE_FIELD_READWRITE = 2;

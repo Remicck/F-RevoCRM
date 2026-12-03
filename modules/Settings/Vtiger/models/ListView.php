@@ -14,6 +14,9 @@
 
 class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $module;
+
 	/**
 	 * Function to get the Module Model
 	 * @return Vtiger_Module_Model instance

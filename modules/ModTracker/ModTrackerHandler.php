@@ -12,6 +12,9 @@ require_once 'data/VTEntityDelta.php';
 
 class ModTrackerHandler extends VTEventHandler {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $id;
+
 	/**
 	 * @param string $eventName
 	 * @param VTEntityData $data

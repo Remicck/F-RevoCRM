@@ -10,6 +10,10 @@
 
 	class VTBatchData {
 
+		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		public $data;
+		public $moduleName;
+
 		/**
 		 * Gets the array of data from the entity object as an array.
 		 * Returns: An array representation VTEntityData

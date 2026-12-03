@@ -12,6 +12,9 @@
 	 * Create and trigger events in vtiger
 	 */
 	class VTEventsManager{
+		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		public $adb;
+
 		/**
 		 * @param PearDatabase $adb
 		 */

@@ -15,6 +15,9 @@ require_once 'include/events/include.inc';
  */
 class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $members;
+
 	/**
 	 * Function to get the Id
 	 * @return int|float Group Id

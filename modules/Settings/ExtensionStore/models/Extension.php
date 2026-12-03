@@ -13,6 +13,9 @@ vimport('~/libraries/PHPMarkdown/Michelf/Markdown.inc.php');
 
 class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $description;
+
 	private static $EXTENSION_MANAGER_URL = false;
 	protected $EXTENSIONSTORE_LOOKUP_URL = null;
 	protected $siteURL = null;

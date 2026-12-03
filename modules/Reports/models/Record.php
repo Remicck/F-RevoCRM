@@ -13,6 +13,11 @@ require_once('modules/Reports/ReportUtils.php');
 require_once('Report.php');
 
 class Reports_Record_Model extends Vtiger_Record_Model {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $members;
+	public $report;
+	public $reportRun;
+
 	/**
 	 * Function to get the id of the Report
 	 * @return int|float - Report Id

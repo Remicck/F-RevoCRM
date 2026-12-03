@@ -15,6 +15,10 @@ include_once 'include/database/PearDatabase.php';
 
 class Emails_Mailer_Model extends Vtiger_Mailer {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $Signature;
+	public $dom;
+
 	/**
 	 * @return Emails_Mailer_Model
 	 */

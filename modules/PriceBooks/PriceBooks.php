@@ -10,6 +10,10 @@
  ********************************************************************************/
 
 class PriceBooks extends CRMEntity {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $entityData;
+	public $entitydata;
+
 	var $log;
 	var $db;
 	var $table_name = "vtiger_pricebook";

@@ -10,6 +10,9 @@
 
 class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $portalModules;
+
 	var $name = 'CustomerPortal';
 	var $max_sequence = '';
 

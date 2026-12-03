@@ -328,6 +328,9 @@ class ReportRunQueryPlanner {
 
 class ReportRun extends CRMEntity {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $labelMapping;
+
 	// Maximum rows that should be emitted in HTML view.
 	static $HTMLVIEW_MAX_ROWS = 1000;
 	var $reportid;

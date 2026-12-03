@@ -26,6 +26,16 @@ require_once 'include/Webservices/VtigerWebserviceObject.php';
  */
 class VTWSEntityType{
 	
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $adb;
+	public $description;
+	public $entityTypeName;
+	public $fieldLabels;
+	public $fieldNames;
+	public $fieldTypes;
+	public $moduleName;
+	public $tabId;
+
 	function __construct($entityTypeName, $user){
 		$describeResult = vtws_describe($entityTypeName, $user);
 		//print_r($describeResult);
@@ -206,6 +216,12 @@ class VTWSEntityType{
 
 
 class VTWSFieldType{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $format;
+	public $relatedTo;
+	public $type;
+	public $values;
+
 	function toArray(){
 		$ro = new ReflectionObject($this);
 		$props = $ro->getProperties();

@@ -13,6 +13,10 @@
  */
 class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $listFieldModels;
+	public $max_sequence;
+
 	var $baseTable = 'vtiger_settings_field';
 	var $baseIndex = 'fieldid';
 	var $listFields = array('name' => 'Name', 'description' => 'Description');

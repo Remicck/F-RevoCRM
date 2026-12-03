@@ -15,6 +15,9 @@ require_once('include/database/PearDatabase.php');
 require_once('modules/Calendar/Activity.php');
 class Appointment
 {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $duration_minute;
+
 	var $start_time;
 	var $end_time;
 	var $subject;

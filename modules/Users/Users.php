@@ -39,6 +39,23 @@ require_once 'includes/runtime/Cache.php';
  *
  */
 class Users extends CRMEntity {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $conv_rate;
+	public $currency_code;
+	public $currency_decimal_separator;
+	public $currency_grouping_pattern;
+	public $currency_grouping_separator;
+	public $currency_name;
+	public $currency_symbol;
+	public $currency_symbol_placement;
+	public $email1;
+	public $no_of_currency_decimals;
+	public $reports_to_name;
+	public $status;
+	public $time_zone;
+	public $user_name;
+	public $userlabel;
+
 	var $log;
 	/**
 	 * @var PearDatabase

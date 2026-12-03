@@ -16,6 +16,10 @@ require_once 'modules/com_vtiger_workflow/expression_engine/VTExpressionsManager
 
 class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $module;
+	public $workflow_object;
+
 	public function getId() {
 		return $this->get('workflow_id');
 	}

@@ -329,6 +329,14 @@ function __vt_power($elements) {
 
 /** END * */
 class VTFieldExpressionEvaluater{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $env;
+	public $expr;
+	public $fieldInstance;
+	public $functions;
+	public $operations;
+	public $operators;
+
 	function __construct($expr){
 
 		$this->operators = array(

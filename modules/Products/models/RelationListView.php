@@ -10,6 +10,9 @@
 
 class Products_RelationListView_Model extends Vtiger_RelationListView_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $tab_label;
+
 	/**
 	 * Function to get the links for related list
 	 * @return array List of action models <Vtiger_Link_Model>

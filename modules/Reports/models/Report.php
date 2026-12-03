@@ -11,6 +11,9 @@ vimport('~~/modules/Reports/Reports.php');
 
 class Vtiger_Report_Model extends Reports {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $joinColumn;
+
 	static function getInstance($reportId = "") {
 		$self = new self();
 		return $self->Reports($reportId);

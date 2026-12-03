@@ -10,6 +10,9 @@
 
 class Users_ExportData_Action extends Vtiger_ExportData_Action {
     
+    // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    public $moduleFieldInstances;
+
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}

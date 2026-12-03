@@ -23,6 +23,9 @@ vimport('includes.runtime.EntryPoint');
 
 class Import_Data_Action extends Vtiger_Action_Controller {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $entityData;
+
 	var $id;
 	var $user;
 	var $module;

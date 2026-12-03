@@ -10,6 +10,10 @@
 
 class Users_List_View extends Settings_Vtiger_List_View {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $listViewCount;
+	public $listViewLinks;
+
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 

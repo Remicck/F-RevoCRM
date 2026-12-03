@@ -20,6 +20,11 @@ require_once 'modules/WSAPP/WSAPPLogs.php';
 
 abstract class WSAPP_SynchronizeController {
 	
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $db;
+	public $sourceConnector;
+	public $targetConnector;
+
 	const WSAPP_SYNCHRONIZECONTROLLER_USER_SYNCTYPE = 'user';
 	const WSAPP_SYNCHRONIZECONTROLLER_APP_SYNCTYPE = 'app';
     const WSAPP_SYNCHRONIZECONTROLLER_USERANDGROUP_SYNCTYPE = 'userandgroup';

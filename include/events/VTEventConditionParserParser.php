@@ -11,6 +11,9 @@
 // $ANTLR 3.1 VTEventConditionParser.g 2009-01-23 20:13:10              
 
 class VTEventConditionParserParser extends AntlrParser {
+    // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    public $state;
+
     public static $tokenNames = array(
         "<invalid>", "<EOR>", "<DOWN>", "<UP>", "SYMBOL", "IN", "STRING", "DIGIT", "INTEGER", "LETTER", "DOT", "ELEMENT_ID", "WHITESPACE", "'=='", "'['", "','", "']'"
     );

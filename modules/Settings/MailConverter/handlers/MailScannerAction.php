@@ -21,6 +21,9 @@ require_once ('modules/Accounts/Accounts.php');
  * Mail Scanner Action
  */
 class Vtiger_MailScannerAction {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $sequence;
+
 	// actionid for this instance
 	var $actionid	= false;
 	// scanner to which this action is associated

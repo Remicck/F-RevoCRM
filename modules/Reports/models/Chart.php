@@ -10,6 +10,9 @@
 
 class Reports_Chart_Model extends Vtiger_Base_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $parent;
+
 	/**
 	 * @return Reports_Chart_Model
 	 */
@@ -72,6 +75,13 @@ class Reports_Chart_Model extends Vtiger_Base_Model {
 }
 
 abstract class Base_Chart extends Vtiger_Base_Model{
+
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $fieldModels;
+	public $groupByFieldModels;
+	public $isRecordCount;
+	public $parent;
+	public $reportRun;
 
 	function __construct($parent) {
 		$this->setParent($parent);

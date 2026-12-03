@@ -10,6 +10,10 @@
 
 class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $fieldvalue;
+	public $module;
+
 	/**
 	 * Function get field is viewable or not
 	 * @return bool true/false

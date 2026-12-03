@@ -10,6 +10,9 @@
 
 class PriceBooks_Module_Model extends Vtiger_Module_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $importableFields;
+
 	/**
 	 * Function returns query for PriceBook-Product relation
 	 * @param Vtiger_Record_Model $recordModel

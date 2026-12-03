@@ -25,6 +25,9 @@ require_once 'include/utils/InventoryUtils.php';
  * Description of VtigerLineItemOperation
  */
 class VtigerLineItemOperation extends VtigerActorOperation {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $providedTaxList;
+
 	private static $lineItemCache = array();
 	private $taxType = null;
 	private $Individual = 'Individual';

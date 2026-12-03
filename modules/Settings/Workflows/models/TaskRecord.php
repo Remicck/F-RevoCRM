@@ -16,6 +16,12 @@ require_once 'modules/com_vtiger_workflow/VTTaskManager.inc';
 
 class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $task_manager;
+	public $task_object;
+	public $task_type;
+	public $workflow;
+
 	const TASK_STATUS_ACTIVE = 1;
 
 	public function getId() {

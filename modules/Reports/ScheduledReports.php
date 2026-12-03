@@ -14,6 +14,9 @@ require_once 'include/Zend/Json.php';
 
 class VTScheduledReport extends Reports {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $scheduledTime;
+
 	var $db;
 	var $user;
 

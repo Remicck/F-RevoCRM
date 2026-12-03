@@ -11,6 +11,10 @@
 
 class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $parentField;
+	public $uitype_instance;
+
 	public function getDefaultFieldValue() {
 		return $this->defaultvalue;
 	}

@@ -1,6 +1,10 @@
 <?php // $Id: iCalendar_properties.php,v 1.13 2005/07/21 22:42:13 defacer Exp $
 
 class iCalendar_property {
+    // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    public $name;
+    public $val_type;
+
     // Properties can have parameters, but cannot have other properties or components
 
     var $parent_component = NULL;

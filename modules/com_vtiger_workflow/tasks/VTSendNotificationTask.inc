@@ -12,6 +12,9 @@ require_once('modules/com_vtiger_workflow/tasks/VTEmailTask.inc');
 
 class VTSendNotificationTask extends VTEmailTask {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $contents;
+
 	/**
 	 * @return void
 	 */

@@ -10,6 +10,9 @@
  */
 class VTQL_ParseryyToken implements ArrayAccess
 {
+    // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    public $_string;
+
     public $string = '';
     public $metadata = array();
 
@@ -103,6 +106,9 @@ class VTQL_ParseryyStackEntry
 #line 451 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
 class VTQL_Parser#line 102 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 {
+// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+public $value;
+
 /* First off, code is included which follows the "include_class" declaration
 ** in the input file. */
 #line 199 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"

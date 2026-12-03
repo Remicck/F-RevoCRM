@@ -10,6 +10,9 @@
 
 class Products_Module_Model extends Vtiger_Module_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $importableFields;
+
 	/**
 	 * Function to get list view query for popup window
 	 * @param string $sourceModule Parent module

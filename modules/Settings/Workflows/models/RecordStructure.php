@@ -10,6 +10,9 @@
 
 class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $workFlowModel;
+
 	const RECORD_STRUCTURE_MODE_DEFAULT = '';
 	const RECORD_STRUCTURE_MODE_FILTER = 'Filter';
 	const RECORD_STRUCTURE_MODE_EDITTASK = 'EditTask';

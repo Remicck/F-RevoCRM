@@ -12,6 +12,15 @@
  * A wrapper around CRMEntity instances
  */
 class VTEntityData{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $entityId;
+	public $entityIds;
+	public $focus;
+	public $moduleName;
+	public $oldStatus;
+	public $oldTrackingUnit;
+	public $transferRelatedRecordsTo;
+
 	public $isNew = false;
 
 	/**

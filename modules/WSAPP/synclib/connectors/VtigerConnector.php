@@ -20,6 +20,9 @@ require_once 'include/Webservices/Utils.php';
 
 class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $user;
+
 	protected $name;
 	protected $db;
 	protected $nextSyncSate;

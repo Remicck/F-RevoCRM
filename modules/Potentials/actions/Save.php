@@ -10,6 +10,9 @@
 
 class Potentials_Save_Action extends Vtiger_Save_Action {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $savedRecordId;
+
 	/**
 	 * @return void
 	 */

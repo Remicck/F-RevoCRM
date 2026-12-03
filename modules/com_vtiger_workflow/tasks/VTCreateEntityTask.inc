@@ -12,6 +12,11 @@ require_once('modules/com_vtiger_workflow/VTWorkflowUtils.php');
 
 class VTCreateEntityTask extends VTTask {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $entity_type;
+	public $reference_field;
+	public $workflowId;
+
 	public $executeImmediately = true;
 	//array which contains the focus instances of reference fields 
 	private $referenceFieldFocusList = array();

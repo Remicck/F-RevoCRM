@@ -8,6 +8,13 @@
  * All Rights Reserved.
  ************************************************************************************/
 class VTWorkflowApplication{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $action;
+	public $label;
+	public $name;
+	public $request;
+	public $returnUrl;
+
 	/**
 	 * @param string $action
 	 */

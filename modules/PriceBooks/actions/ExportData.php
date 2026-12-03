@@ -9,6 +9,9 @@
  * ***********************************************************************************/
 
 class PriceBooks_ExportData_Action extends Vtiger_ExportData_Action {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $headers;
+
 	/**
 	 * this function takes in an array of values for an user and sanitizes it for export
 	 * @param array $arr - the array of values

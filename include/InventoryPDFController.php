@@ -20,6 +20,10 @@ include_once 'data/CRMEntity.php';
 
 class Vtiger_InventoryPDFController {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $associated_products;
+	public $totaltaxes;
+
 	protected $module;
 	protected $moduleName;
 	protected $focus = null;

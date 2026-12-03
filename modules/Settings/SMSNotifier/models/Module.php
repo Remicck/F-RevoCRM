@@ -10,6 +10,9 @@
 
 class Settings_SMSNotifier_Module_Model extends Settings_Vtiger_Module_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $allProviders;
+
 	var $baseTable = 'vtiger_smsnotifier_servers';
 	var $nameFields = array();
 	var $listFields = array('providertype' => 'Provider', 'username' => 'User Name', 'isactive' => 'Active');

@@ -14,6 +14,9 @@ require_once 'includes/runtime/Cache.php';
 
 class VTWorkflowManager{
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $adb;
+
 	static $ON_FIRST_SAVE = 1;
 	static $ONCE = 2;
 	static $ON_EVERY_SAVE = 3;
@@ -364,6 +367,24 @@ class VTWorkflowManager{
 }
 
 class Workflow{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $conditionStrategy;
+	public $defaultworkflow;
+	public $description;
+	public $executionCondition;
+	public $filtersavedinnew;
+	public $id;
+	public $moduleName;
+	public $nexttrigger_time;
+	public $schannualdates;
+	public $schdayofmonth;
+	public $schdayofweek;
+	public $schtime;
+	public $schtypeid;
+	public $status;
+	public $test;
+	public $workflowname;
+
 	static $SCHEDULED_HOURLY = 1;
 	static $SCHEDULED_DAILY = 2;
 	static $SCHEDULED_WEEKLY = 3;

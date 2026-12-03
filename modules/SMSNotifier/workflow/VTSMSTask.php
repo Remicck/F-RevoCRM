@@ -15,6 +15,14 @@ require_once('modules/com_vtiger_workflow/VTSimpleTemplate.inc');
 require_once('modules/SMSNotifier/SMSNotifier.php');
 
 class VTSMSTask extends VTTask {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $cache;
+	public $content;
+	public $parent;
+	public $smsNotifierId;
+	public $sms_recepient;
+	public $template;
+
 	public $executeImmediately = true; 
 	
 	/**

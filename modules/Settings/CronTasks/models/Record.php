@@ -13,6 +13,9 @@ include_once 'include/utils/CronDispatcher.php';
 
 class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $module;
+
 	static $STATUS_DISABLED = 0;
     static $STATUS_ENABLED = 1;
     static $STATUS_RUNNING = 2;

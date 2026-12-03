@@ -8,6 +8,10 @@
  * All Rights Reserved.
  ******************************************************************************/
 class VTExpressionToken{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $label;
+	public $value;
+
 	/**
 	 * @param string $label
 	 */
@@ -33,6 +37,13 @@ function _vt_processtoken_symbol($token){
 }
 
 class VTExpressionTokenizer{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $EOF;
+	public $idx;
+	public $matches;
+	public $tokenNames;
+	public $tokenTypes;
+
 	function __construct($expr){		
 		$tokenTypes = array(
 				"SPACE" => array('\s+', '_vt_processtoken_id'),
@@ -88,6 +99,9 @@ class VTExpressionTokenizer{
 }
 
 class VTExpressionSpaceFilter{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $tokens;
+
 	/**
 	 * @param VTExpressionTokenizer $tokens
 	 */

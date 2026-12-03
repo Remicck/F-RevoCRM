@@ -9,6 +9,9 @@
  ********************************************************************************/
 
 class VTWorkflowTemplateManager{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $adb;
+
 	/**
 	 * @param PearDatabase $adb
 	 */
@@ -207,6 +210,13 @@ class VTWorkflowTemplateManager{
 }
 
 class VTWorkflowTemplate{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $id;
+	public $moduleName;
+	public $template;
+	public $title;
+
+
 	
 }
 ?>

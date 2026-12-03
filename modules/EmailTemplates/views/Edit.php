@@ -10,6 +10,9 @@
 
 Class EmailTemplates_Edit_View extends Vtiger_Index_View {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $record;
+
 	public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}

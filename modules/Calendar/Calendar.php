@@ -12,6 +12,10 @@ require_once('modules/Calendar/Appointment.php');
 require_once('modules/Calendar/Date.php');
 class Calendar 
 {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $month_day_slices;
+	public $year_array;
+
 	var $view='day';
 	var $date_time;
 	var $hour_format = 12;

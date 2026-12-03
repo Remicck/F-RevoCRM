@@ -8,6 +8,9 @@
  * All Rights Reserved.
  ************************************************************************************/
 class VTDummyTask extends VTTask{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $statement;
+
 	public $executeImmediately = true; 
 	
 	public function getFieldNames(){return array();}

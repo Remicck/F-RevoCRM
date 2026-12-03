@@ -10,6 +10,10 @@
 
 class PDFTemplates_Popup_View extends Vtiger_Popup_View {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $listViewCount;
+	public $listViewLinks;
+
 	public function checkPermission($request) {
         $moduleName = $request->getModule();
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);

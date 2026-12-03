@@ -13,6 +13,9 @@ require_once 'modules/com_vtiger_workflow/expression_engine/VTExpressionsManager
 
 class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $listFieldModels;
+
 	var $baseTable = 'com_vtiger_workflows';
 	var $baseIndex = 'workflow_id';
 //	var $listFields = array('summary' => 'Summary', 'module_name' => 'Module', 'execution_condition' => 'Execution Condition');

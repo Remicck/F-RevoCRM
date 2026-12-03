@@ -10,6 +10,9 @@
 require_once('modules/com_vtiger_workflow/VTEntityMethodManager.inc');
 class VTEntityMethodTask extends VTTask{
 	
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $methodName;
+
 	public $executeImmediately = true;
 	
 	/**

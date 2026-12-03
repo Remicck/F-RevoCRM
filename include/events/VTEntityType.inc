@@ -11,6 +11,11 @@
 require_once('include/events/SqlResultIterator.inc');
 
 class VTEntityType{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $adb;
+	public $moduleName;
+	public $tabId;
+
 	/**
 	 * @param PearDatabase $adb
 	 */
@@ -79,6 +84,10 @@ class VTEntityType{
 }
 
 class VTFieldType{
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $relatedTo;
+	public $type;
+
 	function toArray(){
 		$ro = new ReflectionObject($this);
 		$props = $ro->getProperties();

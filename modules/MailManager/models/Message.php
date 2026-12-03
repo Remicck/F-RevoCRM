@@ -12,6 +12,9 @@ vimport('~~/modules/Settings/MailConverter/handlers/MailRecord.php');
 
 class MailManager_Message_Model extends Vtiger_MailRecord  {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $_inline_attachments;
+
 	/**
 	 * Sets the Imap connection
 	 * @var String

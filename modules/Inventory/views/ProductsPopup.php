@@ -11,6 +11,9 @@
 class Inventory_ProductsPopup_View extends Vtiger_Popup_View {
 
 	
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $listViewCount;
+
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		

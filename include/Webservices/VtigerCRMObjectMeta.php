@@ -10,6 +10,9 @@
 
 class VtigerCRMObjectMeta extends EntityMeta {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $allowDuplicates;
+
 	private $tabId;
 
 	private $meta;

@@ -13,6 +13,9 @@
  */
 class Users_Privileges_Model extends Users_Record_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $id;
+
 	/**
 	 * Function to get the Global Read Permission for the user
 	 * @return int|float 0/1

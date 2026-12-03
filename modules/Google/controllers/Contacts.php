@@ -11,6 +11,10 @@ vimport('~~/modules/WSAPP/synclib/controllers/SynchronizeController.php');
 
 class Google_Contacts_Controller extends WSAPP_SynchronizeController {
 
+    // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    public $sourceConnector;
+    public $targetConnector;
+
     /**
      * Returns the connector of the google contacts
      * Returns: Google_Contacts_Connector

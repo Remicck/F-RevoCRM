@@ -10,6 +10,9 @@
 
 class Emails_Record_Model extends Vtiger_Record_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $trackURL;
+
 	/**
 	 * Function to get the Detail View url for the record
 	 * @param int|string|bool $parentId

@@ -13,6 +13,10 @@ require_once('modules/ModTracker/ModTrackerHandler.php');
 
 class VTUpdateFieldsTask extends VTTask {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $id;
+	public $workflowId;
+
 	public $executeImmediately = true;
 	//array which contains the focus instances of reference fields 
 	private $referenceFieldFocusList = array();

@@ -14,6 +14,10 @@ require_once('modules/Settings/MailConverter/handlers/MailScannerRule.php');
  * Mail Scanner information manager.
  */
 class Vtiger_MailScannerInfo {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $debug;
+	public $timezone;
+
 	// id of this scanner record
 	var $scannerid = false;
 	// name of this scanner

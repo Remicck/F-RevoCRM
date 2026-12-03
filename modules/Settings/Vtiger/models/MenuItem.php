@@ -13,6 +13,9 @@
  */
 class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $menu;
+
 	protected static $itemsTable = 'vtiger_settings_field';
 	protected static $itemId = 'fieldid';
 

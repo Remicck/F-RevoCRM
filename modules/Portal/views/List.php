@@ -10,6 +10,10 @@
 
 class Portal_List_View extends Vtiger_Index_View {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $noOfEntries;
+	public $pagingModel;
+
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');

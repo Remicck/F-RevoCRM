@@ -12,6 +12,9 @@ include_once dirname(__FILE__).'/../libraries/LoaderSuggest.php';
 
 class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_View {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $modelInstance;
+
 	protected $registrationStatus = false;
 	protected $passwordStatus = false;
 	protected $customerProfile = array();

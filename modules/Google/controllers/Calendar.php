@@ -10,6 +10,10 @@
 vimport('~~/modules/WSAPP/synclib/controllers/SynchronizeController.php');
 
 class Google_Calendar_Controller  extends WSAPP_SynchronizeController{
+    // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    public $sourceConnector;
+    public $targetConnector;
+
     public function getTargetConnector() {
         $oauth2Connector = new Google_Oauth2_Connector("Calendar",$this->user->id);
         $oauth2Connection = $oauth2Connector->authorize();

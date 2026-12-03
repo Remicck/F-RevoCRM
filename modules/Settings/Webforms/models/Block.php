@@ -10,6 +10,10 @@
 
 class Settings_Webforms_Block_Model extends Vtiger_Block_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $blocklabel;
+	public $name;
+
 	/**
 	 * Function to get fields for this block
 	 * @return array list of Field models list <Settings_Webforms_Field_Model>

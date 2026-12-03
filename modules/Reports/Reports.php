@@ -61,6 +61,13 @@ class Reports extends CRMEntity{
 
 
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $joinColumn;
+	public $module_id;
+	public $primarymodule;
+	public $related_modules;
+	public $secondarymodule;
+
 	/**
 	 * This class has the informations for Reports and inherits class CRMEntity and
 	 * has the variables required to generate,save,restore vtiger_reports

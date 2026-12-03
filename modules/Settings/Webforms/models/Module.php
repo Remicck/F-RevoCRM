@@ -10,6 +10,10 @@
 
 class Settings_Webforms_Module_Model extends Settings_Vtiger_Module_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $blocks;
+	public $fields;
+
 	var $baseTable = 'vtiger_webforms';
 	var $baseIndex = 'id';
 	var $nameFields = array('name');

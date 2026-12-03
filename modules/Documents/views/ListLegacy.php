@@ -9,6 +9,11 @@
  ************************************************************************************/
 
 class Documents_ListLegacy_View extends Vtiger_List_View {
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $allUserTags;
+	public $moduleFieldStructure;
+	public $tags;
+
 	function __construct() {
 		parent::__construct();
 	}

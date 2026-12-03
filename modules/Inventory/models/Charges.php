@@ -10,6 +10,9 @@
 
 class Inventory_Charges_Model extends Vtiger_Base_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $taxes;
+
 	const CHARGES_TABLE_NAME = 'vtiger_inventorycharges';
 
 	public function getId() {

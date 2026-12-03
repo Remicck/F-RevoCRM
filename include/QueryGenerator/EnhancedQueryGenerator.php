@@ -12,6 +12,10 @@ require_once 'include/QueryGenerator/QueryGenerator.php';
 
 class EnhancedQueryGenerator extends QueryGenerator {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $moduleFields;
+	public $tableIndexList;
+
 	/**
 	 * @param string $module
 	 */

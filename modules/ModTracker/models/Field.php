@@ -10,6 +10,9 @@
 
 class ModTracker_Field_Model extends Vtiger_Record_Model {
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	public $fieldInstance;
+
 	/**
 	 * Function to set parent to this model
 	 * @param Vtiger_Record_Model $parent

@@ -86,6 +86,10 @@ class VTEventConditionParserLexer_DFA9 extends DFA {
  
 
 class VTEventConditionParserLexer extends AntlrLexer {
+    // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    public $dfa9;
+    public $state;
+
     static $INTEGER=8;
     static $T__16=16;
     static $IN=5;
