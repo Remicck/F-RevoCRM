@@ -27,26 +27,45 @@ require_once('modules/com_vtiger_workflow/VTEmailRecipientsTemplate.inc');
 
 class VTCreateEventTask extends VTTask{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $assigned_user_id;
+	/** @var string|null */
 	public $calendar_repeat_limit_date;
+	/** @var string|null */
 	public $description;
+	/** @var string|null */
 	public $endDatefield;
+	/** @var string|null */
 	public $endDays;
+	/** @var string|null */
 	public $endDirection;
+	/** @var string|null */
 	public $endTime;
+	/** @var string|null */
 	public $eventName;
+	/** @var string|null */
 	public $eventType;
+	/** @var Users|null 実行中に一時的に退避する $current_user */
 	public $originalUser;
+	/** @var string|null */
 	public $priority;
+	/** @var string|null */
 	public $recurringcheck;
+	/** @var string|null */
 	public $recurringtype;
+	/** @var string|null */
 	public $startDatefield;
+	/** @var string|null */
 	public $startDays;
+	/** @var string|null */
 	public $startDirection;
+	/** @var string|null */
 	public $startTime;
+	/** @var string|null */
 	public $status;
 	public $workflowId;
 
+	/** @var bool */
 	public $executeImmediately = true;
 
 	/**
@@ -74,7 +93,7 @@ class VTCreateEventTask extends VTTask{
 	}
 
 	/**
-	 * @param VTEntityData $entityData
+	 * @param VTWorkflowEntity $entityData
 	 * @return void
 	 */
 	public function doTask($entityData){
@@ -286,7 +305,10 @@ class VTCreateEventTask extends VTTask{
 	}
 
 	/**
-	 * @param VTEntityData $entityData
+	 * @param VTWorkflowEntity $entityData
+	 * @param int|string|null $days
+	 * @param string|null $direction 'before' のとき過去へずらす
+	 * @param string|null $datefield 基準にする日付の項目名
 	 * @return string
 	 */
 	private function calculateDate($entityData, $days, $direction, $datefield){
@@ -319,6 +341,7 @@ class VTCreateEventTask extends VTTask{
 	}
 
 	/**
+	 * @param string $timeStr 12 時間制の時刻（例: 9:30am）
 	 * @return string
 	 */
 	static function conv12to24hour($timeStr){

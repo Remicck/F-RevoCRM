@@ -11,6 +11,7 @@
 class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Settings_Workflows_Record_Model */
 	public $workFlowModel;
 
 	const RECORD_STRUCTURE_MODE_DEFAULT = '';
@@ -18,18 +19,22 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 	const RECORD_STRUCTURE_MODE_EDITTASK = 'EditTask';
 
 	/**
+	 * @param Settings_Workflows_Record_Model $workFlowModel
 	 * @return void
 	 */
 	function setWorkFlowModel($workFlowModel) {
 		$this->workFlowModel = $workFlowModel;
 	}
 
+	/**
+	 * @return Settings_Workflows_Record_Model
+	 */
 	function getWorkFlowModel() {
 		return $this->workFlowModel;
 	}
 	/**
 	 * Function to get the values in stuctured format
-	 * @return array - values in structure array('block'=>array(fieldinfo));
+	 * @return array<string, array<string, Vtiger_Field_Model>> - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
 		if(!empty($this->structuredValues)) {
@@ -179,17 +184,21 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 
 	/**
 	 * @param string $mode
-	 * @param Settings_Vtiger_Module_Model|Settings_Workflows_Record_Model $workFlowModel
-	 * @return object
+	 * @param Settings_Workflows_Record_Model $workFlowModel
+	 * @return Settings_Workflows_RecordStructure_Model
 	 */
 	public static function getInstanceForWorkFlowModule($workFlowModel, $mode) {
 		$className = Vtiger_Loader::getComponentClassName('Model', $mode.'RecordStructure', 'Settings:Workflows');
+		/** @var Settings_Workflows_RecordStructure_Model $instance */
 		$instance = new $className();
 		$instance->setWorkFlowModel($workFlowModel);
 		$instance->setModule($workFlowModel->getModule());
 		return $instance;
 	}
 
+	/**
+	 * @return array<string, Vtiger_Field_Model> 名前項目（キーは getStructure() の項目キー）
+	 */
 	public function getNameFields() {
 		$moduleModel = $this->getModule();
 		$nameFieldsList[$moduleModel->getName()] = $moduleModel->getNameFields();

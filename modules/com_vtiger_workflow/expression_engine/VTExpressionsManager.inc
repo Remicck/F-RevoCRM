@@ -10,6 +10,7 @@
 require_once("include/events/SqlResultIterator.inc");
 class VTExpressionsManager{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var PearDatabase */
 	public $adb;
 
 	/**
@@ -20,13 +21,20 @@ class VTExpressionsManager{
 	}
 
 	/** Caching logic **/
+	/** @var array<string, mixed> */
 	private static $cache = array();
 	/**
+	 * @param string $key
+	 * @param mixed $value
 	 * @return void
 	 */
 	static function addToCache($key, $value) {
 		 self::$cache[$key] = $value;
 	}
+	/**
+	 * @param string $key
+	 * @return mixed キャッシュに無いときは false
+	 */
 	static function fromCache($key) {
 		if(isset(self::$cache[$key])) return self::$cache[$key];
 		return false;
@@ -40,6 +48,7 @@ class VTExpressionsManager{
 	/**
 	 * END *
 	 * @param string $moduleName
+	 * @return array<string, string> 項目名 => ラベル
 	 */
 
 	function fields($moduleName){

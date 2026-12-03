@@ -10,9 +10,11 @@
 
 class Settings_Workflows_EditTaskRecordStructure_Model extends Settings_Workflows_RecordStructure_Model {
 
+	/** @var Settings_Workflows_TaskRecord_Model|false */
 	private $taskRecordModel = false;
 
 	/**
+	 * @param Settings_Workflows_TaskRecord_Model $taskModel
 	 * @return $this
 	 */
 	public function setTaskRecordModel($taskModel) {
@@ -20,13 +22,16 @@ class Settings_Workflows_EditTaskRecordStructure_Model extends Settings_Workflow
 		return $this;
 	}
 
+	/**
+	 * @return Settings_Workflows_TaskRecord_Model|false
+	 */
 	public function getTaskRecordModel(){
 		return $this->taskRecordModel;
 	}
 
 	/**
 	 * Function to get the values in stuctured format
-	 * @return array - values in structure array('block'=>array(fieldinfo));
+	 * @return array<string, array<string, Vtiger_Field_Model>> - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
 		if(!empty($this->structuredValues)) {
@@ -82,7 +87,7 @@ class Settings_Workflows_EditTaskRecordStructure_Model extends Settings_Workflow
 												}
 												break;
 							case 'datetime'	:	$fieldName = $fieldName .' ($(general : (__VtigerMeta__) usertimezone))';	break;
-							default			:	$fieldName;
+							default			:	break;
 						}
 
 						// This will be used during editing task like email, sms etc
@@ -103,7 +108,7 @@ class Settings_Workflows_EditTaskRecordStructure_Model extends Settings_Workflow
 				switch($commentFieldModel->getFieldDataType()) {
 						case 'date'		:	$commentFieldName = $commentFieldName .' ($_DATE_FORMAT_)';		break;
 						case 'datetime'	:	$commentFieldName = $commentFieldName .' ($(general : (__VtigerMeta__) usertimezone)_)';	break;
-						default			:	$commentFieldName;
+						default			:	break;
 				}
 				$commentFieldModel->set('workflow_columnname', $commentFieldName)
 								  ->set('workflow_columnlabel', vtranslate($commentFieldModel->get('label'), $moduleModel->getName()))

@@ -10,17 +10,24 @@
 class VTSimpleTemplate{
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var VTEntityCache */
 	public $cache;
+	/** @var VTWorkflowEntity 差し込み元のレコード */
 	public $parent;
+	/** @var string|null 差し込みタグ（$項目名 など）を含むテンプレート */
 	public $template;
 
+	/**
+	 * @param string|null $templateString
+	 */
 	function __construct($templateString){
 		$this->template = $templateString;
 	}
 
 	/**
-	 * @param VTEntityCache|bool $entityCache
-	 * @param int|string $entityId
+	 * @param VTEntityCache $entityCache
+	 * @param string $entityId Webservice ID
+	 * @return string|null テンプレートが null のときは null
 	 */
 	function render($entityCache, $entityId){
 		$this->cache = $entityCache;
@@ -28,6 +35,10 @@ class VTSimpleTemplate{
 		return $this->parseTemplate();
 	}
 
+	/**
+	 * @param array<int, string> $match
+	 * @return mixed 差し込む値
+	 */
 	private function matchHandler($match){
 		preg_match('/\((\w+) : \(([_\w]+)\) (\w+)\)/', $match[1], $matches);
 		if ($match[1] == 'logo') {
@@ -137,6 +148,7 @@ class VTSimpleTemplate{
 	}
 
 	/**
+	 * @param array<string, mixed>|null $data
 	 * @param string $fieldname
 	 * @return bool
 	 */
@@ -144,12 +156,16 @@ class VTSimpleTemplate{
 		return true;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	function parseTemplate(){
 		return preg_replace_callback('/\\$(\w+|\((\w+) : \(([_\w]+)\) (\w+)\))/', array($this,"matchHandler"), $this->template);
 	}
 
 	/**
 	 * @param string $fieldname
+	 * @return mixed
 	 */
 	function getCompanySetting($fieldname) {
 		return Settings_Vtiger_CompanyDetails_Model::getSetting($fieldname);
@@ -157,6 +173,7 @@ class VTSimpleTemplate{
 
 	/**
 	 * @param string $fieldname
+	 * @return mixed
 	 */
 	function getMetaValue($fieldname){
 		require_once 'config.inc.php';
@@ -227,7 +244,7 @@ class VTSimpleTemplate{
 											$reportsToOwnerObject->retrieveCurrentUserInfoFromFile($reportsToId);
 											return $reportsToOwnerObject->column_fields['email1'];
 
-			default: '';
+			default: break;
 		}
 	}
 
@@ -361,11 +378,9 @@ class VTSimpleTemplate{
 									break;
 			case 'double'		:   if ($moduleName === 'HelpDesk' && in_array($fieldName, array('days', 'hours'))) {
 										$fieldValue = decimalFormat($fieldValue);
-									} else {
-										$fieldValue;
 									}
 									break;
-			default				:	$fieldValue;
+			default				:	break;
 
 		}
 		return nl2br($fieldValue);
@@ -389,7 +404,7 @@ class VTSimpleTemplate{
 		switch ($fieldName) {
 			case 'lastComment'		: $sql .= ' LIMIT 1';	break;
 			case 'last5Comments'	: $sql .= ' LIMIT 5';	break;
-			default					: $sql;					break;
+			default					: break;
 		}
 		list($entityId, $recordId) = vtws_getIdComponents($fieldValue);
 

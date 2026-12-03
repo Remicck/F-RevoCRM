@@ -16,6 +16,7 @@ class VTSendNotificationTask extends VTEmailTask {
 	public $contents;
 
 	/**
+	 * @param VTWorkflowEntity $entity
 	 * @return void
 	 */
 	public function doTask($entity) {
@@ -82,8 +83,9 @@ class VTSendNotificationTask extends VTEmailTask {
 
 	/**
 	 * Function to get contents of this task
-	 * @param object $entity
-	 * @return array contents
+	 * @param VTWorkflowEntity $entity
+	 * @param VTEntityCache|false $entityCache
+	 * @return string|false contents の JSON 文字列
 	 */
 	public function getContents($entity, $entityCache=false) {
 		if (!$this->contents) {

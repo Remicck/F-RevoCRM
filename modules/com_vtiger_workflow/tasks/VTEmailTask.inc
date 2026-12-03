@@ -17,23 +17,37 @@ require_once('modules/Emails/models/Mailer.php');
 
 class VTEmailTask extends VTTask{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var bool */
 	public $active;
+	/** @var string|null 本文（差し込みタグを含む HTML） */
 	public $content;
 	public $contents;
+	/** @var string|null */
 	public $emailbcc;
+	/** @var string|null */
 	public $emailcc;
+	/** @var string|null */
 	public $fromEmail;
+	/** @var int|string */
 	public $id;
+	/** @var string|null */
 	public $pdf;
+	/** @var string|null */
 	public $pdfTemplateId;
+	/** @var string|null */
 	public $recepient;
+	/** @var string|null */
 	public $replyTo;
+	/** @var string|null 'Yes' のとき署名を付ける */
 	public $signature;
+	/** @var string|null */
 	public $subject;
+	/** @var string|null */
 	public $summary;
 	public $workflowId;
 
 	// Sending email takes more time, this should be handled via queue all the time.
+	/** @var bool */
 	public $executeImmediately = false;
 
 	/**
@@ -44,12 +58,14 @@ class VTEmailTask extends VTTask{
 			'signature','replyTo');
 	}
 	/**
+	 * @param VTWorkflowEntity $entity
 	 * @return void
 	 */
 	public function doTask($entity){
 		global $current_user;
 		$util = new VTWorkflowUtils();
 		$admin = $util->adminUser();
+		$entityCache = false;
 		$module = $entity->getModuleName();
 		$taskContents = Zend_Json::decode($this->getContents($entity));
 		$relatedInfo = Zend_Json::decode($this->getRelatedInfo());
@@ -215,9 +231,9 @@ class VTEmailTask extends VTTask{
 
 	/**
 	 * Function to get contents of this task
-	 * @param object $entity
-	 * @param VTEntityCache|bool $entityCache
-	 * @return array contents
+	 * @param VTWorkflowEntity $entity
+	 * @param VTEntityCache|false $entityCache
+	 * @return string|false contents の JSON 文字列。宛先・送信元が無いときは false
 	 */
 	public function getContents($entity, $entityCache=false) {
 		if (!$this->contents) {
@@ -378,7 +394,7 @@ class VTEmailTask extends VTTask{
 	/**
 	 * Function to parse merge tags related to email template selected
 	 * while creating email task
-	 * @param object $entity
+	 * @param VTWorkflowEntity $entity
 	 * @return void
 	 */
 	public function parseEmailTemplate($entity) {
@@ -388,6 +404,9 @@ class VTEmailTask extends VTTask{
 		$this->content = $mergedHtml;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	function getDefaultReplyToEmail() {
 		global $HELPDESK_SUPPORT_EMAIL_REPLY_ID;
 		$defaultReplyToEmail = null;
@@ -414,6 +433,10 @@ class VTEmailTask extends VTTask{
 		return $defaultReplyToEmail;
 	}
 
+	/**
+	 * @param string|null $fromName
+	 * @return string|null
+	 */
 	function getDefaultFromEmail($fromName = null) {
 		$defaultFromEmail = null;
 		$cachedOutgoingFromEmail = VTCacheUtils::getOutgoingMailFromEmailAddress();
@@ -443,6 +466,7 @@ class VTEmailTask extends VTTask{
 
 	/**
 	 * @param Emails_Mailer_Model $mailerObj
+	 * @param string|null $address カンマ区切りのアドレス
 	 * @param bool $isBCC
 	 * @return void
 	 */

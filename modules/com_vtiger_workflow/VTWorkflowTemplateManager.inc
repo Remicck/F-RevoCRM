@@ -10,6 +10,7 @@
 
 class VTWorkflowTemplateManager{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var PearDatabase */
 	public $adb;
 
 	/**
@@ -25,8 +26,8 @@ class VTWorkflowTemplateManager{
 	 * This template instance will not be saved. The save 
 	 * will have to be done explicitly.
 	 *
-	 * @param $title The title of the template
-	 * @param $workflow A workflow instance.
+	 * @param string $title The title of the template
+	 * @param Workflow $workflow A workflow instance.
 	 * @return VTWorkflowTemplate
 	 */
 	public function newTemplate($title, $workflow){
@@ -51,12 +52,13 @@ class VTWorkflowTemplateManager{
 		$adb = $this->adb;
 		$result = $adb->pquery('select * from com_vtiger_workflowtemplates where template_id=?', array($templateId));
 		$it = new SqlResultIterator($adb, $result);
+		/** @var SqlResultIteratorRow $data */
 		$data = $it->current();
 		$template = new VTWorkflowTemplate();
 		$template->id = $templateId;
-		$template->title = $data->title;
-		$template->moduleName = $data->module_name;
-		$template->template = $data->template;
+		$template->title = $data->get('title');
+		$template->moduleName = $data->get('module_name');
+		$template->template = $data->get('template');
 		return $template;
 	}
 
@@ -67,7 +69,7 @@ class VTWorkflowTemplateManager{
 	 *
 	 * @param VTWorkflowTemplate $template The template to use
 	 * Returns: A workflow object.
-	 * @return object
+	 * @return Workflow
 	 */
 	public function createWorkflow($template){
 		$adb = $this->adb;
@@ -109,13 +111,14 @@ class VTWorkflowTemplateManager{
 	 * will be added to the database and a field id containing 
 	 * the new id will be added to the object.
 	 *
-	 * @param $template The template object to save.
+	 * @param VTWorkflowTemplate $template The template object to save.
+	 * @return int|string
 	 */
 	public function saveTemplate($template){
 		$adb = $this->adb;
 		if(is_numeric($template->id)){//How do I check whether a member exists in php?
 				$templateId = $template->id;
-				$adb->pquery("update com_vtiger_workflowtemplates set title=?,"+
+				$adb->pquery("update com_vtiger_workflowtemplates set title=?,".
 										 " module_name=?, template=? where template_id=?", 
 										 array($template->title, $template->moduleName, 
 													 $template->template, $templateId));	
@@ -161,10 +164,11 @@ class VTWorkflowTemplateManager{
 		$it = new SqlResultIterator($adb, $result);
 		$arr = array();
 		foreach($it as $row){
+			/** @var SqlResultIteratorRow $row */
 			$el = array(
-				'moduleName'=>$row->module_name,
-				'title'=>$row->title,
-				'template'=>$row->template
+				'moduleName'=>$row->get('module_name'),
+				'title'=>$row->get('title'),
+				'template'=>$row->get('template')
 			);
 			$arr[] = $el;
 		}
@@ -178,19 +182,21 @@ class VTWorkflowTemplateManager{
 	 * @return void
 	 */
 	public function loadTemplates($str){
+			/** @var list<array{moduleName: string, title: string, template: string}> $arr dumpAllTemplates() が書き出した形 */
 			$arr = Zend_Json::decode($str);
 			foreach($arr as $el){
 				$template = new VTWorkflowTemplate();
 				$template->moduleName = $el['moduleName'];
 				$template->title = $el['title'];
 				$template->template = $el['template'];
-				$this->save($template);
+				$this->saveTemplate($template);
 				$this->createWorkflow($template);
 			}
 	}
 
 
 	/**
+	 * @param ADORecordSet|false $result
 	 * @return list<VTWorkflowTemplate>
 	 */
 	private function getTemplatesForResult($result){
@@ -198,11 +204,12 @@ class VTWorkflowTemplateManager{
 		$it = new SqlResultIterator($adb, $result);
 		$templates = array();
 		foreach($it as $row){
+			/** @var SqlResultIteratorRow $row */
 			$template = new VTWorkflowTemplate();
-			$template->id = $row->template_id;
-			$template->title = $row->title;
-			$tempalte->moduleName = $row->module_name;
-			$template->template = $row->template;
+			$template->id = $row->get('template_id');
+			$template->title = $row->get('title');
+			$template->moduleName = $row->get('module_name');
+			$template->template = $row->get('template');
 			$templates[] = $template;
 		}
 		return $templates;
@@ -211,9 +218,13 @@ class VTWorkflowTemplateManager{
 
 class VTWorkflowTemplate{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int|string|null */
 	public $id;
+	/** @var string|null */
 	public $moduleName;
+	/** @var string|null serializeWorkflow() が書き出したワークフローの JSON 文字列 */
 	public $template;
+	/** @var string|null */
 	public $title;
 
 

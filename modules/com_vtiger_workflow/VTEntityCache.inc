@@ -12,13 +12,18 @@ require_once 'includes/runtime/Cache.php';
 
 class VTWorkflowEntity{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, mixed>|null vtws_retrieve() が返すレコードの値（取得に失敗したときは null） */
 	public $data;
+	/** @var string Webservice ID（<モジュールの ws ID>x<レコード ID>） */
 	public $id;
+	/** @var string|null */
 	public $moduleName;
+	/** @var Users */
 	public $user;
 
 	/**
-	 * @param int|string $id
+	 * @param Users $user
+	 * @param string $id Webservice ID（<モジュールの ws ID>x<レコード ID>）
 	 */
 	function __construct($user, $id){
 		try {
@@ -60,6 +65,7 @@ class VTWorkflowEntity{
 	 * Get the data from the entity object as an array.
 	 *
 	 * Returns: An array representation of the module data.
+	 * @return array<string, mixed>|null
 	 */
 	function getData(){
 		return $this->data;
@@ -69,6 +75,7 @@ class VTWorkflowEntity{
 	 * Get the entity id.
 	 *
 	 * Returns: The entity id.
+	 * @return string Webservice ID
 	 */
 	function getId(){
 		return $this->data['id'];
@@ -78,6 +85,7 @@ class VTWorkflowEntity{
 	 * Get the name of the module represented by the entity data object.
 	 *
 	 * Returns: The module name.
+	 * @return string
 	 */
 	function getModuleName(){
 		$cache = Vtiger_Cache::getInstance();
@@ -101,6 +109,7 @@ class VTWorkflowEntity{
 
 	/**
 	 * @param string $fieldName
+	 * @return mixed
 	 */
 	function get($fieldName){
 		return $this->data[$fieldName];
@@ -108,6 +117,7 @@ class VTWorkflowEntity{
 
 	/**
 	 * @param string $fieldName
+	 * @param mixed $value
 	 * @return void
 	 */
 	function set($fieldName, $value){
@@ -142,17 +152,24 @@ class VTWorkflowEntity{
 
 class VTEntityCache{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, VTWorkflowEntity> Webservice ID => エンティティ */
 	public $cache;
+	/** @var Users */
 	public $user;
 
+	/**
+	 * @param Users $user
+	 */
 	function __construct($user){
 		$this->user = $user;
 		$this->cache = array();
 	}
 
+	/** @var array<string, VTWorkflowEntity> */
 	static $_vtWorflow_entity_cache = array();
 	/**
-	 * @param int|string $id
+	 * @param string $id Webservice ID
+	 * @return VTWorkflowEntity
 	 */
 	function forId($id){
 		if($this->cache[$id]==null){
@@ -168,14 +185,16 @@ class VTEntityCache{
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $id Webservice ID
+	 * @return VTWorkflowEntity|null キャッシュに無いときは null（未定義キーの読み出し）
 	 */
 	public static function getCachedEntity($id) {
 		return self::$_vtWorflow_entity_cache[$id];
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $id Webservice ID
+	 * @param VTWorkflowEntity $entity
 	 * @return void
 	 */
 	public static function setCachedEntity($id, $entity) {

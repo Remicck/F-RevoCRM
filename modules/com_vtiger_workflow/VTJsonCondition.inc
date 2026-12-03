@@ -16,10 +16,13 @@ class VTJsonCondition {
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $condition 条件の JSON 文字列（com_vtiger_workflows.test）
+	 * @param VTEntityCache $entityCache
+	 * @param string $id Webservice ID
 	 * @return bool
 	 */
 	function evaluate($condition, $entityCache, $id) {
+		/** @var list<array{fieldname: string, operation: string, value: string, valuetype: string, joincondition: string, groupid: int|string, groupjoin?: string, isEvaluated?: bool}>|null $expr */
 		$expr = Zend_Json::decode($condition);
 		$finalResult = TRUE;
 		if (is_array($expr)) {
@@ -129,6 +132,7 @@ class VTJsonCondition {
 
 	/**
 	 * @param string $str
+	 * @param string $subStr
 	 * @return bool
 	 */
 	function startsWith($str, $subStr) {
@@ -143,6 +147,7 @@ class VTJsonCondition {
 
 	/**
 	 * @param string $str
+	 * @param string $subStr
 	 * @return bool
 	 */
 	function endsWith($str, $subStr) {
@@ -156,6 +161,7 @@ class VTJsonCondition {
 	}
 
 	/**
+	 * @param string|null $value ' |##| ' またはカンマ区切りの値
 	 * @return list<string>
 	 */
 	function getPicklistArray($value){
@@ -168,7 +174,9 @@ class VTJsonCondition {
 	}
 
 	/**
-	 * @param VTEntityData $entityData
+	 * @param VTWorkflowEntity $entityData
+	 * @param array{fieldname: string, operation: string, value: string, valuetype: string, joincondition: string, groupid: int|string, groupjoin?: string, isEvaluated?: bool} $cond
+	 * @param VTWorkflowEntity|null $referredEntityData 参照先の項目で比べるときの元のレコード
 	 * @return bool|int
 	 */
 	function checkCondition($entityData, $cond, $referredEntityData=null) {

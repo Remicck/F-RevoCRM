@@ -11,7 +11,9 @@
 //A collection of util functions for the workflow module
 
 class VTWorkflowUtils {
+	/** @var list<Users|null> 切り替える前の $current_user を積むスタック */
 	static $userStack;
+	/** @var Users|null */
 	static $loggedInUser;
 
 	function __construct() {
@@ -23,6 +25,7 @@ class VTWorkflowUtils {
 
 	/**
 	 * Check whether the given identifier is valid.
+	 * @param mixed $identifier
 	 * @return bool|int
 	 */
 	function validIdentifier($identifier) {
@@ -53,6 +56,7 @@ class VTWorkflowUtils {
 	/**
 	 * Push the logged in user on the user stack
 	 * and make it the $current_user
+	 * @return Users|null
 	 */
 	function loggedInUser() {
 		$user = self::$loggedInUser;
@@ -64,6 +68,7 @@ class VTWorkflowUtils {
 
 	/**
 	 * Revert to the previous use on the user stack
+	 * @return Users|null
 	 */
 	function revertUser() {
 		global $current_user;
@@ -78,21 +83,23 @@ class VTWorkflowUtils {
 
 	/**
 	 * Get the current user
+	 * @return Users|null
 	 */
 	function currentUser() {
+		global $current_user;
 		return $current_user;
 	}
 
 	/**
 	 * The the webservice entity type of an EntityData object
 	 * @param VTEntityData $entityData
-	 * @return bool|string
+	 * @return string
 	 */
 	function toWSModuleName($entityData) {
 		$moduleName = $entityData->getModuleName();
 		if ($moduleName == 'Activity') {
 			$arr = array('Task' => 'Calendar', 'Emails' => 'Emails');
-			$moduleName = $arr[getActivityType($entityData->getId())];
+			$moduleName = $arr[getActivityType($entityData->getId())] ?? null;
 			if ($moduleName == null) {
 				$moduleName = 'Events';
 			}
@@ -142,6 +149,7 @@ class VTWorkflowUtils {
 
 	/**
 	 * @param PearDatabase $adb
+	 * @return list<string>
 	 */
 	function vtGetModules($adb) {
 		$modules_not_supported = array('Emails', 'PBXManager');
@@ -153,7 +161,8 @@ class VTWorkflowUtils {
 		$it = new SqlResultIterator($adb, $adb->pquery($sql, array($modules_not_supported)));
 		$modules = array();
 		foreach ($it as $row) {
-			$modules[] = $row->name;
+			/** @var SqlResultIteratorRow $row */
+			$modules[] = $row->get('name');
 		}
 		return $modules;
 	}

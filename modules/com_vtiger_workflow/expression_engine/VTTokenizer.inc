@@ -9,6 +9,7 @@
  ******************************************************************************/
 class VTExpressionToken{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string トークンの種類（SYMBOL・STRING・INTEGER・FLOAT・OPERATOR・EOF など） */
 	public $label;
 	public $value;
 
@@ -30,20 +31,28 @@ function _vt_processtoken_id($token){
 
 /**
  * @param string $token
- * @return VTEXpressionSymbol
+ * @return VTExpressionSymbol
  */
 function _vt_processtoken_symbol($token){
-	return new VTEXpressionSymbol($token);
+	return new VTExpressionSymbol($token);
 }
 
 class VTExpressionTokenizer{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var VTExpressionToken */
 	public $EOF;
+	/** @var int */
 	public $idx;
+	/** @var list<array<int, string>> */
 	public $matches;
+	/** @var list<string> */
 	public $tokenNames;
+	/** @var array<string, array{string, callable(string): (VTExpressionSymbol|string|int|float)}> トークン名 => [正規表現, 値への変換関数] */
 	public $tokenTypes;
 
+	/**
+	 * @param string $expr
+	 */
 	function __construct($expr){		
 		$tokenTypes = array(
 				"SPACE" => array('\s+', '_vt_processtoken_id'),
@@ -78,6 +87,9 @@ class VTExpressionTokenizer{
 		$this->matches = $matches;
 		$this->idx = 0;
 	}
+	/**
+	 * @return VTExpressionToken
+	 */
 	function nextToken(){
 		$matches = $this->matches;
 		$idx = $this->idx;
@@ -100,6 +112,7 @@ class VTExpressionTokenizer{
 
 class VTExpressionSpaceFilter{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var VTExpressionTokenizer */
 	public $tokens;
 
 	/**
@@ -109,6 +122,9 @@ class VTExpressionSpaceFilter{
 		$this->tokens = $tokens;
 	}
 
+	/**
+	 * @return VTExpressionToken
+	 */
 	function nextToken(){
 		do{
 			$token = $this->tokens->nextToken();

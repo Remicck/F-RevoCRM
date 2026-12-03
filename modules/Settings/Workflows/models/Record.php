@@ -17,19 +17,28 @@ require_once 'modules/com_vtiger_workflow/expression_engine/VTExpressionsManager
 class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Vtiger_Module_Model */
 	public $module;
+	/** @var Workflow */
 	public $workflow_object;
 
+	/**
+	 * @return mixed
+	 */
 	public function getId() {
 		return $this->get('workflow_id');
 	}
 
+	/**
+	 * @return mixed
+	 */
 	public function getName() {
 		return $this->get('summary');
 	}
 
 	/**
 	 * @param string $key
+	 * @return mixed
 	 */
 	public function get($key) {
 //		if($key == 'execution_condition') {
@@ -66,7 +75,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param object|null $wf
+	 * @param Workflow $wf
 	 * @return $this
 	 */
 	protected function setWorkflowObject($wf) {
@@ -74,10 +83,16 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return $this;
 	}
 
+	/**
+	 * @return Workflow
+	 */
 	public function getWorkflowObject() {
 		return $this->workflow_object;
 	}
 
+	/**
+	 * @return Vtiger_Module_Model
+	 */
 	public function getModule() {
 		return $this->module;
 	}
@@ -91,6 +106,10 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return $this;
 	}
 
+	/**
+	 * @param bool $active
+	 * @return array<int|string, Settings_Workflows_TaskRecord_Model>
+	 */
 	public function getTasks($active=false) {
 		return Settings_Workflows_TaskRecord_Model::getAllForWorkflow($this, $active);
 	}
@@ -152,7 +171,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Functions returns the Custom Entity Methods that are supported for a module
-	 * @return array
+	 * @return list<string>
 	 */
 	public function getEntityMethods() {
 		$db = PearDatabase::getInstance();
@@ -163,7 +182,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the list view actions for the record
-	 * @return array - Associate array of Vtiger_Link_Model instances
+	 * @return list<Vtiger_Link_Model> - Associate array of Vtiger_Link_Model instances
 	 */
 	public function getRecordLinks() {
 
@@ -190,6 +209,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return $links;
 	}
 
+	/**
+	 * @return Settings_Workflows_Record_Model 引数（func_get_args）にワークフロー ID を渡す
+	 */
 	public static function getInstance() {
             list($workflowId) = func_get_args();
             $db = PearDatabase::getInstance();
@@ -212,7 +234,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param object|null $wf
+	 * @param Workflow $wf
 	 * @return Settings_Workflows_Record_Model
 	 */
 	public static function getInstanceFromWorkflowObject($wf) {
@@ -240,6 +262,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param int|string|null $executionCondition
 	 * @return string
 	 */
 	function executionConditionAsLabel($executionCondition=null){
@@ -251,9 +274,11 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param int|string|null $executionCondition
 	 * @param string $module_name
+	 * @return string
 	 */
-	function getV7executionConditionAsLabel($executionCondition=null, $module_name) {
+	function getV7executionConditionAsLabel($executionCondition, $module_name) {
 		if($executionCondition == null) {
 			$executionCondition = $this->get('execution_condition');
 		}
@@ -280,9 +305,10 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 	/**
 	 * Functions transforms workflow filter to advanced filter
-	 * @return array
+	 * @return array{1: array{columns: list<array<string, mixed>>|null}, 2: array{columns: list<array<string, mixed>>|null}}
 	 */
 	function transformToAdvancedFilterCondition() {
+		/** @var array<int, array{fieldname: string, operation: string, value: string, valuetype: string, joincondition: string, groupid: string, groupjoin?: string}>|null $conditions ワークフローの条件（com_vtiger_workflows.test を JSON デコードしたもの） */
 		$conditions = $this->get('conditions');
 		$transformedConditions = array();
 
@@ -326,9 +352,10 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function returns valuetype of the field filter
 	 * @param string $fieldname
-	 * @return string
+	 * @return mixed 条件の valuetype。見つからないときは false
 	 */
 	function getFieldFilterValueType($fieldname) {
+		/** @var array<int, array{fieldname: string, operation: string, value: string, valuetype: string, joincondition: string, groupid: string, groupjoin?: string}>|null $conditions */
 		$conditions = $this->get('conditions');
 		if(!empty($conditions) && is_array($conditions)) {
 			foreach($conditions as $filter) {
@@ -345,6 +372,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return void
 	 */
 	function transformAdvanceFilterToWorkFlowFilter() {
+		/** @var array<int|string, array{columns?: list<array{columnname: string, comparator: string, value: string, valuetype: string, column_condition: string, groupid: string}>, condition?: string}>|null $conditions 詳細検索の条件（グループ番号 => 条件） */
 		$conditions = $this->get('conditions');
 		$wfCondition = array();
 
@@ -369,7 +397,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function returns all the related modules for workflows create entity task
-	 * @return string
+	 * @return array<string, Vtiger_Module_Model|false> モジュール名 => モジュール
 	 */
 	public function getDependentModules() {
 		$modulesList = Settings_LayoutEditor_Module_Model::getEntityModulesList();
@@ -395,7 +423,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to get reference field name
 	 * @param string $relatedModule
-	 * @return string fieldname
+	 * @return string|false fieldname。見つからないときは false
 	 */
 	public function getReferenceFieldName($relatedModule) {
 		if ($relatedModule) {
@@ -426,8 +454,8 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * function to delete the update workflow related to a field
-	 * @param mixed $moduleName
-	 * @param mixed $fieldName
+	 * @param string $moduleName
+	 * @param string $fieldName
 	 * @return void
 	 */
 	public static function deleteUpadateFieldWorkflow($moduleName, $fieldName) {
@@ -438,6 +466,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 				$taskTypeModel = $taskModel->getTaskType();
 				if($taskTypeModel->get('tasktypename') == 'VTUpdateFieldsTask') {
 					$taskObject = $taskModel->getTaskObject();
+					/** @var array<int, array{fieldname: string, value: string, valuetype: string}> $fieldMapping */
 					$fieldMapping = Zend_Json::decode($taskObject->field_value_mapping);
 					foreach ($fieldMapping as $key=>$field) {
 						if($field['fieldname'] == $fieldName || strpos($field['value'],$fieldName) !== false) {
@@ -454,9 +483,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the update field task ids from modulename and fieldname
-	 * @param mixed $moduleName
-	 * @param mixed $fieldName
-	 * @return mixed $ids
+	 * @param string $moduleName
+	 * @param string $fieldName
+	 * @return list<string>|false $ids
 	 */
 	public static function getUpdateFieldTaskIdsForModule($moduleName, $fieldName) {
 		$ids = array();
@@ -479,6 +508,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * @param int|string $record
+	 * @param int|string $status
 	 * @return void
 	 */
 	public static function updateWorkflowStatus($record, $status){
@@ -494,6 +524,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		$test = $this->get('raw_test');
 		$moduleName = $this->get('raw_module_name');
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
+		/** @var list<array{fieldname: string, operation: string, value: string, valuetype: string, joincondition: string, groupid: string, groupjoin?: string}>|null $wfCond */
 		$wfCond = json_decode($test,true);
 		$conditionList = array();
 		if(is_array($wfCond)) {
@@ -581,6 +612,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return $conditionList;
 	}
 
+	/**
+	 * @return array<string, int> タスクの種類名 => 件数
+	 */
 	function getActionsDisplayValue() {
 		$actions = array();
 		$tasks = Settings_Workflows_TaskRecord_Model::getAllForWorkflow($this, true);

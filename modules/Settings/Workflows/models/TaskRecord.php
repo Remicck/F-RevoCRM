@@ -17,17 +17,27 @@ require_once 'modules/com_vtiger_workflow/VTTaskManager.inc';
 class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var VTTaskManager */
 	public $task_manager;
+	/** @var VTTask */
 	public $task_object;
+	/** @var Settings_Workflows_TaskType_Model|null */
 	public $task_type;
+	/** @var Settings_Workflows_Record_Model */
 	public $workflow;
 
 	const TASK_STATUS_ACTIVE = 1;
 
+	/**
+	 * @return mixed
+	 */
 	public function getId() {
 		return $this->get('task_id');
 	}
 
+	/**
+	 * @return mixed
+	 */
 	public function getName() {
 		return $this->get('summary');
 	}
@@ -39,11 +49,15 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 		return $this->get('status') == self::TASK_STATUS_ACTIVE;
 	}
 
+	/**
+	 * @return VTTask
+	 */
 	public function getTaskObject() {
 		return $this->task_object;
 	}
 
 	/**
+	 * @param VTTask $task
 	 * @return $this
 	 */
 	public function setTaskObject($task) {
@@ -51,6 +65,9 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 		return $this;
 	}
 
+	/**
+	 * @return VTTaskManager
+	 */
 	public function getTaskManager() {
 		return $this->task_manager;
 	}
@@ -91,11 +108,15 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 		return 'index.php?module=Workflows&parent=Settings&action=TaskAjax&mode=ChangeStatus&task_id='.$this->getId();
 	}
 
+	/**
+	 * @return Settings_Workflows_Record_Model
+	 */
 	public function getWorkflow() {
 		return $this->workflow;
 	}
 
 	/**
+	 * @param Settings_Workflows_Record_Model $workflowModel
 	 * @return $this
 	 */
 	public function setWorkflowFromInstance($workflowModel) {
@@ -103,6 +124,9 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 		return $this;
 	}
 
+	/**
+	 * @return Settings_Workflows_TaskType_Model
+	 */
 	public function getTaskType() {
 		if(!$this->task_type) {
 			$taskObject = $this->getTaskObject();
@@ -112,6 +136,11 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 		return $this->task_type;
 	}
 
+	/**
+	 * @param Settings_Workflows_Record_Model $workflowModel
+	 * @param bool $active true のとき有効なタスクだけを返す
+	 * @return array<int|string, Settings_Workflows_TaskRecord_Model> タスク ID => タスク
+	 */
 	public static function getAllForWorkflow($workflowModel, $active=false) {
 		$db = PearDatabase::getInstance();
 
@@ -126,6 +155,9 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 		return $taskModels;
 	}
 
+	/**
+	 * @return Settings_Workflows_TaskRecord_Model 引数（func_get_args）にタスク ID と、任意でワークフローを渡す
+	 */
 	public static function getInstance() {
                 list($taskId, $workflowModel) = func_get_args();
 		$db = PearDatabase::getInstance();
@@ -138,7 +170,9 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param Settings_Vtiger_Module_Model|Settings_Workflows_Record_Model $workflowModel
+	 * @param Settings_Workflows_Record_Model $workflowModel
+	 * @param string $taskName タスクの種類名（tasktypename）
+	 * @return Settings_Workflows_TaskRecord_Model
 	 */
 	public static function getCleanInstance($workflowModel, $taskName) {
 		$db = PearDatabase::getInstance();
@@ -148,7 +182,10 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param VTTask $task
+	 * @param Settings_Workflows_Record_Model $workflowModel
 	 * @param VTTaskManager $tm
+	 * @return Settings_Workflows_TaskRecord_Model
 	 */
 	public static function getInstanceFromTaskObject($task, $workflowModel, $tm) {
 		$taskId = $task->id;

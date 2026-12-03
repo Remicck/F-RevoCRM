@@ -16,12 +16,13 @@ class Settings_Workflows_ListView_Model extends Settings_Vtiger_ListView_Model {
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array<int|string, Settings_Workflows_Record_Model> - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel) {
 		$listview_max_textlength = vglobal('listview_max_textlength');
 		$db = PearDatabase::getInstance();
 
+		/** @var Settings_Workflows_Module_Model $module */
 		$module = $this->getModule();
 		$moduleName = $module->getName();
 		$parentModuleName = $module->getParentName();
@@ -78,6 +79,7 @@ class Settings_Workflows_ListView_Model extends Settings_Vtiger_ListView_Model {
 		$listViewRecordModels = array();
 		for($i=0; $i<$noOfRecords; ++$i) {
 			$row = $db->query_result_rowdata($listResult, $i);
+			/** @var Settings_Workflows_Record_Model $record */
 			$record = new $recordModelClass();
 			$module_name = $row['module_name'];
 			$row['raw_module_name'] = $module_name;
@@ -133,9 +135,13 @@ class Settings_Workflows_ListView_Model extends Settings_Vtiger_ListView_Model {
 	 * @return - number of records
 	 */
 
+	/**
+	 * @return int|string number of records
+	 */
 	public function getListViewCount() {
 		$db = PearDatabase::getInstance();
 
+		/** @var Settings_Workflows_Module_Model $module */
 		$module = $this->getModule();
         $params = array();
 		$listQuery = 'SELECT count(*) AS count FROM ' . $module->baseTable . ' 
@@ -144,7 +150,7 @@ class Settings_Workflows_ListView_Model extends Settings_Vtiger_ListView_Model {
 
 		$sourceModule = $this->get('sourceModule');
 		if($sourceModule) {
-			$listQuery .= " WHERE module_name = '$sourceModule'";
+			$listQuery .= " WHERE module_name = ?";
             array_push($params, $sourceModule);
 		}
 		$search_value = $this->get('search_value');

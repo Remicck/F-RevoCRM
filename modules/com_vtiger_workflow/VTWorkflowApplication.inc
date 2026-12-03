@@ -9,10 +9,15 @@
  ************************************************************************************/
 class VTWorkflowApplication{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string */
 	public $action;
+	/** @var string */
 	public $label;
+	/** @var string */
 	public $name;
+	/** @var mixed 未使用（どこからも設定されない） */
 	public $request;
+	/** @var string */
 	public $returnUrl;
 
 	/**
@@ -20,13 +25,15 @@ class VTWorkflowApplication{
 	 */
 	function __construct($action){
 		global $_REQUEST;
-		$this->request;
 		$this->name = "com_vtiger_workflow";
 		$this->label = "Workflow";
 		$this->action = $action;
 		$this->returnUrl = $_SERVER["REQUEST_URI"];
 	}
 	
+	/**
+	 * @return string
+	 */
 	function currentUrl(){
 		// $req = $this->request;
 		// $url = "index.php?module={$this->name}&action={$this->action}";
@@ -42,6 +49,9 @@ class VTWorkflowApplication{
 		return $_SERVER["REQUEST_URI"];			
 	}
 	
+	/**
+	 * @return string
+	 */
 	function returnUrl(){
 		return $this->returnUrl;
 	}
@@ -94,6 +104,7 @@ class VTWorkflowApplication{
 	}
 
 	/**
+	 * @param string $returnUrl
 	 * @return void
 	 */
 	function setReturnUrl($returnUrl){

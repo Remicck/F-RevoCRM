@@ -14,13 +14,18 @@ require_once('modules/ModTracker/ModTrackerHandler.php');
 class VTUpdateFieldsTask extends VTTask {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int|string */
 	public $id;
+	/** @var int|string|null */
 	public $workflowId;
 
+	/** @var bool */
 	public $executeImmediately = true;
 	//array which contains the focus instances of reference fields 
+	/** @var array<string, array<int|string, CRMEntity>> 関連項目名 => レコード ID => インスタンス */
 	private $referenceFieldFocusList = array();
 
+	/** @var list<string> */
 	public static $executedTasks = array();
 
 	/**
@@ -31,6 +36,9 @@ class VTUpdateFieldsTask extends VTTask {
 	}
 
 	/**
+	 * @param VTWorkflowEntity $entity
+	 * @param bool $allowDeleted
+	 * @param array<int|string, array<int|string, array<string, list<string>>>>|false $aggregateArray 実行済みの集計関数（タスク ID => 項目の位置 => 式 => 関連レコード ID の配列）
 	 * @return void
 	 */
 	public function doTask($entity, $allowDeleted = false, &$aggregateArray = false) {
@@ -61,6 +69,7 @@ class VTUpdateFieldsTask extends VTTask {
 
 		$fieldValueMapping = array();
 		if (!empty($this->field_value_mapping)) {
+			/** @var array<int, array{fieldname: string, value: string, valuetype: string}> $fieldValueMapping */
 			$fieldValueMapping = Zend_Json::decode($this->field_value_mapping);
 		}
 
@@ -123,10 +132,10 @@ class VTUpdateFieldsTask extends VTTask {
 					$isChildModule = empty($matches[4]) ? false: true; // 子モジュールかどうか
 					if($isChildModule){
 						//子モジュールのIDを取得する
-						$referenceField;//子モジュールの親モジュールに対する関連項目
-						$referencedModule;//子モジュールの英語名
-						$recordId;//親モジュールのID
-						$referenceRecordIds = $this->getChildReferenceRecordId($moduleName, $referenceField, $referencedModule, $recordId, $referencedFieldName);
+						// $referenceField: 子モジュールの親モジュールに対する関連項目
+						// $referencedModule: 子モジュールの英語名
+						// $recordId: 親モジュールのID
+						$referenceRecordIds = $this->getChildReferenceRecordId($moduleName, $referenceField, $referencedModule, $recordId);
 					}else{
 						$referenceRecordIds = array($focus->column_fields[$referenceField]);
 					}
@@ -175,10 +184,10 @@ class VTUpdateFieldsTask extends VTTask {
 						$isChildModule = empty($matches1[4]) ? false: true; // 子モジュールかどうか
 						if($isChildModule){
 							//子モジュールのIDを取得する
-							$referenceField;//子モジュールの親モジュールに対する関連項目
-							$referencedModule;//子モジュールの英語名
-							$recordId;//親モジュールのID
-							$referenceRecordIds = $this->getChildReferenceRecordId($moduleName, $referenceField, $referencedModule, $recordId, $referencedFieldName);
+							// $referenceField: 子モジュールの親モジュールに対する関連項目
+							// $referencedModule: 子モジュールの英語名
+							// $recordId: 親モジュールのID
+							$referenceRecordIds = $this->getChildReferenceRecordId($moduleName, $referenceField, $referencedModule, $recordId);
 						}else{
 							$referenceRecordIds = array($focus->column_fields[$referenceField]);
 						}
@@ -550,6 +559,11 @@ class VTUpdateFieldsTask extends VTTask {
 	}
 
 	//Function use to convert the field value in to current user format
+	/**
+	 * @param WebserviceField|null $fieldObj
+	 * @param mixed $fieldValue
+	 * @return mixed
+	 */
 	public function convertValueToUserFormat($fieldObj, $fieldValue) {
 		global $current_user;
 		if(!empty ($fieldObj)) {
@@ -577,6 +591,7 @@ class VTUpdateFieldsTask extends VTTask {
 	 * Function to calculate Product Unit Price.
 	 * Product Unit Price value converted with based product currency
 	 * @param mixed $fieldValue
+	 * @return mixed
 	 */
 	public function calculateProductUnitPrice($fieldValue) {
 		$currency_details = getAllCurrencies('all');
@@ -595,6 +610,8 @@ class VTUpdateFieldsTask extends VTTask {
 	/**
 	 * @param string $referencedModule
 	 * @param string $referenceField
+	 * @param int|string $referenceRecordId
+	 * @return CRMEntity
 	 */
 	public function getReferenceFieldFocus($referencedModule,$referenceField,$referenceRecordId){
 		global $current_user;
@@ -625,6 +642,8 @@ class VTUpdateFieldsTask extends VTTask {
 	 * @param string $referenceField
 	 * @param string $related_module
 	 * @param string $moduleName
+	 * @param int|string $parentRecordId
+	 * @return list<string>
 	 */
 	public function getChildReferenceRecordId($moduleName, $referenceField, $related_module, $parentRecordId){
 		global $currentModule, $adb;

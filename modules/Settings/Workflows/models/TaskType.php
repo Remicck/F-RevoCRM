@@ -15,18 +15,30 @@ require_once 'modules/com_vtiger_workflow/VTTaskManager.inc';
 
 class Settings_Workflows_TaskType_Model extends Vtiger_Base_Model {
 
+	/**
+	 * @return mixed
+	 */
 	public function getId() {
 		return $this->get('id');
 	}
 
+	/**
+	 * @return mixed タスクの種類名（tasktypename）
+	 */
 	public function getName() {
 		return $this->get('tasktypename');
 	}
 	
+	/**
+	 * @return mixed
+	 */
 	public function getLabel() {
 		return $this->get('label');
 	}
 
+	/**
+	 * @return mixed
+	 */
 	public function getTemplatePath() {
 		return $this->get('templatepath');
 	}
@@ -71,6 +83,7 @@ class Settings_Workflows_TaskType_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param string $taskType タスクの種類名（tasktypename）
 	 * @return Settings_Workflows_TaskType_Model
 	 */
 	public static function getInstance($taskType) {
@@ -79,12 +92,16 @@ class Settings_Workflows_TaskType_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param VTTaskType $taskTypeObject
 	 * @return Settings_Workflows_TaskType_Model
 	 */
 	public static function getInstanceFromTaskTypeObject($taskTypeObject) {
 		return new self($taskTypeObject->data);
 	}
 
+	/**
+	 * @return Vtiger_Module_Model|false|null ToDo・活動の作成タスク以外は null
+	 */
 	public function getTaskBaseModule() {
 		$taskTypeName = $this->get('tasktypename');
 		switch($taskTypeName) {

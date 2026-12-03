@@ -9,15 +9,21 @@
  ************************************************************************************/
 	class VTConditionalExpression{
 		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		/** @var array<string, mixed> 式の変数（sym）の値 */
 		public $env;
+		/** @var array{0: string, 1: mixed, 2: mixed} 演算子・左辺・右辺（子は同じ形の配列、葉は [種類, 値] のトークン） */
 		public $expTree;
 
+		/**
+		 * @param string $expression
+		 */
 		public function __construct($expression){
 			$parser = new VTConditionalParser($expression);
 			$this->expTree = $parser->parse();
 		}
 
 		/**
+		 * @param array<string, mixed> $data
 		 * @return bool|null
 		 */
 		public function evaluate($data){
@@ -26,6 +32,7 @@
 		}
 		
 		/**
+		 * @param array<int, mixed> $tree
 		 * @return bool|null
 		 */
 		private function evalGate($tree){
@@ -36,12 +43,14 @@
 					case "or":
 						return $this->evalGate($tree[1]) or $this->evalGate($tree[2]);
 				}
+				return null;
 			}else{
 				return $this->evalCondition($tree);
 			}
 		}
 		
 		/**
+		 * @param array<int, mixed> $tree
 		 * @return bool|null
 		 */
 		private function evalCondition($tree){
@@ -49,8 +58,13 @@
 				case "=":
 					return (int)$this->getVal($tree[1]) == (int)$this->getVal($tree[2]);
 			}
+			return null;
 		}
 		
+		/**
+		 * @param array{string, string} $node [種類（sym・num）, 値]
+		 * @return mixed
+		 */
 		private function getVal($node){
 			list($valueType, $value) = $node;
 			switch($valueType){
@@ -72,16 +86,22 @@ class VTConditionalParser{
 	
 		
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int */
 	public $pos;
+	/** @var list<array{string, string}> [種類（op・num・sym）, 値] */
 	public $tokens;
 
+	/**
+	 * @param string $expr
+	 */
 	public function __construct($expr){
 		$this->tokens = $this->getTokens($expr);
 		$this->pos = 0;
 	}
 	
 	/**
-	 * @return list<list<string>>
+	 * @param string $expression
+	 * @return list<array{string, string}>
 	 */
 	private function getTokens($expression){
 		preg_match_all('/and|or|\\d+|=|\\w+|\\(|\\)/',$expression, $matches, PREG_SET_ORDER);
@@ -101,6 +121,9 @@ class VTConditionalParser{
 	}
 	
 	
+	/**
+	 * @return array{0: string, 1: mixed, 2: mixed} 演算子・左辺・右辺（子は同じ形の配列、葉は [種類, 値] のトークン）
+	 */
 	public function parse(){
 		$op =  array(
 			"and"=>array("op", "and"),
@@ -126,6 +149,9 @@ class VTConditionalParser{
 		}
 	}
 	
+	/**
+	 * @return array{string, array{string, string}, array{string, string}}
+	 */
 	private function cond(){
 		$left = $this->nextToken();
 		$operator = $this->nextToken();
@@ -133,10 +159,16 @@ class VTConditionalParser{
 		return array($operator[1], $left, $right);
 	}
 	
+	/**
+	 * @return array{string, string}
+	 */
 	private function peek(){
 		return $this->tokens[$this->pos];
 	}
 	
+	/**
+	 * @return array{string, string}
+	 */
 	private function nextToken(){
 		$this->pos+=1;
 		return $this->tokens[$this->pos - 1];

@@ -23,19 +23,31 @@ require_once("modules/Users/Users.php");
 
 class VTCreateTodoTask extends VTTask{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $assigned_user_id;
+	/** @var string|null */
 	public $datefield;
+	/** @var string|null */
 	public $days;
+	/** @var string|null */
 	public $description;
+	/** @var string|null */
 	public $direction;
+	/** @var Users|null 実行中に一時的に退避する $current_user */
 	public $originalUser;
+	/** @var string|null */
 	public $priority;
+	/** @var string|null */
 	public $sendNotification;
+	/** @var string|null */
 	public $status;
+	/** @var string|null */
 	public $time;
+	/** @var string|null */
 	public $todo;
 	public $workflowId;
 
+	/** @var bool */
 	public $executeImmediately = true;
 
 	/**
@@ -55,7 +67,7 @@ class VTCreateTodoTask extends VTTask{
 	}
 
 	/**
-	 * @param VTEntityData $entityData
+	 * @param VTWorkflowEntity $entityData
 	 * @return void
 	 */
 	public function doTask($entityData){
@@ -225,6 +237,7 @@ class VTCreateTodoTask extends VTTask{
 	}
 
 	/**
+	 * @param string $timeStr 12 時間制の時刻（例: 9:30am）
 	 * @return string
 	 */
 	static function conv12to24hour($timeStr){

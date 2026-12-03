@@ -8,6 +8,10 @@
  * All Rights Reserved.
  ******************************************************************************/
 interface VTExpressionEnv{
+	/**
+	 * @param string $var
+	 * @return mixed
+	 */
 	function get($var);
 }
 
@@ -173,7 +177,7 @@ function __vt_time_diff($arr) {
 		}
 	}
 	date_default_timezone_set($storedTimeZone);
-	return (strtotime($time_operand1) - strtotime($time_operand2));
+	return ((int) strtotime((string) $time_operand1) - (int) strtotime((string) $time_operand2));
 }
 /**
  * Calculate the time difference (input times) or (current time and input time) and
@@ -298,7 +302,7 @@ function __vt_add_time($arr) {
 		$minutes = $arr[0];
 	}
 	$endTime = strtotime("+$minutes minutes", strtotime($baseTime));
-	return date('H:i:s',$endTime);
+	return date('H:i:s',(int) $endTime);
 }
 
 /**
@@ -313,7 +317,7 @@ function __vt_sub_time($arr) {
 		$minutes = $arr[0];
 	}
 	$endTime = strtotime("-$minutes minutes", strtotime($baseTime));
-	return date('H:i:s',$endTime);
+	return date('H:i:s',(int) $endTime);
 }
 
 /**
@@ -330,13 +334,22 @@ function __vt_power($elements) {
 /** END * */
 class VTFieldExpressionEvaluater{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var VTWorkflowEntity|null 式の項目を読み出すレコード */
 	public $env;
+	/** @var VTExpressionTreeNode|VTExpressionSymbol|string|int|float */
 	public $expr;
+	/** @var WebserviceField|null 値を書き込む先の項目 */
 	public $fieldInstance;
+	/** @var array<string, callable(array<int, mixed>): mixed> */
 	public $functions;
+	/** @var array<string, callable(array<int, mixed>): mixed> */
 	public $operations;
+	/** @var array<string, callable(array<int, mixed>): mixed> */
 	public $operators;
 
+	/**
+	 * @param VTExpressionTreeNode|VTExpressionSymbol|string|int|float $expr
+	 */
 	function __construct($expr){
 
 		$this->operators = array(
@@ -368,11 +381,19 @@ class VTFieldExpressionEvaluater{
 
 	}
 
+	/**
+	 * @param VTWorkflowEntity|null $env
+	 * @return mixed
+	 */
 	function evaluate($env){
 		$this->env = $env;
 		return $this->exec($this->expr);
 	}
 
+	/**
+	 * @param mixed $expr
+	 * @return mixed
+	 */
 	function exec($expr){
 		if($expr instanceof VTExpressionSymbol){
 			return $this->env($expr);
@@ -398,6 +419,7 @@ class VTFieldExpressionEvaluater{
 
 	/**
 	 * @param VTExpressionSymbol $sym
+	 * @return mixed
 	 */
 	function env($sym){
 		if($this->env) {

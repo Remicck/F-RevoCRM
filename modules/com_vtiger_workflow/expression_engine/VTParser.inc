@@ -9,17 +9,27 @@
  ******************************************************************************/
 class VTExpressionTreeNode{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var non-empty-list<VTExpressionTreeNode|VTExpressionSymbol|string|int|float> 先頭が演算子・関数名、残りが引数 */
 	public $arr;
 
+	/**
+	 * @param non-empty-list<VTExpressionTreeNode|VTExpressionSymbol|string|int|float> $arr
+	 */
 	function __construct($arr){
 		$this->arr = $arr;
 	}
 
+	/**
+	 * @return list<VTExpressionTreeNode|VTExpressionSymbol|string|int|float>
+	 */
 	function getParams(){
 		$arr = $this->arr;
 		return array_slice($arr, 1, sizeof($arr)-1);
 	}
 
+	/**
+	 * @return VTExpressionSymbol 演算子・関数名
+	 */
 	function getName(){
 		return $this->arr[0];
 	}
@@ -28,6 +38,7 @@ class VTExpressionTreeNode{
 
 class VTExpressionSymbol{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string */
 	public $value;
 
 	/**
@@ -44,7 +55,9 @@ class VTExpressionSymbol{
 
 class VTExpressionParser{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var list<VTExpressionToken> 先読みしたトークン */
 	public $tokenQueue;
+	/** @var VTExpressionSpaceFilter */
 	public $tokens;
 
 	/**
@@ -55,6 +68,9 @@ class VTExpressionParser{
 		$this->tokenQueue = array();
 	}
 
+	/**
+	 * @return VTExpressionToken
+	 */
 	function nextToken(){
 		if(sizeof($this->tokenQueue)==0){
 			return $this->tokens->nextToken();
@@ -65,6 +81,7 @@ class VTExpressionParser{
 
 	/**
 	 * @param int $n
+	 * @return VTExpressionToken
 	 */
 	function la($n = 1){
 		for($i=sizeof($this->tokenQueue); $i<$n; $i++){
@@ -76,6 +93,7 @@ class VTExpressionParser{
 
 	/**
 	 * @param string $label
+	 * @param VTExpressionSymbol $value
 	 * @return void
 	 */
 	function consume($label, $value){
@@ -97,7 +115,7 @@ class VTExpressionParser{
 	/**
 	 * @param string $label
 	 * @param VTExpressionSymbol $value
-	 * @param string $token
+	 * @param VTExpressionToken $token
 	 * @return bool
 	 */
 	function check($token, $label, $value){
@@ -106,13 +124,16 @@ class VTExpressionParser{
 
 	/**
 	 * @param string $sym
-	 * @param string $token
+	 * @param VTExpressionToken $token
 	 * @return bool
 	 */
 	function checkSymbol($token, $sym){
 		return $this->check($token, 'SYMBOL', new VTExpressionSymbol($sym));
 	}
 
+	/**
+	 * @return VTExpressionTreeNode|VTExpressionSymbol|string|int|float
+	 */
 	function atom(){
 		$token = $this->nextToken();
 		switch($token->label){
@@ -154,6 +175,9 @@ class VTExpressionParser{
 		return new VTExpressionTreeNode(array(new VTExpressionSymbol('if'), $cond, $ifTrue, $ifFalse));
 	}
 
+	/**
+	 * @return VTExpressionTreeNode|VTExpressionSymbol|string|int|float
+	 */
 	function expression(){
 		$la1 = $this->la(1);
 		$la2 = $this->la(2);
@@ -173,7 +197,7 @@ class VTExpressionParser{
 					throw new Exception("Was expecting a closing bracket");
 				}
 			}else{
-				$this->consume('CLOSE_BRACKET', new Symbol(')'));
+				$this->consume('CLOSE_BRACKET', new VTExpressionSymbol(')'));
 			}
 			return new VTExpressionTreeNode($arr);
 		}else{
@@ -181,6 +205,7 @@ class VTExpressionParser{
 		}
 	}
 
+	/** @var list<list<string>> 優先順位の低い順ではなく、添字の大きいほうが先に結合を試す演算子の組 */
 	var $precedence = array(
 		array('*', '/'),
 		array('+', '-'),
@@ -188,10 +213,17 @@ class VTExpressionParser{
 		array('==', '>=', '<=', '>', '<')		
 	);
 
+	/**
+	 * @return VTExpressionTreeNode|VTExpressionSymbol|string|int|float
+	 */
 	function binOp(){
 		return $this->binOpPrec(sizeof($this->precedence)-1);
 	}
 
+	/**
+	 * @param int $prec
+	 * @return VTExpressionTreeNode|VTExpressionSymbol|string|int|float
+	 */
 	private function binOpPrec($prec){
 		if($prec>=0){
 			$lhs = $this->binOpPrec($prec-1);
@@ -208,6 +240,9 @@ class VTExpressionParser{
 		}
 	}
 
+	/**
+	 * @return VTExpressionTreeNode|VTExpressionSymbol|string|int|float
+	 */
 	function unaryOp(){
 		$la = $this->la();
 		if($la->label=="OPERATOR" && in_array($la->value->value, array('+', '-'))){

@@ -16,6 +16,7 @@ require_once 'modules/com_vtiger_workflow/expression_engine/VTExpressionsManager
 
 /**
  * @param PearDatabase $adb
+ * @param array<string, string> $request
  * @return void
  */
 function vtJsonFields($adb, $request) {
@@ -37,6 +38,7 @@ function vtJsonFunctions($adb) {
 
 /**
  * @param PearDatabase $adb
+ * @param array<string, string> $request
  * @return void
  */
 function vtJsonDependentModules($adb, $request) {

@@ -15,6 +15,7 @@
 	class VTTaskQueue{
 		
         // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+        /** @var PearDatabase */
         public $adb;
 
         /**
@@ -31,6 +32,8 @@
 		 * @param int|string $entityId The id of the crm entity the task is assiciated with.
 		 * @param float|int $when The time after which the task should be executed. This is 
 		 *        an optional value with a default value of 0.
+		 * @param array<string, mixed>|string|false|null $taskContents
+		 * @param array<string, mixed>|false $relatedInfo
 		 * @return bool
 		 */
 		public function queueTask($taskId, $entityId, $when=0, $taskContents = false, $relatedInfo = array()){
@@ -50,6 +53,7 @@
 		 * is less than the current time when the method was called.
 		 *
 		 * Returns: A list of pairs of the form array(taskId, entityId)
+		 * @return list<array{string, string, string|null, string|null}> [タスク ID, Webservice ID, 内容の JSON, 関連情報の JSON]
 		 */
 		public function getReadyTasks(){
 			$adb = $this->adb;
@@ -58,8 +62,9 @@
 			$it =  new SqlResultIterator($adb, $result);
 			$arr = array();
 			foreach($it as $row){
-				if($this->checkEntityExists($row->entity_id)) {
-					$arr[]=array($row->task_id, $row->entity_id, $row->task_contents,$row->relatedinfo);
+				/** @var SqlResultIteratorRow $row */
+				if($this->checkEntityExists($row->get('entity_id'))) {
+					$arr[]=array($row->get('task_id'), $row->get('entity_id'), $row->get('task_contents'),$row->get('relatedinfo'));
 				}
 			}
 			$adb->pquery("delete from com_vtiger_workflowtask_queue where do_after<?", array($time));
@@ -67,7 +72,7 @@
 		}
 
 	/**
-	 * @param int|string $id
+	 * @param string $id Webservice ID
 	 * @return bool
 	 */
 	public function checkEntityExists($id) {

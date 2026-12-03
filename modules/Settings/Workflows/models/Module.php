@@ -14,14 +14,20 @@ require_once 'modules/com_vtiger_workflow/expression_engine/VTExpressionsManager
 class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, Vtiger_Base_Model>|null 一覧の列（getListFields() で作る） */
 	public $listFieldModels;
 
+	/** @var string */
 	var $baseTable = 'com_vtiger_workflows';
+	/** @var string */
 	var $baseIndex = 'workflow_id';
 //	var $listFields = array('summary' => 'Summary', 'module_name' => 'Module', 'execution_condition' => 'Execution Condition');
+	/** @var array<string, string> 列名 => ラベル */
 	var $listFields = array('module_name' => 'Module', 'workflowname' => 'Workflow Name', 'summary'=>'Description', 'execution_condition' => 'Trigger',  'test' => 'Conditions');
+	/** @var string */
 	var $name = 'Workflows';
 
+	/** @var array<string, string> ラベル => 差し込みタグ */
 	static $metaVariables = array(
 		'Current Date' => '(general : (__VtigerMeta__) date) ($_DATE_FORMAT_)',
 		'Current Time' => '(general : (__VtigerMeta__) time)',
@@ -36,6 +42,7 @@ class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 		'LBL_HELPDESK_SUPPORT_EMAILID' => '(general : (__VtigerMeta__) supportEmailid)',
 	);
 
+	/** @var array<int, string> 実行条件の値 => ラベル */
 	static $triggerTypes = array(
 		1 => 'ON_FIRST_SAVE',
 		2 => 'ONCE',
@@ -68,6 +75,9 @@ class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 		return 'index.php?module=Workflows&parent=Settings&view=Edit';
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_Module_Model> タブ ID => モジュール
+	 */
 	public static function getSupportedModules() {
 		$moduleModels = Vtiger_Module_Model::getAll(array(0,2));
 		$supportedModuleModels = array();
@@ -79,6 +89,9 @@ class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 		return $supportedModuleModels;
 	}
 
+	/**
+	 * @return array<int, string>
+	 */
 	public static function getTriggerTypes() {
 		return self::$triggerTypes;
 	}
@@ -93,10 +106,16 @@ class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 		return $mem->expressionFunctions();
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	public static function getMetaVariables() {
 		return self::$metaVariables;
 	}
 
+	/**
+	 * @return array<string, Vtiger_Base_Model>
+	 */
 	public function getListFields() {
 		if(!$this->listFieldModels) {
 			$fields = $this->listFields;
@@ -148,10 +167,16 @@ class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 
 	}
 
+	/**
+	 * @return array{}
+	 */
 	public function getFields() {
 	   return array();
 	}
 
+	/**
+	 * @return array{}
+	 */
 	public function getModuleBasicLinks(){
 	   return array();
 	}

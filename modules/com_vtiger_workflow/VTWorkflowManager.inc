@@ -15,14 +15,21 @@ require_once 'includes/runtime/Cache.php';
 class VTWorkflowManager{
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var PearDatabase */
 	public $adb;
 
+	/** @var int */
 	static $ON_FIRST_SAVE = 1;
+	/** @var int */
 	static $ONCE = 2;
+	/** @var int */
 	static $ON_EVERY_SAVE = 3;
+	/** @var int */
 	static $ON_MODIFY = 4;
 	// Reserving 5 & 6 for ON_DELETE and ON_SCHEDULED types.
+	/** @var int */
 	static $ON_SCHEDULE=6;
+	/** @var int */
 	static $MANUAL = 7;
 
 	/**
@@ -33,6 +40,7 @@ class VTWorkflowManager{
 	}
 
 	/**
+	 * @param Workflow $workflow
 	 * @return void
 	 */
 	function save($workflow){
@@ -77,11 +85,11 @@ class VTWorkflowManager{
 
 		$result=$adb->getColumnNames("com_vtiger_workflows");
 		if(in_array("defaultworkflow",$result)){
-			$result = $adb->query("select workflow_id, module_name, summary, test, execution_condition,defaultworkflow, type, filtersavedinnew
+			$result = $adb->pquery("select workflow_id, module_name, summary, test, execution_condition,defaultworkflow, type, filtersavedinnew
 								from com_vtiger_workflows where status=?",array(1));
 		}else{
 
-			$result = $adb->query("select workflow_id, module_name, summary, test, execution_condition, type, filtersavedinnew
+			$result = $adb->pquery("select workflow_id, module_name, summary, test, execution_condition, type, filtersavedinnew
 								from com_vtiger_workflows where status=?",array(1));
 		}
 		return $this->getWorkflowsForResult($result);
@@ -90,8 +98,8 @@ class VTWorkflowManager{
 
 	/**
 	 * Function returns scheduled workflows
-	 * @param DateTime $referenceTime
-	 * @return Workflow
+	 * @param string $referenceTime
+	 * @return array<int, Workflow>
 	 */
 	function getScheduledWorkflows($referenceTime='') {
 		$adb=$this->adb;
@@ -153,6 +161,7 @@ class VTWorkflowManager{
 	}
 
 	/**
+	 * @param ADORecordSet|false $result
 	 * @return array<int, Workflow>
 	 */
 	protected function getWorkflowsForResult($result){
@@ -162,10 +171,9 @@ class VTWorkflowManager{
 		$workflows=array();
 		$i=0;
 		foreach($it as $row){
-			$workflow = $this->getWorkflowInstance($row->type);
+			/** @var SqlResultIteratorRow $row */
+			$workflow = $this->getWorkflowInstance($row->get('type'));
 			$workflow->setup($row->data);
-
-			if(!is_a($workflow, 'Workflow')) continue;
 
 			$workflows[$i++]=$workflow;
 		}
@@ -173,7 +181,8 @@ class VTWorkflowManager{
 	}
 
 	/**
-	 * @return object
+	 * @param string $type
+	 * @return Workflow
 	 */
 	protected function getWorkflowInstance($type='basic') {
 		$configReader = new ConfigReader('modules/com_vtiger_workflow/config.inc', 'workflowConfig');
@@ -182,6 +191,7 @@ class VTWorkflowManager{
 		$workflowClass = $workflowTypeConfig['class'];
 
 		require_once $workflowClassPath;
+		/** @var Workflow $workflow config.inc の class は Workflow のみ */
 		$workflow = new $workflowClass();
 		return $workflow;
 	}
@@ -193,7 +203,7 @@ class VTWorkflowManager{
 	 *
 	 * @param mixed $id The id of the workflow
 	 * Returns: A workflow object.
-	 * @return object|null
+	 * @return Workflow|null
 	 */
 	function retrieve($id){
 		$adb=$this->adb;
@@ -223,7 +233,7 @@ class VTWorkflowManager{
 
 	/**
 	 * @param string $moduleName
-	 * @return object
+	 * @return Workflow
 	 */
 	function newWorkflow($moduleName){
 		$workflow = $this->getWorkflowInstance();
@@ -238,7 +248,7 @@ class VTWorkflowManager{
 	/**
 	 * Export a workflow as a json encoded string
 	 *
-	 * @param $workflow The workflow instance to export.
+	 * @param Workflow $workflow The workflow instance to export.
 	 * @return string
 	 */
 	public function serializeWorkflow($workflow){
@@ -268,9 +278,10 @@ class VTWorkflowManager{
 	 *
 	 * @param string $str
 	 * Returns: The Workflow instance representing the imported workflow.
-	 * @return object
+	 * @return Workflow
 	 */
 	public function deserializeWorkflow($str){
+		/** @var array{moduleName: string, description: string|null, test: string|null, executionCondition: int|string|null, schtypeid: int|string|null, schtime: string|null, schdayofmonth: string|null, schdayofweek: string|null, schannualdates: string|null, tasks: list<string>} $data serializeWorkflow() が書き出した形 */
 		$data =  Zend_Json::decode($str);
 		$workflow = $this->newWorkflow($data['moduleName']);
 		$workflow->description = $data['description'];
@@ -293,6 +304,7 @@ class VTWorkflowManager{
 	}
 	/**
 	 * Update the Next trigger timestamp for a workflow
+	 * @param Workflow $workflow
 	 * @return void
 	 */
 	public function updateNexTriggerTime($workflow) {
@@ -303,7 +315,7 @@ class VTWorkflowManager{
 	/**
 	 * Function to get workflows modules those are supporting comments
 	 * @param string $moduleName
-	 * @return array list of Workflow models
+	 * @return array<int, Workflow> list of Workflow models
 	 */
 	public function getWorkflowsForModuleSupportingComments($moduleName) {
 		$adb = $this->adb;
@@ -325,6 +337,7 @@ class VTWorkflowManager{
 
 		$commentSupportedWorkflowModels = array();
 		foreach ($workflowModels as $workflowId => $workflowModel) {
+			/** @var array<int, array<string, mixed>>|null $conditions */
 			$conditions = Zend_Json::decode($workflowModel->test);
 			if (is_array($conditions)) {
 				foreach ($conditions as $key => $conditionInfo) {
@@ -343,6 +356,7 @@ class VTWorkflowManager{
 
 	/**
 	 * @param string $moduleName
+	 * @return array<int, Workflow>
 	 */
 	public function getInventoryWorkflowsSupportingProductQtyUpdate($moduleName) {
 		$db = $this->adb;
@@ -368,29 +382,58 @@ class VTWorkflowManager{
 
 class Workflow{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var VTJsonCondition */
 	public $conditionStrategy;
+	/** @var int|string|null */
 	public $defaultworkflow;
+	/** @var string|null */
 	public $description;
+	/** @var int|string|null */
 	public $executionCondition;
+	/** @var int|string|null */
 	public $filtersavedinnew;
+	/** @var int|string|null */
 	public $id;
+	/** @var string|null */
 	public $moduleName;
+	/** @var string|null */
 	public $nexttrigger_time;
+	/** @var string|null JSON 文字列（年次の日付の配列） */
 	public $schannualdates;
+	/** @var string|null JSON 文字列（日の配列） */
 	public $schdayofmonth;
+	/** @var string|null JSON 文字列（曜日の配列） */
 	public $schdayofweek;
+	/** @var string|null */
 	public $schtime;
+	/** @var int|string|null */
 	public $schtypeid;
+	/** @var int|string|null */
 	public $status;
+	/** @var string|null 条件の JSON 文字列 */
 	public $test;
+	/** @var string|null */
 	public $workflowname;
+	/** @var string|null 保存時に workflowname 列へ書き込む名前（Settings_Workflows_Record_Model::save() が設定する） */
+	public $name;
+	/** @var string|null */
+	public $type;
+	/** @var string|null */
+	public $schmonth;
 
+	/** @var int */
 	static $SCHEDULED_HOURLY = 1;
+	/** @var int */
 	static $SCHEDULED_DAILY = 2;
+	/** @var int */
 	static $SCHEDULED_WEEKLY = 3;
+	/** @var int */
 	static $SCHEDULED_ON_SPECIFIC_DATE = 4;
+	/** @var int */
 	static $SCHEDULED_MONTHLY_BY_DATE = 5;
+	/** @var int */
 	static $SCHEDULED_MONTHLY_BY_WEEKDAY = 6;
+	/** @var int */
 	static $SCHEDULED_ANNUALLY = 7;
 
 	function __construct(){
@@ -398,6 +441,7 @@ class Workflow{
 	}
 
 	/**
+	 * @param array<string, string|null> $row com_vtiger_workflows の 1 行
 	 * @return void
 	 */
 	function setup($row) {
@@ -421,8 +465,9 @@ class Workflow{
 	}
 
 	/**
-	 * @param bool|VTEntityCache $entityCache
-	 * @param int|string $id
+	 * @param VTEntityCache $entityCache
+	 * @param string $id Webservice ID
+	 * @return bool
 	 */
 	function evaluate($entityCache, $id){
 		if($this->test==""){
@@ -468,7 +513,8 @@ class Workflow{
 	}
 
 	/**
-	 * @param VTEntityData $entityData
+	 * @param VTWorkflowEntity $entityData
+	 * @param array<string, mixed>|false $relatedInfo
 	 * @return void
 	 */
 	function performTasks($entityData,$relatedInfo = false) {
@@ -522,13 +568,15 @@ class Workflow{
 	function executionConditionAsLabel($label=null){
 		if($label==null){
 			$arr = array('ON_FIRST_SAVE', 'ONCE', 'ON_EVERY_SAVE', 'ON_MODIFY', '', '', 'MANUAL');
-			return $arr[$this->executionCondition-1];
+			return $arr[(int) $this->executionCondition-1];
 		}else{
 			$arr = array('ON_FIRST_SAVE'=>1, 'ONCE'=>2, 'ON_EVERY_SAVE'=>3, 'ON_MODIFY'=>4, 'MANUAL'=>7);
 			$this->executionCondition = $arr[$label];
+			return null;
 		}
 	}
 	/**
+	 * @param string|null $time
 	 * @return void
 	 */
 	function setNextTriggerTime($time) {
@@ -539,26 +587,44 @@ class Workflow{
 		}
 	}
 
+	/**
+	 * @return string|null
+	 */
 	function getNextTriggerTimeValue() {
 		return $this->nexttrigger_time;
 	}
 
+	/**
+	 * @return int|string|null
+	 */
 	function getWFScheduleType(){
 		return ($this->executionCondition == 6 ? $this->schtypeid : 0);
 	}
 
+	/**
+	 * @return string|null
+	 */
 	function getWFScheduleTime(){
 		return $this->schtime;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	function getWFScheduleDay(){
 		return $this->schdayofmonth;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	function getWFScheduleWeek(){
 		return $this->schdayofweek;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	function getWFScheduleAnnualDates(){
 		return $this->schannualdates;
 	}
@@ -566,7 +632,7 @@ class Workflow{
 	/**
 	 * Function gets the next trigger for the workflows
 	 * @global <String> $default_timezone
-	 * @return mixed
+	 * @return string|null
 	 */
 	function getNextTriggerTime() {
 		global $default_timezone;
@@ -610,32 +676,34 @@ class Workflow{
 
 	/**
 	 * get next trigger time for daily
-	 * @param mixed $schTime
+	 * @param string|null $scheduledTime
 	 * Returns: time
 	 * @return string
 	 */
 	function getNextTriggerTimeForDaily($scheduledTime) {
 		$now = strtotime(date("Y-m-d H:i:s"));
-		$todayScheduledTime = strtotime(date("Y-m-d H:i:s", (int) strtotime($scheduledTime)));
+		$todayScheduledTime = strtotime(date("Y-m-d H:i:s", (int) strtotime((string) $scheduledTime)));
 		if ($now > $todayScheduledTime) {
 			$nextTime = date("Y-m-d H:i:s", (int) strtotime('+1 day ' . $scheduledTime));
 		} else {
-			$nextTime = date("Y-m-d H:i:s", $todayScheduledTime);
+			$nextTime = date("Y-m-d H:i:s", (int) $todayScheduledTime);
 		}
 		return $nextTime;
 	}
 
 	/**
 	 * get next trigger Time For weekly
-	 * @param mixed $scheduledDaysOfWeek
-	 * @param mixed $scheduledTime
-	 * @return mixed
+	 * @param string|null $scheduledDaysOfWeek 曜日（1〜7）の配列の JSON 文字列
+	 * @param string|null $scheduledTime
+	 * @return string|null
 	 */
 	function getNextTriggerTimeForWeekly($scheduledDaysOfWeek, $scheduledTime) {
+		$nextTime = null;
 		$weekDays = array('1' => 'Monday', '2' => 'Tuesday', '3' => 'Wednesday', '4' => 'Thursday', '5' => 'Friday', '6' => 'Saturday', '7' => 'Sunday');
 		$currentTime = time();
 		$currentWeekDay = date('N', $currentTime);
 		if ($scheduledDaysOfWeek) {
+			/** @var array<int, int|string>|null $scheduledDaysOfWeek */
 			$scheduledDaysOfWeek = Zend_Json::decode($scheduledDaysOfWeek);
 			if (is_array($scheduledDaysOfWeek)) {
 				// algorithm :
@@ -682,13 +750,15 @@ class Workflow{
 
 	/**
 	 * get next triggertime for monthly
-	 * @param mixed $scheduledDayOfMonth
-	 * @param mixed $scheduledTime
-	 * @return mixed
+	 * @param string|null $scheduledDayOfMonth 日（1〜31）の配列の JSON 文字列
+	 * @param string|null $scheduledTime
+	 * @return string|null
 	 */
 	function getNextTriggerTimeForMonthlyByDate($scheduledDayOfMonth, $scheduledTime){
+		$nextTime = null;
 		$currentDayOfMonth = date('j', time());
 		if($scheduledDayOfMonth) {
+			/** @var array<int, int|string>|null $scheduledDaysOfMonth */
 			$scheduledDaysOfMonth = Zend_Json::decode($scheduledDayOfMonth);
 			if(is_array($scheduledDaysOfMonth)) {
 				// algorithm :
@@ -726,9 +796,9 @@ class Workflow{
 
 	/**
 	 * to get next trigger time for weekday of the month
-	 * @param mixed $scheduledWeekDayOfMonth
-	 * @param mixed $scheduledTime
-	 * @return mixed
+	 * @param string|null $scheduledWeekDayOfMonth
+	 * @param string|null $scheduledTime
+	 * @return string
 	 */
 	function getNextTriggerTimeForMonthlyByWeekDay($scheduledWeekDayOfMonth, $scheduledTime){
 		$currentTime = time();
@@ -750,13 +820,15 @@ class Workflow{
 
 	/**
 	 * to get next trigger time
-	 * @param mixed $annualDates
-	 * @param mixed $scheduledTime
-	 * @return mixed
+	 * @param string|null $annualDates 日付（Y-m-d）の配列の JSON 文字列
+	 * @param string|null $scheduledTime
+	 * @return string|null
 	 */
 	function getNextTriggerTimeForAnnualDates($annualDates, $scheduledTime){
+		$nextTime = null;
 		if($annualDates) {
 			$today = date('Y-m-d');
+			/** @var array<int, string> $annualDates */
 			$annualDates = Zend_Json::decode($annualDates);
 			$nextTriggerDay = null;
 			// sort the dates

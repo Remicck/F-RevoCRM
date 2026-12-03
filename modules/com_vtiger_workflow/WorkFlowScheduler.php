@@ -15,7 +15,9 @@ require_once 'modules/Users/Users.php';
 
 class WorkFlowScheduler {
 
+	/** @var Users */
 	private $user;
+	/** @var PearDatabase */
 	private $db;
 
 	/**
@@ -29,10 +31,13 @@ class WorkFlowScheduler {
 	}
 
 	/**
+	 * @param Workflow $workflow
 	 * @param int $start
 	 * @param int $limit
+	 * @return string
 	 */
 	public function getWorkflowQuery($workflow, $start=0, $limit=0) {
+		/** @var list<array{fieldname: string, operation: string, value: string, valuetype: string, joincondition: string, groupid: int|string, groupjoin?: string}>|null $conditions */
 		$conditions = Zend_Json :: decode(decode_html($workflow->test));
 
 		$moduleName = $workflow->moduleName;
@@ -62,8 +67,10 @@ class WorkFlowScheduler {
 	}
 
 	/**
+	 * @param Workflow $workflow
 	 * @param int $start
 	 * @param int $limit
+	 * @return list<string> レコード ID
 	 */
 	public function getEligibleWorkflowRecords($workflow, $start=0, $limit=0) {
 		$adb = $this->db;
@@ -174,6 +181,7 @@ class WorkFlowScheduler {
 
 	/**
 	 * @param EnhancedQueryGenerator $queryGenerator
+	 * @param list<array{fieldname: string, operation: string, value: string, valuetype: string, joincondition: string, groupid: int|string, groupjoin?: string}>|null $conditions
 	 * @return void
 	 */
 	function addWorkflowConditionsToQueryGenerator($queryGenerator, $conditions) {
@@ -313,7 +321,7 @@ class WorkFlowScheduler {
 
 	/**
 	 * Special Date functions
-	 * @return array
+	 * @return list<string>
 	 */
 	function _specialDateTimeOperator() {
 		return array('less than days ago', 'more than days ago', 'in less than', 'in more than', 'days ago', 'days later',
@@ -323,8 +331,8 @@ class WorkFlowScheduler {
 
 	/**
 	 * Function parse the value based on the condition
-	 * @param array $condition
-	 * @param Vtiger_Field_Model|bool $fieldModel
+	 * @param array{fieldname: string, operation: string, value: string, valuetype: string, joincondition: string, groupid: int|string, groupjoin?: string} $condition
+	 * @param Vtiger_Field_Model|false $fieldModel
 	 * @return string
 	 */
 	function _parseValueForDate($condition,$fieldModel = false) {

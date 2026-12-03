@@ -11,6 +11,7 @@ require_once("include/events/SqlResultIterator.inc");
 class VTEntityMethodManager{
 	
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var PearDatabase */
 	public $adb;
 
 	/**
@@ -37,7 +38,8 @@ class VTEntityMethodManager{
 	
 	
 	/**
-	 * @param VTEntityData $entityData
+	 * @param VTWorkflowEntity $entityData
+	 * @param string|null $methodName
 	 * @return void
 	 */
 	function executeMethod($entityData, $methodName){
@@ -55,6 +57,7 @@ class VTEntityMethodManager{
 	
 	/**
 	 * @param string $moduleName
+	 * @return list<string>
 	 */
 	function methodsForModule($moduleName){
 		$adb = $this->adb;
@@ -62,7 +65,8 @@ class VTEntityMethodManager{
 		$it = new SqlResultIterator($adb, $result);
 		$methodNames = array();
 		foreach($it as $row){
-			$methodNames[] = $row->method_name;
+			/** @var SqlResultIteratorRow $row */
+			$methodNames[] = $row->get('method_name');
 		}
 		return $methodNames;
 	}

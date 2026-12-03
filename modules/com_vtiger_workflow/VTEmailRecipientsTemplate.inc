@@ -18,11 +18,15 @@ require_once 'modules/com_vtiger_workflow/VTSimpleTemplate.inc';
  */
 class VTEmailRecipientsTemplate extends VTSimpleTemplate {
 
+	/**
+	 * @param string|null $templateString
+	 */
 	public function __construct($templateString) {
 		parent::__construct($templateString);
 	}
 
 	/**
+	 * @param array<string, mixed>|null $data
 	 * @param string $fieldname
 	 * @return bool
 	 */

@@ -9,12 +9,15 @@
  ************************************************************************************/
 class VTDummyTask extends VTTask{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $statement;
 
+	/** @var bool */
 	public $executeImmediately = true; 
 	
 	public function getFieldNames(){return array();}
 	/**
+	 * @param VTWorkflowEntity $entity
 	 * @return void
 	 */
 	public function doTask($entity){

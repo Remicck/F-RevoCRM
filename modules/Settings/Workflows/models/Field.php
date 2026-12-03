@@ -12,7 +12,7 @@ class Settings_Workflows_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get all the supported advanced filter operations
-	 * @return array
+	 * @return array<string, string> 演算子 => ラベル
 	 */
 	public static function getAdvancedFilterOptions() {
 		return array(
@@ -57,7 +57,7 @@ class Settings_Workflows_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get the advanced filter option names by Field type
-	 * @return array
+	 * @return array<string, list<string>> 項目の型 => 演算子
 	 */
 	public static function getAdvancedFilterOpsByFieldType() {
 		return array(
@@ -108,7 +108,7 @@ class Settings_Workflows_Field_Model extends Vtiger_Field_Model {
 	/**
 	 * Function to get comment fields list which are useful in tasks
 	 * @param Vtiger_Module_Model $moduleModel
-	 * @return array list of Field models <Vtiger_Field_Model>
+	 * @return array<string, Vtiger_Field_Model> list of Field models <Vtiger_Field_Model>
 	 */
 	public static function getCommentFieldsListForTasks($moduleModel) {
 		$commentsFieldsInfo = array('lastComment' => 'Last Comment', 'last5Comments' => 'Last 5 Comments', 'allComments' => 'All Comments');

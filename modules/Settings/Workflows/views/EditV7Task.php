@@ -59,6 +59,7 @@ class Settings_Workflows_EditV7Task_View extends Settings_Vtiger_Index_View {
 		$viewer->assign('TASK_TYPE_MODEL', $taskTypeModel);
 
 		$viewer->assign('TASK_TEMPLATE_PATH', $taskTypeModel->getTemplatePath());
+		/** @var Settings_Workflows_EditTaskRecordStructure_Model $recordStructureInstance RECORD_STRUCTURE_MODE_EDITTASK で作る */
 		$recordStructureInstance = Settings_Workflows_RecordStructure_Model::getInstanceForWorkFlowModule($workflowModel,
 																			Settings_Workflows_RecordStructure_Model::RECORD_STRUCTURE_MODE_EDITTASK);
 		$recordStructureInstance->setTaskRecordModel($taskModel);
@@ -73,10 +74,12 @@ class Settings_Workflows_EditV7Task_View extends Settings_Vtiger_Index_View {
 		$taskType = get_class($taskObject);
 
 		if ($taskType === 'VTCreateEntityTask') {
+			/** @var VTCreateEntityTask $taskObject */
 			if ($taskObject->entity_type && getTabid($taskObject->entity_type)) {
 				$relationModuleModel = Vtiger_Module_Model::getInstance($taskObject->entity_type);
 				$ownerFieldModels = $relationModuleModel->getFieldsByType('owner');
 
+				/** @var array<int, array{fieldname: string, value: string, valuetype: string, modulename: string}> $fieldMapping */
 				$fieldMapping = Zend_Json::decode($taskObject->field_value_mapping);
 				foreach ($fieldMapping as $key => $mappingInfo) {
 					if (array_key_exists($mappingInfo['fieldname'], $ownerFieldModels)) {
@@ -157,6 +160,8 @@ class Settings_Workflows_EditV7Task_View extends Settings_Vtiger_Index_View {
 		$viewer->assign('MODULE', $moduleName);
 		$viewer->assign('QUALIFIED_MODULE', $qualifiedModuleName);
 
+		$emailFieldoptions = '';
+		$allFieldoptions = '';
 		$emailFields = $recordStructureInstance->getAllEmailFields();
 		foreach($emailFields as $metaKey => $emailField) {
 			$emailFieldoptions .= '<option value=",$'.$metaKey.'">'.$emailField->get('workflow_columnlabel').'</option>';

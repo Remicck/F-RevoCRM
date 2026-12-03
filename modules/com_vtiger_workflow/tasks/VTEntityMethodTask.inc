@@ -11,8 +11,10 @@ require_once('modules/com_vtiger_workflow/VTEntityMethodManager.inc');
 class VTEntityMethodTask extends VTTask{
 	
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $methodName;
 
+	/** @var bool */
 	public $executeImmediately = true;
 	
 	/**
@@ -20,7 +22,7 @@ class VTEntityMethodTask extends VTTask{
 	 */
 	public function getFieldNames(){return array('methodName');}
 	/**
-	 * @param VTEntityData $entityData
+	 * @param VTWorkflowEntity $entityData
 	 * @return void
 	 */
 	public function doTask($entityData){

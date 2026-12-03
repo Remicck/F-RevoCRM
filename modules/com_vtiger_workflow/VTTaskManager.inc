@@ -13,6 +13,7 @@
 	 */
 	class VTTaskManager{
 		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		/** @var PearDatabase */
 		public $adb;
 
 		/**
@@ -28,9 +29,9 @@
 		 * When a new task is saved for the first time a field is added to it called
 		 * id that stores the task id used in the database.
 		 *
-		 * @param $summary A summary of the task instance.
-		 * @param $task The task instance to save.
+		 * @param VTTask $task The task instance to save.
 		 * Returns: The id of the task
+		 * @return int|string
 		 */
 		public function saveTask($task){
 			$adb = $this->adb;
@@ -62,13 +63,15 @@
 
 		/**
 		 * Create a new class instance
+		 * @param string $taskType タスクの種類名（com_vtiger_workflow_tasktypes.tasktypename）
 		 * @param int|string $workflowId
-		 * @return object
+		 * @return VTTask
 		 */
 		public function createTask($taskType, $workflowId) {
 			$taskTypeInstance = VTTaskType::getInstanceFromTaskType($taskType);
 			$taskClass = $taskTypeInstance->get('classname');
 			$this->requireTask($taskClass, $taskTypeInstance);
+			/** @var VTTask $task */
 			$task = new $taskClass();
 			$task->workflowId=$workflowId;
 			$task->summary = "";
@@ -96,7 +99,8 @@
 
 		/**
 		 *
-		 * @param int|string $workflowId
+		 * @param int|string|null $workflowId
+		 * @return list<VTTask>
 		 */
 		public function getTasksForWorkflow($workflowId){
 			$adb = $this->adb;
@@ -110,6 +114,7 @@
 		/**
 		 *
 		 * @param string $str
+		 * @return VTTask|false
 		 */
 		public function unserializeTask($str){
 			$this->requireTask(self::taskName($str));
@@ -117,7 +122,7 @@
 
 		}
 		/**
-		 *
+		 * @return list<VTTask>
 		 */
 		function getTasks(){
 			$adb = $this->adb;
@@ -125,12 +130,17 @@
 			return $this->getTasksForResult($result);
 		}
 
+		/**
+		 * @param ADORecordSet|false $result
+		 * @return list<VTTask>
+		 */
 		private function getTasksForResult($result){
 			$adb = $this->adb;
 			$it = new SqlResultIterator($adb, $result);
 			$tasks = array();
 			foreach($it as $row){
-				$text = $row->task;
+				/** @var SqlResultIteratorRow $row */
+				$text = $row->get('task');
 
 				$this->requireTask(self::taskName($text));
 				$tasks[] = unserialize($text);
@@ -139,6 +149,7 @@
 		}
 
 		/**
+		 * @param string $serializedTask
 		 * @return string
 		 */
 		private function taskName($serializedTask){
@@ -148,7 +159,8 @@
 		}
 
 		/**
-		 * @param VTTaskType|string $taskTypeInstance
+		 * @param string $taskType タスクのクラス名
+		 * @param VTTaskType|'' $taskTypeInstance
 		 * @return void
 		 */
 		private function requireTask($taskType, $taskTypeInstance='') {
@@ -165,6 +177,7 @@
 		/**
 		 * @param VTTaskType $taskTypeInstance
 		 * @param string $moduleName
+		 * @return string
 		 */
 		public function retrieveTemplatePath($moduleName, $taskTypeInstance) {
 			$taskTemplatePath = $taskTypeInstance->get('templatepath');
@@ -178,24 +191,57 @@
 
 	}
 
+	/**
+	 * タスクは serialize() して DB に保存するため、ここに無いプロパティは宣言を追加せず、
+	 * 動的プロパティ（各タスクで設定されるもの）として型だけを記す。
+	 * 動的プロパティを前提にした設計のため #[\AllowDynamicProperties] を付けている
+	 * （PHP 8.2 以降の非推奨警告を出さないだけで、動作・serialize の結果は変わらない）。
+	 *
+	 * @property int|string $id
+	 * @property string|null $summary
+	 * @property bool $active
+	 * @property array{days: int, field: string}|null $trigger 指定日時を基準に実行を遅らせる設定
+	 * @property bool $executeImmediately
+	 * @property string|false|null $field_value_mapping 項目への設定内容の JSON 文字列（VTUpdateFieldsTask・VTCreateEntityTask だけが持つ）
+	 * @property string|null $calendar_repeat_limit_date 繰り返しの終了日（VTCreateEventTask だけが持つ）
+	 */
+	#[\AllowDynamicProperties]
 	abstract class VTTask{
 		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		/** @var array<string, mixed>|string|false|null キューに積むときの内容（JSON 文字列。組み立て中は配列） */
 		public $contents;
+		/** @var string|null 関連情報の JSON 文字列 */
 		public $relatedInfo;
+		/** @var int|string|null */
 		public $workflowId;
 
+		/**
+		 * @param VTWorkflowEntity $data
+		 * @return void
+		 */
 		public abstract function doTask($data);
+		/**
+		 * @return list<string>
+		 */
 		public abstract function getFieldNames();
 
+		/**
+		 * @return list<string>
+		 */
 		public function getTimeFieldList() {
 			return array();
 		}
 
+		/**
+		 * @param VTWorkflowEntity $entity
+		 * @return array<string, mixed>|string|false|null
+		 */
 		public function getContents($entity) {
 			return $this->contents;
 		}
 
 		/**
+		 * @param array<string, mixed>|string|false|null $contents
 		 * @return void
 		 */
 		public function setContents($contents) {
@@ -203,17 +249,22 @@
 		}
 
 		/**
+		 * @param string|null $relatedInfo
 		 * @return void
 		 */
 		public function setRelatedInfo($relatedInfo){
 			$this->relatedInfo = $relatedInfo;
 		}
 
+		/**
+		 * @return string|null
+		 */
 		public function getRelatedInfo(){
 			return $this->relatedInfo;
 		}
 
 		/**
+		 * @param VTWorkflowEntity $entity
 		 * @return bool
 		 */
 		public function hasContents($entity) {
@@ -225,13 +276,14 @@
 		}
 
 		/**
+		 * @param string $time H:i:s
 		 * @return string
 		 */
 		public function formatTimeForTimePicker($time) {
 			list($h, $m, $s) = explode(':', $time);
-			$mn = str_pad($m - $m % 15, 2, 0, STR_PAD_LEFT);
+			$mn = str_pad((string) ((int) $m - (int) $m % 15), 2, '0', STR_PAD_LEFT);
 			$AM_PM = array('am', 'pm');
-			return str_pad(($h%12), 2, 0, STR_PAD_LEFT).':'.$mn.$AM_PM[($h/12)%2];
+			return str_pad((string) ((int) $h%12), 2, '0', STR_PAD_LEFT).':'.$mn.$AM_PM[((int) $h/12)%2];
 		}
 
 		/**
@@ -256,16 +308,20 @@
 	}
 
 class VTTaskType {
+	/** @var array<string, mixed> com_vtiger_workflow_tasktypes の 1 行 */
 	var $data;
 
 	/**
 	 * @param string $key
+	 * @return mixed
 	 */
 	public function get($key) {
 		return $this->data[$key];
 	}
 
 	/**
+	 * @param string $key
+	 * @param mixed $value
 	 * @return $this
 	 */
 	public function set($key, $value) {
@@ -274,6 +330,7 @@ class VTTaskType {
 	}
 
 	/**
+	 * @param array<string, mixed> $valueMap
 	 * @return $this
 	 */
 	public function setData($valueMap) {
@@ -282,6 +339,7 @@ class VTTaskType {
 	}
 
 	/**
+	 * @param array<string, mixed> $values
 	 * @return VTTaskType
 	 */
 	public static function getInstance($values) {
@@ -325,10 +383,12 @@ class VTTaskType {
 
 	/**
 	 * @param string $moduleName
+	 * @return array<string, VTTaskType>
 	 */
 	public static function getAll($moduleName='') {
 		$adb = PearDatabase::getInstance();
 		$referenceModules = false;
+		$taskTypeInstances = array();
 		
 		$result = $adb->pquery("SELECT * FROM com_vtiger_workflow_tasktypes",array());
 		$numrows = $adb->num_rows($result);
@@ -337,6 +397,7 @@ class VTTaskType {
 			$taskName = $rawData['tasktypename'];
 			$moduleslist = $rawData['modules'];
 			$sourceModule = $rawData['sourcemodule'];
+			/** @var array{include: list<string>, exclude: list<string>} $modules registerTaskType() が書き込んだ形 */
 			$modules = Zend_Json::decode($moduleslist);
 			$includeModules = $modules['include'];
 			$excludeModules = $modules['exclude'];
@@ -372,6 +433,7 @@ class VTTaskType {
 	}
 
 	/**
+	 * @param string $taskType タスクの種類名（tasktypename）
 	 * @return VTTaskType
 	 */
 	public static function getInstanceFromTaskType($taskType) {

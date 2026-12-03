@@ -13,12 +13,16 @@ require_once('modules/com_vtiger_workflow/VTWorkflowUtils.php');
 class VTCreateEntityTask extends VTTask {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $entity_type;
+	/** @var string|null */
 	public $reference_field;
 	public $workflowId;
 
+	/** @var bool */
 	public $executeImmediately = true;
 	//array which contains the focus instances of reference fields 
+	/** @var array<string, array<string, array<int|string, CRMEntity>>> 関連項目名 => モジュール名 => レコード ID => インスタンス */
 	private $referenceFieldFocusList = array();
 
 	/**
@@ -29,6 +33,7 @@ class VTCreateEntityTask extends VTTask {
 	}
 
 	/**
+	 * @param VTWorkflowEntity $entity
 	 * @return void
 	 */
 	public function doTask($entity) {
@@ -49,6 +54,7 @@ class VTCreateEntityTask extends VTTask {
 
 		$fieldValueMapping = array();
 		if (!empty($this->field_value_mapping)) {
+			/** @var array<int, array{fieldname: string, value: string, valuetype: string, modulename: string}> $fieldValueMapping */
 			$fieldValueMapping = Zend_Json::decode($this->field_value_mapping);
 		}
 
@@ -230,6 +236,8 @@ class VTCreateEntityTask extends VTTask {
 	/**
 	 * @param string $referencedModule
 	 * @param string $referenceField
+	 * @param int|string $referenceRecordId
+	 * @return CRMEntity
 	 */
 	public function getReferenceFieldFocus($referencedModule,$referenceField,$referenceRecordId){
 		global $current_user;
