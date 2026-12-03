@@ -194,7 +194,7 @@ class Contacts extends CRMEntity {
 
 
     /** Function to process list query for a given query
-    *  @param $query
+    *  @param string $query
     *  Returns the results of query in array format
     */
     function process_list_query1($query)
@@ -242,7 +242,7 @@ class Contacts extends CRMEntity {
 
 
     /** Function to process list query for Plugin with Security Parameters for a given query
-    *  @param $query
+    *  @param string $query
     *  Returns the results of query in array format
     */
     function plugin_process_list_query($query)
@@ -1521,6 +1521,9 @@ function get_contactsforol($user_name)
 
 	//added to get mail info for portal user
 	//type argument included when when addin customizable tempalte for sending portal login details
+	/**
+	 * @param string $type
+	 */
 	public static function getPortalEmailContents($entityData, $password, $type='') {
         require_once 'config.inc.php';
 		global $PORTAL_URL, $HELPDESK_SUPPORT_EMAIL_ID;

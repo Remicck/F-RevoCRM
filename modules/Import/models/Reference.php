@@ -162,6 +162,8 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	 *                           項目名の配列。例: array(array('lastname','firstname')) なら
 	 *                           「姓 名」の全体一致、array(array('lastname'),array('firstname'))
 	 *                           なら姓または名の個別一致
+	 * @param string $module
+	 * @param string $label
 	 * @return array 一致した crmid の配列
 	 */
 	private static function matchLabel($module, $label, $cache, $fieldGroups, $entityInfo) {
@@ -381,6 +383,7 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	 * 複数件に一致した場合は例外とする。従来 getEntityId() は先頭を黙って採用して
 	 * いたが、誤ったレコードに紐づいたことに気づけないため廃止する（Issue #1796）。
 	 *
+	 * @param string $module
 	 * @return int|false
 	 * @throws ImportException
 	 */

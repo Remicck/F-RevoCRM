@@ -153,6 +153,9 @@ class Google_Oauth2_Connector {
         header('Location: ' . $this->getAuthUrl());
     }
     
+    /**
+     * @param string $url
+     */
     protected function fireRequest($url,$headers,$params=array(),$method='POST') {
         $httpClient = new Vtiger_Net_Client($url);
         if(count($headers)) $httpClient->setHeaders($headers);
@@ -231,6 +234,7 @@ class Google_Oauth2_Connector {
     }
     
     /**
+     * @param bool|string $accesstoken
      * @return void
      */
     protected function updateAccessToken($accesstoken,$refreshtoken) {

@@ -123,6 +123,7 @@ class iCalendar_component {
     }
 
     /**
+     * @param iCalendar_timezone|iCalendar_alarm|iCalendar_event|iCalendar_todo $component
      * @return bool
      */
     function add_component($component) {

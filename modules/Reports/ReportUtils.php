@@ -10,6 +10,9 @@
 
 /**
  * Function to get the field information from module name and field label
+ * @param string $module
+ * @param string $label
+ * @param string $mode
  */
 function getFieldByReportLabel($module, $label, $mode = 'label') {
 	$cacheLabel = VTCacheUtils::getReportFieldByLabel($module, $label);

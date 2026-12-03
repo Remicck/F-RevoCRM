@@ -101,6 +101,7 @@ class Users_PublicKeyCredentialSourceRepository_Model implements PublicKeyCreden
     }
 
     /**
+     * @param string $credential
      * @return string
      */
     private function cleanBase64Padding($credential) {

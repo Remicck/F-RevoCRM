@@ -54,6 +54,10 @@ class WorkFlowScheduler {
 		return $query;
 	}
 
+	/**
+	 * @param int $start
+	 * @param int $limit
+	 */
 	public function getEligibleWorkflowRecords($workflow, $start=0, $limit=0) {
 		$adb = $this->db;
 		$query = $this->getWorkflowQuery($workflow, $start, $limit);
@@ -162,6 +166,7 @@ class WorkFlowScheduler {
 	}
 
 	/**
+	 * @param EnhancedQueryGenerator $queryGenerator
 	 * @return void
 	 */
 	function addWorkflowConditionsToQueryGenerator($queryGenerator, $conditions) {

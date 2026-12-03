@@ -157,6 +157,10 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 		return $response;
 	}
 	
+	/**
+	 * @param string $module
+	 * @param bool $filterOrAlertInstance
+	 */
 	function fetchRecordLabelsForModule($module, $user, $morefields=array(), $filterOrAlertInstance=false, $pagingModel = false) {
 		if($this->isCalendarModule($module)) {
 			$fieldnames = Mobile_WS_Utils::getEntityFieldnames('Calendar');

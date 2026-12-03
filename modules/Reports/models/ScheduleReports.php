@@ -358,6 +358,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param Reports_Record_Model $reportRecordModel
 	 * @return string
 	 */
 	function getEmailContent($reportRecordModel){

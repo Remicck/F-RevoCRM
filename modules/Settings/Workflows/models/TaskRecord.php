@@ -137,6 +137,9 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 		return self::getInstanceFromTaskObject($task, $workflowModel, $tm);
 	}
 
+	/**
+	 * @param VTTaskManager $tm
+	 */
 	public static function getInstanceFromTaskObject($task, $workflowModel, $tm) {
 		$taskId = $task->id;
 		$summary = $task->summary;

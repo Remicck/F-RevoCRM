@@ -33,6 +33,9 @@ class ListViewController {
 	protected $picklistValueMap;
 	protected $picklistRoleMap;
 	protected $headerSortingEnabled;
+	/**
+	 * @param EnhancedQueryGenerator $generator
+	 */
 	public function __construct($db, $user, $generator) {
 		$this->queryGenerator = $generator;
 		$this->db = $db;

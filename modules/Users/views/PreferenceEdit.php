@@ -40,6 +40,7 @@ Class Users_PreferenceEdit_View extends Vtiger_Edit_View {
 
 
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	public function preProcess (Vtiger_Request $request, $display=true) {

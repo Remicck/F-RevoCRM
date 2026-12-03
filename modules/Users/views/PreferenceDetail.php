@@ -43,6 +43,7 @@ class Users_PreferenceDetail_View extends Vtiger_Detail_View {
 	}
 
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	public function preProcess(Vtiger_Request $request, $display=true) {

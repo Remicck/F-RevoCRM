@@ -390,6 +390,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns Report Models for the folder
+	 * @param float|int $folderId
 	 * @return Reports_Record_Model
 	 */
 	function getListViewQuery($folderId, $searchParams = array()) {

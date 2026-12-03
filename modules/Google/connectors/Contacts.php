@@ -89,6 +89,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 		)
 	);
 
+	/**
+	 * @param Google_Oauth2_Connector|null|bool $oauth2Connection
+	 */
 	public function __construct($oauth2Connection) {
 		$this->apiConnection = $oauth2Connection;
 	}
@@ -295,6 +298,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 		return $decoded_feed['feed'];
 	}
 
+	/**
+	 * @param string $date
+	 */
 	function googleFormat($date) {
 		return str_replace(' ', 'T', $date);
 	}

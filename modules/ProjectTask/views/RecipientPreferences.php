@@ -25,6 +25,9 @@ class ProjectTask_RecipientPreferences_View extends Project_RecipientPreferences
 
 	// 親（Project_RecipientPreferences_View::getEmailFieldsInfo）と引数をそろえないと PHP 8 では
 	// シグネチャ不一致の致命的エラーになる。この実装は ProjectTask 固定のため $moduleName は使わない。
+	/**
+	 * @param string|null $moduleName
+	 */
 	protected function getEmailFieldsInfo($moduleName = null) {
 		$emailFieldsInfo = array();
 		$emailFieldsList = array();

@@ -8,6 +8,11 @@
  * All Rights Reserved.
  ************************************************************************************/
 
+/**
+ * @param string $query
+ * @param string $button
+ * @param string $returnset
+ */
 function GetRelatedList($module,$relatedmodule,$focus,$query,$button,$returnset,$id='',$edit_val='',$del_val='',$skipActions=false) {
 	return array( 'query' => $query );
 }

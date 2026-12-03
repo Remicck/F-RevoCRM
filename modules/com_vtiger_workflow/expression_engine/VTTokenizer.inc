@@ -80,6 +80,9 @@ class VTExpressionTokenizer{
 }
 
 class VTExpressionSpaceFilter{
+	/**
+	 * @param VTExpressionTokenizer $tokens
+	 */
 	function __construct($tokens){
 		$this->tokens = $tokens;
 	}

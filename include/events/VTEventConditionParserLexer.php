@@ -113,6 +113,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     // delegates
     // delegators
 
+    /**
+     * @param ANTLRStringStream $input
+     */
     function __construct($input, $state=null){
         parent::__construct($input,$state);
 

@@ -103,6 +103,9 @@ class Webforms {
 		return self::$moduleDescribeCache[$module];
 	}
 
+	/**
+	 * @param string $module
+	 */
 	static function getFieldInfo($module, $fieldname) {
 		$describe = self::getModuleDescribe($module);
 		foreach ($describe['fields'] as $index => $fieldInfo) {

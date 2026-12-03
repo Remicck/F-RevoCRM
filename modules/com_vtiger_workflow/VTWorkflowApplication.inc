@@ -8,6 +8,9 @@
  * All Rights Reserved.
  ************************************************************************************/
 class VTWorkflowApplication{
+	/**
+	 * @param string $action
+	 */
 	function __construct($action){
 		global $_REQUEST;
 		$this->request;

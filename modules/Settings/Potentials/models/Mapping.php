@@ -48,6 +48,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to get mapping details
+	 * @param bool $editable
 	 * @return array list of mapping details
 	 */
 	public function getMapping($editable = false) {

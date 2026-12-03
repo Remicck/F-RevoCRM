@@ -152,6 +152,7 @@ class Calendar_SaveFollowupAjax_Action extends Calendar_SaveAjax_Action {
     }
 	
 	/**
+	 * @param Vtiger_Record_Model $recordModel
 	 * @return void
 	 */
 	function setRecurrenceInfo($recordModel) {

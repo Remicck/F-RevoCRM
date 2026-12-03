@@ -33,6 +33,8 @@ class Vtiger_MailBox {
 	/** DEBUG functionality. */
 	var $debug = false;
 	/**
+	 * @param string $message
+	 * @param bool $force
 	 * @return void
 	 */
 	function log($message, $force=false) {

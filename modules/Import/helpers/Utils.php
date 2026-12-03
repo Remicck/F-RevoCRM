@@ -66,6 +66,9 @@ class Import_Utils_Helper {
 	}
 
 
+	/**
+	 * @param string $type
+	 */
 	public static function getFileReaderInfo($type) {
 		$configReader = new Import_Config_Model();
 		$importTypeConfig = $configReader->get('importTypes');
@@ -113,6 +116,8 @@ class Import_Utils_Helper {
 	}
 
 	/**
+	 * @param string|bool $errorDetails
+	 * @param array<string, string>|bool $customActions
 	 * @return void
 	 */
 	public static function showErrorPage($errorMessage, $errorDetails=false, $customActions=false) {
@@ -213,6 +218,7 @@ class Import_Utils_Helper {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return bool
 	 */
 	public static function validateFileUpload($request) {

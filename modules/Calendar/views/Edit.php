@@ -254,6 +254,8 @@ Class Calendar_Edit_View extends Vtiger_Edit_View {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
+	 * @param string $moduleName
 	 * @return void
 	 */
 	function Calendar($request, $moduleName) {

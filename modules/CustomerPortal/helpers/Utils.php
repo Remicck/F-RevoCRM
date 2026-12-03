@@ -10,6 +10,9 @@
 
 class CustomerPortal_Utils {
 
+	/**
+	 * @param string $module
+	 */
 	static function getImageDetails($recordId, $module) {
 		global $adb;
 		$sql = "SELECT vtiger_attachments.*, vtiger_crmentity.setype FROM vtiger_attachments
@@ -149,6 +152,9 @@ class CustomerPortal_Utils {
 		return $relatedModuleLabel;
 	}
 
+	/**
+	 * @param bool $withPermissions
+	 */
 	static function getActiveFields($module, $withPermissions = false) {
 		$activeFields = Vtiger_Cache::get('CustomerPortal', 'activeFields'); // need to flush cache when fields updated at CRM settings
 
@@ -184,6 +190,10 @@ class CustomerPortal_Utils {
 		return $fields;
 	}
 
+	/**
+	 * @param string $replace
+	 * @param string $str
+	 */
 	static function str_replace_last($search, $replace, $str) {
 		if (( $pos = strrpos($str, $search) ) !== false) {
 			$search_length = strlen($search);

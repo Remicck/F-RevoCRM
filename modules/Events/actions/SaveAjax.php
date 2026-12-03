@@ -116,6 +116,7 @@ class Events_SaveAjax_Action extends Events_Save_Action {
 	}
 
 	/**
+	 * @param Vtiger_Record_Model $recordModel
 	 * @return void
 	 */
 	function setRecurrenceInfo($recordModel) {

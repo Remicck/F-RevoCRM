@@ -244,6 +244,9 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 		return "index.php?module=Documents&action=UpdateDownloadCount&record=".$this->getId();
 	}
 	
+	/**
+	 * @param string $key
+	 */
 	function get($key) {
 		$value = parent::get($key);
 		if ($key === 'notecontent') {

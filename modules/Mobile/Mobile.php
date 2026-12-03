@@ -24,6 +24,10 @@ class Mobile {
 		return false;
 	}
 	
+	/**
+	 * @param string $key
+	 * @param int|bool $defvalue
+	 */
 	static function config($key, $defvalue = false) {
 		// Defined in the configuration file
 		global $Module_Mobile_Configuration;
@@ -45,6 +49,8 @@ class Mobile {
 		return false;
 	}
 	/**
+	 * @param string $handlerPath
+	 * @param string $handlerClass
 	 * @return void
 	 */
 	static function alert_register($handlerPath, $handlerClass) {
@@ -207,6 +213,12 @@ class Mobile_WS_Operation {
 	var $opName, $opClass, $opFile, $opType;
 	var $parameters = array();
 	
+	/**
+	 * @param string $apiName
+	 * @param string $className
+	 * @param string $handlerFile
+	 * @param string $reqType
+	 */
 	function __construct($apiName, $className, $handlerFile, $reqType) {
 		$this->opName = $apiName;
 		$this->opClass= $className;
@@ -215,6 +227,8 @@ class Mobile_WS_Operation {
 	}
 	
 	/**
+	 * @param string $name
+	 * @param string $type
 	 * @return $this
 	 */
 	function addParameter($name, $type) {

@@ -109,6 +109,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return $this->retrieve(vtws_getId($this->meta->getEntityId(),$this->id));
 	}
 	
+	/**
+	 * @param bool $selectedOnly
+	 */
 	protected function restrictFields($element, $selectedOnly = false){
 		$fields = $this->getModuleFields();
 		$newElement = array();
@@ -123,6 +126,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	}
 	
 	/**
+	 * @param string $id
 	 * @return bool
 	 */
 	public function __retrieve($id){
@@ -158,6 +162,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return DataTransform::filterAndSanitize($element,$this->meta);
 	}
 	
+	/**
+	 * @param string $id
+	 */
 	public function __update($element,$id){
 		$columnStr = 'set '.implode('=?,',array_keys($element)).' =? ';
 		$query = 'update '.$this->entityTableName.' '.$columnStr.'where '.
@@ -183,6 +190,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return $this->retrieve(vtws_getId($this->meta->getEntityId(),$ids[1]));
 	}
 	
+	/**
+	 * @param string $id
+	 */
 	public function __revise($element,$id){
 		$columnStr = 'set '.implode('=?,',array_keys($element)).' =? ';
 		$query = 'update '.$this->entityTableName.' '.$columnStr.'where '.
@@ -222,6 +232,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return $this->retrieve(vtws_getId($this->meta->getEntityId(),$ids[1]));
 	}
 	
+	/**
+	 * @param string $elemId
+	 */
 	public function __delete($elemId){
 		$result = null;
 		$query = 'delete from '.$this->entityTableName.' where '.

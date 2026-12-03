@@ -48,6 +48,10 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		$this->parameters[$key] = $value;
 	}
 
+	/**
+	 * @param string $key
+	 * @param string|bool $defvalue
+	 */
 	public function getParameter($key, $defvalue = false) {
 		if (isset($this->parameters[$key])) {
 			return $this->parameters[$key];
@@ -161,6 +165,10 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		}
 	}
 
+	/**
+	 * @param string $clientMessageReference
+	 * @param string $message
+	 */
 	private function sendMessage($clientMessageReference, $message, $tonumbers) {
 		$originator = $this->getParameter('Originator', '');
 		$replyMethodID = $this->getReplyMethodID($originator);
@@ -195,6 +203,9 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		return $httpClient->doPost(array());
 	}
 
+	/**
+	 * @param string $clientMessageReference
+	 */
 	private function processSendMessageResult($response, $clientMessageReference, $tonumbers) {
 		$results = array();
 
@@ -234,6 +245,9 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		return $results;
 	}
 
+	/**
+	 * @param string $clientMessageReference
+	 */
 	private function queryMessage($clientMessageReference) {
 		$serviceURL = $this->getServiceURL(self::SERVICE_QUERY);
 		$serviceURL = $serviceURL . 'returnCSVString=' . 'true' . '&';
@@ -245,6 +259,9 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		return $httpClient->doPost(array());
 	}
 
+	/**
+	 * @param string $number
+	 */
 	private function processQueryMessageResult($response, $number) {
 		$result = array();
 

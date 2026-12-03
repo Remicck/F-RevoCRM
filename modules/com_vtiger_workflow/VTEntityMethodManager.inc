@@ -16,6 +16,10 @@ class VTEntityMethodManager{
 	
 	
 	/**
+	 * @param string $moduleName
+	 * @param string $methodName
+	 * @param string $functionPath
+	 * @param string $functionName
 	 * @return void
 	 */
 	function addEntityMethod($moduleName, $methodName, $functionPath, $functionName){

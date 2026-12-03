@@ -162,6 +162,7 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 
 	/**
 	 * Removes Synchronization
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	function removeSynchronization($request) {
@@ -171,6 +172,7 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	function deleteSync($request) {

@@ -73,6 +73,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param string $publicid
 	 * @return void
 	 */
 	protected function setPublicId($publicid) {
@@ -80,6 +81,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param int $enabled
 	 * @return void
 	 */
 	function setEnabled($enabled) {
@@ -108,6 +110,8 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param string $required
+	 * @param string $value
 	 * @return void
 	 */
 	function setFields(array $fieldNames, $required, $value) {
@@ -295,6 +299,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param string $publicid
 	 * @return bool|Webforms_Model
 	 */
 	static function retrieveWithPublicId($publicid) {

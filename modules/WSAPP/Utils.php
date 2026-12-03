@@ -94,6 +94,9 @@ function wsapp_convertDateTimeToTimeZone($dateTime,$toTimeZone){
     return $display_time;
 }
 
+/**
+ * @param list<string> $recordsIds
+ */
 function wsapp_checkIfRecordsAssignToUser($recordsIds,$userIds){
     $assignedRecordIds = array();
     if(!is_array($recordsIds))
@@ -120,6 +123,9 @@ function wsapp_checkIfRecordsAssignToUser($recordsIds,$userIds){
     return $assignedRecordIds;
 }
 
+/**
+ * @param string $appName
+ */
 function wsapp_getAppKey($appName){
     $db = PearDatabase::getInstance();
     $query = "SELECT * FROM vtiger_wsapp WHERE name=?";
@@ -145,6 +151,9 @@ function wsapp_getAppSyncType($appKey){
 }
 
 /**
+ * @param string $type
+ * @param string $handlerClass
+ * @param string $handlerPath
  * @return void
  */
 function wsapp_RegisterHandler($type,$handlerClass,$handlerPath){

@@ -308,6 +308,9 @@ function compare($a,$b)
    	}
 	return ($a->start_time->ts < $b->start_time->ts) ? -1 : 1;
 }
+/**
+ * @param string $fldname
+ */
 function getRoleBasesdPickList($fldname,$exist_val)
 {
 	global $adb,$app_strings,$current_user;

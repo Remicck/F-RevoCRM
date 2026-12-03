@@ -109,6 +109,7 @@ class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the count of active workflows
+	 * @param bool $moduleCount
 	 * @return int count of active workflows
 	 */
 	public static function getActiveWorkflowCount($moduleCount = false){

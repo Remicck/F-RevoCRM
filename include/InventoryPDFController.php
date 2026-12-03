@@ -29,6 +29,7 @@ class Vtiger_InventoryPDFController {
 	}
 
 	/**
+	 * @param string $id
 	 * @return void
 	 */
 	function loadRecord($id) {
@@ -93,6 +94,8 @@ class Vtiger_InventoryPDFController {
 	}
 
 	/**
+	 * @param string $filename
+	 * @param string $type
 	 * @return void
 	 */
 	function Output($filename, $type) {
@@ -430,6 +433,9 @@ class Vtiger_InventoryPDFController {
 		return false;
 	}
 
+	/**
+	 * @param list<string> $names
+	 */
 	function focusColumnValues($names, $delimeter="\n") {
 		if(!is_array($names)) {
 			$names = array($names);
@@ -444,6 +450,9 @@ class Vtiger_InventoryPDFController {
 		return $this->joinValues($values, $delimeter);
 	}
 
+	/**
+	 * @param bool|string $defvalue
+	 */
 	function focusColumnValue($key, $defvalue='') {
 		$focus = $this->focus;
 		if(isset($focus->column_fields[$key])) {
@@ -452,6 +461,9 @@ class Vtiger_InventoryPDFController {
 		return $defvalue;
 	}
 
+	/**
+	 * @param string|bool $module
+	 */
 	function resolveReferenceLabel($id, $module=false) {
 		if(empty($id)) {
 			return '';
@@ -593,6 +605,14 @@ class Vtiger_InventoryPDFController {
 	}
 
 	// 子モジュールのレコードIDを取得。
+	/**
+	 * @param list<list<string>> $match
+	 * @param int $loopcount
+	 * @param string $childModuleName
+	 * @param string $parentModuleName
+	 * @param string $childModuleReferenceColumn
+	 * @param string $looplimit
+	 */
 	private static function getChildReferenceRecordIdForPDF($match, $loopcount, $childModuleName, $parentModuleName, $childModuleReferenceColumn, $recordId, $looplimit, $startcount, $limitcount)
 	{
 		$childMouleWhereQuery = "";
@@ -609,6 +629,13 @@ class Vtiger_InventoryPDFController {
 	}
 
 	// 子モジュールのレコード数を取得。
+	/**
+	 * @param list<list<string>> $match
+	 * @param int $loopcount
+	 * @param string $childModuleName
+	 * @param string $parentModuleName
+	 * @param string $childModuleReferenceColumn
+	 */
 	public static function getChildReferenceRecordCountForPDF($match, $loopcount, $childModuleName, $parentModuleName, $childModuleReferenceColumn, $recordId)
 	{
 		$childMouleWhereQuery = "";
@@ -624,6 +651,9 @@ class Vtiger_InventoryPDFController {
 		return $referenceRecordCount;
 	}
 
+	/**
+	 * @param string $childConditions
+	 */
 	private static function getChildReferenceRecordIdWithConditions($parentModuleName, $childConditions, $childModuleName, $childModuleReferenceColumn, $recordId, $looplimit, $startcount, $limitcount)
 	{
 		// 子モジュールの条件を設定する場合[FUNCTION|子モジュール項目名|=|値|FUNCTION]
@@ -696,6 +726,9 @@ class Vtiger_InventoryPDFController {
 		return $referenceRecordIds;
 	}
 
+	/**
+	 * @param string $childConditions
+	 */
 	private static function getChildReferenceRecordCountWithConditions($parentModuleName, $childConditions, $childModuleName, $childModuleReferenceColumn, $recordId)
 	{
 		// 子モジュールの条件を設定する場合[FUNCTION|子モジュール項目名|=|値|FUNCTION]
@@ -757,6 +790,7 @@ class Vtiger_InventoryPDFController {
 
 	// 製品サービスの値反映
 	/**
+	 * @param string $template
 	 * @return string
 	 */
 	private static function getMergedProductsDescription($template, $moduleName, $recordId)
@@ -809,6 +843,8 @@ class Vtiger_InventoryPDFController {
 	}
 
 	/**
+	 * @param string $blocktemplate
+	 * @param string $prefix
 	 * @return string
 	 */
 	private static function getMergeInventoryBlock($blocktemplate, $relatedProducts, $prefix) {
@@ -842,6 +878,9 @@ class Vtiger_InventoryPDFController {
 		return implode("\n", $convertedArray);
 	}
 
+	/**
+	 * @param string|null $fieldname
+	 */
 	private static function convertFieldName($fieldname) {
 		$name = $fieldname;
 		if($name == 'productname') {
@@ -862,6 +901,9 @@ class Vtiger_InventoryPDFController {
 		return $name;
 	}
 
+	/**
+	 * @param int $number
+	 */
 	private static function getPDFDisplayValue($product, $number) {
 		$currencyFieldsList = array('taxTotal', 'netPrice', 'listPrice', 'unitPrice', 'productTotal','purchaseCost','margin',
 									'discountTotal', 'discount_amount', 'totalAfterDiscount');
@@ -903,6 +945,8 @@ class Vtiger_InventoryPDFController {
 
 	//内訳を作成するために追加した変数をPDFテンプレートで表示できるように設定
 	/**
+	 * @param string $blocktemplate
+	 * @param string $prefix
 	 * @return string
 	 */
 	private static function getMergeTaxInfoBlock($blocktemplate, $relatedProducts, $prefix) {
@@ -928,6 +972,9 @@ class Vtiger_InventoryPDFController {
 		}
 		return implode("\n", $convertedArray);
 	}
+	/**
+	 * @param int $number
+	 */
 	private static function getPDFDisplayValuefortax($info, $number) {
 		$currencyFieldsList = array('taxtotal', 'subtotalpertax');
 		foreach ($currencyFieldsList as $fieldName) {
@@ -1018,6 +1065,9 @@ class Vtiger_InventoryPDFController {
 		return $total;
 	}
 
+	/**
+	 * @param string $template
+	 */
 	public static function applyingAggrFunctions($template, $recordId, $moduleName)
 	{
 		// 関数の処理を行う
@@ -1065,6 +1115,9 @@ class Vtiger_InventoryPDFController {
 		return $template;
 	}
 
+	/**
+	 * @param string $template
+	 */
 	public static function applyingFunctions($template, $recordId, $moduleName)
 	{
 		// 関数の処理を行う
@@ -1123,6 +1176,8 @@ class Vtiger_InventoryPDFController {
 
 
 	/**
+	 * @param string|bool $iftrue
+	 * @param string|bool $iffalse
 	 * @return bool|string|null
 	 */
 	private static function customFunction_if($comparator, $operator, $comparisonDestination, $iftrue, $iffalse)
@@ -1198,6 +1253,9 @@ class Vtiger_InventoryPDFController {
 		}
 	}
 
+	/**
+	 * @param list<string> $matchingvaluearray
+	 */
 	private static function customFunction_ifs($matchingvaluearray){
 		$ifcount = php7_count($matchingvaluearray);
 		$ifjoincount = floor(($ifcount - 2) / 4);
@@ -1236,6 +1294,9 @@ class Vtiger_InventoryPDFController {
 	}
 
 	// 比較元の文字列の型を指定
+	/**
+	 * @param string $type
+	 */
 	private static function convertComparator($comparator, $type)
 	{
 		switch (strip_tags($type)) {
@@ -1250,6 +1311,8 @@ class Vtiger_InventoryPDFController {
 	}
 
 	/**
+	 * @param string $comparator
+	 * @param string $dateformatstring
 	 * @return string
 	 */
 	private static function customFunction_datefmt($comparator, $dateformatstring)
@@ -1258,12 +1321,18 @@ class Vtiger_InventoryPDFController {
 	}
 
 	/**
+	 * @param string $comparator
+	 * @param string $pattern
+	 * @param string $replacement
 	 * @return string|null
 	 */
 	private static function customFunction_strreplace($comparator, $pattern, $replacement){
 		return preg_replace('/'.strip_tags($pattern).'/', strip_tags($replacement), strip_tags($comparator));
 	}
 
+	/**
+	 * @param list<string> $matchingvaluearray
+	 */
 	private static function customFunction_aggset_sum($matchingvaluearray, $recordId)
 	{
 		$ifcount = php7_count($matchingvaluearray);
@@ -1276,6 +1345,9 @@ class Vtiger_InventoryPDFController {
 		return self::getAggsetSum($referenceRecordIds, $aggrcolumnname);
 	}
 
+	/**
+	 * @param list<string> $matchingvaluearray
+	 */
 	private static function customFunction_aggset_average($matchingvaluearray, $recordId)
 	{
 		$ifcount = php7_count($matchingvaluearray);
@@ -1288,6 +1360,9 @@ class Vtiger_InventoryPDFController {
 		return self::getAggsetAverage($referenceRecordIds, $aggrcolumnname);
 	}
 
+	/**
+	 * @param list<string> $matchingvaluearray
+	 */
 	private static function customFunction_aggset_min($matchingvaluearray, $recordId)
 	{
 		$ifcount = php7_count($matchingvaluearray);
@@ -1300,6 +1375,9 @@ class Vtiger_InventoryPDFController {
 		return self::getAggsetMin($referenceRecordIds, $aggrcolumnname);
 	}
 
+	/**
+	 * @param list<string> $matchingvaluearray
+	 */
 	private static function customFunction_aggset_max($matchingvaluearray, $recordId)
 	{
 		$ifcount = php7_count($matchingvaluearray);
@@ -1312,6 +1390,9 @@ class Vtiger_InventoryPDFController {
 		return self::getAggsetMax($referenceRecordIds, $aggrcolumnname);
 	}
 
+	/**
+	 * @param float $ifjoincount
+	 */
 	private static function getChildReferenceRecordIdForAggrFunction($ifjoincount, $matchingvaluearray, $recordId){
 		$childMouleWhereQuery = "";
 		$allowOperator = array("==" => "=", "===" => "=", "<=>" => "<=>", "<>" => "<>", "!=" => "!=", "!==" => "!=", "<" => "<", "<=" => "<=", ">" => ">", ">=" => ">=", "contain" => "LIKE", "notcontain" => "NOT LIKE");

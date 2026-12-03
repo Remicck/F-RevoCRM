@@ -362,6 +362,7 @@ class VTScheduledReport extends Reports {
 	}
 
 	/**
+	 * @param Users $user
 	 * @return list<VTScheduledReport>
 	 */
 	public static function getScheduledReports($adb, $user) {

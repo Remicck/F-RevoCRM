@@ -31,6 +31,7 @@ class Users_MultiFactorAuthentication_Helper {
     // ここのCompany name or identifierを変更すると、google authenticatorの登録名が変わります。
     // 変更しない場合は、'F-RevoCRM:「ユーザー名」
     /**
+     * @param bool|string|null $totp_secret
      * @return string
      */
     public static function getQRcodeUrl($username, $totp_secret) {

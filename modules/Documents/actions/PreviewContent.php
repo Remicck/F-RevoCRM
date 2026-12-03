@@ -96,6 +96,7 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * XLSXをHTMLテーブルに変換
+	 * @param string $filePath
 	 * @return string
 	 */
 	private function convertXlsx($filePath, $fileName) {
@@ -281,6 +282,7 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * PPTXをHTMLに変換
+	 * @param string $filePath
 	 * @return string
 	 */
 	private function convertPptx($filePath, $fileName) {
@@ -363,6 +365,7 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * DOCXをHTMLに変換
+	 * @param string $filePath
 	 * @return string
 	 */
 	private function convertDocx($filePath, $fileName) {
@@ -452,6 +455,7 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * Excel列参照(A, B, ..., AA, AB...)をインデックスに変換
+	 * @param string $cellRef
 	 * @return int
 	 */
 	private function colToIndex($cellRef) {

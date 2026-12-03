@@ -192,6 +192,9 @@ class PriceBooks_ProductPriceBookPopup_View extends Vtiger_Popup_View {
 
 		$viewer->assign('VIEW', 'ProductPriceBookPopup');
 	}
+	/**
+	 * @param Vtiger_Module_Model $moduleModel
+	 */
 	public function transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel) {
 		return Vtiger_Util_Helper::transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel);
 	}

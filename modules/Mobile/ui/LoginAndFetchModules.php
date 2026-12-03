@@ -12,6 +12,7 @@ include_once dirname(__FILE__) . '/../api/ws/LoginAndFetchModules.php';
 class Mobile_UI_LoginAndFetchModules extends Mobile_WS_LoginAndFetchModules {
 	
 	/**
+	 * @param list<Mobile_UI_ModuleModel> $modules
 	 * @return void
 	 */
 	protected function cacheModules($modules) {

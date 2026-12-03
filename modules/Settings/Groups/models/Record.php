@@ -224,6 +224,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param Settings_Groups_Record_Model $transferToGroup
 	 * @return void
 	 */
 	protected function transferOwnership($transferToGroup) {

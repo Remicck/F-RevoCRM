@@ -281,6 +281,7 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param string $label
 	 * @return bool
 	 */
 	public static function checkDuplicate($label, $excludedId = false, $type = self::PRODUCT_AND_SERVICE_TAX) {
@@ -327,6 +328,9 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		return $simpleTaxModelsList;
 	}
 
+	/**
+	 * @param int $type
+	 */
 	public static function getInstancesByRegionId($regionId, $type = self::PRODUCT_AND_SERVICE_TAX) {
 		$db = PearDatabase::getInstance();
 		$tableName = self::INVENTORY_TAXES_TABLE_NAME;

@@ -17,6 +17,9 @@ class Mobile_API_Request {
 		$this->rawvaluemap = $rawvalues;
 	}
 
+	/**
+	 * @param bool $purify
+	 */
 	function get($key, $defvalue = '', $purify=true) {
 		if(isset($this->valuemap[$key])) {
 			return $purify ? vtlib_purify($this->valuemap[$key]) : $this->valuemap[$key];
@@ -42,6 +45,7 @@ class Mobile_API_Request {
 	}
 	
 	/**
+	 * @param string $key
 	 * @return void
 	 */
 	function set($key, $newvalue) {
@@ -49,6 +53,8 @@ class Mobile_API_Request {
 	}
 	
 	/**
+	 * @param string $key
+	 * @param string $defvalue
 	 * @return void
 	 */
 	function setDefault($key, $defvalue) {
@@ -63,6 +69,9 @@ class Mobile_API_Request {
 		return $this->get('_session');
 	}
 	
+	/**
+	 * @param string $key
+	 */
 	function getForSql($key, $skipEmtpy=true) {
 		return Vtiger_Util_Helper::validateStringForSql($this->get($key), $skipEmtpy);
 	}

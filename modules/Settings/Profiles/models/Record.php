@@ -401,6 +401,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param Settings_Profiles_Record_Model $transferToRecord
 	 * @return void
 	 */
 	public function delete($transferToRecord) {
@@ -721,6 +722,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param int $rowNo
 	 * @return Vtiger_Base_Model
 	 */
 	public static function getInstanceFromQResult($result, $rowNo=0) {
@@ -791,6 +793,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return null;
 	}
 
+    /**
+     * @param bool $checkOnlyDirectlyRelated
+     */
     public static function getInstanceByName($profileName , $checkOnlyDirectlyRelated=false, $excludedRecordId = array()) {
         $db = PearDatabase::getInstance();
         $query = 'SELECT * FROM vtiger_profile WHERE profilename=?';

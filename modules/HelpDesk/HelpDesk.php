@@ -152,7 +152,7 @@ class HelpDesk extends CRMEntity {
 	}
 
 	/** Function to insert values in vtiger_ticketcomments  for the specified tablename and  module
-  	  * @param $table_name -- table name:: Type varchar
+  	  * @param string $table_name -- table name:: Type varchar
   	  * @param $module -- module:: Type varchar
  	 * @return void
  	 */
@@ -707,6 +707,7 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 	}
 
 	/**
+	 * @param bool $toOwner
 	 * @return string
 	 */
 	public static function getTicketEmailContents($entityData, $toOwner=false) {

@@ -148,6 +148,9 @@ abstract class WSAPP_SynchronizeController {
 		
 	}
 
+	/**
+	 * @param bool $pullTargetFirst
+	 */
 	public function synchronize($pullTargetFirst = true, $push = true, $pull = true) {
 		$records = array();
         $currentTime = date('y-m-d H:i:s');

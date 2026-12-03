@@ -393,6 +393,7 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param WebserviceField|bool $fieldObj
 	 * @return string
 	 */
 	public function getSQLColumn($name, $fieldObj=false) {
@@ -1275,6 +1276,10 @@ class QueryGenerator {
 		return ($type == 'date' || $type == 'datetime');
 	}
 
+	/**
+	 * @param string $name
+	 * @param bool $first
+	 */
 	public function fixDateTimeValue($name, $value, $first = true) {
 		$moduleFields = $this->getModuleFields();
 		$field = $moduleFields[$name];
@@ -1302,6 +1307,10 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param string|null $glue
+	 * @param string|bool $newGroup
+	 * @param string|null $newGroupType
+	 * @param bool $ignoreComma
 	 * @return void
 	 */
 	public function addCondition($fieldname,$value,$operator,$glue= null,$newGroup = false,
@@ -1329,6 +1338,10 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param string $relatedModule
+	 * @param string $column
+	 * @param string $value
+	 * @param string $SQLOperator
 	 * @return void
 	 */
 	public function addRelatedModuleCondition($relatedModule,$column, $value, $SQLOperator) {

@@ -311,6 +311,7 @@ class VtigerCRMActorMeta extends EntityMeta {
 	}
 	
 	/**
+	 * @param string $recordId
 	 * @return bool
 	 */
 	function exists($recordId){

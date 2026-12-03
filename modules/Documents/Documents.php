@@ -256,6 +256,8 @@ class Documents extends CRMEntity {
 
 	/**
 	 * ファイルバージョンを記録する
+	 * @param int|string|null $notesId
+	 * @param string $fileHash
 	 * @return void
 	 */
 	private function recordFileVersion($notesId, $fileHash, $fileSize, $insertionMode) {
@@ -465,6 +467,7 @@ class Documents extends CRMEntity {
 	}
 
 	/**
+	 * @param int|string|null $id
 	 * @return void
 	 */
 	function insertintonotesrel($relid,$id)

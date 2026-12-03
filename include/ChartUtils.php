@@ -14,6 +14,13 @@ require_once 'include/utils/CommonUtils.php';
 Class ChartUtils {
 
 	// Function to generate Bar Chart
+	/**
+	 * @param string $title
+	 * @param string $width
+	 * @param string $height
+	 * @param bool $cachedFileName
+	 * @param string $color
+	 */
 	public static function getBarChart($xaxisData, $yaxisData, $title='', $width='', $height='', $charttype='vertical', $cachedFileName=false, $target=false, $color='') {
 
 		global $log, $lang_crm, $default_charset;
@@ -202,6 +209,14 @@ Class ChartUtils {
 	}
 
 	// Function to generate Pie Chart
+	/**
+	 * @param string $title
+	 * @param string $width
+	 * @param string $height
+	 * @param string $charttype
+	 * @param bool $cachedFileName
+	 * @param string $color
+	 */
 	public static function getPieChart($xaxisData, $yaxisData, $title='', $width='', $height='', $charttype='vertical', $cachedFileName=false, $target=false, $color='') {
 
 		global $log, $lang_crm, $default_charset;

@@ -264,6 +264,7 @@ class VTTaskType {
 	}
 
 	/**
+	 * @param array<string, array<string, list<string>>|string> $taskType
 	 * @return void
 	 */
 	public static function registerTaskType($taskType) {

@@ -53,6 +53,7 @@ function vtws_getUsersInTheSameGroup($id){
 }
 
 /**
+ * @param int $length
  * @return string
  */
 function vtws_generateRandomAccessKey($length=10){
@@ -270,6 +271,7 @@ function vtws_getOwnerType($ownerId){
 }
 
 /**
+ * @param string $query
  * @return bool
  */
 function vtws_runQueryAsTransaction($query,$params,&$result){
@@ -323,6 +325,8 @@ function vtws_addDefaultModuleTypeEntity($moduleName){
 }
 
 /**
+ * @param string $filePath
+ * @param string $className
  * @return void
  */
 function vtws_addModuleTypeWebserviceEntity($moduleName,$filePath,$className){
@@ -346,6 +350,8 @@ function vtws_deleteWebserviceEntity($moduleName) {
 }
 
 /**
+ * @param string $actorName
+ * @param array<string, string> $actorNameDetails
  * @return void
  */
 function vtws_addDefaultActorTypeEntity($actorName,$actorNameDetails,$withName = true){
@@ -361,6 +367,8 @@ function vtws_addDefaultActorTypeEntity($actorName,$actorNameDetails,$withName =
 }
 
 /**
+ * @param string $filePath
+ * @param string $className
  * @return void
  */
 function vtws_addActorTypeWebserviceEntityWithName($moduleName,$filePath,$className,$actorNameDetails){
@@ -374,6 +382,8 @@ function vtws_addActorTypeWebserviceEntityWithName($moduleName,$filePath,$classN
 }
 
 /**
+ * @param string $filePath
+ * @param string $className
  * @return void
  */
 function vtws_addActorTypeWebserviceEntityWithoutName($moduleName,$filePath,$className,$actorNameDetails){
@@ -407,6 +417,9 @@ function vtws_getName($id,$user){
 	return $meta->getName($id);
 }
 
+/**
+ * @param string $name
+ */
 function vtws_preserveGlobal($name,$value){
 	return VTWS_PreserveGlobal::preserveGlobal($name,$value);
 }
@@ -419,7 +432,7 @@ function vtws_preserveGlobal($name,$value){
  * @param $requestType type of request that this operation should be, if in doubt give it as GET,
  * 	general rule of thumb is that, if the operation is adding/updating data on server then it must be POST
  * 	otherwise it should be GET.
- * @param $preLogin 0 if the operation need the user to authorised to access the webservice and
+ * @param int $preLogin 0 if the operation need the user to authorised to access the webservice and
  * 	1 if the operation is called before login operation hence the there will be no user authorisation happening
  * 	for the operation.
  * @return Integer operationId of successful or null upon failure.
@@ -465,7 +478,7 @@ function vtws_deleteWebServiceOperation($oprationId) {
  * @param $paramName name of the parameter used to pickup value from request(POST/GET) object.
  * @param $paramType type of the parameter, it can either 'string','datetime' or 'encoded'
  * 	encoded type is used for input which will be encoded in JSON or XML(NOT SUPPORTED).
- * @param $sequence sequence of the parameter in the definition in the handler method.
+ * @param int $sequence sequence of the parameter in the definition in the handler method.
  * @return Boolean true if the parameter was added successfully, false otherwise
  */
 function vtws_addWebserviceOperationParam($operationId,$paramName,$paramType,$sequence){
@@ -546,6 +559,9 @@ function vtws_CreateCompanyLogoFile($fieldname) {
 			"$fieldname file upload failed");
 }
 
+/**
+ * @param list<int|string> $idList
+ */
 function vtws_getActorEntityName ($name, $idList) {
 	$db = PearDatabase::getInstance();
 	if (!is_array($idList) && php7_count($idList) == 0) {
@@ -834,6 +850,7 @@ function vtws_saveLeadRelatedCampaigns($leadId, $relatedId, $seType) {
  * @param $leadid - leadid
  * @param $relatedid - related entity id (contactid/accountid)
  * @param $setype - related module(Accounts/Contacts)
+ * @param string $relatedId
  * @return void
  */
 function vtws_transferLeadRelatedRecords($leadId, $relatedId, $seType) {
@@ -993,6 +1010,8 @@ function vtws_updateWebformsRoundrobinUsersLists($ownerId, $newOwnerId) {
 }
 
 /**
+ * @param Settings_Groups_Record_Model|Vtiger_Record_Model $ownerModel
+ * @param Settings_Groups_Record_Model|Vtiger_Record_Model $newOwnerModel
  * @return void
  */
 function vtws_transferOwnershipForWorkflowTasks($ownerModel, $newOwnerModel) {
@@ -1077,6 +1096,9 @@ function vtws_getWebserviceTranslatedStringForLanguage($label, $currentLanguage)
 	return null;
 }
 
+/**
+ * @param string $label
+ */
 function vtws_getWebserviceTranslatedString($label) {
 	$currentLanguage = vtws_getWebserviceCurrentLanguage();
 	$translation = vtws_getWebserviceTranslatedStringForLanguage($label, $currentLanguage);
@@ -1121,6 +1143,7 @@ function vtws_getWebserviceDefaultLanguage() {
  * @param $leadid - potentialid
  * @param $relatedid - related entity id (projectid)
  * @param $setype - related module(Project)
+ * @param string $relatedId
  * @return void
  */
 function vtws_transferPotentialRelatedRecords($potentialId, $relatedId, $seType) {
@@ -1379,6 +1402,9 @@ function vtws_filedetails($fileData){
     return $fileDetails;
 }
 
+/**
+ * @param string $attachmentId
+ */
 function vtws_getAttachmentRecordId($attachmentId) {
     $db = PearDatabase::getInstance();
     $crmid = false;

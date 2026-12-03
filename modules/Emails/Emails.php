@@ -170,6 +170,7 @@ class Emails extends CRMEntity {
 	}
 
 	/**
+	 * @param int|string|null $id
 	 * @return void
 	 */
 	function insertIntoAttachment($id, $module) {
@@ -568,6 +569,7 @@ class Emails extends CRMEntity {
 	}
 
 	/**
+	 * @param string $tableName
 	 * @return bool
 	 */
 	protected function setupTemporaryTable($tableName, $tabId, $user, $parentRole, $userGroups) {

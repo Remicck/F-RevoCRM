@@ -78,7 +78,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 
 	/**
 	 * Function gives all the line items related to inventory records
-	 * @param $parentId - record id or array of the inventory record id's
+	 * @param string $parentId - record id or array of the inventory record id's
 	 * @return array - list of line items
 	 * @throws WebServiceException - Database error
 	 */
@@ -141,6 +141,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $createdElement;
 	}
 
+	/**
+	 * @param array<string, string> $element
+	 */
 	private function appendTaxInfo($element) {
 		$meta = $this->getMeta();
 		$moduleFields = $meta->getModuleFields();
@@ -175,6 +178,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param null $createdElement
 	 * @return void
 	 */
 	private function updateTaxes($createdElement){
@@ -293,6 +297,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param string $elementType
 	 * @return void
 	 */
 	public function setLineItems($elementType, $lineItemList, $parent){
@@ -410,6 +415,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $createdElement;
 	}
 
+	/**
+	 * @param string $productId
+	 */
 	function getProductPrice($productId){
 		$db = PearDatabase::getInstance();
 		$sql = "select unit_price from vtiger_products where productid=?";
@@ -464,6 +472,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param string $parentId
 	 * @return void
 	 */
 	private function resetCacheForParent($parentId){
@@ -635,6 +644,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $this->taxList;
 	}
 
+	/**
+	 * @param string $productId
+	 */
 	private function getProductTaxList($productId){
 		$db = PearDatabase::getInstance();
 		$sql = 'select * from vtiger_producttaxrel inner join vtiger_inventorytaxinfo on
@@ -706,6 +718,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param string $parentId
 	 * @return void
 	 */
 	function setCache($parentId, $updatedList) {

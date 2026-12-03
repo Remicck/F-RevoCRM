@@ -99,6 +99,9 @@ class VtigerProductOperation extends VtigerModuleOperation {
 		return $element;
 	}
 
+	/**
+	 * @param string|bool $mode
+	 */
 	protected function sanitizeCurrency($element, $mode = false) {
 		$currencies = getAllCurrencies('available');
 		$activeCurrencies = array();

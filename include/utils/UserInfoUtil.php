@@ -210,7 +210,7 @@ function getAllDefaultSharingAction()
 
 /** Function to update user to vtiger_role mapping based on the userid
   * @param $roleid -- Role Id:: Type varchar
-  * @param $userid User Id:: Type integer
+  * @param int|string|null $userid User Id:: Type integer
   *
  * @return void
  */
@@ -1250,6 +1250,7 @@ function getRoleAndSubordinatesRoleIds($roleId)
 
 /** Function to delete the vtiger_role related sharing rules
   * @param $roleid -- RoleId :: Type varchar
+ * @param float|int $roleId
  * @return void
  */
 function deleteRoleRelatedSharingRules($roleId)
@@ -1291,6 +1292,7 @@ function deleteRoleRelatedSharingRules($roleId)
 
 /** Function to delete the group related sharing rules
   * @param $roleid -- RoleId :: Type varchar
+ * @param float|int $grpId
  * @return void
  */
 function deleteGroupRelatedSharingRules($grpId)
@@ -1782,6 +1784,9 @@ function getWriteSharingGroupsList($module)
 	return $shareGrpList;
 }
 
+/**
+ * @param string $data_type
+ */
 function constructList($array,$data_type)
 {
 	global $log;
@@ -2261,6 +2266,7 @@ function RecalculateSharingRules()
 /** Function to get the list of module for which the user defined sharing rules can be defined
   * @returns Array:: Type array
   *
+  * @param list<string>|bool $eliminateModules
   */
 function getSharingModuleList($eliminateModules=false)
 {
@@ -2392,6 +2398,7 @@ function isFieldActive($modulename,$fieldname){
  *
  * @param String $module - module name for which query needs to be generated.
  * @param Users $user - user for which query needs to be generated.
+ * @param string $scope
  * @return String Access control Query for the user.
  */
 function getNonAdminAccessControlQuery($module,$user,$scope=''){

@@ -148,6 +148,7 @@ class Settings_Workflows_SaveWorkflow_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	function saveTasks($workflowModel, $request) {

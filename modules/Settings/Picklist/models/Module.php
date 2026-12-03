@@ -394,6 +394,7 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string $mode
 	 * @return void
 	 */
 	public function handleLabels($moduleName, $newValues, $oldValues, $mode) {

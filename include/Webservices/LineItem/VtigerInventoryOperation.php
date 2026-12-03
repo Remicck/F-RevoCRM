@@ -199,6 +199,9 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 		return $element;
 	}
 
+		/**
+		 * @param string $record
+		 */
 		public function getLineItemFinalDetails($record) {
 			$finalDetails = array();
 			$recordModel = Inventory_Record_Model::getInstanceById($record);

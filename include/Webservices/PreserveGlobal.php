@@ -42,6 +42,9 @@ class VTWS_PreserveGlobal{
 		${$name};
 	}
 	
+	/**
+	 * @param string $name
+	 */
 	static function getGlobal($name){
 		global ${$name};
 		return VTWS_PreserveGlobal::preserveGlobal($name,${$name});

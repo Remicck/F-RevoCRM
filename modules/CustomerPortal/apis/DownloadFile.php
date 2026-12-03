@@ -123,6 +123,7 @@ class CustomerPortal_DownloadFile extends CustomerPortal_API_Abstract {
 
 	/**
 	 * Function to update the download count of a file
+	 * @param string $id
 	 * @return bool
 	 */
 	function updateDownloadCount($id) {

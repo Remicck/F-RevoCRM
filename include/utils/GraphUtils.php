@@ -74,6 +74,9 @@ function calculate_font_name($locale)
 */
 
 /**
+ * @param int $count
+ * @param string $start
+ * @param string $step
  * @return list<string>
  */
 function color_generator($count = 1, $start = '33CCFF', $step = '221133')
@@ -107,6 +110,7 @@ function color_generator($count = 1, $start = '33CCFF', $step = '221133')
 */
 
 /**
+ * @param float|int $max
  * @return int|list<float|int>
  */
 function get_tickspacing($max = 10)

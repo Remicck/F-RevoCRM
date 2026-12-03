@@ -230,6 +230,9 @@ class Inventory_ProductsPopup_View extends Vtiger_Popup_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @param Vtiger_Module_Model $moduleModel
+	 */
 	public function transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel) {
 		return Vtiger_Util_Helper::transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel);
 	}

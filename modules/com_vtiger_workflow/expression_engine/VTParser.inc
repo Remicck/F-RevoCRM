@@ -34,6 +34,9 @@ class VTExpressionSymbol{
 }
 
 class VTExpressionParser{
+	/**
+	 * @param VTExpressionSpaceFilter $tokens
+	 */
 	function __construct($tokens){
 		$this->tokens = $tokens;
 		$this->tokenQueue = array();
@@ -47,6 +50,9 @@ class VTExpressionParser{
 		}
 	}
 
+	/**
+	 * @param int $n
+	 */
 	function la($n = 1){
 		for($i=sizeof($this->tokenQueue); $i<$n; $i++){
 			$token = $this->tokens->nextToken();
@@ -56,6 +62,7 @@ class VTExpressionParser{
 	}
 
 	/**
+	 * @param string $label
 	 * @return void
 	 */
 	function consume($label, $value){
@@ -66,6 +73,7 @@ class VTExpressionParser{
 	}
 
 	/**
+	 * @param string $sym
 	 * @return void
 	 */
 	function consumeSymbol($sym){
@@ -74,12 +82,17 @@ class VTExpressionParser{
 
 
 	/**
+	 * @param string $label
+	 * @param VTExpressionSymbol $value
 	 * @return bool
 	 */
 	function check($token, $label, $value){
 		return $token->label == $label && $token->value==$value;
 	}
 
+	/**
+	 * @param string $sym
+	 */
 	function checkSymbol($token, $sym){
 		return $this->check($token, 'SYMBOL', new VTExpressionSymbol($sym));
 	}

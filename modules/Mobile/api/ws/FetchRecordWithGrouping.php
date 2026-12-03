@@ -100,6 +100,9 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 		return $this->processWithGrouping($request, $response);
 	}
 	
+	/**
+	 * @param Mobile_API_Response $response
+	 */
 	protected function processWithGrouping(Mobile_API_Request $request, $response) {
 		$isTemplateRecord = $this->isTemplateRecordRequest($request);
 		$result = $response->getResult();
@@ -113,6 +116,9 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 		return $response;
 	}
 	
+	/**
+	 * @param bool|int $isTemplateRecord
+	 */
 	protected function transformRecordWithGrouping($resultRecord, $module, $isTemplateRecord=false) {
 		$current_user = $this->getActiveUser();
 

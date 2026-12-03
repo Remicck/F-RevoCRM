@@ -84,6 +84,7 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
     }
 
     /**
+     * @param int $id
      * @return Settings_Parameters_Record_Model
      */
     public static function getInstanceById($id) {
@@ -237,6 +238,8 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
 
     /**
      * パラメーターの値を取得する
+     * @param string $key
+     * @param string|null $defaultValue
      */
     public static function getParameterValue($key, $defaultValue=null) {
         global $adb;

@@ -77,6 +77,9 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 		echo json_encode($data);
 	}
 
+	/**
+	 * @param bool $fetch
+	 */
 	public function getContentsOfPriority(Vtiger_Request $request, $fetch = false) {
 		$moduleName = $request->getModule();
 
@@ -154,6 +157,9 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 		return $filters;
 	}
 
+	/**
+	 * @param Vtiger_Paging_Model $pagingModel
+	 */
 	public function filterRecords(Vtiger_Request $request, $pagingModel) {
 		$moduleName = $request->getModule();
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);

@@ -90,6 +90,7 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get the instance of Custom View module, given custom view id
 	 * @param int $cvId
+	 * @param string|null $module
 	 * @return CustomView_Record_Model instance, if exists. Null otherwise
 	 */
 	public static function getInstanceById($templateId, $module=null) {

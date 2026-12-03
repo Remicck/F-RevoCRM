@@ -32,6 +32,9 @@ class Mobile_WS_FetchModuleOwners extends Mobile_WS_Controller {
         return $response;
     }
 
+    /**
+     * @param Users_Record_Model $currentUserModel
+     */
     function getUsers($currentUserModel, $moduleName) {
         $users = $currentUserModel->getAccessibleUsersForModule($moduleName);
         $userIds = array_keys($users);
@@ -47,6 +50,9 @@ class Mobile_WS_FetchModuleOwners extends Mobile_WS_Controller {
         return $usersList;
     }
 
+    /**
+     * @param Users_Record_Model $currentUserModel
+     */
     function getGroups($currentUserModel, $moduleName) {
         $groups = $currentUserModel->getAccessibleGroupForModule($moduleName);
         $groupIds = array_keys($groups);

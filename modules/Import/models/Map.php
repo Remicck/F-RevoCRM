@@ -60,6 +60,9 @@ class Import_Map_Model extends Vtiger_Base_Model {
 		return $this->map;
 	}
 
+	/**
+	 * @param string $key
+	 */
 	public function getValue($key) {
 		$map = $this->map;
 		return $map[$key];

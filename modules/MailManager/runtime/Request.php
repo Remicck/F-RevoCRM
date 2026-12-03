@@ -21,6 +21,7 @@ class MailManager_Request extends Vtiger_Request {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return MailManager_Request
 	 */
 	public static function getInstance($request) {

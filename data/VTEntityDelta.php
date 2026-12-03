@@ -19,6 +19,7 @@ class VTEntityDelta extends VTEventHandler {
 	}
 
 	/**
+	 * @param string $eventName
 	 * @return void
 	 */
 	function handleEvent($eventName, $entityData) {
@@ -99,6 +100,9 @@ class VTEntityDelta extends VTEventHandler {
 		}
 	}
 
+	/**
+	 * @param bool $forceFetch
+	 */
 	function getEntityDelta($moduleName, $recordId, $forceFetch=false) {
 		if($forceFetch) {
 			$this->fetchEntity($moduleName, $recordId);
@@ -116,6 +120,9 @@ class VTEntityDelta extends VTEventHandler {
 		return $entityDelta[$fieldName]['oldValue'];
 	}
 
+	/**
+	 * @param string $fieldName
+	 */
 	function getCurrentValue($moduleName, $recordId, $fieldName) {
 		$entityDelta = self::$entityDelta[$moduleName][$recordId];
 		return $entityDelta[$fieldName]['currentValue'];

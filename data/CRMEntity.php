@@ -436,6 +436,10 @@ class CRMEntity {
 	}
 
 	// Function which returns the value based on result type (array / ADODB ResultSet)
+	/**
+	 * @param int $index
+	 * @param string $columnname
+	 */
 	private function resolve_query_result_value($result, $index, $columnname) {
 		global $adb;
 		if (is_array($result))
@@ -866,7 +870,7 @@ class CRMEntity {
     }
 
 	/** Function to delete a record in the specifed table
-	 * @param $table_name -- table name:: Type varchar
+	 * @param string $table_name -- table name:: Type varchar
 	 * The function will delete a record .The id is obtained from the class variable $this->id and the columnname got from $this->tab_name_index[$table_name]
 	 * @return void
 	 */
@@ -1447,6 +1451,7 @@ class CRMEntity {
 
 	/**
 	 * Function to initialize the required fields array for that particular module
+	 * @param string $module
 	 * @return void
 	 */
 	function initRequiredFields($module) {
@@ -1685,6 +1690,9 @@ class CRMEntity {
 
 	/* Function to set the Sequence string and sequence number starting value */
 
+	/**
+	 * @param string $mode
+	 */
 	function setModuleSeqNumber($mode, $module, $req_str = '', $req_no = '') {
 		global $adb;
 		//when we configure the invoice number in Settings this will be used
@@ -2465,6 +2473,7 @@ class CRMEntity {
 	 */
 
 	/**
+	 * @param string $secmodule
 	 * @return string
 	 */
 	function generateReportsSecQuery($module, $secmodule,$queryPlanner, $reportid = false) {
@@ -2727,6 +2736,8 @@ class CRMEntity {
 	 */
 
 	/**
+	 * @param string $table_name
+	 * @param string $column_name
 	 * @return string
 	 */
 	function getRelationQuery($module, $secmodule, $table_name, $column_name, $queryPlanner, $reportid = false) {
@@ -3024,6 +3035,7 @@ class CRMEntity {
 
 	/**
 	 * END *
+	 * @param list<string>|int $uitypes
 	 * @return string
 	 */
 	function buildSearchQueryForFieldTypes($uitypes, $value=false) {
@@ -3187,6 +3199,7 @@ class CRMEntity {
 	 * @param mixed $user
 	 * @param mixed $parentRole
 	 * @param mixed $userGroups
+	 * @param string $tableName
 	 * @return bool
 	 */
 	protected function setupTemporaryTable($tableName, $tabId, $user, $parentRole, $userGroups) {
@@ -3354,6 +3367,8 @@ class CRMEntity {
 
 	/**
 	 * Function to track when a record is unlinked to a given record
+	 * @param int $crmid
+	 * @param int $with_crmid
 	 * @return void
 	 */
 	function trackUnLinkedInfo($module, $crmid, $with_module, $with_crmid) {

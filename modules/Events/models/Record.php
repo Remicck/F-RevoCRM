@@ -66,6 +66,9 @@ class Events_Record_Model extends Calendar_Record_Model {
         return $relatedContactInfo;
      }
      
+     /**
+      * @param list<string> $eventIds
+      */
      public function getRelatedContactInfoFromIds($eventIds){
          $adb = PearDatabase::getInstance();
         $query = 'SELECT vtiger_cntactivityrel.activityid as id, vtiger_cntactivityrel.contactid, vtiger_contactdetails.email FROM vtiger_cntactivityrel INNER JOIN vtiger_contactdetails

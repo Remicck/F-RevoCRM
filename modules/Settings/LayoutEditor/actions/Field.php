@@ -191,6 +191,7 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
     }
     
     /**
+     * @param Settings_LayoutEditor_Field_Model $fieldInstance
      * @return void
      */
     private function _deleteField($fieldInstance) {

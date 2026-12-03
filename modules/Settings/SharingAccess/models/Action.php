@@ -47,6 +47,7 @@ class Settings_SharingAccess_Action_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param int $rowNo
 	 * @return Vtiger_Base_Model
 	 */
 	public static function getInstanceFromQResult($result, $rowNo=0) {

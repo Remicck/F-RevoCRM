@@ -11,6 +11,8 @@
  require_once("include/events/include.inc");
 /**
  * @author MAK
+ * @param string $id
+ * @param string $newOwnerId
  * @return array<string, string>
  */
 

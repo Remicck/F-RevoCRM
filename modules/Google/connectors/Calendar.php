@@ -27,6 +27,9 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
     protected $eventCalendarFieldMappingTableName = 'vtiger_google_event_calendar_mapping';
     protected $calendars;
 
+    /**
+     * @param Google_Oauth2_Connector|null $oauth2Connection
+     */
     public function __construct($oauth2Connection) {
         $this->apiConnection = $oauth2Connection;
         $this->client = new Google_Client();
@@ -393,6 +396,9 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
         return ($this->totalRecords - $this->createdRecords > 0) ? true : false;
     }
 
+    /**
+     * @param bool $list
+     */
     public function pullCalendars($list=false) {
         $calendarList = $this->service->calendarList->listCalendarList();
         $allCalendarsItems = array();

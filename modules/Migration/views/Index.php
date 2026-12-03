@@ -178,6 +178,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		$migrationModuleModel->postMigrateActivities();
 	}
 
+	/**
+	 * @param string $query
+	 */
 	public static function ExecuteQuery($query, $params){
 		$adb = PearDatabase::getInstance();
 		$status = $adb->pquery($query, $params);
@@ -203,6 +206,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	}
 
 	/**
+	 * @param list<string> $columnname
 	 * @return void
 	 */
 	public static function insertSelectColumns($queryid, $columnname) {
@@ -215,6 +219,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	}
 
 	/**
+	 * @param string $reportname
+	 * @param string $description
+	 * @param string $reporttype
 	 * @return void
 	 */
 	public static function insertReports($queryid, $folderid, $reportname, $description, $reporttype) {
@@ -226,6 +233,8 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	}
 
 	/**
+	 * @param string $primarymodule
+	 * @param string $secondarymodule
 	 * @return void
 	 */
 	public static function insertReportModules($queryid, $primarymodule, $secondarymodule) {
@@ -236,6 +245,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	}
 
 	/**
+	 * @param list<array<string, string>> $filters
 	 * @return void
 	 */
 	public static function insertAdvFilter($queryid, $filters) {

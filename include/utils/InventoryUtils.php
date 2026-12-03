@@ -48,6 +48,7 @@ function updateStk($product_id,$qty,$mode,$ext_prod_arr,$module)
  * Param $qty - quantity
  * Param $module - module name
  * return type void
+ * @param float|int $upd_qty
  * @return bool|null
  */
 
@@ -399,6 +400,7 @@ function getTaxDetailsForProduct($productid, $available='all')
 /**	Function used to delete the Inventory product details for the passed entity
  *	@param int $objectid - entity id to which we want to delete the product details from REQUEST values where as the entity will be Purchase Order, Sales Order, Quotes or Invoice
  *	@param string $return_old_values - string which contains the string return_old_values or may be empty, if the string is return_old_values then before delete old values will be retrieved
+ * @param object|CRMEntity $focus
  *	@return array $ext_prod_arr - if the second input parameter is 'return_old_values' then the array which contains the productid and quantity which will be retrieved before delete the product details will be returned otherwise return empty
  */
 function deleteInventoryProductDetails($focus)
@@ -1255,6 +1257,7 @@ function getPriceBookCurrency($pricebook_id) {
 
 // deduct products from stock - if status will be changed from cancel to other status.
 /**
+ * @param string $recordId
  * @return void
  */
 function deductProductsFromStock($recordId) {
@@ -1615,6 +1618,7 @@ function undoLastImport($obj, $user) {
 }
 
 /**
+ * @param string $tableName
  * @return string
  */
 function getInventoryFieldsForExport($tableName) {
@@ -1661,6 +1665,7 @@ function getLineItemFields(){
  * Function to get mandatory importable fields for Inventory modules.
  * By default some fields like Quantity, List Price is not mandaroty for Invertory modules but
  * import fails if those fields are not mapped during import.
+ * @param string $module
  */
 function getInventoryImportableMandatoryFeilds($module) {
 	$moduleModel = Vtiger_Module_Model::getInstance($module);

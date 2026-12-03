@@ -143,6 +143,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to create an instance of ModComment_Record_Model
 	 * @param int $record
+	 * @param string|null $module
 	 * @return ModComment_Record_Model
 	 */
 	public static function getInstanceById($record, $module=null) {

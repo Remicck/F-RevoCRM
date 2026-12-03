@@ -294,6 +294,7 @@ class MailManager_Upload_Action extends qqFileUploader {
 	 * Sets the max file upload size
 	*/
 	/**
+	 * @param int $value
 	 * @return void
 	 */
 	public function setMaxUploadSize($value) {

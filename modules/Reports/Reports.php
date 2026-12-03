@@ -474,6 +474,7 @@ class Reports extends CRMEntity{
 	 *  This function accepts the folderid
 	 *  This Generates the Reports under each Reports module
 	 *  This Returns a HTML sring
+	 * @param bool $rpt_fldr_id
 	 */
 
 	function sgetRptsforFldr($rpt_fldr_id, $paramsList=false)
@@ -759,6 +760,9 @@ class Reports extends CRMEntity{
 		return $currentFieldList;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	public function getModuleFieldList($module) {
 		$allColumnsListByBlocks =& $this->getColumnsListbyBlock($module, array_keys($this->module_list[$module]), true);
 		foreach($this->module_list[$module] as $key=>$value) {
@@ -773,6 +777,8 @@ class Reports extends CRMEntity{
 	 *  It accepts the module and the block as arguments and
 	 *  returns the array column lists
 	 *  Array module_columnlist[ vtiger_fieldtablename:fieldcolname:module_fieldlabel1:fieldname:fieldtypeofdata]=fieldlabel
+	 * @param list<int|string> $block
+	 * @param bool $group_res_by_block
 	 */
 
 	function getColumnsListbyBlock($module,$block,$group_res_by_block=false)
@@ -1504,6 +1510,7 @@ function getEscapedColumns($selectedfields)
 		return $shtml;
 	}
 	/**
+	 * @param string $reportid
 	 * @return bool
 	 */
 	function getAdvancedFilterList($reportid)

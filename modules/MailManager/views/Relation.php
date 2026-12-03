@@ -402,6 +402,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	 * Function used to set the record fields with the information from mail.
 	 * @param Array $qcreate_array
 	 * @param MailManager_Message_Model $mail
+	 * @param bool $isSentFolder
 	 * @return Array
 	 */
 	public function processFormData($mail, $isSentFolder = false) {

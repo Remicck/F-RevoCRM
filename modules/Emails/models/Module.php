@@ -63,6 +63,7 @@ class Emails_Module_Model extends Vtiger_Module_Model{
 	/**
 	 * Function to search emails for send email
 	 * @param string $searchValue
+	 * @param string|bool $moduleName
 	 * @return array Result of searched emails
 	 */
 	public function searchEmails($searchValue, $moduleName = false) {

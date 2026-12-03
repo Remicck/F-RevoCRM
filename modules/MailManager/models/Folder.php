@@ -22,6 +22,9 @@ class MailManager_Folder_Model {
 	protected $startCount;
 	protected $endCount;
 
+	/**
+	 * @param string $name
+	 */
 	public function __construct($name='') {
 		$this->setName($name);
 	}

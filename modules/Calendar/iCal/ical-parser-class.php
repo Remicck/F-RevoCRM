@@ -14,6 +14,9 @@ class iCal {
         self::__construct();
     }
     
+    /**
+     * @param string $filename
+     */
     function iCalReader($filename,$root_directory='') {
         $iCaltoArray = $this->iCalDecoder($filename,$root_directory);
         return $iCaltoArray;

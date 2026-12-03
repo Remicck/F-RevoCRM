@@ -42,6 +42,7 @@ class Vtiger_MailScannerAction {
 	/** DEBUG functionality */
 	var $debug		= false;
 	/**
+	 * @param string $message
 	 * @return void
 	 */
 	function log($message) {
@@ -477,6 +478,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Save attachments from the email and add it to the module record.
+	 * @param string $basemodule
 	 * @return void
 	 */
 	function __SaveAttachements($mailrecord, $basemodule, $basefocus) {
@@ -565,6 +567,8 @@ class Vtiger_MailScannerAction {
 	}
 
 	/**
+	 * @param string $module
+	 * @param Contacts|Leads|Accounts|HelpDesk $moduleObj
 	 * @return void
 	 */
 	function setDefaultValue($module, $moduleObj) { 

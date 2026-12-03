@@ -19,10 +19,11 @@
 		/**
 		 * Register an event handler
 		 *
-		 * @param $forEvent The name of the event to handle
-		 * @param $path The path to the php file containing the handler
-		 * @param $className The name of the VTEventHandler class.
-		 * @param $condition A condition which must evaluate true for the event to be accepted.
+		 * @param string $forEvent The name of the event to handle
+		 * @param string $path The path to the php file containing the handler
+		 * @param string $className The name of the VTEventHandler class.
+		 * @param string $condition A condition which must evaluate true for the event to be accepted.
+		 * @param string $depedentOn
 		 * @return void
 		 */
 		function registerHandler($forEvent, $path, $className, $condition='', $depedentOn='[]'){
@@ -90,7 +91,7 @@
 		/**
 		 * Unregister a registered handler
 		 *
-		 * @param $className The name of teh VTEventHandler class to unregister
+		 * @param string $className The name of teh VTEventHandler class to unregister
 		 * @return void
 		 */
 		function unregisterHandler($className){
@@ -117,7 +118,7 @@
 		/**
 		 * Trigger an event
 		 *
-		 * @param $triggerName The name of the event.
+		 * @param string $triggerName The name of the event.
 		 * @return The trigger object for the event.
 		 */
 		function triggerEvent($triggerName, $data){

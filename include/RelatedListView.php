@@ -196,6 +196,10 @@ function CheckFieldPermission($fieldname,$module) {
 	return "false";
 }
 
+/**
+ * @param string $tablename
+ * @param string $columnname
+ */
 function CheckColumnPermission($tablename, $columnname, $module)
 {
 	global $adb;

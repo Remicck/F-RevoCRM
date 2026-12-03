@@ -56,11 +56,15 @@ class VTCacheUtils {
 	/** Block information caching */
 	static $_blocklabel_cache = array();
 	/**
+	 * @param int $id
 	 * @return void
 	 */
 	static function updateBlockLabelWithId($label, $id) {
 		self::$_blocklabel_cache[$id] = $label;
 	}
+	/**
+	 * @param int $id
+	 */
 	static function lookupBlockLabelWithId($id) {
 		if (isset(self::$_blocklabel_cache[$id])) {
 			return self::$_blocklabel_cache[$id];
@@ -115,6 +119,9 @@ class VTCacheUtils {
 		return false;
 	}
     static $lookupModuleFieldInfo = array();
+	/**
+	 * @param list<string> $presencein
+	 */
 	static function lookupFieldInfo_Module($module, $presencein = array('0', '2')) {
 		$tabid = getTabid($module);
         if(isset(self::$lookupModuleFieldInfo[$tabid][implode('-',$presencein)])){
@@ -440,6 +447,9 @@ class VTCacheUtils {
 
 	/** Report module information based on used. */
 	static $_reportmodule_scheduledinfoperuser_cache = array();
+	/**
+	 * @param int|string $reportid
+	 */
 	static function lookupReport_ScheduledInfo($userid, $reportid) {
 
 		if(isset(self::$_reportmodule_scheduledinfoperuser_cache[$userid])) {
@@ -450,6 +460,8 @@ class VTCacheUtils {
 		return false;
 	}
 	/**
+	 * @param int|string $reportid
+	 * @param bool $isScheduled
 	 * @return void
 	 */
 	static function updateReport_ScheduledInfo($userid, $reportid, $isScheduled, $scheduledFormat, $scheduledInterval, $scheduledRecipients, $scheduledTime) {

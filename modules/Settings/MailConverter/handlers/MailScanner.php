@@ -28,6 +28,7 @@ class Vtiger_MailScanner {
 	/** DEBUG functionality. */
 	var $debug = false;
 	/**
+	 * @param string $message
 	 * @return void
 	 */
 	function log($message) {
@@ -38,6 +39,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Constructor.
+	 * @param Vtiger_MailScannerInfo $scannerinfo
 	 */
 	function __construct($scannerinfo) {
 		$this->_scannerinfo = $scannerinfo;

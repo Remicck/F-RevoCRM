@@ -47,6 +47,9 @@ class SMSNotifier_IndiaSms_Provider implements SMSNotifier_ISMSProvider_Model {
 		$this->_parameters[$key] = $value;
 	}
 
+	/**
+	 * @param string|bool $defvalue
+	 */
 	public function getParameter($key, $defvalue = false) {
 		if (isset($this->_parameters[$key])) {
 			return $this->_parameters[$key];

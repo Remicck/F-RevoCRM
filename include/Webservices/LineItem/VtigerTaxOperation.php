@@ -87,6 +87,7 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param string $id
 	 * @return void
 	 */
 	private function dropRow($id) {

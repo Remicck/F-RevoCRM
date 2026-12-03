@@ -142,6 +142,9 @@ class CustomView extends CRMEntity {
 		return $viewid;
 	}
 
+	/**
+	 * @param string $viewname
+	 */
 	function getViewIdByName($viewname, $module) {
 		global $adb;
 		if (isset($viewname)) {
@@ -201,6 +204,7 @@ class CustomView extends CRMEntity {
 	 * @param $viewid :: Type Integer
 	 * $viewid will make the corresponding selected
 	 * @returns  $customviewCombo :: Type String
+	 * @param bool $markselected
 	 * @return string
 	 */
 	function getCustomViewCombo($viewid = '', $markselected = true) {
@@ -1310,12 +1314,13 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the realvalues for the given value
-	 * @param $tablename :: type string
-	 * @param $fieldname :: type string
+	 * @param string $tablename :: type string
+	 * @param string $fieldname :: type string
 	 * @param $comparator :: type string
-	 * @param $value :: type string
+	 * @param string $value :: type string
 	 * @returns  $value as a string in the following format
 	 * 	  $tablename.$fieldname comparator
+	 * @param string $datatype
 	 */
 	function getRealValues($tablename, $fieldname, $comparator, $value, $datatype) {
 		//we have to add the fieldname/tablename.fieldname and the corresponding value (which we want) we can add here. So that when these LHS field comes then RHS value will be replaced for LHS in the where condition of the query
@@ -1989,6 +1994,7 @@ class CustomView extends CRMEntity {
 
 	//Function to check if the current user is able to see the customView
 	/**
+	 * @param string $action
 	 * @return string
 	 */
 	function isPermittedCustomView($record_id, $action, $module) {

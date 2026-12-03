@@ -82,6 +82,7 @@ function getConvertSoToInvoice($focus,$so_focus,$soid)
 * Param $focus - module object
 * Param $seid - sales entity id
 * Return type is an object array
+* @param CRMEntity|object $focus
 */
 function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = false)
 {

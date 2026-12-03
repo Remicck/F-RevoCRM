@@ -16,6 +16,9 @@
 if(!isset($__cache_vtiger_imagepath)) {
 	$__cache_vtiger_imagepath = Array();
 }
+/**
+ * @param string $imagename
+ */
 function vtiger_imageurl($imagename, $themename) {
 	global $__cache_vtiger_imagepath;
 	if($__cache_vtiger_imagepath[$imagename]) {
@@ -66,6 +69,7 @@ $__cache_module_activeinfo = Array();
 
 /**
  * Fetch module active information at one shot, but return all the information fetched.
+ * @param bool $force
  */
 function vtlib_prefetchModuleActiveInfo($force = true) {
 	global $__cache_module_activeinfo;
@@ -146,6 +150,7 @@ function vtlib_moduleAlwaysActive() {
 
 /**
  * Toggle the module (enable/disable)
+ * @param bool $enable_disable
  * @return void
  */
 function vtlib_toggleModuleAccess($modules, $enable_disable) {
@@ -287,6 +292,9 @@ function vtlib_setup_modulevars($module, $focus) {
 		if(!isset($focus->$check)) $focus->$check = __vtlib_get_modulevar_value($module, $check);
 	}
 }
+/**
+ * @param string $varname
+ */
 function __vtlib_get_modulevar_value($module, $varname) {
 	$mod_var_mapping =
 		Array(
@@ -579,6 +587,7 @@ function vtlib_getPicklistValues_AccessibleToAll($field_columnname) {
 
 /**
  * Get all picklist values for a non-standard picklist type.
+ * @param string $field_columnname
  */
 function vtlib_getPicklistValues($field_columnname) {
 	global $adb;
@@ -620,6 +629,7 @@ function vtlib_isCustomModule($moduleName) {
 
 /**
  * Get module specific smarty template path.
+ * @param string $module
  * @return string
  */
 function vtlib_getModuleTemplate($module, $templateName) {
@@ -741,6 +751,7 @@ function vtlib_purify($input, $ignore = false) {
 /**
  * To purify malicious html event attributes
  * @param string $value
+ * @param bool $replaceAll
  * @return string
  */
 function purifyHtmlEventAttributes($value,$replaceAll = false){
@@ -950,6 +961,10 @@ function vtlib_addSettingsLink($linkName, $linkURL, $blockName = false) {
  * split : Case sensitive.
  */
 if (!function_exists('split')) {
+    /**
+     * @param string $pattern
+     * @param int|null $limit
+     */
     function split($pattern, $string, $limit = null) {
         $regex = '/' . preg_replace('/\//', '\\/', $pattern) . '/';
         return preg_split($regex, $string, $limit);
@@ -958,6 +973,7 @@ if (!function_exists('split')) {
 }
 
 /**
+ * @param bool $ignore_case
  * @return bool|int
  */
 function php7_compat_ereg($pattern, $str, $ignore_case=false) {

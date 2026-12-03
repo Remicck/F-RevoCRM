@@ -59,7 +59,11 @@ class PerformancePrefs {
 		}
 		return $defvalue;
 	}
-	/** Get boolean value */
+	/**
+	 * Get boolean value
+	 * @param string $key
+	 * @param bool $defvalue
+	 */
 	static function getBoolean($key, $defvalue=false) {
 		return self::get($key, $defvalue);
 	}
@@ -210,6 +214,7 @@ class PearDatabase{
     function hasFailedTransaction(){ return $this->database->HasFailedTrans();   }
 
     /**
+     * @param string $msg
      * @return bool
      */
     function checkError($msg='', $dieOnError=false) {
@@ -252,6 +257,8 @@ class PearDatabase{
 	/* SQLTime logging */
 	protected $logSqlTimingID = false;
 	/**
+	 * @param float $startat
+	 * @param float $endat
 	 * @return void
 	 */
 	function logSqlTiming($startat, $endat, $sql, $params=false) {
@@ -304,6 +311,7 @@ class PearDatabase{
 
 	/**
 	 * Execute SET NAMES UTF-8 on the connection based on configuration.
+	 * @param bool $force
 	 * @return void
 	 */
 	function executeSetNamesUTF8SQL($force = false) {
@@ -489,6 +497,11 @@ class PearDatabase{
 	return $result;
     }
 
+    /**
+     * @param float|int $start
+     * @param bool $dieOnError
+     * @param string $msg
+     */
     function limitQuery($sql,$start,$count, $dieOnError=false, $msg='')
     {
 	global $log;
@@ -757,6 +770,9 @@ class PearDatabase{
     ## Code-Contribution given by weigelt@metux.de - Ends
 
     /* ADODB newly added. replacement for mysql_result() */
+    /**
+     * @param int $row
+     */
     function query_result(&$result, $row, $col=0) {
 		if (!is_object($result))
 	                throw new Exception("result is not an object");
@@ -771,6 +787,9 @@ class PearDatabase{
     }
 
 	// Function to get particular row from the query result
+	/**
+	 * @param int $row
+	 */
 	function query_result_rowdata(&$result, $row=0) {
 		if (!is_object($result))
                 throw new Exception("result is not an object");
@@ -814,6 +833,11 @@ class PearDatabase{
 		return $rows;
     }
 
+    /**
+     * @param string $sql
+     * @param bool $dieOnError
+     * @param string $msg
+     */
     function requireSingleResult($sql, $dieOnError=false,$msg='', $encode=true) {
 		$result = $this->query($sql, $dieOnError, $msg);
 
@@ -825,6 +849,10 @@ class PearDatabase{
 	/* function which extends requireSingleResult api to execute prepared statment
 	 */
 
+    /**
+     * @param string $sql
+     * @param bool $dieOnError
+     */
     function requirePsSingleResult($sql, $params, $dieOnError=false,$msg='', $encode=true) {
 		$result = $this->pquery($sql, $params, $dieOnError, $msg);
 
@@ -885,6 +913,7 @@ class PearDatabase{
     }
 
     /**
+     * @param bool $dieOnError
      * @return void
      */
     function connect($dieOnError = false) {
@@ -1067,6 +1096,9 @@ class PearDatabase{
 		return $result;
     }
 
+    /**
+     * @param string $tablename
+     */
     function getColumnNames($tablename) {
 		$this->println("ADODB getColumnNames table=".$tablename);
 		$this->checkConnection();
@@ -1081,6 +1113,11 @@ class PearDatabase{
 		return $colNames;
     }
 
+    /**
+     * @param string $tablename
+     * @param string $fldname
+     * @param string $str
+     */
     function formatString($tablename,$fldname, $str) {
 		$this->checkConnection();
 		$adoflds = $this->database->MetaColumns($tablename);
@@ -1101,6 +1138,9 @@ class PearDatabase{
 		return $str;
     }
 
+    /**
+     * @param bool $strip_quotes
+     */
     function formatDate($datetime, $strip_quotes=false) {
 		$this->checkConnection();
 		$db = &$this->database;

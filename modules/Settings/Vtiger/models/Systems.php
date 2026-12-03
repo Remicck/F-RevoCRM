@@ -57,6 +57,8 @@ class Settings_Vtiger_Systems_Model extends Vtiger_Base_Model{
     }
 
     /**
+     * @param string $type
+     * @param string $componentName
      * @return object
      */
     public static function getInstanceFromServerType($type,$componentName) {

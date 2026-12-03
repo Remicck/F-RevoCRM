@@ -85,6 +85,7 @@ class WebserviceField{
 	}
 
 	/**
+	 * @param int $rowNumber
 	 * @return WebserviceField
 	 */
 	public static function fromQueryResult($adb,$result,$rowNumber){
@@ -191,6 +192,7 @@ class WebserviceField{
 	}
 
 	/**
+	 * @param bool $nullable
 	 * @return void
 	 */
 	private function setNullable($nullable){
@@ -268,6 +270,9 @@ class WebserviceField{
 		return $this->fieldDataType;
 	}
 
+	/**
+	 * @param bool $hideDisabledModules
+	 */
 	public function getReferenceList($hideDisabledModules = true){
 		static $referenceList = array();
 		if($this->referenceList === null){

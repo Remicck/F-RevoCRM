@@ -14,6 +14,8 @@ class CustomerPortal_API_Response {
 	private $result = NULL;
 
 	/**
+	 * @param int|string $code
+	 * @param string $message
 	 * @return void
 	 */
 	function setError($code, $message) {
@@ -44,6 +46,7 @@ class CustomerPortal_API_Response {
 	}
 
 	/**
+	 * @param string $key
 	 * @return void
 	 */
 	function addToResult($key, $value) {

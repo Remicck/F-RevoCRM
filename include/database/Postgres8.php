@@ -15,6 +15,8 @@
 
 //Fix postgres queries
 /**
+ * @param string $query
+ * @param int $debug
  * @return string
  */
 function fixPostgresQuery($query,$log,$debug)
@@ -83,6 +85,7 @@ function fixPostgresQuery($query,$log,$debug)
 
 // Postgres8 will not accept a "tablename.*" entry in the GROUP BY clause
 /**
+ * @param string $fieldlist
  * @return bool|float|int|string|null
  */
 function expandStar($fieldlist,$log)
@@ -128,6 +131,7 @@ function expandStar($fieldlist,$log)
 
 //return an expanded table field list
 /**
+ * @param string $table
  * @return string
  */
 function expandRecord($table,$log)

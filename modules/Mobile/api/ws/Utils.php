@@ -44,6 +44,10 @@ class Mobile_WS_Utils {
 		return $array;
 	}
 	
+	/**
+	 * @param string $moduleName
+	 * @param string $where
+	 */
 	static function getModuleListQuery($moduleName, $where = '1=1') {
 		$module = CRMEntity::getInstance($moduleName);
 		return $module->create_list_query('', $where);

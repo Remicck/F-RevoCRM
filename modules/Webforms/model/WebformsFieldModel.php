@@ -69,6 +69,7 @@ class Webforms_Field_Model {
 	}
 
 	/**
+	 * @param int $required
 	 * @return void
 	 */
 	function setRequired($required) {

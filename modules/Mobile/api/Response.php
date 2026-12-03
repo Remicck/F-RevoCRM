@@ -14,6 +14,8 @@ class Mobile_API_Response {
 	private $result = NULL;
 	
 	/**
+	 * @param int|string $code
+	 * @param string $message
 	 * @return void
 	 */
 	function setError($code, $message) {

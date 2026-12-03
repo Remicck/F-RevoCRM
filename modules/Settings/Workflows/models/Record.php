@@ -24,6 +24,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return $this->get('summary');
 	}
 
+	/**
+	 * @param string $key
+	 */
 	public function get($key) {
 //		if($key == 'execution_condition') {
 //			$executionCondition = parent::get($key);

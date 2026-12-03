@@ -30,6 +30,7 @@ abstract class CustomerPortal_API_Abstract {
 	}
 
 	/**
+	 * @param CRMEntity $user
 	 * @return void
 	 */
 	protected function setActiveUser($user) {
@@ -56,6 +57,7 @@ abstract class CustomerPortal_API_Abstract {
 	}
 
 	/**
+	 * @param CRMEntity $customer
 	 * @return void
 	 */
 	protected function setActiveCustomer($customer) {
@@ -122,6 +124,9 @@ abstract class CustomerPortal_API_Abstract {
 		return $isAuthenticated;
 	}
 
+	/**
+	 * @param string $contactId
+	 */
 	protected function getParent($contactId) {
 		$sql = sprintf("SELECT account_id FROM Contacts WHERE id = '%s';", $contactId);
 		$result = vtws_query($sql, $this->getActiveUser());

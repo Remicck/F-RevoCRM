@@ -14,6 +14,8 @@ function GetRelatedList($module,$relatedmodule,$focus,$query,$button,$returnset,
 
 /**
  * Function that returns Activity History Query
+ * @param string $parentmodule
+ * @param string $query
  * @return string
  */
 function GetHistory($parentmodule,$query,$id){

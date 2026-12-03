@@ -364,6 +364,7 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string $fieldLabel
 	 * @return bool
 	 */
 	public function checkFieldExists($fieldLabel) {

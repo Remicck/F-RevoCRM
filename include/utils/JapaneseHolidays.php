@@ -256,6 +256,9 @@ class FR_JapaneseHolidays {
     /**
      * 指定月の第n月曜日を返す
      *
+     * @param int $year
+     * @param int $month
+     * @param int $nth
      * @return string 'Y-m-d'
      */
     private static function nthMonday($year, $month, $nth) {
@@ -268,6 +271,7 @@ class FR_JapaneseHolidays {
 
     /**
      * 春分日（1980〜2099年に有効な近似式）
+     * @param int $year
      * @return int
      */
     private static function vernalEquinoxDay($year) {
@@ -276,6 +280,7 @@ class FR_JapaneseHolidays {
 
     /**
      * 秋分日（1980〜2099年に有効な近似式）
+     * @param int $year
      * @return int
      */
     private static function autumnalEquinoxDay($year) {

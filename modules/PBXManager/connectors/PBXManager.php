@@ -97,6 +97,10 @@ class PBXManager_PBXManager_Connector {
         return self::$SETTINGS_REQUIRED_PARAMETERS;
     }
 
+    /**
+     * @param Vtiger_Request $details
+     * @param string $type
+     */
     protected function prepareParameters($details, $type) {
         switch ($type) {
             case 'ringing':

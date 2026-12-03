@@ -28,6 +28,7 @@ class WSAPP_BaseModel {
 	}
 
 	/**
+	 * @param string $key
 	 * @return $this
 	 */
 	public function set($key,$value){

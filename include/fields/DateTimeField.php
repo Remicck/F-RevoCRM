@@ -29,7 +29,7 @@ class DateTimeField {
 	}
 
 	/** Function to set date values compatible to database (YY_MM_DD)
-	 * @param $user -- value :: Type Users
+	 * @param Users|null $user -- value :: Type Users
 	 * @returns $insert_date -- insert_date :: Type string
 	 */
 	function getDBInsertDateValue($user = null) {
@@ -292,7 +292,7 @@ class DateTimeField {
 	}
 
 	/** Function to set timee values compatible to database (GMT)
-	 * @param $user -- value :: Type Users
+	 * @param Users|null $user -- value :: Type Users
 	 * @returns $insert_date -- insert_date :: Type string
 	 */
 	function getDBInsertTimeValue($user = null) {

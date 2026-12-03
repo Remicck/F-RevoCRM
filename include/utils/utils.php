@@ -62,8 +62,8 @@ define("RB_RECORD_UPDATED", 'update');
 
 /** Function to return a full name
   * @param $row -- row:: Type integer
-  * @param $first_column -- first column:: Type string
-  * @param $last_column -- last column:: Type string
+  * @param string $first_column -- first column:: Type string
+  * @param string $last_column -- last column:: Type string
   * @returns $fullname -- fullname:: Type string
   *
 * @return string
@@ -106,8 +106,8 @@ function return_name(&$row, $first_column, $last_column)
 }
 
 /** Function returns the user key in user array
-  * @param $add_blank -- boolean:: Type boolean
-  * @param $status -- user status:: Type string
+  * @param bool $add_blank -- boolean:: Type boolean
+  * @param string $status -- user status:: Type string
   * @param $assigned_user -- user id:: Type string
   * @param $private -- sharing type:: Type string
   * @returns $user_array -- user array:: Type array
@@ -186,6 +186,10 @@ function get_user_array($add_blank=true, $status="Active", $assigned_user="",$pr
 	return $user_array;
 }
 
+/**
+ * @param bool $add_blank
+ * @param string $status
+ */
 function get_group_array($add_blank=true, $status="Active", $assigned_user="",$private="",$module = false)
 {
 	global $log;
@@ -1102,6 +1106,7 @@ function utf8RawUrlDecode ($source) {
 
 /**
 *simple HTML to UTF-8 conversion:
+  * @param string $data
   */
 function html_to_utf8 ($data)
 {
@@ -1112,6 +1117,7 @@ function html_to_utf8 ($data)
 	}
 
 /**
+ * @param string $data
  * @return string
  */
 function _html_to_utf8 ($data)
@@ -1158,6 +1164,7 @@ function generateQuestionMarks($items_list) {
 
 /**
 * Function to find the UI type of a field based on the uitype id
+  * @param string $reqtype
   * @return bool
   */
 function is_uitype($uitype, $reqtype) {
@@ -1187,9 +1194,10 @@ function escape_single_quotes($value) {
 /**
  * Function to format the input value for SQL like clause.
  * @param $str - Input string value to be formatted.
- * @param $flag - By default set to 0 (Will look for cases %string%).
+ * @param int $flag - By default set to 0 (Will look for cases %string%).
  *                If set to 1 - Will look for cases %string.
  *                If set to 2 - Will look for cases string%.
+  * @param bool $is_field
  * @return String formatted as per the SQL like clause requirement
   */
 function formatForSqlLike($str, $flag=0,$is_field=false) {
@@ -1678,6 +1686,7 @@ function DeleteEntity($module,$return_module,$focus,$record,$return_id) {
 
 /**
  * Function to related two records of different entity types
+  * @param CRMEntity $focus
   * @return void
   */
 function relateEntities($focus, $sourceModule, $sourceRecordId, $destinationModule, $destinationRecordIds) {
@@ -1705,6 +1714,8 @@ $_installOrUpdateVtlibModule = array();
  * @param - $packagepath - Complete path to the zip file of the Module
   */
 /**
+ * @param string $packagepath
+ * @param bool $customized
  * @return void
  */
 function installVtlibModule($packagename, $packagepath, $customized=false) {
@@ -1754,6 +1765,9 @@ function installVtlibModule($packagename, $packagepath, $customized=false) {
 }
 
 /**
+ * @param string $packagename
+ * @param string $packagepath
+ * @param bool $customized
  * @return void
  */
 function installVtlibModuleWithoutFiles($packagename, $packagepath, $customized=false) {
@@ -1802,6 +1816,7 @@ function installVtlibModuleWithoutFiles($packagename, $packagepath, $customized=
  * @param - $packagepath - Complete path to the zip file of the Module
  */
 /**
+ * @param string $packagepath
  * @return void
  */
 function updateVtlibModule($module, $packagepath) {
@@ -1837,6 +1852,8 @@ function updateVtlibModule($module, $packagepath) {
 }
 
 /**
+ * @param string $module
+ * @param string $packagepath
  * @return void
  */
 function updateVtlibModuleWithoutFiles($module, $packagepath) {
@@ -2071,6 +2088,7 @@ function getBlockName($blockid) {
 }
 
 /**
+ * @param string $string
  * @return bool
  */
 function validateAlphaNumericInput($string){
@@ -2241,6 +2259,7 @@ function getActivityRelatedContacts($activityId) {
 }
 
 /**
+ * @param string $leadId
  * @return bool
  */
 function isLeadConverted($leadId) {
@@ -2257,6 +2276,9 @@ function isLeadConverted($leadId) {
 	return false;
 }
 
+/**
+ * @param string $excludedRecords
+ */
 function getSelectedRecords($input,$module,$idstring,$excludedRecords) {
 	global $current_user, $adb;
 
@@ -2360,6 +2382,9 @@ function getSelectAllQuery($input,$module) {
 	return $result;
 }
 
+/**
+ * @param string $id
+ */
 function getCampaignAccountIds($id) {
 	global $adb;
 	$sql="SELECT vtiger_account.accountid as id FROM vtiger_account
@@ -2370,6 +2395,9 @@ function getCampaignAccountIds($id) {
 	return $result;
 }
 
+/**
+ * @param string $id
+ */
 function getCampaignContactIds($id) {
 	global $adb;
 	$sql="SELECT vtiger_contactdetails.contactid as id FROM vtiger_contactdetails
@@ -2380,6 +2408,9 @@ function getCampaignContactIds($id) {
 	return $result;
 }
 
+/**
+ * @param string $id
+ */
 function getCampaignLeadIds($id) {
 	global $adb;
 	$sql="SELECT vtiger_leaddetails.leadid as id FROM vtiger_leaddetails
@@ -2619,6 +2650,7 @@ function deleteRecordFromDetailViewNavigationRecords($recordId, $cvId, $moduleNa
 }
 
 /**
+ * @param Users_Record_Model|string $userModel
  * @return void
  */
 function sendMailToUserOnDuplicationPrevention($moduleName, $fieldData, $mailBody, $userModel = '') {

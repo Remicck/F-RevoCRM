@@ -68,6 +68,7 @@ class EmailTemplate {
 	}
 	
 	/**
+	 * @param float|int $depth
 	 * @return void
 	 */
 	public function process($params, $depth=0) {

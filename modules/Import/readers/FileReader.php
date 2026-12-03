@@ -91,6 +91,9 @@ class Import_FileReader_Reader {
 		return $fileHandler;
 	}
 
+	/**
+	 * @param string|null $value
+	 */
 	public function convertCharacterEncoding($value, $fromCharset, $toCharset) {
 		if (function_exists("mb_convert_encoding")) {
 			$value = mb_convert_encoding($value, $toCharset, $fromCharset);
@@ -150,6 +153,7 @@ class Import_FileReader_Reader {
 	}
 
 	/**
+	 * @param list<int|string> $columnNames
 	 * @return void
 	 */
 	public function addRecordToDB($columnNames, $fieldValues) { 

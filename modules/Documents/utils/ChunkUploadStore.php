@@ -227,6 +227,7 @@ class Documents_ChunkUploadStore {
 
     /**
      * 結合中ファイルのパスを返す
+     * @param string $uploadId
      * @return string
      */
     private static function getDataPath($uploadId) {
@@ -235,6 +236,7 @@ class Documents_ChunkUploadStore {
 
     /**
      * メタ情報を書き込む
+     * @param string $uploadId
      * @return void
      */
     private static function writeMeta($uploadId, $meta) {

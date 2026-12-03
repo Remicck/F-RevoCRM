@@ -26,6 +26,7 @@ class PBXManager_PBXManager_Callbacks {
     }
 
     /**
+     * @param Vtiger_Request $request
      * @return void
      */
     function process($request){

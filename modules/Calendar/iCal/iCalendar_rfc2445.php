@@ -40,6 +40,9 @@ define('RFC2445_TYPE_URI',         12); // CAL_ADDRESS === URI
 define('RFC2445_TYPE_UTC_OFFSET',  13);
 
 
+/**
+ * @param string $string
+ */
 function rfc2445_fold($string) {
     if(strlen($string) <= RFC2445_FOLDED_LINE_LENGTH) {
         return $string;
@@ -67,6 +70,7 @@ function rfc2445_unfold($string) {
 }
 
 /**
+ * @param string $name
  * @return bool
  */
 function rfc2445_is_xname($name) {

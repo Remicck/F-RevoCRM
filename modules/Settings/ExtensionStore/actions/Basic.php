@@ -142,6 +142,7 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 
 	//Source from http:/		/php.net/manual/en/function.rmdir.php
 	/**
+	 * @param string $dirName
 	 * @return bool
 	 */
 	protected function deleteRecursively($dirName) {

@@ -35,6 +35,7 @@ class Mobile_UI_Viewer extends Vtiger_Viewer{
 	}
 
 	/**
+	 * @param string $templateName
 	 * @return Mobile_API_Response
 	 */
 	function process($templateName) {

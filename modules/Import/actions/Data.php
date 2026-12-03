@@ -526,6 +526,10 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		return true;
 	}
 
+	/**
+	 * @param bool $fillDefault
+	 * @param bool $checkMandatoryFieldValues
+	 */
 	public function transformForImport($fieldData, $moduleMeta, $cache, $fillDefault = true, $checkMandatoryFieldValues = true) {
 		global $current_user;
 		$adb = PearDatabase::getInstance();
@@ -987,6 +991,9 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		return $status;
 	}
 
+	/**
+	 * @param string $operation
+	 */
 	public function importRecord($recordData, $operation) {
 		$db = PearDatabase::getInstance();
 		$entityInfo = null;

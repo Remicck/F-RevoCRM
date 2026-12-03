@@ -96,6 +96,7 @@ class Documents_QuickCreateAjax_View extends Vtiger_IndexAjax_View {
 	}
 
 	/**
+	 * @param string $documentType
 	 * @return array<int, int|string>
 	 */
 	public function getFields($documentType){

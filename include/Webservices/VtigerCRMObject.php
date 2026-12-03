@@ -59,6 +59,7 @@ class VtigerCRMObject{
 	}
 	
 	/**
+	 * @param string $id
 	 * @return void
 	 */
 	public function setObjectId($id){
@@ -197,6 +198,7 @@ class VtigerCRMObject{
 	}
 
 	/**
+	 * @param string $id
 	 * @return bool
 	 */
 	public function delete($id){

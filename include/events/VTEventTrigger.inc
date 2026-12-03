@@ -20,6 +20,8 @@
 		const CACHE_LOOKUP_TYPE_ALL = 'ALL';
 
 		/**
+		 * @param object|bool $name
+		 * @param bool $force
 		 * @return void
 		 */
 		static function initCache($name = false, $force = false) {
@@ -58,6 +60,7 @@
 			return false;
 		}
 		/**
+		 * @param object|bool $name
 		 * @return void
 		 */
 		static function clearCache($name = false) {

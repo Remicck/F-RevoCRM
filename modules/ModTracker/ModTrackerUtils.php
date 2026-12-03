@@ -5,6 +5,7 @@ require_once dirname(__FILE__) .'/ModTracker.php';
 class ModTrackerUtils
 {
 	/**
+	 * @param string $status
 	 * @return void
 	 */
 	static function modTrac_changeModuleVisibility($tabid,$status) {

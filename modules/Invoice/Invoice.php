@@ -172,6 +172,7 @@ class Invoice extends CRMEntity {
 
 	/**
 	 * Customizing the Delete procedure.
+	 * @param string $module
 	 * @return void
 	 */
 	function trash($module, $recordId) {

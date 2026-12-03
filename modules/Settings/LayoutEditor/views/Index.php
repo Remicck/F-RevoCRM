@@ -279,6 +279,7 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 	 * Setting module related Information to $viewer (for Vtiger7)
 	 * @param mixed $request
 	 * @param mixed $moduleModel
+	 * @param Settings_LayoutEditor_Field_Model|bool $cleanFieldModel
 	 * @return void
 	 */
 	public function setModuleInfo($request, $moduleModel, $cleanFieldModel = false) {

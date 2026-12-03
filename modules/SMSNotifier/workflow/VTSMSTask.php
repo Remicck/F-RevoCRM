@@ -75,6 +75,9 @@ class VTSMSTask extends VTTask {
 		
 	}
 
+	/**
+	 * @param VTEntityCache $entityCache
+	 */
 	public function getRelatedIdsFromTemplate($template, $entityCache, $entityId) {
 		$this->template = $template;
 		$this->cache = $entityCache;

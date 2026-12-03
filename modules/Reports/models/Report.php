@@ -17,6 +17,7 @@ class Vtiger_Report_Model extends Reports {
 	}
 
 	/**
+	 * @param string $reportId
 	 * @return $this
 	 */
 	function Reports($reportId = "") {

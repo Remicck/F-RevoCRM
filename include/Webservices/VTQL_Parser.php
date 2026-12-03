@@ -157,6 +157,9 @@ Array (
 	private $error_msg;
 	private $syntax_error;
 	private $user;
+/**
+ * @param VTQL_Lexer $lex
+ */
 function __construct($user, $lex,$out){
 	if(!is_array($out)){
 		$out = array();

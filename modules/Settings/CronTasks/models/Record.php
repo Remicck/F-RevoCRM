@@ -694,6 +694,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 	
     /**
+     * @param string $name
      * @return bool|Settings_CronTasks_Record_Model
      */
     public static function getInstanceByName($name) {

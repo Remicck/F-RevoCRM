@@ -112,6 +112,10 @@ class Mobile_WS_API {
 		return $this->controller;
 	}
 	
+	/**
+	 * @param string $className
+	 * @param string $handlerPath
+	 */
 	static function process(Mobile_API_Request $request, $user, $className, $handlerPath) {
 		
 		if(vtlib_isModuleActive('Mobile') === false) {

@@ -44,6 +44,9 @@ class Mobile_API_TestController {
 	private $session;
 	private $listing;
 	
+	/**
+	 * @param bool $printResponse
+	 */
 	function doPost($parameters, $printResponse = false) {
 		$client = new Vtiger_Net_Client($this->URL);
 		$response = $client->doPost($parameters);
@@ -52,6 +55,10 @@ class Mobile_API_TestController {
 		return $responseJSON;
 	}
 	
+	/**
+	 * @param string $username
+	 * @param string $password
+	 */
 	function doLoginAndFetchModules($username, $password) {
 		$responseJSON = $this->doPost(array(
 				'_operation' => 'loginAndFetchModules',
@@ -170,6 +177,8 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param string $recordid
+	 * @param bool $withGrouping
 	 * @return void
 	 */
 	function doFetchRecord($recordid, $withGrouping = false) {

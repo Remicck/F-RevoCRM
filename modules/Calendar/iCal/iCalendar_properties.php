@@ -25,6 +25,9 @@ class iCalendar_property {
 
     // If some property needs extra care with its parameters, override this
     // IMPORTANT: the parameter name MUST BE CAPITALIZED!
+    /**
+     * @param string $parameter
+     */
     function is_valid_parameter($parameter, $value) {
 
         if(is_array($value)) {
@@ -1343,6 +1346,7 @@ class iCalendar_property_x extends iCalendar_property {
     }
 
     /**
+     * @param string $name
      * @return bool
      */
     function set_name($name) {

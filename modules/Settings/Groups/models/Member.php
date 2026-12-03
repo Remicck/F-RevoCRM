@@ -91,12 +91,16 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param string $type
 	 * @return string
 	 */
 	public static function getQualifiedId($type, $id) {
 		return $type.':'.$id;
 	}
 
+	/**
+	 * @param string $type
+	 */
 	public static function getAllByTypeForGroup($groupModel, $type, $mode = self::GROUP_MODE) {
 		$db = PearDatabase::getInstance();
 		$members = array();
@@ -216,6 +220,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the groups
+	 * @param string $mode
 	 * @return array - Array of Settings_Groups_Record_Model instances
 	 */
 	public static function getAllByGroup($groupModel,$mode = self::GROUP_MODE) {

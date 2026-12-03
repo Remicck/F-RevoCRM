@@ -567,11 +567,13 @@ foreach($customviews as $key=>$customview)
 }
 
 	/** to store the details of the customview in vtiger_customview table
-	  * @param $viewname :: Type String
-	  * @param $setdefault :: Type Integer
-	  * @param $setmetrics :: Type Integer
-	  * @param $cvmodule :: Type String
+	  * @param string $viewname :: Type String
+	  * @param string $setdefault :: Type Integer
+	  * @param string $setmetrics :: Type Integer
+	  * @param string $cvmodule :: Type String
 	  * @returns  $customviewid of the stored custom view :: Type integer
+	 * @param string $status
+	 * @param string $userid
 	 */
 function insertCustomView($viewname,$setdefault,$setmetrics,$cvmodule,$status,$userid)
 {
@@ -592,6 +594,7 @@ function insertCustomView($viewname,$setdefault,$setmetrics,$cvmodule,$status,$u
 	/** to store the custom view columns of the customview in vtiger_cvcolumnlist table
 	  * @param $cvid :: Type Integer
 	  * @param $columnlist :: Type Array of columnlists
+	 * @param list<string> $columnslist
 	 * @return void
 	 */
 function insertCvColumns($CVid,$columnslist)
@@ -610,10 +613,10 @@ function insertCvColumns($CVid,$columnslist)
 
 	/** to store the custom view stdfilter of the customview in vtiger_cvstdfilter table
 	  * @param $cvid :: Type Integer
-	  * @param $filtercolumn($tablename:$columnname:$fieldname:$fieldlabel) :: Type String
-	  * @param $filtercriteria(filter name) :: Type String
-	  * @param $startdate :: Type String
-	  * @param $enddate :: Type String
+	  * @param string $filtercolumn($tablename:$columnname:$fieldname:$fieldlabel) :: Type String
+	  * @param string $filtercriteria(filter name) :: Type String
+	  * @param string $startdate :: Type String
+	  * @param string $enddate :: Type String
 	  * returns nothing
 	 * @return void
 	 */
@@ -630,7 +633,7 @@ function insertCvStdFilter($CVid,$filtercolumn,$filtercriteria,$startdate,$endda
 
 	/** to store the custom view advfilter of the customview in vtiger_cvadvfilter table
 	  * @param $cvid :: Type Integer
-	  * @param $filters :: Type Array('columnname'=>$tablename:$columnname:$fieldname:$fieldlabel,'comparator'=>$comparator,'value'=>$value)
+	  * @param list<array<string, string>> $filters :: Type Array('columnname'=>$tablename:$columnname:$fieldname:$fieldlabel,'comparator'=>$comparator,'value'=>$value)
 	  * returns nothing
 	 * @return void
 	 */

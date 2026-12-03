@@ -95,6 +95,10 @@ function vtws_convertPotential($entityvalues, $user) {
  * if mandatory field is not provided populate with '????'
  * returns the entity array.
  */
+/**
+ * @param object $entityHandler
+ * @param object $potentialHandler
+ */
 function vtws_populateConvertPotentialEntities($entityvalue, $entity, $entityHandler, $potentialHandler, $potentialinfo) {
 	global $adb, $log;
 	$entityName = $entityvalue['name'];

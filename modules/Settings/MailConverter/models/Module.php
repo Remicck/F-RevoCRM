@@ -170,6 +170,7 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param list<string> $folders
 	 * @return void
 	 */
 	public static function updateFolders($scannerId, $folders) {

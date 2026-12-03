@@ -37,6 +37,7 @@ class Encryption
 	}
 
 	/**
+	 * @param string $binaryInput
 	 * @return bool|string
 	 */
 	function bin2asc($binaryInput, $byteLength=8)
@@ -66,6 +67,7 @@ class Encryption
 		return $dec_message;
 	}
 	 /**
+	  * @param string $string
 	  * @return string
 	  */
 	 function xor_string($string)
@@ -77,6 +79,7 @@ class Encryption
 		 return $buf;
 	 }
 	/**
+	 * @param string $string
 	 * @return string
 	 */
 	function urlsafe_b64encode($string)

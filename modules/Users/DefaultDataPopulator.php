@@ -2347,6 +2347,7 @@ Should any need arise,please do give us a call.';
 	}
 
 	/**
+	 * @param list<array<string, string>> $paramArray
 	 * @return void
 	 */
 	function addInventoryRows($paramArray) {

@@ -100,6 +100,7 @@ class Leads_SaveConvertLead_View extends Vtiger_View_Controller {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	function showError($request, $exception=false) {

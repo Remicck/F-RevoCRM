@@ -28,6 +28,7 @@ class Mobile_WS_Controller {
 	}
 	
 	/**
+	 * @param CRMEntity $user
 	 * @return void
 	 */
 	protected function setActiveUser($user) {
@@ -56,11 +57,15 @@ class Mobile_WS_Controller {
 		return ($user !== false);
 	}
 	
+	/**
+	 * @param string $key
+	 */
 	function sessionGet($key, $defvaule = '') {
 		return Mobile_API_Session::get($key, $defvalue);
 	}
 	
 	/**
+	 * @param string $key
 	 * @return void
 	 */
 	function sessionSet($key, $value) {

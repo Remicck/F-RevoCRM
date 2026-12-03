@@ -273,6 +273,10 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		return $userGroupInstance->user_groups;
 	}
 
+	/**
+	 * @param string $query
+	 * @param bool $onlymine
+	 */
 	protected function queryForRecords($query, $onlymine=true) {
 		$user = Users_Record_Model::getCurrentUserModel();
 		if ($onlymine) {

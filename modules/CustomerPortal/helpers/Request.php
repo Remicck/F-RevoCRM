@@ -19,6 +19,9 @@ class CustomerPortal_API_Request {
 		$this->rawvaluemap = $rawvalues;
 	}
 
+	/**
+	 * @param bool $purify
+	 */
 	function get($key, $defvalue = '', $purify = true) {
 		if (isset($this->valuemap[$key])) {
 			return $purify ? vtlib_purify($this->valuemap[$key]) : $this->valuemap[$key];
@@ -44,6 +47,7 @@ class CustomerPortal_API_Request {
 	}
 
 	/**
+	 * @param string $key
 	 * @return void
 	 */
 	function set($key, $newvalue) {

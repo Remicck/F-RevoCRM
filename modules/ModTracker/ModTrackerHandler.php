@@ -13,6 +13,7 @@ require_once 'data/VTEntityDelta.php';
 class ModTrackerHandler extends VTEventHandler {
 
 	/**
+	 * @param string $eventName
 	 * @return void
 	 */
 	function handleEvent($eventName, $data) {

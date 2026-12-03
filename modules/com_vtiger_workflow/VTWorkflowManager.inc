@@ -388,6 +388,7 @@ class Workflow{
 	}
 
 	/**
+	 * @param string $recordId
 	 * @return bool
 	 */
 	function isCompletedForRecord($recordId) {
@@ -410,6 +411,7 @@ class Workflow{
 	}
 
 	/**
+	 * @param string $recordId
 	 * @return void
 	 */
 	function markAsCompletedForRecord($recordId) {

@@ -165,6 +165,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
     /**
 	 * Encrypt/Decrypt input.
 	 * @access private
+	 * @param bool $encrypt
 	 */
 	function __crypt($password, $encrypt=true) {
 		vimport('~~include/utils/encryption.php');

@@ -440,6 +440,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
     /**
 	 * Function to get all the accessible users
+	 * @param string $private
+	 * @param string|bool $module
 	 * @return array
 	 */
 	public function getAccessibleUsers($private="",$module = false) {
@@ -524,6 +526,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get all the accessible groups
+	 * @param string $private
+	 * @param string|bool $module
 	 * @return array
 	 */
 	public function getAccessibleGroups($private="",$module = false) {

@@ -36,6 +36,9 @@ class Reports_Field_Model extends Vtiger_Field_Model {
 		return $picklistValues;
 	}
 
+	/**
+	 * @param string $fieldName
+	 */
 	static function getFieldInfoByField($fieldName) {
 		$fieldInfo = array(
 			'mandatory' => false,

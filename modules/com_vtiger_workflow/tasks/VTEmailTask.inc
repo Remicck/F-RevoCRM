@@ -199,6 +199,7 @@ class VTEmailTask extends VTTask{
 	/**
 	 * Function to get contents of this task
 	 * @param object $entity
+	 * @param VTEntityCache|bool $entityCache
 	 * @return array contents
 	 */
 	public function getContents($entity, $entityCache=false) {
@@ -424,6 +425,8 @@ class VTEmailTask extends VTTask{
 	}
 
 	/**
+	 * @param Emails_Mailer_Model $mailerObj
+	 * @param bool $isBCC
 	 * @return void
 	 */
 	function addCCAddress($mailerObj, $address, $isBCC = false) {

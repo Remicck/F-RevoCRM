@@ -420,6 +420,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 	}
 
 	/**
+	 * @param list<string> $block
 	 * @return void
 	 */
 	private function retrieveMetaForBlock($block){

@@ -37,6 +37,7 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 	}
 
 	/**
+	 * @param string $name
 	 * @return $this
 	 */
 	public function setName($name) {

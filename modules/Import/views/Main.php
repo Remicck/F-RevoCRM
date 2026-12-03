@@ -113,6 +113,7 @@ class Import_Main_View extends Vtiger_View_Controller{
 	}
 
 	/**
+	 * @param bool $continueImport
 	 * @return void
 	 */
 	public static function showCurrentStatus($importInfo, $importStatusCount, $continueImport) {

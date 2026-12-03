@@ -21,6 +21,9 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 	 * Function to get the history of updates on a record
 	 * @param mixed $record - Record model
 	 * @param mixed $limit - number of latest changes that need to retrieved
+	 * @param int $parentRecordId
+	 * @param Vtiger_Paging_Model $pagingModel
+	 * @param string $moduleName
 	 * @return array - list of  ModTracker_Record_Model
 	 */
 	public static function getUpdates($parentRecordId, $pagingModel,$moduleName) {
@@ -68,6 +71,7 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param int $callerStatus
 	 * @return bool
 	 */
 	function checkStatus($callerStatus) {

@@ -163,6 +163,9 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 		return $siteUrl."/modules/SMSNotifier/callbacks/ClickATellNew.php?vtsecret=".$secret;
 	}
 	
+	/**
+	 * @param float|int $messageId
+	 */
 	function getMessageStatus($messageId) {
 		$db = PearDatabase::getInstance();
 		$query = "SELECT * FROM vtiger_smsnotifier_status WHERE smsmessageid=?";

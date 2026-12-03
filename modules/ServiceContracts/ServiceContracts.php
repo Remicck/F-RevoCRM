@@ -444,6 +444,7 @@ class ServiceContracts extends CRMEntity {
 
 	 // Function to Update the parent_id of HelpDesk with sc_related_to of ServiceContracts if the parent_id is not set.
 	 /**
+	  * @param int $focusId
 	  * @return void
 	  */
 	 function updateHelpDeskRelatedTo($focusId, $entityIds) {
@@ -474,6 +475,7 @@ class ServiceContracts extends CRMEntity {
 
 	// Function to Compute and Update the Used Units and Progress of the Service Contract based on all the related Trouble tickets.
 	/**
+	 * @param int $focusId
 	 * @return void
 	 */
 	function updateServiceContractState($focusId) {
@@ -533,6 +535,7 @@ class ServiceContracts extends CRMEntity {
 
 	// Function to Upate the Used Units of the Service Contract.
 	/**
+	 * @param float|int $usedUnits
 	 * @return void
 	 */
 	function updateUsedUnits($usedUnits) {

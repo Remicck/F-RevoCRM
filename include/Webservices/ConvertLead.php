@@ -16,6 +16,12 @@ require_once 'includes/Loader.php';
 vimport ('includes.runtime.Globals');
 vimport ('includes.runtime.BaseModel');
 
+/**
+ * @param null $assignedTo
+ * @param null $accountName
+ * @param null $avoidPotential
+ * @param null $potential
+ */
 function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPotential, $potential, $user) {
 
 	global $adb, $log;
@@ -206,6 +212,11 @@ function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPo
  * returns the entity array.
  */
 
+/**
+ * @param object $entityHandler
+ * @param object $leadHandler
+ * @param string $entityName
+ */
 function vtws_populateConvertLeadEntities($entityvalue, $entity, $entityHandler, $leadHandler, $leadinfo, $entityName) {
 	global $adb, $log;
 	$column = "";
@@ -265,6 +276,7 @@ function vtws_populateConvertLeadEntities($entityvalue, $entity, $entityHandler,
 
 //function to handle the transferring of related records for lead
 /**
+ * @param list<string> $leadIdComponents
  * @return bool
  */
 function vtws_convertLeadTransferHandler($leadIdComponents, $entityIds, $element) {

@@ -24,6 +24,7 @@ class MailManager_Config_Model {
 
 	/**
 	 * Get configuration parameter configured value or default one
+	 * @param string $key
 	 */
 	public static function get($key, $defvalue=false) {
 		if(isset(self::$MAILMANAGER_CONFIG)){

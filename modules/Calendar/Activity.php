@@ -350,8 +350,9 @@ class Activity extends CRMEntity {
 
 
 	/** Function to insert values in vtiger_activity_remainder table for the specified module,
-	  * @param $table_name -- table name:: Type varchar
+	  * @param string $table_name -- table name:: Type varchar
 	  * @param $module -- module:: Type varchar
+	 * @param string|float|int $recurid
 	 * @return void
 	 */
 	function insertIntoReminderTable($table_name,$module,$recurid)
@@ -678,6 +679,7 @@ function insertIntoRecurringTable(& $recurObj)
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	public function restoreCalenderEvent($module, $id)
@@ -1684,6 +1686,9 @@ function insertIntoRecurringTable(& $recurObj)
 	}
 
 	#顧客企業の関連ID(顧客担当者・案件)の配列を得る
+	/**
+	 * @param string $moduleName
+	 */
 	public function getAccountsRelatedIdList($accountid, $moduleName) {
 		global $adb;
 		if ($moduleName == "Contacts") {
@@ -1709,6 +1714,7 @@ function insertIntoRecurringTable(& $recurObj)
 
 	#関連IDの配列から最終活動日を得る
 	/**
+	 * @param string $moduleName
 	 * @return int|string|null
 	 */
 	public function getLastActionDateFromList($parentIdList, $moduleName) {

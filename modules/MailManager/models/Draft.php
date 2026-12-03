@@ -57,6 +57,9 @@ class MailManager_Draft_Model {
 		return $clause;
 	}
 
+	/**
+	 * @param string|null $where
+	 */
 	public function getDrafts($page, $limit, $folder, $where = null) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$handler = vtws_getModuleHandlerFromName('Emails', $currentUserModel);
@@ -134,6 +137,9 @@ class MailManager_Draft_Model {
 		return $draftMail;
 	}
 
+	/**
+	 * @param string $crmid
+	 */
 	public function getAttachmentDetails($crmid) {
 		$db = PearDatabase::getInstance();
 
@@ -206,6 +212,8 @@ class MailManager_Draft_Model {
 	}
 
 	/**
+	 * @param int|string|null $emailId
+	 * @param string $parentIds
 	 * @return void
 	 */
 	public function saveEmailParentRel($emailId, $parentIds) {
@@ -267,6 +275,7 @@ class MailManager_Draft_Model {
 	}
 
 	/**
+	 * @param string $to_string
 	 * @return string
 	 */
 	public function getParentFromEmails($to_string) {

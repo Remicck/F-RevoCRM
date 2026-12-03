@@ -184,6 +184,9 @@ class iCalendar_parameter {
         }
     }
 
+    /**
+     * @param string $parameter
+     */
     function do_value_formatting($parameter, $value) {
         switch($parameter) {
             // Parameters of type CAL-ADDRESS or URI MUST be double-quoted

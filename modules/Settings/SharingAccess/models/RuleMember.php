@@ -79,6 +79,7 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param string $qualifiedId
 	 * @return bool|Vtiger_Base_Model
 	 */
 	public static function getInstance($qualifiedId) {

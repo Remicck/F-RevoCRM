@@ -140,6 +140,9 @@ class Webform_Capture {
 	}
 
 	/**
+	 * @param string|bool $url
+	 * @param string|bool $success
+	 * @param string|bool $failure
 	 * @return void
 	 */
 	protected function sendResponse($url, $success = false, $failure = false) {

@@ -388,6 +388,9 @@ class VTFieldExpressionEvaluater{
 		}
 	}
 
+	/**
+	 * @param VTExpressionSymbol $sym
+	 */
 	function env($sym){
 		if($this->env) {
 			global $current_user;

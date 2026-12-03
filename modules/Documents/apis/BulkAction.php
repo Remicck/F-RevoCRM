@@ -173,6 +173,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * 対象が存在するドキュメントかどうか
+	 * @param int $recordId
 	 * @return bool
 	 */
 	private function isDocument($recordId) {
@@ -252,6 +253,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * 1件の失敗で全体を止めないため、ログにだけ残す
+	 * @param string $message
 	 * @return void
 	 */
 	private function logError($message, $exception) {

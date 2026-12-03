@@ -97,6 +97,7 @@ class Google {
      * Add widget to other module
      * @param String $widgetType
      * @param String $widgetName
+     * @param array<string, string> $moduleNames
      * @return
      */
     function addWidgetforSync($moduleNames, $widgetType = 'LISTVIEWSIDEBARWIDGET') {
@@ -118,6 +119,7 @@ class Google {
      * Remove widget from other modules.
      * @param String $widgetType
      * @param String $widgetName
+     * @param array<string, string> $moduleNames
      * @return
      */
     function removeWidgetforSync($moduleNames, $widgetType = 'LISTVIEWSIDEBARWIDGET') {

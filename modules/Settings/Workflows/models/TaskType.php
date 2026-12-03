@@ -45,6 +45,9 @@ class Settings_Workflows_TaskType_Model extends Vtiger_Base_Model {
 		return '?module=Workflows&parent=Settings&view=EditV7Task&type='.$this->getName();
 	}
 
+	/**
+	 * @param bool|class-string $taskClass
+	 */
 	public static function getInstanceFromClassName($taskClass) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery("SELECT * FROM com_vtiger_workflow_tasktypes where classname=?",array($taskClass));

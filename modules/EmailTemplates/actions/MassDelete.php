@@ -77,6 +77,7 @@ class EmailTemplates_MassDelete_Action extends Vtiger_Mass_Action {
 	 * $recordModel はオプショナルにして LSP 互換を保つ
 	 * (必須引数のままだと PHP 8 で「must be compatible」の Fatal error になり
 	 *  一括削除が一切動かなくなる)。
+	 * @param EmailTemplates_Record_Model|null $recordModel
 	 */
 	public function getRecordsListFromRequest(Vtiger_Request $request, $recordModel = null) {
 		$selectedIds = $request->get('selected_ids');

@@ -152,6 +152,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     /**
      * Function to save/update contact/account/lead record in Phonelookup table on every save
      * @param array $details
+     * @param bool $new
      * @return bool
      */
     public function receivePhoneLookUpRecord($fieldName, $details, $new){
@@ -228,6 +229,9 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     
     // Because, User is not related to crmentity 
     /**
+     * @param int $uitype
+     * @param string $value
+     * @param string $module
      * @return bool|string
      */
     public function buildSearchQueryWithUIType($uitype, $value, $module){

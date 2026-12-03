@@ -198,6 +198,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Apply required condition on the mail record.
+     * @param string $subrule
      */
     function apply($subrule, $mailrecord) {
         $matchfound = false;

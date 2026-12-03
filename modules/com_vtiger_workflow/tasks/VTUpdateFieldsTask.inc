@@ -588,6 +588,10 @@ class VTUpdateFieldsTask extends VTTask {
 		return $fieldValue;
 	}
 
+	/**
+	 * @param string $referencedModule
+	 * @param string $referenceField
+	 */
 	public function getReferenceFieldFocus($referencedModule,$referenceField,$referenceRecordId){
 		global $current_user;
 		$referenceRecordFocus = $this->referenceFieldFocusList[$referenceField][$referenceRecordId];
@@ -613,6 +617,10 @@ class VTUpdateFieldsTask extends VTTask {
 	}
 
 	//子モジュールのIDを取得する
+	/**
+	 * @param string $referenceField
+	 * @param string $related_module
+	 */
 	public function getChildReferenceRecordId($moduleName, $referenceField, $related_module, $parentRecordId){
 		global $currentModule, $adb;
 

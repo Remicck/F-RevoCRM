@@ -222,6 +222,10 @@ class VTCreateEntityTask extends VTTask {
 		$util->revertUser();
 	}
 
+	/**
+	 * @param string $referencedModule
+	 * @param string $referenceField
+	 */
 	public function getReferenceFieldFocus($referencedModule,$referenceField,$referenceRecordId){
 		global $current_user;
 		$referenceRecordFocus = $this->referenceFieldFocusList[$referenceField][$referencedModule][$referenceRecordId];

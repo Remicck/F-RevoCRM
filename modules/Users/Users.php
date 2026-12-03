@@ -455,6 +455,7 @@ class Users extends CRMEntity {
 	 * @param string $user name - Must be non null and at least 1 character.
 	 * @param string $user_password - Must be non null and at least 1 character.
 	 * @param string $new_password - Must be non null and at least 1 character.
+	 * @param bool $dieOnError
 	 * @return boolean - If passwords pass verification and query succeeds, return true, else return false.
 	 * @desc Verify that the current password is correct and write the new password to the DB.
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
@@ -538,6 +539,7 @@ class Users extends CRMEntity {
 	}
 
 	/**
+	 * @param string $password
 	 * @return bool
 	 */
 	function verifyPassword($password) {
@@ -766,7 +768,7 @@ class Users extends CRMEntity {
 	}
 
 	/** Function to insert values in the specifed table for the specified module
-	 * @param $table_name -- table name:: Type varchar
+	 * @param string $table_name -- table name:: Type varchar
 	 * @param $module -- module:: Type varchar
 	 * @return void
 	 */
@@ -957,7 +959,7 @@ class Users extends CRMEntity {
 
 
 	/** Function to insert values into the attachment table
-	 * @param $id -- entity id:: Type integer
+	 * @param int|string|null $id -- entity id:: Type integer
 	 * @param $module -- module:: Type varchar
 	 * @return void
 	 */
@@ -1051,6 +1053,7 @@ class Users extends CRMEntity {
 	 * @param $id -- user id:: Type varchar
 	 * @param $module -- module name:: Type varchar
 	 * @param $file_details -- file details array:: Type array
+	 * @param string $attachmentType
 	 * @return void
 	 */
 	function uploadAndSaveFile($id,$module,$file_details,$attachmentType='Attachment') {
@@ -1197,6 +1200,7 @@ class Users extends CRMEntity {
 	}
 
 	/**
+	 * @param string $home_string
 	 * @return int
 	 */
 	function getDefaultHomeModuleVisibility($home_string,$inVal) {
@@ -1213,6 +1217,7 @@ class Users extends CRMEntity {
 	}
 
 	/**
+	 * @param string $inVal
 	 * @return void
 	 */
 	function insertUserdetails($inVal) {
@@ -1340,7 +1345,7 @@ class Users extends CRMEntity {
 	}
 
 	/** function to save the order in which the modules have to be displayed in the home page for the specified user id
-	 * @param $id -- user id:: Type integer
+	 * @param int|string|null $id -- user id:: Type integer
 	 * @return void
 	 */
 	 function saveHomeStuffOrder($id)
@@ -1395,6 +1400,7 @@ class Users extends CRMEntity {
 	 * Function to get the column value of a field
 	 * @param $column_name -- Column name
 	 * @param $input_value -- Input value for the column taken from the User
+	 * @param string $datatype
 	 * @return Column value of the field.
 	 */
 	function get_column_value($columname, $fldvalue, $fieldname, $uitype, $datatype='') {
@@ -1471,6 +1477,8 @@ class Users extends CRMEntity {
 	}
 
 	/**
+	 * @param string $userId
+	 * @param int|string $transformToUserId
 	 * @return void
 	 */
 	function transformOwnerShipAndDelete($userId,$transformToUserId){

@@ -50,7 +50,7 @@ class MailManager_Connector_Connector {
 
 	/**
 	 * Connects to the Imap server with the given parameters
-	 * @param $model MailManager_Model_Mailbox Instance
+	 * @param MailManager_Mailbox_Model $model MailManager_Model_Mailbox Instance
 	 * $param $folder String optional - mail box folder name
 	 * @returns MailManager_Connector Object
 	 * @return MailManager_Connector_Connector
@@ -70,10 +70,10 @@ class MailManager_Connector_Connector {
 
 	/**
 	 * Opens up imap connection to the specified url
-	 * @param $url String - mail server url
+	 * @param string $url String - mail server url
 	 * @param $username String  - user name of the mail box
 	 * @param $password String  - pass word of the mail box
-	 * @param $baseUrl Optional - url of the mailserver excluding folder name.
+	 * @param string|bool $baseUrl Optional - url of the mailserver excluding folder name.
 	 *	This is used to fetch the folders of the mail box
 	 */
 	public function __construct($url, $username, $password, $baseUrl=false, $serverName = '') {
@@ -431,6 +431,10 @@ class MailManager_Connector_Connector {
 		return $folderList;
 	}
 
+	/**
+	 * @param string $toCharset
+	 * @param string $fromCharset
+	 */
 	public function convertCharacterEncoding($value, $toCharset, $fromCharset) {
 		if (function_exists('mb_convert_encoding')) {
 			$value = mb_convert_encoding($value, $toCharset, $fromCharset);

@@ -1094,8 +1094,8 @@ function getUserModuleSharingObjects($module,$userid,$def_org_share,$current_use
 
 /** Gives an array which contains the information for what all roles, groups and user's related module data that is to be shared  for the specified parent module and shared module 
 
-  * @param $par_mod -- parent module name:: Type varchar
-  * @param $share_mod -- shared module name:: Type varchar
+  * @param string $par_mod -- parent module name:: Type varchar
+  * @param string $share_mod -- shared module name:: Type varchar
   * @param $userid -- user id:: Type integer
   * @param $def_org_share -- default organization sharing permission array:: Type array
   * @param $mod_sharingrule_members -- Sharing Rule Members array:: Type array
@@ -1652,9 +1652,9 @@ function populateSharingtmptables($userid)
 
 /** Function to populate the read/wirte Sharing permissions data for the specified user into the database 
   * @param $userid -- user id:: Type integer
-  * @param $enttype -- can have the value of User or Group:: Type varchar
+  * @param string $enttype -- can have the value of User or Group:: Type varchar
   * @param $module -- module name:: Type varchar
-  * @param $pertype -- can have the value of read or write:: Type varchar
+  * @param string $pertype -- can have the value of read or write:: Type varchar
   * @param $var_name_arr - Variable to use instead of including the sharing access again
  * @return void
  */
@@ -1753,10 +1753,10 @@ function populateSharingPrivileges($enttype,$userid,$module,$pertype, $var_name_
 
 /** Function to populate the read/wirte Sharing permissions related module data for the specified user into the database 
   * @param $userid -- user id:: Type integer
-  * @param $enttype -- can have the value of User or Group:: Type varchar
+  * @param string $enttype -- can have the value of User or Group:: Type varchar
   * @param $module -- module name:: Type varchar
   * @param $relmodule -- related module name:: Type varchar
-  * @param $pertype -- can have the value of read or write:: Type varchar
+  * @param string $pertype -- can have the value of read or write:: Type varchar
   * @param $var_name_arr - Variable to use instead of including the sharing access again
  * @return void
  */

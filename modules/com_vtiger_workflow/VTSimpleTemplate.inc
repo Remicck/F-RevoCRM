@@ -138,6 +138,9 @@ class VTSimpleTemplate{
 		return preg_replace_callback('/\\$(\w+|\((\w+) : \(([_\w]+)\) (\w+)\))/', array($this,"matchHandler"), $this->template);
 	}
 
+	/**
+	 * @param string $fieldname
+	 */
 	function getCompanySetting($fieldname) {
 		return Settings_Vtiger_CompanyDetails_Model::getSetting($fieldname);
 	}

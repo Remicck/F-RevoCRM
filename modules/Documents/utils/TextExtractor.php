@@ -155,6 +155,8 @@ class Documents_TextExtractor {
 
 	// --- PDF ---
 	/**
+	 * @param string $mime
+	 * @param string $ext
 	 * @return bool
 	 */
 	private static function isPdf($mime, $ext) {
@@ -162,6 +164,7 @@ class Documents_TextExtractor {
 	}
 
 	/**
+	 * @param string $filePath
 	 * @return string
 	 */
 	private static function extractFromPdf($filePath) {
@@ -268,6 +271,8 @@ class Documents_TextExtractor {
 
 	// --- DOCX ---
 	/**
+	 * @param string $mime
+	 * @param string $ext
 	 * @return bool
 	 */
 	private static function isDocx($mime, $ext) {
@@ -277,6 +282,7 @@ class Documents_TextExtractor {
 	}
 
 	/**
+	 * @param string $filePath
 	 * @return string|null
 	 */
 	private static function extractFromDocx($filePath) {
@@ -294,6 +300,8 @@ class Documents_TextExtractor {
 
 	// --- XLSX ---
 	/**
+	 * @param string $mime
+	 * @param string $ext
 	 * @return bool
 	 */
 	private static function isXlsx($mime, $ext) {
@@ -302,6 +310,7 @@ class Documents_TextExtractor {
 	}
 
 	/**
+	 * @param string $filePath
 	 * @return string|null
 	 */
 	private static function extractFromXlsx($filePath) {
@@ -339,6 +348,8 @@ class Documents_TextExtractor {
 
 	// --- PPTX ---
 	/**
+	 * @param string $mime
+	 * @param string $ext
 	 * @return bool
 	 */
 	private static function isPptx($mime, $ext) {
@@ -347,6 +358,7 @@ class Documents_TextExtractor {
 	}
 
 	/**
+	 * @param string $filePath
 	 * @return string|null
 	 */
 	private static function extractFromPptx($filePath) {
@@ -375,6 +387,8 @@ class Documents_TextExtractor {
 
 	// --- Plain Text ---
 	/**
+	 * @param string $mime
+	 * @param string $ext
 	 * @return bool
 	 */
 	private static function isPlainText($mime, $ext) {
@@ -383,6 +397,7 @@ class Documents_TextExtractor {
 	}
 
 	/**
+	 * @param string $filePath
 	 * @return string|null
 	 */
 	private static function extractFromText($filePath) {
@@ -523,6 +538,7 @@ class Documents_TextExtractor {
 
 	/**
 	 * テキストを正規化（余分な空白・改行を整理）
+	 * @param string $text
 	 * @return string
 	 */
 	private static function normalizeText($text) {

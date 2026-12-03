@@ -517,6 +517,8 @@ function getListQuery($module, $where = '') {
  */
 
 /**
+ * @param string $module
+ * @param string $related
  * @return void
  */
 function setSessionVar($lv_array, $noofrows, $max_ent, $module = '', $related = '') {
@@ -567,6 +569,9 @@ function setSessionVar($lv_array, $noofrows, $max_ent, $module = '', $related = 
  */
 
 /**
+ * @param string $url_qry
+ * @param string $module
+ * @param string $related_module
  * @return string|null
  */
 function getRelatedTableHeaderNavigation($navigation_array, $url_qry, $module, $related_module, $recordid) {
@@ -776,6 +781,7 @@ function VT_getSimpleNavigationValues($start, $size, $total) {
 }
 
 /**
+ * @param float|int $limitStartRecord
  * @return string
  */
 function getRecordRangeMessage($listResult, $limitStartRecord, $totalRows = '') {

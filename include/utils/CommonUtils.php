@@ -36,6 +36,9 @@ function parse_calendardate() {
 	return Vtiger_Functions::currentUserJSDateFormat();
 }
 
+/**
+ * @param bool $encode
+ */
 function from_html($string, $encode = true) {
 	return Vtiger_Functions::fromHTML($string, $encode);
 }
@@ -60,6 +63,9 @@ function getTabid($module) {
 	return Vtiger_Functions::getModuleId($module);
 	}
 
+/**
+ * @param bool $onlyactive
+ */
 function getFieldid($tabid, $fieldname, $onlyactive = true) {
 	return Vtiger_Functions::getModuleFieldId($tabid, $fieldname, $onlyactive);
 }
@@ -88,10 +94,17 @@ function getContactName($contact_id) {
 	return Vtiger_Functions::getCRMRecordLabel($contact_id);
 }
 
+/**
+ * @param int $row_count
+ * @param string $module
+ */
 function getFullNameFromQResult($result, $row_count, $module) {
 	return Vtiger_Deprecated::getFullNameFromQResult($result, $row_count, $module);
 }
 
+/**
+ * @param string $module
+ */
 function getFullNameFromArray($module, $fieldValues) {
 	return Vtiger_Deprecated::getFullNameFromArray($module, $fieldValues);
 }
@@ -128,6 +141,9 @@ function getUserFullName($userid) {
 	return Vtiger_Functions::getUserRecordLabel($userid);
 }
 
+/**
+ * @param string $parent_id
+ */
 function getParentName($parent_id) {
 	return Vtiger_Functions::getCRMRecordLabel($parent_id);
 	}
@@ -166,6 +182,7 @@ function br2nl($str) {
  * This function is used to get the blockid of the customblock for a given module.
  * Takes the input parameter as $tabid - module tabid and $label - custom label
  * This returns string type value
+ * @param string $label
  */
 function getBlockId($tabid, $label) {
 	return Vtiger_Deprecated::getBlockId($tabid, $label);
@@ -210,6 +227,9 @@ function create_parenttab_data_file() {
 	return Vtiger_Deprecated::createModuleGroupMetaFile();
 }
 
+/**
+ * @param bool $compute
+ */
 function getEntityName($module, $ids_list, $compute=true) {
 	if ($compute) {
 		return Vtiger_Functions::computeCRMRecordLabels($module, $ids_list);
@@ -321,7 +341,7 @@ function getTagCloudView($id = "") {
 }
 
 /** Stores the option in database to display  the tagclouds or not for the current user
- * * @param $id -- user id:: Type integer
+ * * @param int|string|null $id -- user id:: Type integer
  * * Added to provide User based Tagcloud
  * */
 function SaveTagCloudView($id = "") {
@@ -398,6 +418,7 @@ function checkFileAccessForInclusion($filepath) {
 
 /**
  * Function to check the file deletion within the deletable (safe) directories
+ * @param string $filepath
  * @return void
  */
 function checkFileAccessForDeletion($filepath) {
@@ -406,6 +427,7 @@ function checkFileAccessForDeletion($filepath) {
 
 /**
  * Function to check the file access is made within web root directory.
+ * @param string $filepath
  * @return void
  */
 function checkFileAccess($filepath) {
@@ -443,7 +465,7 @@ function getOwnerNameList($idList) {
 
 /**
  * This function is used to get the blockid of the settings block for a given label.
- * @param $label - settings label
+ * @param string $label - settings label
  * @return string type value
  */
 function getSettingsBlockId($label) {
@@ -474,6 +496,7 @@ function getEntityFieldNames($module) {
  * @param1 $module - name of the module
  * @param2 $fieldsName - fieldname with respect to module (ex : 'Accounts' - 'accountname', 'Contacts' - 'lastname','firstname')
  * @param3 $fieldValues - array of fieldname and its value
+ * @param string $module
  * @return string $fieldConcatName - the entity field name for the module
  */
 function getEntityFieldNameDisplay($module, $fieldsName, $fieldValues) {
@@ -488,14 +511,23 @@ require_once('include/utils/VtlibUtils.php');
 
 // END
 
+/**
+ * @param string $string
+ */
 function vt_suppressHTMLTags($string) {
 	return Vtiger_Functions::suppressHTMLTags($string);
 }
 
+/**
+ * @param array<string, string>|array<int|string, string> $input
+ */
 function getSqlForNameInDisplayFormat($input, $module, $glue = ' ') {
 	return Vtiger_Deprecated::getSqlForNameInDisplayFormat($input, $module, $glue);
 }
 
+/**
+ * @param string $recordId
+ */
 function getModuleSequenceNumber($module, $recordId) {
 	return Vtiger_Deprecated::getModuleSequenceNumber($module, $recordId);
 	}

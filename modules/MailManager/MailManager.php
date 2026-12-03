@@ -12,6 +12,9 @@ require_once 'include/Webservices/Query.php';
 class MailManager {
 
 	/**
+	 * @param string $mailuid
+	 * @param int $emailid
+	 * @param int $crmid
 	 * @return void
 	 */
 	static function updateMailAssociation($mailuid, $emailid, $crmid) {
@@ -80,6 +83,9 @@ class MailManager {
 		return $filteredResult;
 	}
 
+	/**
+	 * @param int $mailuid
+	 */
 	static function lookupMailAssociation($mailuid) {
 		global $adb;
 
@@ -109,6 +115,7 @@ class MailManager {
 	}
 
 	/**
+	 * @param string $module
 	 * @return bool
 	 */
 	static function checkModuleWriteAccessForCurrentUser($module) {

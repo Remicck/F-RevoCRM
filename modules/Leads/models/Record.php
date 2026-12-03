@@ -212,6 +212,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function returns field mapped to Leads field, used in Lead Convert for settings the field values
 	 * @param string $fieldName
+	 * @param string $moduleName
 	 * @return string
 	 */
 	function getConvertLeadMappedField($fieldName, $moduleName) {

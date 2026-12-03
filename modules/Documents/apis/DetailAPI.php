@@ -287,6 +287,7 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * 取引系モジュールのサマリ情報（日付・金額）を取得する
+	 * @param int $crmId
 	 */
 	private function getTransactionSummary($db, $crmId, $moduleName) {
 		$fieldMap = array(
@@ -340,6 +341,7 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 	 *
 	 * 階層の深さで打ち切らない。ただし親子関係が循環しているデータでも
 	 * 止まるよう、たどったフォルダを記録して二度目は打ち切る。
+	 * @param int $folderId
 	 */
 	private function getFolderPath($db, $folderId) {
 		$path = array();

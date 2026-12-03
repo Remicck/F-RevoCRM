@@ -160,6 +160,9 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 		return $settingsMenItems;
 	}
 
+	/**
+	 * @param Vtiger_Request $request
+	 */
 	static function getActiveBlockName($request) {
 		$finalResult = array();
 		$view = $request->get('view');

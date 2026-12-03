@@ -19,6 +19,7 @@ include_once 'include/recaptcha/recaptchalib.php';
 class Webform_CheckCaptcha {
 
 	/**
+	 * @param string $request
 	 * @return void
 	 */
 	function checkCaptchaNow($request) {
@@ -46,6 +47,7 @@ class Webform_CheckCaptcha {
 	}
 
 	/**
+	 * @param bool $success
 	 * @return void
 	 */
 	protected function sendResponse($success, $callId) {

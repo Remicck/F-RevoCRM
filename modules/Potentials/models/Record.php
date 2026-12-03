@@ -121,6 +121,7 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function returns field mapped to Potentials field, used in Potential Convert for settings the field values
 	 * @param string $fieldName
+	 * @param string $moduleName
 	 * @return string
 	 */
 	function getConvertPotentialMappedField($fieldName, $moduleName) {

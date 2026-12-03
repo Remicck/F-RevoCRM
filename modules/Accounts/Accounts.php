@@ -1728,6 +1728,9 @@ class Accounts extends CRMEntity {
 	}
 
 	/* Function to get related contact ids for an account record*/
+	/**
+	 * @param int|null $id
+	 */
 	function getRelatedContactsIds($id = null) {
 		global $adb;
 		if($id ==null)

@@ -532,6 +532,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 	/**
 	 * Function to retieve display value for a value
 	 * @param string $value - value which need to be converted to display value
+	 * @param bool $skipConversion
 	 * @return string - converted display value
 	 */
 	public function getCurrencyDisplayValue($value, $skipConversion = false) {

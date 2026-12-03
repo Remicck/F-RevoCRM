@@ -52,6 +52,7 @@ class Vtiger_MailRecord {
 	/** DEBUG Functionality. */
 	var $debug = false;
 	/**
+	 * @param string|list<int|string>|bool $message
 	 * @return void
 	 */
 	function log($message=false) {
@@ -287,6 +288,7 @@ class Vtiger_MailRecord {
 	}
 	// Modified: http://in2.php.net/manual/en/function.imap-fetchstructure.php#85685	
 	/**
+	 * @param float|int|string $partno
 	 * @return void
 	 */
 	function __getpart($imap, $messageid, $p, $partno) {

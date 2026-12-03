@@ -100,6 +100,7 @@ class VTWorkflowUtils {
 
 	/**
 	 * Insert redirection script
+	 * @param string $to
 	 * @return void
 	 */
 	function redirectTo($to, $message) {

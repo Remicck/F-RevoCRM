@@ -50,6 +50,9 @@ class VTEventConditionParserParser extends AntlrParser {
     
     
 
+        /**
+         * @param CommonTokenStream $input
+         */
         public function __construct($input, $state = null) {
             if($state==null){
                 $state = new RecognizerSharedState();

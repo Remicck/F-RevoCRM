@@ -14,12 +14,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/cron/send_mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function sendmail\\(\\) has parameter \\$filename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/cron/send_mail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function sendmail\\(\\) has parameter \\$from with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -242,7 +236,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
+	'message' => '#^Cannot access offset string on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -326,12 +320,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:buildSearchQueryForFieldTypes\\(\\) has parameter \\$uitypes with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CRMEntity\\:\\:buildSearchQueryForFieldTypes\\(\\) has parameter \\$value with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -380,12 +368,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:deleteRelation\\(\\) has parameter \\$table_name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CRMEntity\\:\\:generateReportsQuery\\(\\) has parameter \\$module with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -411,12 +393,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method CRMEntity\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -494,12 +470,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:getRelationQuery\\(\\) has parameter \\$column_name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CRMEntity\\:\\:getRelationQuery\\(\\) has parameter \\$module with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -519,12 +489,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method CRMEntity\\:\\:getRelationQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:getRelationQuery\\(\\) has parameter \\$table_name with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -788,12 +752,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:initRequiredFields\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CRMEntity\\:\\:initSortByField\\(\\) has parameter \\$module with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -920,18 +878,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:resolve_query_result_value\\(\\) has parameter \\$columnname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:resolve_query_result_value\\(\\) has parameter \\$index with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CRMEntity\\:\\:resolve_query_result_value\\(\\) has parameter \\$result with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -1010,12 +956,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:setModuleSeqNumber\\(\\) has parameter \\$mode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CRMEntity\\:\\:setModuleSeqNumber\\(\\) has parameter \\$module with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -1052,12 +992,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:setupTemporaryTable\\(\\) has parameter \\$tableName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CRMEntity\\:\\:trackLinkedInfo\\(\\) has parameter \\$crmid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -1082,19 +1016,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:trackUnLinkedInfo\\(\\) has parameter \\$crmid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CRMEntity\\:\\:trackUnLinkedInfo\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:trackUnLinkedInfo\\(\\) has parameter \\$with_crmid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -1778,12 +1700,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/Tracker.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Tracker\\:\\:track_view\\(\\) has parameter \\$item_summary with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/Tracker.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Tracker\\:\\:track_view\\(\\) has parameter \\$user_id with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -1856,12 +1772,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/VTEntityDelta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTEntityDelta\\:\\:getCurrentValue\\(\\) has parameter \\$fieldName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/VTEntityDelta.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTEntityDelta\\:\\:getCurrentValue\\(\\) has parameter \\$moduleName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -1876,12 +1786,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method VTEntityDelta\\:\\:getEntityDelta\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/data/VTEntityDelta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEntityDelta\\:\\:getEntityDelta\\(\\) has parameter \\$forceFetch with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/data/VTEntityDelta.php',
 ];
@@ -1959,12 +1863,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VTEntityDelta\\:\\:handleEvent\\(\\) has parameter \\$entityData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/data/VTEntityDelta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEntityDelta\\:\\:handleEvent\\(\\) has parameter \\$eventName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/data/VTEntityDelta.php',
@@ -2108,6 +2006,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ChartUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "/" between non\\-falsy\\-string and 5 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/ChartUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to method getReferenceFieldDetails\\(\\) on an unknown class Intance\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
@@ -2246,43 +2150,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ChartUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ChartUtils\\:\\:getBarChart\\(\\) has parameter \\$cachedFileName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ChartUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ChartUtils\\:\\:getBarChart\\(\\) has parameter \\$charttype with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ChartUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ChartUtils\\:\\:getBarChart\\(\\) has parameter \\$color with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ChartUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ChartUtils\\:\\:getBarChart\\(\\) has parameter \\$height with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ChartUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ChartUtils\\:\\:getBarChart\\(\\) has parameter \\$target with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ChartUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ChartUtils\\:\\:getBarChart\\(\\) has parameter \\$title with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ChartUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ChartUtils\\:\\:getBarChart\\(\\) has parameter \\$width with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ChartUtils.php',
@@ -2306,43 +2180,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ChartUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ChartUtils\\:\\:getPieChart\\(\\) has parameter \\$cachedFileName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ChartUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ChartUtils\\:\\:getPieChart\\(\\) has parameter \\$charttype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ChartUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ChartUtils\\:\\:getPieChart\\(\\) has parameter \\$color with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ChartUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ChartUtils\\:\\:getPieChart\\(\\) has parameter \\$height with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ChartUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ChartUtils\\:\\:getPieChart\\(\\) has parameter \\$target with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ChartUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ChartUtils\\:\\:getPieChart\\(\\) has parameter \\$title with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ChartUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ChartUtils\\:\\:getPieChart\\(\\) has parameter \\$width with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ChartUtils.php',
@@ -2576,21 +2414,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 3,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:Output\\(\\) has parameter \\$filename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:Output\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
@@ -2618,12 +2450,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:applyingAggrFunctions\\(\\) has parameter \\$template with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:applyingFunctions\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -2637,12 +2463,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:applyingFunctions\\(\\) has parameter \\$recordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:applyingFunctions\\(\\) has parameter \\$template with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -2714,32 +2534,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:convertComparator\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:convertFieldName\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:convertFieldName\\(\\) has parameter \\$fieldname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_aggset_average\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_aggset_average\\(\\) has parameter \\$matchingvaluearray with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
@@ -2756,12 +2558,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_aggset_max\\(\\) has parameter \\$matchingvaluearray with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_aggset_max\\(\\) has parameter \\$recordId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -2770,12 +2566,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_aggset_min\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_aggset_min\\(\\) has parameter \\$matchingvaluearray with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
@@ -2792,25 +2582,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_aggset_sum\\(\\) has parameter \\$matchingvaluearray with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_aggset_sum\\(\\) has parameter \\$recordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_datefmt\\(\\) has parameter \\$comparator with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_datefmt\\(\\) has parameter \\$dateformatstring with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -2823,18 +2595,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_if\\(\\) has parameter \\$comparisonDestination with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_if\\(\\) has parameter \\$iffalse with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_if\\(\\) has parameter \\$iftrue with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -2858,38 +2618,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_ifs\\(\\) has parameter \\$matchingvaluearray with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_strreplace\\(\\) has parameter \\$comparator with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_strreplace\\(\\) has parameter \\$pattern with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:customFunction_strreplace\\(\\) has parameter \\$replacement with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:focusColumnValue\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:focusColumnValue\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
@@ -2907,12 +2637,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:focusColumnValues\\(\\) has parameter \\$delimeter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:focusColumnValues\\(\\) has parameter \\$names with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -3032,36 +2756,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordCountForPDF\\(\\) has parameter \\$childModuleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordCountForPDF\\(\\) has parameter \\$childModuleReferenceColumn with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordCountForPDF\\(\\) has parameter \\$loopcount with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordCountForPDF\\(\\) has parameter \\$match with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordCountForPDF\\(\\) has parameter \\$parentModuleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordCountForPDF\\(\\) has parameter \\$recordId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -3070,12 +2764,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordCountWithConditions\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordCountWithConditions\\(\\) has parameter \\$childConditions with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
@@ -3110,12 +2798,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForAggrFunction\\(\\) has parameter \\$ifjoincount with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForAggrFunction\\(\\) has parameter \\$matchingvaluearray with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -3134,43 +2816,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForPDF\\(\\) has parameter \\$childModuleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForPDF\\(\\) has parameter \\$childModuleReferenceColumn with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForPDF\\(\\) has parameter \\$limitcount with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForPDF\\(\\) has parameter \\$loopcount with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForPDF\\(\\) has parameter \\$looplimit with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForPDF\\(\\) has parameter \\$match with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForPDF\\(\\) has parameter \\$parentModuleName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -3190,12 +2836,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdWithConditions\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdWithConditions\\(\\) has parameter \\$childConditions with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
@@ -3266,31 +2906,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getMergeInventoryBlock\\(\\) has parameter \\$blocktemplate with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getMergeInventoryBlock\\(\\) has parameter \\$prefix with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getMergeInventoryBlock\\(\\) has parameter \\$relatedProducts with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getMergeTaxInfoBlock\\(\\) has parameter \\$blocktemplate with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getMergeTaxInfoBlock\\(\\) has parameter \\$prefix with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -3374,20 +2990,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getMergedProductsDescription\\(\\) has parameter \\$template with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getPDFDisplayValue\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getPDFDisplayValue\\(\\) has parameter \\$number with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
@@ -3405,12 +3009,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getPDFDisplayValuefortax\\(\\) has parameter \\$info with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getPDFDisplayValuefortax\\(\\) has parameter \\$number with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -3464,12 +3062,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:loadRecord\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:removetr\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -3494,12 +3086,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:resolveReferenceLabel\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_PDF_Model\\:\\:set\\(\\) invoked with 3 parameters, 2 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
@@ -3518,9 +3104,39 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$match of static method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordCountForPDF\\(\\) expects list\\<list\\<string\\>\\>, array\\{list\\<string\\>\\} given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$match of static method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForPDF\\(\\) expects list\\<list\\<string\\>\\>, array\\{list\\<string\\>\\} given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, array\\<string\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|true given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
@@ -3568,7 +3184,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 5,
+	'count' => 7,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
@@ -3663,12 +3279,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ListViewController\\:\\:__construct\\(\\) has parameter \\$db with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ListViewController\\:\\:__construct\\(\\) has parameter \\$generator with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
@@ -3998,12 +3608,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ListViewSession\\:\\:setSessionQuery\\(\\) has parameter \\$query with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ListViewSession\\:\\:setSessionQuery\\(\\) has parameter \\$viewid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -4148,12 +3752,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/RelatedListViewSession.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method RelatedListViewSession\\:\\:getRequestCurrentPage\\(\\) has parameter \\$query with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/RelatedListViewSession.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method RelatedListViewSession\\:\\:getRequestCurrentPage\\(\\) has parameter \\$relationId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -4173,12 +3771,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method RelatedListViewSession\\:\\:saveRelatedModuleStartPage\\(\\) has parameter \\$relationId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/RelatedListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method RelatedListViewSession\\:\\:saveRelatedModuleStartPage\\(\\) has parameter \\$start with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/RelatedListViewSession.php',
@@ -4358,12 +3950,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method EnhancedQueryGenerator\\:\\:getSQLColumn\\(\\) has parameter \\$fieldObject with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method EnhancedQueryGenerator\\:\\:getSQLColumn\\(\\) has parameter \\$name with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -4526,30 +4112,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method QueryGenerator\\:\\:addCondition\\(\\) has parameter \\$glue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method QueryGenerator\\:\\:addCondition\\(\\) has parameter \\$ignoreComma with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method QueryGenerator\\:\\:addCondition\\(\\) has parameter \\$newGroup with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method QueryGenerator\\:\\:addCondition\\(\\) has parameter \\$newGroupType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method QueryGenerator\\:\\:addCondition\\(\\) has parameter \\$operator with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -4604,30 +4166,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method QueryGenerator\\:\\:addRelatedModuleCondition\\(\\) has parameter \\$SQLOperator with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method QueryGenerator\\:\\:addRelatedModuleCondition\\(\\) has parameter \\$column with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method QueryGenerator\\:\\:addRelatedModuleCondition\\(\\) has parameter \\$relatedModule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method QueryGenerator\\:\\:addRelatedModuleCondition\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method QueryGenerator\\:\\:addUserSearchConditions\\(\\) has parameter \\$input with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -4642,18 +4180,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method QueryGenerator\\:\\:fixDateTimeValue\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method QueryGenerator\\:\\:fixDateTimeValue\\(\\) has parameter \\$first with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method QueryGenerator\\:\\:fixDateTimeValue\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
@@ -4774,12 +4300,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method QueryGenerator\\:\\:getReferenceFieldList\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method QueryGenerator\\:\\:getSQLColumn\\(\\) has parameter \\$fieldObj with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
@@ -5174,19 +4694,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/RelatedListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function CheckColumnPermission\\(\\) has parameter \\$columnname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/RelatedListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function CheckColumnPermission\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/RelatedListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function CheckColumnPermission\\(\\) has parameter \\$tablename with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/RelatedListView.php',
@@ -5480,6 +4988,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Function vtws_convertLeadTransferHandler\\(\\) has parameter \\$element with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -5492,32 +5006,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_convertLeadTransferHandler\\(\\) has parameter \\$leadIdComponents with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_convertlead\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertlead\\(\\) has parameter \\$accountName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertlead\\(\\) has parameter \\$assignedTo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertlead\\(\\) has parameter \\$avoidPotential with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
 ];
@@ -5529,12 +5019,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function vtws_convertlead\\(\\) has parameter \\$leadId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertlead\\(\\) has parameter \\$potential with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
@@ -5558,25 +5042,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_populateConvertLeadEntities\\(\\) has parameter \\$entityHandler with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_populateConvertLeadEntities\\(\\) has parameter \\$entityName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_populateConvertLeadEntities\\(\\) has parameter \\$entityvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_populateConvertLeadEntities\\(\\) has parameter \\$leadHandler with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
@@ -5660,6 +5126,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Function vtws_convertPotential\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -5708,19 +5180,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_populateConvertPotentialEntities\\(\\) has parameter \\$entityHandler with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_populateConvertPotentialEntities\\(\\) has parameter \\$entityvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_populateConvertPotentialEntities\\(\\) has parameter \\$potentialHandler with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
@@ -6080,12 +5540,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeData\\(\\) has parameter \\$t with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method DataTransform\\:\\:sanitizeDataWithColumn\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -6292,18 +5746,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DeleteUser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_deleteUser\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DeleteUser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_deleteUser\\(\\) has parameter \\$newOwnerId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/DeleteUser.php',
 ];
@@ -6842,6 +6284,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/FileRetrieve.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_object\\(\\) with string will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to method getEntityDefaultTableList\\(\\) on an unknown class Intance\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
@@ -6926,18 +6374,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_isRecordDeleted\\(\\) has parameter \\$deleteColumnDetails with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_isRecordDeleted\\(\\) has parameter \\$deletedValues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_isRecordDeleted\\(\\) has parameter \\$recordDetails with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -6962,12 +6398,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_sync\\(\\) has parameter \\$syncType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_sync\\(\\) has parameter \\$user with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -6976,6 +6406,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Instanceof between \\*NEVER\\* and Users will always evaluate to false\\.$#',
+	'identifier' => 'instanceof.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
 ];
@@ -7382,12 +6818,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:getLineItemFinalDetails\\(\\) has parameter \\$record with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VtigerInventoryOperation\\:\\:retrieve\\(\\) has parameter \\$id with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -7622,6 +7052,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with string will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to method getModuleFields\\(\\) on an unknown class Intance\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 4,
@@ -7760,12 +7196,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:appendTaxInfo\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VtigerLineItemOperation\\:\\:calculateNetprice\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -7816,12 +7246,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method VtigerLineItemOperation\\:\\:describe\\(\\) with return type void returns array\\<string, list\\> but should not return anything\\.$#',
 	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:getAllLineItemForParent\\(\\) has parameter \\$parentId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
@@ -7892,20 +7316,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:getProductPrice\\(\\) has parameter \\$productId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VtigerLineItemOperation\\:\\:getProductTaxList\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:getProductTaxList\\(\\) has parameter \\$productId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
@@ -7929,12 +7341,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VtigerLineItemOperation\\:\\:recreate\\(\\) has parameter \\$parent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:resetCacheForParent\\(\\) has parameter \\$parentId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
@@ -7988,19 +7394,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:setCache\\(\\) has parameter \\$parentId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VtigerLineItemOperation\\:\\:setCache\\(\\) has parameter \\$updatedList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:setLineItems\\(\\) has parameter \\$elementType with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
@@ -8066,15 +7460,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:updateTaxes\\(\\) has parameter \\$createdElement with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'fields\' does not exist on null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'id\' does not exist on null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
@@ -8348,12 +7742,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerTaxOperation\\:\\:dropRow\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VtigerTaxOperation\\:\\:getCurrentTaxName\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -8542,12 +7930,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function vtws_listtypes\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ModuleTypes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_listtypes\\(\\) has parameter \\$fieldTypeList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ModuleTypes.php',
 ];
@@ -8870,12 +8252,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/PreserveGlobal.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTWS_PreserveGlobal\\:\\:getGlobal\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/PreserveGlobal.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTWS_PreserveGlobal\\:\\:preserveGlobal\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -9026,12 +8402,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_query_related\\(\\) has parameter \\$filterClause with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_query_related\\(\\) has parameter \\$id with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -9152,19 +8522,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Relation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function GetHistory\\(\\) has parameter \\$parentmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetHistory\\(\\) has parameter \\$query with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetHistory\\(\\) should return string but returns array\\<string, mixed\\>\\.$#',
+	'message' => '#^Function GetHistory\\(\\) should return string but returns array\\<string, string\\>\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Relation.php',
@@ -9488,6 +8846,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with list\\<int\\|string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_numeric\\(\\) with int will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'fieldname\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -9620,18 +8990,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_addActorTypeWebserviceEntityWithName\\(\\) has parameter \\$className with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addActorTypeWebserviceEntityWithName\\(\\) has parameter \\$filePath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_addActorTypeWebserviceEntityWithName\\(\\) has parameter \\$moduleName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -9644,31 +9002,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_addActorTypeWebserviceEntityWithoutName\\(\\) has parameter \\$className with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addActorTypeWebserviceEntityWithoutName\\(\\) has parameter \\$filePath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_addActorTypeWebserviceEntityWithoutName\\(\\) has parameter \\$moduleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addDefaultActorTypeEntity\\(\\) has parameter \\$actorName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addDefaultActorTypeEntity\\(\\) has parameter \\$actorNameDetails with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
@@ -9698,18 +9032,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_addModuleTypeWebserviceEntity\\(\\) has parameter \\$className with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addModuleTypeWebserviceEntity\\(\\) has parameter \\$filePath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_addModuleTypeWebserviceEntity\\(\\) has parameter \\$moduleName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -9729,12 +9051,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function vtws_addWebserviceOperation\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addWebserviceOperation\\(\\) has parameter \\$preLogin with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
@@ -9770,12 +9086,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_addWebserviceOperationParam\\(\\) has parameter \\$sequence with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_deleteWebServiceOperation\\(\\) has parameter \\$oprationId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -9800,20 +9110,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_generateRandomAccessKey\\(\\) has parameter \\$length with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_getActorEntityName\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getActorEntityName\\(\\) has parameter \\$idList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
@@ -9844,12 +9142,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function vtws_getAttachmentRecordId\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getAttachmentRecordId\\(\\) has parameter \\$attachmentId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
@@ -10118,12 +9410,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_getWebserviceTranslatedString\\(\\) has parameter \\$label with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_getWebserviceTranslatedStringForLanguage\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -10184,12 +9470,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_preserveGlobal\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_preserveGlobal\\(\\) has parameter \\$value with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -10203,12 +9483,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function vtws_runQueryAsTransaction\\(\\) has parameter \\$params with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_runQueryAsTransaction\\(\\) has parameter \\$query with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
@@ -10292,12 +9566,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_transferLeadRelatedRecords\\(\\) has parameter \\$relatedId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_transferLeadRelatedRecords\\(\\) has parameter \\$seType with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -10322,25 +9590,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_transferOwnershipForWorkflowTasks\\(\\) has parameter \\$newOwnerModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_transferOwnershipForWorkflowTasks\\(\\) has parameter \\$ownerModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_transferPotentialRelatedRecords\\(\\) has parameter \\$potentialId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_transferPotentialRelatedRecords\\(\\) has parameter \\$relatedId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
@@ -10394,6 +9644,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Negated boolean expression is always false\\.$#',
+	'identifier' => 'booleanNot.alwaysFalse',
+	'count' => 2,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$callback of function array_map expects \\(callable\\(mixed\\)\\: mixed\\)\\|null, \'addslashes\' given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -10436,8 +9692,38 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedId of function vtws_getRelatedNotesAttachments expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedId of function vtws_transferRelatedPotentialActivities expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedId of function vtws_transferRelatedPotentialDocuments expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedId of function vtws_transferRelatedPotentialQuotes expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Result of && is always false\\.$#',
+	'identifier' => 'booleanAnd.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
@@ -10641,12 +9927,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function incState\\(\\) has parameter \\$lexer with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function incrementN\\(\\) has parameter \\$count with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
@@ -10888,12 +10168,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Parser\\:\\:__construct\\(\\) has parameter \\$lex with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
@@ -11270,18 +10544,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:__delete\\(\\) has parameter \\$elemId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:__retrieve\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VtigerActorOperation\\:\\:__revise\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -11294,12 +10556,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:__revise\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VtigerActorOperation\\:\\:__update\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -11307,12 +10563,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VtigerActorOperation\\:\\:__update\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:__update\\(\\) has parameter \\$id with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
@@ -11439,12 +10689,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VtigerActorOperation\\:\\:restrictFields\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:restrictFields\\(\\) has parameter \\$selectedOnly with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
@@ -11583,12 +10827,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VtigerCRMActorMeta\\:\\:__construct\\(\\) has parameter \\$webserviceObject with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:exists\\(\\) has parameter \\$recordId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
@@ -11822,12 +11060,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:delete\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VtigerCRMObject\\:\\:exists\\(\\) has parameter \\$id with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -11931,12 +11163,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VtigerCRMObject\\:\\:revise\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:setObjectId\\(\\) has parameter \\$id with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
@@ -12208,12 +11434,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method VtigerCRMObjectMeta\\:\\:isDuplicatesAllowed\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:retrieveMetaForBlock\\(\\) has parameter \\$block with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
 ];
@@ -12675,12 +11895,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VtigerProductOperation\\:\\:sanitizeCurrency\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:sanitizeCurrency\\(\\) has parameter \\$mode with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
@@ -13400,12 +12614,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:fromQueryResult\\(\\) has parameter \\$rowNumber with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method WebserviceField\\:\\:getBlockId\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -13514,12 +12722,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getReferenceList\\(\\) has parameter \\$hideDisabledModules with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method WebserviceField\\:\\:getTabId\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -13581,12 +12783,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method WebserviceField\\:\\:setFieldDataType\\(\\) has parameter \\$dataType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:setNullable\\(\\) has parameter \\$nullable with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
@@ -13958,18 +13154,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:checkError\\(\\) has parameter \\$msg with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:connect\\(\\) has parameter \\$dieOnError with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method PearDatabase\\:\\:convert2Sql\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -14055,12 +13239,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PearDatabase\\:\\:escapeDbName\\(\\) has parameter \\$dbName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:executeSetNamesUTF8SQL\\(\\) has parameter \\$force with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
@@ -14168,32 +13346,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:formatDate\\(\\) has parameter \\$strip_quotes with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method PearDatabase\\:\\:formatString\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:formatString\\(\\) has parameter \\$fldname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:formatString\\(\\) has parameter \\$str with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:formatString\\(\\) has parameter \\$tablename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
@@ -14212,12 +13366,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method PearDatabase\\:\\:getColumnNames\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:getColumnNames\\(\\) has parameter \\$tablename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
@@ -14384,31 +13532,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:limitQuery\\(\\) has parameter \\$dieOnError with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:limitQuery\\(\\) has parameter \\$msg with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method PearDatabase\\:\\:limitQuery\\(\\) has parameter \\$sql with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:limitQuery\\(\\) has parameter \\$start with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:logSqlTiming\\(\\) has parameter \\$endat with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
@@ -14421,12 +13545,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PearDatabase\\:\\:logSqlTiming\\(\\) has parameter \\$sql with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:logSqlTiming\\(\\) has parameter \\$startat with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
@@ -14552,12 +13670,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:query_result\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method PearDatabase\\:\\:query_result_rowdata\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -14565,12 +13677,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PearDatabase\\:\\:query_result_rowdata\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:query_result_rowdata\\(\\) has parameter \\$row with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
@@ -14612,12 +13718,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:requirePsSingleResult\\(\\) has parameter \\$dieOnError with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method PearDatabase\\:\\:requirePsSingleResult\\(\\) has parameter \\$encode with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -14636,37 +13736,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:requirePsSingleResult\\(\\) has parameter \\$sql with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method PearDatabase\\:\\:requireSingleResult\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:requireSingleResult\\(\\) has parameter \\$dieOnError with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method PearDatabase\\:\\:requireSingleResult\\(\\) has parameter \\$encode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:requireSingleResult\\(\\) has parameter \\$msg with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PearDatabase\\:\\:requireSingleResult\\(\\) has parameter \\$sql with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
@@ -15008,18 +14084,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method PerformancePrefs\\:\\:getBoolean\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PerformancePrefs\\:\\:getBoolean\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method PerformancePrefs\\:\\:getInteger\\(\\) has parameter \\$defvalue with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -15266,18 +14330,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/Postgres8.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function expandRecord\\(\\) has parameter \\$table with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/Postgres8.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function expandStar\\(\\) has parameter \\$fieldlist with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/Postgres8.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function expandStar\\(\\) has parameter \\$log with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -15308,19 +14360,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/Postgres8.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function fixPostgresQuery\\(\\) has parameter \\$debug with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/Postgres8.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function fixPostgresQuery\\(\\) has parameter \\$log with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/Postgres8.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function fixPostgresQuery\\(\\) has parameter \\$query with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/Postgres8.php',
@@ -15854,12 +14894,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/events/VTEventConditionParserLexer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTEventConditionParserLexer\\:\\:__construct\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTEventConditionParserLexer.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTEventConditionParserLexer\\:\\:__construct\\(\\) has parameter \\$state with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -15971,12 +15005,6 @@ $ignoreErrors[] = [
 	'message' => '#^If condition is always false\\.$#',
 	'identifier' => 'if.alwaysFalse',
 	'count' => 8,
-	'path' => __DIR__ . '/include/events/VTEventConditionParserParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEventConditionParserParser\\:\\:__construct\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
 	'path' => __DIR__ . '/include/events/VTEventConditionParserParser.php',
 ];
 $ignoreErrors[] = [
@@ -16286,6 +15314,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/events/VTEventTrigger.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with object\\|true will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/events/VTEventTrigger.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$cond on mixed\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 1,
@@ -16328,12 +15362,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/events/VTEventTrigger.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTEventTrigger\\:\\:clearCache\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTEventTrigger.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTEventTrigger\\:\\:getActiveEventInfos\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -16359,18 +15387,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VTEventTrigger\\:\\:getInstance\\(\\) has parameter \\$triggerName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTEventTrigger.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEventTrigger\\:\\:initCache\\(\\) has parameter \\$force with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTEventTrigger.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEventTrigger\\:\\:initCache\\(\\) has parameter \\$name with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/events/VTEventTrigger.inc',
@@ -16544,36 +15560,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/events/VTEventsManager.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTEventsManager\\:\\:registerHandler\\(\\) has parameter \\$className with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTEventsManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEventsManager\\:\\:registerHandler\\(\\) has parameter \\$condition with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTEventsManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEventsManager\\:\\:registerHandler\\(\\) has parameter \\$depedentOn with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTEventsManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEventsManager\\:\\:registerHandler\\(\\) has parameter \\$forEvent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTEventsManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEventsManager\\:\\:registerHandler\\(\\) has parameter \\$path with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTEventsManager.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTEventsManager\\:\\:triggerEvent\\(\\) has invalid return type The\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
@@ -16586,20 +15572,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/events/VTEventsManager.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTEventsManager\\:\\:triggerEvent\\(\\) has parameter \\$triggerName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTEventsManager.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTEventsManager\\:\\:triggerEvent\\(\\) should return The but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
 	'count' => 1,
 	'path' => __DIR__ . '/include/events/VTEventsManager.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTEventsManager\\:\\:unregisterHandler\\(\\) has parameter \\$className with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$forEvent of method VTEventsManager\\:\\:clearTriggerCache\\(\\) expects object, string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/events/VTEventsManager.inc',
 ];
@@ -16844,12 +15824,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/fields/CurrencyField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CurrencyField\\:\\:convertToUserFormat\\(\\) has parameter \\$skipFormatting with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/fields/CurrencyField.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CurrencyField\\:\\:convertToUserFormat\\(\\) has parameter \\$value with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -17030,20 +16004,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/fields/DateTimeField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method DateTimeField\\:\\:getDBInsertDateValue\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/fields/DateTimeField.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method DateTimeField\\:\\:getDBInsertTimeValue\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/fields/DateTimeField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DateTimeField\\:\\:getDBInsertTimeValue\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/fields/DateTimeField.php',
 ];
@@ -17306,18 +16268,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function checkFileAccess\\(\\) has parameter \\$filepath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function checkFileAccessForDeletion\\(\\) has parameter \\$filepath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function checkFileAccessForInclusion\\(\\) has parameter \\$filepath with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -17390,12 +16340,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function from_html\\(\\) has parameter \\$encode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function from_html\\(\\) has parameter \\$string with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -17422,12 +16366,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function getBlockId\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getBlockId\\(\\) has parameter \\$label with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
 ];
@@ -17516,12 +16454,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getEntityFieldNameDisplay\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getEntityFieldNames\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -17530,12 +16462,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function getEntityName\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEntityName\\(\\) has parameter \\$compute with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
 ];
@@ -17564,12 +16490,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getFieldid\\(\\) has parameter \\$onlyactive with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getFieldid\\(\\) has parameter \\$tabid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -17588,31 +16508,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getFullNameFromArray\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getFullNameFromQResult\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getFullNameFromQResult\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getFullNameFromQResult\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getFullNameFromQResult\\(\\) has parameter \\$row_count with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
@@ -17672,12 +16574,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getModuleSequenceNumber\\(\\) has parameter \\$recordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getNewDisplayDate\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -17710,12 +16606,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function getParentName\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getParentName\\(\\) has parameter \\$parent_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
 ];
@@ -17816,12 +16706,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getSettingsBlockId\\(\\) has parameter \\$label with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getSingleFieldValue\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -17847,12 +16731,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function getSqlForNameInDisplayFormat\\(\\) has parameter \\$glue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSqlForNameInDisplayFormat\\(\\) has parameter \\$input with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
@@ -18116,12 +16994,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vt_suppressHTMLTags\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$tid$#',
 	'identifier' => 'parameter.notFound',
 	'count' => 1,
@@ -18129,18 +17001,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ConfigReader\\:\\:__construct\\(\\) has parameter \\$force with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ConfigReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ConfigReader\\:\\:__construct\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ConfigReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ConfigReader\\:\\:__construct\\(\\) has parameter \\$path with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/ConfigReader.php',
@@ -18332,14 +17192,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getAssociatedProducts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 16,
+	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 8,
+	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property object\\:\\:\\$mode\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getAssociatedProducts\\(\\) has parameter \\$focus with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Access to an undefined property object\\:\\:\\$object_name\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function getAssociatedProducts\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
 ];
@@ -18531,12 +17409,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method EmailTemplate\\:\\:isProcessingReferenceField\\(\\) has parameter \\$params with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EmailTemplate\\:\\:process\\(\\) has parameter \\$depth with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
@@ -18752,30 +17624,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/GraphUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function color_generator\\(\\) has parameter \\$count with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/GraphUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function color_generator\\(\\) has parameter \\$start with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/GraphUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function color_generator\\(\\) has parameter \\$step with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/GraphUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_tickspacing\\(\\) has parameter \\$max with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/GraphUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$num of function dechex expects int, float\\|int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
@@ -18796,7 +17644,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 8,
+	'count' => 17,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
@@ -18815,6 +17663,12 @@ $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property object\\:\\:\\$update_product_array\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
@@ -18874,18 +17728,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function createRecords\\(\\) should return bool\\|null but empty return statement found\\.$#',
 	'identifier' => 'return.empty',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function deductProductsFromStock\\(\\) has parameter \\$recordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function deleteInventoryProductDetails\\(\\) has parameter \\$focus with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
@@ -18974,20 +17816,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getInventoryFieldsForExport\\(\\) has parameter \\$tableName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getInventoryImportableMandatoryFeilds\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getInventoryImportableMandatoryFeilds\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
@@ -19190,12 +18020,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function sendPrdStckMail\\(\\) has parameter \\$upd_qty with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function sendPrdStckMail\\(\\) should return bool\\|null but empty return statement found\\.$#',
 	'identifier' => 'return.empty',
 	'count' => 1,
@@ -19334,6 +18158,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$replace of function str_replace expects array\\<string\\>\\|string, float\\|int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -19466,12 +18296,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:autumnalEquinoxDay\\(\\) has parameter \\$year with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method FR_JapaneseHolidays\\:\\:forYear\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -19508,24 +18332,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:nthMonday\\(\\) has parameter \\$month with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:nthMonday\\(\\) has parameter \\$nth with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:nthMonday\\(\\) has parameter \\$year with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method FR_JapaneseHolidays\\:\\:parseOfficialCsv\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -19540,12 +18346,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method FR_JapaneseHolidays\\:\\:resolveSubstituteNames\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:vernalEquinoxDay\\(\\) has parameter \\$year with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
 ];
@@ -19618,7 +18418,19 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 10,
+	'count' => 2,
+	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset non\\-empty\\-string on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 3,
+	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset string on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 5,
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
 $ignoreErrors[] = [
@@ -19718,12 +18530,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getRecordRangeMessage\\(\\) has parameter \\$limitStartRecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getRecordRangeMessage\\(\\) has parameter \\$listResult with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -19736,12 +18542,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getRelatedTableHeaderNavigation\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getRelatedTableHeaderNavigation\\(\\) has parameter \\$navigation_array with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -19749,18 +18549,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function getRelatedTableHeaderNavigation\\(\\) has parameter \\$recordid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRelatedTableHeaderNavigation\\(\\) has parameter \\$related_module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRelatedTableHeaderNavigation\\(\\) has parameter \\$url_qry with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
@@ -19862,19 +18650,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function setSessionVar\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function setSessionVar\\(\\) has parameter \\$noofrows with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function setSessionVar\\(\\) has parameter \\$related with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
@@ -20144,6 +18920,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot access an offset on list\\<string\\>\\|true\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'Groups\' on 0\\|0\\.0\\|\'\'\\|\'0\'\\|array\\{\\}\\|false\\|null\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -20169,24 +18951,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function constructList\\(\\) has parameter \\$array with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function constructList\\(\\) has parameter \\$data_type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function deleteGroupRelatedSharingRules\\(\\) has parameter \\$grpId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function deleteRoleRelatedSharingRules\\(\\) has parameter \\$roleId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
@@ -20408,12 +19172,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getNonAdminAccessControlQuery\\(\\) has parameter \\$scope with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getParentRole\\(\\) has parameter \\$roleId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -20578,12 +19336,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function getSharingModuleList\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSharingModuleList\\(\\) has parameter \\$eliminateModules with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
@@ -20762,15 +19514,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function updateUser2RoleMapping\\(\\) has parameter \\$userid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$array of function end is passed by reference, so it expects variables only\\.$#',
+	'identifier' => 'argument.byRef',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function end is passed by reference, so it expects variables only\\.$#',
-	'identifier' => 'argument.byRef',
-	'count' => 1,
+	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, list\\<string\\>\\|true given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
@@ -20966,12 +19718,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupBlockLabelWithId\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTCacheUtils\\:\\:lookupCurrencyInfo\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -21039,12 +19785,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VTCacheUtils\\:\\:lookupFieldInfo_Module\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupFieldInfo_Module\\(\\) has parameter \\$presencein with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
@@ -21154,12 +19894,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method VTCacheUtils\\:\\:lookupReport_ScheduledInfo\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupReport_ScheduledInfo\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
 ];
@@ -21279,12 +20013,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VTCacheUtils\\:\\:updateAllTabsInfo\\(\\) has parameter \\$tabrows with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateBlockLabelWithId\\(\\) has parameter \\$id with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
@@ -21525,18 +20253,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VTCacheUtils\\:\\:updateReport_ListofModuleInfos\\(\\) has parameter \\$related_modules with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_ScheduledInfo\\(\\) has parameter \\$isScheduled with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_ScheduledInfo\\(\\) has parameter \\$reportid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
@@ -21800,12 +20516,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function __vtlib_get_modulevar_value\\(\\) has parameter \\$varname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function ereg\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -21842,12 +20552,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function php7_compat_ereg\\(\\) has parameter \\$ignore_case with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function php7_compat_ereg\\(\\) has parameter \\$pattern with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -21861,12 +20565,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function php7_count\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function purifyHtmlEventAttributes\\(\\) has parameter \\$replaceAll with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
@@ -21902,18 +20600,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function split\\(\\) has parameter \\$limit with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function split\\(\\) has parameter \\$pattern with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function split\\(\\) has parameter \\$string with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -21922,12 +20608,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function vtiger_imageurl\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtiger_imageurl\\(\\) has parameter \\$imagename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
@@ -21968,12 +20648,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtlib_getModuleTemplate\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtlib_getModuleTemplate\\(\\) has parameter \\$templateName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -21982,12 +20656,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function vtlib_getPicklistValues\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_getPicklistValues\\(\\) has parameter \\$field_columnname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
@@ -22064,12 +20732,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtlib_prefetchModuleActiveInfo\\(\\) has parameter \\$force with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtlib_process_widget\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -22118,12 +20780,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtlib_toggleModuleAccess\\(\\) has parameter \\$enable_disable with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtlib_toggleModuleAccess\\(\\) has parameter \\$modules with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -22166,6 +20822,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$limit of function preg_split expects int, int\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -22174,6 +20836,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property CRMEntity\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
 	'identifier' => 'isset.property',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Strict comparison using \\=\\=\\= between false and false will always evaluate to true\\.$#',
+	'identifier' => 'identical.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
@@ -22209,12 +20877,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Encryption\\:\\:asc2bin\\(\\) has parameter \\$inputString with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/encryption.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Encryption\\:\\:bin2asc\\(\\) has parameter \\$binaryInput with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/encryption.php',
@@ -22256,12 +20918,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/encryption.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Encryption\\:\\:urlsafe_b64encode\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/encryption.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Encryption\\:\\:x_Decrypt\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -22293,12 +20949,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Encryption\\:\\:x_Encrypt\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/encryption.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Encryption\\:\\:xor_string\\(\\) has parameter \\$string with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/encryption.php',
@@ -22359,12 +21009,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function br2nl_vt\\(\\) has parameter \\$str with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/export.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function export\\(\\) has parameter \\$type with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
@@ -22474,6 +21118,24 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "%%" between string and int\\<1, 16777216\\> results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "%%" between string and int\\<1, 262144\\> results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "%%" between string and int\\<64, 16777216\\> results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
@@ -22622,12 +21284,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function _html_to_utf8\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function _phpset_memorylimit_MB\\(\\) has parameter \\$newvalue with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -22736,18 +21392,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function formatForSqlLike\\(\\) has parameter \\$flag with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function formatForSqlLike\\(\\) has parameter \\$is_field with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function formatForSqlLike\\(\\) has parameter \\$str with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -22826,32 +21470,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getCampaignAccountIds\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getCampaignContactIds\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getCampaignContactIds\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getCampaignLeadIds\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCampaignLeadIds\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
@@ -23192,12 +21818,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getSelectedRecords\\(\\) has parameter \\$excludedRecords with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getSelectedRecords\\(\\) has parameter \\$idstring with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -23300,12 +21920,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function get_group_array\\(\\) has parameter \\$add_blank with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function get_group_array\\(\\) has parameter \\$assigned_user with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -23319,12 +21933,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function get_group_array\\(\\) has parameter \\$private with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_group_array\\(\\) has parameter \\$status with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -23366,12 +21974,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function get_user_array\\(\\) has parameter \\$add_blank with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function get_user_array\\(\\) has parameter \\$assigned_user with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -23390,20 +21992,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function get_user_array\\(\\) has parameter \\$status with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function html_to_utf8\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function html_to_utf8\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
@@ -23426,49 +22016,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function installVtlibModule\\(\\) has parameter \\$customized with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function installVtlibModule\\(\\) has parameter \\$packagename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function installVtlibModule\\(\\) has parameter \\$packagepath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function installVtlibModuleWithoutFiles\\(\\) has parameter \\$customized with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function installVtlibModuleWithoutFiles\\(\\) has parameter \\$packagename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function installVtlibModuleWithoutFiles\\(\\) has parameter \\$packagepath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function isLeadConverted\\(\\) has parameter \\$leadId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function is_uitype\\(\\) has parameter \\$reqtype with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -23493,12 +22041,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function relateEntities\\(\\) has parameter \\$destinationRecordIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function relateEntities\\(\\) has parameter \\$focus with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -23570,18 +22112,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function return_name\\(\\) has parameter \\$first_column with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function return_name\\(\\) has parameter \\$last_column with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function return_name\\(\\) has parameter \\$row with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -23625,12 +22155,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function sendMailToUserOnDuplicationPrevention\\(\\) has parameter \\$moduleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendMailToUserOnDuplicationPrevention\\(\\) has parameter \\$userModel with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -23750,24 +22274,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function updateVtlibModule\\(\\) has parameter \\$packagepath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateVtlibModuleWithoutFiles\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateVtlibModuleWithoutFiles\\(\\) has parameter \\$packagepath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function utf8RawUrlDecode\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -23775,12 +22281,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function utf8RawUrlDecode\\(\\) has parameter \\$source with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function validateAlphaNumericInput\\(\\) has parameter \\$string with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -23823,12 +22323,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$codepoint of function chr expects int, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$codepoint of function chr expects int, float\\|int\\<\\-17039230, 17039486\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -24050,12 +22544,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Accounts\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Accounts\\:\\:getAccountHierarchy\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -24088,12 +22576,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Accounts\\:\\:getRelatedContactsIds\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Accounts\\:\\:getRelatedContactsIds\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
 ];
@@ -25400,12 +23882,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Activity\\:\\:getAccountsRelatedIdList\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -25413,12 +23889,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Activity\\:\\:getAccountsRelatedIdList\\(\\) has parameter \\$accountid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:getAccountsRelatedIdList\\(\\) has parameter \\$moduleName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
@@ -25438,12 +23908,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Activity\\:\\:getCount_Meeting\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:getLastActionDateFromList\\(\\) has parameter \\$moduleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
@@ -25586,18 +24050,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:insertIntoReminderTable\\(\\) has parameter \\$recurid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:insertIntoReminderTable\\(\\) has parameter \\$table_name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Activity\\:\\:insertIntoReminderTable\\(\\) invoked with 4 parameters, 3 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
@@ -25641,12 +24093,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Activity\\:\\:restoreCalenderEvent\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:restoreCalenderEvent\\(\\) has parameter \\$module with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
@@ -25838,9 +24284,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$recurid of method Activity\\:\\:activity_reminder\\(\\) expects int, float\\|int\\|string\\|false\\|null given\\.$#',
+	'message' => '#^Parameter \\#4 \\$recurid of method Activity\\:\\:activity_reminder\\(\\) expects int, float\\|int\\|string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
@@ -26061,12 +24507,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function getRoleBasesdPickList\\(\\) has parameter \\$exist_val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRoleBasesdPickList\\(\\) has parameter \\$fldname with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
@@ -26606,12 +25046,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function generateIcsAttachment\\(\\) has parameter \\$inviteeid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function generateIcsAttachment\\(\\) has parameter \\$record with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -26625,12 +25059,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function getActivityDetails\\(\\) has parameter \\$recordModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getActivityDetails\\(\\) has parameter \\$user_id with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
@@ -26654,12 +25082,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getaddEventPopupTime\\(\\) has parameter \\$format with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getaddEventPopupTime\\(\\) has parameter \\$starttime with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -26678,31 +25100,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function reCreateInviteesRecord\\(\\) has parameter \\$isRestore with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function sendInvitation\\(\\) has parameter \\$desc with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendInvitation\\(\\) has parameter \\$inviteesid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendInvitation\\(\\) has parameter \\$mode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendInvitation\\(\\) has parameter \\$recordModel with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
@@ -27152,12 +25550,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:createRecurringEvents\\(\\) has parameter \\$parentId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Calendar_RepeatEvents\\:\\:createRecurringEvents\\(\\) has parameter \\$recurObj with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -27218,18 +25610,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:nexttime\\(\\) has parameter \\$basetiming with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:nexttime\\(\\) has parameter \\$interval with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Calendar_RepeatEvents\\:\\:repeat\\(\\) has parameter \\$focus with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -27237,12 +25617,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Calendar_RepeatEvents\\:\\:repeat\\(\\) has parameter \\$recurObj with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:repeatFromRequest\\(\\) has parameter \\$focus with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
@@ -27272,9 +25646,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$baseTimestamp of function strtotime expects int\\|null, bool\\|int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, bool\\|int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
@@ -27410,6 +25796,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRecurrenceInformation\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRecurringRecordsList\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
@@ -27419,12 +25811,6 @@ $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:isAllDay\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_DragDropAjax_Action\\:\\:changeDateTime\\(\\) has parameter \\$datetime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
 ];
 $ignoreErrors[] = [
@@ -27441,12 +25827,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Calendar_DragDropAjax_Action\\:\\:changeDateTime\\(\\) has parameter \\$secondsDelta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_DragDropAjax_Action\\:\\:setRecurrenceInfo\\(\\) has parameter \\$recordModel with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
@@ -27784,18 +26164,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Calendar_Feed_Action\\:\\:queryForRecords\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:queryForRecords\\(\\) has parameter \\$onlymine with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:queryForRecords\\(\\) has parameter \\$query with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
 ];
@@ -28196,15 +26564,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_SaveFollowupAjax_Action\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 2,
+	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRecurrenceInformation\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/SaveFollowupAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_SaveFollowupAjax_Action\\:\\:setRecurrenceInfo\\(\\) has parameter \\$recordModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Method Calendar_SaveFollowupAjax_Action\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
+	'identifier' => 'return.missing',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/actions/SaveFollowupAjax.php',
 ];
 $ignoreErrors[] = [
@@ -28340,13 +26708,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method iCalendar_alarm\\:\\:iCalendar_event_trigger\\(\\) has parameter \\$activity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Call to function is_object\\(\\) with iCalendar_alarm\\|iCalendar_event\\|iCalendar_timezone\\|iCalendar_todo will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method iCalendar_component\\:\\:add_component\\(\\) has parameter \\$component with no type specified\\.$#',
+	'message' => '#^Call to function is_subclass_of\\(\\) with iCalendar_alarm\\|iCalendar_event\\|iCalendar_timezone\\|iCalendar_todo and \'iCalendar_component\' will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method iCalendar_alarm\\:\\:iCalendar_event_trigger\\(\\) has parameter \\$activity with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
@@ -28586,6 +26960,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Result of \\|\\| is always false\\.$#',
+	'identifier' => 'booleanOr.alwaysFalse',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$values might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
@@ -28600,12 +26980,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method iCalendar_parameter\\:\\:do_value_formatting\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_parameters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_parameter\\:\\:do_value_formatting\\(\\) has parameter \\$parameter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_parameters.php',
 ];
@@ -28718,12 +27092,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property\\:\\:is_valid_parameter\\(\\) has parameter \\$parameter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method iCalendar_property\\:\\:is_valid_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -28766,12 +27134,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_attach\\:\\:is_valid_parameter\\(\\) has parameter \\$parameter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method iCalendar_property_attach\\:\\:is_valid_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -28808,12 +27170,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_dtend\\:\\:is_valid_parameter\\(\\) has parameter \\$parameter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method iCalendar_property_dtend\\:\\:is_valid_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -28832,12 +27188,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_dtstart\\:\\:is_valid_parameter\\(\\) has parameter \\$parameter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method iCalendar_property_dtstart\\:\\:is_valid_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -28845,12 +27195,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method iCalendar_property_dtstart\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_due\\:\\:is_valid_parameter\\(\\) has parameter \\$parameter with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
@@ -28869,12 +27213,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method iCalendar_property_duration\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_exdate\\:\\:is_valid_parameter\\(\\) has parameter \\$parameter with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
@@ -28928,19 +27266,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_rdate\\:\\:is_valid_parameter\\(\\) has parameter \\$parameter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method iCalendar_property_rdate\\:\\:is_valid_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_recurrence_id\\:\\:is_valid_parameter\\(\\) has parameter \\$parameter with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
@@ -28977,12 +27303,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method iCalendar_property_version\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_x\\:\\:set_name\\(\\) has parameter \\$name with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
@@ -29708,12 +28028,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function rfc2445_fold\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function rfc2445_is_valid_value\\(\\) has parameter \\$type with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -29721,12 +28035,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function rfc2445_is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function rfc2445_is_xname\\(\\) has parameter \\$name with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
@@ -29800,12 +28108,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method iCal\\:\\:iCalReader\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/ical-parser-class.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCal\\:\\:iCalReader\\(\\) has parameter \\$filename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/iCal/ical-parser-class.php',
 ];
@@ -31112,18 +29414,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_Edit_View\\:\\:Calendar\\(\\) has parameter \\$moduleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Edit_View\\:\\:Calendar\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Calendar_Edit_View\\:\\:Events\\(\\) has parameter \\$moduleName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -31232,12 +29522,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/views/TaskManagement.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_TaskManagement_View\\:\\:filterRecords\\(\\) has parameter \\$pagingModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/TaskManagement.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Calendar_TaskManagement_View\\:\\:generateColors\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -31252,12 +29536,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Calendar_TaskManagement_View\\:\\:getContentsOfPriority\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/TaskManagement.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_TaskManagement_View\\:\\:getContentsOfPriority\\(\\) has parameter \\$fetch with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/views/TaskManagement.php',
 ];
@@ -31322,18 +29600,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Campaigns\\:\\:add_status_popup\\(\\) has parameter \\$related_module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Campaigns\\:\\:add_status_popup\\(\\) has parameter \\$status_column with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Campaigns\\:\\:generateReportsSecQuery\\(\\) has parameter \\$module with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -31347,12 +29613,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Campaigns\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Campaigns\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
@@ -31826,12 +30086,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Contacts\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Contacts\\:\\:getColumnNames\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -31881,12 +30135,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Contacts\\:\\:getPortalEmailContents\\(\\) has parameter \\$password with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Contacts\\:\\:getPortalEmailContents\\(\\) has parameter \\$type with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
@@ -32222,20 +30470,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Contacts\\:\\:plugin_process_list_query\\(\\) has parameter \\$query with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Contacts\\:\\:process_list_query1\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Contacts\\:\\:process_list_query1\\(\\) has parameter \\$query with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
@@ -32834,12 +31070,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getCustomViewCombo\\(\\) has parameter \\$markselected with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CustomView\\:\\:getCustomViewCombo\\(\\) has parameter \\$viewid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -32937,30 +31167,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method CustomView\\:\\:getRealValues\\(\\) has parameter \\$comparator with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getRealValues\\(\\) has parameter \\$datatype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getRealValues\\(\\) has parameter \\$fieldname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getRealValues\\(\\) has parameter \\$tablename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getRealValues\\(\\) has parameter \\$value with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
@@ -33068,12 +31274,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getViewIdByName\\(\\) has parameter \\$viewname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CustomView\\:\\:isPermittedChangeStatus\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -33081,12 +31281,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method CustomView\\:\\:isPermittedChangeStatus\\(\\) has parameter \\$status with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:isPermittedCustomView\\(\\) has parameter \\$action with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
@@ -33161,6 +31355,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function trim expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
@@ -33512,12 +31712,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$tableNameSuffix might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$temp_result might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
@@ -33525,6 +31719,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$valuearray in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.variable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$viewname in isset\\(\\) always exists and is not nullable\\.$#',
 	'identifier' => 'isset.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
@@ -33590,49 +31790,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function insertCustomView\\(\\) has parameter \\$cvmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertCustomView\\(\\) has parameter \\$setdefault with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertCustomView\\(\\) has parameter \\$setmetrics with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertCustomView\\(\\) has parameter \\$status with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertCustomView\\(\\) has parameter \\$userid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertCustomView\\(\\) has parameter \\$viewname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function insertCvAdvFilter\\(\\) has parameter \\$CVid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertCvAdvFilter\\(\\) has parameter \\$filters with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
@@ -33644,37 +31802,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function insertCvColumns\\(\\) has parameter \\$columnslist with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function insertCvStdFilter\\(\\) has parameter \\$CVid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertCvStdFilter\\(\\) has parameter \\$enddate with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertCvStdFilter\\(\\) has parameter \\$filtercolumn with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertCvStdFilter\\(\\) has parameter \\$filtercriteria with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertCvStdFilter\\(\\) has parameter \\$startdate with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
@@ -33926,12 +32054,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getAllByGroup\\(\\) has parameter \\$listMode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CustomView_Record_Model\\:\\:getAllByGroup\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -34023,12 +32145,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method CustomView_Record_Model\\:\\:renameSelectedFields\\(\\) has parameter \\$selectedFields with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:save\\(\\) has parameter \\$partial with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
@@ -34412,12 +32528,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Abstract\\:\\:getParent\\(\\) has parameter \\$contactId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_API_Abstract\\:\\:initActiveCustomer\\(\\) has parameter \\$customer with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -34473,18 +32583,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_API_Abstract\\:\\:relatedRecordIds\\(\\) has parameter \\$parentId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Abstract\\:\\:setActiveCustomer\\(\\) has parameter \\$customer with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Abstract\\:\\:setActiveUser\\(\\) has parameter \\$user with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
@@ -34558,12 +32656,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_DownloadFile\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/DownloadFile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_DownloadFile\\:\\:updateDownloadCount\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/DownloadFile.php',
 ];
@@ -35258,12 +33350,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:get\\(\\) has parameter \\$purify with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_API_Request\\:\\:getLanguage\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -35295,12 +33381,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_API_Request\\:\\:has\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:set\\(\\) has parameter \\$key with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
@@ -35342,12 +33422,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:addToResult\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Response.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_API_Response\\:\\:addToResult\\(\\) has parameter \\$value with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -35374,18 +33448,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_API_Response\\:\\:prepareResponse\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:setError\\(\\) has parameter \\$code with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:setError\\(\\) has parameter \\$message with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Response.php',
 ];
@@ -35456,12 +33518,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getActiveFields\\(\\) has parameter \\$withPermissions with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_Utils\\:\\:getActiveModules\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -35518,12 +33574,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_Utils\\:\\:getImageDetails\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getImageDetails\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
 ];
@@ -35666,19 +33716,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:str_replace_last\\(\\) has parameter \\$replace with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_Utils\\:\\:str_replace_last\\(\\) has parameter \\$search with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:str_replace_last\\(\\) has parameter \\$str with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
@@ -36098,12 +34136,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Documents\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Documents\\:\\:getFileTypeFieldName\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -36194,12 +34226,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Documents\\:\\:insertintonotesrel\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Documents\\:\\:insertintonotesrel\\(\\) has parameter \\$relid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -36218,12 +34244,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Documents\\:\\:recordFileVersion\\(\\) has parameter \\$fileHash with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Documents\\:\\:recordFileVersion\\(\\) has parameter \\$fileSize with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -36231,12 +34251,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Documents\\:\\:recordFileVersion\\(\\) has parameter \\$insertionMode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents\\:\\:recordFileVersion\\(\\) has parameter \\$notesId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
@@ -36548,19 +34562,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/actions/PreviewContent.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Documents_PreviewContent_Action\\:\\:colToIndex\\(\\) has parameter \\$cellRef with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/actions/PreviewContent.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Documents_PreviewContent_Action\\:\\:convertDocx\\(\\) has parameter \\$fileName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/actions/PreviewContent.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_PreviewContent_Action\\:\\:convertDocx\\(\\) has parameter \\$filePath with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/actions/PreviewContent.php',
@@ -36572,19 +34574,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/actions/PreviewContent.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Documents_PreviewContent_Action\\:\\:convertPptx\\(\\) has parameter \\$filePath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/actions/PreviewContent.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Documents_PreviewContent_Action\\:\\:convertXlsx\\(\\) has parameter \\$fileName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/actions/PreviewContent.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_PreviewContent_Action\\:\\:convertXlsx\\(\\) has parameter \\$filePath with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/actions/PreviewContent.php',
@@ -36716,19 +34706,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/apis/BulkAction.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Documents_BulkAction_Api\\:\\:isDocument\\(\\) has parameter \\$recordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/BulkAction.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Documents_BulkAction_Api\\:\\:logError\\(\\) has parameter \\$exception with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/BulkAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_BulkAction_Api\\:\\:logError\\(\\) has parameter \\$message with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/apis/BulkAction.php',
@@ -36860,12 +34838,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/apis/DetailAPI.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Documents_DetailAPI_Api\\:\\:getFolderPath\\(\\) has parameter \\$folderId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/DetailAPI.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Documents_DetailAPI_Api\\:\\:getModuleLabel\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -36880,12 +34852,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Documents_DetailAPI_Api\\:\\:getTransactionSummary\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/DetailAPI.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_DetailAPI_Api\\:\\:getTransactionSummary\\(\\) has parameter \\$crmId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/apis/DetailAPI.php',
 ];
@@ -37544,12 +35510,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Documents_Record_Model\\:\\:get\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Documents_Record_Model\\:\\:getDownloadFileURL\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -37778,12 +35738,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/utils/ChunkUploadStore.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Documents_ChunkUploadStore\\:\\:getDataPath\\(\\) has parameter \\$uploadId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/ChunkUploadStore.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Documents_ChunkUploadStore\\:\\:loadMeta\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -37791,12 +35745,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Documents_ChunkUploadStore\\:\\:writeMeta\\(\\) has parameter \\$meta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/ChunkUploadStore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_ChunkUploadStore\\:\\:writeMeta\\(\\) has parameter \\$uploadId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/utils/ChunkUploadStore.php',
@@ -38138,104 +36086,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:extractFromDocx\\(\\) has parameter \\$filePath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:extractFromPdf\\(\\) has parameter \\$filePath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:extractFromPptx\\(\\) has parameter \\$filePath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:extractFromText\\(\\) has parameter \\$filePath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:extractFromXlsx\\(\\) has parameter \\$filePath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:isDocx\\(\\) has parameter \\$ext with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:isDocx\\(\\) has parameter \\$mime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:isPdf\\(\\) has parameter \\$ext with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:isPdf\\(\\) has parameter \\$mime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:isPlainText\\(\\) has parameter \\$ext with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:isPlainText\\(\\) has parameter \\$mime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:isPptx\\(\\) has parameter \\$ext with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:isPptx\\(\\) has parameter \\$mime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:isXlsx\\(\\) has parameter \\$ext with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:isXlsx\\(\\) has parameter \\$mime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Documents_TextExtractor\\:\\:listEntries\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_TextExtractor\\:\\:normalizeText\\(\\) has parameter \\$text with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/utils/TextExtractor.php',
 ];
@@ -38612,12 +36464,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/views/MoveDocuments.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Documents_QuickCreateAjax_View\\:\\:getFields\\(\\) has parameter \\$documentType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/views/QuickCreateAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Documents_QuickCreateAjax_View\\:\\:getHeaderScripts\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -38680,12 +36526,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method EmailTemplates_MassDelete_Action\\:\\:getRecordsListFromRequest\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/EmailTemplates/actions/MassDelete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EmailTemplates_MassDelete_Action\\:\\:getRecordsListFromRequest\\(\\) has parameter \\$recordModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/EmailTemplates/actions/MassDelete.php',
 ];
@@ -39170,12 +37010,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/EmailTemplates/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method EmailTemplates_Record_Model\\:\\:getInstanceById\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/EmailTemplates/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method EmailTemplates_Record_Model\\:\\:getInstanceById\\(\\) has parameter \\$templateId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -39542,12 +37376,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Emails\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Emails\\:\\:getNonAdminAccessControlQuery\\(\\) has parameter \\$scope with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -39603,12 +37431,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Emails\\:\\:get_users\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Emails\\:\\:insertIntoAttachment\\(\\) has parameter \\$id with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
@@ -39698,12 +37520,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Emails\\:\\:setupTemporaryTable\\(\\) has parameter \\$tableName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Emails\\:\\:unlinkRelationship\\(\\) has parameter \\$id with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -39725,6 +37541,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Emails/Emails.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
 ];
 $ignoreErrors[] = [
@@ -40730,6 +38552,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-string will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/mail.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -40738,12 +38566,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function MailSend\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function MailSend\\(\\) has parameter \\$mail with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
@@ -40814,12 +38636,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getMailError\\(\\) has parameter \\$mail with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/mail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getMailError\\(\\) has parameter \\$mail_status with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -40827,12 +38643,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function getMailError\\(\\) has parameter \\$to with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getMailErrorString\\(\\) has parameter \\$mail_status_str with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/mail.php',
@@ -40862,12 +38672,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getUserEmailId\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/mail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getUserEmailId\\(\\) has parameter \\$val with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -40886,12 +38690,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function send_mail\\(\\) has parameter \\$attachment with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/mail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function send_mail\\(\\) has parameter \\$bcc with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -40905,12 +38703,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function send_mail\\(\\) has parameter \\$contents with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function send_mail\\(\\) has parameter \\$emailid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/mail.php',
@@ -40934,12 +38726,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function send_mail\\(\\) has parameter \\$logo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/mail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function send_mail\\(\\) has parameter \\$module with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -40958,31 +38744,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function send_mail\\(\\) has parameter \\$useGivenFromEmailAddress with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/mail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function send_mail\\(\\) has parameter \\$useSignature with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function setCCAddress\\(\\) has parameter \\$cc_mod with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/mail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function setCCAddress\\(\\) has parameter \\$cc_val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function setCCAddress\\(\\) has parameter \\$mail with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/mail.php',
@@ -41030,12 +38798,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function setMailerProperties\\(\\) has parameter \\$mail with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/mail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function setMailerProperties\\(\\) has parameter \\$module with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -41043,12 +38805,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function setMailerProperties\\(\\) has parameter \\$subject with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function setMailerProperties\\(\\) has parameter \\$to_email with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/mail.php',
@@ -41063,6 +38819,24 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$haystack of function strstr expects string, int\\|string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Emails/mail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$name of method PHPMailer\\:\\:addBCC\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/mail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$name of method PHPMailer\\:\\:addCC\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/mail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$Body \\(string\\) does not accept mixed\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
 $ignoreErrors[] = [
@@ -41180,12 +38954,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/models/Mailer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Emails_Mailer_Model\\:\\:convertToValidURL\\(\\) has parameter \\$htmlContent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/models/Mailer.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Emails_Mailer_Model\\:\\:getProcessedContent\\(\\) has parameter \\$content with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -41199,12 +38967,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Emails_Mailer_Model\\:\\:replaceURLWithValidURLInContent\\(\\) has parameter \\$htmlContent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/models/Mailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Emails_Mailer_Model\\:\\:replaceURLWithValidURLInContent\\(\\) has parameter \\$replaceWithURL with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/models/Mailer.php',
@@ -41242,6 +39004,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/models/Mailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Strict comparison using \\=\\=\\= between string and null will always evaluate to false\\.$#',
+	'identifier' => 'identical.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/models/Mailer.php',
 ];
@@ -41296,12 +39064,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Emails_Module_Model\\:\\:saveRecord\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Emails_Module_Model\\:\\:searchEmails\\(\\) has parameter \\$moduleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/models/Module.php',
 ];
@@ -41456,12 +39218,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Emails_Record_Model\\:\\:convertUrlsToTrackUrls\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Emails_Record_Model\\:\\:deleteAttachment\\(\\) has parameter \\$emailAttachmentDetails with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -41470,12 +39226,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Emails_Record_Model\\:\\:deleteDocumentLink\\(\\) has parameter \\$idList with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Emails_Record_Model\\:\\:generateSecureKey\\(\\) has parameter \\$urlParameters with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/models/Record.php',
 ];
@@ -42044,6 +39794,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Events/actions/Save.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRecurrenceInformation\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 4,
@@ -42089,12 +39845,6 @@ $ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 3,
-	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_SaveAjax_Action\\:\\:setRecurrenceInfo\\(\\) has parameter \\$recordModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
@@ -42148,12 +39898,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Events_Field_Model\\:\\:get\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Field_Model\\:\\:get\\(\\) has parameter \\$propertyName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/models/Field.php',
 ];
@@ -42262,12 +40006,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Events_Record_Model\\:\\:getRelatedContactInfoFromIds\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Record_Model\\:\\:getRelatedContactInfoFromIds\\(\\) has parameter \\$eventIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/models/Record.php',
 ];
@@ -42488,6 +40226,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/Google.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_string\\(\\) with non\\-empty\\-array\\<string, string\\> will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Google/Google.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Google\\:\\:addMapWidget\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -42502,12 +40246,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Google\\:\\:addWidgetforSync\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google\\:\\:addWidgetforSync\\(\\) has parameter \\$moduleNames with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/Google.php',
 ];
@@ -42530,27 +40268,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/Google.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google\\:\\:removeWidgetforSync\\(\\) has parameter \\$moduleNames with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$widgetName$#',
 	'identifier' => 'parameter.notFound',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return has invalid value \\(\\)\\: Unexpected token "\\\\n     ", expected type at offset 118 on line 5$#',
-	'identifier' => 'phpDoc.parseError',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return has invalid value \\(\\)\\: Unexpected token "\\\\n     ", expected type at offset 125 on line 5$#',
-	'identifier' => 'phpDoc.parseError',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/Google.php',
 ];
 $ignoreErrors[] = [
@@ -42561,6 +40281,18 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @return has invalid value \\(\\)\\: Unexpected token "\\\\n     ", expected type at offset 158 on line 6$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/Google.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @return has invalid value \\(\\)\\: Unexpected token "\\\\n     ", expected type at offset 167 on line 6$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/Google.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @return has invalid value \\(\\)\\: Unexpected token "\\\\n     ", expected type at offset 174 on line 6$#',
 	'identifier' => 'phpDoc.parseError',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/Google.php',
@@ -42580,12 +40312,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Google_Contacts_Controller\\:\\:\\$targetConnector\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/actions/Import.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Import_Action\\:\\:import\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/actions/Import.php',
 ];
@@ -42620,12 +40346,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/actions/Import.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Import_Action\\:\\:saveSettings\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/actions/Import.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$records might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -42656,6 +40376,36 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/actions/SaveSyncSettings.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot call method getAccessToken\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getAccessType\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getApprovalPrompt\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getClientId\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getClientSecret\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot call method getId\\(\\) on mixed\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 2,
@@ -42668,6 +40418,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot call method getRedirectUri\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getScope\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot call method getSummary\\(\\) on mixed\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -42676,12 +40438,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^File ends with a trailing whitespace\\. This may cause problems when running the code in the web browser\\. Remove the closing \\?\\> mark or remove the whitespace\\.$#',
 	'identifier' => 'whitespace.fileEnd',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:__construct\\(\\) has parameter \\$oauth2Connection with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
 ];
@@ -42736,12 +40492,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Google_Calendar_Connector\\:\\:pullCalendars\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:pullCalendars\\(\\) has parameter \\$list with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
 ];
@@ -42808,6 +40558,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Google_Calendar_Connector\\:\\:transformToTargetRecord\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$accessToken of method Google_Client\\:\\:setAccessToken\\(\\) expects string, bool\\|string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
 ];
@@ -42998,12 +40754,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:__construct\\(\\) has parameter \\$oauth2Connection with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Google_Contacts_Connector\\:\\:addUpdateContactEntry\\(\\) has parameter \\$contactsGroupMap with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -43114,12 +40864,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Google_Contacts_Connector\\:\\:googleFormat\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:googleFormat\\(\\) has parameter \\$date with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
 ];
@@ -43376,18 +41120,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:hasStoredToken\\(\\) has parameter \\$accessToken with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:hasStoredToken\\(\\) has parameter \\$requestToken with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Google_Oauth_Connector\\:\\:hasStoredToken\\(\\) has parameter \\$service with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -43430,19 +41162,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:storeAccessToken\\(\\) has parameter \\$token with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Google_Oauth_Connector\\:\\:storeRequestToken\\(\\) has parameter \\$service with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:storeRequestToken\\(\\) has parameter \\$token with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
@@ -43550,12 +41270,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:fireRequest\\(\\) has parameter \\$url with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Google_Oauth2_Connector\\:\\:getAccessType\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -43611,12 +41325,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Google_Oauth2_Connector\\:\\:storeToken\\(\\) has parameter \\$token with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:updateAccessToken\\(\\) has parameter \\$accesstoken with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
@@ -44001,12 +41709,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Google_Utils_Helper\\:\\:saveSettings\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:saveSyncSettings\\(\\) has parameter \\$request with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
@@ -44474,12 +42176,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_List_View\\:\\:deleteSync\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Google_List_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -44488,12 +42184,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Google_List_View\\:\\:getSyncRecordsCount\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_List_View\\:\\:removeSynchronization\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/views/List.php',
 ];
@@ -44582,12 +42272,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/views/Sync.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Sync_View\\:\\:sync\\(\\) has parameter \\$sourceModule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/Sync.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'Entering create…\' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
@@ -44666,12 +42350,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method HelpDesk\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method HelpDesk\\:\\:getColumnNames_Hd\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -44685,12 +42363,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method HelpDesk\\:\\:getTicketEmailContents\\(\\) has parameter \\$entityData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method HelpDesk\\:\\:getTicketEmailContents\\(\\) has parameter \\$toOwner with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
@@ -44769,12 +42441,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method HelpDesk\\:\\:insertIntoTicketCommentTable\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method HelpDesk\\:\\:insertIntoTicketCommentTable\\(\\) has parameter \\$table_name with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
@@ -45548,12 +43214,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:importRecord\\(\\) has parameter \\$operation with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Import_Data_Action\\:\\:importRecord\\(\\) has parameter \\$recordData with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -45572,19 +43232,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:transformForImport\\(\\) has parameter \\$checkMandatoryFieldValues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Import_Data_Action\\:\\:transformForImport\\(\\) has parameter \\$fieldData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:transformForImport\\(\\) has parameter \\$fillDefault with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
@@ -45771,12 +43419,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Import_ExportHistory_Action\\:\\:getHeaders\\(\\) has parameter \\$moduleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/ExportHistory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_ExportHistory_Action\\:\\:getHeaders\\(\\) has parameter \\$tableName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/ExportHistory.php',
@@ -46022,7 +43664,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to offset mixed on an unknown class Value\\.$#',
+	'message' => '#^Access to offset string on an unknown class Value\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
@@ -46142,12 +43784,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:getFileReaderInfo\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Import_Utils_Helper\\:\\:getImportFilePath\\(\\) has parameter \\$user with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -46202,18 +43838,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:showErrorPage\\(\\) has parameter \\$customActions with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:showErrorPage\\(\\) has parameter \\$errorDetails with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Import_Utils_Helper\\:\\:showErrorPage\\(\\) has parameter \\$errorMessage with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -46233,12 +43857,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Import_Utils_Helper\\:\\:showImportTableBlockedError\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:validateFileUpload\\(\\) has parameter \\$request with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
@@ -46634,12 +44252,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/Map.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Map_Model\\:\\:getValue\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Import_Map_Model\\:\\:markAsDeleted\\(\\) has parameter \\$mapId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -46690,18 +44302,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Import_Reference_Model\\:\\:matchLabel\\(\\) has parameter \\$fieldGroups with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabel\\(\\) has parameter \\$label with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabel\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
@@ -46826,12 +44426,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:single\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Ternary operator condition is always true\\.$#',
 	'identifier' => 'ternary.alwaysTrue',
 	'count' => 1,
@@ -46928,12 +44522,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_FileReader_Reader\\:\\:addRecordToDB\\(\\) has parameter \\$columnNames with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Import_FileReader_Reader\\:\\:addRecordToDB\\(\\) has parameter \\$fieldValues with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -46953,12 +44541,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Import_FileReader_Reader\\:\\:convertCharacterEncoding\\(\\) has parameter \\$toCharset with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_FileReader_Reader\\:\\:convertCharacterEncoding\\(\\) has parameter \\$value with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
@@ -47020,6 +44602,18 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset 0 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function mb_convert_encoding expects array\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$string of function iconv expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
 ];
@@ -47225,12 +44819,6 @@ $ignoreErrors[] = [
 	'message' => '#^Method Import_Main_View\\:\\:saveMap\\(\\) should return bool\\|null but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Main_View\\:\\:showCurrentStatus\\(\\) has parameter \\$continueImport with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
@@ -48470,12 +46058,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/TaxRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Inventory_TaxRecord_Model\\:\\:checkDuplicate\\(\\) has parameter \\$label with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Inventory_TaxRecord_Model\\:\\:checkDuplicate\\(\\) has parameter \\$type with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -48525,12 +46107,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Inventory_TaxRecord_Model\\:\\:getInstancesByRegionId\\(\\) has parameter \\$regionId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Inventory_TaxRecord_Model\\:\\:getInstancesByRegionId\\(\\) has parameter \\$type with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/models/TaxRecord.php',
@@ -48962,12 +46538,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/views/ProductsPopup.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Inventory_ProductsPopup_View\\:\\:transferListSearchParamsToFilterCondition\\(\\) has parameter \\$moduleModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/views/ProductsPopup.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
@@ -48988,12 +46558,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/views/SendEmail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Inventory_SendEmail_View\\:\\:populateTo\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/views/SendEmail.php',
 ];
@@ -49100,12 +46664,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/views/SubProductsPopup.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Inventory_SubProductsPopup_View\\:\\:transferListSearchParamsToFilterCondition\\(\\) has parameter \\$moduleModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/views/SubProductsPopup.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
@@ -49155,12 +46713,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Invoice\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Invoice\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
@@ -49335,12 +46887,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Invoice\\:\\:setRelationTables\\(\\) has parameter \\$secmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Invoice\\:\\:trash\\(\\) has parameter \\$module with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
@@ -49617,12 +47163,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Leads\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Leads\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
@@ -50240,7 +47780,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Leads/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to offset mixed on an unknown class Value\\.$#',
+	'message' => '#^Access to offset string on an unknown class Value\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Leads/models/Record.php',
@@ -50284,12 +47824,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Leads_Record_Model\\:\\:getConvertLeadFields\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Leads_Record_Model\\:\\:getConvertLeadMappedField\\(\\) has parameter \\$moduleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Leads/models/Record.php',
 ];
@@ -50360,12 +47894,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Leads/views/SaveConvertLead.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Leads_SaveConvertLead_View\\:\\:showError\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/views/SaveConvertLead.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method MailManager_Config\\:\\:get\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -50402,20 +47930,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager\\:\\:checkModuleWriteAccessForCurrentUser\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method MailManager\\:\\:lookupMailAssociation\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager\\:\\:lookupMailAssociation\\(\\) has parameter \\$mailuid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
 ];
@@ -50445,24 +47961,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method MailManager\\:\\:lookupVTEMailAssociation\\(\\) has parameter \\$emailId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager\\:\\:updateMailAssociation\\(\\) has parameter \\$crmid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager\\:\\:updateMailAssociation\\(\\) has parameter \\$emailid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager\\:\\:updateMailAssociation\\(\\) has parameter \\$mailuid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
@@ -50666,12 +48164,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Upload_Action\\:\\:setMaxUploadSize\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'extension\' might not exist on array\\{dirname\\?\\: string, basename\\: string, extension\\?\\: string, filename\\: string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -50768,12 +48260,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:__construct\\(\\) has parameter \\$baseUrl with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method MailManager_Connector_Connector\\:\\:__construct\\(\\) has parameter \\$password with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -50781,12 +48267,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method MailManager_Connector_Connector\\:\\:__construct\\(\\) has parameter \\$serverName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:__construct\\(\\) has parameter \\$url with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
@@ -50804,26 +48284,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:connectorWithModel\\(\\) has parameter \\$model with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method MailManager_Connector_Connector\\:\\:convertCharacterEncoding\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:convertCharacterEncoding\\(\\) has parameter \\$fromCharset with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:convertCharacterEncoding\\(\\) has parameter \\$toCharset with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
 ];
@@ -51002,12 +48464,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/models/Config.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Config_Model\\:\\:get\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Config.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property MailManager_Config_Model\\:\\:\\$MAILMANAGER_CONFIG has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -51050,12 +48506,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getAttachmentDetails\\(\\) has parameter \\$crmid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method MailManager_Draft_Model\\:\\:getDraftMail\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -51092,12 +48542,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getDrafts\\(\\) has parameter \\$where with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method MailManager_Draft_Model\\:\\:getFormattedFileSize\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -51112,12 +48556,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method MailManager_Draft_Model\\:\\:getFromEmailAddress\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getParentFromEmails\\(\\) has parameter \\$to_string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
@@ -51177,18 +48615,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method MailManager_Draft_Model\\:\\:saveEmailDocumentRel\\(\\) has parameter \\$emailId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:saveEmailParentRel\\(\\) has parameter \\$emailId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:saveEmailParentRel\\(\\) has parameter \\$parentIds with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
@@ -51264,12 +48690,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:__construct\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method MailManager_Folder_Model\\:\\:count\\(\\) has no return type specified\\.$#',
@@ -51500,12 +48920,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:encrypt\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method MailManager_Mailbox_Model\\:\\:folder\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -51514,12 +48928,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method MailManager_Mailbox_Model\\:\\:password\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:password\\(\\) has parameter \\$decrypt with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
 ];
@@ -51585,12 +48993,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method MailManager_Mailbox_Model\\:\\:setServer\\(\\) has parameter \\$server with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:setServerName\\(\\) has parameter \\$mServer with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
@@ -51854,12 +49256,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Message_Model\\:\\:convertFileSize\\(\\) has parameter \\$size with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method MailManager_Message_Model\\:\\:date\\(\\) has invalid return type Date\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
@@ -52065,12 +49461,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method MailManager_Request\\:\\:get\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/runtime/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Request\\:\\:getInstance\\(\\) has parameter \\$request with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/runtime/Request.php',
@@ -52894,12 +50284,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method MailManager_Relation_View\\:\\:process\\(\\) should return bool but returns MailManager_Response\\|false\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relation_View\\:\\:processFormData\\(\\) has parameter \\$isSentFolder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
@@ -53900,12 +51284,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/views/Index.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:ExecuteQuery\\(\\) has parameter \\$query with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Migration_Index_View\\:\\:executeSingleFRMigration\\(\\) should return bool\\|null but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
 	'count' => 1,
@@ -53924,37 +51302,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/views/Index.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:insertAdvFilter\\(\\) has parameter \\$filters with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Migration_Index_View\\:\\:insertAdvFilter\\(\\) has parameter \\$queryid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/views/Index.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:insertReportModules\\(\\) has parameter \\$primarymodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Migration_Index_View\\:\\:insertReportModules\\(\\) has parameter \\$queryid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:insertReportModules\\(\\) has parameter \\$secondarymodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:insertReports\\(\\) has parameter \\$description with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/views/Index.php',
@@ -53967,24 +51321,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Migration_Index_View\\:\\:insertReports\\(\\) has parameter \\$queryid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:insertReports\\(\\) has parameter \\$reportname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:insertReports\\(\\) has parameter \\$reporttype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:insertSelectColumns\\(\\) has parameter \\$columnname with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/views/Index.php',
@@ -54086,68 +51422,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile\\:\\:alert_register\\(\\) has parameter \\$handlerClass with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile\\:\\:alert_register\\(\\) has parameter \\$handlerPath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Mobile\\:\\:config\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile\\:\\:config\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile\\:\\:config\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Operation\\:\\:__construct\\(\\) has parameter \\$apiName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Operation\\:\\:__construct\\(\\) has parameter \\$className with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Operation\\:\\:__construct\\(\\) has parameter \\$handlerFile with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Operation\\:\\:__construct\\(\\) has parameter \\$reqType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Operation\\:\\:addParameter\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Operation\\:\\:addParameter\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
 ];
@@ -54248,18 +51524,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api.test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doFetchRecord\\(\\) has parameter \\$recordid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doFetchRecord\\(\\) has parameter \\$withGrouping with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Mobile_API_TestController\\:\\:doFetchRecordsWithGrouping\\(\\) has parameter \\$key with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -54326,18 +51590,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api.test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doLoginAndFetchModules\\(\\) has parameter \\$password with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doLoginAndFetchModules\\(\\) has parameter \\$username with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Mobile_API_TestController\\:\\:doPost\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -54345,12 +51597,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Mobile_API_TestController\\:\\:doPost\\(\\) has parameter \\$parameters with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doPost\\(\\) has parameter \\$printResponse with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api.test.php',
@@ -54524,12 +51770,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/Relation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$button with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Relation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$del_val with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -54560,19 +51800,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/Relation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$query with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Relation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$relatedmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$returnset with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/Relation.php',
@@ -54614,20 +51842,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:get\\(\\) has parameter \\$purify with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Mobile_API_Request\\:\\:getForSql\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:getForSql\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
 ];
@@ -54674,25 +51890,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:set\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Mobile_API_Request\\:\\:set\\(\\) has parameter \\$newvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:setDefault\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:setDefault\\(\\) has parameter \\$key with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
@@ -54748,18 +51946,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Mobile_API_Response\\:\\:prepareResponse\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Response\\:\\:setError\\(\\) has parameter \\$code with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Response\\:\\:setError\\(\\) has parameter \\$message with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
 ];
@@ -54896,25 +52082,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Controller\\:\\:sessionGet\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Controller\\:\\:sessionSet\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Mobile_WS_Controller\\:\\:sessionSet\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Controller\\:\\:setActiveUser\\(\\) has parameter \\$user with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
@@ -55010,12 +52178,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchModuleOwners\\:\\:getGroups\\(\\) has parameter \\$currentUserModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Mobile_WS_FetchModuleOwners\\:\\:getGroups\\(\\) has parameter \\$moduleName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -55024,12 +52186,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Mobile_WS_FetchModuleOwners\\:\\:getUsers\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchModuleOwners\\:\\:getUsers\\(\\) has parameter \\$currentUserModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
 ];
@@ -55166,20 +52322,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecordWithGrouping\\:\\:processWithGrouping\\(\\) has parameter \\$response with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Mobile_WS_FetchRecordWithGrouping\\:\\:transformRecordWithGrouping\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecordWithGrouping\\:\\:transformRecordWithGrouping\\(\\) has parameter \\$isTemplateRecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
@@ -55336,18 +52480,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Mobile_WS_ListModuleRecords\\:\\:fetchRecordLabelsForModule\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_ListModuleRecords\\:\\:fetchRecordLabelsForModule\\(\\) has parameter \\$filterOrAlertInstance with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_ListModuleRecords\\:\\:fetchRecordLabelsForModule\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
 ];
@@ -55804,18 +52936,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Mobile_WS_Utils\\:\\:getModuleListQuery\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:getModuleListQuery\\(\\) has parameter \\$moduleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:getModuleListQuery\\(\\) has parameter \\$where with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
 ];
@@ -56516,18 +53636,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_API\\:\\:process\\(\\) has parameter \\$className with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_API\\:\\:process\\(\\) has parameter \\$handlerPath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Mobile_WS_API\\:\\:process\\(\\) has parameter \\$user with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -56828,22 +53936,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/ui/ListModuleRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_LoginAndFetchModules\\:\\:cacheModules\\(\\) has parameter \\$modules with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/LoginAndFetchModules.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Static method HTTP_Session2\\:\\:destroy\\(\\) invoked with 1 parameter, 0 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/Logout.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_SearchConfig\\:\\:cacheSearchFields\\(\\) has parameter \\$fieldnames with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/SearchConfig.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Mobile_UI_SearchConfig\\:\\:cacheSearchFields\\(\\) has parameter \\$module with no type specified\\.$#',
@@ -56884,12 +53980,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Mobile_UI_Viewer\\:\\:assign\\(\\) should return Smarty_Internal_Data but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/Viewer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_Viewer\\:\\:process\\(\\) has parameter \\$templateName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/Viewer.php',
 ];
@@ -57116,12 +54206,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_SearchFilterModel\\:\\:prepareWhereClause\\(\\) has parameter \\$fieldnames with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function is_string\\(\\) with unknown_type will always evaluate to false\\.$#',
 	'identifier' => 'function.impossibleType',
 	'count' => 2,
@@ -57279,12 +54363,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ModCommentsCore\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ModCommentsCore\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
@@ -57944,12 +55022,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ModComments_Record_Model\\:\\:getInstanceById\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ModComments_Record_Model\\:\\:getInstanceById\\(\\) should return ModComment_Record_Model but returns ModComments_Record_Model\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
@@ -58490,18 +55562,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModTracker/ModTrackerHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ModTrackerHandler\\:\\:handleEvent\\(\\) has parameter \\$eventName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModTracker/ModTrackerHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ModTrackerUtils\\:\\:modTrac_changeModuleVisibility\\(\\) has parameter \\$status with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModTracker/ModTrackerUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ModTrackerUtils\\:\\:modTrac_changeModuleVisibility\\(\\) has parameter \\$tabid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -58562,8 +55622,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModTracker/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ModTracker_Record_Model\\:\\:checkStatus\\(\\) has parameter \\$callerStatus with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Comparison operation "\\=\\=" between Value and int results in an error\\.$#',
+	'identifier' => 'equal.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModTracker/models/Record.php',
 ];
@@ -58587,24 +55647,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ModTracker_Record_Model\\:\\:getTotalRecordCount\\(\\) has parameter \\$recordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModTracker/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ModTracker_Record_Model\\:\\:getUpdates\\(\\) has parameter \\$moduleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModTracker/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ModTracker_Record_Model\\:\\:getUpdates\\(\\) has parameter \\$pagingModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModTracker/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ModTracker_Record_Model\\:\\:getUpdates\\(\\) has parameter \\$parentRecordId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModTracker/models/Record.php',
@@ -58934,12 +55976,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PBXManager/actions/IncomingCallPoll.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method PBXManager_IncomingCallPoll_Action\\:\\:updateCustomerInPhoneCalls\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/actions/IncomingCallPoll.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Right side of && is always true\\.$#',
 	'identifier' => 'booleanAnd.rightAlwaysTrue',
 	'count' => 1,
@@ -58968,12 +56004,6 @@ $ignoreErrors[] = [
 	'identifier' => 'return.missing',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PBXManager/actions/OutgoingCall.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PBXManager_PBXManager_Callbacks\\:\\:process\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/callbacks/PBXManager.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PBXManager_PBXManager_Callbacks\\:\\:validateRequest\\(\\) has parameter \\$request with no type specified\\.$#',
@@ -59068,18 +56098,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method PBXManager_PBXManager_Connector\\:\\:prepareParameters\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/connectors/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PBXManager_PBXManager_Connector\\:\\:prepareParameters\\(\\) has parameter \\$details with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/connectors/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PBXManager_PBXManager_Connector\\:\\:prepareParameters\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PBXManager/connectors/PBXManager.php',
 ];
@@ -59348,24 +56366,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PBXManager/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method PBXManager_Record_Model\\:\\:buildSearchQueryWithUIType\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PBXManager_Record_Model\\:\\:buildSearchQueryWithUIType\\(\\) has parameter \\$uitype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PBXManager_Record_Model\\:\\:buildSearchQueryWithUIType\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method PBXManager_Record_Model\\:\\:getCleanInstance\\(\\) has parameter \\$moduleName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -59415,12 +56415,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PBXManager_Record_Model\\:\\:receivePhoneLookUpRecord\\(\\) has parameter \\$fieldName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PBXManager_Record_Model\\:\\:receivePhoneLookUpRecord\\(\\) has parameter \\$new with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PBXManager/models/Record.php',
@@ -59560,12 +56554,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method PDFTemplates_MassDelete_Action\\:\\:getRecordsListFromRequest\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PDFTemplates/actions/MassDelete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PDFTemplates_MassDelete_Action\\:\\:getRecordsListFromRequest\\(\\) has parameter \\$recordModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PDFTemplates/actions/MassDelete.php',
 ];
@@ -60070,12 +57058,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method PDFTemplates_Record_Model\\:\\:getId\\(\\) should return float\\|int but returns Value\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PDFTemplates/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PDFTemplates_Record_Model\\:\\:getInstanceById\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PDFTemplates/models/Record.php',
 ];
@@ -60854,12 +57836,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Potentials\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Potentials\\:\\:get_activities\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -61521,7 +58497,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to offset mixed on an unknown class Value\\.$#',
+	'message' => '#^Access to offset string on an unknown class Value\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/models/Record.php',
@@ -61535,12 +58511,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Potentials_Record_Model\\:\\:getConvertPotentialFields\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Potentials_Record_Model\\:\\:getConvertPotentialMappedField\\(\\) has parameter \\$moduleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/models/Record.php',
 ];
@@ -61635,12 +58605,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Potentials_SaveConvertPotential_View\\:\\:showError\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property PriceBooks\\:\\:\\$entityData\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -61726,12 +58690,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PriceBooks\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PriceBooks\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
@@ -62523,12 +59481,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/views/ProductPriceBookPopup.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method PriceBooks_ProductPriceBookPopup_View\\:\\:transferListSearchParamsToFilterCondition\\(\\) has parameter \\$moduleModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/views/ProductPriceBookPopup.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
@@ -62614,12 +59566,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Products\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Products\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/Products.php',
@@ -64143,12 +61089,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/views/PriceBookProductPopup.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Products_PriceBookProductPopup_View\\:\\:transferListSearchParamsToFilterCondition\\(\\) has parameter \\$moduleModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/views/PriceBookProductPopup.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
@@ -65001,12 +61941,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ProjectMilestone\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ProjectMilestone\\:\\:getDuplicatesQuery\\(\\) has parameter \\$field_values with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -65260,12 +62194,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ProjectTask\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ProjectTask\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
@@ -65667,12 +62595,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ProjectTask/views/RecipientPreferences.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ProjectTask_RecipientPreferences_View\\:\\:getEmailFieldsInfo\\(\\) has parameter \\$moduleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/views/RecipientPreferences.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$prefs might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 3,
@@ -65722,12 +62644,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PurchaseOrder\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PurchaseOrder\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
@@ -66136,12 +63052,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Quotes\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Quotes\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
@@ -66969,49 +63879,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function PopulateReportFolder\\(\\) has parameter \\$fldrdescription with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function PopulateReportFolder\\(\\) has parameter \\$fldrname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertAdvFilter\\(\\) has parameter \\$filters with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function insertAdvFilter\\(\\) has parameter \\$queryid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function insertReportModules\\(\\) has parameter \\$primarymodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function insertReportModules\\(\\) has parameter \\$queryid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertReportModules\\(\\) has parameter \\$secondarymodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertReports\\(\\) has parameter \\$description with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
@@ -67024,24 +63898,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function insertReports\\(\\) has parameter \\$queryid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertReports\\(\\) has parameter \\$reportname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertReports\\(\\) has parameter \\$reporttype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertSelectColumns\\(\\) has parameter \\$columnname with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
@@ -67065,37 +63921,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function insertSortColumns\\(\\) has parameter \\$sortlists with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertStdFilter\\(\\) has parameter \\$datefilter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertStdFilter\\(\\) has parameter \\$enddate with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertStdFilter\\(\\) has parameter \\$filtercolumn with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function insertStdFilter\\(\\) has parameter \\$queryid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertStdFilter\\(\\) has parameter \\$startdate with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
@@ -67257,43 +64083,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Loose comparison using \\=\\= between \'vtiger…\' and \'vtiger…\' will always evaluate to true\\.$#',
+	'identifier' => 'equal.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method ReportRun\\:\\:GenerateReport\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:GenerateReport\\(\\) has parameter \\$directOutput with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:GenerateReport\\(\\) has parameter \\$endLimit with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ReportRun\\:\\:GenerateReport\\(\\) has parameter \\$filtersql with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:GenerateReport\\(\\) has parameter \\$operation with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:GenerateReport\\(\\) has parameter \\$outputformat with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:GenerateReport\\(\\) has parameter \\$startLimit with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
@@ -67401,12 +64203,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getAdvComparator\\(\\) has parameter \\$datatype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ReportRun\\:\\:getAdvComparator\\(\\) has parameter \\$value with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -67443,12 +64239,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getColumnSQL\\(\\) has parameter \\$selectedfields with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ReportRun\\:\\:getColumnsToTotalColumns\\(\\) has parameter \\$reportid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -67467,19 +64257,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getColumnsTotalSQL\\(\\) has parameter \\$fieldlist with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ReportRun\\:\\:getColumnsTotalSQL\\(\\) has parameter \\$premod with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getEscapedColumns\\(\\) has parameter \\$selectedfields with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
@@ -67546,12 +64324,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ReportRun\\:\\:getReferenceFieldColumnList\\(\\) has parameter \\$fieldInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getReferenceFieldColumnList\\(\\) has parameter \\$moduleName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
@@ -67649,12 +64421,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method ReportRun\\:\\:sGetSQLforReport\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:sGetSQLforReport\\(\\) has parameter \\$chartReport with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
@@ -68703,24 +65469,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getFieldByReportLabel\\(\\) has parameter \\$label with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getFieldByReportLabel\\(\\) has parameter \\$mode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getFieldByReportLabel\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getReportFieldValue\\(\\) has parameter \\$operation with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -68859,6 +65607,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_string\\(\\) with list\\<int\\|string\\> will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to method get\\(\\) on an unknown class Users_Privilege_Model\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
@@ -68937,6 +65691,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Loose comparison using \\=\\= between false and \'All\' will always evaluate to false\\.$#',
+	'identifier' => 'equal.alwaysFalse',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Loose comparison using \\=\\= between true and \'All\' will always evaluate to true\\.$#',
+	'identifier' => 'equal.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Loose comparison using \\=\\= between true and \'shared\' will always evaluate to true\\.$#',
+	'identifier' => 'equal.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Reports\\:\\:Reports\\(\\) has parameter \\$reportid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -68979,12 +65751,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getAdvancedFilterList\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Reports\\:\\:getBlockFieldList\\(\\) has parameter \\$allColumnsListByBlocks with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -69009,18 +65775,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getColumnsListbyBlock\\(\\) has parameter \\$block with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getColumnsListbyBlock\\(\\) has parameter \\$group_res_by_block with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Reports\\:\\:getColumnsListbyBlock\\(\\) has parameter \\$module with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -69035,12 +65789,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Reports\\:\\:getModuleFieldList\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getModuleFieldList\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
@@ -69195,14 +65943,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:sgetRptsforFldr\\(\\) has parameter \\$rpt_fldr_id with no type specified\\.$#',
+	'message' => '#^Method Reports\\:\\:updateModuleList\\(\\) has parameter \\$module with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:updateModuleList\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Offset true does not exist on list\\<array\\{customizable\\: mixed, reportid\\: mixed, primarymodule\\: mixed, secondarymodules\\: mixed, state\\: mixed, description\\: mixed, reportname\\: mixed, reporttype\\: mixed, \\.\\.\\.\\}\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
@@ -69384,6 +66132,24 @@ $ignoreErrors[] = [
 	'message' => '#^Property Reports\\:\\:\\$stdselectedfilter has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Result of \\|\\| is always true\\.$#',
+	'identifier' => 'booleanOr.alwaysTrue',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Strict comparison using \\!\\=\\= between true and \'All\' will always evaluate to true\\.$#',
+	'identifier' => 'notIdentical.alwaysTrue',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Strict comparison using \\!\\=\\= between true and \'shared\' will always evaluate to true\\.$#',
+	'identifier' => 'notIdentical.alwaysTrue',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
@@ -69610,12 +66376,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VTScheduledReport\\:\\:getScheduledReports\\(\\) has parameter \\$adb with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTScheduledReport\\:\\:getScheduledReports\\(\\) has parameter \\$user with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
@@ -70347,12 +67107,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Field.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_Field_Model\\:\\:getFieldInfoByField\\(\\) has parameter \\$fieldName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Field.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Reports_Field_Model\\:\\:getPicklistValueByField\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -70451,12 +67205,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Reports_Folder_Model\\:\\:getInfoArray\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:getListViewQuery\\(\\) has parameter \\$folderId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
@@ -71103,12 +67851,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getReportCalulationData\\(\\) has parameter \\$filterQuery with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Reports_Record_Model\\:\\:getReportData\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -71141,12 +67883,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Reports_Record_Model\\:\\:getReportsCount\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getReportsCount\\(\\) has parameter \\$query with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
@@ -71427,12 +68163,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Report.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Report_Model\\:\\:Reports\\(\\) has parameter \\$reportId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Report.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_Report_Model\\:\\:getModulesList\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -71513,12 +68243,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\=\\= between Value and false will always evaluate to false\\.$#',
 	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ScheduleReports_Model\\:\\:getEmailContent\\(\\) has parameter \\$reportRecordModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
@@ -72879,18 +69603,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:getParameter\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:getParameter\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method TextAnywhere\\:\\:getReplyMethodID\\(\\) has parameter \\$originator with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -72909,12 +69621,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:processQueryMessageResult\\(\\) has parameter \\$number with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method TextAnywhere\\:\\:processQueryMessageResult\\(\\) has parameter \\$response with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -72923,12 +69629,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method TextAnywhere\\:\\:processSendMessageResult\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:processSendMessageResult\\(\\) has parameter \\$clientMessageReference with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
 ];
@@ -72957,12 +69657,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:queryMessage\\(\\) has parameter \\$clientMessageReference with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method TextAnywhere\\:\\:send\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -72971,18 +69665,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method TextAnywhere\\:\\:sendMessage\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:sendMessage\\(\\) has parameter \\$clientMessageReference with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:sendMessage\\(\\) has parameter \\$message with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
 ];
@@ -73323,12 +70005,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ClickATellNew_Provider\\:\\:getMessageStatus\\(\\) has parameter \\$messageId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method SMSNotifier_ClickATellNew_Provider\\:\\:getRequiredParams\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -73427,12 +70103,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method SMSNotifier_IndiaSms_Provider\\:\\:getParameter\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_IndiaSms_Provider\\:\\:getParameter\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
 ];
@@ -73887,18 +70557,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:getParameter\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:getParameter\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:getReplyMethodID\\(\\) has parameter \\$originator with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -73917,12 +70575,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:processQueryMessageResult\\(\\) has parameter \\$number with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:processQueryMessageResult\\(\\) has parameter \\$response with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -73931,12 +70583,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:processSendMessageResult\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:processSendMessageResult\\(\\) has parameter \\$clientMessageReference with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
 ];
@@ -73965,12 +70611,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:queryMessage\\(\\) has parameter \\$clientMessageReference with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:send\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -73979,18 +70619,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:sendMessage\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:sendMessage\\(\\) has parameter \\$clientMessageReference with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:sendMessage\\(\\) has parameter \\$message with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
 ];
@@ -74211,12 +70839,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTSMSTask\\:\\:getRelatedIdsFromTemplate\\(\\) has parameter \\$entityCache with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTSMSTask\\:\\:getRelatedIdsFromTemplate\\(\\) has parameter \\$entityId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -74320,12 +70942,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method SalesOrder\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SalesOrder\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
@@ -74757,12 +71373,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ServiceContracts\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ServiceContracts\\:\\:getDuplicatesQuery\\(\\) has parameter \\$field_values with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -74866,24 +71476,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ServiceContracts\\:\\:updateHelpDeskRelatedTo\\(\\) has parameter \\$entityIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ServiceContracts\\:\\:updateHelpDeskRelatedTo\\(\\) has parameter \\$focusId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ServiceContracts\\:\\:updateServiceContractState\\(\\) has parameter \\$focusId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ServiceContracts\\:\\:updateUsedUnits\\(\\) has parameter \\$usedUnits with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
@@ -75202,12 +71794,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Services\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Services\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Services/Services.php',
@@ -75819,12 +72405,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_CronTasks_Record_Model\\:\\:getInstanceByName\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_CronTasks_Record_Model\\:\\:getLastEndDateTime\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -76341,12 +72921,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/CustomerPortal/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_CustomerPortal_Module_Model\\:\\:updateFields\\(\\) has parameter \\$fieldJson with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CustomerPortal/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_CustomerPortal_Module_Model\\:\\:updateFields\\(\\) has parameter \\$tabId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -76745,12 +73319,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method get\\(\\) on Settings_ExtensionStore_Extension_Model\\|true\\.$#',
 	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/ExtensionStore/actions/Basic.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_ExtensionStore_Basic_Action\\:\\:deleteRecursively\\(\\) has parameter \\$dirName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/ExtensionStore/actions/Basic.php',
 ];
@@ -77235,12 +73803,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/ExtensionStore/models/Extension.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_ExtensionStore_Extension_Model\\:\\:getExtensionListings\\(\\) has parameter \\$extensionId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/ExtensionStore/models/Extension.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_ExtensionStore_Extension_Model\\:\\:getExtensionTable\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -77619,12 +74181,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/ExtensionStore/views/ExtensionStore.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_ExtensionStore_ExtensionStore_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/ExtensionStore/views/ExtensionStore.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always true\\.$#',
 	'identifier' => 'booleanNot.alwaysTrue',
 	'count' => 1,
@@ -77733,12 +74289,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getAllByGroup\\(\\) has parameter \\$mode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getAllByGroup\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -77758,12 +74308,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getAllByTypeForGroup\\(\\) has parameter \\$mode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getAllByTypeForGroup\\(\\) has parameter \\$type with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
@@ -77806,12 +74350,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getQualifiedId\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getQualifiedId\\(\\) has parameter \\$type with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
@@ -77967,12 +74505,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Record_Model\\:\\:transferOwnership\\(\\) has parameter \\$transferToGroup with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always false\\.$#',
 	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 1,
@@ -77995,12 +74527,6 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_DeleteAjax_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/DeleteAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Settings_Groups_Detail_View\\:\\:\\$listViewLinks\\.$#',
@@ -78441,12 +74967,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Block.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Action\\:\\:_deleteField\\(\\) has parameter \\$fieldInstance with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Field.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_LayoutEditor_Field_Action\\:\\:getCustomFieldsCount\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -78591,12 +75111,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:getCurrencyDisplayValue\\(\\) has parameter \\$skipConversion with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:getDefaultFieldValue\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -78712,12 +75226,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:addField\\(\\) has parameter \\$params with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:checkFieldExists\\(\\) has parameter \\$fieldLabel with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
@@ -78867,6 +75375,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot call method getFieldInfo\\(\\) on Settings_LayoutEditor_Field_Model\\|true\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/LayoutEditor/views/Index.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot call method getFields\\(\\) on class\\-string\\|object\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -78887,12 +75401,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_LayoutEditor_Index_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Index_View\\:\\:setModuleInfo\\(\\) has parameter \\$cleanFieldModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/LayoutEditor/views/Index.php',
 ];
@@ -78959,12 +75467,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Leads_Mapping_Model\\:\\:getHeaders\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Leads/models/Mapping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Leads_Mapping_Model\\:\\:getMapping\\(\\) has parameter \\$editable with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Leads/models/Mapping.php',
 ];
@@ -79245,12 +75747,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/LoginHistory/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_LoginHistory_List_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LoginHistory/views/List.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_MailConverter_DeleteMailBox_Action\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
 	'count' => 1,
@@ -79305,12 +75801,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailAttachmentMIME.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailAttachmentMIME\\:\\:detect\\(\\) has parameter \\$filename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailAttachmentMIME.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method mimetype\\:\\:getType\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -79325,12 +75815,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method mimetype\\:\\:privFindType\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailAttachmentMIME.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method mimetype\\:\\:privFindType\\(\\) has parameter \\$ext with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailAttachmentMIME.php',
 ];
@@ -79366,18 +75850,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_MailBox\\:\\:getMessage\\(\\) has parameter \\$messageid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailBox\\:\\:log\\(\\) has parameter \\$force with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailBox\\:\\:log\\(\\) has parameter \\$message with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
@@ -79677,12 +76149,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__getpart\\(\\) has parameter \\$partno with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_MailRecord\\:\\:__mime_decode\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -79785,12 +76251,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:log\\(\\) has parameter \\$message with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function base64_decode expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -79798,6 +76258,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function quoted_printable_decode expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$section of function imap_fetchbody expects string, float\\|int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
@@ -80091,12 +76557,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:__construct\\(\\) has parameter \\$scannerinfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_MailScanner\\:\\:__toInteger\\(\\) has parameter \\$strvalue with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -80158,12 +76618,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_MailScanner\\:\\:isMessageScanned\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:log\\(\\) has parameter \\$message with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
@@ -80451,12 +76905,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__SaveAttachements\\(\\) has parameter \\$basemodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__SaveAttachements\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -80560,24 +77008,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_MailScannerAction\\:\\:linkMail\\(\\) has parameter \\$relatedTo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:log\\(\\) has parameter \\$message with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:setDefaultValue\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:setDefaultValue\\(\\) has parameter \\$moduleObj with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
@@ -80757,12 +77187,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:__construct\\(\\) has parameter \\$initialize with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:__construct\\(\\) has parameter \\$scannername with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -80775,12 +77199,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:__crypt\\(\\) has parameter \\$encrypt with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:__crypt\\(\\) has parameter \\$password with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -80789,18 +77207,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:checkRescan\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:compare\\(\\) has parameter \\$otherInstance with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:dateBasedOnMailServerTimezone\\(\\) has parameter \\$format with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
 ];
@@ -80848,18 +77254,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:needRescan\\(\\) has parameter \\$folderName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:update\\(\\) has parameter \\$otherInstance with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:updateAllFolderRescan\\(\\) has parameter \\$rescanFlag with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
@@ -81052,12 +77446,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_MailScannerRule\\:\\:apply\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:apply\\(\\) has parameter \\$subrule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
@@ -81519,12 +77907,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Module_Model\\:\\:updateFolders\\(\\) has parameter \\$folders with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_MailConverter_Module_Model\\:\\:updateFolders\\(\\) has parameter \\$scannerId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -81599,12 +77981,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:__crypt\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:__crypt\\(\\) has parameter \\$encrypt with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
 ];
@@ -81927,12 +78303,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Edit_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/views/Edit.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_MailConverter_EditRule_View\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
 	'count' => 1,
@@ -81947,12 +78317,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_MailConverter_List_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_List_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/views/List.php',
 ];
@@ -82209,12 +78573,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/ModuleManager/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_ModuleManager_Index_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/ModuleManager/views/Index.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'tmp_name\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -82389,12 +78747,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Parameters/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Parameters_Record_Model\\:\\:getInstanceById\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Parameters/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Parameters_Record_Model\\:\\:getInstanceByKey\\(\\) has parameter \\$key with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -82415,18 +78767,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Parameters_Record_Model\\:\\:getParameterValue\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Parameters/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Parameters_Record_Model\\:\\:getParameterValue\\(\\) has parameter \\$defaultValue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Parameters/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Parameters_Record_Model\\:\\:getParameterValue\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Parameters/models/Record.php',
 ];
@@ -82695,12 +79035,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/PickListDependency/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_PickListDependency_IndexAjax_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/PickListDependency/views/IndexAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_PickListDependency_List_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -82709,12 +79043,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_PickListDependency_List_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/PickListDependency/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_PickListDependency_List_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/PickListDependency/views/List.php',
 ];
@@ -83049,12 +79377,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:handleLabels\\(\\) has parameter \\$mode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:handleLabels\\(\\) has parameter \\$moduleName with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -83325,12 +79647,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Potentials/models/Mapping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Potentials_Mapping_Model\\:\\:getMapping\\(\\) has parameter \\$editable with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Potentials/models/Mapping.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Potentials_Mapping_Model\\:\\:getMapping\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -83505,12 +79821,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:delete\\(\\) has parameter \\$transferToRecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -83559,12 +79869,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getInstanceByName\\(\\) has parameter \\$checkOnlyDirectlyRelated with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getInstanceByName\\(\\) has parameter \\$excludedRecordId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -83578,12 +79882,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getInstanceFromQResult\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getInstanceFromQResult\\(\\) has parameter \\$rowNo with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
@@ -83811,18 +80109,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Profiles/views/EditAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_EditAjax_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/views/EditAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_IndexAjax_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/views/IndexAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Profiles_List_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -83851,12 +80137,6 @@ $ignoreErrors[] = [
 	'identifier' => 'booleanAnd.rightAlwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Roles/actions/Delete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_MoveAjax_Action\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/actions/MoveAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getDefaultUrl\\(\\)\\.$#',
@@ -84103,12 +80383,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Roles/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_IndexAjax_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/views/IndexAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Roles_Popup_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
@@ -84387,12 +80661,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Action.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Action_Model\\:\\:getInstanceFromQResult\\(\\) has parameter \\$rowNo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Action.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_SharingAccess_Action_Model\\:\\:getName\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -84495,6 +80763,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot call method getId\\(\\) on bool\\|Settings_SharingAccess_Module_Model\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot call method getId\\(\\) on string\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 3,
@@ -84515,12 +80789,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getId\\(\\) should return float\\|int but returns Value\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getInstance\\(\\) has parameter \\$moduleModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
 ];
@@ -84645,12 +80913,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:setModuleFromInstance\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
@@ -84694,12 +80956,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_SharingAccess_RuleMember_Model\\:\\:getIdComponentsFromQualifiedId\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_RuleMember_Model\\:\\:getInstance\\(\\) has parameter \\$qualifiedId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
@@ -85683,12 +81939,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getActiveBlockName\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getBaseIndex\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -85937,18 +82187,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Vtiger_Systems_Model\\:\\:getId\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Systems.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Systems_Model\\:\\:getInstanceFromServerType\\(\\) has parameter \\$componentName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Systems.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Systems_Model\\:\\:getInstanceFromServerType\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Systems.php',
 ];
@@ -86211,12 +82449,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Extension.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Extension_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Extension.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method getFields\\(\\) on class\\-string\\|object\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -86259,12 +82491,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Index.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Index_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Index.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Vtiger_Index_View\\:\\:preProcessSettings\\(\\) has parameter \\$display with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -86281,12 +82507,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_IndexAjax_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/IndexAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Settings_Vtiger_List_View\\:\\:\\$listViewCount\\.$#',
@@ -86355,12 +82575,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_List_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$request of method Vtiger_View_Controller\\:\\:getViewer\\(\\) expects Vtiger_Request, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -86387,12 +82601,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Vtiger_ListAjax_View\\:\\:getListViewCount\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/ListAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ListAjax_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Vtiger/views/ListAjax.php',
 ];
@@ -86463,20 +82671,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Vtiger/views/UI5Embed.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webform_CheckCaptcha\\:\\:checkCaptchaNow\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Webform_CheckCaptcha\\:\\:sendResponse\\(\\) has parameter \\$callId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webform_CheckCaptcha\\:\\:sendResponse\\(\\) has parameter \\$success with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Offset \'callId\' does not exist on string\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'recaptcha_challenge_field\' does not exist on string\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'recaptcha_response_field\' does not exist on string\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
 ];
@@ -86895,12 +83109,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getSelectedFieldsList\\(\\) has parameter \\$mode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getSelectedFieldsList\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -87045,12 +83253,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_List_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/List.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between mixed and \'modules/Settings…\' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
@@ -87125,12 +83327,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getDefaultUrl\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/actions/SaveWorkflow.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Workflows_SaveWorkflow_Action\\:\\:saveTasks\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Workflows/actions/SaveWorkflow.php',
 ];
@@ -87489,12 +83685,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Workflows/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Workflows_Module_Model\\:\\:getActiveWorkflowCount\\(\\) has parameter \\$moduleCount with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Workflows_Module_Model\\:\\:getActiveWorkflowCount\\(\\) should return int but returns array\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
@@ -87713,12 +83903,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Workflows_Record_Model\\:\\:get\\(\\) has invalid return type Value\\.$#',
 	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Workflows_Record_Model\\:\\:get\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Workflows/models/Record.php',
 ];
@@ -87987,18 +84171,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Workflows/models/RecordStructure.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Workflows_RecordStructure_Model\\:\\:getFieldsByType\\(\\) has parameter \\$fieldTypes with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/RecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Workflows_RecordStructure_Model\\:\\:getInstanceForWorkFlowModule\\(\\) has parameter \\$mode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/RecordStructure.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Workflows_RecordStructure_Model\\:\\:getInstanceForWorkFlowModule\\(\\) has parameter \\$workFlowModel with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -88125,12 +84297,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Workflows/models/TaskRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Workflows_TaskRecord_Model\\:\\:getInstanceFromTaskObject\\(\\) has parameter \\$tm with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/TaskRecord.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Workflows_TaskRecord_Model\\:\\:getInstanceFromTaskObject\\(\\) has parameter \\$workflowModel with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -88221,12 +84387,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Workflows/models/TaskType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Workflows_TaskType_Model\\:\\:getInstanceFromClassName\\(\\) has parameter \\$taskClass with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/TaskType.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Workflows_TaskType_Model\\:\\:getInstanceFromTaskTypeObject\\(\\) has parameter \\$taskTypeObject with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -88299,12 +84459,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Workflows/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Workflows_Edit_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/views/Edit.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getModule\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -88313,12 +84467,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:getStructure\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/views/EditAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Workflows_EditAjax_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Workflows/views/EditAjax.php',
 ];
@@ -88541,12 +84689,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Workflows_List_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Workflows_List_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Workflows/views/List.php',
 ];
@@ -88839,18 +84981,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getRelatedModuleSharingArray\\(\\) has parameter \\$par_mod with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRelatedModuleSharingArray\\(\\) has parameter \\$share_mod with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function getUserModuleSharingObjects\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -88893,19 +85023,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function populateRelatedSharingPrivileges\\(\\) has parameter \\$enttype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function populateRelatedSharingPrivileges\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function populateRelatedSharingPrivileges\\(\\) has parameter \\$pertype with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
@@ -88929,19 +85047,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function populateSharingPrivileges\\(\\) has parameter \\$enttype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function populateSharingPrivileges\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function populateSharingPrivileges\\(\\) has parameter \\$pertype with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
@@ -88965,7 +85071,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param has invalid value \\(mixed \\$\\$mod_share_write_per \\-\\- Sharing Module Write Permission array\\:\\: Type array\\)\\: Unexpected token "\\$\\$mod_share_write_per", expected variable at offset 633 on line 9$#',
+	'message' => '#^PHPDoc tag @param has invalid value \\(mixed \\$\\$mod_share_write_per \\-\\- Sharing Module Write Permission array\\:\\: Type array\\)\\: Unexpected token "\\$\\$mod_share_write_per", expected variable at offset 647 on line 9$#',
 	'identifier' => 'phpDoc.parseError',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
@@ -89017,12 +85123,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DefaultDataPopulator\\:\\:addInventoryRows\\(\\) has parameter \\$paramArray with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/DefaultDataPopulator.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property DefaultDataPopulator\\:\\:\\$new_schema has no type specified\\.$#',
@@ -89289,12 +85389,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Users\\:\\:change_password\\(\\) has parameter \\$dieOnError with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Users\\:\\:changepassword\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -89361,12 +85455,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Users\\:\\:getDefaultHomeModuleVisibility\\(\\) has parameter \\$home_string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Users\\:\\:getDefaultHomeModuleVisibility\\(\\) has parameter \\$inVal with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -89415,12 +85503,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Users\\:\\:get_column_value\\(\\) has parameter \\$datatype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Users\\:\\:get_column_value\\(\\) has parameter \\$fieldname with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -89463,12 +85545,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Users\\:\\:insertIntoAttachment\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Users\\:\\:insertIntoAttachment\\(\\) has parameter \\$module with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -89482,18 +85558,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Users\\:\\:insertIntoEntityTable\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Users\\:\\:insertIntoEntityTable\\(\\) has parameter \\$table_name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Users\\:\\:insertUserdetails\\(\\) has parameter \\$inVal with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
@@ -89565,12 +85629,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Users\\:\\:saveHomeStuffOrder\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Users\\:\\:saveentity\\(\\) has parameter \\$fileid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -89619,18 +85677,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Users\\:\\:transformOwnerShipAndDelete\\(\\) has parameter \\$transformToUserId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Users\\:\\:transformOwnerShipAndDelete\\(\\) has parameter \\$userId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Users\\:\\:trash\\(\\) has parameter \\$id with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -89638,12 +85684,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Users\\:\\:trash\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Users\\:\\:uploadAndSaveFile\\(\\) has parameter \\$attachmentType with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
@@ -89668,12 +85708,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Users\\:\\:validation_check\\(\\) has parameter \\$validate with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Users\\:\\:verifyPassword\\(\\) has parameter \\$password with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
@@ -89722,6 +85756,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$haystack of function substr_count expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method Users\\:\\:uploadAndSaveFile\\(\\) expects int, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
@@ -90453,12 +86493,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/helpers/MultiFactorAuthentication.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Users_MultiFactorAuthentication_Helper\\:\\:getQRcodeUrl\\(\\) has parameter \\$totp_secret with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/helpers/MultiFactorAuthentication.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Users_MultiFactorAuthentication_Helper\\:\\:getQRcodeUrl\\(\\) has parameter \\$username with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -90592,6 +86626,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$rpId of class Webauthn\\\\PublicKeyCredentialRequestOptions constructor expects string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/helpers/MultiFactorAuthentication.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$secret of method PragmaRX\\\\Google2FA\\\\Google2FA\\:\\:getQRCodeUrl\\(\\) expects string, bool\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/helpers/MultiFactorAuthentication.php',
@@ -91161,12 +87201,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/models/PublicKeyCredentialSourceRepository.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Users_PublicKeyCredentialSourceRepository_Model\\:\\:cleanBase64Padding\\(\\) has parameter \\$credential with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/models/PublicKeyCredentialSourceRepository.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Users_PublicKeyCredentialSourceRepository_Model\\:\\:read\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -91329,32 +87363,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Users_Record_Model\\:\\:getAccessibleGroups\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Users_Record_Model\\:\\:getAccessibleGroups\\(\\) has parameter \\$private with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Users_Record_Model\\:\\:getAccessibleGroups\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Users_Record_Model\\:\\:getAccessibleUsers\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Users_Record_Model\\:\\:getAccessibleUsers\\(\\) has parameter \\$private with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
@@ -91791,12 +87801,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/views/Detail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Users_Detail_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/views/Detail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$request of method Vtiger_Index_View\\:\\:setModuleInfo\\(\\) expects type, Vtiger_Request given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -91811,12 +87815,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Users_Edit_View\\:\\:getHeaderScripts\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Users_Edit_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/views/Edit.php',
 ];
@@ -91983,12 +87981,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Users_List_View\\:\\:transferListSearchParamsToFilterCondition\\(\\) has parameter \\$moduleModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/views/List.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$request of method Vtiger_View_Controller\\:\\:getViewer\\(\\) expects Vtiger_Request, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -92011,12 +88003,6 @@ $ignoreErrors[] = [
 	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Users_ListAjax_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/views/ListAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$channel on mixed\\.$#',
@@ -92133,12 +88119,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/views/PreferenceDetail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Users_PreferenceDetail_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/views/PreferenceDetail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Users_PreferenceDetail_View\\:\\:process\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -92195,12 +88175,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Users_PreferenceEdit_View\\:\\:getHeaderScripts\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/views/PreferenceEdit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Users_PreferenceEdit_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/views/PreferenceEdit.php',
 ];
@@ -92410,12 +88384,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Vendors\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vendors\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
@@ -93957,6 +89925,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to method getEntityBaseTable\\(\\) on an unknown class Intance\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
@@ -93981,32 +89955,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function wsapp_RegisterHandler\\(\\) has parameter \\$handlerClass with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_RegisterHandler\\(\\) has parameter \\$handlerPath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_RegisterHandler\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function wsapp_checkIfRecordsAssignToUser\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_checkIfRecordsAssignToUser\\(\\) has parameter \\$recordsIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
 ];
@@ -94031,12 +89981,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function wsapp_getAppKey\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_getAppKey\\(\\) has parameter \\$appName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
 ];
@@ -94101,8 +90045,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WSAPP\\:\\:registerCustomWebservices\\(\\) has parameter \\$operations with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Argument of an invalid type array\\<string, string\\>\\|string supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/WSAPP.php',
 ];
@@ -94467,12 +90411,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/api/ws/Register.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function wsapp_register\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Register.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function wsapp_register\\(\\) has parameter \\$user with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -94725,12 +90663,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:setName\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property WSAPP_VtigerConnector\\:\\:\\$db has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -94840,12 +90772,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method WSAPP_SynchronizeController\\:\\:synchronize\\(\\) has parameter \\$pull with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:synchronize\\(\\) has parameter \\$pullTargetFirst with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
@@ -95038,12 +90964,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method WSAPP_BaseModel\\:\\:has\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/BaseModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseModel\\:\\:set\\(\\) has parameter \\$key with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/synclib/models/BaseModel.php',
@@ -95331,12 +91251,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms\\:\\:getFieldInfo\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Webforms\\:\\:getFieldInfos\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -95481,26 +91395,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webform_Capture\\:\\:sendResponse\\(\\) has parameter \\$failure with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webform_Capture\\:\\:sendResponse\\(\\) has parameter \\$success with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webform_Capture\\:\\:sendResponse\\(\\) has parameter \\$url with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'urlencodeenable\' does not exist on string\\.$#',
 	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/capture.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, string\\|true given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
@@ -95602,12 +91504,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Webforms_Field_Model\\:\\:setNeutralizedField\\(\\) has parameter \\$fieldname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:setRequired\\(\\) has parameter \\$required with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
@@ -95781,12 +91677,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:retrieveWithPublicId\\(\\) has parameter \\$publicid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Webforms_Model\\:\\:setData\\(\\) has parameter \\$data with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -95799,26 +91689,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:setEnabled\\(\\) has parameter \\$enabled with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Webforms_Model\\:\\:setFields\\(\\) has parameter \\$fieldNames with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:setFields\\(\\) has parameter \\$required with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:setFields\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
@@ -95836,12 +91708,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Webforms_Model\\:\\:setOwnerId\\(\\) has parameter \\$ownerid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:setPublicId\\(\\) has parameter \\$publicid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -95878,6 +91744,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -96195,30 +92067,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityMethodManager.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTEntityMethodManager\\:\\:addEntityMethod\\(\\) has parameter \\$functionName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityMethodManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEntityMethodManager\\:\\:addEntityMethod\\(\\) has parameter \\$functionPath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityMethodManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEntityMethodManager\\:\\:addEntityMethod\\(\\) has parameter \\$methodName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityMethodManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEntityMethodManager\\:\\:addEntityMethod\\(\\) has parameter \\$moduleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityMethodManager.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTEntityMethodManager\\:\\:executeMethod\\(\\) has parameter \\$entityData with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -96255,8 +92103,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEventHandler.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTWorkflowEventHandler\\:\\:handleEvent\\(\\) has parameter \\$entityCache with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot call method forId\\(\\) on VTEntityCache\\|true\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEventHandler.inc',
 ];
@@ -96563,12 +92411,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method VTSimpleTemplate\\:\\:getCompanySetting\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTSimpleTemplate\\:\\:getCompanySetting\\(\\) has parameter \\$fieldname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
 ];
@@ -97011,12 +92853,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTTaskManager.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTTaskType\\:\\:registerTaskType\\(\\) has parameter \\$taskType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTTaskManager.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTTaskType\\:\\:set\\(\\) has parameter \\$key with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -97155,12 +92991,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTTaskQueue.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTTaskQueue\\:\\:queueTask\\(\\) has parameter \\$when with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTTaskQueue.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property VTWorkflowApplication\\:\\:\\$action\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -97193,12 +93023,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Expression "\\$this\\-\\>request" on a separate line does not do anything\\.$#',
 	'identifier' => 'expr.resultUnused',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowApplication.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTWorkflowApplication\\:\\:__construct\\(\\) has parameter \\$action with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowApplication.inc',
 ];
@@ -97797,18 +93621,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowManager.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Workflow\\:\\:isCompletedForRecord\\(\\) has parameter \\$recordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Workflow\\:\\:markAsCompletedForRecord\\(\\) has parameter \\$recordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowManager.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Workflow\\:\\:performTasks\\(\\) has parameter \\$entityData with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -97961,7 +93773,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property VTWorkflowTemplate\\:\\:\\$template\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 4,
+	'count' => 5,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowTemplateManager.inc',
 ];
 $ignoreErrors[] = [
@@ -98045,12 +93857,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method VTWorkflowTemplateManager\\:\\:createWorkflow\\(\\) has invalid return type A\\.$#',
 	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowTemplateManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTWorkflowTemplateManager\\:\\:createWorkflow\\(\\) has parameter \\$template with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowTemplateManager.inc',
 ];
@@ -98205,12 +94011,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTWorkflowUtils\\:\\:redirectTo\\(\\) has parameter \\$to with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTWorkflowUtils\\:\\:revertUser\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -98307,26 +94107,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkFlowScheduler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WorkFlowScheduler\\:\\:addWorkflowConditionsToQueryGenerator\\(\\) has parameter \\$queryGenerator with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkFlowScheduler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method WorkFlowScheduler\\:\\:getEligibleWorkflowRecords\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkFlowScheduler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WorkFlowScheduler\\:\\:getEligibleWorkflowRecords\\(\\) has parameter \\$limit with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkFlowScheduler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WorkFlowScheduler\\:\\:getEligibleWorkflowRecords\\(\\) has parameter \\$start with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkFlowScheduler.php',
 ];
@@ -98577,6 +94359,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/edittask.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Access to an undefined property VTExpressionSymbol\\:\\:\\$value\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 6,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property VTFieldExpressionEvaluater\\:\\:\\$env\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
@@ -98769,12 +94557,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTFieldExpressionEvaluater\\:\\:env\\(\\) has parameter \\$sym with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTFieldExpressionEvaluater\\:\\:evaluate\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -98955,12 +94737,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTExpressionParser\\:\\:__construct\\(\\) has parameter \\$tokens with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTExpressionParser\\:\\:atom\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -98985,19 +94761,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTExpressionParser\\:\\:check\\(\\) has parameter \\$label with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTExpressionParser\\:\\:check\\(\\) has parameter \\$token with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTExpressionParser\\:\\:check\\(\\) has parameter \\$value with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
@@ -99009,31 +94773,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTExpressionParser\\:\\:checkSymbol\\(\\) has parameter \\$sym with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTExpressionParser\\:\\:checkSymbol\\(\\) has parameter \\$token with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTExpressionParser\\:\\:consume\\(\\) has parameter \\$label with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTExpressionParser\\:\\:consume\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTExpressionParser\\:\\:consumeSymbol\\(\\) has parameter \\$sym with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
@@ -99047,12 +94793,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method VTExpressionParser\\:\\:la\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTExpressionParser\\:\\:la\\(\\) has parameter \\$n with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTParser.inc',
 ];
@@ -99166,12 +94906,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function _vt_processtoken_symbol\\(\\) has parameter \\$token with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTTokenizer.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTExpressionSpaceFilter\\:\\:__construct\\(\\) has parameter \\$tokens with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTTokenizer.inc',
@@ -99297,19 +95031,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTCreateEntityTask\\:\\:getReferenceFieldFocus\\(\\) has parameter \\$referenceField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTCreateEntityTask\\:\\:getReferenceFieldFocus\\(\\) has parameter \\$referenceRecordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCreateEntityTask\\:\\:getReferenceFieldFocus\\(\\) has parameter \\$referencedModule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
@@ -100005,6 +95727,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$cache on VTEntityCache\\|true\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method forId\\(\\) on VTEntityCache\\|true\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 2,
@@ -100017,25 +95751,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTEmailTask\\:\\:addCCAddress\\(\\) has parameter \\$isBCC with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEmailTask\\:\\:addCCAddress\\(\\) has parameter \\$mailerObj with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTEmailTask\\:\\:doTask\\(\\) has parameter \\$entity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTEmailTask\\:\\:getContents\\(\\) has parameter \\$entityCache with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
@@ -100096,6 +95812,18 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of static method Vtiger_Functions\\:\\:extractNameEmail\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$name of method PHPMailer\\:\\:addBCC\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$name of method PHPMailer\\:\\:addCC\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
@@ -100240,12 +95968,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VTSendNotificationTask\\:\\:doTask\\(\\) has parameter \\$entity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTSendNotificationTask\\:\\:getContents\\(\\) has parameter \\$entityCache with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
@@ -100461,18 +96183,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTUpdateFieldsTask\\:\\:getChildReferenceRecordId\\(\\) has parameter \\$referenceField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTUpdateFieldsTask\\:\\:getChildReferenceRecordId\\(\\) has parameter \\$related_module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTUpdateFieldsTask\\:\\:getChildReferenceRecordId\\(\\) invoked with 5 parameters, 4 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 2,
@@ -100485,19 +96195,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTUpdateFieldsTask\\:\\:getReferenceFieldFocus\\(\\) has parameter \\$referenceField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTUpdateFieldsTask\\:\\:getReferenceFieldFocus\\(\\) has parameter \\$referenceRecordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTUpdateFieldsTask\\:\\:getReferenceFieldFocus\\(\\) has parameter \\$referencedModule with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',

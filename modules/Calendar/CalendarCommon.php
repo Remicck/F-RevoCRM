@@ -33,7 +33,7 @@ function getSharedCalendarId($sharedid)
  * To get hour,minute and format
  * @param $starttime -- The date&time :: Type string
  * @param $endtime -- The date&time :: Type string
- * @param $format -- The format :: Type string
+ * @param string $format -- The format :: Type string
  * @returns $timearr :: Type Array
 */
 function getaddEventPopupTime($starttime,$endtime,$format)
@@ -113,6 +113,7 @@ function addAcceptEventLink($body,$user_id,$recordModel) {
  * @param   string   $description       - activity description
  * @param   string   $from              - to differenciate from notification to invitation.
  * return   string   $list              - HTML in string format
+ * @param string $user_id
  */
 function getActivityDetails($description,$user_id,$from='',$recordModel=false) {
     global $log,$current_user;
@@ -152,6 +153,9 @@ function twoDigit( $no ){
 }
 
 /**
+ * @param string $inviteesid
+ * @param string $mode
+ * @param Vtiger_Record_Model $recordModel
  * @return void
  */
 function sendInvitation($inviteesid,$mode,$recordModel,$desc) {
@@ -232,6 +236,7 @@ function calendarview_getSelectedUserFilterQuerySuffix() {
  * @return filename as event name
  */
 /**
+ * @param string $inviteeid
  * @return string
  */
 function generateIcsAttachment($record, $inviteeid) {
@@ -290,6 +295,7 @@ function generateIcsAttachment($record, $inviteeid) {
  * 参加者情報を再度作成する
  * @param $activityId
  * @param $inviteeParentId
+ * @param bool $isRestore
  * @return void
  */
 function reCreateInviteesRecord($activityId, $inviteeParentId, $isRestore = false)

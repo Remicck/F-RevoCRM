@@ -31,6 +31,9 @@ class Google_Sync_View extends Google_List_View {
 		$response->emit();
 	}
 
+	/**
+	 * @param string $sourceModule
+	 */
 	function sync(Vtiger_Request $request, $sourceModule) {
 		try {
 			$records = $this->invokeExposedMethod($sourceModule);

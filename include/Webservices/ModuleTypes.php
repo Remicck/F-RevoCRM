@@ -8,6 +8,9 @@
  * All Rights Reserved.
  *************************************************************************************/
 	
+	/**
+	 * @param null|list<string> $fieldTypeList
+	 */
 	function vtws_listtypes($fieldTypeList, $user){
 		// Bulk Save Mode: For re-using information
 		static $webserviceEntities = false;

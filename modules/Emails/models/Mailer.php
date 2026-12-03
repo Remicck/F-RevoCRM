@@ -104,6 +104,9 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 		}
 	}
 
+	/**
+	 * @param string $htmlContent
+	 */
 	public function convertToValidURL($htmlContent) {
 		// 本文空 → DOMDocument::loadHTML が PHP8 で ValueError スロー。空はそのまま返す
 		if ($htmlContent === null || trim((string)$htmlContent) === '') {
@@ -129,6 +132,9 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 		return $htmlContent;
 	}
 
+	/**
+	 * @param string $replaceWithURL
+	 */
 	public function replaceURLWithValidURLInContent($htmlContent, $searchURL, $replaceWithURL) {
 		$search = '"' . $searchURL . '"';
 		$toReplace = '"' . $replaceWithURL . '"';

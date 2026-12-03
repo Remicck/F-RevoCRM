@@ -219,6 +219,7 @@ class ListViewSession {
 	}
 
 	/**
+	 * @param string $query
 	 * @return void
 	 */
 	public static function setSessionQuery($currentModule,$query,$viewid){

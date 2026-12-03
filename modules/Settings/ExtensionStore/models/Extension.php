@@ -251,6 +251,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get listings of extension id
+	 * @param int $extensionId
 	 */
 	public function getExtensionListings($extensionId) {
 		$extensionModelsList = array();

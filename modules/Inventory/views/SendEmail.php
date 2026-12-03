@@ -45,6 +45,7 @@ class Inventory_SendEmail_View extends Vtiger_ComposeEmail_View {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	public function populateTo($request){

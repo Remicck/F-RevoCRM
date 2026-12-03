@@ -34,6 +34,9 @@ class MailManager_Mailbox_Model {
 		return $e->decrypt($value);
 	}
 
+	/**
+	 * @param string $value
+	 */
 	public function encrypt($value) {
 		require_once('include/utils/encryption.php');
 		$e = new Encryption();
@@ -66,6 +69,9 @@ class MailManager_Mailbox_Model {
 		$this->mUsername = trim($username);
 	}
 
+	/**
+	 * @param bool $decrypt
+	 */
 	public function password($decrypt=true) {
 		if ($decrypt) return $this->decrypt($this->mPassword);
 		return $this->mPassword;
@@ -204,6 +210,7 @@ class MailManager_Mailbox_Model {
 	}
 
 	/**
+	 * @param string $mServer
 	 * @return string
 	 */
 	public static function setServerName($mServer) {

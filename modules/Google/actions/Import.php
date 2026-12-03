@@ -25,6 +25,7 @@ class Google_Import_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	function saveSettings($request) {
@@ -42,6 +43,7 @@ class Google_Import_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return bool|null
 	 */
 	function import($request) {

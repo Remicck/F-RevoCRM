@@ -93,6 +93,7 @@ function br2nl_vt($str)
  * This function exports all the data for a given module
  * Param $type - module name
  * Return type text
+ * @param string $type
  * @return bool
  */
 function export($type){

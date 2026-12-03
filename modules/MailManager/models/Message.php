@@ -646,6 +646,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	}
 
 	/**
+	 * @param bool|int $size
 	 * @return string
 	 */
 	function convertFileSize($size) {

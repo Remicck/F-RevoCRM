@@ -650,6 +650,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param string $urlParameters
 	 * @return string
 	 */
 	public function generateSecureKey($urlParameters) {
@@ -718,6 +719,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 			}
 	}
 
+	/**
+	 * @param string $type
+	 */
 	public function convertUrlsToTrackUrls($content, $crmid, $type = 'html') {
 		if ($this->isEmailTrackEnabled()) {
 			$extractedUrls = Vtiger_Functions::getUrlsFromHtml($content);

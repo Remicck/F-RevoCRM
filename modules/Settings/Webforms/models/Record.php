@@ -152,6 +152,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get list of Selected Fields from target module for this record instance
+	 * @param string $mode
 	 * @return array list of field models <Settings_Webforms_Field_Model>
 	 */
 	public function getSelectedFieldsList($mode='') {

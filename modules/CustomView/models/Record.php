@@ -304,6 +304,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param bool $partial
 	 * @return void
 	 */
 	public function save($partial = false) {
@@ -1322,6 +1323,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get all the custom views, of a given module if specified, grouped by their status
 	 * @param string $moduleName
+	 * @param bool $listMode
 	 * @return array - Associative array of Status label to an array of Vtiger_CustomView_Record models
 	 */
 	public static function getAllByGroup($moduleName='', $listMode = true) {

@@ -848,6 +848,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		return $data;
 	}
 
+	/**
+	 * @param string|null $query
+	 */
 	function getReportsCount($query = null){
 		if($query == null)
 			$query = $this->get('recordCountQuery');
@@ -860,6 +863,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		return $count;
 	}
 
+	/**
+	 * @param string|bool $filterQuery
+	 */
 	function getReportCalulationData($filterQuery = false) {
 		$reportRun = ReportRun::getInstance($this->getId());
 		$data = $reportRun->GenerateReport('TOTALXLS', $filterQuery, true);

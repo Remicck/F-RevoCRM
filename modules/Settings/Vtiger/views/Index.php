@@ -24,6 +24,7 @@ class Settings_Vtiger_Index_View extends Vtiger_Basic_View {
 	}
 
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	public function preProcess (Vtiger_Request $request, $display=true) {

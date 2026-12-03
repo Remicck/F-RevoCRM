@@ -233,6 +233,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 	}
 
 	/**
+	 * @param bool|string $fieldJson
 	 * @return void
 	 */
 	public static function updateFields($tabId, $fieldJson) {

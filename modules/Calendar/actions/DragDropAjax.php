@@ -146,6 +146,7 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 	}
 
 	/**
+	 * @param Vtiger_Record_Model $recordModel
 	 * @return void
 	 */
 	function setRecurrenceInfo($recordModel) {
@@ -323,6 +324,7 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 	 * Function adds days and minutes to datetime string
 	 */
 	/**
+	 * @param string $datetime
 	 * @return string
 	 */
 	public function changeDateTime($datetime,$daysToAdd,$minutesToAdd,$secondsDelta=NULL){

@@ -5,6 +5,7 @@ $orderby = false;
 $in_started = false;
 $count = false;
 /**
+ * @param int $count
  * @return void
  */
 function incrementN($lexer, $count){

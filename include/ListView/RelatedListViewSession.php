@@ -77,6 +77,7 @@ class RelatedListViewSession {
 	}
 
 	/**
+	 * @param float $start
 	 * @return void
 	 */
 	public static function saveRelatedModuleStartPage($relationId, $start) {
@@ -109,6 +110,9 @@ class RelatedListViewSession {
 		return $start;
 	}
 
+	/**
+	 * @param string $query
+	 */
 	public static function getRequestCurrentPage($relationId, $query) {
 		global $list_max_entries_per_page, $adb;
 

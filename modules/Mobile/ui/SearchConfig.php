@@ -21,6 +21,7 @@ class Mobile_UI_SearchConfig extends Mobile_WS_FetchRecordWithGrouping {
 	}
 	
 	/**
+	 * @param list<string> $fieldnames
 	 * @return void
 	 */
 	function cacheSearchFields($module, $fieldnames) {

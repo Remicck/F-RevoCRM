@@ -53,6 +53,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Constructor
+	 * @param bool $initialize
 	 */
 	function __construct($scannername, $initialize=true) {
 		if($initialize && $scannername) $this->initialize($scannername);
@@ -61,6 +62,7 @@ class Vtiger_MailScannerInfo {
 	/**
 	 * Encrypt/Decrypt input.
 	 * @access private
+	 * @param bool $encrypt
 	 */
 	function __crypt($password, $encrypt=true) {
 		require_once('include/utils/encryption.php');
@@ -133,6 +135,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Update rescan flag on all folders
+	 * @param bool $rescanFlag
 	 * @return void
 	 */
 	function updateAllFolderRescan($rescanFlag=false) {
@@ -148,6 +151,7 @@ class Vtiger_MailScannerInfo {
 	}
 
 	/**
+	 * @param string $format
 	 * @return string
 	 */
 	function dateBasedOnMailServerTimezone($format='d-M-Y') {
@@ -324,6 +328,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Compare this instance with give instance
+	 * @param Vtiger_MailScannerInfo $otherInstance
 	 * @return bool
 	 */
 	function compare($otherInstance) {
@@ -336,6 +341,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Create/Update the scanner information in database
+	 * @param Vtiger_MailScannerInfo $otherInstance
 	 * @return bool
 	 */
 	function update($otherInstance) {

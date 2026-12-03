@@ -124,6 +124,7 @@ class CurrencyField {
      * @global Users $current_user
      * @param Users $user
 	 * @param Boolean $skipConversion
+     * @param bool $skipFormatting
      * @return String - Formatted Currency
      */
     public static function convertToUserFormat($value, $user=null, $skipConversion=false, $skipFormatting=false) {

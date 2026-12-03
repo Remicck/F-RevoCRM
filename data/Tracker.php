@@ -70,6 +70,7 @@ class Tracker {
  * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc.
  * All Rights Reserved.
  * Contributor(s): ______________________________________..
+     * @param string $item_summary
      * @return void
      */
     function track_view($user_id, $current_module, $item_id, $item_summary)

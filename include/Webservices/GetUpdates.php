@@ -13,6 +13,9 @@ require_once 'include/utils/CommonUtils.php';
 require_once('include/utils/GetUserGroups.php');
 require_once 'include/Webservices/DescribeObject.php';
 
+	/**
+	 * @param string $syncType
+	 */
 	function vtws_sync($modifiedTime,$elementType,$syncType,$user){
 		global $adb, $recordString,$modifiedTimeString;
         
@@ -253,6 +256,8 @@ require_once 'include/Webservices/DescribeObject.php';
 	}
 
 	/**
+	 * @param array<string, string> $deleteColumnDetails
+	 * @param list<string> $deletedValues
 	 * @return bool
 	 */
 	function vtws_isRecordDeleted($recordDetails,$deleteColumnDetails,$deletedValues){

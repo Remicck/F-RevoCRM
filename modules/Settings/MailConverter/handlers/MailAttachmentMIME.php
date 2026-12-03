@@ -4,6 +4,7 @@
 class MailAttachmentMIME extends mimetype {
 	/**
 	 * Detect the MIME type based on extension in the filename.
+	 * @param string $filename
 	 * @return MIME type text.
 	 */
 	static function detect($filename) {
@@ -95,6 +96,9 @@ class mimetype {
       return $this->privFindType($filename);
    }
 
+   /**
+    * @param string $ext
+    */
    function privFindType($ext) {
       // create mimetypes array
       $mimetypes = $this->privBuildMimeArray();

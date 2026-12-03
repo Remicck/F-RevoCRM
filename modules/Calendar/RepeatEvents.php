@@ -29,6 +29,8 @@ class Calendar_RepeatEvents {
 	}
 	/**
 	 * Increment the time by interval and return value in YYYY-MM-DD HH:MM format.
+	 * @param bool|int $basetiming
+	 * @param string $interval
 	 * @return string
 	 */
 	static function nexttime($basetiming, $interval) {
@@ -531,6 +533,7 @@ class Calendar_RepeatEvents {
 	}
 	
 	/**
+	 * @param int|null|bool $parentId
 	 * @return void
 	 */
 	static function createRecurringEvents($focus, $recurObj, $recurringDates, $parentId = false) {
@@ -592,6 +595,7 @@ class Calendar_RepeatEvents {
 	 * リクエストの繰り返し設定をもとに系列を作り直す。
 	 *
 	 * @param array<mixed, mixed>|null $preSaveData 保存前スナップショット。repeat() へそのまま渡す
+	 * @param CRMEntity $focus
 	 * @return void
 	 */
 	static function repeatFromRequest($focus, $recurObjDb = false, $preSaveData = null) {

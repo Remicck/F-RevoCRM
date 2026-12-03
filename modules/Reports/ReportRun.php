@@ -527,6 +527,7 @@ class ReportRun extends CRMEntity {
 	}
 
 	/**
+	 * @param list<string> $selectedfields
 	 * @return string
 	 */
 	function getColumnSQL($selectedfields) {
@@ -777,6 +778,7 @@ class ReportRun extends CRMEntity {
 	/** Function to get Escapedcolumns for the field in case of multiple parents
 	 *  @ param $selectedfields : Type Array
 	 *  returns the case query for the escaped columns
+	 * @param list<string> $selectedfields
 	 * @return string
 	 */
 	function getEscapedColumns($selectedfields) {
@@ -860,6 +862,7 @@ class ReportRun extends CRMEntity {
 	 *  @ param $comparator : Type String
 	 *  @ param $value : Type String
 	 *  returns the check query for the comparator
+	 * @param string $datatype
 	 * @return string
 	 */
 	function getAdvComparator($comparator, $value, $datatype = "", $columnName = '') {
@@ -3020,6 +3023,7 @@ class ReportRun extends CRMEntity {
 	 *  @ param $filtersql : Type Array
 	 *  @ param $module : Type String
 	 *  this returns join query for the report
+	 * @param bool $chartReport
 	 */
 	function sGetSQLforReport($reportid, $filtersql, $type = '', $chartReport = false, $startLimit = false, $endLimit = false) {
 		global $log;
@@ -3162,6 +3166,11 @@ class ReportRun extends CRMEntity {
 	 * 		Array for PRINT if $outputformat is PRINT
 	 * 		HTML strings for TOTAL fields  if $outputformat is PRINTTOTAL
 	 * 		HTML strings for
+	 * @param string $outputformat
+	 * @param bool $directOutput
+	 * @param bool $startLimit
+	 * @param bool $endLimit
+	 * @param string|bool $operation
 	 */
 	// Performance Optimization: Added parameter directOutput to avoid building big-string!
 	function GenerateReport($outputformat, $filtersql, $directOutput = false, $startLimit = false, $endLimit = false, $operation = false) {
@@ -4153,6 +4162,7 @@ class ReportRun extends CRMEntity {
 
 
 	/**
+	 * @param list<string> $fieldlist
 	 * @return string
 	 */
 	function getColumnsTotalSQL($fieldlist, $premod) {
@@ -4682,6 +4692,9 @@ class ReportRun extends CRMEntity {
 		return $groupByField;
 	}
 
+	/**
+	 * @param string $moduleName
+	 */
 	function getReferenceFieldColumnList($moduleName, $fieldInfo) {
 		$adb = PearDatabase::getInstance();
 

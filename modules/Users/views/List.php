@@ -299,6 +299,9 @@ class Users_List_View extends Settings_Vtiger_List_View {
 		$viewer->assign('MODULE_BASIC_ACTIONS', $basicLinks);
 	}
 
+	/**
+	 * @param Vtiger_Module_Model $moduleModel
+	 */
 	public function transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel) {
 		return Vtiger_Util_Helper::transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel);
 	}

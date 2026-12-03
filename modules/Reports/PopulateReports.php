@@ -451,6 +451,8 @@ $adb->pquery("UPDATE vtiger_report SET sharingtype='Public'",array());
 /** Function to store the foldername and folderdescription to database
  *  This function accepts the given folder name and description
  *  ans store it in db as SAVED
+ * @param string $fldrname
+ * @param string $fldrdescription
  * @return void
  */
 
@@ -482,6 +484,7 @@ function insertSelectQuery()
 /** Function to store the vtiger_field names selected for a vtiger_report to a database
  *
  *
+ * @param list<string> $columnname
  * @return void
  */
 
@@ -502,6 +505,9 @@ function insertSelectColumns($queryid,$columnname)
 /** Function to store the vtiger_report details to database
  *  This function accepts queryid,folderid,reportname,description,reporttype
  *  as arguments and store the informations in vtiger_report vtiger_table
+ * @param string $reportname
+ * @param string $description
+ * @param string $reporttype
  * @return void
  */
 
@@ -519,6 +525,8 @@ function insertReports($queryid,$folderid,$reportname,$description,$reporttype)
 /** Function to store the vtiger_report modules to database
  *  This function accepts queryid,primary module and secondary module
  *  as arguments and store the informations in vtiger_reportmodules vtiger_table
+ * @param string $primarymodule
+ * @param string $secondarymodule
  * @return void
  */
 
@@ -538,6 +546,7 @@ function insertReportModules($queryid,$primarymodule,$secondarymodule)
  *  This function accepts queryid,sortlists
  *  as arguments and store the informations sort columns and
  *  and sortorder in vtiger_reportsortcol vtiger_table
+ * @param list<array<string, string>> $sortlists
  * @return void
  */
 
@@ -560,6 +569,10 @@ function insertSortColumns($queryid,$sortlists)
 /** Function to store the vtiger_report sort date details to database
  *  This function accepts queryid,filtercolumn,datefilter,startdate,enddate
  *  as arguments and store the informations in vtiger_reportdatefilter vtiger_table
+ * @param string $filtercolumn
+ * @param string $datefilter
+ * @param string $startdate
+ * @param string $enddate
  * @return void
  */
 
@@ -578,6 +591,7 @@ function insertStdFilter($queryid,$filtercolumn,$datefilter,$startdate,$enddate)
 /** Function to store the vtiger_report conditions to database
  *  This function accepts queryid,filters
  *  as arguments and store the informations in vtiger_relcriteria vtiger_table
+ * @param list<array<string, string>> $filters
  * @return void
  */
 

@@ -12,6 +12,7 @@ include_once dirname(__FILE__) . '/../../api/ws/models/SearchFilter.php';
 class Mobile_UI_SearchFilterModel extends Mobile_WS_SearchFilterModel {
 	
 	/**
+	 * @param bool $fieldnames
 	 * @return string
 	 */
 	function prepareWhereClause($fieldnames = false) {

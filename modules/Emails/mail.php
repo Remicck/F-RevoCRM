@@ -25,6 +25,10 @@ require_once 'include/utils/VTCacheUtils.php';
   *   $bcc		-- add email ids with comma seperated. - optional.
   *   $attachment	-- whether we want to attach the currently selected file or all vtiger_files.[values = current,all] - optional
   *   $emailid		-- id of the email object which will be used to get the vtiger_attachments
+  * @param string $attachment
+  * @param string $emailid
+  * @param string|int $logo
+  * @param bool $useGivenFromEmailAddress
   */
 function send_mail($module,$to_email,$from_name,$from_email,$subject,$contents,$cc='',$bcc='',$attachment='',$emailid='',$logo='', $useGivenFromEmailAddress=false,$useSignature = 'Yes',$inReplyToMessageId='')
 {
@@ -113,6 +117,7 @@ function send_mail($module,$to_email,$from_name,$from_email,$subject,$contents,$
 /**	Function to get the user Email id based on column name and column value
   *	$name -- column name of the vtiger_users vtiger_table
   *	$val  -- column value
+  * @param string $name
   */
 function getUserEmailId($name,$val)
 {
@@ -185,6 +190,8 @@ function addSignature($contents, $fromname, $fromEmail = '') {
   *	$attachment	-- whether we want to attach the currently selected file or all vtiger_files.
 				[values = current,all] - optional
   *	$emailid	-- id of the email object which will be used to get the vtiger_attachments - optional
+  * @param PHPMailer $mail
+  * @param string $to_email
   * @return void
   */
 function setMailerProperties($mail,$subject,$contents,$from_email,$from_name,$to_email,$attachment='',$emailid='',$module='',$logo='')
@@ -397,6 +404,8 @@ function addAllAttachments($mail,$record)
   *	$mail -- reference of the mail object
   *	$cc_mod -- mode to set the address ie., cc or bcc
   *	$cc_val -- addresss with comma seperated to set as CC or BCC in the mail
+  * @param PHPMailer $mail
+  * @param string $cc_mod
   * @return void
   */
 function setCCAddress($mail,$cc_mod,$cc_val)
@@ -428,6 +437,7 @@ function setCCAddress($mail,$cc_mod,$cc_val)
 
 /**	Function to send the mail which will be called after set all the mail object values
   *	$mail -- reference of the mail object
+  * @param PHPMailer $mail
   */
 function MailSend($mail)
 {
@@ -487,6 +497,7 @@ function getParentMailId($parentmodule,$parentid)
   *	$mail_status -- status of the mail which is sent or not
   *	$to -- the email address to whom we sent the mail and failes
   *	return -- Mail error occured during the mail sending process
+  * @param PHPMailer $mail
   * @return bool|int|string
   */
 function getMailError($mail,$mail_status,$to)
@@ -528,6 +539,7 @@ function getMailError($mail,$mail_status,$to)
 /**	Function to get the mail status string (string of sent mail status)
   *	$mail_status_str -- concatenated string with all the error messages with &&& seperation
   *	return - the error status as a encoded string
+  * @param string $mail_status_str
   * @return string
   */
 function getMailErrorString($mail_status_str)

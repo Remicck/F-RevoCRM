@@ -149,6 +149,7 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 
 	/**
 	 * Function returns fields based on type
+	 * @param string|list<string> $fieldTypes
 	 * @return mixed
 	 */
 	public function getFieldsByType($fieldTypes) {
@@ -174,6 +175,7 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 	}
 
 	/**
+	 * @param string $mode
 	 * @return object
 	 */
 	public static function getInstanceForWorkFlowModule($workFlowModel, $mode) {

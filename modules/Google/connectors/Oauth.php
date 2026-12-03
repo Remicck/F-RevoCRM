@@ -76,6 +76,8 @@ class Google_Oauth_Connector {
     }
 
     /**
+     * @param bool $accessToken
+     * @param bool $requestToken
      * @return bool
      */
     function hasStoredToken($service, $accessToken = false, $requestToken = false) {
@@ -106,6 +108,7 @@ class Google_Oauth_Connector {
      * TODO:
      * Store token-data in DB instead of serializing in session.
      * Rebuild object with the token-data stored.
+     * @param Zend_Oauth_Token_Access $token
      * @return void
      */
     protected function storeAccessToken($service, $token) {
@@ -134,6 +137,7 @@ class Google_Oauth_Connector {
     }
 
     /**
+     * @param Zend_Oauth_Token_Request $token
      * @return void
      */
     protected function storeRequestToken($service, $token) {

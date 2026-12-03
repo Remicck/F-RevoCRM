@@ -9,6 +9,9 @@
  *************************************************************************************/
 require_once 'modules/WSAPP/SyncServer.php';
 
+/**
+ * @param string $type
+ */
 function wsapp_register ($type,$syncType, $user) {
 	$instance = new SyncServer();
 	return $instance->register($type,$syncType,$user);
