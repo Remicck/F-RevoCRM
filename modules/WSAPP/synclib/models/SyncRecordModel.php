@@ -16,16 +16,21 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 	const WSAPP_DELETE_MODE = 'delete';
 	const WSAPP_SAVE_MODE = 'save';
 	//SPecifies the module with which the model belong to
+	/** @var string|null */
 	protected $type;
 
+	/** @var string|null */
 	protected $mode;
 
+	/**
+	 * @return mixed
+	 */
 	public function getId(){
 		return $this->get('id');
 	}
 	
 	/**
-	 * @param int|string $id
+	 * @param mixed $id
 	 * @return $this
 	 */
 	public function setId($id){
@@ -33,17 +38,22 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 	}
 	
 	/**
+	 * @param mixed $modifiedTime
 	 * @return $this
 	 */
 	public function setModifiedTime($modifiedTime){
 		return $this->set('modifiedtime',$modifiedTime);
 	}
 
+	/**
+	 * @return mixed
+	 */
 	public function getModifiedTime(){
 		return $this->get('modifiedtime');
 	}
 
 	/**
+	 * @param string|null $type
 	 * @return $this
 	 */
 	public function setType($type){
@@ -51,11 +61,15 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 		return $this;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getType(){
 		return $this->type;
 	}
 
 	/**
+	 * @param string|null $mode
 	 * @return $this
 	 */
 	public function setMode($mode){
@@ -63,6 +77,9 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 		return $this;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getMode(){
 		return $this->mode;
 	}
@@ -81,11 +98,15 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 		return ($this->mode == self::WSAPP_CREATE_MODE) ? true : false;
 	}
 
+	/**
+	 * @return mixed
+	 */
 	public function getSyncIdentificationKey(){
 		return $this->get('_syncidentificationkey');
 	}
 
 	/**
+	 * @param mixed $key
 	 * @return $this
 	 */
 	public function setSyncIdentificationKey($key){
@@ -93,6 +114,7 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 	}
 
 	/**
+	 * @param array<string, mixed> $recordValues
 	 * @return WSAPP_SyncRecordModel
 	 */
 	public static function getInstanceFromValues($recordValues){

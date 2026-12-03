@@ -10,41 +10,63 @@
 
 require_once 'vtlib/Vtiger/Net/Client.php';
 
+/**
+ * アクセストークン（Google のトークン応答の JSON に、取得した時刻 created を足したもの）
+ * @phpstan-type GoogleAccessToken array{access_token: string, token_type: string, expires_in: int, created: int, scope?: string, id_token?: string}
+ * vtiger_google_oauth2 に保存したトークン
+ * @phpstan-type GoogleOAuthToken array{access_token: GoogleAccessToken|null, refresh_token: string}
+ */
 class Google_Oauth2_Connector {
     
+    /** @var string */
     protected $service_provider = 'Google';
 
+    /** @var string */
     protected $source_module;
     
+    /** @var int|string|null */
     protected $user_id;
     
+    /** @var PearDatabase|null */
     protected $db;
 
+    /** @var string */
     protected $table_name = 'vtiger_google_oauth2';
     
+    /** @var string */
     protected $service_name;
 
+    /** @var string */
     protected $client_id;
     
+    /** @var string */
     protected $client_secret;
     
+    /** @var string */
     protected $redirect_uri;
     
+    /** @var string */
     protected $scope;
     
+    /** @var string|false */
     protected $state;
 
+    /** @var string */
     protected $response_type = 'code';
     
+    /** @var string */
     protected $access_type = 'offline';
     
+    /** @var string */
     protected $approval_prompt = 'force';
 
+    /** @var array<string, string> モジュール => OAuth のスコープ */
     protected $scopes = array(
         'Contacts' => 'https://www.google.com/m8/feeds',
         'Calendar' => 'https://www.googleapis.com/auth/calendar',
     );
     
+    /** @var GoogleOAuthToken|null */
     public $token;
 
     const OAUTH2_AUTH_URL = 'https://accounts.google.com/o/oauth2/auth';
@@ -55,7 +77,7 @@ class Google_Oauth2_Connector {
     
     /**
      * @param string $module
-     * @param int|string|bool $userId
+     * @param int|string|false|null $userId
      */
     public function __construct($module,$userId=false) {
 		global $site_URL;
@@ -68,26 +90,44 @@ class Google_Oauth2_Connector {
 		$this->scope = implode(' ', array_values($this->scopes));
     }
     
+    /**
+     * @return string
+     */
     public function getClientId() {
         return $this->client_id;
     }
     
+    /**
+     * @return string
+     */
     public function getClientSecret() {
         return $this->client_secret;
     }
     
+    /**
+     * @return string
+     */
     public function getRedirectUri() {
         return $this->redirect_uri;
     }
     
+    /**
+     * @return string
+     */
     public function getScope() {
         return $this->scope;
     }
     
+    /**
+     * @return string
+     */
     public function getAccessType() {
         return $this->access_type;
     }
     
+    /**
+     * @return string
+     */
     public function getApprovalPrompt() {
         return $this->approval_prompt;
     }
@@ -96,7 +136,8 @@ class Google_Oauth2_Connector {
      * @return bool|string
      */
     public function getAccessToken() {
-        return json_encode($this->token['access_token']);
+        // トークンが無いときは、元も警告を出して null を JSON にしていた
+        return json_encode($this->token['access_token'] ?? null);
     }
     
     /**
@@ -129,7 +170,8 @@ class Google_Oauth2_Connector {
     }
     
     /**
-     * @return bool|string
+     * @param string $source
+     * @return string|false
      */
     public function getState($source) {
         global $site_URL;
@@ -159,10 +201,15 @@ class Google_Oauth2_Connector {
     
     /**
      * @param string $url
+     * @param array<string, string> $headers
+     * @param array<string, mixed> $params
+     * @param string $method
+     * @return string|false|null 応答の本文（失敗したときは false）
      */
     protected function fireRequest($url,$headers,$params=array(),$method='POST') {
         $httpClient = new Vtiger_Net_Client($url);
         if(count($headers)) $httpClient->setHeaders($headers);
+        $response = null;
         switch ($method) {
             case 'POST': 
                 $response = $httpClient->doPost($params);
@@ -174,6 +221,10 @@ class Google_Oauth2_Connector {
         return $response;
     }
 
+    /**
+     * @param string $code
+     * @return string|false|null 応答の本文（トークンの JSON）
+     */
     protected function exchangeCodeForToken($code) {
         $params = array(
             'grant_type' => 'authorization_code',
@@ -193,6 +244,8 @@ class Google_Oauth2_Connector {
     protected function storeToken($token) {
         if(!isset($this->user_id)) $this->user_id = Users_Record_Model::getCurrentUserModel()->getId();
         if(!isset($this->db)) $this->db = PearDatabase::getInstance(); 
+        // Google のトークン応答（access_token・refresh_token・expires_in など）
+        /** @var array<string, mixed> $decodedToken */
         $decodedToken = json_decode($token,true);
         $refresh_token = $decodedToken['refresh_token'];
         unset($decodedToken['refresh_token']);
@@ -206,12 +259,19 @@ class Google_Oauth2_Connector {
 		}
 	}
     
+    /**
+     * @return GoogleOAuthToken
+     */
     protected function retreiveToken() {
         if(!$this->user_id) $this->user_id = Users_Record_Model::getCurrentUserModel()->getId();
         $query = 'SELECT access_token,refresh_token FROM ' . $this->table_name . ' WHERE userid=? AND service =?';
         $params = array($this->user_id, $this->service_name);
         $result = $this->db->pquery($query, $params);
+        // hasStoredToken() で行があることを確かめてから呼ぶ
+        /** @var array<string, string> $data */
         $data = $this->db->fetch_array($result);
+        // storeToken() / updateAccessToken() が保存したアクセストークンの JSON
+        /** @var GoogleAccessToken|null $decodedAccessToken */
         $decodedAccessToken = json_decode(decode_html($data['access_token']),true);
         $refreshToken = decode_html($data['refresh_token']);
         return array(
@@ -221,7 +281,7 @@ class Google_Oauth2_Connector {
     }
     
     /**
-     * @param string $token
+     * @param GoogleOAuthToken $token
      * @return void
      */
     protected function setToken($token) {
@@ -241,6 +301,7 @@ class Google_Oauth2_Connector {
     
     /**
      * @param bool|string $accesstoken
+     * @param string $refreshtoken
      * @return void
      */
     protected function updateAccessToken($accesstoken,$refreshtoken) {
@@ -254,7 +315,8 @@ class Google_Oauth2_Connector {
      * @return void
      */
     public function refreshToken() {
-        if($this->token['refresh_token'] == null) throw new AppException('refresh token is null');
+        // トークンが無いときは、元も警告を出して null として扱っていた
+        if(($this->token['refresh_token'] ?? null) == null) throw new AppException('refresh token is null');
         $params = array(
             'grant_type' => 'refresh_token',
             'refresh_token' => $this->token['refresh_token'],
@@ -262,6 +324,8 @@ class Google_Oauth2_Connector {
             'client_secret' => $this->client_secret
         );
         $encodedToken = $this->fireRequest(self::OAUTH2_TOKEN_URI,array(),$params);
+        // Google のトークン応答。失敗したときは error を持つ
+        /** @var array<string, mixed> $decodedToken */
         $decodedToken = json_decode($encodedToken,true);
         if(!isset($decodedToken['error'])) {
 			$decodedToken['created'] = time();
@@ -273,6 +337,7 @@ class Google_Oauth2_Connector {
     }
 
     /**
+     * 保存したトークンが無いときは、Google の同意画面へ転送する（null を返す）か、認可の応答を処理して終了する
      * @return $this|null
      */
     public function authorize() {
@@ -293,6 +358,7 @@ class Google_Oauth2_Connector {
                 $this->setState(); $this->showConsentScreen();
             }
         }
+        return null;
     }
     
 }

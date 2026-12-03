@@ -18,11 +18,18 @@ require_once 'include/database/PearDatabase.php';
 require_once 'modules/WSAPP/api/ws/Register.php';
 require_once 'modules/WSAPP/WSAPPLogs.php';
 
+/**
+ * 同期の結果（synchronize() の戻り値）
+ * @phpstan-type SyncRecords array{synctime: string, Extension: list<string>, ExtensionModule: string, user: mixed, push?: list<array{source: WSAPP_SyncRecordModel, target: WSAPP_SyncRecordModel}>, pull?: list<array{source: WSAPP_SyncRecordModel, target: WSAPP_SyncRecordModel}>}
+ */
 abstract class WSAPP_SynchronizeController {
 	
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var PearDatabase */
 	public $db;
+	/** @var WSAPP_VtigerConnector */
 	public $sourceConnector;
+	/** @var WSAPP_TargetConnector */
 	public $targetConnector;
 
 	const WSAPP_SYNCHRONIZECONTROLLER_USER_SYNCTYPE = 'user';
@@ -32,14 +39,27 @@ abstract class WSAPP_SynchronizeController {
 	const WSAPP_SYNCHRONIZECONTROLLER_PULL_EVENT = 'pull';
 	const WSAPP_SYNCHRONIZECONTROLLER_PUSH_EVENT = 'push';
 	
+	/** @var Users_Record_Model */
 	public $user;
 
 
+	/**
+	 * @return WSAPP_TargetConnector
+	 */
 	abstract function getTargetConnector();
+	/**
+	 * @return string
+	 */
 	abstract function getSourceType();
 
+	/**
+	 * @return string
+	 */
 	abstract function getSyncType();
 
+	/**
+	 * @param Users_Record_Model $user
+	 */
 	function __construct($user) {
         $this->user = $user;
 		$this->targetConnector = $this->getTargetConnector();
@@ -61,6 +81,7 @@ abstract class WSAPP_SynchronizeController {
 	}
 
 	/**
+	 * @param array<string, mixed> $data
 	 * @return WSAPP_TargetModel
 	 */
 	function getTargetRecordModel($data) {
@@ -68,20 +89,32 @@ abstract class WSAPP_SynchronizeController {
 	}
 
 	/**
+	 * @param array<string, mixed> $data
 	 * @return WSAPP_VtigerModel
 	 */
 	function getSourceRecordModel($data) {
 		return new WSAPP_VtigerModel($data);
 	}
 
+	/**
+	 * @param WSAPP_BaseConnector $connector
+	 * @return WSAPP_SyncStateModel
+	 */
 	function getSyncStateModel($connector) {
-		return $connector->getSyncState($this->getSourceType())->setType($this->getSourceType());
+		return $connector->getSyncState()->setType($this->getSourceType());
 	}
 
+	/**
+	 * @param WSAPP_BaseConnector $connector
+	 * @return mixed
+	 */
 	function updateSyncStateModel($connector,WSAPP_SyncStateModel $syncStateModel){
 		return $connector->updateSyncState($syncStateModel);
 	}
 	
+	/**
+	 * @return list<array{source: WSAPP_SyncRecordModel, target: WSAPP_SyncRecordModel}>
+	 */
 	public function synchronizePull() {
 		$synchronizedRecords = array();
 		$sourceType = $this->getSourceType();
@@ -90,7 +123,7 @@ abstract class WSAPP_SynchronizeController {
 		$this->targetConnector->preEvent(self::WSAPP_SYNCHRONIZECONTROLLER_PUSH_EVENT);
 		
 		$syncStateModel = $this->getSyncStateModel($this->sourceConnector);
-		$sourceRecords = $this->sourceConnector->pull($syncStateModel, $this->user);
+		$sourceRecords = $this->sourceConnector->pull($syncStateModel);
 		foreach($sourceRecords as $record){
 			$record->setSyncIdentificationKey(uniqid());
 		}
@@ -117,6 +150,9 @@ abstract class WSAPP_SynchronizeController {
         return $synchronizedRecords;
 	}
 
+	/**
+	 * @return list<array{source: WSAPP_SyncRecordModel, target: WSAPP_SyncRecordModel}>
+	 */
 	function synchronizePush(){
 		$synchronizedRecords = array();
 		$sourceType = $this->getSourceType();
@@ -158,11 +194,14 @@ abstract class WSAPP_SynchronizeController {
 
 	/**
 	 * @param bool $pullTargetFirst
+	 * @param bool|string $push 真偽として使う（Google の同期方向の設定 '1'・'0' の 1 文字を渡すこともある）
+	 * @param bool|string $pull 同上
+	 * @return SyncRecords
 	 */
 	public function synchronize($pullTargetFirst = true, $push = true, $pull = true) {
 		$records = array();
         $currentTime = date('y-m-d H:i:s');
-        $user = Users_Record_model::getCurrentUserModel();
+        $user = Users_Record_Model::getCurrentUserModel();
         $records['synctime'] = $currentTime;
         $records['Extension'] = explode('_',get_class($this));
         $records['ExtensionModule'] = $this->getSourceType();

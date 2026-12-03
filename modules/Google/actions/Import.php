@@ -10,6 +10,9 @@
 
 class Google_Import_Action extends Vtiger_BasicAjax_Action {
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -25,6 +28,7 @@ class Google_Import_Action extends Vtiger_BasicAjax_Action {
 			$this->saveSettings($request);
 			return $this->import($request);
 		}
+		return null;
 	}
 
 	/**
@@ -62,11 +66,16 @@ class Google_Import_Action extends Vtiger_BasicAjax_Action {
 				return false;
 			}
 		}
+		return null;
 	}
 
+	/**
+	 * @return array{vtiger: array{update: int, create: int, delete: int, more?: bool}, google: array{update: int, create: int, delete: int, more?: mixed}}
+	 */
 	public function importContacts() {
 		$user = Users_Record_Model::getCurrentUserModel();
 		$controller = new Google_Contacts_Controller($user);
+		$records = array();
 		if (Google_Utils_Helper::checkSyncEnabled('Contacts', $user)) {
 			$records = $controller->synchronize(true, true, false);
 		}

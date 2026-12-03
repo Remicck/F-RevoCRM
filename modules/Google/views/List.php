@@ -8,8 +8,14 @@
  * All Rights Reserved.
  * *********************************************************************************** */
 
+/**
+ * 件数の集計（getSyncRecordsCount() の戻り値）。Contacts()・Calendar() は more（続きがあるか）を足して返す
+ * @phpstan-type SyncRecordsCount array{vtiger: array{update: int, create: int, delete: int, more?: bool}, google: array{update: int, create: int, delete: int, more?: mixed}}
+ * @phpstan-import-type SyncRecords from WSAPP_SynchronizeController
+ */
 class Google_List_View extends Vtiger_PopupAjax_View {
 
+	/** @var bool */
 	protected $noRecords = false;
 
 	public function __construct() {
@@ -17,6 +23,9 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 		$this->exposeMethod('Calendar');
 	}
     
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -82,6 +91,7 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 			$viewer->view('Contents.tpl', $request->getModule());
 		} else {
 
+			$records = null;
 			if (!empty($sourceModule)) {
 				try {
 					$records = $this->invokeExposedMethod($sourceModule);
@@ -110,12 +120,13 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 				echo $viewer->view('ContentDetails.tpl', $request->getModule(), true);
 			}
 		}
+		return null;
 	}
 
 	/**
 	 * Sync Contacts Records 
-	 * @param int|string|bool $userId
-	 * @return array Count of Contacts Records
+	 * @param int|string|false $userId
+	 * @return SyncRecordsCount Count of Contacts Records
 	 */
 	public function Contacts($userId = false) {
 		if(!$userId)
@@ -139,8 +150,8 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 
 	/**
 	 * Sync Calendar Records 
-	 * @param int|string|bool $userId
-	 * @return array Count of Calendar Records
+	 * @param int|string|false $userId
+	 * @return SyncRecordsCount Count of Calendar Records
 	 */
 	public function Calendar($userId = false) {
 		if(!$userId)
@@ -185,10 +196,11 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 
 	/**
 	 * Return the sync record added,updated and deleted count
-	 * @param mixed $syncRecords
-	 * @return array
+	 * @param SyncRecords|array{} $syncRecords 同期しなかったときは空の配列
+	 * @return SyncRecordsCount
 	 */
 	public function getSyncRecordsCount($syncRecords) {
+		$pushRecord = $pullRecord = false;
 		$countRecords = array(	'vtiger'	=> array('update' => 0, 'create' => 0, 'delete' => 0),
 								'google'	=> array('update' => 0, 'create' => 0, 'delete' => 0));
 		foreach ($syncRecords as $key => $records) {
@@ -240,7 +252,7 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$moduleName = $request->getModule();

@@ -10,6 +10,9 @@
 
 class Google_Authenticate_View extends Vtiger_Index_View {
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}

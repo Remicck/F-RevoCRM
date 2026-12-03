@@ -23,10 +23,11 @@ class Google_Module_Model extends Vtiger_Module_Model {
     /**
      * Function to delete google synchronization completely. Deletes all mapping information stored.
      * @param string $module - Module Name
-     * @param int $user - User Id
+     * @param int|string $user - User Id
+     * Google_List_View などから静的に呼ばれている（PHP 8 では静的でないメソッドの静的呼び出しは Error）ため static にした
      * @return void
      */
-    public function deleteSync($module, $user) {
+    public static function deleteSync($module, $user) {
         $module = str_replace("Google", '', $module);
         if($module == 'Contacts' || $module == 'Calendar') {
             $name = 'Vtiger_Google'.$module;
@@ -40,6 +41,8 @@ class Google_Module_Model extends Vtiger_Module_Model {
         
         $result = $db->pquery("SELECT stateencodedvalues FROM vtiger_wsapp_sync_state WHERE name = ? AND userid = ?", array($name, $user));
         $stateValuesJson = $db->query_result($result, 0, 'stateencodedvalues');
+        // WSAPP_VtigerConnector::updateSyncState() が連想配列を JSON にして保存したもの
+        /** @var array<string, mixed> $stateValues */
         $stateValues = Zend_Json::decode(decode_html($stateValuesJson));
         $appKey = $stateValues['synctrackerid'];
         
@@ -62,6 +65,9 @@ class Google_Module_Model extends Vtiger_Module_Model {
     
     /*
      * Function to get supported utility actions for a module
+     */
+    /**
+     * @return list<string>
      */
     function getUtilityActionsNames() {
         return array();

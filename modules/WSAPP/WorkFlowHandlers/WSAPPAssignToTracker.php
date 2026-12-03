@@ -54,7 +54,8 @@ class WSAPPAssignToTracker extends VTEventHandler{
 
 	/**
 	 * @param string $moduleName
-	 * @param int|string $recordId
+	 * @param int|string|null $recordId
+	 * @param Users $user
 	 * @return bool
 	 */
 	function isAssignToChanged($moduleName,$recordId,$user){
@@ -73,8 +74,8 @@ class WSAPPAssignToTracker extends VTEventHandler{
 	}
 
 	/**
-	 * @param bool|string $workFlowModuleName
-	 * @return bool|string
+	 * @param string $workFlowModuleName
+	 * @return string
 	 */
 	function getWsModuleName($workFlowModuleName){
 		//TODO: Handle getting the webservice modulename in a better way

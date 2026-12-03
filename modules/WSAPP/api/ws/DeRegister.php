@@ -8,6 +8,12 @@
  * All Rights Reserved.
  *************************************************************************************/
 require_once 'modules/WSAPP/SyncServer.php';
+/**
+ * @param string $type
+ * @param string $key
+ * @param mixed $user
+ * @return array{string, string}
+ */
 function wsapp_deregister ($type, $key, $user) {
 
 	$instance = new SyncServer();

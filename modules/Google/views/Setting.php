@@ -14,6 +14,9 @@ class Google_Setting_View extends Vtiger_PopupAjax_View {
 		$this->exposeMethod('emitContactSyncSettingUI');
 	}
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -38,6 +41,7 @@ class Google_Setting_View extends Vtiger_PopupAjax_View {
 		$connector = new Google_Contacts_Connector(FALSE);
 		$oauth2 = new Google_Oauth2_Connector($request->get('sourcemodule'));
 		$isSyncReady = 'no';
+		$calendars = null;
 		$selectedGoogleCalendar = Google_Utils_Helper::getSelectedCalendarForUser($user);
 		if($oauth2->hasStoredToken()) {
 			$controller = new Google_Calendar_Controller($user);
@@ -74,12 +78,16 @@ class Google_Setting_View extends Vtiger_PopupAjax_View {
 	   echo $this->intializeContactsSyncSettingParameters($request);
 	}
 
+	/**
+	 * @return mixed 描画した HTML（Vtiger_Viewer::view() の戻り値）
+	 */
 	public function intializeContactsSyncSettingParameters(Vtiger_Request $request) {
 		$user = Users_Record_Model::getCurrentUserModel();
 		$connector = new Google_Contacts_Connector(FALSE);
 		$fieldMappping = Google_Utils_Helper::getFieldMappingForUser();
 		$oauth2 = new Google_Oauth2_Connector($request->get('sourcemodule'));
 		$isSyncReady = 'no';
+		$groups = null;
 		if($oauth2->hasStoredToken()) {
 			$controller = new Google_Contacts_Controller($user);
 			$connector = $controller->getTargetConnector();

@@ -11,6 +11,9 @@
 
 class Google_MapAjax_Action extends Vtiger_BasicAjax_Action {
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -19,6 +22,7 @@ class Google_MapAjax_Action extends Vtiger_BasicAjax_Action {
      * @return void
      */
     public function process(Vtiger_Request $request) {
+        $result = null;
         switch ($request->get("mode")) {
             case 'getLocation'	:	$result = $this->getLocation($request);
 									break;
@@ -29,7 +33,7 @@ class Google_MapAjax_Action extends Vtiger_BasicAjax_Action {
     /**
      * get address for the record, based on the module type.
      * @param Vtiger_Request $request
-     * @return mixed 
+     * @return array{label?: string, address: string} 
      */
     function getLocation(Vtiger_Request $request) {
         $result = Google_Map_Helper::getLocation($request);

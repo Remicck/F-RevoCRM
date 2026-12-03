@@ -77,7 +77,7 @@ class WSAPP {
 	}
 	
 	/**
-	 * @param array<string, array<string, array<string, string>|string>> $operations
+	 * @param array<string, array{file: string, handler: string, reqtype: string, prelogin: string, parameters: array<string, string>}> $operations
 	 * @return void
 	 */
 	function registerCustomWebservices( $operations ) {

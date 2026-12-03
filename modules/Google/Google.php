@@ -14,6 +14,7 @@ require_once('include/events/include.inc');
 class Google {
 
     const module = 'Google';
+	/** @var string */
 	var $LBL_GOOGLE = 'LBL_GOOGLE';
 
     /**
@@ -51,10 +52,10 @@ class Google {
 
     /**
      * Add widget to other module.
-     * @param Array $moduleNames
+     * @param string|list<string> $moduleNames
      * @param String $widgetType
      * @param String $widgetName
-     * @return
+     * @return void
      */
     function addMapWidget($moduleNames, $widgetType = 'DETAILVIEWSIDEBARWIDGET', $widgetName = 'Google Map') {
         if (empty($moduleNames))
@@ -73,10 +74,10 @@ class Google {
 
     /**
      * Remove widget from other modules.
-     * @param Array $moduleNames
+     * @param string|list<string> $moduleNames
      * @param String $widgetType
      * @param String $widgetName
-     * @return
+     * @return void
      */
     function removeMapWidget($moduleNames, $widgetType = 'DETAILVIEWSIDEBARWIDGET', $widgetName = 'Google Map') {
         if (empty($moduleNames))
@@ -95,10 +96,9 @@ class Google {
 
     /**
      * Add widget to other module
+     * @param string|array<int|string, string> $moduleNames モジュール名 => ウィジェットの名前
      * @param String $widgetType
-     * @param String $widgetName
-     * @param array<string, string> $moduleNames
-     * @return
+     * @return void
      */
     function addWidgetforSync($moduleNames, $widgetType = 'LISTVIEWSIDEBARWIDGET') {
         if (empty($moduleNames))
@@ -117,10 +117,9 @@ class Google {
 
     /**
      * Remove widget from other modules.
+     * @param string|array<int|string, string> $moduleNames モジュール名 => ウィジェットの名前
      * @param String $widgetType
-     * @param String $widgetName
-     * @param array<string, string> $moduleNames
-     * @return
+     * @return void
      */
     function removeWidgetforSync($moduleNames, $widgetType = 'LISTVIEWSIDEBARWIDGET') {
         if (empty($moduleNames))

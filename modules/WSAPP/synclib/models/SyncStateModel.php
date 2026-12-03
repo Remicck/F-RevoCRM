@@ -12,13 +12,18 @@ require_once 'modules/WSAPP/synclib/models/BaseModel.php';
 class WSAPP_SyncStateModel extends WSAPP_BaseModel{
 
 	// Represents the module which will the synchronize will happen
+	/** @var string|null */
 	protected $type;
 
+	/**
+	 * @return mixed
+	 */
 	public function getLastSyncTime(){
 		return $this->get('lastSyncTime');
 	}
 
 	/**
+	 * @param mixed $lastSyncTime
 	 * @return $this
 	 */
 	public function setLastSyncTime($lastSyncTime){
@@ -26,6 +31,7 @@ class WSAPP_SyncStateModel extends WSAPP_BaseModel{
 	}
 
 	/**
+	 * @param mixed $more
 	 * @return $this
 	 */
 	public function setMoreRecords($more){
@@ -39,8 +45,14 @@ class WSAPP_SyncStateModel extends WSAPP_BaseModel{
 		return ($this->get('more')==1) ? true : false;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getSyncTrackerId(){
-		return $this->get('synctrackerid');
+		// 同期トラッカーに登録したときのキー（SyncServer::register() の uniqid()）。保存した JSON から戻しても文字列
+		/** @var string $syncTrackerId */
+		$syncTrackerId = $this->get('synctrackerid');
+		return $syncTrackerId;
 	}
 
 	/**
@@ -51,11 +63,15 @@ class WSAPP_SyncStateModel extends WSAPP_BaseModel{
 		return $this->set('synctrackerid',$value);
 	}
 
+	/**
+	 * @return mixed
+	 */
 	public function getSyncToken(){
 		return $this->get('synctoken');
 	}
 
 	/**
+	 * @param mixed $syncToken
 	 * @return $this
 	 */
 	public function setSyncToken($syncToken){
@@ -63,6 +79,7 @@ class WSAPP_SyncStateModel extends WSAPP_BaseModel{
 	}
 
 	/**
+	 * @param string|null $type
 	 * @return $this
 	 */
 	public function setType($type){
@@ -70,11 +87,15 @@ class WSAPP_SyncStateModel extends WSAPP_BaseModel{
 		return $this;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getType(){
 		return $this->type;
 	}
 
 	/**
+	 * @param array<string, mixed> $syncResult
 	 * @return WSAPP_SyncStateModel
 	 */
 	public static function getInstanceFromSyncResult($syncResult){
@@ -83,6 +104,7 @@ class WSAPP_SyncStateModel extends WSAPP_BaseModel{
 	}
 
 	/**
+	 * @param array<string, mixed> $rowData
 	 * @return WSAPP_SyncStateModel
 	 */
 	public static function getInstanceFromQueryResult($rowData){

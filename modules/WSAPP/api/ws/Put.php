@@ -12,11 +12,19 @@ require_once 'include/Webservices/Update.php';
 require_once 'include/Webservices/Delete.php';
 require_once 'modules/WSAPP/Utils.php';
 
+/**
+ * @param string $key
+ * @param array<mixed> $element
+ * @param Users|Users_Record_Model $user
+ * @return array<string, mixed>
+ */
 function wsapp_put ($key, $element, $user) {
         $name = wsapp_getApplicationName($key);
         if($name){
             $handlerDetails  = wsapp_getHandler($name);
             require_once $handlerDetails['handlerpath'];
+            // vtiger_wsapp_handlerdetails に登録した同期ハンドラ（SyncHandler の子クラス）
+            /** @var SyncHandler $handler */
             $handler = new $handlerDetails['handlerclass']($key);
 
             // for Record Source

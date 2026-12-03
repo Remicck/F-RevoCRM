@@ -9,7 +9,9 @@
  * ***********************************************************************************/
 
 Class Google_Config_Connector {
+	/** @var string */
 	static $clientId = '';
+	/** @var string */
 	static $clientSecret = '';
 
 	/**

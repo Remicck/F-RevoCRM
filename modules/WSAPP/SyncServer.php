@@ -14,18 +14,24 @@ require_once 'include/Zend/Json.php';
 require_once 'include/utils/utils.php';
 
 class SyncServer {
-		private $appkey;
-		private $syncModule;
+		/** @var vtigerCRMHandler */
 		private $destHandler;
+		/** @var string */
 		private $create = "create";
+		/** @var string */
 		private $update = "update";
+		/** @var string */
 		private $delete = "delete";
+		/** @var string */
 		private $save = "save";
+		/** @var list<string> */
 		private $syncTypes = array("user","app","userandgroup");
 
 
 	/**
 	 * Lookup application id using the key provided.
+	 * @param string|null $key
+	 * @return string|null|false
 	 */
 	function appid_with_key($key) {
 		$db = PearDatabase::getInstance();
@@ -37,6 +43,9 @@ class SyncServer {
 	/**
 	 * Retrieve serverid-clientid record map information for the given 
 	 * application and serverid
+	 * @param string|null|false $appid
+	 * @param array<int|string|null>|int|string $serverids
+	 * @return array<array{clientid: string|null, clientmodifiedtime: string|null, servermodifiedtime: string|null, id: string|null}>
 	 */
 	function idmap_get_clientmap($appid, $serverids) {
 		if (!is_array($serverids)) $serverids = array($serverids);
@@ -58,6 +67,9 @@ class SyncServer {
 		/**
 	 * Retrieve serverid-clientid record map information for the given
 	 * application and client
+	 * @param string|null|false $appid
+	 * @param array<int|string|null>|int|string $clientids
+	 * @return array<string|null>
 	 */
 	function idmap_get_clientservermap($appid,$clientids){
 		if(!is_array($clientids)) $clientids = array($clientids);
@@ -77,6 +89,10 @@ class SyncServer {
 	}
 
 	/**
+	 * @param string|null $syncServerId
+	 * @param mixed $recordDetails
+	 * @param string $flag
+	 * @param string|null|false $appid
 	 * @return void
 	 */
 	function idmap_storeRecordsInQueue($syncServerId,$recordDetails,$flag,$appid){
@@ -92,6 +108,7 @@ class SyncServer {
 	}
 
 	/**
+	 * @param string|null $syncServerId
 	 * @return bool
 	 */
 	function checkIdExistInQueue($syncServerId){
@@ -104,6 +121,7 @@ class SyncServer {
 	}
 
 	/**
+	 * @param array<string, mixed> $recordValues
 	 * @return void
 	 */
 	function markRecordAsDeleteForAllCleints($recordValues){
@@ -123,6 +141,12 @@ class SyncServer {
 		}
 	}
 
+	/**
+	 * @param int|string $clientId
+	 * @param mixed $serverId
+	 * @param string|null|false $clientAppId
+	 * @return string|null
+	 */
 	function getSyncServerId($clientId,$serverId,$clientAppId){
 		$db = PearDatabase::getInstance();
 		$syncServerId = NULL;
@@ -135,6 +159,7 @@ class SyncServer {
 	}
 
 	/**
+	 * @param list<string> $syncServerIdList
 	 * @return void
 	 */
 	function deleteQueueRecords($syncServerIdList){
@@ -145,6 +170,13 @@ class SyncServer {
 
 	/**
 	 * Create serverid-clientid record map for the application
+	 * @param string|null|false $appid
+	 * @param mixed $serverid
+	 * @param int|string $clientid
+	 * @param mixed $clientModifiedTime
+	 * @param mixed $serverModifiedTime
+	 * @param string|null|false $serverAppId
+	 * @param string $mode
 	 * @return void
 	 */
 	function idmap_put($appid, $serverid, $clientid,$clientModifiedTime,$serverModifiedTime,$serverAppId,$mode="save") {
@@ -165,12 +197,13 @@ class SyncServer {
 	}
 
 	/**
-	 *
-	 * @param  $appid
-	 * @param  $serverid
-	 * @param  $clientid
-	 * @param  $modifiedTime
 	 * create mapping for server and client id
+	 * @param string|null|false $appid
+	 * @param mixed $serverid
+	 * @param int|string $clientid
+	 * @param mixed $clientModifiedTime
+	 * @param mixed $serverModifiedTime
+	 * @param string|null|false $serverAppId
 	 * @return void
 	 */
 	function idmap_create($appid, $serverid, $clientid,$clientModifiedTime,$serverModifiedTime,$serverAppId){
@@ -180,12 +213,13 @@ class SyncServer {
 	}
 
 	/**
-	 *
+	 * update the mapping of server and client id
 	 * @param mixed $appid
 	 * @param mixed $serverid
 	 * @param mixed $clientid
-	 * @param mixed $modifiedTime
-	 * update the mapping of server and client id
+	 * @param mixed $clientModifiedTime
+	 * @param mixed $serverModifiedTime
+	 * @param mixed $serverAppId
 	 * @return void
 	 */
 	function idmap_update($appid, $serverid, $clientid,$clientModifiedTime,$serverModifiedTime,$serverAppId){
@@ -199,6 +233,7 @@ class SyncServer {
 	 * @param mixed $appid
 	 * @param mixed $serverid
 	 * @param mixed $clientid
+	 * @param mixed $serverAppId
 	 * delete the mapping for client and server id
 	 * @return void
 	 */
@@ -210,6 +245,10 @@ class SyncServer {
 
 
 	/**
+	 * @param string|null|false $appid
+	 * @param int|string $clientid
+	 * @param mixed $clientModifiedTime
+	 * @param mixed $serverModifiedTime
 	 * @return void
 	 */
 	function idmap_updateMapDetails($appid,$clientid,$clientModifiedTime,$serverModifiedTime){
@@ -218,6 +257,9 @@ class SyncServer {
 							array($clientModifiedTime,$serverModifiedTime,$appid, $clientid));
 	}
 
+	/**
+	 * @return array<string, string|null>
+	 */
 	function getDestinationHandleDetails(){
 		return wsapp_getHandler('vtigerCRM');
 	}
@@ -229,7 +271,8 @@ class SyncServer {
 
 	/**
 	 * Register the application
-	 * @param string $name
+	 * @param string|array<mixed> $name Web サービスから呼ばれるため、配列が来ることもある（下で弾く）
+	 * @param string $type
 	 * @return array<string, string>
 	 */
 	function register($name,$type) {
@@ -254,6 +297,9 @@ class SyncServer {
 	/**
 	 * Deregister the application
 	 * @param string $name
+	 * @param string $key
+	 * @param mixed $user
+	 * @return array{string, string}
 	 */
 	function deregister($name, $key, $user) {
 		if (!empty($name) && !empty($key)) {
@@ -269,6 +315,10 @@ class SyncServer {
 
 	/**
 	 * Handles Create/Update/Delete operations on record
+	 * @param string $key
+	 * @param mixed $element
+	 * @param Users|Users_Record_Model $user
+	 * @return array{created: list<array<string, mixed>>, updated: list<array<string, mixed>>, deleted: list<int|string>, skipped?: list<array<string, mixed>>, client2serverIdMap?: array<int|string, string>}
 	 */
 	function put($key, $element, $user) {
 		$db = PearDatabase::getInstance();
@@ -297,6 +347,8 @@ class SyncServer {
 		$deleteRecords = array();
 
 		$clientModifiedTimeList = array();
+		// 同期元が送るレコード（WSAPP_VtigerConnector::convertToPushSyncTrackerFormat() の形。削除のときは values が無い）
+		/** @var array{id: string|null, mode: string, module: string, values?: array<string, mixed>} $record */
 		foreach ($records as $record) {
 			$recordDetails = array();
 			$clientRecordId = $record['id'];
@@ -369,7 +421,7 @@ class SyncServer {
 		   $queueRecordIds[] = $record['id'];
 		   $queueRecordDetails[$record['id']] = $this->convertToQueueRecordFormat($record, $this->delete);
 	   }
-	   if(count($queueRecordIds > 0)){
+	   if(count($queueRecordIds) > 0){
 		   $syncServerDetails = $this->idmap_get_clientmap($appid,$queueRecordIds);
 		   foreach($queueRecordIds as $serverId){
 			   $syncServerId = $syncServerDetails[$serverId]['id'];
@@ -390,8 +442,11 @@ class SyncServer {
 
 	/**
 	 * Share the Create/Update/Delete state information
+	 * @param string $key
 	 * @param string $module
-	 * @param string $token
+	 * @param mixed $token
+	 * @param Users|Users_Record_Model $user
+	 * @return array{updated: list<array<string, mixed>>, deleted: list<string|null>, lastModifiedTime: mixed, more: bool, created: list<array<string, mixed>>, client2serverIdMap: array<string|null>}
 	 */
 	function get($key, $module, $token, $user) {
 		$db = PearDatabase::getInstance();
@@ -463,6 +518,9 @@ class SyncServer {
 
 	/**
 	 * Update the missing serverid-clientid map as requested from application
+	 * @param string $key
+	 * @param array{create: array<array{serverid: mixed, modifiedtime: mixed, _modifiedtime: mixed}>, update: array<array{serverid: mixed, modifiedtime: mixed, _modifiedtime: mixed}>, delete: list<int|string>} $element
+	 * @param mixed $user
 	 * @return void
 	 */
 	function map($key, $element, $user) {
@@ -480,14 +538,14 @@ class SyncServer {
 			$this->idmap_put( $appid, $serverDetails['serverid'], $clientid,$serverDetails['modifiedtime'],$serverDetails['_modifiedtime'],$serverAppId);
 		}
 		foreach($updatedDetails as $clientid=>$serverDetails){
-			$this->idmap_updateMapDetails( $appid, $clientid,$serverDetails['modifiedtime'],$serverDetails['_modifiedtime'],$this->update);
+			$this->idmap_updateMapDetails( $appid, $clientid,$serverDetails['modifiedtime'],$serverDetails['_modifiedtime']);
 			$syncServerId = $this->getSyncServerId($clientid,$serverDetails['serverid'],$appid);
 			if(isset($syncServerId) && $syncServerId != NULL){
 				$deleteQueueSyncServerIds[] = $syncServerId;
 			}
 		}
 		if(count($deleteDetails)>0){
-			$deleteLookUps = $this->idmap_get_clientservermap($appid, array_values($deleteDetails));
+			$deleteLookUps = $this->idmap_get_clientservermap($appid, $deleteDetails);
 			foreach($deleteDetails as $clientid){
 				if(isset($deleteLookUps[$clientid])){
 					$serverId = $deleteLookUps[$clientid];
@@ -505,6 +563,10 @@ class SyncServer {
 		}
 	}
 
+	/**
+	 * @param string|null|false $appId
+	 * @return list<string|null>
+	 */
 	function getQueueDeleteRecord($appId){
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery("SELECT * FROM vtiger_wsapp_queuerecords
@@ -519,6 +581,11 @@ class SyncServer {
 		return $serverIds;
 	}
 
+	/**
+	 * @param array<string, mixed> $record
+	 * @param string $flag
+	 * @return array<string, mixed>
+	 */
 	function convertToQueueRecordFormat($record,$flag){
 		if($flag != $this->delete)
 				return $record;
@@ -531,6 +598,9 @@ class SyncServer {
   /**
   * Retrieve serverid  of record   for the given
   *  client
+  * @param int|string $clientid
+  * @param string|null|false $appId
+  * @return string|null|false
   */
 	function idmap_get_serverId($clientid,$appId){
 
@@ -548,6 +618,9 @@ class SyncServer {
   /**
   * Retrieve clientid  of record   for the given
   *  client
+  * @param int|string $serverid
+  * @param string|null|false $appId
+  * @return string|null|false
   */
 	function idmap_get_clientId($serverid,$appId){
 

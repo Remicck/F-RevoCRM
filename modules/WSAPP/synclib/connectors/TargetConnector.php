@@ -11,39 +11,48 @@ require_once 'modules/WSAPP/synclib/connectors/BaseConnector.php';
 
 abstract class WSAPP_TargetConnector extends WSAPP_BaseConnector{
 
+	// 同期先（Google など）のコネクタは、子クラス（Google_Contacts_Connector / Google_Calendar_Connector）が
+	// 以下をすべて上書きする。同期コントローラはユーザーも渡すため、引数にユーザーを含めて宣言する。
+	// transformToTargetRecord / transformToSourceRecord には以前ここに既定の実装があったが、
+	// WSAPP_SyncRecordModel に無いメソッド（getOtherAppId など）を呼んでいて動かず、
+	// 子クラスがすべて上書きしていて使われていなかったため、抽象メソッドにした。
+	// pull / push は親（WSAPP_BaseConnector）が実装を持つため抽象にできない（PHP の制約）。
+
 	/**
-	 * @return list<object>
+	 * @param WSAPP_SyncStateModel $syncStateModel
+	 * @param Users_Record_Model|false $user
+	 * @return array<WSAPP_SyncRecordModel>
 	 */
-	public function transformToTargetRecord($sourceRecords){
-		$destinationRecordList = array();
-		foreach($sourceRecords as $record){
-			$destinationRecord = clone $record;
-
-			$destinationRecord->setId($record->getOtherAppId());
-			$destinationRecord->setOtherAppId($record->getId());
-
-			$destinationRecord->setModifiedTime($record->getOtherAppModifiedTime());
-			$destinationRecord->setOtherAppModifiedTIme($record->getModifiedTime());
-			$destinationRecordList[] = $destinationRecord;
-		}
-		return $destinationRecordList;
+	public function pull(WSAPP_SyncStateModel $syncStateModel, $user = false) {
+		return array();
 	}
+
 	/**
-	 * @return list<object>
+	 * @param array<WSAPP_SyncRecordModel> $recordList
+	 * @param Users_Record_Model|false $user
+	 * @return array<WSAPP_SyncRecordModel>
 	 */
-	public function transformToSourceRecord($targetRecords){
-		$sourceRcordList = array();
-		foreach($targetRecords as $record){
-			$sourceRecord = clone $record;
-
-			$sourceRecord->setId($record->getOtherAppId())
-						 ->setOtherAppId($record->getId())
-						 ->setModifiedTime($record->getOtherAppModifiedTime())
-						 ->setOtherAppModifiedTIme($record->getModifiedTime());
-
-			$sourceRcordList[] = $sourceRecord;
-		}
-		return $sourceRcordList;
+	public function push($recordList, $user) {
+		return array();
 	}
+
+	/**
+	 * @param array<WSAPP_SyncRecordModel> $sourceRecords
+	 * @param Users_Record_Model|false $user
+	 * @return list<WSAPP_SyncRecordModel>
+	 */
+	abstract public function transformToTargetRecord($sourceRecords, $user = false);
+
+	/**
+	 * @param array<WSAPP_SyncRecordModel> $targetRecords
+	 * @param Users_Record_Model|false $user
+	 * @return list<WSAPP_SyncRecordModel>
+	 */
+	abstract public function transformToSourceRecord($targetRecords, $user = false);
+
+	/**
+	 * @return bool
+	 */
+	abstract public function moreRecordsExits();
 }
 ?>

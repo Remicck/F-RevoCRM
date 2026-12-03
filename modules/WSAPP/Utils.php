@@ -11,6 +11,10 @@
 require_once 'include/database/PearDatabase.php';
 require_once 'include/utils/utils.php';
 
+/**
+ * @param string|false|null $appType
+ * @return array<string, string|null> 登録があれば handlerclass と handlerpath、無ければ空の配列
+ */
 function wsapp_getHandler($appType){
     $db = PearDatabase::getInstance();
     $result = $db->pquery("SELECT * FROM vtiger_wsapp_handlerdetails WHERE type=?",array($appType));
@@ -24,6 +28,10 @@ function wsapp_getHandler($appType){
     return $handlerResult;
 }
 
+/**
+ * @param string $key
+ * @return string|null|false
+ */
 function wsapp_getApplicationName($key){
     $db = PearDatabase::getInstance();
 
@@ -36,13 +44,16 @@ function wsapp_getApplicationName($key){
 }
 
 /**
+ * @param array<mixed>|string $entityNames
+ * @param array<string>|string $modules
+ * @param Users|Users_Record_Model $user
  * @return array<string, string>|null
  */
 function wsapp_getRecordEntityNameIds($entityNames,$modules,$user){
     $entityMetaList = array();
     $db = PearDatabase::getInstance();
     
-    if(empty($entityNames)) return;
+    if(empty($entityNames)) return null;
 
     if(!is_array($entityNames))
         $entityNames = array($entityNames);
@@ -81,6 +92,8 @@ function wsapp_getRecordEntityNameIds($entityNames,$modules,$user){
  */
 
 /**
+ * @param string $dateTime
+ * @param string $toTimeZone
  * @return string
  */
 function wsapp_convertDateTimeToTimeZone($dateTime,$toTimeZone){
@@ -98,7 +111,9 @@ function wsapp_convertDateTimeToTimeZone($dateTime,$toTimeZone){
 }
 
 /**
- * @param list<string> $recordsIds
+ * @param array<int|string|null>|int|string $recordsIds
+ * @param array<int|string|null>|int|string|null $userIds
+ * @return list<string|null>
  */
 function wsapp_checkIfRecordsAssignToUser($recordsIds,$userIds){
     $assignedRecordIds = array();
@@ -128,6 +143,7 @@ function wsapp_checkIfRecordsAssignToUser($recordsIds,$userIds){
 
 /**
  * @param string $appName
+ * @return string|null
  */
 function wsapp_getAppKey($appName){
     $db = PearDatabase::getInstance();
@@ -141,6 +157,10 @@ function wsapp_getAppKey($appName){
     return $appKey;
 }
 
+/**
+ * @param string $appKey
+ * @return string|null
+ */
 function wsapp_getAppSyncType($appKey){
 	$db = PearDatabase::getInstance();
     $query = "SELECT type FROM vtiger_wsapp WHERE appkey=?";
@@ -174,6 +194,7 @@ function wsapp_RegisterHandler($type,$handlerClass,$handlerPath){
 }
 
 /**
+ * @param array<string>|string $type
  * @return void
  */
 function wsapp_DeleteHandler($type){

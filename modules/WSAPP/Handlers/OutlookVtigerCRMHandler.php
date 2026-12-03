@@ -15,6 +15,8 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
     
     public function translateReferenceFieldNamesToIds($entityRecords,$user){
         $entityRecordList = array();
+        // レコード（webservice 形式。module はレコードのモジュール名）
+        /** @var array{module: string, ...<string, mixed>} $record */
         foreach($entityRecords as $index=>$record){
             $entityRecordList[$record['module']][$index] = $record;
         }
@@ -27,20 +29,26 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
                 $recordReferenceFieldNames = array();
                 foreach($records as $index=>$recordDetails){
                     if(!empty($recordDetails[$referenceFieldName])) {
-                    	$recordReferenceFieldNames[] = trim($recordDetails[$referenceFieldName]);
+                    	// 参照項目の値は、参照先の名前（Outlook から来た文字列）
+                    	/** @var string $referenceName */
+                    	$referenceName = $recordDetails[$referenceFieldName];
+                    	$recordReferenceFieldNames[] = trim($referenceName);
                     }
                 }
-                $entityNameIds = wsapp_getRecordEntityNameIds(array_values($recordReferenceFieldNames), $referenceModuleDetails, $user);
+                $entityNameIds = wsapp_getRecordEntityNameIds($recordReferenceFieldNames, $referenceModuleDetails, $user);
                 if(is_array($entityNameIds))
                     $entityNameIds = array_change_key_case($entityNameIds, CASE_LOWER);
                 foreach($records as $index=>$recordInfo){
-                    $refFieldValue = strtolower(trim($recordInfo[$referenceFieldName]));
+                    // 参照先の名前（Outlook から来た文字列。項目が無いときは元も警告を出して null として扱っていた）
+                    /** @var string|null $referenceName */
+                    $referenceName = $recordInfo[$referenceFieldName] ?? null;
+                    $refFieldValue = strtolower(trim((string) $referenceName));
                     if(!empty($entityNameIds[$refFieldValue])){
                         $recordInfo[$referenceFieldName] = $entityNameIds[$refFieldValue];
                     } else {
                         if($referenceFieldName == 'account_id'){
-                            if($recordInfo[$referenceFieldName]!=NULL){
-                                $element['accountname'] = trim($recordInfo[$referenceFieldName]);
+                            if($referenceName!=NULL){
+                                $element['accountname'] = trim((string) $referenceName);
                                 $element['assigned_user_id'] = vtws_getWebserviceEntityId('Users', $user->id);
                                 $element['source'] = Vtiger_Cache::get('WSAPP','appName');
                                 $element['module'] = "Accounts";
@@ -51,6 +59,7 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
                                  * It'll loop only once. Still we need to loop because to fill mandatory values we need
                                  * array of records
                                  */
+                                /** @var array{module: string, ...<string, mixed>} $record */
                                 foreach ($createRecord as $key => $record) {
 									try {
 										$result = vtws_create($record['module'], $record, $user);
@@ -60,7 +69,8 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
 										continue;
 									}
                                 }
-                                $recordInfo[$referenceFieldName] = $entityNameIds[$refFieldValue];
+                                // 作れなかったときは上で消しているので無い（元は警告を出して null）
+                                $recordInfo[$referenceFieldName] = $entityNameIds[$refFieldValue] ?? null;
                             }
                         }
                         else{
@@ -97,6 +107,7 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
             if($module == 'Events' && $referenceFieldName == "contact_id"){
                 // to set all related Contacts of Event records
                 foreach($records as $index => $record){
+                    /** @var string $id webservice 形式の ID */
                     $id = $record['id'];
                     $idComp = vtws_getIdComponents($id);
                    $recordIds[] =  $idComp[1];
@@ -105,6 +116,7 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
                 $contactsInfos =  $eventRecordModel->getRelatedContactInfoFromIds($recordIds);
 
                 foreach($records as $index => $record){
+                    /** @var string $id webservice 形式の ID */
                     $id = $record['id'];
                     $idComp = vtws_getIdComponents($id);
                     if($contactsInfos[$idComp[1]]){
@@ -116,6 +128,8 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
                 $referenceModuleIds = array();
                 $referenceIdsName = array();
                 foreach ($records as $recordDetails) {
+                    // 参照項目の値は webservice 形式の ID（空のこともある）
+                    /** @var string|null $referenceWsId */
                     $referenceWsId = $recordDetails[$referenceFieldName];
                     if (!empty($referenceWsId)) {
                         $referenceIdComp = vtws_getIdComponents($referenceWsId);
@@ -137,8 +151,10 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
                 for ($i = 0; $i < $recordCount; $i++) {
                     $record = $records[$i];
                     if (!empty($record[$referenceFieldName])) {
-                        $wsId = vtws_getIdComponents($record[$referenceFieldName]);
-                        $record[$referenceFieldName] = decode_html($referenceIdsName[$wsId[1]]);
+                        /** @var string $referenceWsId */
+                        $referenceWsId = $record[$referenceFieldName];
+                        $wsId = vtws_getIdComponents($referenceWsId);
+                        $record[$referenceFieldName] = decode_html((string) $referenceIdsName[$wsId[1]]);
                     }
                     $records[$i] = $record;
                 }
@@ -146,12 +162,17 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
         }
         return $records;
     }
-     /*
+     /**
      * Function to attach outlook attendees to Contacts of Vtiger Event
+     * @param array<string, mixed> $Event 活動のレコード（attendees がある）
+     * @return array<string, mixed> attendees を除き、関連する連絡先を contact_id_display に入れたもの
      */
     public function relateEventandContacts($Event){
         $contactids = array();
-        foreach($Event['attendees'] as $attendee){
+        // Outlook の参加者のメールアドレス
+        /** @var array<string> $attendees */
+        $attendees = $Event['attendees'];
+        foreach($attendees as $attendee){
             $searchModule = "Contacts";
             $searchModuleLabel = vtranslate($searchModule, $searchModule);
             $emailsModule = new Emails_Module_Model();
@@ -187,6 +208,8 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
 			$createdRecords = $this->fillNonExistingMandatoryPicklistValues($createdRecords);
 			$createdRecords = $this->fillMandatoryFields($createdRecords, $user);
 		}
+		// 作るレコード（webservice 形式。module はレコードのモジュール名）
+		/** @var array{module: string, ...<string, mixed>} $record */
 		foreach ($createdRecords as $index => $record) {
             if($record['module'] == "Events" && isset($record['attendees'])){
                 $record = $this->relateEventandContacts($record);
@@ -207,6 +230,7 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
 		$crmIds = array();
 
 		foreach ($updatedRecords as $index => $record) {
+			/** @var string $webserviceRecordId webservice 形式の ID */
 			$webserviceRecordId = $record["id"];
 			$recordIdComp = vtws_getIdComponents($webserviceRecordId);
 			$crmIds[] = $recordIdComp[1];
@@ -230,6 +254,7 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
             if($record['module'] == "Events" && isset($record['attendees'])){
                 $record = $this->relateEventandContacts($record);
             }
+			/** @var string $webserviceRecordId webservice 形式の ID */
 			$webserviceRecordId = $record["id"];
 			$recordIdComp = vtws_getIdComponents($webserviceRecordId);
 			try {
@@ -244,7 +269,8 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
 				continue;
 			}
             // Added to handle duplication
-            if($record['duplicate']){
+            // 無いときは元も警告を出して null（偽）として扱っていた
+            if(!empty($record['duplicate'])){
                 $updatedRecords[$index]['duplicate'] = true;
             }
             // End
@@ -297,11 +323,13 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
      * Function to remove empty mandatory fields from record as vtws_revise will
      * fail if we have empty mandaoty fields in record
      * @global type $adb
-     * @param mixed $records
-     * @param mixed $user
-     * @return mixed $records
+     * @param array<int|string, array<string, mixed>> $records
+     * @param Users|Users_Record_Model $user
+     * @return array<int|string, array<string, mixed>> $records
      */
     function removeMandatoryEmptyFields($records,$user){
+        // レコード（webservice 形式。module はレコードのモジュール名）
+        /** @var array{module: string, ...<string, mixed>} $record */
         foreach ($records as $index => $record) {
             $moduleHandler = vtws_getModuleHandlerFromName($record['module'],$user);
             $meta = $moduleHandler->getMeta();
@@ -310,7 +338,8 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
             $updateMandatoryFields = array_intersect($updateFields, $mandatoryFields);
             if(!empty($updateMandatoryFields)){
                 foreach($updateMandatoryFields as $ind=>$field){
-                    if( !isset($record[$field]) || $record[$field] === "" || $record[$field] === null ){
+                    // isset() は null でも偽なので、元の「=== null」の比較は不要
+                    if( !isset($record[$field]) || $record[$field] === "" ){
                         unset($records[$index][$field]);
                     }
                 }

@@ -10,10 +10,12 @@
 require_once 'modules/WSAPP/SyncServer.php';
 
 /**
- * @param string $type
+ * @param string|array<mixed> $type
+ * @param string $syncType
+ * @param mixed $user 使っていない（Web サービスの引数の形に合わせて受け取る）
  * @return array<string, string>
  */
 function wsapp_register ($type,$syncType, $user) {
 	$instance = new SyncServer();
-	return $instance->register($type,$syncType,$user);
+	return $instance->register($type,$syncType);
 }

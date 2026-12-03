@@ -16,9 +16,13 @@ require_once 'include/utils/utils.php';
 
 class OutlookSyncServer extends SyncServer{
     
+    /** @var OutlookVtigerCRMHandler */
     private $destHandler;
+    /** @var string */
     private $create = "create";
+    /** @var string */
     private $update = "update";
+    /** @var string */
     private $delete = "delete"; 
     
     /**
@@ -31,6 +35,12 @@ class OutlookSyncServer extends SyncServer{
     
     /*
      * Function overrided to deal duplication handling 
+     */
+    /**
+     * @param string $key
+     * @param mixed $element
+     * @param Users|Users_Record_Model $user
+     * @return array{created: list<array<string, mixed>>, updated: list<array<string, mixed>>, deleted: list<int|string>}
      */
      function put($key, $element, $user) {
         global $log;
@@ -51,7 +61,10 @@ class OutlookSyncServer extends SyncServer{
         $handlerDetails = $this->getDestinationHandleDetails();
         $clientApplicationSyncType = wsapp_getAppSyncType($key);
         require_once $handlerDetails['handlerpath'];
-        $this->destHandler = new $handlerDetails['handlerclass']($serverKey);
+        // getDestinationHandleDetails() の handlerclass（OutlookVtigerCRMHandler）
+        /** @var OutlookVtigerCRMHandler $destHandler */
+        $destHandler = new $handlerDetails['handlerclass']($serverKey);
+        $this->destHandler = $destHandler;
         $this->destHandler->setClientSyncType($clientApplicationSyncType);
 
         $recordDetails = array();
@@ -61,6 +74,9 @@ class OutlookSyncServer extends SyncServer{
         $deleteRecords = array();
 
         $clientModifiedTimeList = array();
+        // Outlook から送られたレコード（id は Outlook 側の ID、crmid は重複したときの CRM のレコードの webservice 形式の ID、
+        // values は項目の値。削除のときは values が無い）
+        /** @var array{id: string|null, crmid?: string, mode: string, module: string, values?: array<string, mixed>} $record */
         foreach ($records as $record) {
             $recordDetails = array();
             $clientRecordId = $record['id'];
@@ -155,11 +171,13 @@ class OutlookSyncServer extends SyncServer{
         }
         $queueRecordIds = array();
         $queueRecordDetails = array();
+        // 担当者が変わったため更新しなかったレコード（更新のレコードなので webservice 形式の id がある）
+        /** @var array{id: string, ...<string, mixed>} $record */
         foreach ($nextSyncDeleteRecords as $clientRecordId => $record) {
             $queueRecordIds[] = $record['id'];
             $queueRecordDetails[$record['id']] = parent::convertToQueueRecordFormat($record, $this->delete);
         }
-        if (count($queueRecordIds > 0)) {
+        if (count($queueRecordIds) > 0) {
             $syncServerDetails = parent::idmap_get_clientmap($appid, $queueRecordIds);
             foreach ($queueRecordIds as $serverId) {
                 $syncServerId = $syncServerDetails[$serverId]['id'];

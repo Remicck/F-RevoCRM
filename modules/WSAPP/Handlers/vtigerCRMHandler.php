@@ -21,8 +21,13 @@ require_once 'modules/WSAPP/Handlers/SyncHandler.php';
 
 class vtigerCRMHandler extends SyncHandler {
 
+	/** @var array<int|string, array<string, mixed>> */
 	private $assignToChangedRecords;
+	/** @var string|null wsapp_getAppSyncType() の値（アプリが登録されていないときは null） */
 	protected $clientSyncType = 'user';
+	/**
+	 * @param string $appkey
+	 */
 	public function __construct($appkey) {
 		$this->key = $appkey;
 		$this->assignToChangedRecords = array();
@@ -30,7 +35,9 @@ class vtigerCRMHandler extends SyncHandler {
 
 	/**
 	 * @param string $module
-	 * @param string $token
+	 * @param mixed $token
+	 * @param Users|Users_Record_Model $user
+	 * @return array{updated: list<array<string, mixed>>, deleted: list<string>, lastModifiedTime: mixed, more: bool}
 	 */
 	public function get($module, $token, $user) {
 		$syncModule = $module;
@@ -44,11 +51,18 @@ class vtigerCRMHandler extends SyncHandler {
 				$syncType = 'application';
 			}
 		}
+		// vtws_sync() は更新したレコード、削除したレコードの Web サービス ID、取得した最終更新時刻、続きがあるかを返す
+		/** @var array{updated: list<array<string, mixed>>, deleted: list<string>, lastModifiedTime: mixed, more: bool} $result */
 		$result = vtws_sync($token, $syncModule, $syncType, $this->user);
 		$result['updated'] = $this->translateTheReferenceFieldIdsToName($result['updated'], $syncModule, $user);
 		return $this->nativeToSyncFormat($result);
 	}
 
+	/**
+	 * @param array{created: array<int|string, array<string, mixed>>, updated: array<int|string, array<string, mixed>>, deleted: array<int|string, string>, skipped?: list<array<string, mixed>>} $recordDetails
+	 * @param Users|Users_Record_Model $user
+	 * @return array{created: array<int|string, array<string, mixed>>, updated: array<int|string, array<string, mixed>>, deleted: array<int|string, string>, skipped?: list<array<string, mixed>>}
+	 */
 	public function put($recordDetails, $user) {
 		global $current_user;
 		$current_user = $user;
@@ -64,6 +78,8 @@ class vtigerCRMHandler extends SyncHandler {
 			$createdRecords = $this->fillNonExistingMandatoryPicklistValues($createdRecords);
 			$createdRecords = $this->fillMandatoryFields($createdRecords, $user);
 		}
+		// 作るレコード（webservice 形式。module はレコードのモジュール名）
+		/** @var array{module: string, ...<string, mixed>} $record */
 		foreach ($createdRecords as $index => $record) {
 			try { 
 				$createdRecords[$index] = vtws_create($record['module'], $record, $this->user);
@@ -99,6 +115,7 @@ class vtigerCRMHandler extends SyncHandler {
 		$crmIds = array();
 
 		foreach ($updatedRecords as $index => $record) {
+			/** @var string $webserviceRecordId webservice 形式の ID */
 			$webserviceRecordId = $record["id"];
 			$recordIdComp = vtws_getIdComponents($webserviceRecordId);
 			$crmIds[] = $recordIdComp[1];
@@ -116,6 +133,8 @@ class vtigerCRMHandler extends SyncHandler {
 			}
 		//  End
 		}
+		// 更新するレコード（webservice 形式。id は webservice 形式の ID、module はレコードのモジュール名）
+		/** @var array{id: string, module: string, ...<string, mixed>} $record */
 		foreach ($updatedRecords as $index => $record) {
 			$webserviceRecordId = $record["id"];
 			$recordIdComp = vtws_getIdComponents($webserviceRecordId);
@@ -202,10 +221,19 @@ class vtigerCRMHandler extends SyncHandler {
 		return $this->nativeToSyncFormat($recordDetails);
 	}
 
+	/**
+	 * @template T
+	 * @param T $element
+	 * @return T
+	 */
 	public function nativeToSyncFormat($element) {
 		return $element;
 	}
 
+	/**
+	 * @param array{created: array<int|string, array<string, mixed>>, updated: array<int|string, array<string, mixed>>, deleted: array<int|string, string>, skipped?: list<array<string, mixed>>} $element
+	 * @return array{created: array<int|string, array<string, mixed>>, updated: array<int|string, array<string, mixed>>, deleted: array<int|string, string>, skipped?: list<array<string, mixed>>}
+	 */
 	public function syncToNativeFormat($element) {
 		$syncCreatedRecords = $element['created'];
 		$nativeCreatedRecords = array();
@@ -219,12 +247,25 @@ class vtigerCRMHandler extends SyncHandler {
 		return $element;
 	}
 
+	/**
+	 * @template T
+	 * @param T $element
+	 * @param Users|Users_Record_Model $user
+	 * @return T
+	 */
 	public function map($element, $user) {
 		return $element;
 	}
 
+	/**
+	 * @param array<int|string, array<string, mixed>> $entityRecords
+	 * @param Users|Users_Record_Model $user
+	 * @return array<int|string, array<string, mixed>>
+	 */
 	public function translateReferenceFieldNamesToIds($entityRecords, $user) {
 		$entityRecordList = array();
+		// レコード（webservice 形式。module はレコードのモジュール名）
+		/** @var array{module: string, ...<string, mixed>} $record */
 		foreach ($entityRecords as $index => $record) {
 			$entityRecordList[$record['module']][$index] = $record;
 		}
@@ -240,14 +281,17 @@ class vtigerCRMHandler extends SyncHandler {
 						$recordReferenceFieldNames[] = $recordDetails[$referenceFieldName];
 					}
 				}
-				$entityNameIds = wsapp_getRecordEntityNameIds(array_values($recordReferenceFieldNames), $referenceModuleDetails, $user);
+				$entityNameIds = wsapp_getRecordEntityNameIds($recordReferenceFieldNames, $referenceModuleDetails, $user);
 				foreach ($records as $index => $recordInfo) {
 					if(array_key_exists($referenceFieldName, $recordInfo)){
-						$array = explode('x',$record[$referenceFieldName]); 
+						// 参照項目の値（レコード名、または Web サービス ID "12x34"）
+						/** @var string|null $referenceValue */
+						$referenceValue = $recordInfo[$referenceFieldName];
+						$array = explode('x',(string) $referenceValue); 
 						if(is_numeric($array[0]) && is_numeric($array[1])){ 
 							$recordInfo[$referenceFieldName] = $recordInfo[$referenceFieldName]; 
-						}elseif (!empty($entityNameIds[strtolower($recordInfo[$referenceFieldName])])) {
-							$recordInfo[$referenceFieldName] = $entityNameIds[strtolower($recordInfo[$referenceFieldName])];
+						}elseif (!empty($entityNameIds[strtolower((string) $referenceValue)])) {
+							$recordInfo[$referenceFieldName] = $entityNameIds[strtolower((string) $referenceValue)];
 						} else {
 							$recordInfo[$referenceFieldName] = "";
 						}
@@ -268,7 +312,10 @@ class vtigerCRMHandler extends SyncHandler {
 	}
 
 	/**
+	 * @param list<array<string, mixed>> $records
 	 * @param string $module
+	 * @param Users|Users_Record_Model $user
+	 * @return list<array<string, mixed>>
 	 */
 	public function translateTheReferenceFieldIdsToName($records, $module, $user) {
 		$db = PearDatabase::getInstance();
@@ -282,6 +329,8 @@ class vtigerCRMHandler extends SyncHandler {
 			$referenceModuleIds = array();
 			$referenceIdsName = array();
 			foreach ($records as $recordDetails) {
+				// 参照項目の値は webservice 形式の ID（空のこともある）
+				/** @var string|null $referenceWsId */
 				$referenceWsId = $recordDetails[$referenceFieldName];
 				if (!empty($referenceWsId)) {
 					$referenceIdComp = vtws_getIdComponents($referenceWsId);
@@ -303,8 +352,10 @@ class vtigerCRMHandler extends SyncHandler {
 			for ($i = 0; $i < $recordCount; $i++) {
 				$record = $records[$i];
 				if (!empty($record[$referenceFieldName])) {
-					$wsId = vtws_getIdComponents($record[$referenceFieldName]);
-					$record[$referenceFieldName] = decode_html($referenceIdsName[$wsId[1]]);
+					/** @var string $referenceWsId */
+					$referenceWsId = $record[$referenceFieldName];
+					$wsId = vtws_getIdComponents($referenceWsId);
+					$record[$referenceFieldName] = decode_html((string) $referenceIdsName[$wsId[1]]);
 				}
 				$records[$i] = $record;
 			}
@@ -312,13 +363,22 @@ class vtigerCRMHandler extends SyncHandler {
 		return $records;
 	}
 
+	/**
+	 * @return array<int|string, array<string, mixed>>
+	 */
 	public function getAssignToChangedRecords() {
 		return $this->assignToChangedRecords;
 	}
 
+	/**
+	 * @param array<int|string, array<string, mixed>> $recordList
+	 * @return array<int|string, array<string, mixed>>
+	 */
 	public function fillNonExistingMandatoryPicklistValues($recordList) {
 		//Meta is cached to eliminate overhead of doing the query every time to get the meta details(retrieveMeta)
 		$modulesMetaCache = array();
+		// レコード（webservice 形式。module はレコードのモジュール名）
+		/** @var array{module: string, ...<string, mixed>} $recordDetails */
 		foreach ($recordList as $index => $recordDetails) {
 			if (!array_key_exists($recordDetails['module'], $modulesMetaCache)) {
 				$handler = vtws_getModuleHandlerFromName($recordDetails['module'], $this->user);
@@ -326,8 +386,8 @@ class vtigerCRMHandler extends SyncHandler {
 				$modulesMetaCache[$recordDetails['module']] = $meta;
 			}
 			$moduleMeta = $modulesMetaCache[$recordDetails['module']];
-			$mandatoryFieldsList = $meta->getMandatoryFields();
-			$moduleFields = $meta->getModuleFields();
+			$mandatoryFieldsList = $moduleMeta->getMandatoryFields();
+			$moduleFields = $moduleMeta->getModuleFields();
 			foreach ($mandatoryFieldsList as $fieldName) {
 				$fieldInstance = $moduleFields[$fieldName];
 				if (empty($recordDetails[$fieldName]) &&
@@ -335,7 +395,7 @@ class vtigerCRMHandler extends SyncHandler {
 					if($fieldInstance->hasDefault() && trim($fieldInstance->getDefault())) {
 						$defaultValue = decode_html($fieldInstance->getDefault());
 					} else {
-						$pickListDetails = $fieldInstance->getPicklistDetails($webserviceField);
+						$pickListDetails = $fieldInstance->getPicklistDetails();
 						$defaultValue = $pickListDetails[0]['value'];
 					}
 					$recordDetails[$fieldName] = $defaultValue;
@@ -348,12 +408,14 @@ class vtigerCRMHandler extends SyncHandler {
 
 	/**
 	 * Function to fillMandatory fields in vtiger with given values
-	 * @param mixed $recordLists
-	 * @param mixed $user
-	 * @return mixed
+	 * @param array<int|string, array<string, mixed>> $recordLists
+	 * @param Users|Users_Record_Model $user
+	 * @return array<int|string, array<string, mixed>>
 	 */
 	public function fillMandatoryFields($recordLists, $user) {
 		$transformedRecords = array();
+		// レコード（webservice 形式。module はレコードのモジュール名）
+		/** @var array{module: string, ...<string, mixed>} $record */
 		foreach ($recordLists as $index => $record) {
 			$handler = vtws_getModuleHandlerFromName($record['module'], $user);
 			$meta = $handler->getMeta();
@@ -464,6 +526,7 @@ class vtigerCRMHandler extends SyncHandler {
 	}
 
 	/**
+	 * @param string|null $syncType
 	 * @return $this
 	 */
 	public function setClientSyncType($syncType = 'user') {
@@ -485,6 +548,11 @@ class vtigerCRMHandler extends SyncHandler {
 		return ($this->clientSyncType == 'userandgroup') ? true : false;
 	}
 
+	/**
+	 * @param array{module: string, ...<string, mixed>} $recordData 作る・更新するレコード（webservice 形式）
+	 * @param non-empty-array<int|string> $duplicateRecordIds 重複と判定されたレコードの ID（DuplicateException は 1 件以上で投げる）
+	 * @return array<string, mixed>
+	 */
 	public function triggerSyncActionForDuplicate($recordData, $duplicateRecordIds) {
 		$db = PearDatabase::getInstance();
 		$result = array();

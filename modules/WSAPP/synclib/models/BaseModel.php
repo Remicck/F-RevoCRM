@@ -9,17 +9,25 @@
  *************************************************************************************/
 class WSAPP_BaseModel {
 
+	/** @var array<string, mixed> */
 	protected $data;
 
+	/**
+	 * @param array<string, mixed> $values
+	 */
 	function  __construct($values = array()) {
 		$this->data = $values;
 	}
 
+	/**
+	 * @return array<string, mixed>
+	 */
 	public function getData(){
 		return $this->data;
 	}
 
 	/**
+	 * @param array<string, mixed> $values
 	 * @return $this
 	 */
 	public function setData($values){
@@ -29,6 +37,7 @@ class WSAPP_BaseModel {
 
 	/**
 	 * @param string $key
+	 * @param mixed $value
 	 * @return $this
 	 */
 	public function set($key,$value){
@@ -36,11 +45,16 @@ class WSAPP_BaseModel {
 		return $this;
 	}
 
+	/**
+	 * @param string $key
+	 * @return mixed
+	 */
 	public function get($key){
 		return $this->data[$key];
 	}
 
 	/**
+	 * @param string $key
 	 * @return bool
 	 */
 	public function has($key) {
@@ -49,7 +63,7 @@ class WSAPP_BaseModel {
 
 	/**
 	 * Function to check if the key is empty.
-	 * @param mixed $key
+	 * @param string $key
 	 * @return bool
 	 */
 	public function isEmpty($key) {

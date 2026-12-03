@@ -13,18 +13,32 @@ vimport('~~/modules/WSAPP/synclib/models/SyncRecordModel.php');
 class Google_Calendar_Model extends WSAPP_SyncRecordModel {
     
     // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    /** @var string|null */
     public $endDate;
+    /** @var string|null */
     public $startDate;
 
+    /** @var string|null */
     public $startUTC;
+    /** @var string|null */
     public $endUTC;
+
+    /**
+     * Google カレンダーの予定（Google_Calendar_Connector が取得・作成したもの）
+     * @return Google_Service_Calendar_Event
+     */
+    private function getEntity() {
+        /** @var Google_Service_Calendar_Event $entity */
+        $entity = $this->data['entity'];
+        return $entity;
+    }
 
     /**
      * return id of Google Record
      * @return string id
      */
     function getId() {
-        return $this->data['entity']->getId();
+        return $this->getEntity()->getId();
     }
 
     /**
@@ -32,7 +46,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
      * @return string modified time 
      */
     public function getModifiedTime() {
-        return $this->vtigerFormat($this->data['entity']->getUpdated());
+        return $this->vtigerFormat($this->getEntity()->getUpdated());
     }
 
     /**
@@ -40,11 +54,12 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
      * @return string Subject
      */
     function getSubject() {
-        return $this->data['entity']->getSummary();
+        return $this->getEntity()->getSummary();
     }
 
     /**
      * return Start time time in UTC of Google Record
+     * @param Users_Record_Model|false $user
      * @return string start time
      */
     function getStartTimeUTC($user = false) {
@@ -54,7 +69,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
         if(!$user) {
             $user = Users_Record_Model::getCurrentUserModel();
         }
-        $when = $this->data['entity']->getStart();
+        $when = $this->getEntity()->getStart();
         if (empty($when)) {
             $gStart = "00:00";
         } else if ($when->getDateTime()) {
@@ -78,6 +93,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return End time time in UTC of Google Record
+     * @param Users_Record_Model|false $user
      * @return string end time
      */
     function getEndTimeUTC($user = false) {
@@ -87,7 +103,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
         if(!$user) {
             $user = Users_Record_Model::getCurrentUserModel();
         }
-        $when = $this->data['entity']->getEnd();
+        $when = $this->getEntity()->getEnd();
         if (empty($when)) {
             $gEnd = "00:00";
         } else if ($when->getDateTime()) {
@@ -111,16 +127,17 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return start date in UTC of Google Record
+     * @param Users_Record_Model|false $user
      * @return string start date
      */
     function getStartDate($user = false) {
         if (isset($this->startDate)) {
-            return $this->startdate;
+            return $this->startDate;
         }
         if(!$user) {
             $user = Users_Record_Model::getCurrentUserModel();
         }
-        $when = $this->data['entity']->getStart();
+        $when = $this->getEntity()->getStart();
         if (empty($when)) {
             $gStart = date('Y-m-d');
         } else if ($when->getDateTime()) {
@@ -146,16 +163,17 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return  End  date in UTC of Google Record
+     * @param Users_Record_Model|false $user
      * @return string end date
      */
     function getEndDate($user = false) {
-        if (isset($this->endUTC)) {
-            return $this->endUTC;
+        if (isset($this->endDate)) {
+            return $this->endDate;
         }
         if(!$user) {
             $user = Users_Record_Model::getCurrentUserModel();
         }
-        $when = $this->data['entity']->getEnd();
+        $when = $this->getEntity()->getEnd();
         if (empty($when)) {
             $gEnd = date('Y-m-d');
         } else if ($when->getDateTime()) {
@@ -181,20 +199,21 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return tilte of Google Record
-     * @return string title
+     * @return string|null title
      */
     function getTitle() {
-        $title = $this->data['entity']->getSummary();
+        $title = $this->getEntity()->getSummary();
         return empty($title) ? null : $title;
     }
     
     /**
      * function to get Visibility of google calendar event
+     * Google 側が既定のときは、ユーザーのカレンダー共有設定から決める
+     * @param Users_Record_Model $user
      * @return string visibility of google event (Private or Public)
-     * @return null if google event visibility is default
      */
     function getVisibility($user) {
-        $visibility = $this->data['entity']->getVisibility();
+        $visibility = $this->getEntity()->getVisibility();
         if(strpos($visibility, 'private') !== false)
             return 'Private';
         else if(strpos($visibility, 'public') !== false)
@@ -210,28 +229,30 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return discription of Google Record
-     * @return string Discription
+     * @return string|null Discription
      */
     function getDescription() {
-        return $this->data['entity']->getDescription();
+        return $this->getEntity()->getDescription();
     }
 
     /**
      * return location of Google Record
-     * @return string location
+     * @return string|null location
      */
     function getWhere() {
-        $where = $this->data['entity']->getLocation();
+        $where = $this->getEntity()->getLocation();
         return $where;
     }
 
     /**
      * return attendentees of Google Record
+     * @return list<string|null> 参加者のメールアドレス
      */
     public function getAttendees() {
         $attendeeDetails = array();
-        $attendees = $this->data['entity']->getAttendees();
+        $attendees = $this->getEntity()->getAttendees();
         if(is_array($attendees)) {
+            /** @var Google_Service_Calendar_EventAttendee $attendee */
             foreach($attendees as $attendee) {
                 $attendeeDetails[] = $attendee->getEmail();
             }
@@ -240,9 +261,9 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
     }
 
     /**
-     * Returns the Google_Contacts_Model of Google Record
-     * @param array $recordValues
-     * @return Google_Contacts_Model
+     * Returns the Google_Calendar_Model of Google Record
+     * @param array<string, mixed> $recordValues
+     * @return Google_Calendar_Model
      */
     public static function getInstanceFromValues($recordValues) {
         $model = new Google_Calendar_Model($recordValues);

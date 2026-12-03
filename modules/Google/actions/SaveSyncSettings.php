@@ -10,6 +10,9 @@
 
 class Google_SaveSyncSettings_Action extends Vtiger_BasicAjax_Action {
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}

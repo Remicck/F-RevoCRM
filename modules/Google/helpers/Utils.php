@@ -16,8 +16,9 @@ class Google_Utils_Helper {
 
     /**
      * Updates the database with syncronization times
-     * @param mixed $sourceModule module to which sync time should be stored
-     * @param string $modifiedTime Max modified time of record that are sync 
+     * @param string $sourceModule module to which sync time should be stored
+     * @param string|false|null $modifiedTime Max modified time of record that are sync 
+     * @param Users_Record_Model|false $user
      * @return void
      */
     public static function updateSyncTime($sourceModule, $modifiedTime = false, $user = false) {
@@ -49,8 +50,9 @@ class Google_Utils_Helper {
 
     /**
      *  Gets the max Modified time of last sync records
-     *  @param mixed $sourceModule modulename to which sync time should return
-     *  @return string max Modified time of last sync records OR <boolean> false when date not present  
+     *  @param string $sourceModule modulename to which sync time should return
+     *  @param Users_Record_Model|false $user
+     *  @return string|null|false max Modified time of last sync records OR <boolean> false when date not present  
      */
     public static function getSyncTime($sourceModule, $user = false) {
         $db = PearDatabase::getInstance();
@@ -59,6 +61,8 @@ class Google_Utils_Helper {
             $user = Users_Record_Model::getCurrentUserModel();
         $result = $db->pquery('SELECT synctime FROM vtiger_google_sync WHERE user=? AND googlemodule=?', array($user->id, $sourceModule));
         if ($result && $db->num_rows($result) > 0) {
+            // 件数を確かめた後なので行がある
+            /** @var array<string, string|null> $row */
             $row = $db->fetch_array($result);
             return $row['synctime'];
         } else {
@@ -68,8 +72,8 @@ class Google_Utils_Helper {
 
     /**
      *  Gets the last syncronazation time 
-     *  @param mixed $sourceModule modulename to which sync time should return
-     *  @return string last syncronazation time OR <boolean> false when date not present  
+     *  @param string $sourceModule modulename to which sync time should return
+     *  @return string|null|false last syncronazation time OR <boolean> false when date not present  
      */
     public static function getLastSyncTime($sourceModule) {
         $db = PearDatabase::getInstance();
@@ -77,6 +81,8 @@ class Google_Utils_Helper {
         $user = Users_Record_Model::getCurrentUserModel();
         $result = $db->pquery('SELECT lastsynctime FROM vtiger_google_sync WHERE user=? AND googlemodule=?', array($user->id, $sourceModule));
         if ($result && $db->num_rows($result) > 0) {
+            // 件数を確かめた後なので行がある
+            /** @var array<string, string|null> $row */
             $row = $db->fetch_array($result);
             return $row['lastsynctime'];
         } else {
@@ -87,8 +93,8 @@ class Google_Utils_Helper {
     /**
      *  Get the callback url for a module
      * @global type $site_URL
-     * @param object $request
-     * @param array $options any extra parameter add to url
+     * @param array<string, string> $request
+     * @param array<string, string> $options any extra parameter add to url
      * @return string callback url
      */
     static function getCallbackUrl($request, $options = array()) {
@@ -104,7 +110,7 @@ class Google_Utils_Helper {
     /**
      * To get users currently in sync with Google
      * @global type $adb
-     * @return mixed
+     * @return list<string|null>
      */
     public static function getSyncUsers(){
         global $adb;
@@ -120,7 +126,8 @@ class Google_Utils_Helper {
     }
 
     /**
-     * @param int|string $userId
+     * @param int|string|null $userId
+     * @param string $source_module
      * @return bool
      */
     static function hasSettingsForUser($userId,$source_module) {
@@ -157,6 +164,7 @@ class Google_Utils_Helper {
     
     /**
      * @param string $sourceModule
+     * @param array<array<string, mixed>> $fieldMappings 項目の対応（vtiger_field・google_field・google_field_type・google_custom_label）の一覧
      * @return void
      */
     static function saveFieldMappings($sourceModule, $fieldMappings) {
@@ -184,6 +192,10 @@ class Google_Utils_Helper {
         $db->pquery($sql,$sqlParams);
     }
     
+    /**
+     * @param Users_Record_Model|false $user
+     * @return string|null 連絡先グループの ID（'' はすべて、'all'・'none' も入る）
+     */
     static function getSelectedContactGroupForUser($user = false) {
         if(!$user) $user = Users_Record_Model::getCurrentUserModel();
         $userId = $user->getId();
@@ -198,7 +210,9 @@ class Google_Utils_Helper {
     }
     
     /**
+     * @param Users_Record_Model|false $user
      * @param string $module
+     * @return string|null 同期の方向（'11' は双方向）
      */
     static function getSyncDirectionForUser($user = false, $module = 'Contacts') {
         if(!$user) $user = Users_Record_Model::getCurrentUserModel();
@@ -212,6 +226,10 @@ class Google_Utils_Helper {
         }
     }
     
+    /**
+     * @param Users_Record_Model|false $user
+     * @return array<string, array{google_field_name: string|null, google_field_type: string|null, google_custom_label: string|null}> vtiger の項目名 => Google の項目
+     */
     static function getFieldMappingForUser($user = false) {
         if(!$user) $user = Users_Record_Model::getCurrentUserModel();
         $db = PearDatabase::getInstance();
@@ -290,6 +308,8 @@ class Google_Utils_Helper {
         $sql = 'SELECT vtiger_field,google_field,google_field_type,google_custom_label FROM ' . self::fieldmapping_table_name . ' WHERE user = ?';
         $result = $db->pquery($sql,array($user->getId()));
         for($i=0;$i<$db->num_rows($result);$i++) {  
+            // 件数の範囲内で読むので行がある
+            /** @var array<string, string|null> $row */
             $row = $db->fetch_row($result);
             $fieldmapping[$row['vtiger_field']] = array(
                 'google_field_name' => $row['google_field'],
@@ -300,6 +320,10 @@ class Google_Utils_Helper {
         return $fieldmapping;
     }
 
+    /**
+     * @param Users_Record_Model|false $user
+     * @return string|null カレンダーの ID（既定は 'primary'）
+     */
     public static function getSelectedCalendarForUser($user = false) {
         if(!$user) $user = Users_Record_Model::getCurrentUserModel();
         $userId = $user->getId();
@@ -318,10 +342,12 @@ class Google_Utils_Helper {
      */
     public static function errorLog() {
         $i = 0;
+        $error = '';
         $debug = debug_backtrace();
         array_shift($debug);
         foreach ($debug as $value) {
-            $error.= "\t#".$i++.'  File : '.$value['file'].' || Line : '.$value['line'].' || Class : '.$value['class'].' || Function : '.$value['function']."\n";
+            // 関数から呼ばれた段には class が無い（元は未定義の添字の警告を出して空文字にしていた）
+            $error.= "\t#".$i++.'  File : '.($value['file'] ?? '').' || Line : '.($value['line'] ?? '').' || Class : '.($value['class'] ?? '').' || Function : '.$value['function']."\n";
         }
         $fp = fopen('logs/googleErrorLog.txt','a+');
         fwrite($fp, "Debug traced ON ".date('Y-m-d H:i:s')."\n\n");
@@ -330,8 +356,12 @@ class Google_Utils_Helper {
         fclose($fp);
     }
     
+    /**
+     * @param string|null $string
+     * @return string
+     */
     static function toGoogleXml($string) {
-        $string = str_replace('&', '&amp;amp;', $string);
+        $string = str_replace('&', '&amp;amp;', (string) $string);
         $string = str_replace('<', '&amp;lt;', $string);
         $string = str_replace('>', '&amp;gt;', $string);
         return $string;
@@ -367,7 +397,7 @@ class Google_Utils_Helper {
     /**
      * Function to check if the sync is enabled for a module and for user given
      * @param string $module > $module
-     * @param Users_Record_Model $user
+     * @param Users_Record_Model|false $user
      * @return bool true/false
      */
     static function checkSyncEnabled($module, $user = false) {

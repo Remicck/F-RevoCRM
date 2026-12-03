@@ -11,6 +11,7 @@ require_once 'modules/WSAPP/synclib/models/SyncStateModel.php';
 
 abstract class WSAPP_BaseConnector {
 
+	/** @var WSAPP_SynchronizeController */
 	protected $syncController;
 	
 	function __construct() {
@@ -38,19 +39,26 @@ abstract class WSAPP_BaseConnector {
 	}
 
 	/**
-	 * @return bool
+	 * @param string $type
+	 * @param list<array{source: WSAPP_SyncRecordModel, target: WSAPP_SyncRecordModel}> $synchronizedRecords
+	 * @param WSAPP_SyncStateModel $syncStateModel
+	 * @return bool|void
 	 */
 	function postEvent($type, $synchronizedRecords, $syncStateModel){
 		return false;
 	}
 
 	/**
+	 * @param string $type
 	 * @return bool
 	 */
 	function preEvent($type){
 		return false;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	abstract function getName();
 
 	/**
@@ -67,11 +75,15 @@ abstract class WSAPP_BaseConnector {
 
 	}
 
+	/**
+	 * @return WSAPP_SynchronizeController
+	 */
 	function getSynchronizeController(){
 		return $this->syncController;
 	}
 
 	/**
+	 * @param WSAPP_SynchronizeController $syncController
 	 * @return void
 	 */
 	function setSynchronizeController($syncController){
@@ -86,7 +98,9 @@ abstract class WSAPP_BaseConnector {
 	 *
 	 */
 	/**
-	 * @return WSAPP_SyncRecordModel
+	 * @template T of WSAPP_SyncRecordModel
+	 * @param T $targetRecord
+	 * @return T 渡された $targetRecord
 	 */
 	public function performBasicTransformations(WSAPP_SyncRecordModel $sourceRecord,WSAPP_SyncRecordModel $targetRecord){
 		$targetRecord->setType($sourceRecord->getType())
@@ -96,7 +110,9 @@ abstract class WSAPP_BaseConnector {
 	}
 
 	/**
-	 * @return WSAPP_SyncRecordModel
+	 * @template T of WSAPP_SyncRecordModel
+	 * @param T $sourceRecord
+	 * @return T 渡された $sourceRecord
 	 */
 	public function performBasicTransformationsToSourceRecords(WSAPP_SyncRecordModel $sourceRecord, WSAPP_SyncRecordModel $targetRecord){
 		$sourceRecord->setId($targetRecord->getId())
@@ -105,7 +121,9 @@ abstract class WSAPP_BaseConnector {
 	}
 
 	/**
-	 * @return WSAPP_SyncRecordModel
+	 * @template T of WSAPP_SyncRecordModel
+	 * @param T $sourceRecord
+	 * @return T 渡された $sourceRecord
 	 */
 	public function performBasicTransformationsToTargetRecords(WSAPP_SyncRecordModel $sourceRecord, WSAPP_SyncRecordModel $targetRecord){
 		$sourceRecord->setId($targetRecord->get('_id'))

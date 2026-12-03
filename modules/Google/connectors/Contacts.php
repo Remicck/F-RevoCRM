@@ -11,11 +11,18 @@
 vimport('~~/modules/WSAPP/synclib/connectors/TargetConnector.php');
 require_once 'vtlib/Vtiger/Net/Client.php';
 
+/**
+ * @phpstan-import-type GoogleContactEntry from Google_Contacts_Model
+ */
 Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
+	/** @var Google_Oauth2_Connector|null|bool 認可できなかったときは null */
 	protected $apiConnection;
+	/** @var numeric-string|null Google が返した件数 */
 	protected $totalRecords;
+	/** @var int|null */
 	protected $createdRecords;
+	/** @var int */
 	protected $maxResults = 100;
 
 	const CONTACTS_URI = 'https://www.google.com/m8/feeds/contacts/default/full';
@@ -26,22 +33,29 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	const USER_PROFILE_INFO = 'https://www.googleapis.com/oauth2/v1/userinfo';
 
+	/** @var array<string, string> 接頭辞 => XML 名前空間 */
 	protected $NS = array(
 		'gd' => 'http://schemas.google.com/g/2005',
 		'gContact' => 'http://schemas.google.com/contact/2008',
 		'batch' => 'http://schemas.google.com/gdata/batch'
 	);
 
+	/** @var string */
 	protected $apiVersion = '3.0';
 
+	/** @var array{title: string, entry?: list<string|array{id: string, title: string}>}|null */
 	private $groups = null;
 
+	/** @var string|null */
 	private $selectedGroup = null;
 
+	/** @var array<string, array{google_field_name: string|null, google_field_type: string|null, google_custom_label: string|null}>|null */
 	private $fieldMapping = null;
 
+	/** @var positive-int */
 	private $maxBatchSize = 100;
 
+	/** @var array<string, array{name: string, types?: list<string>}> vtiger の項目 => Google の項目 */
 	protected $fields = array(
 		'salutationtype' => array(
 				'name' => 'gd:namePrefix'
@@ -97,6 +111,43 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	}
 
 	/**
+	 * 認可済みの接続。認可できなかったとき（null・FALSE を渡されたとき）に API を呼ぶと、
+	 * 元々 null などのメソッド呼び出しで Error になっていた。同じ Error の種類で止める。
+	 * @return Google_Oauth2_Connector
+	 */
+	private function getApiConnection() {
+		if(!$this->apiConnection instanceof Google_Oauth2_Connector) {
+			throw new Error('Google OAuth2 connection is not available');
+		}
+		return $this->apiConnection;
+	}
+
+	/**
+	 * 期限切れならアクセストークンを更新してから、Authorization ヘッダーの値を返す
+	 * （トークンが無いときは元の処理と同じく空文字を連結した値）
+	 * @return string
+	 */
+	private function getAuthorizationHeader() {
+		$apiConnection = $this->getApiConnection();
+		if($apiConnection->isTokenExpired()) $apiConnection->refreshToken();
+		return ($apiConnection->token['access_token']['token_type'] ?? '') . ' ' . 
+			   ($apiConnection->token['access_token']['access_token'] ?? '');
+	}
+
+	/**
+	 * Google へ送る vtiger のレコード（WSAPP_VtigerConnector が取得した webservice 形式）の項目の値
+	 * @param WSAPP_SyncRecordModel $entity
+	 * @param string $fieldName
+	 * @return string|null
+	 */
+	private function getEntityFieldValue($entity, $fieldName) {
+		// webservice 形式の項目の値は文字列（項目が無いときは null）
+		/** @var string|null $value */
+		$value = $entity->get($fieldName);
+		return $value;
+	}
+
+	/**
 	 * Get the name of the Google Connector
 	 * @return string
 	 */
@@ -106,7 +157,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to get Fields
-	 * @return array
+	 * @return array<string, array{name: string, types?: list<string>}>
 	 */
 	public function getFields() {
 		return $this->fields;
@@ -114,21 +165,23 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to get the mapped value
-	 * @param array $valueSet
-	 * @param array $mapping
-	 * @return mixed
+	 * @template T
+	 * @param array<int|string, T> $valueSet
+	 * @param array{google_field_name: string|null, google_field_type: string|null, google_custom_label: string|null} $mapping
+	 * @return T|null
 	 */
 	public function getMappedValue($valueSet,$mapping) {
 		$key = $mapping['google_field_type'];
 		if($key == 'custom')
 			$key = $mapping['google_custom_label'];
-		return $valueSet[decode_html($key)];
+		return $valueSet[decode_html((string) $key)];
 	}
 
 	/**
 	 * Function to get field value of google field
-	 * @param array $googleFieldDetails
-	 * @param Google_Contacts_Model $user
+	 * @param array{google_field_name: string|null, google_field_type: string|null, google_custom_label: string|null} $googleFieldDetails
+	 * @param Google_Contacts_Model $googleRecord
+	 * @param Users_Record_Model $user
 	 * @return mixed
 	 */
 	public function getGoogleFieldValue($googleFieldDetails, $googleRecord, $user) {
@@ -181,8 +234,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Tarsform Google Records to Vtiger Records
-	 * @param array $targetRecords 
-	 * @return array tranformed Google Records
+	 * @param array<Google_Contacts_Model> $targetRecords 
+	 * @param Users_Record_Model|false $user
+	 * @return list<WSAPP_SyncRecordModel> tranformed Google Records
 	 */
 	public function transformToSourceRecord($targetRecords, $user = false) {
 		$entity = array();
@@ -202,26 +256,29 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 				foreach($this->fieldMapping as $vtFieldName => $googleFieldDetails) {
 					$googleFieldValue = $this->getGoogleFieldValue($googleFieldDetails, $googleRecord, $user);
 					if($vtFieldName == 'mailingaddress') {
+						// 住所（Google_Contacts_Model::getAddresses() の 1 件。その種別の住所が無いときは null）
+						/** @var array{street: string|null, pobox: string|null, postcode: string|null, city: string|null, region: string|null, country: string|null, formattedAddress: string|null}|null $address */
 						$address = $googleFieldValue;
-						$entity['mailingstreet'] = $address['street'];
-						$entity['mailingpobox'] = $address['pobox'];
-						$entity['mailingcity'] = $address['city'];
-						$entity['mailingstate'] = $address['region'];
-						$entity['mailingzip'] = $address['postcode'];
-						$entity['mailingcountry'] = $address['country'];
+						$entity['mailingstreet'] = $address['street'] ?? null;
+						$entity['mailingpobox'] = $address['pobox'] ?? null;
+						$entity['mailingcity'] = $address['city'] ?? null;
+						$entity['mailingstate'] = $address['region'] ?? null;
+						$entity['mailingzip'] = $address['postcode'] ?? null;
+						$entity['mailingcountry'] = $address['country'] ?? null;
 						if(empty($entity['mailingstreet'])) {
-							$entity['mailingstreet'] = $address['formattedAddress'];
+							$entity['mailingstreet'] = $address['formattedAddress'] ?? null;
 						}
 					} else if($vtFieldName == 'otheraddress') {
+						/** @var array{street: string|null, pobox: string|null, postcode: string|null, city: string|null, region: string|null, country: string|null, formattedAddress: string|null}|null $address */
 						$address = $googleFieldValue;
-						$entity['otherstreet'] = $address['street'];
-						$entity['otherpobox'] = $address['pobox'];
-						$entity['othercity'] = $address['city'];
-						$entity['otherstate'] = $address['region'];
-						$entity['otherzip'] = $address['postcode'];
-						$entity['othercountry'] = $address['country'];
+						$entity['otherstreet'] = $address['street'] ?? null;
+						$entity['otherpobox'] = $address['pobox'] ?? null;
+						$entity['othercity'] = $address['city'] ?? null;
+						$entity['otherstate'] = $address['region'] ?? null;
+						$entity['otherzip'] = $address['postcode'] ?? null;
+						$entity['othercountry'] = $address['country'] ?? null;
 						if(empty($entity['otherstreet'])) {
-							$entity['otherstreet'] = $address['formattedAddress'];
+							$entity['otherstreet'] = $address['formattedAddress'] ?? null;
 						}
 					} else {
 						$entity[$vtFieldName] = $googleFieldValue;
@@ -251,8 +308,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Pull the contacts from google
-	 * @param object $SyncState
-	 * @return array google Records
+	 * @param WSAPP_SyncStateModel $SyncState
+	 * @param Users_Record_Model|false $user
+	 * @return array<string, Google_Contacts_Model> google Records
 	 */
 	public function pull($SyncState, $user = false) {
 		return $this->getContacts($SyncState, $user);
@@ -261,14 +319,15 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	/**
 	 * Helper to send http request using NetClient
 	 * @param string $url
-	 * @param array $headers
-	 * @param array $params
+	 * @param array<string, string> $headers
+	 * @param array<string, mixed>|string $params クエリ、または送信する本文（XML）
 	 * @param string $method
-	 * @return mixed
+	 * @return string|false|null 応答の本文（失敗したときは false）
 	 */
 	protected function fireRequest($url,$headers,$params=array(),$method='POST') {
 		$httpClient = new Vtiger_Net_Client($url);
 		if(count($headers)) $httpClient->setHeaders($headers);
+		$response = null;
 		switch ($method) {
 			case 'POST': 
 				$response = $httpClient->doPost($params);
@@ -281,25 +340,27 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	}
 
 	/**
-	 * @param string $query
+	 * @param array<string, mixed> $query
+	 * @return string|false|null 応答の本文（JSON）
 	 */
 	function fetchContactsFeed($query) {
 		$query['alt'] = 'json';
-		if($this->apiConnection->isTokenExpired()) $this->apiConnection->refreshToken();
 		$headers = array(
 			'GData-Version' => $this->apiVersion,
-			'Authorization' => $this->apiConnection->token['access_token']['token_type'] . ' ' . 
-							   $this->apiConnection->token['access_token']['access_token'],
+			'Authorization' => $this->getAuthorizationHeader(),
 		);
 		$response = $this->fireRequest(self::CONTACTS_URI, $headers, $query, 'GET');
 		return $response;
 	}
 
 	/**
-	 * @param string $query
+	 * @param array<string, mixed> $query
+	 * @return array{'openSearch$totalResults': array{'$t': numeric-string}, entry?: list<GoogleContactEntry>}
 	 */
 	function getContactListFeed($query) {
 		$feed = $this->fetchContactsFeed($query);
+		// 連絡先の一覧（GData の JSON。連絡先が無いときは entry が無い）
+		/** @var array{feed: array{'openSearch$totalResults': array{'$t': numeric-string}, entry?: list<GoogleContactEntry>}} $decoded_feed */
 		$decoded_feed = json_decode($feed,true);
 		return $decoded_feed['feed'];
 	}
@@ -314,8 +375,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Pull the contacts from google
-	 * @param object $SyncState
-	 * @return array google Records
+	 * @param WSAPP_SyncStateModel $SyncState
+	 * @param Users_Record_Model|false $user
+	 * @return array<string, Google_Contacts_Model> google Records
 	 */
 	public function getContacts($SyncState, $user = false) {
 		if(!$user) $user = Users_Record_Model::getCurrentUserModel();
@@ -333,7 +395,8 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 			if(!isset($this->groups)) {
 				$this->groups = $this->pullGroups(TRUE);
 			}
-			if(in_array($this->selectedGroup, $this->groups['entry']))
+			// グループが 1 つも無いと entry が無い（元は in_array(null) で TypeError になっていた）
+			if(in_array($this->selectedGroup, $this->groups['entry'] ?? array()))
 				$query['group'] = $this->selectedGroup;
 			else
 				return array();
@@ -348,8 +411,10 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 		$this->totalRecords = $feed['openSearch$totalResults']['$t'];
 		$contactRecords = array();
-		if (count($feed['entry']) > 0) {
-			$lastEntry = end($feed['entry']);
+		// 更新された連絡先が無いと entry が無い（元は count(null) で TypeError になっていた）
+		$feedEntries = $feed['entry'] ?? array();
+		if (count($feedEntries) > 0) {
+			$lastEntry = end($feedEntries);
 			$maxModifiedTime = date('Y-m-d H:i:s', strtotime(Google_Contacts_Model::vtigerFormat($lastEntry['updated']['$t'])) + 1);
 			if ($this->totalRecords > $this->maxResults) {
 				if (!Google_Utils_Helper::getSyncTime('Contacts', $user)) {
@@ -362,13 +427,13 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 				$query['max-results'] = (5000);
 				$query['updated-max'] = $this->googleFormat($maxModifiedTime);
 				$extendedFeed = $this->getContactListFeed($query);
-				if(is_array($extendedFeed['entry'])) {
-					$contactRecords = array_merge($feed['entry'], $extendedFeed['entry']);
+				if(isset($extendedFeed['entry'])) {
+					$contactRecords = array_merge($feedEntries, $extendedFeed['entry']);
 				} else {
-					$contactRecords = $feed['entry'];
+					$contactRecords = $feedEntries;
 				}
 			} else {
-				$contactRecords = $feed['entry'];
+				$contactRecords = $feedEntries;
 			}
 		}
 
@@ -398,14 +463,12 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	/**
 	 * Function to send a batch request
 	 * @param string $batchFeed <Xml> $batchFeed
-	 * @return mixed
+	 * @return string|false|null 応答の本文（Atom の XML）
 	 */
 	protected function sendBatchRequest($batchFeed) {
-		if($this->apiConnection->isTokenExpired()) $this->apiConnection->refreshToken();
 		$headers = array(
 			'GData-Version' => $this->apiVersion,
-			'Authorization' => $this->apiConnection->token['access_token']['token_type'] . ' ' . 
-							   $this->apiConnection->token['access_token']['access_token'],
+			'Authorization' => $this->getAuthorizationHeader(),
 			'If-Match' => '*',
 			'Content-Type' => 'application/atom+xml',
 		);
@@ -414,35 +477,35 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	}
 
 	/**
-	 * @param string $str
+	 * @param string|null $str
 	 * @return string
 	 */
 	public function mbEncode($str) {
 		global $default_charset;
 		$convmap = array(0x080, 0xFFFF, 0, 0xFFFF);
-		return mb_encode_numericentity(htmlspecialchars($str), $convmap, $default_charset);
+		return mb_encode_numericentity(htmlspecialchars((string) $str), $convmap, $default_charset);
 	}
 
 	/**
 	 * Function to add detail to entry element
-	 * @param mixed $entry
-	 * @param Google_Contacts_Model $entity
+	 * @param SimpleXMLElement $entry
+	 * @param WSAPP_SyncRecordModel $entity
 	 * @param Users_Record_Model $user
 	 * @return void
 	 */
 	protected function addEntityDetailsToAtomEntry(&$entry,$entity,$user) {
 		$gdNS = $this->NS['gd'];
 		$gdName = $entry->addChild("name",'',$gdNS);
-		if($entity->get('salutationtype')) $gdName->addChild("namePrefix", Google_Utils_Helper::toGoogleXml($entity->get('salutationtype')),$gdNS);
-		if($entity->get('firstname')) $gdName->addChild("givenName",  Google_Utils_Helper::toGoogleXml($entity->get('firstname')),$gdNS);
-		if($entity->get('lastname')) $gdName->addChild("familyName", Google_Utils_Helper::toGoogleXml($entity->get('lastname')),$gdNS);        
+		if($entity->get('salutationtype')) $gdName->addChild("namePrefix", Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'salutationtype')),$gdNS);
+		if($entity->get('firstname')) $gdName->addChild("givenName",  Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'firstname')),$gdNS);
+		if($entity->get('lastname')) $gdName->addChild("familyName", Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'lastname')),$gdNS);        
 		$gdRel = $gdNS . '#';
 
 		if($entity->get('account_id') || $entity->get('title')) {
 			$gdOrganization = $entry->addChild("organization",null,$gdNS);
 			$gdOrganization->addAttribute("rel","http://schemas.google.com/g/2005#other");
-			if($entity->get('account_id')) $gdOrganization->addChild("orgName",  Google_Utils_Helper::toGoogleXml($entity->get('account_id')),$gdNS);
-			if($entity->get('title')) $gdOrganization->addChild("orgTitle", Google_Utils_Helper::toGoogleXml($entity->get('title')),$gdNS);
+			if($entity->get('account_id')) $gdOrganization->addChild("orgName",  Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'account_id')),$gdNS);
+			if($entity->get('title')) $gdOrganization->addChild("orgTitle", Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'title')),$gdNS);
 		}
 
 		if(!isset($this->fieldMapping)) {
@@ -458,10 +521,10 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 					if($entity->get($vtFieldName)) {
 						$gdEmail = $entry->addChild("email",'',$gdNS);
 						if($googleFieldDetails['google_field_type'] == 'custom')
-							$gdEmail->addAttribute("label",$this->mbEncode(decode_html($googleFieldDetails['google_custom_label'])));
+							$gdEmail->addAttribute("label",$this->mbEncode(decode_html((string) $googleFieldDetails['google_custom_label'])));
 						else
 							$gdEmail->addAttribute("rel",$gdRel . $googleFieldDetails['google_field_type']);
-						$gdEmail->addAttribute("address", Google_Utils_Helper::toGoogleXml($entity->get($vtFieldName)));
+						$gdEmail->addAttribute("address", Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, $vtFieldName)));
 						if($vtFieldName == 'email')
 							$gdEmail->addAttribute("primary",'true');
 					}
@@ -470,14 +533,14 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 					if($entity->get('birthday')) {
 						$gContactNS = $this->NS['gContact'];
 						$gContactBirthday = $entry->addChild("birthday",'',$gContactNS);
-						$gContactBirthday->addAttribute("when",$entity->get('birthday'));
+						$gContactBirthday->addAttribute("when",(string) $this->getEntityFieldValue($entity, 'birthday'));
 					}
 					break;
 				case 'gd:phoneNumber' :
 					if($entity->get($vtFieldName)) {
-						$gdPhoneMobile = $entry->addChild("phoneNumber",Google_Utils_Helper::toGoogleXml($entity->get($vtFieldName)),$gdNS);
+						$gdPhoneMobile = $entry->addChild("phoneNumber",Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, $vtFieldName)),$gdNS);
 						if($googleFieldDetails['google_field_type'] == 'custom')
-							$gdPhoneMobile->addAttribute("label",$this->mbEncode(decode_html($googleFieldDetails['google_custom_label'])));
+							$gdPhoneMobile->addAttribute("label",$this->mbEncode(decode_html((string) $googleFieldDetails['google_custom_label'])));
 						else
 							$gdPhoneMobile->addAttribute("rel",$gdRel . $googleFieldDetails['google_field_type']);
 					}
@@ -488,51 +551,51 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 								$entity->get('mailingcity') || $entity->get('mailingstate') || $entity->get('mailingcountry')) {
 							$gdAddressHome = $entry->addChild("structuredPostalAddress",null,$gdNS);
 							if($googleFieldDetails['google_field_type'] == 'custom')
-								$gdAddressHome->addAttribute("label",$this->mbEncode(decode_html($googleFieldDetails['google_custom_label'])));
+								$gdAddressHome->addAttribute("label",$this->mbEncode(decode_html((string) $googleFieldDetails['google_custom_label'])));
 							else
 								$gdAddressHome->addAttribute("rel",$gdRel . $googleFieldDetails['google_field_type']);
-							if($entity->get('mailingstreet')) $gdAddressHome->addChild("street", Google_Utils_Helper::toGoogleXml($entity->get('mailingstreet')),$gdNS);
-							if($entity->get('mailingpobox')) $gdAddressHome->addChild("pobox",  Google_Utils_Helper::toGoogleXml($entity->get('mailingpobox')),$gdNS);
-							if($entity->get('mailingzip')) $gdAddressHome->addChild("postcode",  Google_Utils_Helper::toGoogleXml($entity->get('mailingzip')),$gdNS);
-							if($entity->get('mailingcity')) $gdAddressHome->addChild("city",  Google_Utils_Helper::toGoogleXml($entity->get('mailingcity')),$gdNS);
-							if($entity->get('mailingstate')) $gdAddressHome->addChild("region", Google_Utils_Helper::toGoogleXml($entity->get('mailingstate')),$gdNS);
-							if($entity->get('mailingcountry')) $gdAddressHome->addChild("country", Google_Utils_Helper::toGoogleXml($entity->get('mailingcountry')),$gdNS);
+							if($entity->get('mailingstreet')) $gdAddressHome->addChild("street", Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'mailingstreet')),$gdNS);
+							if($entity->get('mailingpobox')) $gdAddressHome->addChild("pobox",  Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'mailingpobox')),$gdNS);
+							if($entity->get('mailingzip')) $gdAddressHome->addChild("postcode",  Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'mailingzip')),$gdNS);
+							if($entity->get('mailingcity')) $gdAddressHome->addChild("city",  Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'mailingcity')),$gdNS);
+							if($entity->get('mailingstate')) $gdAddressHome->addChild("region", Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'mailingstate')),$gdNS);
+							if($entity->get('mailingcountry')) $gdAddressHome->addChild("country", Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'mailingcountry')),$gdNS);
 						}
 					} else {
 						if($entity->get('otherstreet') || $entity->get('otherpobox') || $entity->get('otherzip') ||
 								$entity->get('othercity') || $entity->get('otherstate') || $entity->get('othercountry')) {
 							$gdAddressWork = $entry->addChild("structuredPostalAddress",null,$gdNS);
 							if($googleFieldDetails['google_field_type'] == 'custom')
-								$gdAddressWork->addAttribute("label",$this->mbEncode(decode_html($googleFieldDetails['google_custom_label'])));
+								$gdAddressWork->addAttribute("label",$this->mbEncode(decode_html((string) $googleFieldDetails['google_custom_label'])));
 							else
 								$gdAddressWork->addAttribute("rel",$gdRel . $googleFieldDetails['google_field_type']);
-							if($entity->get('otherstreet')) $gdAddressWork->addChild("street", Google_Utils_Helper::toGoogleXml($entity->get('otherstreet')),$gdNS);
-							if($entity->get('otherpobox')) $gdAddressWork->addChild("pobox", Google_Utils_Helper::toGoogleXml($entity->get('otherpobox')),$gdNS);
-							if($entity->get('otherzip')) $gdAddressWork->addChild("postcode", Google_Utils_Helper::toGoogleXml($entity->get('otherzip')),$gdNS);
-							if($entity->get('othercity')) $gdAddressWork->addChild("city", Google_Utils_Helper::toGoogleXml($entity->get('othercity')),$gdNS);
-							if($entity->get('otherstate')) $gdAddressWork->addChild("region", Google_Utils_Helper::toGoogleXml($entity->get('otherstate')),$gdNS);
-							if($entity->get('othercountry')) $gdAddressWork->addChild("country", Google_Utils_Helper::toGoogleXml($entity->get('othercountry')),$gdNS);
+							if($entity->get('otherstreet')) $gdAddressWork->addChild("street", Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'otherstreet')),$gdNS);
+							if($entity->get('otherpobox')) $gdAddressWork->addChild("pobox", Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'otherpobox')),$gdNS);
+							if($entity->get('otherzip')) $gdAddressWork->addChild("postcode", Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'otherzip')),$gdNS);
+							if($entity->get('othercity')) $gdAddressWork->addChild("city", Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'othercity')),$gdNS);
+							if($entity->get('otherstate')) $gdAddressWork->addChild("region", Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'otherstate')),$gdNS);
+							if($entity->get('othercountry')) $gdAddressWork->addChild("country", Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, 'othercountry')),$gdNS);
 						}
 					}
 					break;
 				case 'content' : 
-					if($entity->get($vtFieldName)) $entry->addChild('content', Google_Utils_Helper::toGoogleXml($entity->get($vtFieldName)));
+					if($entity->get($vtFieldName)) $entry->addChild('content', Google_Utils_Helper::toGoogleXml($this->getEntityFieldValue($entity, $vtFieldName)));
 					break;
 				case 'gContact:userDefinedField' : 
 					if($entity->get($vtFieldName) && $googleFieldDetails['google_custom_label']) {
 						$userDefinedField = $entry->addChild('userDefinedField','',$this->NS['gContact']);
-						$userDefinedField->addAttribute('key', $this->mbEncode(decode_html($googleFieldDetails['google_custom_label'])));
-						$userDefinedField->addAttribute('value', Google_Utils_Helper::toGoogleXml($this->mbEncode($entity->get($vtFieldName))));
+						$userDefinedField->addAttribute('key', $this->mbEncode(decode_html((string) $googleFieldDetails['google_custom_label'])));
+						$userDefinedField->addAttribute('value', Google_Utils_Helper::toGoogleXml($this->mbEncode($this->getEntityFieldValue($entity, $vtFieldName))));
 					}
 					break;
 				case 'gContact:website' : 
 					if($entity->get($vtFieldName)) {
 						$websiteField = $entry->addChild('website','',$this->NS['gContact']);
 						if($googleFieldDetails['google_field_type'] == 'custom')
-							$websiteField->addAttribute('label',$this->mbEncode(decode_html($googleFieldDetails['google_custom_label'])));
+							$websiteField->addAttribute('label',$this->mbEncode(decode_html((string) $googleFieldDetails['google_custom_label'])));
 						else
-							$websiteField->addAttribute('rel',$googleFieldDetails['google_field_type']);
-						$websiteField->addAttribute('href', Google_Utils_Helper::toGoogleXml($this->mbEncode($entity->get($vtFieldName))));
+							$websiteField->addAttribute('rel',(string) $googleFieldDetails['google_field_type']);
+						$websiteField->addAttribute('href', Google_Utils_Helper::toGoogleXml($this->mbEncode($this->getEntityFieldValue($entity, $vtFieldName))));
 					}
 					break;
 			}
@@ -542,14 +605,15 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to add update entry to the atomfeed
-	 * @param mixed $feed
-	 * @param Google_Contacts_Model $entity
-	 * @param Users_Record_Model $user
+	 * @param SimpleXMLElement $feed
+	 * @param WSAPP_SyncRecordModel $entity
+	 * @param Users_Record_Model|false $user
+	 * @param array<string, string> $contactsGroupMap Google の連絡先 ID => グループ ID
 	 * @return void
 	 */
 	protected function addUpdateContactEntry(&$feed,$entity,$user,$contactsGroupMap=array()) {
 		$batchNS = $this->NS['batch'];
-		$baseEntryId = $entryId = $entity->get('_id');
+		$baseEntryId = $entryId = (string) $this->getEntityFieldValue($entity, '_id');
 		$entryId = str_replace('/base/','/full/',$entryId);
 		//fix for issue https://code.google.com/p/gdata-issues/issues/detail?id=2129
 		$entry = $feed->addChild('entry');
@@ -579,13 +643,13 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to add delete contact entry to atom feed
-	 * @param mixed $feed
-	 * @param Google_Contacts_Model $entity
+	 * @param SimpleXMLElement $feed
+	 * @param WSAPP_SyncRecordModel $entity
 	 * @return void
 	 */
 	protected function addDeleteContactEntry(&$feed,$entity) {  
 		$batchNS = $this->NS['batch'];
-		$entryId = $entity->get('_id');
+		$entryId = (string) $this->getEntityFieldValue($entity, '_id');
 		$entryId = str_replace('/base/','/full/',$entryId);
 		//fix for issue https://code.google.com/p/gdata-issues/issues/detail?id=2129
 		$entry = $feed->addChild('entry');
@@ -597,9 +661,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to add create entry to the atomfeed
-	 * @param mixed $feed
-	 * @param Google_Contacts_Model $entity
-	 * @param Users_Record_Model $user
+	 * @param SimpleXMLElement $feed
+	 * @param WSAPP_SyncRecordModel $entity
+	 * @param Users_Record_Model|false $user
 	 * @return void
 	 */
 	protected function addCreateContactEntry(&$feed,$entity,$user) {
@@ -627,13 +691,13 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to add Retreive entry to atomfeed
-	 * @param mixed $feed
-	 * @param Google_Contacts_Model $entity
+	 * @param SimpleXMLElement $feed
+	 * @param WSAPP_SyncRecordModel $entity
 	 * @param Users_Record_Model $user
 	 * @return void
 	 */
 	protected function addRetrieveContactEntry(&$feed, $entity, $user) {
-		$entryId = $entity->get('_id');
+		$entryId = (string) $this->getEntityFieldValue($entity, '_id');
 		$entryId = str_replace('/base/','/full/',$entryId);
 		$entry = $feed->addChild("entry");
 		$batchNS = $this->NS['batch'];
@@ -646,9 +710,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	/**
 	 * Function to get GoogleContacts-ContactsGroup map for the supplied records
 	 * @global  $default_charset
-	 * @param array $records
+	 * @param list<Google_Contacts_Model> $records
 	 * @param Users_Record_Model $user
-	 * @return array
+	 * @return array<string, string> Google の連絡先 ID => グループ ID
 	 */
 	protected function googleContactsGroupMap($records,$user) {
 		global $default_charset;
@@ -659,6 +723,8 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 			  xmlns:gd='http://schemas.google.com/g/2005' xmlns:batch='http://schemas.google.com/gdata/batch' />");
 
 		foreach($records as $record) {
+			// transformToTargetRecord() で入れた、送る元の vtiger のレコード
+			/** @var WSAPP_SyncRecordModel $entity */
 			$entity = $record->get('entity');
 			$this->addRetrieveContactEntry($atom, $entity, $user);
 		}
@@ -705,9 +771,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	 * Function to push records in a batch
 	 * https://developers.google.com/google-apps/contacts/v3/index#batch_operations
 	 * @global <String> $default_charset
-	 * @param array $records
+	 * @param list<Google_Contacts_Model> $records
 	 * @param Users_Record_Model $user
-	 * @return array - pushedRecords
+	 * @return list<Google_Contacts_Model> - pushedRecords
 	 */
 	protected function pushChunk($records,$user) {
 		global $default_charset;
@@ -715,10 +781,13 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 		<feed xmlns='http://www.w3.org/2005/Atom' xmlns:gContact='http://schemas.google.com/contact/2008'
 			  xmlns:gd='http://schemas.google.com/g/2005' xmlns:batch='http://schemas.google.com/gdata/batch' />");
 
+		$contactsGroupMap = array();
 		if($records[0]->getMode() == WSAPP_SyncRecordModel::WSAPP_UPDATE_MODE) {
 			$contactsGroupMap = $this->googleContactsGroupMap($records,$user);
 		}
 		foreach ($records as $record) {
+			// transformToTargetRecord() で入れた、送る元の vtiger のレコード
+			/** @var WSAPP_SyncRecordModel $entity */
 			$entity = $record->get('entity');
 			try {
 				if ($record->getMode() == WSAPP_SyncRecordModel::WSAPP_UPDATE_MODE) {
@@ -753,9 +822,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to push records in batch of maxBatchSize
-	 * @param array $records Google_Contacts_Model> $records
+	 * @param non-empty-list<Google_Contacts_Model> $records Google_Contacts_Model> $records
 	 * @param Users_Record_Model $user
-	 * @return array - pushed records
+	 * @return list<Google_Contacts_Model> - pushed records
 	 */
 	protected function batchPush($records,$user) {
 		$chunks = array_chunk($records, $this->maxBatchSize);
@@ -769,8 +838,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Push the vtiger records to google
-	 * @param array $records vtiger records to be pushed to google
-	 * @return array pushed records
+	 * @param list<Google_Contacts_Model> $records vtiger records to be pushed to google（transformToTargetRecord() の結果）
+	 * @param Users_Record_Model|false $user
+	 * @return list<Google_Contacts_Model> pushed records
 	 */
 	public function push($records, $user = false) {
 		if(!$user) $user = Users_Record_Model::getCurrentUserModel();
@@ -783,11 +853,13 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 			if(!isset($this->groups)) {
 				$this->groups = $this->pullGroups(TRUE);
 			}
-			if(!in_array($this->selectedGroup, $this->groups['entry']))
+			// グループが 1 つも無いと entry が無い（元は in_array(null) で TypeError になっていた）
+			if(!in_array($this->selectedGroup, $this->groups['entry'] ?? array()))
 				return array();
 		}
 
 		$updateRecords = $deleteRecords = $addRecords = array();
+		$updatedRecords = $deletedRecords = $addedRecords = array();
 		foreach($records as $record) {
 			if ($record->getMode() == WSAPP_SyncRecordModel::WSAPP_UPDATE_MODE) {
 				$updateRecords[] = $record;
@@ -831,10 +903,11 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Tarsform  Vtiger Records to Google Records
-	 * @param array $vtContacts 
-	 * @return array tranformed vtiger Records
+	 * @param list<WSAPP_SyncRecordModel> $vtContacts 
+	 * @param Users_Record_Model|false $user 使わない（親 WSAPP_TargetConnector と引数を揃えるため）
+	 * @return list<WSAPP_SyncRecordModel> tranformed vtiger Records
 	 */
-	public function transformToTargetRecord($vtContacts) {
+	public function transformToTargetRecord($vtContacts, $user = false) {
 		$records = array();
 		foreach ($vtContacts as $vtContact) {
 			$recordModel = Google_Contacts_Model::getInstanceFromValues(array('entity' => $vtContact));
@@ -856,8 +929,8 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to pull contact groups for user
-	 * @param bool $onlyIds
-	 * @return array
+	 * @param bool $onlyIds true のときは entry にグループの ID だけを入れる
+	 * @return array{title: string, entry?: list<string|array{id: string, title: string}>}
 	 */
 	public function pullGroups($onlyIds = FALSE) {
 		//max-results: If you want to receive all of the groups, rather than only the default maximum.
@@ -865,16 +938,16 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 			'alt' => 'json',
 			'max-results' => 1000,
 		);
-		if($this->apiConnection->isTokenExpired()) $this->apiConnection->refreshToken();
 		$headers = array(
 			'GData-Version' => $this->apiVersion,
-			'Authorization' => $this->apiConnection->token['access_token']['token_type'] . ' ' . 
-							   $this->apiConnection->token['access_token']['access_token']
+			'Authorization' => $this->getAuthorizationHeader()
 		);
 		$response = $this->fireRequest(self::CONTACTS_GROUP_URI, $headers,$query,'GET');
+		// グループの一覧（GData の JSON。グループが無いときは entry が無い）
+		/** @var array{feed: array{title: array{'$t': string}, entry?: list<array{id: array{'$t': string}, title: array{'$t': string}}>}} $decoded_resp */
 		$decoded_resp = json_decode($response,true);
 		$feed = $decoded_resp['feed'];
-		$entries = $feed['entry'];
+		$entries = $feed['entry'] ?? null;
 		$groups = array(
 			'title' => $feed['title']['$t']
 		);
@@ -893,14 +966,12 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to get user profile info
-	 * @return mixed
+	 * @return string|false|null 応答の本文（JSON）
 	 */
 	public function getUserProfileInfo() {
-		if($this->apiConnection->isTokenExpired()) $this->apiConnection->refreshToken();
 		$headers = array(
 			'GData-Version' => $this->apiVersion,
-			'Authorization' => $this->apiConnection->token['access_token']['token_type'] . ' ' . 
-							   $this->apiConnection->token['access_token']['access_token'],
+			'Authorization' => $this->getAuthorizationHeader(),
 			'If-Match' => '*',
 			'Content-Type' => 'application/json',
 		);

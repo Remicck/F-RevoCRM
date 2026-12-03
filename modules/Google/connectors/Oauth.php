@@ -21,13 +21,17 @@ vimport('~~/include/Zend/Gdata/Query.php');
 
 class Google_Oauth_Connector {
 
-    var $db = false;
+    /** @var PearDatabase コンストラクタで設定する */
+    var $db;
+    /** @var int|string|bool|null */
     var $userId = false;
+    /** @var array<string, string> サービス（モジュール） => OAuth のスコープ */
     protected $_scopes = array(
         'Contacts' => 'http://www.google.com/m8/feeds',
         'Calendar' => 'http://www.google.com/calendar/feeds',
             // ADD MORE...
     );
+    /** @var array<string, string> Zend_Oauth_Consumer の設定 */
     protected $_oauthOptions = array(
         'requestScheme' => Zend_Oauth::REQUEST_SCHEME_HEADER,
         'version' => '1.0',
@@ -41,6 +45,7 @@ class Google_Oauth_Connector {
     );
 
     /**
+     * @param string $callbackUrl
      * @param int|string|bool $userId
      */
     function __construct($callbackUrl, $userId = false) {
@@ -79,6 +84,7 @@ class Google_Oauth_Connector {
     }
 
     /**
+     * @param string $service
      * @param bool $accessToken
      * @param bool $requestToken
      * @return bool
@@ -95,7 +101,7 @@ class Google_Oauth_Connector {
             $query = "SELECT  access_token FROM vtiger_google_oauth WHERE  userid=? and service=? AND access_token<>? AND access_token IS NOT NULL";
             $params = array($this->userId, $service, '');
         }
-        else if ($requestToken){
+        else {
             $query = "SELECT  request_token FROM vtiger_google_oauth WHERE  userid=? and service=? AND request_token<>? AND request_token IS NOT NULL";
             $params = array($this->userId, $service, '');
         }
@@ -111,6 +117,7 @@ class Google_Oauth_Connector {
      * TODO:
      * Store token-data in DB instead of serializing in session.
      * Rebuild object with the token-data stored.
+     * @param string $service
      * @param Zend_Oauth_Token_Access $token
      * @return void
      */
@@ -126,6 +133,10 @@ class Google_Oauth_Connector {
         $this->db->pquery($query, $params);
     }
 
+    /**
+     * @param string $service
+     * @return Zend_Oauth_Token_Access storeAccessToken() で保存したもの
+     */
     protected function retreiveAccessToken($service) {
         if(!$this->userId)
             $this->userId = Users_Record_Model::getCurrentUserModel()->getId();
@@ -134,12 +145,16 @@ class Google_Oauth_Connector {
         $params = array($this->userId, $service);
 
         $result = $this->db->pquery($query, $params);
+        // hasStoredToken($service, true) で access_token があることを確かめてから呼ぶ
+        /** @var array{access_token: string} $data */
         $data = $this->db->fetch_array($result);
+        /** @var Zend_Oauth_Token_Access $token */
         $token = unserialize(base64_decode($data['access_token']));
         return $token;
     }
 
     /**
+     * @param string $service
      * @param Zend_Oauth_Token_Request $token
      * @return void
      */
@@ -153,6 +168,10 @@ class Google_Oauth_Connector {
 
     }
 
+    /**
+     * @param string $service
+     * @return Zend_Oauth_Token_Request storeRequestToken() で保存したもの
+     */
     protected function retrieveRequestToken($service) {
         $user = Users_Record_Model::getCurrentUserModel();
 
@@ -160,15 +179,22 @@ class Google_Oauth_Connector {
         $params = array($user->getId(), $service);
 
         $result = $this->db->pquery($query, $params);
+        // 認可画面へ転送する前に storeRequestToken() で保存した行
+        /** @var array{request_token: string} $data */
         $data = $this->db->fetch_array($result);
+        /** @var Zend_Oauth_Token_Request $token */
         $token = unserialize(base64_decode($data['request_token']));
         return $token;
     }
 
+    /**
+     * @param string $service
+     * @return Zend_Oauth_Client 認可済みの HTTP クライアント
+     */
     function getHttpClient($service) {
 
         $token = NULL;
-        if (!$this->hasStoredToken($service, true, false, $this->userId)) {
+        if (!$this->hasStoredToken($service, true, false)) {
             $consumer = new Zend_Oauth_Consumer($this->_oauthOptions);
 
             if (isset($_GET['oauth_token'])) {

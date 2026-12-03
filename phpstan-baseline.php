@@ -18278,482 +18278,38 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Faq/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_string\\(\\) with non\\-empty\\-array will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_string\\(\\) with non\\-empty\\-array\\<string, string\\> will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google\\:\\:addMapWidget\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google\\:\\:addMapWidget\\(\\) has parameter \\$moduleNames with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google\\:\\:addWidgetforSync\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google\\:\\:removeMapWidget\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google\\:\\:removeMapWidget\\(\\) has parameter \\$moduleNames with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google\\:\\:removeWidgetforSync\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$widgetName$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return has invalid value \\(\\)\\: Unexpected token "\\\\n     ", expected type at offset 152 on line 6$#',
-	'identifier' => 'phpDoc.parseError',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return has invalid value \\(\\)\\: Unexpected token "\\\\n     ", expected type at offset 158 on line 6$#',
-	'identifier' => 'phpDoc.parseError',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return has invalid value \\(\\)\\: Unexpected token "\\\\n     ", expected type at offset 167 on line 6$#',
-	'identifier' => 'phpDoc.parseError',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return has invalid value \\(\\)\\: Unexpected token "\\\\n     ", expected type at offset 174 on line 6$#',
-	'identifier' => 'phpDoc.parseError',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google\\:\\:\\$LBL_GOOGLE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/Google.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Import_Action\\:\\:import\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/actions/Import.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Import_Action\\:\\:importContacts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/actions/Import.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Import_Action\\:\\:process\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/actions/Import.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Import_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/actions/Import.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$records might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/actions/Import.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_MapAjax_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/actions/MapAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$result might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/actions/MapAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_SaveSettings_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/actions/SaveSettings.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_SaveSyncSettings_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/actions/SaveSyncSettings.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getAccessToken\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getAccessType\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getApprovalPrompt\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getClientId\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getClientSecret\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getId\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getPrimary\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getRedirectUri\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getScope\\(\\) on Google_Oauth2_Connector\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getSummary\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^File ends with a trailing whitespace\\. This may cause problems when running the code in the web browser\\. Remove the closing \\?\\> mark or remove the whitespace\\.$#',
-	'identifier' => 'whitespace.fileEnd',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:emailLookUp\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:emailLookUp\\(\\) has parameter \\$emailIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:getCalendar\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:getCalendar\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:getGoogleEventCalendarMap\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:getGoogleEventCalendarMap\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:pull\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:pull\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:pullCalendars\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:push\\(\\) has parameter \\$records with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:push\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:putGoogleEventCalendarMap\\(\\) has parameter \\$calendar_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:putGoogleEventCalendarMap\\(\\) has parameter \\$event_ids with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:putGoogleEventCalendarMap\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:transformToSourceRecord\\(\\) has parameter \\$targetRecords with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:transformToSourceRecord\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:transformToSourceRecord\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:transformToTargetRecord\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:transformToTargetRecord\\(\\) has parameter \\$vtEvents with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Connector\\:\\:transformToTargetRecord\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$accessToken of method Google_Client\\:\\:setAccessToken\\(\\) expects string, bool\\|string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$modifiedTime of static method Google_Utils_Helper\\:\\:updateSyncTime\\(\\) expects string, false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$scopes of method Google_Client\\:\\:setScopes\\(\\) expects array, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Connector\\:\\:\\$apiConnection has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$user of method Google_Calendar_Connector\\:\\:getGoogleEventCalendarMap\\(\\) expects Users_Record_Model, Users_Record_Model\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Connector\\:\\:\\$calendars has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#3 \\$user of method Google_Calendar_Connector\\:\\:putGoogleEventCalendarMap\\(\\) expects Users_Record_Model, Users_Record_Model\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Connector\\:\\:\\$client has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Connector\\:\\:\\$createdRecords has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Connector\\:\\:\\$eventCalendarFieldMappingTableName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Connector\\:\\:\\$maxResults has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Connector\\:\\:\\$service has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Connector\\:\\:\\$totalRecords has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Static call to instance method Google_Contacts_Model\\:\\:vtigerFormat\\(\\)\\.$#',
-	'identifier' => 'method.staticCall',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$feed might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Config_Connector\\:\\:\\$clientId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Config.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Config_Connector\\:\\:\\$clientSecret has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Config.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'\\$t\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'city\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'country\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'entry\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'feed\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'formattedAddress\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'pobox\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'postcode\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'region\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'street\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'title\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
 ];
@@ -18761,24 +18317,6 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$entry on SimpleXMLElement\\|false\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot assign offset \'alt\' to string\\.$#',
-	'identifier' => 'offsetAssign.dimType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method addChild\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 14,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method asXML\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
 ];
 $ignoreErrors[] = [
@@ -18794,193 +18332,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:addUpdateContactEntry\\(\\) has parameter \\$contactsGroupMap with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:batchPush\\(\\) has parameter \\$records with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:batchPush\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:fetchContactsFeed\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:fireRequest\\(\\) has parameter \\$headers with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:fireRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:getContactListFeed\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:getContacts\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:getContacts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:getFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:getGoogleFieldValue\\(\\) has parameter \\$googleFieldDetails with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:getGoogleFieldValue\\(\\) has parameter \\$googleRecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:getMappedValue\\(\\) has parameter \\$mapping with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:getMappedValue\\(\\) has parameter \\$valueSet with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:googleContactsGroupMap\\(\\) has parameter \\$records with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:googleContactsGroupMap\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:pull\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:pull\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:pullGroups\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:push\\(\\) has parameter \\$records with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:push\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:pushChunk\\(\\) has parameter \\$records with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:pushChunk\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:transformToSourceRecord\\(\\) has parameter \\$targetRecords with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:transformToSourceRecord\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:transformToSourceRecord\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:transformToTargetRecord\\(\\) has parameter \\$vtContacts with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Connector\\:\\:transformToTargetRecord\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always false\\.$#',
-	'identifier' => 'booleanNot.alwaysFalse',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$data of function simplexml_load_string expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$json of function json_decode expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$data of function simplexml_load_string expects string, string\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$query of method Google_Contacts_Connector\\:\\:getContactListFeed\\(\\) expects string, array\\<string, mixed\\> given\\.$#',
+	'message' => '#^Parameter \\#1 \\$json of function json_decode expects string, string\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
@@ -18992,496 +18350,64 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$modifiedTime of static method Google_Utils_Helper\\:\\:updateSyncTime\\(\\) expects string, false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of method Google_Contacts_Connector\\:\\:batchPush\\(\\) expects Users_Record_Model, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$params of method Google_Contacts_Connector\\:\\:fireRequest\\(\\) expects array, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Connector\\:\\:\\$NS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Connector\\:\\:\\$apiConnection has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Connector\\:\\:\\$apiVersion has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Connector\\:\\:\\$createdRecords has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Connector\\:\\:\\$fieldMapping has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Connector\\:\\:\\$fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Connector\\:\\:\\$groups has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Connector\\:\\:\\$maxBatchSize has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Connector\\:\\:\\$maxResults has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Connector\\:\\:\\$selectedGroup has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Connector\\:\\:\\$totalRecords has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Static call to instance method Google_Contacts_Model\\:\\:vtigerFormat\\(\\)\\.$#',
-	'identifier' => 'method.staticCall',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$addedRecords might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$contactsGroupMap might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$deletedRecords might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$response might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$updatedRecords might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:__construct\\(\\) has parameter \\$callbackUrl with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:getHttpClient\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:getHttpClient\\(\\) has parameter \\$service with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:hasStoredToken\\(\\) has parameter \\$service with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:hasStoredToken\\(\\) invoked with 4 parameters, 1\\-3 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:retreiveAccessToken\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:retreiveAccessToken\\(\\) has parameter \\$service with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:retrieveRequestToken\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:retrieveRequestToken\\(\\) has parameter \\$service with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:storeAccessToken\\(\\) has parameter \\$service with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth_Connector\\:\\:storeRequestToken\\(\\) has parameter \\$service with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth_Connector\\:\\:\\$_oauthOptions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth_Connector\\:\\:\\$_scopes has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth_Connector\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth_Connector\\:\\:\\$userId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'created\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'error\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'host\' on array\\{scheme\\?\\: string, host\\?\\: string, port\\?\\: int\\<0, 65535\\>, user\\?\\: string, pass\\?\\: string, path\\?\\: string, query\\?\\: string, fragment\\?\\: string\\}\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'refresh_token\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:authorize\\(\\) should return \\$this\\(Google_Oauth2_Connector\\)\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
+	'message' => '#^Cannot call method fetch_array\\(\\) on PearDatabase\\|null\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:exchangeCodeForToken\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot call method pquery\\(\\) on PearDatabase\\|null\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:exchangeCodeForToken\\(\\) has parameter \\$code with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:fireRequest\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:fireRequest\\(\\) has parameter \\$headers with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:fireRequest\\(\\) has parameter \\$method with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:fireRequest\\(\\) has parameter \\$params with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:getAccessType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:getApprovalPrompt\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:getClientId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:getClientSecret\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:getRedirectUri\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:getScope\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:getState\\(\\) has parameter \\$source with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:retreiveToken\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Oauth2_Connector\\:\\:updateAccessToken\\(\\) has parameter \\$refreshtoken with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$token of method Google_Oauth2_Connector\\:\\:setToken\\(\\) expects string, array\\<string, mixed\\> given\\.$#',
+	'message' => '#^Parameter \\#1 \\$code of method Google_Oauth2_Connector\\:\\:exchangeCodeForToken\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$access_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$approval_prompt has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$client_id has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$client_secret has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$redirect_uri has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$response_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$scope has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$scopes has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$service_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$service_provider has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$source_module has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$state has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$table_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$token has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Oauth2_Connector\\:\\:\\$user_id has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$response might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$syncStateModel of method WSAPP_VtigerConnector\\:\\:pull\\(\\) expects WSAPP_SyncStateModel, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$json of function json_decode expects string, string\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Vtiger.php',
+	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Controller\\:\\:getTargetConnector\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$token of method Google_Oauth2_Connector\\:\\:setToken\\(\\) expects array\\{access_token\\: array\\{access_token\\: string, token_type\\: string, expires_in\\: int, created\\: int, scope\\?\\: string, id_token\\?\\: string\\}\\|null, refresh_token\\: string\\}, array\\{access_token\\: non\\-empty\\-array\\<string, mixed\\>, refresh_token\\: non\\-empty\\-string\\} given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$token of method Google_Oauth2_Connector\\:\\:storeToken\\(\\) expects string, string\\|false\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/controllers/Calendar.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Controller\\:\\:\\$sourceConnector has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/controllers/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Controller\\:\\:\\$targetConnector has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/controllers/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Controller\\:\\:getTargetConnector\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/controllers/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Controller\\:\\:\\$sourceConnector has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/controllers/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Controller\\:\\:\\$targetConnector has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/controllers/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_SyncServer_Controller\\:\\:getDestinationHandleDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/controllers/SyncServer.php',
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to private property \\$assignToChangedRecords of parent class vtigerCRMHandler\\.$#',
@@ -19496,43 +18422,31 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Vtiger_Handler\\:\\:put\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_delete expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Vtiger_Handler\\:\\:put\\(\\) has parameter \\$recordDetails with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromId expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Vtiger_Handler\\:\\:put\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Vtiger_Handler\\:\\:translateTheReferenceFieldIdsToName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
+	'message' => '#^Parameter \\#2 \\$user of function vtws_revise expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_Vtiger_Handler\\:\\:translateTheReferenceFieldIdsToName\\(\\) has parameter \\$records with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Vtiger_Handler\\:\\:translateTheReferenceFieldIdsToName\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, Users\\|Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
@@ -19550,249 +18464,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'parameter_field\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'parameter_name\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/helpers/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$key of method Vtiger_Base_Model\\:\\:get\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$module \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Map.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'google_custom_label\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'google_field\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'google_field_type\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'lastsynctime\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'module\' on object\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'sourcemodule\' on object\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'synctime\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'vtiger_field\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$modifiedTime \\(false\\) of method Google_Utils_Helper\\:\\:updateSyncTime\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$user \\(false\\) of method Google_Utils_Helper\\:\\:checkSyncEnabled\\(\\) is incompatible with type Users_Record_Model\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getCallbackUrl\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getFieldMappingForUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getFieldMappingForUser\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getLastSyncTime\\(\\) should return string but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getLastSyncTime\\(\\) should return string but returns string\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getSelectedCalendarForUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getSelectedCalendarForUser\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getSelectedContactGroupForUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getSelectedContactGroupForUser\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getSyncDirectionForUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getSyncDirectionForUser\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getSyncTime\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getSyncTime\\(\\) should return string but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:getSyncTime\\(\\) should return string but returns string\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:hasSettingsForUser\\(\\) has parameter \\$source_module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:saveFieldMappings\\(\\) has parameter \\$fieldMappings with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:toGoogleXml\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:toGoogleXml\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Utils_Helper\\:\\:updateSyncTime\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always false\\.$#',
-	'identifier' => 'booleanNot.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'class\' might not exist on array\\{function\\: string, line\\?\\: int, file\\?\\: string, class\\?\\: class\\-string, type\\?\\: \'\\-\\>\'\\|\'\\:\\:\', args\\?\\: list\\<mixed\\>, object\\?\\: object\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'file\' might not exist on array\\{function\\: string, line\\?\\: int, file\\?\\: string, class\\?\\: class\\-string, type\\?\\: \'\\-\\>\'\\|\'\\:\\:\', args\\?\\: list\\<mixed\\>, object\\?\\: object\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'line\' might not exist on array\\{function\\: string, line\\?\\: int, file\\?\\: string, class\\?\\: class\\-string, type\\?\\: \'\\-\\>\'\\|\'\\:\\:\', args\\?\\: list\\<mixed\\>, object\\?\\: object\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
@@ -19808,334 +18482,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$error might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Google_Calendar_Model\\:\\:\\$startdate\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getEmail\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Model\\:\\:getAttendees\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Model\\:\\:getEndDate\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Model\\:\\:getEndTimeUTC\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Model\\:\\:getInstanceFromValues\\(\\) has parameter \\$recordValues with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Model\\:\\:getInstanceFromValues\\(\\) should return Google_Contacts_Model but returns Google_Calendar_Model\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Model\\:\\:getStartDate\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Model\\:\\:getStartTimeUTC\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Model\\:\\:getVisibility\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Calendar_Model\\:\\:getVisibility\\(\\) should return null but returns string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Model\\:\\:\\$endDate has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Model\\:\\:\\$endUTC has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Model\\:\\:\\$startDate has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Calendar_Model\\:\\:\\$startUTC has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'\\$t\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'address\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'gd\\$city\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'gd\\$country\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'gd\\$formattedAddress\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'gd\\$pobox\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'gd\\$postcode\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'gd\\$region\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'gd\\$street\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'href\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'key\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'label\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'rel\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'value\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Model\\:\\:getAccountName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Model\\:\\:getAddresses\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Model\\:\\:getBirthday\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Model\\:\\:getDescription\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Model\\:\\:getEmails\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Model\\:\\:getInstanceFromValues\\(\\) has parameter \\$recordValues with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Model\\:\\:getNamePrefix\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Model\\:\\:getPhones\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Model\\:\\:getTitle\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Model\\:\\:getUrlFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Contacts_Model\\:\\:getUserDefineFieldsValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$url of function parse_url expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_Contacts_Model\\:\\:\\$id has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'synctrackerid\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Module_Model\\:\\:getUtilityActionsNames\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Authenticate_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/Authenticate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'email\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Index_View\\:\\:getUserEmail\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Index_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$calendars might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$contactGroups might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileInfo might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Google_Oauth2_Connector\\:\\:getHttpClient\\(\\)\\.$#',
@@ -20144,50 +18494,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getMode\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_List_View\\:\\:Calendar\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_List_View\\:\\:Contacts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_List_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_List_View\\:\\:getSyncRecordsCount\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_List_View\\:\\:renderSyncUI\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
+	'message' => '#^Offset 0 might not exist on string\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Google/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Google_List_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method Users\\:\\:retrieve_entity_info\\(\\) expects int\\|string, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string\\|true given\\.$#',
-	'identifier' => 'argument.type',
+	'message' => '#^Offset 1 might not exist on string\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Google/views/List.php',
 ];
@@ -20198,76 +18512,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Google_List_View\\:\\:\\$noRecords has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Static call to instance method Google_Module_Model\\:\\:deleteSync\\(\\)\\.$#',
-	'identifier' => 'method.staticCall',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$pullRecord might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$pushRecord might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$records might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Map_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Setting_View\\:\\:intializeContactsSyncSettingParameters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\(mixed\\) of echo cannot be converted to string\\.$#',
+	'identifier' => 'echo.nonString',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/views/Setting.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Setting_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/Setting.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$calendars might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/Setting.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$groups might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/Setting.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Google_Sync_View\\:\\:sync\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/Sync.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type int\\|list\\<string\\> supplied for foreach, only iterables are supported\\.$#',
@@ -47349,124 +45597,34 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:__construct\\(\\) has parameter \\$appkey with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$date_format\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'values\' might not exist on array\\{mode\\: \'create\', clientid\\: int\\|string, values\\?\\: array\\{serverid\\: mixed, modifiedtime\\: mixed, _modifiedtime\\: mixed\\}\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:convertMapRecordsToSyncFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Offset \'values\' might not exist on array\\{mode\\: \'update\', clientid\\: int\\|string, values\\?\\: array\\{serverid\\: mixed, modifiedtime\\: mixed, _modifiedtime\\: mixed\\}\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:convertMapRecordsToSyncFormat\\(\\) has parameter \\$elements with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$user of method DateTimeField\\:\\:getDisplayDateTimeValue\\(\\) expects Users\\|null, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:convertRecordToNativeFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:convertRecordToNativeFormat\\(\\) has parameter \\$record with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:convertRecordToSyncFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:convertRecordToSyncFormat\\(\\) has parameter \\$record with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:convertReminderTimeToSecond\\(\\) has parameter \\$records with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:get\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:map\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:map\\(\\) has parameter \\$olMapElement with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:map\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:nativeToSyncFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:nativeToSyncFormat\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:put\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:put\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:put\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:syncToNativeFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookHandler\\:\\:syncToNativeFormat\\(\\) has parameter \\$recordList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to private property \\$assignToChangedRecords of parent class vtigerCRMHandler\\.$#',
@@ -47475,111 +45633,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'module\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\|string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookVtigerCRMHandler\\:\\:put\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookVtigerCRMHandler\\:\\:put\\(\\) has parameter \\$recordDetails with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookVtigerCRMHandler\\:\\:put\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookVtigerCRMHandler\\:\\:relateEventandContacts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookVtigerCRMHandler\\:\\:relateEventandContacts\\(\\) has parameter \\$Event with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookVtigerCRMHandler\\:\\:translateReferenceFieldNamesToIds\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookVtigerCRMHandler\\:\\:translateReferenceFieldNamesToIds\\(\\) has parameter \\$entityRecords with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookVtigerCRMHandler\\:\\:translateReferenceFieldNamesToIds\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookVtigerCRMHandler\\:\\:translateTheReferenceFieldIdsToName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookVtigerCRMHandler\\:\\:translateTheReferenceFieldIdsToName\\(\\) has parameter \\$records with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookVtigerCRMHandler\\:\\:translateTheReferenceFieldIdsToName\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset string might not exist on array\\<string, mixed\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array \\(list\\<string\\>\\) of array_values is already a list, call has no effect\\.$#',
-	'identifier' => 'arrayValues.list',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_keys expects array, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$element of function vtws_revise expects array\\{id\\: string, \\.\\.\\.\\<string, mixed\\>\\}, array\\<string, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
@@ -47589,33 +45645,39 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$userid of method GetUserGroups\\:\\:getAllUserGroups\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_delete expects Users, Users\\|Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$element of function vtws_create expects array\\<string, mixed\\>, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromId expects Users, Users\\|Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users\\|Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 3,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between mixed and null will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
-	'count' => 1,
+	'message' => '#^Parameter \\#2 \\$user of function vtws_revise expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
@@ -47625,105 +45687,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method SyncHandler\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncHandler\\:\\:get\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncHandler\\:\\:map\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncHandler\\:\\:map\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncHandler\\:\\:map\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncHandler\\:\\:nativeToSyncFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncHandler\\:\\:nativeToSyncFormat\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncHandler\\:\\:put\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncHandler\\:\\:put\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncHandler\\:\\:put\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncHandler\\:\\:syncToNativeFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncHandler\\:\\:syncToNativeFormat\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncHandler\\:\\:\\$key has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncHandler\\:\\:\\$syncModule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncHandler\\:\\:\\$syncServer has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncHandler\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/SyncHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 4,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
@@ -47733,193 +45699,31 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'module\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Offset \'id\' might not exist on array\\{module\\: string, \\.\\.\\.\\<string, mixed\\>\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'source\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Offset \'modifiedtime\' might not exist on array\\{module\\: string, \\.\\.\\.\\<string, mixed\\>\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getPicklistDetails\\(\\) invoked with 1 parameter, 0 required\\.$#',
-	'identifier' => 'arguments.count',
+	'message' => '#^Parameter \\#1 \\$element of function vtws_revise expects array\\{id\\: string, \\.\\.\\.\\<string, mixed\\>\\}, array\\<string, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:__construct\\(\\) has parameter \\$appkey with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:fillNonExistingMandatoryPicklistValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:fillNonExistingMandatoryPicklistValues\\(\\) has parameter \\$recordList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:get\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:getAssignToChangedRecords\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:map\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:map\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:map\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:nativeToSyncFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:nativeToSyncFormat\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:put\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:put\\(\\) has parameter \\$recordDetails with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:put\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:setClientSyncType\\(\\) has parameter \\$syncType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:syncToNativeFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:syncToNativeFormat\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:translateReferenceFieldNamesToIds\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:translateReferenceFieldNamesToIds\\(\\) has parameter \\$entityRecords with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:translateReferenceFieldNamesToIds\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:translateTheReferenceFieldIdsToName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:translateTheReferenceFieldIdsToName\\(\\) has parameter \\$records with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:translateTheReferenceFieldIdsToName\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:triggerSyncActionForDuplicate\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:triggerSyncActionForDuplicate\\(\\) has parameter \\$duplicateRecordIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vtigerCRMHandler\\:\\:triggerSyncActionForDuplicate\\(\\) has parameter \\$recordData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array \\(list\\<mixed\\>\\) of array_values is already a list, call has no effect\\.$#',
-	'identifier' => 'arrayValues.list',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$modifiedTime of function vtws_sync expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
@@ -47931,44 +45735,50 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function trim expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_delete expects Users, Users\\|Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromId expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property vtigerCRMHandler\\:\\:\\$assignToChangedRecords has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_retrieve expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property vtigerCRMHandler\\:\\:\\$clientSyncType has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_revise expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$webserviceField$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#4 \\$user of function vtws_sync expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
@@ -47979,700 +45789,28 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getAssignToChangedRecords\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
+	'message' => '#^Offset \'values\' might not exist on array\\{id\\: string\\|null, crmid\\?\\: string, mode\\: string, module\\: string, values\\?\\: array\\<string, mixed\\>\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/WSAPP/OutlookSyncServer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:put\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
+	'message' => '#^Offset int\\|string might not exist on array\\<non\\-falsy\\-string, mixed\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 5,
 	'path' => __DIR__ . '/modules/WSAPP/OutlookSyncServer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setClientSyncType\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/OutlookSyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Comparison operation "\\>" between list and 0 results in an error\\.$#',
-	'identifier' => 'greater.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/OutlookSyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookSyncServer\\:\\:put\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/OutlookSyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookSyncServer\\:\\:put\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/OutlookSyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookSyncServer\\:\\:put\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/OutlookSyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OutlookSyncServer\\:\\:put\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/OutlookSyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, bool given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/OutlookSyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OutlookSyncServer\\:\\:\\$create has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/OutlookSyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OutlookSyncServer\\:\\:\\$delete has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/OutlookSyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OutlookSyncServer\\:\\:\\$destHandler has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/OutlookSyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OutlookSyncServer\\:\\:\\$update has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/OutlookSyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:get\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getAssignToChangedRecords\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:put\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setClientSyncType\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with non\\-falsy\\-string will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Comparison operation "\\>" between list and 0 results in an error\\.$#',
-	'identifier' => 'greater.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:appid_with_key\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:appid_with_key\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:checkIdExistInQueue\\(\\) has parameter \\$syncServerId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:convertToQueueRecordFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:convertToQueueRecordFormat\\(\\) has parameter \\$flag with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:convertToQueueRecordFormat\\(\\) has parameter \\$record with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:deleteQueueRecords\\(\\) has parameter \\$syncServerIdList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:deregister\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:deregister\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:deregister\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:get\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:get\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:getDestinationHandleDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:getQueueDeleteRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:getQueueDeleteRecord\\(\\) has parameter \\$appId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:getSyncServerId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:getSyncServerId\\(\\) has parameter \\$clientAppId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:getSyncServerId\\(\\) has parameter \\$clientId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:getSyncServerId\\(\\) has parameter \\$serverId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_create\\(\\) has parameter \\$appid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_create\\(\\) has parameter \\$clientModifiedTime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_create\\(\\) has parameter \\$clientid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_create\\(\\) has parameter \\$serverAppId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_create\\(\\) has parameter \\$serverModifiedTime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_create\\(\\) has parameter \\$serverid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_delete\\(\\) has parameter \\$serverAppId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_get_clientId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_get_clientId\\(\\) has parameter \\$appId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_get_clientId\\(\\) has parameter \\$serverid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_get_clientmap\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_get_clientmap\\(\\) has parameter \\$appid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_get_clientmap\\(\\) has parameter \\$serverids with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_get_clientservermap\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_get_clientservermap\\(\\) has parameter \\$appid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_get_clientservermap\\(\\) has parameter \\$clientids with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_get_serverId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_get_serverId\\(\\) has parameter \\$appId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_get_serverId\\(\\) has parameter \\$clientid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Offset \'values\' might not exist on array\\{id\\: string\\|null, mode\\: string, module\\: string, values\\?\\: array\\<string, mixed\\>\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_put\\(\\) has parameter \\$appid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Variable \\$element in empty\\(\\) always exists and is not falsy\\.$#',
+	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_put\\(\\) has parameter \\$clientModifiedTime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_put\\(\\) has parameter \\$clientid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_put\\(\\) has parameter \\$mode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_put\\(\\) has parameter \\$serverAppId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_put\\(\\) has parameter \\$serverModifiedTime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_put\\(\\) has parameter \\$serverid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_storeRecordsInQueue\\(\\) has parameter \\$appid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_storeRecordsInQueue\\(\\) has parameter \\$flag with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_storeRecordsInQueue\\(\\) has parameter \\$recordDetails with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_storeRecordsInQueue\\(\\) has parameter \\$syncServerId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_update\\(\\) has parameter \\$clientModifiedTime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_update\\(\\) has parameter \\$serverAppId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_update\\(\\) has parameter \\$serverModifiedTime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_updateMapDetails\\(\\) has parameter \\$appid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_updateMapDetails\\(\\) has parameter \\$clientModifiedTime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_updateMapDetails\\(\\) has parameter \\$clientid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_updateMapDetails\\(\\) has parameter \\$serverModifiedTime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:idmap_updateMapDetails\\(\\) invoked with 5 parameters, 4 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:map\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:map\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:map\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:markRecordAsDeleteForAllCleints\\(\\) has parameter \\$recordValues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:put\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:put\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:put\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:put\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:register\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$modifiedTime$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, bool given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncServer\\:\\:\\$appkey has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncServer\\:\\:\\$appkey is unused\\.$#',
-	'identifier' => 'property.unused',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncServer\\:\\:\\$create has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncServer\\:\\:\\$delete has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncServer\\:\\:\\$destHandler has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncServer\\:\\:\\$save has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncServer\\:\\:\\$syncModule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncServer\\:\\:\\$syncModule is unused\\.$#',
-	'identifier' => 'property.unused',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncServer\\:\\:\\$syncTypes has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SyncServer\\:\\:\\$update has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_DeleteHandler\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_checkIfRecordsAssignToUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_checkIfRecordsAssignToUser\\(\\) has parameter \\$userIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_convertDateTimeToTimeZone\\(\\) has parameter \\$dateTime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_convertDateTimeToTimeZone\\(\\) has parameter \\$toTimeZone with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_getAppKey\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_getAppSyncType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_getAppSyncType\\(\\) has parameter \\$appKey with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_getApplicationName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_getApplicationName\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_getHandler\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_getHandler\\(\\) has parameter \\$appType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_getRecordEntityNameIds\\(\\) has parameter \\$entityNames with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_getRecordEntityNameIds\\(\\) has parameter \\$modules with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_getRecordEntityNameIds\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_getRecordEntityNameIds\\(\\) never returns null so it can be removed from the return type\\.$#',
-	'identifier' => 'return.unusedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_getRecordEntityNameIds\\(\\) should return array\\<string, string\\>\\|null but empty return statement found\\.$#',
-	'identifier' => 'return.empty',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
@@ -48681,10 +45819,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\<string, string\\>\\|string supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPP.php',
+	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Path in require_once\\(\\) "include/Ajax/CommonAjax\\.php" is not a file or it does not exist\\.$#',
@@ -48693,183 +45831,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/WSAPPAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'Extension\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'ExtensionModule\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'app\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'app_record\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'create\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'delete\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'skipped\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'source\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'synctime\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'update\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'user\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'vt_record\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'vtiger\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 2 on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getData\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getMode\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getPageLimit\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getStartIndex\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$module \\(false\\) of method WSAPP_Logs\\:\\:getTotalSyncCount\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$pagingModel$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$module might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$recordName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$source might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPPAssignToTracker\\:\\:isAssignToChanged\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WorkFlowHandlers/WSAPPAssignToTracker.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$id of function vtws_getCalendarEntityType expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WorkFlowHandlers/WSAPPAssignToTracker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, bool\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/WSAPP/WorkFlowHandlers/WSAPPAssignToTracker.php',
 ];
 $ignoreErrors[] = [
@@ -48885,220 +45849,22 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/WorkFlowHandlers/WSAPPAssignToTracker.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$recordId of method WSAPPAssignToTracker\\:\\:isAssignToChanged\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$recordId of method VTEntityDelta\\:\\:hasChanged\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/WorkFlowHandlers/WSAPPAssignToTracker.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function wsapp_deregister\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/DeRegister.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_deregister\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/DeRegister.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_deregister\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/DeRegister.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_deregister\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/DeRegister.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:get\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$module of method SyncHandler\\:\\:get\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/api/ws/Get.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function wsapp_get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Get.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_get\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Get.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_get\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Get.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:map\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_map\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_map\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_map\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_map\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:put\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Put.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_put\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Put.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_put\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Put.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_put\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Put.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_put\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Put.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_register\\(\\) has parameter \\$syncType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Register.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function wsapp_register\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Register.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SyncServer\\:\\:register\\(\\) invoked with 3 parameters, 2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/api/ws/Register.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseConnector\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/BaseConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseConnector\\:\\:getSynchronizeController\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/BaseConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseConnector\\:\\:postEvent\\(\\) has parameter \\$syncStateModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/BaseConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseConnector\\:\\:postEvent\\(\\) has parameter \\$synchronizedRecords with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/BaseConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseConnector\\:\\:postEvent\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/BaseConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseConnector\\:\\:preEvent\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/BaseConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseConnector\\:\\:setSynchronizeController\\(\\) has parameter \\$syncController with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/BaseConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_BaseConnector\\:\\:\\$syncController has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/BaseConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setId\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/TargetConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setModifiedTime\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/TargetConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setOtherAppId\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/TargetConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setOtherAppModifiedTIme\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/TargetConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_TargetConnector\\:\\:transformToSourceRecord\\(\\) has parameter \\$targetRecords with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/TargetConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_TargetConnector\\:\\:transformToTargetRecord\\(\\) has parameter \\$sourceRecords with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/TargetConnector.php',
+	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'_id\' on mixed\\.$#',
@@ -49107,135 +45873,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getSyncTrackerId\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Cannot access offset \'_serverid\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:convertToPushSyncTrackerFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$data of method WSAPP_VtigerConnector\\:\\:getRecordModelFromData\\(\\) expects array\\<string, mixed\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:convertToPushSyncTrackerFormat\\(\\) has parameter \\$recordList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:fillMandatoryEmptyFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:fillMandatoryEmptyFields\\(\\) has parameter \\$recordLists with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:fillMandatoryEmptyFields\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:getDbInstance\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:getRecordModelFromData\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:getRecordModelFromData\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:getUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:map\\(\\) has parameter \\$syncStateModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:map\\(\\) has parameter \\$synchronizedRecords with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:moreRecordsExits\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:postEvent\\(\\) has parameter \\$syncStateModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:postEvent\\(\\) has parameter \\$synchronizedRecords with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerConnector\\:\\:postEvent\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_VtigerConnector\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_VtigerConnector\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_VtigerConnector\\:\\:\\$nextSyncSate has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_VtigerConnector\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Return type \\(void\\) of method WSAPP_VtigerConnector\\:\\:postEvent\\(\\) should be compatible with return type \\(bool\\) of method WSAPP_BaseConnector\\:\\:postEvent\\(\\)$#',
-	'identifier' => 'method.childReturnType',
-	'count' => 1,
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
 ];
 $ignoreErrors[] = [
@@ -49245,448 +45897,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Class Users_Record_Model referenced with incorrect case\\: Users_Record_model\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:getSourceRecordModel\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:getSourceType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:getSyncStateModel\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:getSyncStateModel\\(\\) has parameter \\$connector with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:getSyncType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:getTargetConnector\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:getTargetRecordModel\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:synchronize\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:synchronize\\(\\) has parameter \\$pull with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:synchronize\\(\\) has parameter \\$push with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:synchronizePull\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:synchronizePush\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:updateSyncStateModel\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SynchronizeController\\:\\:updateSyncStateModel\\(\\) has parameter \\$connector with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_SynchronizeController\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_SynchronizeController\\:\\:\\$sourceConnector has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_SynchronizeController\\:\\:\\$targetConnector has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_SynchronizeController\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^File ends with a trailing whitespace\\. This may cause problems when running the code in the web browser\\. Remove the closing \\?\\> mark or remove the whitespace\\.$#',
-	'identifier' => 'whitespace.fileEnd',
-	'count' => 1,
+	'message' => '#^Cannot access offset \'_syncidentificationkey\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:__construct\\(\\) has parameter \\$appkey with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:convertSkippedRecordsToNativeFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:convertSkippedRecordsToNativeFormat\\(\\) has parameter \\$skippedRecords with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:convertedDeletedRecordToNativeFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:convertedDeletedRecordToNativeFormat\\(\\) has parameter \\$deletedRecords with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:get\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:map\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:map\\(\\) has parameter \\$olMapElement with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:map\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:nativeToSyncFormat\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:put\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:put\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:put\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:storeClientIdAndSynkeyMapping\\(\\) has parameter \\$records with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:syncToNativeFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_VtigerSyncEventHandler\\:\\:syncToNativeFormat\\(\\) has parameter \\$recordList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_VtigerSyncEventHandler\\:\\:\\$putOperationClientIdAndSyncKeyMapping has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseModel\\:\\:__construct\\(\\) has parameter \\$values with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/BaseModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseModel\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/BaseModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseModel\\:\\:get\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/BaseModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseModel\\:\\:getData\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/BaseModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseModel\\:\\:has\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/BaseModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseModel\\:\\:set\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/BaseModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_BaseModel\\:\\:setData\\(\\) has parameter \\$values with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/BaseModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_BaseModel\\:\\:\\$data has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/BaseModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_PullResultModel\\:\\:getNextSyncState\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/PullResultModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_PullResultModel\\:\\:getPrevSyncState\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/PullResultModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_PullResultModel\\:\\:getPulledRecords\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/PullResultModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_PullResultModel\\:\\:setPulledRecords\\(\\) has parameter \\$records with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/PullResultModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncRecordModel\\:\\:getId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncRecordModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncRecordModel\\:\\:getInstanceFromValues\\(\\) has parameter \\$recordValues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncRecordModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncRecordModel\\:\\:getMode\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncRecordModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncRecordModel\\:\\:getModifiedTime\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncRecordModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncRecordModel\\:\\:getSyncIdentificationKey\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncRecordModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncRecordModel\\:\\:getType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncRecordModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncRecordModel\\:\\:setMode\\(\\) has parameter \\$mode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncRecordModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncRecordModel\\:\\:setModifiedTime\\(\\) has parameter \\$modifiedTime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncRecordModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncRecordModel\\:\\:setSyncIdentificationKey\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncRecordModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncRecordModel\\:\\:setType\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncRecordModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_SyncRecordModel\\:\\:\\$mode has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncRecordModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_SyncRecordModel\\:\\:\\$type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncRecordModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncStateModel\\:\\:getInstanceFromQueryResult\\(\\) has parameter \\$rowData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncStateModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncStateModel\\:\\:getInstanceFromSyncResult\\(\\) has parameter \\$syncResult with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncStateModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncStateModel\\:\\:getLastSyncTime\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncStateModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncStateModel\\:\\:getSyncToken\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncStateModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncStateModel\\:\\:getSyncTrackerId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncStateModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncStateModel\\:\\:getType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncStateModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncStateModel\\:\\:setLastSyncTime\\(\\) has parameter \\$lastSyncTime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncStateModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncStateModel\\:\\:setMoreRecords\\(\\) has parameter \\$more with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncStateModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncStateModel\\:\\:setSyncToken\\(\\) has parameter \\$syncToken with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncStateModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WSAPP_SyncStateModel\\:\\:setType\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncStateModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WSAPP_SyncStateModel\\:\\:\\$type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncStateModel.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',

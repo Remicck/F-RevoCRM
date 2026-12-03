@@ -16,21 +16,33 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
     
     const maxBatchRequestCount = 50;
 
+    /** @var Google_Oauth2_Connector */
     protected $apiConnection;
+    /** @var int|null 次のページがあるときは maxResults + 1 */
     protected $totalRecords;
+    /** @var int */
     protected $maxResults = 100;
+    /** @var int|null */
     protected $createdRecords;
     
+    /** @var Google_Client */
     protected $client;
+    /** @var Google_Service_Calendar */
     protected $service;
 
+    /** @var string */
     protected $eventCalendarFieldMappingTableName = 'vtiger_google_event_calendar_mapping';
+    /** @var list<string|null>|null カレンダーの ID の一覧（主カレンダーは 'primary'） */
     protected $calendars;
 
     /**
-     * @param Google_Oauth2_Connector|null $oauth2Connection
+     * @param Google_Oauth2_Connector|null $oauth2Connection 認可できなかったときは null
      */
     public function __construct($oauth2Connection) {
+        // 認可できなかった（null）ときは、元々下の null へのメソッド呼び出しで Error になっていた。同じ Error の種類で止める。
+        if(!$oauth2Connection instanceof Google_Oauth2_Connector) {
+            throw new Error('Google OAuth2 connection is not available');
+        }
         $this->apiConnection = $oauth2Connection;
         $this->client = new Google_Client();
         $this->client->setClientId($oauth2Connection->getClientId());
@@ -52,6 +64,10 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
         return 'GoogleCalendar';
     }
 
+    /**
+     * @param list<string|null> $emailIds
+     * @return list<string|null> 連絡先のレコード ID
+     */
     public function emailLookUp($emailIds) {
         $db = PearDatabase::getInstance();
         $sql = 'SELECT crmid FROM vtiger_emailslookup WHERE setype = "Contacts" AND value IN (' .  generateQuestionMarks($emailIds) . ')';
@@ -65,8 +81,9 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
     /**
      * Tarsform Google Records to Vtiger Records
-     * @param array $targetRecords 
-     * @return array tranformed Google Records
+     * @param array<Google_Calendar_Model> $targetRecords 
+     * @param Users_Record_Model|false $user
+     * @return list<WSAPP_SyncRecordModel> tranformed Google Records
      */
     public function transformToSourceRecord($targetRecords, $user = false) {
         $entity = array();
@@ -113,8 +130,9 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
     /**
      * Pull the events from google
-     * @param object $SyncState
-     * @return array google Records
+     * @param WSAPP_SyncStateModel $SyncState
+     * @param Users_Record_Model|false $user
+     * @return array<string, Google_Calendar_Model> google Records
      */
     public function pull($SyncState, $user = false) {
         try {
@@ -139,8 +157,9 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
     /**
      * Pull the events from google
-     * @param object $SyncState
-     * @return array google Records
+     * @param WSAPP_SyncStateModel $SyncState
+     * @param Users_Record_Model|false $user
+     * @return array<string, Google_Calendar_Model> google Records
      */
     public function getCalendar($SyncState, $user = false) {
         if($this->apiConnection->isTokenExpired()) {
@@ -167,6 +186,7 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
             $calendarId = 'primary';
         }
 
+        $feed = null;
         try {
             $feed = $this->service->events->listEvents($calendarId,$query);
         } catch (Exception $e) {
@@ -215,10 +235,13 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
     }
 
     /**
+     * @param list<string> $event_ids
+     * @param string|null $calendar_id
+     * @param Users_Record_Model $user
      * @return void
      */
     protected function putGoogleEventCalendarMap($event_ids, $calendar_id, $user) {
-        if(is_array($event_ids) && count($event_ids)) {
+        if(count($event_ids)) {
             $db = PearDatabase::getInstance();
             $user_id = $user->getId();
             $sql = 'INSERT INTO vtiger_google_event_calendar_mapping (event_id, calendar_id, user_id) VALUES ';
@@ -235,6 +258,10 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
         }
     }
 
+    /**
+     * @param Users_Record_Model $user
+     * @return array<string, string|null> 予定の ID => カレンダーの ID
+     */
     protected function getGoogleEventCalendarMap($user) {
         $db = PearDatabase::getInstance();
         $map = array();
@@ -251,8 +278,9 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
     /**
      * Push the vtiger records to google
-     * @param array $records vtiger records to be pushed to google
-     * @return array pushed records
+     * @param list<Google_Calendar_Model> $records vtiger records to be pushed to google（transformToTargetRecord() の結果）
+     * @param Users_Record_Model $user
+     * @return list<Google_Calendar_Model> pushed records
      */
     public function push($records,$user) {
         //TODO : use batch requests        
@@ -271,6 +299,8 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
         $eventCalendarMap = $this->getGoogleEventCalendarMap($user);
         $newEventIds = array();
         foreach ($records as $record) {
+            // transformToTargetRecord() で作った Google の予定
+            /** @var Google_Service_Calendar_Event $entity */
             $entity = $record->get('entity');
             $eventCalendarId = 'primary';
             if($this->apiConnection->isTokenExpired()) {
@@ -309,8 +339,9 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
     /**
      * Tarsform  Vtiger Records to Google Records
-     * @param array $vtEvents 
-     * @return array tranformed vtiger Records
+     * @param list<WSAPP_SyncRecordModel> $vtEvents 
+     * @param Users_Record_Model|false $user
+     * @return list<Google_Calendar_Model> tranformed vtiger Records
      */
     // 親（WSAPP_TargetConnector::transformToTargetRecord）は引数 1 つのため、追加の引数は省略可能にしないと
     // PHP 8 ではシグネチャ不一致の致命的エラーになる。呼び出し元（SynchronizeController）は常に $user を渡す。
@@ -332,10 +363,13 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
                 try {
                     $calendarId = 'primary';
                     $eventCalendarMap = $this->getGoogleEventCalendarMap($user);
-                    if(array_key_exists($vtEvent->get('_id'), $eventCalendarMap)) {
-                        $calendarId = $eventCalendarMap[$vtEvent->get('_id')];
+                    // 同期済みの Google の予定の ID
+                    /** @var string $googleEventId */
+                    $googleEventId = $vtEvent->get('_id');
+                    if(array_key_exists($googleEventId, $eventCalendarMap)) {
+                        $calendarId = $eventCalendarMap[$googleEventId];
                     }
-                    $newEvent = $this->service->events->get($calendarId, $vtEvent->get('_id'));
+                    $newEvent = $this->service->events->get($calendarId, $googleEventId);
                 } catch (Exception $e) {
                     continue;
                 }
@@ -344,11 +378,18 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
             $newEvent->setSummary($vtEvent->get('subject'));
             $newEvent->setLocation($vtEvent->get('location'));
             $newEvent->setDescription($vtEvent->get('description'));
-            $newEvent->setVisibility(strtolower($vtEvent->get('visibility')));
+            // webservice 形式の活動の項目の値（文字列。空の項目は null のこともある）
+            /** @var string|null $visibility */
+            $visibility = $vtEvent->get('visibility');
+            $newEvent->setVisibility(strtolower((string) $visibility));
             
+            /** @var string|null $startDate */
             $startDate = $vtEvent->get('date_start');
+            /** @var string|null $startTime */
             $startTime = $vtEvent->get('time_start');
+            /** @var string|null $endDate */
             $endDate = $vtEvent->get('due_date');
+            /** @var string|null $endTime */
             $endTime = $vtEvent->get('time_end');
             if (empty($endTime)) {
                 $endTime = "00:00";
@@ -397,7 +438,8 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
     }
 
     /**
-     * @param bool $list
+     * @param bool $list true のときは ID だけの一覧を返す
+     * @return ($list is true ? list<string|null> : list<array{id: string|null, summary: string|null, primary: bool|null}>)
      */
     public function pullCalendars($list=false) {
         $calendarList = $this->service->calendarList->listCalendarList();
@@ -417,6 +459,7 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
         }
         $calendars = array();
         if($list) {
+            /** @var Google_Service_Calendar_CalendarListEntry $calendarItem */
             foreach($allCalendarsItems as $calendarItem) {
                 if(!$calendarItem->getPrimary())
                     $calendars[] = $calendarItem->getId();
@@ -425,6 +468,7 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
             }
             return $calendars;
         }
+        /** @var Google_Service_Calendar_CalendarListEntry $calendarItem */
         foreach($allCalendarsItems as $calendarItem) {
             $calendars[] = array(
                 'id' => $calendarItem->getId(),
@@ -437,4 +481,3 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
 }
 ?>
-

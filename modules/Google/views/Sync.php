@@ -33,6 +33,7 @@ class Google_Sync_View extends Google_List_View {
 
 	/**
 	 * @param string $sourceModule
+	 * @return mixed 同期した件数（Google_List_View::Contacts()・Calendar() の戻り値）。認可が切れていたときは空の配列
 	 */
 	function sync(Vtiger_Request $request, $sourceModule) {
 		try {
@@ -48,5 +49,6 @@ class Google_Sync_View extends Google_List_View {
 				return array();
 			}
 		}
+		return null;
 	}
 }

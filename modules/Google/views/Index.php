@@ -15,19 +15,29 @@ class Google_Index_View extends Vtiger_ExtensionViews_View {
 		$this->exposeMethod('settings');
 	}
     
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
 
+	/**
+	 * @return mixed Google のユーザー情報の email（取得できないときは null）
+	 */
 	function getUserEmail() {
 		$user = Users_Record_Model::getCurrentUserModel();
 		$oauth2 = new Google_Oauth2_Connector('Contacts');
+		$profileInfo = null;
 		if($oauth2->hasStoredToken()) {
 			$controller = new Google_Contacts_Controller($user);
 			$connector = $controller->getTargetConnector();
-			$profileInfo = json_decode($connector->getUserProfileInfo(),true);
+			// Google のユーザー情報（JSON）
+			/** @var array<string, mixed>|null $profileInfo */
+			$profileInfo = json_decode((string) $connector->getUserProfileInfo(),true);
 		}
-		return $profileInfo['email'];
+		// トークンが無い・応答が JSON でないときは、元は未定義の値の警告を出して null を返していた
+		return $profileInfo['email'] ?? null;
 	}
 
 	/**
@@ -55,6 +65,8 @@ class Google_Index_View extends Vtiger_ExtensionViews_View {
 
 		$oauth2 = new Google_Oauth2_Connector('Contacts');
 		$isSyncReady = false;
+		$contactGroups = null;
+		$calendars = null;
 		if($oauth2->hasStoredToken()) {
 			$controller = new Google_Contacts_Controller($user);
 			$connector = $controller->getTargetConnector();

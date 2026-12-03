@@ -26,6 +26,8 @@ class Google_Vtiger_Handler extends vtigerCRMHandler {
 			if($module == 'Events' && $referenceFieldName == "contact_id"){
 				// to set all related Contacts of Event records
 				foreach($records as $index => $record){
+					// webservice 形式の ID（"モジュールの番号x レコード ID"）
+					/** @var string $id */
 					$id = $record['id'];
 					$idComp = vtws_getIdComponents($id);
 				   $recordIds[] =  $idComp[1];
@@ -34,6 +36,8 @@ class Google_Vtiger_Handler extends vtigerCRMHandler {
 				$contactsInfos =  $eventRecordModel->getRelatedContactInfoFromIds($recordIds);
 
 				foreach($records as $index => $record){
+					// webservice 形式の ID（"モジュールの番号x レコード ID"）
+					/** @var string $id */
 					$id = $record['id'];
 					$idComp = vtws_getIdComponents($id);
 					if($contactsInfos[$idComp[1]]){
@@ -45,6 +49,8 @@ class Google_Vtiger_Handler extends vtigerCRMHandler {
 				$referenceModuleIds = array();
 				$referenceIdsName = array();
 				foreach ($records as $recordDetails) {
+					// 参照項目の値は webservice 形式の ID（空のこともある）
+					/** @var string|null $referenceWsId */
 					$referenceWsId = $recordDetails[$referenceFieldName];
 					if (!empty($referenceWsId)) {
 						$referenceIdComp = vtws_getIdComponents($referenceWsId);
@@ -66,8 +72,10 @@ class Google_Vtiger_Handler extends vtigerCRMHandler {
 				for ($i = 0; $i < $recordCount; $i++) {
 					$record = $records[$i];
 					if (!empty($record[$referenceFieldName])) {
-						$wsId = vtws_getIdComponents($record[$referenceFieldName]);
-						$record[$referenceFieldName] = decode_html($referenceIdsName[$wsId[1]]);
+						/** @var string $referenceWsId */
+						$referenceWsId = $record[$referenceFieldName];
+						$wsId = vtws_getIdComponents($referenceWsId);
+						$record[$referenceFieldName] = decode_html((string) $referenceIdsName[$wsId[1]]);
 					}
 					$records[$i] = $record;
 				}
@@ -92,6 +100,8 @@ class Google_Vtiger_Handler extends vtigerCRMHandler {
 			$createdRecords = $this->fillNonExistingMandatoryPicklistValues($createdRecords);
 			$createdRecords = $this->fillMandatoryFields($createdRecords, $user);
 		}
+		// 作るレコード（webservice 形式。module はレコードのモジュール名）
+		/** @var array{module: string, ...<string, mixed>} $record */
 		foreach ($createdRecords as $index => $record) {
 			unset($_REQUEST['contactidlist']);
 			if($record['module'] == 'Events' && isset($record['contactidlist'])) {
@@ -131,6 +141,8 @@ class Google_Vtiger_Handler extends vtigerCRMHandler {
 
 		$crmIds = array();
 		foreach ($updatedRecords as $index => $record) {
+			// webservice 形式の ID（"モジュールの番号x レコード ID"）
+			/** @var string $webserviceRecordId */
 			$webserviceRecordId = $record["id"];
 			$recordIdComp = vtws_getIdComponents($webserviceRecordId);
 			$crmIds[] = $recordIdComp[1];
@@ -148,6 +160,8 @@ class Google_Vtiger_Handler extends vtigerCRMHandler {
 			}
 			//  End
 		}
+		// 更新するレコード（webservice 形式。id は webservice 形式の ID、module はレコードのモジュール名）
+		/** @var array{id: string, module: string, ...<string, mixed>} $record */
 		foreach ($updatedRecords as $index => $record) {
 			$webserviceRecordId = $record["id"];
 			//While Updating Vtiger Record, should not update these values for event
@@ -158,7 +172,8 @@ class Google_Vtiger_Handler extends vtigerCRMHandler {
 			}
 			unset($_REQUEST['contactidlist']);
 			if($record['module'] == 'Events') {
-				$_REQUEST['contactidlist'] = $record['contactidlist'];
+				// Google_Calendar_Connector::transformToSourceRecord() が必ず入れる（削除のときは無いので、元は警告を出して null）
+				$_REQUEST['contactidlist'] = $record['contactidlist'] ?? null;
 			}
 			$recordIdComp = vtws_getIdComponents($webserviceRecordId);
 			try {
@@ -200,6 +215,7 @@ class Google_Vtiger_Handler extends vtigerCRMHandler {
 		$hasDeleteAccess = null;
 		$deletedCrmIds = array();
 		foreach ($deletedRecords as $index => $record) {
+			/** @var string $webserviceRecordId webservice 形式の ID */
 			$webserviceRecordId = $record;
 			$recordIdComp = vtws_getIdComponents($webserviceRecordId);
 			$deletedCrmIds[] = $recordIdComp[1];

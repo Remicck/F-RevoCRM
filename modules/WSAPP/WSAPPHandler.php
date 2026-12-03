@@ -11,6 +11,7 @@ class WSAPPHandler extends VTEventHandler {
 
 	/**
 	 * @param string $eventName
+	 * @param mixed $data
 	 * @return void
 	 */
 	function handleEvent($eventName, $data) {

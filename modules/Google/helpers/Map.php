@@ -47,8 +47,8 @@ class Google_Map_Helper {
 
 	/**
 	 * get the location for the record based on the module type
-	 * @param mixed $request
-	 * @return mixed
+	 * @param Vtiger_Request $request
+	 * @return array{label?: string, address: string}
 	 */
 	static function getLocation($request) {
 		$result = array();
@@ -71,18 +71,21 @@ class Google_Map_Helper {
 	/**
 	 * get location values for:
 	 * street, city, country
-	 * @param mixed $module
-	 * @return mixed
+	 * @param string $module
+	 * @return array<string, string> 住所の要素（zip・state・city・street・country） => 項目名
 	 */
     static function getLocationFields($module) {
         self::initializeSchema();
         $db = PearDatabase::getInstance();
-        $result = $db->pquery("SELECT * FROM vtiger_google_map WHERE module='$module'");
+        // モジュール名はパラメータで渡す
+        $result = $db->pquery("SELECT * FROM vtiger_google_map WHERE module=?", array($module));
         $number = $db->num_rows($result);
         $retArray = array();
         if ($number >= 1){
             // fill return array with db values
             for($i=0;$i<$number;$i++) {
+                // 件数の範囲内で読むので行がある（列は initializeSchema() で作った varchar）
+                /** @var array{parameter_name: string, parameter_field: string} $row */
                 $row = $db->fetch_row($result);
                 $retArray[$row['parameter_name']] = $row['parameter_field'];
             }

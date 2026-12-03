@@ -13,8 +13,12 @@ require_once 'modules/WSAPP/Handlers/SyncHandler.php';
 
 class WSAPP_VtigerSyncEventHandler extends SyncHandler{
 
+	/** @var array<int|string, mixed> クライアント側 ID => 同期識別キー */
 	private $putOperationClientIdAndSyncKeyMapping = array();
 
+	/**
+	 * @param string $appkey
+	 */
 	function __construct($appkey){
         $this->syncServer = $this->getSyncServerInstance();
         $this->key = $appkey;
@@ -29,7 +33,9 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
 
 	 /**
 	  * @param string $module
-	  * @param string $token
+	  * @param mixed $token
+	  * @param Users|Users_Record_Model $user
+	  * @return array<string, mixed>
 	  */
 	 public function get($module, $token, $user) {
 		$this->syncModule = $module;
@@ -42,6 +48,11 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
         return $nativeForamtElementList;
 	 }
 
+	 /**
+	  * @param list<array<string, mixed>> $element
+	  * @param Users|Users_Record_Model $user
+	  * @return array<string, mixed>
+	  */
 	 public function put($element,$user){
 		$this->user = $user;
         $this->storeClientIdAndSynkeyMapping($element);
@@ -50,24 +61,35 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
         $nativeForamtElementList['created'] = $this->syncToNativeFormat($values['created']);
         $nativeForamtElementList['updated'] = $this->syncToNativeFormat($values['updated']);
 		$nativeForamtElementList['deleted'] = $this->convertedDeletedRecordToNativeFormat($values['deleted']);
-		if (array_key_exists('skipped', $nativeForamtElementList)) {
+		if (array_key_exists('skipped', $values)) {
 			$nativeForamtElementList['skipped'] = $this->convertSkippedRecordsToNativeFormat($values['skipped']);
 		}
 		return $nativeForamtElementList;
 	 }
 
+	 /**
+	  * @param array{create: array<array{serverid: mixed, modifiedtime: mixed, _modifiedtime: mixed}>, update: array<array{serverid: mixed, modifiedtime: mixed, _modifiedtime: mixed}>, delete: list<int|string>} $olMapElement
+	  * @param Users|Users_Record_Model $user
+	  * @return null
+	  */
 	 public function map($olMapElement,$user){
 		$this->user = $user;
-        return $this->syncServer->map($this->key,$olMapElement, $user);
+        $this->syncServer->map($this->key,$olMapElement, $user);
+        return null;
 	 }
 
 	 /**
+	  * @param array<mixed> $element
 	  * @return void
 	  */
 	 public function nativeToSyncFormat($element){
 
 	 }
 
+	 /**
+	  * @param array<array<string, mixed>> $recordList
+	  * @return list<array<string, mixed>>
+	  */
 	 public function syncToNativeFormat($recordList){
 		$nativeFormatRecordList = array();
 		foreach($recordList as $record){
@@ -83,6 +105,10 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
         return $nativeFormatRecordList;
 	 }
 
+	 /**
+	  * @param array<int|string|null> $deletedRecords
+	  * @return list<array{_id: int|string|null, _syncidentificationkey: mixed}>
+	  */
 	 public function convertedDeletedRecordToNativeFormat($deletedRecords){
 		 $nativeDeletedRecordFormat = array();
          foreach($deletedRecords as $deletedRecord){
@@ -96,6 +122,7 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
 
 	 /**
 	  * Keeps the mapping of client id and synckey
+	  * @param list<array<string, mixed>> $records
 	  * @return void
 	  */
 	 public function storeClientIdAndSynkeyMapping($records){
@@ -108,6 +135,10 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
 		 }
 	 }
 
+	 /**
+	  * @param list<array<string, mixed>> $skippedRecords
+	  * @return list<array<string, mixed>>
+	  */
 	 public function convertSkippedRecordsToNativeFormat($skippedRecords) {
 		$nativeSkippedRecordFormat = array();
 		foreach ($skippedRecords as $skippedRecord) {
@@ -119,4 +150,3 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
 	}
 }
 ?>
-

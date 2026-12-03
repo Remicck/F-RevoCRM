@@ -26,6 +26,7 @@ class Google_Map_View extends Vtiger_Detail_View {
 	/**
 	 * must be overriden
 	 * @param Vtiger_Request $request
+	 * @param bool $display
 	 * @return bool
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {

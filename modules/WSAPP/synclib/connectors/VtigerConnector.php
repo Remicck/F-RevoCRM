@@ -21,20 +21,30 @@ require_once 'include/Webservices/Utils.php';
 class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Users_Record_Model|null 代入している箇所が無く、常に null */
 	public $user;
 
+	/** @var string|null */
 	protected $name;
+	/** @var PearDatabase */
 	protected $db;
+	/** @var WSAPP_SyncStateModel pull() で設定し、postEvent() で使う */
 	protected $nextSyncSate;
 
 	function __construct() {
 		$this->db = PearDatabase::getInstance();
 	}
 
+	/**
+	 * @return PearDatabase
+	 */
 	public function getDbInstance() {
 		return $this->db;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getName() {
 		return $this->name;
 	}
@@ -55,14 +65,24 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		return 'vtigerSyncLib';
 	}
 
+	/**
+	 * @return Users_Record_Model
+	 */
 	public function getUser() {
 		return $this->getSynchronizeController()->user;
 	}
 
+	/**
+	 * @param array<string, mixed> $data
+	 * @return WSAPP_VtigerModel
+	 */
 	public function getRecordModelFromData($data) {
 		return $this->getSynchronizeController()->getSourceRecordModel($data);
 	}
 
+	/**
+	 * @return WSAPP_SyncStateModel
+	 */
 	public function getSyncState() {
 		$result = null;
 		if($this->getSynchronizeController()->getSyncType() == "app"){
@@ -73,12 +93,19 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		if ($this->db->num_rows($result) <= 0) {
 			return $this->intialSync();
 		}
+		// 件数を確かめた後なので false にはならない
+		/** @var array<string, string|null> $rowData */
 		$rowData = $this->db->raw_query_result_rowdata($result);
-		$stateValues = Zend_Json::decode($rowData['stateencodedvalues']);
+		// updateSyncState() が連想配列を JSON にして保存したもの
+		/** @var array<string, mixed> $stateValues */
+		$stateValues = Zend_Json::decode((string) $rowData['stateencodedvalues']);
 		$model = WSAPP_SyncStateModel::getInstanceFromQueryResult($stateValues);
 		return $model;
 	}
 
+	/**
+	 * @return mixed
+	 */
 	public function moreRecordsExits() {
 		$syncState = $this->getSyncState();
 		return $syncState->get('more');
@@ -109,6 +136,9 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		return wsapp_register($this->getSyncTrackerHandlerName(), $this->getSynchronizeController()->getSyncType(), $this->user);
 	}
 
+	/**
+	 * @return bool
+	 */
 	function updateSyncState(WSAPP_SyncStateModel $syncStateModel) {
 		$encodedValues = Zend_Json::encode(array('synctrackerid' => $syncStateModel->getSyncTrackerId(), 'synctoken' => $syncStateModel->getSyncToken(), 'more' => $syncStateModel->get('more')));
 		$query = 'INSERT INTO vtiger_wsapp_sync_state(stateencodedvalues,name,userid) VALUES (?,?,?)';
@@ -144,19 +174,27 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		return ($this->db->num_rows($result) > 0) ? true : false;
 	}
 
+	/**
+	 * @return list<WSAPP_VtigerModel>
+	 */
 	public function pull(WSAPP_SyncStateModel $syncStateModel) {
 		$syncTrackerId = $syncStateModel->getSyncTrackerId();
 		$prevSyncToken = $syncStateModel->getSyncToken();
 
 		$recordModels = array();
+		// 同期トラッカーのハンドラ（WSAPP_VtigerSyncEventHandler）が返す連想配列
+		/** @var array<string, mixed> $records */
 		$records = wsapp_get($syncTrackerId, $syncStateModel->getType(), $prevSyncToken, $this->getSynchronizeController()->user);
 
 		$createdRecords = $records['created'];
 		$updatedRecords = $records['updated'];
 		$deletedRecords = $records['deleted'];
+		// 同期先の ID => vtiger の Web サービス ID（WSAPP のログ用）
+		/** @var array<string|null> $clientID2ServerIDMap */
 		$clientID2ServerIDMap = $records['client2serverIdMap'];
 
 		if(is_array($createdRecords)) {
+			/** @var array<string, mixed> $record */
 			foreach ($createdRecords as $record) {
 				$model = $this->getRecordModelFromData($record);
 			$recordModels[] = $model->setMode(WSAPP_SyncRecordModel::WSAPP_CREATE_MODE)->setType($this->getSynchronizeController()->getSourceType());
@@ -164,6 +202,7 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		}
 
 		if(is_array($updatedRecords)) {
+			/** @var array<string, mixed> $record */
 			foreach ($updatedRecords as $record) {
 				$model = $this->getRecordModelFromData($record);
 				$recordModels[] = $model->setMode(WSAPP_SyncRecordModel::WSAPP_UPDATE_MODE)->setType($this->getSynchronizeController()->getSourceType());
@@ -171,6 +210,7 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		}
 
 		if(is_array($deletedRecords)) {
+			/** @var array{_id: string, _syncidentificationkey: mixed} $record */
 			foreach ($deletedRecords as $record) {
 				$model = $this->getRecordModelFromData($record);
 				//For WSAPP Logs
@@ -189,7 +229,15 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		return $recordModels;
 	}
 
+	/**
+	 * @param list<WSAPP_SyncRecordModel> $recordList
+	 * @param WSAPP_SyncStateModel $syncStateModel
+	 * @return list<WSAPP_VtigerModel>
+	 */
 	public function push($recordList, $syncStateModel) {
+		// 同期トラッカーのハンドラ（WSAPP_VtigerSyncEventHandler）が返す、モードごとのレコード一覧
+		// （created / updated / deleted / skipped と、ID の対応表 client2serverIdMap）
+		/** @var array<string, array<mixed>> $pushResult */
 		$pushResult = wsapp_put($syncStateModel->getSyncTrackerId(), $this->convertToPushSyncTrackerFormat($recordList), $this->getSynchronizeController()->user);
 		$pushResponseRecordList = array();
 		$clientID2ServerIDMap = $pushResult['client2serverIdMap'];
@@ -214,6 +262,9 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 	}
 
 	/**
+	 * @param string $type
+	 * @param list<array{source: WSAPP_SyncRecordModel, target: WSAPP_SyncRecordModel}> $synchronizedRecords
+	 * @param WSAPP_SyncStateModel $syncStateModel
 	 * @return void
 	 */
 	public function postEvent($type, $synchronizedRecords, $syncStateModel) {
@@ -224,6 +275,8 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 	}
 
 	/**
+	 * @param list<array{source: WSAPP_SyncRecordModel, target: WSAPP_SyncRecordModel}> $synchronizedRecords
+	 * @param WSAPP_SyncStateModel $syncStateModel
 	 * @return void
 	 */
 	public function map($synchronizedRecords, $syncStateModel) {
@@ -250,6 +303,10 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		wsapp_map($syncStateModel->getSyncTrackerId(), $mapFormatedRecords, $this->getSynchronizeController()->user);
 	}
 
+	/**
+	 * @param list<WSAPP_SyncRecordModel> $recordList
+	 * @return list<array<string, mixed>>
+	 */
 	public function convertToPushSyncTrackerFormat($recordList) {
 		$syncTrackerRecordList = array();
 		foreach ($recordList as $record) {
@@ -272,6 +329,9 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 
 	/**
 	 * @param string $moduleName
+	 * @param list<WSAPP_SyncRecordModel> $recordLists
+	 * @param Users $user
+	 * @return list<WSAPP_SyncRecordModel>
 	 */
 	public function fillMandatoryEmptyFields($moduleName, $recordLists, $user) {
 		$handler = vtws_getModuleHandlerFromName($moduleName, $user);

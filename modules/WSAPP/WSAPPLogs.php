@@ -15,7 +15,7 @@ class WSAPP_Logs {
 	/**
 	 * Function to add sync details
 	 * @global type $adb
-	 * @param mixed $syncRecords
+	 * @param array{synctime: string, Extension: list<string>, ExtensionModule: string, user: mixed, push?: list<array{source: WSAPP_SyncRecordModel, target: WSAPP_SyncRecordModel}>, pull?: list<array{source: WSAPP_SyncRecordModel, target: WSAPP_SyncRecordModel}>} $syncRecords 同期結果（WSAPP_SynchronizeController::synchronize() が作る）
 	 * @return void
 	 */
 	static function add($syncRecords) {
@@ -58,10 +58,10 @@ class WSAPP_Logs {
 	/**
 	 * Function to get the sync count based on Extension or Extension and Module
 	 * @global type $adb
-	 * @param mixed $pagingModel
-	 * @param mixed $extension
-	 * @param mixed $module
-	 * @return mixed $syncCounts
+	 * @param Vtiger_Paging_Model $pagingModel
+	 * @param string $extension
+	 * @param string|false $module
+	 * @return list<array<int|string, string|null>|false> $syncCounts
 	 */
 	static function getSyncCounts($pagingModel, $extension, $module = false) {
 		global $adb;
@@ -99,8 +99,8 @@ class WSAPP_Logs {
 	/**
 	 * Function get the total number of syncs
 	 * @param string $extension
-	 * @param string $module
-	 * @return int $syncCount
+	 * @param string|false $module
+	 * @return int|string|null $syncCount 件数（取得できたときは DB の値の文字列）
 	 */
 
 	static function getTotalSyncCount($extension, $module = false) {
@@ -133,9 +133,8 @@ class WSAPP_Logs {
 	/**
 	 * Function to get details of sync for a logid
 	 * @global type $adb
-	 * @param mixed $logId
-	 * @param mixed $pagingModel
-	 * @return mixed $syncRecordDetails
+	 * @param int|string $logId
+	 * @return array<int|string, string|null>|false|array{} $syncRecordDetails
 	 */
 	static function getSyncCountDetails($logId) {
 		global $adb;
@@ -154,8 +153,8 @@ class WSAPP_Logs {
 
 	/**
 	 * Fuction to get sync count and details from sync record list
-	 * @param mixed $syncRecords
-	 * @return mixed
+	 * @param array{synctime: string, Extension: list<string>, ExtensionModule: string, user: mixed, push?: list<array{source: WSAPP_SyncRecordModel, target: WSAPP_SyncRecordModel}>, pull?: list<array{source: WSAPP_SyncRecordModel, target: WSAPP_SyncRecordModel}>} $syncRecords
+	 * @return array{array{vtiger: array<string, int>, app: array<string, int>}, array{vt_record: array<string, array<mixed>>, app_record: array<string, array<mixed>>}, string}
 	 */
 	function getSyncRecordsDetails($syncRecords) {
 		$a = $b = $c = $d = $i = $j = $k = $l = 0;
@@ -171,10 +170,9 @@ class WSAPP_Logs {
 					foreach ($record as $type => $data) {
 						$recordInfo = $data->getData();
 						if ($type == 'source') {
-							if ($record['source']) {
-								$source = $record['source']->getData();
-								$recordInfo['id'] = $source['id'];
-							}
+							// $record['source'] は必ずある（同期の結果は source と target の組）
+							$source = $record['source']->getData();
+							$recordInfo['id'] = $source['id'];
 							switch($data->getMode()) {
 								case WSAPP_SyncRecordModel::WSAPP_UPDATE_MODE	:	$recordCount['vtiger']['update']++;
 																					$recordDetails['vt_record']['update'][$i++] = $recordInfo['id'];
@@ -188,11 +186,16 @@ class WSAPP_Logs {
 								case 'skipped'									:	if(empty($recordInfo['messageidentifier'])) {
 																						$moduleModel = Vtiger_Module_Model::getInstance($extensionModule);
 																						$nameFields = $moduleModel->getNameFields();
+																						// 飛ばしたレコード（webservice 形式。項目の値は文字列）
+																						/** @var array<string, string|null> $skippedRecord */
+																						$skippedRecord = $recordInfo['record'];
+																						$recordName = '';
 																						foreach($nameFields as $nameField) {
-																							$recordName = $recordInfo['record'][$nameField].' ';
+																							$recordName = $skippedRecord[$nameField].' ';
 																						}
 																						$recordName = trim($recordName);
 																					}else {
+																						/** @var string $recordName */
 																						$recordName = $recordInfo['messageidentifier'];
 																					}
 
@@ -207,10 +210,9 @@ class WSAPP_Logs {
 					foreach ($record as $type => $data) {
 						$recordInfo = $data->getData();
 						if ($type == 'target') {
-							if ($record['source']) {
-								$source = $record['source']->getData();
-								$recordInfo['id'] = $source['id'];
-							}
+							// $record['source'] は必ずある（同期の結果は source と target の組）
+							$source = $record['source']->getData();
+							$recordInfo['id'] = $source['id'];
 							switch($data->getMode()) {
 								case WSAPP_SyncRecordModel::WSAPP_UPDATE_MODE	:	$recordCount['app']['update']++;
 																					$recordDetails['app_record']['update'][$a++] = $recordInfo['id'];
@@ -222,9 +224,13 @@ class WSAPP_Logs {
 																					$recordDetails['app_record']['delete'][$c++] = $source['_serverid'];
 																					break;
 								case 'skipped'									:	if(empty($recordInfo['messageidentifier'])) {
-																						$entitydata = $recordInfo['entity']->getData();
+																						/** @var WSAPP_SyncRecordModel $skippedEntity */
+																						$skippedEntity = $recordInfo['entity'];
+																						$entitydata = $skippedEntity->getData();
+																						/** @var string $recordName */
 																						$recordName = $entitydata['id'];
 																					}else {
+																						/** @var string $recordName */
 																						$recordName = $recordInfo['messageidentifier'];
 																					}
 
@@ -242,7 +248,7 @@ class WSAPP_Logs {
 	/**
 	 * Function to purge all the log entries for an Entension every 6 months
 	 * @global type $adb
-	 * @param mixed $extensiontabid
+	 * @param int|string|null $extensiontabid
 	 * @return void
 	 */
 	static function purge($extensiontabid) {
@@ -267,14 +273,15 @@ class WSAPP_Logs {
 
 	/**
 	 * Function to get the module name from logid
-	 * @param int $logId
-	 * @return string $module
+	 * @param int|string $logId
+	 * @return string|null $module
 	 */
 	static function getModuleFromLogId($logId) {
 		global $adb;
 		$query = 'SELECT module FROM '.self::basetable.' WHERE id=?';
 		$result = $adb->pquery($query, array($logId));
 
+		$module = null;
 		if($adb->num_rows($result) > 0) {
 			$module = $adb->query_result($result, 0, 'module');
 		}
