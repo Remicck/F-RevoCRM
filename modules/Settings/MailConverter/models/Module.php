@@ -10,6 +10,7 @@
 
 class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 
+	/** @var string */
 	var $name = 'MailConverter';
 
 	/**
@@ -22,7 +23,7 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get List of fields for mail converter record
-	 * @return array List of fields
+	 * @return array<string, Settings_MailConverter_Field_Model> List of fields
 	 */
 	public function getFields() {
 		$fields =  array(
@@ -52,7 +53,7 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the field of setup Rules
-	 *  @return array List of setup rule fields
+	 *  @return array<string, Settings_MailConverter_RuleField_Model> List of setup rule fields
 	 */
 
 	public function getSetupRuleFields() {
@@ -104,6 +105,9 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 		return true;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public static function getDefaultId() {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery("SELECT MIN(scannerid) AS id FROM vtiger_mailscanner", array());
@@ -111,20 +115,26 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 		return $id;
 	}
 
+	/**
+	 * @return list<array{scannerid: string|null, scannername: string|null}>
+	 */
 	public static function getMailboxes() {
 		$mailBox = array();
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery("SELECT scannerid, scannername FROM vtiger_mailscanner", array());
 		$numOfRows = $db->num_rows($result);
 		for ($i = 0; $i < $numOfRows; $i++) {
-			$mailBox[$i]['scannerid'] = $db->query_result($result, $i, 'scannerid');
-			$mailBox[$i]['scannername'] = $db->query_result($result, $i, 'scannername');
+			$mailBox[] = array(
+				'scannerid' => $db->query_result($result, $i, 'scannerid'),
+				'scannername' => $db->query_result($result, $i, 'scannername'),
+			);
 		}
 		return $mailBox;
 	}
 
 	/**
 	 * @param int|string $id
+	 * @return list<string|null>
 	 */
 	public static function getScannedFolders($id) {
 		$folders = array();
@@ -132,13 +142,14 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 		$result = $db->pquery("SELECT foldername FROM vtiger_mailscanner_folders WHERE scannerid=? AND enabled=1", array($id));
 		$numOfRows = $db->num_rows($result);
 		for ($i = 0; $i < $numOfRows; $i++) {
-			$folders[$i] = $db->query_result($result, $i, 'foldername');
+			$folders[] = $db->query_result($result, $i, 'foldername');
 		}
 		return $folders;
 	}
 
 	/**
 	 * @param int|string $id
+	 * @return array<string, string>|string|false フォルダ名 => 'checked' か ''。一覧を取れないときは IMAP のエラー文字列か false
 	 */
 	public static function getFolders($id) {
 		include_once 'modules/Settings/MailConverter/handlers/MailScannerInfo.php';
@@ -170,6 +181,7 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * @param int|string $id
+	 * @return string|null
 	 */
 	public static function getScannerName($id) {
 		$db = PearDatabase::getInstance();
@@ -179,6 +191,7 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param int|string $scannerId
 	 * @param list<string> $folders
 	 * @return void
 	 */

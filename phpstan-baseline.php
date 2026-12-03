@@ -18320,6 +18320,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$imap of function imap_append expects IMAP\\\\Connection, IMAP\\\\Connection\\|false\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$path of method PHPMailer\\:\\:addEmbeddedImage\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -26312,73 +26318,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Leads/views/SaveConvertLead.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Config\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/Config.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Config\\:\\:get\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/Config.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Config\\:\\:get\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/Config.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Config\\:\\:\\$MAILMANAGER_CONFIG has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/Config.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\|string supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager\\:\\:lookupMailAssociation\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$user of function is_admin expects Users, Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager\\:\\:lookupMailInVtiger\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager\\:\\:lookupMailInVtiger\\(\\) has parameter \\$searchTerm with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager\\:\\:lookupMailInVtiger\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager\\:\\:lookupVTEMailAssociation\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager\\:\\:lookupVTEMailAssociation\\(\\) has parameter \\$emailId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, int given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
@@ -26396,86 +26354,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'/cid\\:\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and non\\-falsy\\-string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and string\\|null results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'cid\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'filename\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Constructor of class MailManager_Relate_Action has an unused parameter \\$foractionid\\.$#',
 	'identifier' => 'constructor.unusedParameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relate_Action\\:\\:__CreateNewEmail\\(\\) should return int but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relate_Action\\:\\:__construct\\(\\) has parameter \\$foractionid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relate_Action\\:\\:associate\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relate_Action\\:\\:associatedLink\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relate_Action\\:\\:associatedLink\\(\\) should return array but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relate_Action\\:\\:buildDetailViewLink\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relate_Action\\:\\:getSalesEntityInfo\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relate_Action\\:\\:getSalesEntityInfo\\(\\) should return array but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
 ];
@@ -26492,25 +26372,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of static method MailManager_Relate_Action\\:\\:buildDetailViewLink\\(\\) expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$ids_list of function getEntityName expects array\\<int\\|string\\>\\|int\\|string, array\\<int, int\\|string\\|null\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$module of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$module of method MailManager_Relate_Action\\:\\:__CreateNewEmail\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$record of static method MailManager_Relate_Action\\:\\:buildDetailViewLink\\(\\) expects int, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
@@ -26528,14 +26402,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$label of static method MailManager_Relate_Action\\:\\:buildDetailViewLink\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
+	'message' => '#^Parameter \\#3 \\$recordModel \\(Vtiger_Record_Model\\) of method MailManager_Relate_Action\\:\\:__SaveAttachements\\(\\) should be compatible with parameter \\$basefocus \\(CRMEntity\\) of method Vtiger_MailScannerAction\\:\\:__SaveAttachements\\(\\)$#',
+	'identifier' => 'method.childParameterType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
 ];
@@ -26546,98 +26414,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_UploadFileForm\\:\\:createDocument\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_UploadFileForm\\:\\:process\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_UploadFileForm\\:\\:saveAttachment\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_UploadFileXHR\\:\\:createDocument\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_UploadFileXHR\\:\\:process\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_UploadFileXHR\\:\\:saveAttachment\\(\\) should return int but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_UploadFileXHR\\:\\:saveAttachment\\(\\) should return int but returns int\\|false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Upload_Action\\:\\:__construct\\(\\) has parameter \\$allowedExtensions with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Upload_Action\\:\\:getAllowedFileExtension\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Upload_Action\\:\\:getMaxUploadSize\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Upload_Action\\:\\:handleUpload\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Upload_Action\\:\\:setAllowedFileExtension\\(\\) has parameter \\$values with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'extension\' might not exist on array\\{dirname\\?\\: string, basename\\: string, extension\\?\\: string, filename\\: string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$from of function move_uploaded_file expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$badFileExtensions of function sanitizeUploadFileName expects array\\<string\\>, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between int and false will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
 ];
@@ -26648,211 +26426,31 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$Nmsgs on stdClass\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method setMailIds\\(\\) on string\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method setMails\\(\\) on string\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method setPaging\\(\\) on string\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:__construct\\(\\) has parameter \\$serverName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:connectorWithModel\\(\\) has parameter \\$folder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:convertCharacterEncoding\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:convertCharacterEncoding\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:folders\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:getFolderList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:lastError\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:openMail\\(\\) has parameter \\$folder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:updateFolder\\(\\) has parameter \\$options with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$waybacktime of static method MailManager_Message_Model\\:\\:pruneOlderInDB\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|true given\\.$#',
-	'identifier' => 'argument.type',
+	'message' => '#^Binary operation "\\." between mixed and \' LIKE \\\\\'%%\' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
+	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$msgno of class MailManager_Message_Model constructor expects int, string given\\.$#',
-	'identifier' => 'argument.type',
+	'message' => '#^Binary operation "/" between string and 1024 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
+	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$flags of function imap_open expects int, null given\\.$#',
-	'identifier' => 'argument.type',
+	'message' => '#^Binary operation "/" between string and 1048576 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
+	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property MailManager_Connector_Connector\\:\\:\\$DB_CACHE_CLEAR_INTERVAL has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Connector_Connector\\:\\:\\$mBox has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Connector_Connector\\:\\:\\$mBoxBaseUrl has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Connector_Connector\\:\\:\\$mBoxUrl has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Connector_Connector\\:\\:\\$mError has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Connector_Connector\\:\\:\\$mFolders has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Connector_Connector\\:\\:\\$mModified has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$folderList might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/connectors/Connector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Utils_Helper\\:\\:allowedFileExtension\\(\\) has parameter \\$filename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Utils_Helper\\:\\:emitJSON\\(\\) has parameter \\$object with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Utils_Helper\\:\\:safe_html_string\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Config_Model\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Config.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Config_Model\\:\\:get\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Config.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Config_Model\\:\\:\\$MAILMANAGER_CONFIG has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Config.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'record\' on mixed\\.$#',
+	'message' => '#^Cannot access offset \'id\' on array\\<int\\|string, mixed\\>\\|false\\|null\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
@@ -26864,133 +26462,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:deleteMail\\(\\) has parameter \\$ids with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getAttachmentDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getDraftMail\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getDrafts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getDrafts\\(\\) has parameter \\$folder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getDrafts\\(\\) has parameter \\$limit with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getDrafts\\(\\) has parameter \\$page with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getFormattedFileSize\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getFormattedFileSize\\(\\) has parameter \\$filesize with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getFromEmailAddress\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getTotalDraftCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:handleUpload\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:saveAttachment\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:saveAttachmentRel\\(\\) has parameter \\$attachId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:saveEmailDocumentRel\\(\\) has parameter \\$documentId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:searchDraftMails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:searchDraftMails\\(\\) has parameter \\$folder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:searchDraftMails\\(\\) has parameter \\$limit with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:searchDraftMails\\(\\) has parameter \\$page with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:searchDraftMails\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$num of function round expects float\\|int, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
@@ -27014,729 +26492,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property MailManager_Draft_Model\\:\\:\\$totalDraftCount has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$fromEmail$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$clause might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$draftMail might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$parentIds might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:count\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:getEndCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:getStartCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:mailIds\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:mails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:name\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:name\\(\\) has parameter \\$prefix with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:pageCurrent\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:pageCurrent\\(\\) has parameter \\$offset with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:pageEnd\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:pageStart\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:setCount\\(\\) has parameter \\$count with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:setMailIds\\(\\) has parameter \\$ids with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:setUnreadCount\\(\\) has parameter \\$unreadCount with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_Model\\:\\:unreadCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Folder_Model\\:\\:\\$endCount has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Folder_Model\\:\\:\\$mCount has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Folder_Model\\:\\:\\$mMailIds has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Folder_Model\\:\\:\\$mMails has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Folder_Model\\:\\:\\$mName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Folder_Model\\:\\:\\$mPageCurrent has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Folder_Model\\:\\:\\$mPageEnd has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Folder_Model\\:\\:\\$mPageLimit has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Folder_Model\\:\\:\\$mPageStart has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Folder_Model\\:\\:\\$mUnreadCount has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Folder_Model\\:\\:\\$startCount has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:activeInstance\\(\\) has parameter \\$currentUserModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:certvalidate\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:decrypt\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:folder\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:password\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:protocol\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:refreshTimeOut\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:server\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:serverName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:setCertValidate\\(\\) has parameter \\$certvalidate with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:setFolder\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:setProtocol\\(\\) has parameter \\$protocol with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:setRefreshTimeOut\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:setSSLType\\(\\) has parameter \\$ssltype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:setServer\\(\\) has parameter \\$server with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:ssltype\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mailbox_Model\\:\\:username\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$message of method Encryption\\:\\:decrypt\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 9,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Mailbox_Model\\:\\:\\$mCertValidate has no type specified\\.$#',
-	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Mailbox_Model\\:\\:\\$mFolder has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Mailbox_Model\\:\\:\\$mId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Mailbox_Model\\:\\:\\$mPassword has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Mailbox_Model\\:\\:\\$mProtocol has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Mailbox_Model\\:\\:\\$mRefreshTimeOut has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Mailbox_Model\\:\\:\\$mSSLType has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Mailbox_Model\\:\\:\\$mServer has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Mailbox_Model\\:\\:\\$mServerName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Mailbox_Model\\:\\:\\$mUsername has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Mailbox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$bytes\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$date\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$disposition\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$dparameters\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$encoding\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$from\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$ifdisposition\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$ifid\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$msgno\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$parameters\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$parts\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$seen\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$subject\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$subtype\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$to\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$type\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'aname\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'attachid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'cid\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'data\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'filename\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'mbcc\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'mbody\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'mbodyparsed\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'mcc\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'mcharset\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'mdate\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'mfrom\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'mhtmlmessage\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'misbodyhtml\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'mplainmessage\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'msubject\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'mto\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'muid\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'muniqueid\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'path\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method free\\(\\) on ADORecordSet\\|ADORecordSet_empty\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$mBox \\(false\\) of method MailManager_Message_Model\\:\\:__construct\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$aName \\(false\\) of method MailManager_Message_Model\\:\\:attachments\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$aName \\(false\\) of method MailManager_Message_Model\\:\\:loadAttachmentsFromDB\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$msgno \\(false\\) of method MailManager_Message_Model\\:\\:__construct\\(\\) is incompatible with type int\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#3 \\$aId \\(false\\) of method MailManager_Message_Model\\:\\:attachments\\(\\) is incompatible with type int\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#3 \\$aId \\(false\\) of method MailManager_Message_Model\\:\\:loadAttachmentsFromDB\\(\\) is incompatible with type int\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Message_Model\\:\\:__SaveAttachmentFile\\(\\) has parameter \\$filecontent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Message_Model\\:\\:__SaveAttachmentFile\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Message_Model\\:\\:__construct\\(\\) has parameter \\$folder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Message_Model\\:\\:attachments\\(\\) return type has no value type specified in iterable type list\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Message_Model\\:\\:getAttachmentIcon\\(\\) has parameter \\$fileName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Message_Model\\:\\:inlineAttachments\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Message_Model\\:\\:parseOverview\\(\\) has parameter \\$mbox with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Message_Model\\:\\:readFromDB\\(\\) has parameter \\$folder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Message_Model\\:\\:saveToDB\\(\\) has parameter \\$folder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Message_Model\\:\\:setFrom\\(\\) has parameter \\$from with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Message_Model\\:\\:setTo\\(\\) has parameter \\$to with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Message_Model\\:\\:to\\(\\) has parameter \\$maxlen with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$fileName of function sanitizeUploadFileName expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$filename of method MailManager_Message_Model\\:\\:__SaveAttachmentFile\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$imap of function imap_body expects IMAP\\\\Connection, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$imap of function imap_fetchbody expects IMAP\\\\Connection, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$imap of function imap_uid expects IMAP\\\\Connection, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 10,
 	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
 ];
 $ignoreErrors[] = [
@@ -27758,176 +26528,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function base64_decode expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function quoted_printable_decode expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$uid of method MailManager_Message_Model\\:\\:readFromDB\\(\\) expects int, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$badFileExtensions of function sanitizeUploadFileName expects array\\<string\\>, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$length of function fread expects int\\<1, max\\>, int\\<0, max\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$section of function imap_fetchbody expects string, int\\<min, \\-1\\>\\|int\\<1, max\\> given\\.$#',
+	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$partno of method MailManager_Message_Model\\:\\:__getpart\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Message_Model\\:\\:\\$_inline_attachments has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Message_Model\\:\\:\\$mUid \\(int\\) does not accept int\\|false\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Message_Model\\:\\:\\$mUid \\(int\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$data might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 7,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fileContent might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Request\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/runtime/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Request\\:\\:get\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/runtime/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Request\\:\\:get\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/runtime/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
+	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\|MailManager_Draft_Model\\:\\:close\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/MailManager/views/Abstract.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Abstract_View\\:\\:getConnector\\(\\) should return MailManager_Connector_Connector but returns MailManager_Connector_Connector\\|MailManager_Draft_Model\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Abstract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Abstract_View\\:\\:postProcess\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Abstract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Abstract_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Abstract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Abstract_View\\:\\:preProcess\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Abstract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Abstract_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Abstract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always false\\.$#',
-	'identifier' => 'booleanNot.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Abstract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Abstract_View\\:\\:\\$mConnector \\(MailManager_Connector_Connector\\) does not accept MailManager_Draft_Model\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Abstract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Abstract_View\\:\\:\\$mConnector \\(MailManager_Connector_Connector\\) does not accept default value of type false\\.$#',
-	'identifier' => 'property.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Abstract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Abstract_View\\:\\:\\$mConnector \\(MailManager_Connector_Connector\\) does not accept false\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Abstract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Abstract_View\\:\\:\\$mFolder \\(string\\) does not accept default value of type false\\.$#',
-	'identifier' => 'property.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Abstract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Abstract_View\\:\\:\\$mMailboxModel \\(MailManager_Mailbox_Model\\) does not accept default value of type false\\.$#',
-	'identifier' => 'property.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Abstract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between MailManager_Mailbox_Model and false will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
+	'message' => '#^Parameter \\#2 \\$folder of static method MailManager_Connector_Connector\\:\\:connectorWithModel\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Abstract.php',
 ];
@@ -27974,12 +26594,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_ComposeEmail_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$key of method Vtiger_Base_Model\\:\\:get\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
@@ -28016,136 +26630,28 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_View\\:\\:connectorWithModel\\(\\) should return MailManager_Draft_Model but returns MailManager_Mailbox_Model\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_View\\:\\:getSearchOptions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Abstract_View\\:\\:\\$mMailboxModel \\(MailManager_Mailbox_Model\\) does not accept MailManager_Draft_Model\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between MailManager_Mailbox_Model and false will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Draft.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\:\\:getDrafts\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\|MailManager_Draft_Model\\:\\:folderMails\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\:\\:searchDraftMails\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\|MailManager_Draft_Model\\:\\:getFolderList\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Connector_Connector\\:\\:folderInstance\\(\\) invoked with 0 parameters, 1 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_View\\:\\:getSearchOptions\\(\\) should return string but returns array\\<string, string\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Folder_View\\:\\:validateRequest\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Response\\:\\:isJSON\\(\\) invoked with 1 parameter, 0 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$folder of method MailManager_Connector_Connector\\:\\:folderMails\\(\\) expects string, MailManager_Folder_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$maxLimit of method MailManager_Connector_Connector\\:\\:folderMails\\(\\) expects int, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$maxLimit of method MailManager_Connector_Connector\\:\\:searchMails\\(\\) expects int, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:closeConnector\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\|MailManager_Draft_Model\\:\\:searchMails\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:process\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:validateRequest\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_List_View\\:\\:getHeaderScripts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_List_View\\:\\:process\\(\\) should return null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_List_View\\:\\:\\$controllers has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method MailManager_List_View\\:\\:processRoot\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'method.void',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/List.php',
+	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Mailer\\:\\:\\$Signature\\.$#',
@@ -28154,163 +26660,61 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'/cid\\:\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and mixed results in an error\\.$#',
+	'message' => '#^Binary operation "\\." between mixed and string\\|null results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\:\\:deleteAttachment\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\:\\:getAttachmentDetails\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\:\\:getDraftMail\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\:\\:getFromEmailAddress\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\:\\:saveAttachmentRel\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\|MailManager_Draft_Model\\:\\:markMailRead\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\:\\:saveDraft\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\:\\:saveEmailDocumentRel\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\|MailManager_Draft_Model\\:\\:markMailUnread\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
+	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\|MailManager_Draft_Model\\:\\:moveMail\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'attachment\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\|MailManager_Draft_Model\\:\\:openMail\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'cid\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\|MailManager_Draft_Model\\:\\:updateFolder\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'fileid\' on mixed\\.$#',
+	'message' => '#^Cannot access offset 0 on array\\<int, array\\{filename\\: string\\|null, data\\: string\\|false\\|null, size\\?\\: string, path\\?\\: string, attachid\\?\\: string\\|null\\}\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'filename\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'module\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Cannot access property \\$mUsername on MailManager_Mailbox_Model\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'path\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'record\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mail_View\\:\\:process\\(\\) should return MailManager_Response\\|null but empty return statement found\\.$#',
-	'identifier' => 'return.empty',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Mail_View\\:\\:validateRequest\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Response\\:\\:isJSON\\(\\) invoked with 1 parameter, 0 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 10,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 3,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$mBox of class MailManager_Message_Model constructor expects string, false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$mime_encoded_text of function imap_utf8 expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$msgno of class MailManager_Message_Model constructor expects int, false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$name of method PHPMailer\\:\\:addAttachment\\(\\) expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$name of method PHPMailer\\:\\:addAttachment\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
@@ -28322,25 +26726,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$attachmentInfo might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$body might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$inline_cid might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
@@ -28356,30 +26742,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 5,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$status might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_MainUI_View\\:\\:validateRequest\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/MainUI.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_MassActionAjax_View\\:\\:getEmailFieldsInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/MassActionAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_MassActionAjax_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/MassActionAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string, int given\\.$#',
@@ -28430,33 +26792,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\:\\:saveAttachment\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\|MailManager_Draft_Model\\:\\:openMail\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\:\\:saveDraft\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:process\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 3,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class MailManager_Response does not have a constructor and must be instantiated without any parameters\\.$#',
-	'identifier' => 'new.noConstructor',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
@@ -28466,81 +26804,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relation_View\\:\\:getCurrentUserMailManagerAllowedModules\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relation_View\\:\\:getMailboxModel\\(\\) should return MailManager_Mailbox_Model but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relation_View\\:\\:linkToAvailableActions\\(\\) should return string but returns list\\<int, string\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relation_View\\:\\:lookupModuleRecordsWithEmail\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relation_View\\:\\:lookupRelModuleRecords\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relation_View\\:\\:process\\(\\) should return bool but returns MailManager_Response\\.$#',
-	'identifier' => 'return.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relation_View\\:\\:process\\(\\) should return bool but returns MailManager_Response\\|false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relation_View\\:\\:processFormData\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relation_View\\:\\:setParentForHelpDesk\\(\\) should return int but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relation_View\\:\\:setParentForHelpDesk\\(\\) should return int but returns string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relation_View\\:\\:validateRequest\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Relation_View\\:\\:ws_describe\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$qcreate_array$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
+	'message' => '#^Offset \'module\' might not exist on array\\{record\\: int\\|string\\|null, module\\: string\\|null, label\\: string\\|null, detailviewlink\\: string\\}\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 9,
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
@@ -28552,23 +26818,17 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 3,
+	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$key of method Vtiger_Base_Model\\:\\:set\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$wsId of method MailManager_Relation_View\\:\\:lookupRelModuleRecords\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
@@ -28580,31 +26840,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$text of method MailManager_Relation_View\\:\\:buildSearchQuery\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$user of function vtws_query_related expects Users, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
@@ -28612,30 +26848,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Part \\$minutes \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Relation_View\\:\\:\\$MODULES type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailManager_Relation_View\\:\\:\\$wsDescribeCache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$moduleName$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$allowedModules might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
@@ -28652,21 +26864,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$mailManagerAllowedModules might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$name might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$referenceFieldName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 5,
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
@@ -28674,36 +26874,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class MailManager_Response does not have a constructor and must be instantiated without any parameters\\.$#',
-	'identifier' => 'new.noConstructor',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Search.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Search_View\\:\\:process\\(\\) should return bool but returns MailManager_Response\\|false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Search.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Settings_View\\:\\:validateRequest\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Settings.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Response\\:\\:isJSON\\(\\) invoked with 1 parameter, 0 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/views/Settings.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$folders might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Settings.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method CRMEntity\\:\\:doLogin\\(\\)\\.$#',
@@ -49593,592 +47763,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/LoginHistory/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_DeleteMailBox_Action\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/actions/DeleteMailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_DeleteRule_Action\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/actions/DeleteRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFields\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/actions/SaveMailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_SaveRule_Action\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/actions/SaveRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_bool\\(\\) with bool will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/actions/ScanNow.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always false\\.$#',
-	'identifier' => 'if.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/actions/ScanNow.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_ScanNow_Action\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/actions/ScanNow.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_UpdateSequence_Action\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/actions/UpdateSequence.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailBox\\:\\:__construct\\(\\) has parameter \\$scannerinfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailBox\\:\\:connect\\(\\) has parameter \\$folder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailBox\\:\\:getFolders\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailBox\\:\\:getMessage\\(\\) has parameter \\$fetchbody with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailBox\\:\\:open\\(\\) has parameter \\$folder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailBox\\:\\:open\\(\\) has parameter \\$reopen with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailBox\\:\\:open\\(\\) should return true but returns bool\\.$#',
-	'identifier' => 'return.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailBox\\:\\:search\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailBox\\:\\:search\\(\\) has parameter \\$folder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailBox\\:\\:search\\(\\) has parameter \\$searchQuery with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$sequence of function imap_clearflag_full expects string, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$imap of class Vtiger_MailRecord constructor expects IMAP\\\\Connection, IMAP\\\\Connection\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$sequence of function imap_setflag_full expects string, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$imap of function imap_expunge expects IMAP\\\\Connection, IMAP\\\\Connection\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailBox\\:\\:\\$_imap has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailBox\\:\\:\\$_imapfolder has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailBox\\:\\:\\$_imapurl has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailBox\\:\\:\\$_mailboxsettings has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailBox\\:\\:\\$_needExpunge has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailBox\\:\\:\\$_scannerinfo has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailBox\\:\\:\\$debug has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailBox.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailParser\\:\\:__construct\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailParser\\:\\:getNextNode\\(\\) has parameter \\$node with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailParser\\:\\:getPrevNode\\(\\) has parameter \\$node with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailParser\\:\\:parse\\(\\) has parameter \\$node with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailParser\\:\\:parseHtml\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$source of method DOMDocument\\:\\:loadHTML\\(\\) expects string, array\\<string\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$version of class DOMDocument constructor expects string, null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailParser\\:\\:\\$msg has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$output might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function array_filter\\(\\) on a separate line has no effect\\.$#',
-	'identifier' => 'function.resultUnused',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$bcc on stdClass\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$cc on stdClass\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$from on stdClass\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$message_id on stdClass\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$parts on stdClass\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$subject on stdClass\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$to on stdClass\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$udate on stdClass\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__construct\\(\\) has parameter \\$fetchbody with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__construct\\(\\) has parameter \\$imap with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__convert_encoding\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__convert_encoding\\(\\) has parameter \\$from with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__convert_encoding\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__convert_encoding\\(\\) has parameter \\$to with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__getEmailIdList\\(\\) has parameter \\$inarray with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__getpart\\(\\) has parameter \\$imap with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__getpart\\(\\) has parameter \\$p with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__mime_decode\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__mime_decode\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__mime_decode\\(\\) has parameter \\$targetEncoding with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__mime_decode\\(\\) has parameter \\$words with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__mime_encode\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__mime_encode\\(\\) has parameter \\$charset with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__mime_encode\\(\\) has parameter \\$encoding with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__mime_encode\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__parseBody\\(\\) has parameter \\$imap with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:__parseHeader\\(\\) has parameter \\$imap with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:fetchBody\\(\\) has parameter \\$imap with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:getBodyHTML\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:getBodyText\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailRecord\\:\\:getBodyText\\(\\) has parameter \\$striptags with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function base64_decode expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function quoted_printable_decode expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$message_num of function imap_body expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$message_num of function imap_fetchbody expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$message_num of function imap_fetchstructure expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$message_num of function imap_headerinfo expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$section of function imap_fetchbody expects string, float\\|int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_attachments has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_bcc has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_body has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_bodyparsed has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_cc has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_charset has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_date has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_from has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_fromname has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_htmlmessage has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_isbodyhtml has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_messageid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_plainmessage has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_subject has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_to has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$_uniqueid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailRecord\\:\\:\\$debug has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'Caching Account \\[\' and mixed results in an error\\.$#',
@@ -50205,530 +47799,50 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'Reusing Cached Lead…\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'Reusing Cached…\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:applyAll\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:hasBodyRule\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:takeAction\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:GetAccountRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:GetAccountRecord\\(\\) has parameter \\$accountid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:GetContactRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:GetContactRecord\\(\\) has parameter \\$contactid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:GetLeadRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:GetTicketRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:GetTicketRecord\\(\\) has parameter \\$fromemail with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:GetTicketRecord\\(\\) has parameter \\$subjectOrId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:LookupAccount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:LookupContact\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:LookupContactOrAccount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:LookupContactOrAccount\\(\\) has parameter \\$checkWith with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:LookupContactOrAccount\\(\\) has parameter \\$fromemail with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:LookupLead\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:LookupTicket\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:LookupTicket\\(\\) has parameter \\$subjectOrId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:__toInteger\\(\\) has parameter \\$strvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:applyRule\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:applyRule\\(\\) has parameter \\$mailbox with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:applyRule\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:applyRule\\(\\) has parameter \\$mailscannerrule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:getAccountId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:getAccountId\\(\\) has parameter \\$contactId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:getMailBox\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:isMessageScanned\\(\\) has parameter \\$lookAtFolder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:isMessageScanned\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:markMessageScanned\\(\\) has parameter \\$crmid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:markMessageScanned\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:performScanNow\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:updateLastscan\\(\\) has parameter \\$folder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScanner\\:\\:updateLastscan\\(\\) invoked with 2 parameters, 1 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed\\> given\\.$#',
+	'message' => '#^Parameter \\#1 \\$array of function array_keys expects array, array\\<string, array\\<string, string\\|null\\>\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Part \\$lookAtFolder \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 4,
+	'message' => '#^Parameter \\#1 \\$imap of method Vtiger_MailRecord\\:\\:fetchBody\\(\\) expects IMAP\\\\Connection, IMAP\\\\Connection\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScanner\\:\\:\\$_cachedAccountIds has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScanner\\:\\:\\$_cachedAccounts has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScanner\\:\\:\\$_cachedContactIds has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScanner\\:\\:\\$_cachedContacts has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScanner\\:\\:\\$_cachedLeadIds has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScanner\\:\\:\\$_cachedLeads has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScanner\\:\\:\\$_cachedTicketIds has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScanner\\:\\:\\$_cachedTickets has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScanner\\:\\:\\$_generalIgnoreFolders has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScanner\\:\\:\\$_mailbox has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScanner\\:\\:\\$_scannerinfo has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScanner\\:\\:\\$debug has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$_from on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method GetAccountRecord\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method GetContactRecord\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateAccount\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateAccount\\(\\) has parameter \\$mailscanner with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateAccount\\(\\) has parameter \\$mailscannerrule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateContact\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateContact\\(\\) has parameter \\$mailscanner with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateContact\\(\\) has parameter \\$mailscannerrule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateLead\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateLead\\(\\) has parameter \\$mailscanner with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateLead\\(\\) has parameter \\$mailscannerrule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateNewEmail\\(\\) has parameter \\$linkfocus with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateNewEmail\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateTicket\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateTicket\\(\\) has parameter \\$mailscanner with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__CreateTicket\\(\\) has parameter \\$mailscannerrule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__LinkToRecord\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__LinkToRecord\\(\\) has parameter \\$mailscanner with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__SaveAttachements\\(\\) has parameter \\$basefocus with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__SaveAttachements\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__SaveAttachmentFile\\(\\) has parameter \\$attachid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__SaveAttachmentFile\\(\\) has parameter \\$filecontent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__SaveAttachmentFile\\(\\) has parameter \\$filename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__UpdateTicket\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__UpdateTicket\\(\\) has parameter \\$mailscanner with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__UpdateTicket\\(\\) has parameter \\$mailscannerrule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__UpdateTicket\\(\\) has parameter \\$regexMatchInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:__construct\\(\\) has parameter \\$foractionid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:apply\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:apply\\(\\) has parameter \\$mailscanner with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:apply\\(\\) has parameter \\$mailscannerrule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:apply\\(\\) has parameter \\$matchresult with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:getName\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:initialize\\(\\) has parameter \\$foractionid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:linkMail\\(\\) has parameter \\$relatedTo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:update\\(\\) has parameter \\$actiontext with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerAction\\:\\:update\\(\\) has parameter \\$ruleid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$ownerId of function vtws_getOwnerType expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
 ];
@@ -50745,74 +47859,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerAction\\:\\:\\$STORAGE_FOLDER has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$subjectOrId of method Vtiger_MailScanner\\:\\:GetTicketRecord\\(\\) expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerAction\\:\\:\\$actionid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerAction\\:\\:\\$actiontext has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerAction\\:\\:\\$actiontype has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerAction\\:\\:\\$debug has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerAction\\:\\:\\$lookup has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerAction\\:\\:\\$module has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerAction\\:\\:\\$recordSource has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerAction\\:\\:\\$scannerid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerAction\\:\\:\\$sequence has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method MailScannerEntityMethodManager\\:\\:executeMethod\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'method.void',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$linktoid might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
 ];
@@ -50823,754 +47877,28 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerEntityMethodManager.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailScannerEntityMethodManager\\:\\:addEntityMethod\\(\\) has parameter \\$functionName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Trying to invoke string\\|null but it might not be a callable\\.$#',
+	'identifier' => 'callable.nonCallable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerEntityMethodManager.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method MailScannerEntityMethodManager\\:\\:addEntityMethod\\(\\) has parameter \\$functionPath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerEntityMethodManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailScannerEntityMethodManager\\:\\:addEntityMethod\\(\\) has parameter \\$methodName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerEntityMethodManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailScannerEntityMethodManager\\:\\:executeMethod\\(\\) has parameter \\$methodName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerEntityMethodManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailScannerEntityMethodManager\\:\\:executeMethod\\(\\) has parameter \\$params with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerEntityMethodManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailScannerEntityMethodManager\\:\\:methodsForModule\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerEntityMethodManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property MailScannerEntityMethodManager\\:\\:\\$adb has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerEntityMethodManager.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:__construct\\(\\) has parameter \\$scannername with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:checkRescan\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:enableFoldersForScan\\(\\) has parameter \\$folderinfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:getAsMap\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:getFolderInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:getLastscan\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:getLastscan\\(\\) has parameter \\$folderName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:initialize\\(\\) has parameter \\$scannername with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:needRescan\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:needRescan\\(\\) has parameter \\$folderName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:updateFolderInfo\\(\\) has parameter \\$foldernames with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:updateFolderInfo\\(\\) has parameter \\$rescanFolder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:updateLastscan\\(\\) has parameter \\$enabledForScan with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:updateLastscan\\(\\) has parameter \\$folderName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:updateLastscan\\(\\) has parameter \\$rescanFolder with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$connecturl has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$debug has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$isvalid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$lastscan has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$markas has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$password has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$protocol has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$rescan has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$rules has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$scannerid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$scannername has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$searchfor has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$server has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$sslmethod has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$ssltype has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$time_zone has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$timezone has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerInfo\\:\\:\\$username has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:__CreateDefaultMatchResult\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:__CreateMatchResult\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:__CreateMatchResult\\(\\) has parameter \\$condition with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:__CreateMatchResult\\(\\) has parameter \\$matches with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:__CreateMatchResult\\(\\) has parameter \\$searchfor with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:__construct\\(\\) has parameter \\$forruleid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:apply\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:apply\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:applyAll\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:applyAll\\(\\) has parameter \\$includingBody with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:applyAll\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:find\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:find\\(\\) has parameter \\$condition with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:find\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:find\\(\\) has parameter \\$searchfor with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:hasRegexMatch\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:hasRegexMatch\\(\\) has parameter \\$matchresult with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:initialize\\(\\) has parameter \\$forruleid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:isMatching\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:isMatching\\(\\) has parameter \\$matchfound1 with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:isMatching\\(\\) has parameter \\$matchfound2 with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:resetSequence\\(\\) has parameter \\$ruleid1 with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:resetSequence\\(\\) has parameter \\$ruleid2 with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:resetSequence\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:takeAction\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:takeAction\\(\\) has parameter \\$mailrecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:takeAction\\(\\) has parameter \\$mailscanner with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:takeAction\\(\\) has parameter \\$matchresult with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:updateAction\\(\\) has parameter \\$actionid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_MailScannerRule\\:\\:updateAction\\(\\) has parameter \\$actiontext with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$actions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$assigned_to has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$bcc has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$body has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$bodyop has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$cc has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$debug has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$fromaddress has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$isvalid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$matchusing has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$ruleid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$scannerid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$sequence has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$subject has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$subjectop has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$toaddress has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$useaction has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'message' => '#^Argument of an invalid type list\\<string\\>\\|string supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
+	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$qualifiedModuleName \\(string\\) of method Settings_MailConverter_BodyRule_Model\\:\\:getCleanInstance\\(\\) is incompatible with type int\\.$#',
-	'identifier' => 'parameter.defaultValue',
+	'message' => '#^Cannot access property \\$scannerid on Vtiger_MailScannerAction\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
+	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_BodyRule_Model\\:\\:deleteBodyRule\\(\\) has parameter \\$ruleId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot call method update\\(\\) on Vtiger_MailScannerAction\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_BodyRule_Model\\:\\:deleteBodyRule\\(\\) has parameter \\$scannerId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_BodyRule_Model\\:\\:getBody\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_BodyRule_Model\\:\\:getCleanInstance\\(\\) should return Settings_MailConverter_RuleRecord_Model but returns object\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_BodyRule_Model\\:\\:getDelimiter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_BodyRule_Model\\:\\:getMapping\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_BodyRule_Model\\:\\:getModuleFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_BodyRule_Model\\:\\:getModuleFields\\(\\) has parameter \\$action with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_BodyRule_Model\\:\\:getModuleNameByAction\\(\\) has parameter \\$action with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_BodyRule_Model\\:\\:parseBody\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_BodyRule_Model\\:\\:parseBody\\(\\) has parameter \\$bodyText with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_BodyRule_Model\\:\\:parseBody\\(\\) has parameter \\$delimeter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_MailConverter_BodyRule_Model\\:\\:\\$_bodyruleMappingTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_MailConverter_BodyRule_Model\\:\\:\\$_bodyruleTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$data might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/BodyRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Field_Model\\:\\:getEditablePicklistValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Field_Model\\:\\:getFieldDataType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Field_Model\\:\\:getPickListValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Field_Model\\:\\:getPicklistColors\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Field_Model\\:\\:getRadioOptions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Field_Model\\:\\:isEditable\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_MailConverter_Field_Model\\:\\:\\$timeZonePickListValues has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$options might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Module_Model\\:\\:getDefaultId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Module_Model\\:\\:getFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Module_Model\\:\\:getFolders\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Module_Model\\:\\:getMailboxes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Module_Model\\:\\:getScannedFolders\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Module_Model\\:\\:getScannerName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Module_Model\\:\\:getSetupRuleFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Module_Model\\:\\:updateFolders\\(\\) has parameter \\$scannerId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_MailConverter_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
+	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'scannerid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
@@ -51579,103 +47907,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getFields\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getName\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getParentName\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:getCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:getDetailViewFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:getDisplayValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:getFoldersList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:getId\\(\\) should return int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:getInstanceById\\(\\) should return Settings_MailConverter_Record_Model but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:getName\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:getRecordLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:getUpdatedFoldersList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:isFieldEditable\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Record_Model\\:\\:updateSequence\\(\\) has parameter \\$sequencesList with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$password of method Settings_MailConverter_Record_Model\\:\\:__crypt\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function validateServerName expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$scannername of class Vtiger_MailScannerInfo constructor expects string\\|false\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
@@ -51693,52 +47925,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Part \\$folderId \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_MailConverter_Record_Model\\:\\:\\$module has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$mailBox might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleField_Model\\:\\:getFieldDataType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleField_Model\\:\\:getPickListValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleField_Model\\:\\:getRadioOptions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$options might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleField.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property SqlResultIteratorRow\\:\\:\\$method_name\\.$#',
@@ -51749,6 +47939,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property SqlResultIteratorRow\\:\\:\\$module_name\\.$#',
 	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
 ];
@@ -51765,123 +47961,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset string\\|null on 0\\|0\\.0\\|\'\'\\|\'0\'\\|array\\<string, Vtiger_MailScannerAction\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getActions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getAssignedTo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getAssignedTo\\(\\) has parameter \\$ruleId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getAssignedTo\\(\\) has parameter \\$scannerId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getDefaultActions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getDefaultConditions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getId\\(\\) should return int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getInstanceById\\(\\) should return Settings_MailConverter_RuleRecord_Model but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getRecordLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getRule\\(\\) has parameter \\$ruleId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getRule\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getRule\\(\\) should return array but returns Settings_MailConverter_RuleRecord_Model\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getRule\\(\\) should return array but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:getScannerId\\(\\) should return int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:save\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function reset is passed by reference, so it expects variables only\\.$#',
-	'identifier' => 'argument.byRef',
-	'count' => 4,
+	'message' => '#^Parameter \\#1 \\$array of function reset expects array\\|object, array\\<string, Vtiger_MailScannerAction\\>\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
 ];
 $ignoreErrors[] = [
@@ -51897,64 +47979,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_MailConverter_RuleRecord_Model\\:\\:\\$actions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$bcc \\(string\\|false\\|null\\) does not accept mixed\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_MailConverter_RuleRecord_Model\\:\\:\\$assignedTo has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$cc \\(string\\|false\\|null\\) does not accept mixed\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_MailConverter_RuleRecord_Model\\:\\:\\$bcc has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_MailConverter_RuleRecord_Model\\:\\:\\$cc has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$actionModel might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_Edit_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_EditRule_View\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/views/EditRule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getListViewLinks\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_MailConverter_List_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getSetupRuleFields\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/views/RuleAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:saveMenuStruncture\\(\\)\\.$#',

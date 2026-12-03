@@ -14,42 +14,63 @@
  */
 class Vtiger_MailRecord {
 	// FROM address(es) list 
+	// MailManager_Message_Model では setFrom() で文字列が入る
+	/** @var list<string>|string */
 	var $_from;
 	// TO address(es) list
+	// MailManager_Message_Model では setTo() で文字列が入る
+	/** @var list<string>|string */
 	var $_to;
 	//var $_replyto;
 
 	// CC address(es) list
+	/** @var list<string> */
 	var $_cc;
 	// BCC address(es) list
+	/** @var list<string> */
 	var $_bcc;
-	// DATE
+	// DATE（ヘッダーの udate。MailManager_Message_Model では日付文字列も入る）
+	/** @var int|string */
 	var $_date;
 	// SUBJECT
+	/** @var string */
 	var $_subject;
 	// BODY (either HTML / PLAIN message)
+	/** @var string */
 	var $_body;
      // Name of Mail Sender 
+    /** @var string */
     var $_fromname;
     // CHARSET of the body content
+	/** @var string|null */
 	var $_charset;
 	// If HTML message was set as body content
+	/** @var bool */
 	var $_isbodyhtml;
 	// PLAIN message of the original email
+	// MailManager_Message_Model::readFromDB() では bool が入る
+	/** @var string|bool */
 	var $_plainmessage = false;
 	// HTML message of the original email
+	/** @var string|bool */
 	var $_htmlmessage = false;
 	// ATTACHMENTS list of the email
+	// ここではファイル名 => 内容。MailManager_Message_Model ではファイル情報の配列のリスト
+	/** @var array<string|int, string|false|array<string, mixed>>|false */
 	var $_attachments = false;
 	// UNIQUEID associated with the email (Message-ID|udate format)
+	/** @var string|false */
 	var $_uniqueid = false;
 	// Raw Message-ID header value
+	/** @var string|false */
 	var $_messageid = false;
 
 	// Flag to avoid re-parsing the email body.
+	/** @var bool */
 	var $_bodyparsed = false;
 
 	/** DEBUG Functionality. */
+	/** @var bool|null */
 	var $debug = false;
 	/**
 	 * @param string|list<int|string>|bool $message
@@ -70,8 +91,9 @@ class Vtiger_MailRecord {
 	 */
 	function __toString() {
 		$tostring = '';
-		$tostring .= 'FROM: [' . implode(',', $this->_from) . ']';
-		$tostring .= ',TO: [' . implode(',', $this->_to) . ']';
+		// MailManager_Message_Model では文字列のこともある（implode() に渡すと TypeError になっていた）
+		$tostring .= 'FROM: [' . (is_array($this->_from) ? implode(',', $this->_from) : $this->_from) . ']';
+		$tostring .= ',TO: [' . (is_array($this->_to) ? implode(',', $this->_to) : $this->_to) . ']';
 		if (!empty($this->_cc))
 		    $tostring .= ',CC: [' . implode(',', $this->_cc) . ']';
 		if (!empty($this->_bcc))
@@ -83,7 +105,9 @@ class Vtiger_MailRecord {
 
 	/**
 	 * Constructor.
+	 * @param IMAP\Connection $imap
 	 * @param int|string $messageid
+	 * @param bool $fetchbody
 	 */
 	function __construct($imap, $messageid, $fetchbody=true) {
 		$this->__parseHeader($imap, $messageid);
@@ -92,6 +116,8 @@ class Vtiger_MailRecord {
 
 	/**
 	 * Get body content as Text.
+	 * @param bool $striptags
+	 * @return string|bool|null
 	 */
 	function getBodyText($striptags=true) {
 		$bodytext = $this->_body;
@@ -102,13 +128,14 @@ class Vtiger_MailRecord {
 			// TODO This conversion can added multiple lines if 
 			// content is displayed directly on HTML page
 			$bodytext = preg_replace("/<br>/", "\n", $bodytext);
-			$bodytext = strip_tags($bodytext);
+			$bodytext = strip_tags((string) $bodytext);
 		}
 		return $bodytext;
 	}
 
 	/**
 	 * Get body content as HTML.
+	 * @return string|null
 	 */
 	function getBodyHTML() {
 		$bodyhtml = $this->_body;
@@ -121,6 +148,7 @@ class Vtiger_MailRecord {
 
 	/**
 	 * Fetch the mail body from server.
+	 * @param IMAP\Connection $imap
 	 * @param int|string $messageid
 	 * @return void
 	 */
@@ -131,6 +159,7 @@ class Vtiger_MailRecord {
 	/**
 	 * Parse the email id from the mail header text.
 	 * @access private
+	 * @param list<stdClass>|null $inarray
 	 * @return list<string>
 	 */
 	function __getEmailIdList($inarray) {
@@ -144,6 +173,10 @@ class Vtiger_MailRecord {
 	
 	/**
 	 * Helper function to convert the encoding of input to target charset.
+	 * @param string $input
+	 * @param string $to
+	 * @param string|false|null $from
+	 * @return string|false
 	 */
 	static function __convert_encoding($input, $to, $from = false) {
 		static $mb_function = NULL;
@@ -153,7 +186,7 @@ class Vtiger_MailRecord {
 		if ($iconv_function === NULL) $iconv_function = function_exists('iconv');
 
 		if($mb_function) {
-			if(!$from) $from = mb_detect_encoding($input);
+			if(!$from) $from = (string) mb_detect_encoding($input);
 
 			if(strtolower(trim($to)) == strtolower(trim($from))) {                         
 					return $input;
@@ -166,16 +199,19 @@ class Vtiger_MailRecord {
 	
 	/**
 	 * MIME decode function to parse IMAP header or mail information
+	 * @param string $input
+	 * @param list<string|false>|null $words
+	 * @param string $targetEncoding
+	 * @return string
 	 */
 	static function __mime_decode($input, &$words=null, $targetEncoding='UTF-8') {
 		if(is_null($words)) $words = array();
 		$returnvalue = $input;
 		
 		preg_match_all('/=\?([^\?]+)\?([^\?]+)\?([^\?]+)\?=/', $input, $matches);
-                if($matches) array_filter($matches);
                 if(php7_count($matches[0])>0){
                 $decodedArray=  imap_mime_header_decode($input);
-                foreach($decodedArray as $part=>$prop){
+                foreach($decodedArray ?: array() as $part=>$prop){
                             $decodevalue=$prop->text;
                             $charset=$prop->charset;
 				if($charset == "default") {
@@ -193,6 +229,10 @@ class Vtiger_MailRecord {
 	
 	/**
 	 * MIME encode function to prepare input to target charset supported by normal IMAP clients.
+	 * @param string $input
+	 * @param string $encoding
+	 * @param string $charset
+	 * @return string|false
 	 */
 	static function __mime_encode($input, $encoding='Q', $charset='iso-8859-1') {
 		$returnvalue = $input;		
@@ -200,12 +240,12 @@ class Vtiger_MailRecord {
 		
 		if(strtoupper($encoding) == 'B' ) {
 			$returnvalue = self::__convert_encoding($input, $charset);
-			$returnvalue = base64_encode($returnvalue);
+			$returnvalue = base64_encode((string) $returnvalue);
 			$encoded = true;
 		} else {
 			$returnvalue = self::__convert_encoding($input, $charset);
 			if(function_exists('imap_qprint')) {
-				$returnvalue = imap_qprint($returnvalue);
+				$returnvalue = imap_qprint((string) $returnvalue);
 				$encoded = true;
 			} else {
 				// TODO: Handle case when imap_qprint is not available.
@@ -220,6 +260,7 @@ class Vtiger_MailRecord {
 	/**
 	 * Parse header of the email.
 	 * @access private
+	 * @param IMAP\Connection $imap
 	 * @param int|string $messageid
 	 * @return void
 	 */
@@ -227,7 +268,9 @@ class Vtiger_MailRecord {
 		$this->_from = Array();
 		$this->_to = Array();
 
-		$mailheader = imap_headerinfo($imap, $messageid);
+		$mailheader = imap_headerinfo($imap, (int) $messageid);
+		// 取得できなかったときは false のプロパティを読んで null になっていた。空のオブジェクトにしても同じく null になる
+		if ($mailheader === false) $mailheader = new stdClass();
 
 		$this->_messageid = $mailheader->message_id;
 		$this->_uniqueid = $mailheader->message_id . '|' . $mailheader->udate;
@@ -245,11 +288,14 @@ class Vtiger_MailRecord {
 	}
 	// Modified: http://in2.php.net/manual/en/function.imap-fetchstructure.php#85685
 	/**
+	 * @param IMAP\Connection $imap
 	 * @param int|string $messageid
 	 * @return void
 	 */
 	function __parseBody($imap, $messageid) {
-		$structure = imap_fetchstructure($imap, $messageid);
+		$structure = imap_fetchstructure($imap, (int) $messageid);
+		// 取得できなかったときは false のプロパティを読んで null になっていた。空のオブジェクトにしても同じく null になる
+		if ($structure === false) $structure = new stdClass();
 
 		$this->_plainmessage = '';
 		$this->_htmlmessage = '';
@@ -266,25 +312,28 @@ class Vtiger_MailRecord {
 
 		// Set the body (either plain or html content)
 		if($this->_htmlmessage != '') {
-			$this->_body = $this->_htmlmessage;
+			$this->_body = (string) $this->_htmlmessage; // ここでは必ず文字列
 			$this->_isbodyhtml = true;
 		} else {
-			$this->_body = $this->_plainmessage;
+			$this->_body = (string) $this->_plainmessage; // ここでは必ず文字列
 		}
 
 		if($this->_attachments) {
+			$attachments = $this->_attachments;
 			$this->log("Attachments: ");
 		    $filename = array();
 		    $content = array();
-		    $attachmentKeys = array_keys($this->_attachments);
+		    $attachmentKeys = array_keys($attachments);
 		    for ($i = 0; $i < php7_count($attachmentKeys); $i++) {
-				$filename[$i] = self::__mime_decode($attachmentKeys[$i]);
-				$content[$i] = $this->_attachments[$attachmentKeys[$i]];
+				$filename[$i] = self::__mime_decode((string) $attachmentKeys[$i]);
+				$content[$i] = $attachments[$attachmentKeys[$i]];
 		    }
 		    unset($this->_attachments);
+		    $renamed = array();
 		    for ($i = 0; $i < php7_count($attachmentKeys); $i++) {
-				$this->_attachments[$filename[$i]] = $content[$i];
+				$renamed[$filename[$i]] = $content[$i];
 		    }
+		    $this->_attachments = $renamed;
 			$this->log(array_keys($this->_attachments));
 		}
 
@@ -292,8 +341,10 @@ class Vtiger_MailRecord {
 	}
 	// Modified: http://in2.php.net/manual/en/function.imap-fetchstructure.php#85685	
 	/**
-	 * @param float|int|string $partno
+	 * @param IMAP\Connection $imap
 	 * @param int|string $messageid
+	 * @param stdClass $p imap_fetchstructure() の部品
+	 * @param int|string $partno
 	 * @return void
 	 */
 	function __getpart($imap, $messageid, $p, $partno) {
@@ -301,12 +352,12 @@ class Vtiger_MailRecord {
     	
 	    // DECODE DATA
     	$data = ($partno)? 
-			imap_fetchbody($imap,$messageid,$partno):  // multipart
-			imap_body($imap,$messageid);               // not multipart
+			imap_fetchbody($imap,(int) $messageid,(string) $partno):  // multipart
+			imap_body($imap,(int) $messageid);               // not multipart
 	
 		// Any part may be encoded, even plain text messages, so check everything.
-    	if ($p->encoding==4) $data = quoted_printable_decode($data);
-		elseif ($p->encoding==3) $data = base64_decode($data);
+    	if ($p->encoding==4) $data = quoted_printable_decode((string) $data);
+		elseif ($p->encoding==3) $data = base64_decode((string) $data);
 		// no need to decode 7-bit, 8-bit, or binary
 
     	// PARAMETERS
@@ -337,7 +388,7 @@ class Vtiger_MailRecord {
     		
         	// Messages may be split in different parts because of inline attachments,
 	        // so append parts together with blank row.
-    	    if (strtolower($p->subtype)=='plain') $this->_plainmessage .= trim($data) ."\n\n";
+    	    if (strtolower($p->subtype)=='plain') $this->_plainmessage .= trim((string) $data) ."\n\n";
 	        else $this->_htmlmessage .= $data ."<br><br>";			
 		}
 

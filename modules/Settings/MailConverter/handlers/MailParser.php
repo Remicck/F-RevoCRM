@@ -10,33 +10,39 @@
 
 class Vtiger_MailParser {
 
+	/** @var string|false */
 	var $msg = false;
 
+	/**
+	 * @param string $string
+	 */
 	function __construct($string) {
 		$this->msg = mb_convert_encoding($string, 'HTML-ENTITIES', 'UTF-8');
 	}
 
-	/*
+	/**
 	 * Function to parse html content to plain text preserving the html structure
+	 * @return string|false
 	 */
 	function parseHtml() {
-		$this->msg = str_replace("\r\n", "\n", $this->msg);
+		$this->msg = str_replace("\r\n", "\n", (string) $this->msg); // false は '' として扱われていた
 		$this->msg = str_replace("\r", "\n", $this->msg);
 
-		$domElement = new DOMDocument(null, 'UTF-8');
+		$domElement = new DOMDocument('', 'UTF-8'); // 以前は null を渡し、'' として扱われていた
 		if(!@$domElement->loadHTML($this->msg)) {
 			return $this->msg;
 		}
 
 		$result = $this->parse($domElement);
-		$result = preg_replace("/[ \t]*\n[ \t]*/im", "\n", $result);
-		$result = str_replace("\xc2\xa0",' ',  $result);
+		$result = preg_replace("/[ \t]*\n[ \t]*/im", "\n", (string) $result);
+		$result = str_replace("\xc2\xa0",' ',  (string) $result);
 		$result = trim(str_replace("Â", " ", strip_tags($result)));
 
 		return $result;
 	}
 
 	/**
+	 * @param DOMNode $node
 	 * @return string|null
 	 */
 	function getNextNode($node) {
@@ -56,6 +62,7 @@ class Vtiger_MailParser {
 	}
 
 	/**
+	 * @param DOMNode $node
 	 * @return string|null
 	 */
 	function getPrevNode($node) {
@@ -75,6 +82,7 @@ class Vtiger_MailParser {
 	}
 
 	/**
+	 * @param DOMNode $node
 	 * @return string|null
 	 */
 	function parse($node) {
@@ -89,13 +97,16 @@ class Vtiger_MailParser {
 		$nextName = $this->getNextNode($node);
 		$prevName = $this->getPrevNode($node);
 		$name = strtolower($node->nodeName);
-		$parentNodeName = strtolower($node->parentNode->nodeName);
+		// 親が無い（DOMDocument）ときは以前も警告を出して '' になっていた
+		$parentNodeName = strtolower((string) $node->parentNode?->nodeName);
 		$firstChildNode='';
 		$firstChildName='';
-		if($node->childNodes){
-			$firstChildNode = $node->childNodes->item(0);
-			$firstChildName = strtolower($firstChildNode->nodeName);
-		}
+		// div の最初の子が div のときは未定義のまま .= していた（'' から始めても結果は同じ）
+		$output = '';
+		// childNodes は PHP 8 では常に DOMNodeList（子が無ければ空）なので、以前の if($node->childNodes) は常に真だった
+		$firstChildNode = $node->childNodes->item(0);
+		// 子が無いときは以前も警告を出して '' になっていた
+		$firstChildName = strtolower((string) $firstChildNode?->nodeName);
 		switch($name) {
 			case "hr"      : return "-------------------------------------------\n";
 
@@ -130,12 +141,11 @@ class Vtiger_MailParser {
 							 break;
 		}
 
-		if($node->childNodes) {
-			for($i = 0; $i < $node->childNodes->length; $i++) {
-				$n = $node->childNodes->item($i);
-				$text = $this->parse($n);
-				$output .= $text;
-			}
+		for($i = 0; $i < $node->childNodes->length; $i++) {
+			/** @var DOMNode $n 0 ～ length-1 の番号なので null にならない */
+			$n = $node->childNodes->item($i);
+			$text = $this->parse($n);
+			$output .= $text;
 		}
 
 		switch($name) {
@@ -162,7 +172,8 @@ class Vtiger_MailParser {
 							 }
 							 break;
 
-			case "img"     : $src = $node->getAttribute("src");
+			case "img"     : /** @var DOMElement $node 名前が img のノードは要素 */
+							 $src = $node->getAttribute("src");
 							 $alt = $node->getAttribute("alt");
 							 if($alt == null) {
 								 $output = "[Image]($src)";

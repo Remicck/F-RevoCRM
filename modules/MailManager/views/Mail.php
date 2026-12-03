@@ -40,13 +40,14 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 			$viewer->assign('ATTACHMENTS', $mail->attachments(false));
 			$body = $mail->body();
 			$inlineAttachments = $mail->inlineAttachments();
+			$inline_cid = null; // インライン添付が無いときは未定義（null）のままテンプレートに渡していた
 			if(is_array($inlineAttachments)) {
 				foreach($inlineAttachments as $index => $att) {
 					$cid = $att['cid'];
-					$attch_name = Vtiger_MailRecord::__mime_decode($att['filename']);
+					$attch_name = Vtiger_MailRecord::__mime_decode((string) $att['filename']);
 					$id = $mail->muid();
 					$src = "index.php?module=MailManager&view=Index&_operation=mail&_operationarg=attachment_dld&_muid=$id&_atname=".urlencode($attch_name);
-					$body = preg_replace('/cid:'.$cid.'/', $src, $body);
+					$body = preg_replace('/cid:'.$cid.'/', $src, (string) $body);
 					$inline_cid[$attch_name] = $cid;
 				}
 			}
@@ -60,7 +61,6 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 					'msgno' => $mail->msgNo(), 'msguid' => $mail->uniqueid(),
 					'folder' => $foldername, 'to' => $mail->to() );
 
-			$response->isJson(true);
 			$response->setResult( array(
 					'folder' => $foldername, 'unread' => $folder->unreadCount(),
 					'ui' => $uicontent, 'meta' => $metainfo )
@@ -86,7 +86,6 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 				}
 			}
 
-			$response->isJson(true);
 			$response->setResult ( array('folder' => $foldername, 'unread' => $folder->unreadCount()+1,
 					'status' => true, 'msgno' => $request->get('_msgno') ));
 
@@ -97,7 +96,6 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 			$connector = $this->getConnector($foldername);
 			$connector->deleteMail($msg_no);
 
-			$response->isJson(true);
 			$response->setResult(array('folder' => $foldername,'status'=>true));
 
 		} else if('move' == $this->getOperationArg($request) && $request->validateWriteAccess()) {
@@ -109,7 +107,6 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 			$connector = $this->getConnector($foldername);
 			$connector->moveMail($msg_no, $moveToFolder);
 
-			$response->isJson(true);
 			$response->setResult(array('folder' => $foldername,'status'=>true));
 
 		} else if ('send' == $this->getOperationArg($request) && $request->validateWriteAccess()) {
@@ -120,6 +117,7 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 
 			$to_string = rtrim($request->get('to'), ',');
 			$connector = $this->getConnector('__vt_drafts');
+			$status = null; // 宛先が無いときは未定義（null）のままだった
 
 			if (!empty($to_string)) {
 				$toArray = explode(',', $to_string);
@@ -128,7 +126,7 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 					$referenceArray = Array('Contacts','Accounts','Leads');
 					for($j=0; $j<php7_count($referenceArray); $j++) {
 						$val = $referenceArray[$j];
-						if (!empty($relatedtos) && is_array($relatedtos)) {
+						if (!empty($relatedtos)) { // lookupMailInVtiger() は常に配列を返す（以前の is_array() は常に真だった）
 							for($i=0; $i<php7_count($relatedtos); $i++) {
 								if($i == php7_count($relatedtos)-1) {
 									$relateto = vtws_getIdComponents($relatedtos[$i]['record']);
@@ -238,10 +236,8 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 			}
 
 			if ($status === true) {
-				$response->isJson(true);
 				$response->setResult( array('sent'=> true) );
 			} else {
-				$response->isJson(true);
 				$response->setError(112, 'please verify outgoing server.');
 			}
 
@@ -279,7 +275,6 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 
 			$connector = $this->getConnector('__vt_drafts');
 			$draftMail = $connector->getDraftMail($request);
-			$response->isJson(true);
 			$response->setResult(array($draftMail));
 
 		} elseif('save' == $this->getOperationArg($request) && $request->validateWriteAccess()) {
@@ -287,7 +282,6 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 			$connector = $this->getConnector('__vt_drafts');
 			$draftId = $connector->saveDraft($request);
 
-			$response->isJson(true);
 			if(!empty($draftId)) {
 				$response->setResult( array('success'=> true,'emailid'=>$draftId) );
 			} else {
@@ -299,7 +293,6 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 			$connector = $this->getConnector('__vt_drafts');
 			$deleteResponse = $connector->deleteAttachment($request);
 
-			$response->isJson(true);
 			$response->setResult(array('success'=> $deleteResponse));
 
 		} elseif('forward' == $this->getOperationArg($request) && $request->validateWriteAccess()) {
@@ -315,10 +308,12 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 			$draftConnector = $this->getConnector('__vt_drafts');
 			$draftId = $draftConnector->saveDraft($request);
 
+			$inline_cid = null; // インライン添付が無いときは未定義（null）のままだった
+			$attachmentInfo = null; // 保存する添付が無いときは未定義（null）のままだった
 			if(is_array($inlineAttachments)) {
 				foreach($inlineAttachments as $index => $att) {
 					$cid = $att['cid'];
-					$attch_name = imap_utf8($att['filename']);
+					$attch_name = imap_utf8((string) $att['filename']);
 					$id = $mail->muid();
 					$src = "index.php?module=MailManager&view=Index&_operation=mail&_operationarg=attachment_dld&_muid=$id&_atname=$attch_name";
 					$body = preg_replace('/cid:'.$cid.'/', $src, $body);
@@ -332,9 +327,10 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 						continue;
 					}
 					$attachInfo = $mail->__SaveAttachmentFile($aValue['filename'], $aValue['data']);
-					if(is_array($attachInfo) && !empty($attachInfo) && $attachInfo['size'] > 0) {
+					// __SaveAttachmentFile() は必ず空でない配列を返す（以前の is_array() && !empty() の確認は常に真だった）
+					if($attachInfo['size'] > 0) {
 
-						if(!MailManager::checkModuleWriteAccessForCurrentUser('Documents')) return;
+						if(!MailManager::checkModuleWriteAccessForCurrentUser('Documents')) return null;
 
 						$document = CRMEntity::getInstance('Documents');
 						$document->column_fields['notes_title']      = $attachInfo['name'];
@@ -355,12 +351,14 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 					unset($aValue['data']);
 				}
 			}
-			$response->isJson(true);
 			$response->setResult(array('attachments'=>$attachmentInfo, 'emailid'=>$draftId));
 		}
 		return $response;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		return $request->validateReadAccess();
 	}

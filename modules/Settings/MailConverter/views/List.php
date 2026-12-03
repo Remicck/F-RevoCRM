@@ -16,6 +16,7 @@ class Settings_MailConverter_List_View extends Settings_Vtiger_Index_View {
 	public function preProcess (Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);
 		$qualifiedModuleName = $request->getModule(false);
+		/** @var Settings_Vtiger_ListView_Model $listViewModel getInstance() の PHPDoc（Settings_Vtiger_Module_Model）は誤り */
 		$listViewModel = Settings_Vtiger_ListView_Model::getInstance($qualifiedModuleName);
 		$viewer = $this->getViewer($request);
 		$viewer->assign('LISTVIEW_LINKS', $listViewModel->getListViewLinks());
@@ -38,6 +39,7 @@ class Settings_MailConverter_List_View extends Settings_Vtiger_Index_View {
 			$scannerId = Settings_MailConverter_Module_Model::getDefaultId();
 		}
 		$qualifiedModuleName = $request->getModule(false);
+		/** @var Settings_Vtiger_ListView_Model $listViewModel getInstance() の PHPDoc（Settings_Vtiger_Module_Model）は誤り */
 		$listViewModel = Settings_Vtiger_ListView_Model::getInstance($qualifiedModuleName);
 		$recordExists = Settings_MailConverter_Module_Model::MailBoxExists();
 		$recordModel = Settings_MailConverter_Record_Model::getAll();
@@ -65,7 +67,7 @@ class Settings_MailConverter_List_View extends Settings_Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);

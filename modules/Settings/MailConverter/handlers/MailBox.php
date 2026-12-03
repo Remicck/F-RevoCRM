@@ -14,23 +14,35 @@ require_once('modules/Settings/MailConverter/handlers/MailRecord.php');
 
 /**
  * Class to work with server mailbox.
+ *
+ * Vtiger_MailScannerInfo::getAsMap() の値に port・readonly を足したもの
+ * @phpstan-type MailBoxSettings array{scannerid: int|string|false|null, scannername: string|false|null, server: string|false|null, protocol: string|false|null, username: string|false|null, password: bool|string|null, ssltype: string|false|null, sslmethod: string|false|null, connecturl: string|false|null, searchfor: string|false|null, markas: string|false|null, isvalid: bool|string|null, time_zone: string|false|null, rules: list<Vtiger_MailScannerRule>|false, requireRescan: int|string|false, port?: string, readonly?: string}
  */
 class Vtiger_MailBox {
 	// Mailbox credential information
-	var $_scannerinfo = false;
+	// 以前は既定値 false だったが、コンストラクタで必ず設定する
+	/** @var Vtiger_MailScannerInfo */
+	var $_scannerinfo;
 	// IMAP connection instance
+	/** @var IMAP\Connection|false */
 	var $_imap = false;
 	// IMAP url to use for connecting
+	/** @var string|false|null */
 	var $_imapurl = false;
 	// IMAP folder currently opened
+	/** @var string|false */
 	var $_imapfolder = false;
 	// Should we need to expunge while closing imap connection?
+	/** @var bool */
 	var $_needExpunge = false;
 
 	// Mailbox crendential information (as a map)
-	var $_mailboxsettings = false;
+	// 以前は既定値 false だったが、コンストラクタで必ず設定する
+	/** @var MailBoxSettings */
+	var $_mailboxsettings;
 
 	/** DEBUG functionality. */
+	/** @var bool|null */
 	var $debug = false;
 	/**
 	 * @param string $message
@@ -45,6 +57,7 @@ class Vtiger_MailBox {
 
 	/**
 	 * Constructor
+	 * @param Vtiger_MailScannerInfo $scannerinfo
 	 */
 	function __construct($scannerinfo) {
 		$this->_scannerinfo = $scannerinfo;
@@ -54,7 +67,7 @@ class Vtiger_MailBox {
 		if($this->_mailboxsettings['sslmethod']== '') $this->_mailboxsettings['sslmethod'] = 'novalidate-cert';
 
 		$server = $this->_mailboxsettings['server'];
-		$serverPort = explode(':', $server);
+		$serverPort = explode(':', (string) $server);
 		if(empty($serverPort[1])) {
 			if($this->_mailboxsettings['protocol'] == 'pop3') { $port = '110'; }
 			else {
@@ -75,6 +88,7 @@ class Vtiger_MailBox {
 
 	/**
 	 * Connect to mail box folder.
+	 * @param string $folder
 	 * @return bool
 	 */
 	function connect($folder='INBOX') {
@@ -85,9 +99,9 @@ class Vtiger_MailBox {
 		// Connect using last successful url
 		if($mailboxsettings['connecturl']) {
 			$connecturl = $mailboxsettings['connecturl'];
-			if($mailboxsettings['readonly']) $connecturl = str_replace("}", "/readonly}", $connecturl);
+			if($mailboxsettings['readonly'] ?? null) $connecturl = str_replace("}", "/readonly}", $connecturl);
 			$this->log("Trying to connect using connecturl $connecturl$folder", true);
-			$imap = @imap_open("$connecturl$folder", $mailboxsettings['username'], $mailboxsettings['password']);
+			$imap = @imap_open("$connecturl$folder", (string) $mailboxsettings['username'], (string) $mailboxsettings['password']);
 			if($imap) {
 				$this->_imapurl = $connecturl;
 				$this->_imapfolder = $folder;
@@ -98,13 +112,13 @@ class Vtiger_MailBox {
 		}
 
 		if(!$imap) {
-			$connectString = '{'. $mailboxsettings['server'].':'.$mailboxsettings['port'].'/'.$mailboxsettings['protocol'].'/'.$mailboxsettings['ssltype'].'/'.$mailboxsettings['sslmethod'] .$mailboxsettings['readonly'] ."}";
-			$connectStringShort = '{'. $mailboxsettings['server'].'/'.$mailboxsettings['protocol'].':'.$mailboxsettings['port'] .$mailboxsettings['readonly'] ."}";
+			$connectString = '{'. $mailboxsettings['server'].':'.($mailboxsettings['port'] ?? null).'/'.$mailboxsettings['protocol'].'/'.$mailboxsettings['ssltype'].'/'.$mailboxsettings['sslmethod'] .($mailboxsettings['readonly'] ?? null) ."}";
+			$connectStringShort = '{'. $mailboxsettings['server'].'/'.$mailboxsettings['protocol'].':'.($mailboxsettings['port'] ?? null) .($mailboxsettings['readonly'] ?? null) ."}";
 
 			$this->log("Trying to connect using $connectString$folder", true);
-			if(!$imap = @imap_open("$connectString$folder", $mailboxsettings["username"], $mailboxsettings["password"])) {
+			if(!$imap = @imap_open("$connectString$folder", (string) $mailboxsettings["username"], (string) $mailboxsettings["password"])) {
 				$this->log("Connect failed using $connectString$folder, trying with $connectStringShort$folder...", true);
-				$imap = @imap_open("$connectStringShort$folder", $mailboxsettings["username"], $mailboxsettings["password"]);
+				$imap = @imap_open("$connectStringShort$folder", (string) $mailboxsettings["username"], (string) $mailboxsettings["password"]);
 				if($imap) {
 					$this->_imapurl = $connectStringShort;
 					$this->_imapfolder = $folder;
@@ -127,9 +141,9 @@ class Vtiger_MailBox {
 
 	/**
 	 * Open the mailbox folder.
-	 * @param $folder Folder name to open
-	 * @param $reopen set to true for re-opening folder if open (default=false)
-	 * @return true if connected, false otherwise
+	 * @param string $folder Folder name to open
+	 * @param bool $reopen set to true for re-opening folder if open (default=false)
+	 * @return bool true if connected, false otherwise
 	 */
 	function open($folder, $reopen=false) {
 		/** Avoid re-opening of the box if not requested. */
@@ -142,7 +156,7 @@ class Vtiger_MailBox {
 		$isconnected = false;
 		$connectString = $this->_imapurl;
 		$this->log("Trying to open folder using $connectString$folder");
-		$imap = @imap_open("$connectString$folder", $mailboxsettings["username"], $mailboxsettings["password"]);
+		$imap = @imap_open("$connectString$folder", (string) $mailboxsettings["username"], (string) $mailboxsettings["password"]);
 		if($imap) {
 
 			// Perform cleanup task before re-initializing the connection
@@ -157,9 +171,10 @@ class Vtiger_MailBox {
 
 	/**
 	 * Get the mails based on searchquery.
-	 * @param $folder Folder in which mails to be read.
-	 * @param $searchQuery IMAP query, (default false: fetches mails newer from lastscan)
+	 * @param string $folder Folder in which mails to be read.
+	 * @param string|false $searchQuery IMAP query, (default false: fetches mails newer from lastscan)
 	 * Returns: imap_search records or false
+	 * @return list<int>|false
 	 */
 	function search($folder, $searchQuery=false) {
 		if(!$searchQuery) {
@@ -176,23 +191,27 @@ class Vtiger_MailBox {
 				$searchQuery = $lastscanOn? "SINCE $lastscanOn" : "BEFORE ". $this->_scannerinfo->dateBasedOnMailServerTimezone('d-M-Y');
 			}
 		}
-		if($this->open($folder)) {
+		// 開けたときは必ず接続がある（$imap が false になることは無い）
+		if($this->open($folder) && ($imap = $this->_imap)) {
 			$this->log("Searching mailbox[$folder] using query: $searchQuery");
-			return imap_search($this->_imap, $searchQuery);
+			/** @var list<int>|false $found imap_search() はメッセージ番号の配列を返す */
+			$found = imap_search($imap, $searchQuery);
+			return $found;
 		}
 		return false;
 	}
 
 	/**
 	 * Get folder names (as list) for the given mailbox connection
+	 * @return list<string>|string|false 一覧を取れないときは imap_last_error() の値
 	 */
 	function getFolders() {
 		$folders = false;
 		if($this->_imap) {
-			$imapfolders = imap_list($this->_imap, $this->_imapurl, '*');
+			$imapfolders = imap_list($this->_imap, (string) $this->_imapurl, '*');
 			if($imapfolders) {
 				foreach($imapfolders as $imapfolder) {
-					$folders[] = substr($imapfolder, strlen($this->_imapurl));
+					$folders[] = substr($imapfolder, strlen((string) $this->_imapurl));
 				}
 			} else {
                             return imap_last_error();
@@ -204,7 +223,7 @@ class Vtiger_MailBox {
 	/**
 	 * Fetch the email based on the messageid.
 	 * @param int|string $messageid messageid of the email
-	 * @param $fetchbody set to false to defer fetching the body, (default: true)
+	 * @param bool $fetchbody set to false to defer fetching the body, (default: true)
 	 * @return Vtiger_MailRecord
 	 */
 	function getMessage($messageid, $fetchbody=true) {
@@ -221,9 +240,9 @@ class Vtiger_MailBox {
 		if ($this->_imap && $markas) {
 		    if (strtoupper($markas) == 'SEEN') {
 				$markas = "\\Seen";
-				imap_setflag_full($this->_imap, $messageid, $markas);
+				imap_setflag_full($this->_imap, (string) $messageid, $markas);
 		    } else if (strtoupper($markas) == 'UNSEEN') {
-				imap_clearflag_full($this->_imap, $messageid, "\\Seen");
+				imap_clearflag_full($this->_imap, (string) $messageid, "\\Seen");
 		    }
 		}
 	}

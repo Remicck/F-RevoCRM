@@ -27,7 +27,10 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	 */
 	protected $skipConnection = false;
 
-	/** To avoid working with mailbox */
+	/**
+	 * To avoid working with mailbox
+	 * @return MailManager_Mailbox_Model|MailManager_Draft_Model|false
+	 */
 	protected function getMailboxModel() {
 		if ($this->skipConnection) return false;
 		return parent::getMailboxModel();
@@ -35,7 +38,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 
 	/**
 	 * List of modules used to match the Email address
-	 * @var Array
+	 * @var list<string>
 	 */
 	static $MODULES = array ( 'Contacts', 'Accounts', 'Leads', 'HelpDesk', 'Potentials');
 
@@ -45,14 +48,15 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	 * @global PearDataBase Instance $adb
 	 * @global String $currentModule
 	 * @param Vtiger_Request $request
-	 * @return bool
+	 * @return MailManager_Response|false
 	 */
 	public function process(Vtiger_Request $request) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
-		$response = new MailManager_Response(true);
+		$response = new MailManager_Response(); // コンストラクタは無く、以前渡していた true は使われていなかった
 		$viewer = $this->getViewer($request);
 
 		if ('find' == $this->getOperationArg($request)) {
+			$allowedModules = null; // 紐付け済みのときは未定義（null）のままテンプレートに渡していた
 			// Check if the message is already linked.
 			$msgUid = $request->get('_msguid');
 			if(!empty($msgUid)) {
@@ -79,7 +83,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 					}
 					if(empty($lookupEmail)) continue;
 
-					$lookupResults = $this->lookupModuleRecordsWithEmail($MODULE, $lookupEmail);
+					$lookupResults = $this->lookupModuleRecordsWithEmail($MODULE, (string) $lookupEmail);
 
 					foreach ($lookupResults as $lookupResult) {
 						if(array_key_exists('parent', $lookupResult)) {
@@ -148,6 +152,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 			}
 
 			$linkedto = MailManager_Relate_Action::getSalesEntityInfo($parent);
+			$referenceFieldName = null; // 関連先の種類が合わないときは未定義（null）のままだった
 			switch ($moduleName) {
 				case 'HelpDesk' :   $from = $mail->from();
 									if ($parent) {
@@ -188,6 +193,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 			if (!class_exists($quickCreateviewClassName)) {
 				$quickCreateviewClassName = 'Vtiger_QuickCreateAjax_View';
 			}
+			/** @var Vtiger_QuickCreateAjax_View $quickCreateViewController 各モジュールの QuickCreateAjax ビューは Vtiger_QuickCreateAjax_View を継承している */
 			$quickCreateViewController = new $quickCreateviewClassName();
 			$quickCreateViewController->process($request);
 
@@ -198,7 +204,8 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 			$linkModule = $request->get('_mlinktotype');
 
 			if(!vtlib_isModuleActive($linkModule)) {
-				$response->setResult(array('ui'=>'', 'error'=>vtranslate('LBL_OPERATION_NOT_PERMITTED', $moduleName)));
+				// 以前は未定義の $moduleName（null）を渡していた
+				$response->setResult(array('ui'=>'', 'error'=>vtranslate('LBL_OPERATION_NOT_PERMITTED', $linkModule)));
 				return $response;
 			}
 
@@ -217,6 +224,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 
 			$linkedto = MailManager_Relate_Action::getSalesEntityInfo($parent);
 			$recordModel = Vtiger_Record_Model::getCleanInstance($linkModule);
+			$referenceFieldName = null; // 関連先の種類が合わないときは未定義（null）のままだった
 
 			$fields = $recordModel->getModule()->getFields();
 			foreach ($fields as $fieldName => $fieldModel) {
@@ -378,9 +386,9 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	/**
 	 * Returns the Parent for Tickets module
 	 * @global Users Instance $currentUserModel
-	 * @param int $parent - crmid of Parent
-	 * @param mixed $from Email Address $from - Email Address of the received mail
-	 * @return int - Parent(crmid)
+	 * @param mixed $parent - crmid of Parent（リクエストの値）
+	 * @param list<string>|string $from Email Address $from - Email Address of the received mail
+	 * @return mixed - Parent(crmid)
 	 */
 	public function setParentForHelpDesk($parent, $from) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -395,24 +403,25 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 		} else {
 			return $parent;
 		}
+		return null;
 	}
 
 
 	/**
 	 * Function used to set the record fields with the information from mail.
-	 * @param Array $qcreate_array
 	 * @param MailManager_Message_Model $mail
 	 * @param bool $isSentFolder
-	 * @return Array
+	 * @return array<string, mixed>
 	 */
 	public function processFormData($mail, $isSentFolder = false) {
 		$subject = $mail->subject();
 		$email = $mail->from();
 		if($isSentFolder) {
 			$email = $mail->to();
-			if(!empty($email)) $mail_address = implode(',', $email);
+			// 開いたメールでは配列。文字列を implode() に渡すと TypeError になっていた
+			if(!empty($email)) $mail_address = is_array($email) ? implode(',', $email) : $email;
 		} else {
-			if(!empty($email)) $mail_address = implode(',', $email);
+			if(!empty($email)) $mail_address = is_array($email) ? implode(',', $email) : $email;
 		}
 
 		if(!empty($mail_address)) $name = explode('@', $mail_address);
@@ -433,10 +442,12 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 
 	/**
 	 * Returns the available List of accessible modules for Mail Manager
-	 * @return Array
+	 * @return list<string>
 	 */
 	public function getCurrentUserMailManagerAllowedModules() {
 		$moduleListForCreateRecordFromMail = array('Contacts', 'Accounts', 'Leads', 'HelpDesk', 'Calendar', 'Potentials');
+		// 権限のあるモジュールが無いと null を返し、in_array() で TypeError になっていた
+		$mailManagerAllowedModules = array();
 
 		foreach($moduleListForCreateRecordFromMail as $module) {
 			if(MailManager::checkModuleWriteAccessForCurrentUser($module)) {
@@ -448,10 +459,12 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 
 	/**
 	 * Returns the list of accessible modules on which Actions(Relationship) can be taken.
-	 * @return string
+	 * @return list<string>
 	 */
 	public function linkToAvailableActions() {
 		$moduleListForLinkTo = array('Calendar','HelpDesk','ModComments','Emails','Potentials');
+		// 権限のあるモジュールが無いと null を返していた（getCurrentUserMailManagerAllowedModules() と同じく空の配列にする）
+		$mailManagerAllowedModules = array();
 
 		foreach($moduleListForLinkTo as $module) {
 			if(MailManager::checkModuleWriteAccessForCurrentUser($module)) {
@@ -464,14 +477,18 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	/**
 	 * Helper function to scan for relations
 	 */
+	/** @var array<string, array{labelFields: string, fields: list<array{name: string, type: array{name: string}}>}> */
 	protected $wsDescribeCache = array();
 	/**
 	 * @param string $module
+	 * @return array{labelFields: string, fields: list<array{name: string, type: array{name: string}}>}
 	 */
 	public function ws_describe($module) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		if (!isset($this->wsDescribeCache[$module])) {
-			$this->wsDescribeCache[$module] = vtws_describe( $module, $currentUserModel);
+			/** @var array{labelFields: string, fields: list<array{name: string, type: array{name: string}}>} $describe vtws_describe() の結果（labelFields はカンマ区切りの列名） */
+			$describe = vtws_describe( $module, $currentUserModel);
+			$this->wsDescribeCache[$module] = $describe;
 		}
 		return $this->wsDescribeCache[$module];
 	}
@@ -489,6 +506,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 		$labelFields = explode(',',$describe['labelFields']);
 
 		//overwrite labelfields with field names instead of column names
+		/** @var Users $currentUserModel */
 		$currentUserModel = vglobal('current_user');
 		$handler = vtws_getModuleHandlerFromName($module, $currentUserModel);
 		$meta = $handler->getMeta();
@@ -520,10 +538,11 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	 * Returns the List of Matching records with the Email Address
 	 * @global Users Instance $currentUserModel
 	 * @param String $module
-	 * @param mixed $email Email Address $email
-	 * @return Array
+	 * @param string $email Email Address $email
+	 * @return list<array{wsid: mixed, id: string, label: string, parent?: string}>
 	 */
 	public function lookupModuleRecordsWithEmail($module, $email) {
+		/** @var Users $currentUserModel */
 		$currentUserModel = vglobal('current_user');
 		$results = array();
 		$activeEmailFields = null;
@@ -576,9 +595,10 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	/**
 	 * Function to lookup rel records(which supports emails only) of records
 	 * @param string $wsId
-	 * @return array $results
+	 * @return list<array{wsid: mixed, id: string, label: string, parent: string}> $results
 	 */
 	public function lookupRelModuleRecords($wsId) {
+		/** @var Users $currentUser */
 		$currentUser = vglobal('current_user');
 		$results = array();
 		/* Harcoded to fecth only project records. In future we should treat 
@@ -628,6 +648,9 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 		return $results;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		return $request->validateWriteAccess();
 	}

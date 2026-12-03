@@ -13,6 +13,7 @@
  */
 class MailManager_Config {
 	
+	/** @var array<string, int|string> */
 	static $MAILMANAGER_CONFIG = array(
 		// Max upload limit in bytes
 		'MAXUPLOADLIMIT'=> 5242880,
@@ -27,12 +28,13 @@ class MailManager_Config {
 
 	/**
 	 * Get configuration parameter configured value or default one
+	 * @param string $key
+	 * @param int|string|false $defvalue
+	 * @return int|string|false
 	 */
 	static function get($key, $defvalue=false) {
-		if(isset(self::$MAILMANAGER_CONFIG)){
-			if(isset(self::$MAILMANAGER_CONFIG[$key])) {
-				return self::$MAILMANAGER_CONFIG[$key];
-			}
+		if(isset(self::$MAILMANAGER_CONFIG[$key])) {
+			return self::$MAILMANAGER_CONFIG[$key];
 		}
 		return $defvalue;
 	}

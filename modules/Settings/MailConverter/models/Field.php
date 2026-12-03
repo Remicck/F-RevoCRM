@@ -11,6 +11,7 @@
 
 class Settings_MailConverter_Field_Model extends Vtiger_Field_Model {
     
+    /** @var array<string, string> */
     public static $timeZonePickListValues = array(' '=>'LBL_I_DONT_KNOW',
                                     '-12:00' => '(GMT -12:00 hours) Eniwetok, Kwajalein',
                                     '-11:00' => '(GMT -11:00 hours) Midway Island, Samoa',
@@ -44,10 +45,18 @@ class Settings_MailConverter_Field_Model extends Vtiger_Field_Model {
                                     '+12:00' => '(GMT +12:00 hours) Auckland, Wellington, Fiji, Kamchatka, Marshall Island');
 
 
+    /**
+     * @return string
+     */
     public function getFieldDataType() {
-        return $this->get('datatype');
+        /** @var string $dataType Settings_MailConverter_Module_Model::getFields() で設定した値 */
+        $dataType = $this->get('datatype');
+        return $dataType;
     }
     
+    /**
+     * @return array<string, string>
+     */
     public function getPickListValues() {
         $fieldName = $this->getName();
         $pickListValues = array();
@@ -68,12 +77,20 @@ class Settings_MailConverter_Field_Model extends Vtiger_Field_Model {
         return $pickListValues;
     }
     
+    /**
+     * @return array<string, string>
+     */
     public function getEditablePicklistValues() {
         return $this->getPickListValues();
     }
     
+    /**
+     * @return array<string, string>
+     */
     public function getRadioOptions() {
         $fieldName = $this->getName();
+        // ラジオボタンの項目（ssltype・sslmethod・protocol）以外では呼ばれない
+        $options = array();
         if($fieldName == 'ssltype') {
             $options['notls'] = vtranslate('No TLS','Settings::MailConverter');
             $options['tls'] = vtranslate('TLS','Settings::MailConverter');
@@ -90,6 +107,9 @@ class Settings_MailConverter_Field_Model extends Vtiger_Field_Model {
         return $options;
     }
     
+    /**
+     * @return bool
+     */
     public function isEditable() {
         if(!property_exists($this, 'isEditable')){
             return true;
@@ -97,6 +117,9 @@ class Settings_MailConverter_Field_Model extends Vtiger_Field_Model {
         return $this->isEditable;
     }
 
+	/**
+	 * @return array<string, string>
+	 */
 	public function getPicklistColors() {
 		return array();
 	}

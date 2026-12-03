@@ -10,12 +10,20 @@
 
 class Settings_MailConverter_BodyRule_Model extends Settings_MailConverter_RuleRecord_Model {
 
+	/** @var string */
 	var $_bodyruleTable = 'vtiger_mailscanner_bodyrule';
+	/** @var string */
 	var $_bodyruleMappingTable = 'vtiger_mailscanner_mapping';
 
+  /**
+   * @param int|string $qualifiedModuleName 親クラスでは scannerId だが、ここではモジュール名
+   * @return Settings_MailConverter_BodyRule_Model
+   */
   public static function getCleanInstance($qualifiedModuleName='Settings:MailConverter'){
-		$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'BodyRule', $qualifiedModuleName);
-		return new $modelClassName();
+		$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'BodyRule', (string) $qualifiedModuleName);
+		/** @var Settings_MailConverter_BodyRule_Model $model */
+		$model = new $modelClassName();
+		return $model;
 
 	}
 
@@ -38,6 +46,10 @@ class Settings_MailConverter_BodyRule_Model extends Settings_MailConverter_RuleR
 		return $delimiter;
 	}
 
+	/**
+	 * @param mixed $action
+	 * @return array<string, string>
+	 */
 	public static function getModuleFields($action) {
 		$module = Settings_MailConverter_BodyRule_Model::getModuleNameByAction($action);
 		if(!$module)
@@ -64,6 +76,11 @@ class Settings_MailConverter_BodyRule_Model extends Settings_MailConverter_RuleR
 		return $fields;
 	}
 
+	/**
+	 * @param string $bodyText
+	 * @param non-empty-string $delimeter
+	 * @return array<int, string>
+	 */
 	public static function parseBody($bodyText, $delimeter) {
 		$bodyFields = array('Subject', 'From Email', 'From Name', 'Email Content');
 		$rows = explode("\n", $bodyText);
@@ -77,7 +94,8 @@ class Settings_MailConverter_BodyRule_Model extends Settings_MailConverter_RuleR
 	}
 
 	/**
-	 * @return bool|string
+	 * @param mixed $action
+	 * @return string|false
 	 */
 	public static function getModuleNameByAction($action) {
 		if($action == 'CREATE_HelpDesk_FROM' || $action == 'CREATE_HelpDeskNoContact_FROM') {
@@ -112,37 +130,50 @@ class Settings_MailConverter_BodyRule_Model extends Settings_MailConverter_RuleR
 		$db->pquery("DELETE FROM $this->_bodyruleTable WHERE ruleid = ? AND scannerid = ?", array($ruleId, $scannerId));
 		$db->pquery("DELETE FROM $this->_bodyruleMappingTable WHERE ruleid = ? AND scannerid = ?", array($ruleId, $scannerId));
 		$db->pquery("INSERT INTO $this->_bodyruleTable VALUES (?, ?, ?, ?, ?)", array($ruleId, $scannerId, $delimiter, $moduleName, $body));
-		foreach($mappingData as $bodyField => $crmField) {
+		// 配列でないときは以前も foreach が警告を出して 1 回も回らなかった
+		foreach(is_array($mappingData) ? $mappingData : array() as $bodyField => $crmField) {
 			$db->pquery("INSERT INTO $this->_bodyruleMappingTable VALUES (?, ?, ?, ?)", array($ruleId, $scannerId, $crmField, $bodyField));
 		}
 	}
 
+	/**
+	 * @return string|null 設定が無ければ null
+	 */
 	function getDelimiter() {
 		$db = PearDatabase::getInstance();
 		$params = array($this->get('ruleid'), $this->get('scannerid'));
 		$result = $db->pquery("SELECT delimiter FROM $this->_bodyruleTable WHERE ruleid = ? AND scannerid = ?", $params);
 		if($db->num_rows($result) > 0) {
-			return decode_html(decode_html($db->query_result($result, 0, 'delimiter')));
+			return decode_html(decode_html((string) $db->query_result($result, 0, 'delimiter'))); // decode_html() は null を '' と同じに扱う
 		}
+		return null;
 	}
 
+	/**
+	 * @return string|null 設定が無ければ null
+	 */
 	function getBody() {
 		$db = PearDatabase::getInstance();
 		$params = array($this->get('ruleid'), $this->get('scannerid'));
 		$result = $db->pquery("SELECT body FROM $this->_bodyruleTable WHERE ruleid = ? AND scannerid = ?", $params);
 		if($db->num_rows($result) > 0) {
-			return decode_html($db->query_result($result, 0, 'body'));
+			return decode_html((string) $db->query_result($result, 0, 'body'));
 		}
+		return null;
 	}
 
+	/**
+	 * @return array<string, string>|null 本文の項目名 => CRM の項目名。設定が無ければ null
+	 */
 	function getMapping() {
 		$db = PearDatabase::getInstance();
 		$params = array($this->get('ruleid'), $this->get('scannerid'));
 		$result = $db->pquery("SELECT crm_field, body_field FROM $this->_bodyruleMappingTable WHERE ruleid = ? AND scannerid = ?", $params);
 		$count = $db->num_rows($result);
+		$data = null; // 行が無いときは未定義変数（null）を返していた
 		for($i = 0; $i < $count; $i++) {
-			$crmField = decode_html($db->query_result($result, $i, 'crm_field'));
-			$bodyField = decode_html($db->query_result($result, $i, 'body_field'));
+			$crmField = decode_html((string) $db->query_result($result, $i, 'crm_field'));
+			$bodyField = decode_html((string) $db->query_result($result, $i, 'body_field'));
 			$data[$bodyField] = $crmField;
 		}
 
@@ -150,6 +181,8 @@ class Settings_MailConverter_BodyRule_Model extends Settings_MailConverter_RuleR
 	}
 
 	/**
+	 * @param int|string $scannerId
+	 * @param int|string $ruleId
 	 * @return void
 	 */
 	public function deleteBodyRule($scannerId, $ruleId) {

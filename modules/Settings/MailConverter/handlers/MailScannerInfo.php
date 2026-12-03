@@ -12,51 +12,73 @@ require_once('modules/Settings/MailConverter/handlers/MailScannerRule.php');
 
 /**
  * Mail Scanner information manager.
+ *
+ * @phpstan-type ScannerInfoMap array{scannerid: int|string|false|null, scannername: string|false|null, server: string|false|null, protocol: string|false|null, username: string|false|null, password: bool|string|null, ssltype: string|false|null, sslmethod: string|false|null, connecturl: string|false|null, searchfor: string|false|null, markas: string|false|null, isvalid: bool|string|null, time_zone: string|false|null, rules: list<Vtiger_MailScannerRule>|false, requireRescan: int|string|false}
  */
 class Vtiger_MailScannerInfo {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var bool|null */
 	public $debug;
+	// どこからも設定されない（time_zone とは別。dateBasedOnMailServerTimezone() 参照）
+	/** @var string|null */
 	public $timezone;
 
 	// id of this scanner record
+	/** @var int|string|false|null */
 	var $scannerid = false;
 	// name of this scanner
+	/** @var string|false|null */
 	var $scannername=false;
 	// mail server to connect to
+	/** @var string|false|null */
 	var $server    = false;
 	// mail protocol to use
+	/** @var string|false|null */
 	var $protocol  = false;
 	// username to use
+	/** @var string|false|null */
 	var $username  = false;
 	// password to use
+	/** @var bool|string|null */
 	var $password  = false;
 	// notls/tls/ssl
+	/** @var string|false|null */
 	var $ssltype   = false;
 	// validate-certificate or novalidate-certificate
+	/** @var string|false|null */
 	var $sslmethod = false;
 	// last successful connection url to use
+	/** @var string|false|null */
 	var $connecturl= false;
 	// search for type
+	/** @var string|false|null */
 	var $searchfor = false;
 	// post scan mark record as
+	/** @var string|false|null */
 	var $markas = false;
 	// server time_zone
+	/** @var string|false|null */
 	var $time_zone = false;
 
 	// is the scannered enabled?
+	/** @var bool|string|null */
 	var $isvalid   = false;
 
 	// Last scan on the folders.
+	/** @var array<string, string|null>|false */
 	var $lastscan  = false;
 
 	// Need rescan on the folders?
+	/** @var array<string, bool|int>|false */
 	var $rescan    = false;
 
 	// Rules associated with this mail scanner
+	/** @var list<Vtiger_MailScannerRule>|false */
 	var $rules = false;
 
 	/**
 	 * Constructor
+	 * @param string|false|null $scannername null は false と同じく何も読み込まない
 	 * @param bool $initialize
 	 */
 	function __construct($scannername, $initialize=true) {
@@ -67,18 +89,19 @@ class Vtiger_MailScannerInfo {
 	 * Encrypt/Decrypt input.
 	 * @access private
 	 * @param bool $encrypt
-	 * @param string $password
+	 * @param bool|string|null $password
 	 * @return bool|string
 	 */
 	function __crypt($password, $encrypt=true) {
 		require_once('include/utils/encryption.php');
 		$cryptobj = new Encryption();
-		if($encrypt) return $cryptobj->encrypt(trim($password));
-		else return $cryptobj->decrypt(trim($password));
+		if($encrypt) return $cryptobj->encrypt(trim((string) $password));
+		else return $cryptobj->decrypt(trim((string) $password));
 	}
 
 	/**
 	 * Initialize this instance.
+	 * @param string $scannername
 	 * @return void
 	 */
 	function initialize($scannername) {
@@ -165,7 +188,7 @@ class Vtiger_MailScannerInfo {
 		##--Fix for trac : http://trac.vtiger.com/cgi-bin/trac.cgi/ticket/8051-## 
                 if ($this->timezone && trim($this->timezone)) { 
 			$currentTZ = date_default_timezone_get();
-			list ($tzhours, $tzminutes) = explode(':', trim($this->time_zone));
+			list ($tzhours, $tzminutes) = explode(':', trim((string) $this->time_zone));
 			$returnDate = date($format, (int) strtotime(sprintf("%s hours %s minutes", $tzhours, $tzminutes)));
 			date_default_timezone_set($currentTZ);
 		} else {
@@ -177,6 +200,9 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Update lastscan information on folder (or set for rescan next)
+	 * @param string $folderName
+	 * @param bool $rescanFolder
+	 * @param int $enabledForScan
 	 * @return void
 	 */
 	function updateLastscan($folderName, $rescanFolder=false, $enabledForScan=1) {
@@ -205,6 +231,8 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Get lastscan of the folder.
+	 * @param string $folderName
+	 * @return string|false|null
 	 */
 	function getLastscan($folderName) {
 		if($this->lastscan) return $this->lastscan[$folderName];
@@ -213,6 +241,8 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Does the folder need message rescan?
+	 * @param string $folderName
+	 * @return bool|int
 	 */
 	function needRescan($folderName) {
 		if($this->rescan && isset($this->rescan[$folderName])) {
@@ -224,6 +254,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Check if rescan is required atleast on a folder?
+	 * @return int|string|false 再スキャンが要るフォルダ名
 	 */
 	function checkRescan() {
 		$rescanRequired = false;
@@ -240,6 +271,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Get the folder information that has been scanned
+	 * @return array<string, array{folderid: string|null, lastscan: string|null, rescan: string|null, enabled: string|null}>|false
 	 */
 	function getFolderInfo() {
 		$folderinfo = false;
@@ -264,6 +296,8 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Update the folder information with given folder names
+	 * @param list<string>|string|false $foldernames
+	 * @param bool $rescanFolder
 	 * @return void
 	 */
 	function updateFolderInfo($foldernames, $rescanFolder=false) {
@@ -282,6 +316,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Enable only given folders for scanning
+	 * @param array<array{folderid: mixed, enabled: mixed}> $folderinfo
 	 * @return void
 	 */
 	function enableFoldersForScan($folderinfo) {
@@ -320,6 +355,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Get scanner information as map
+	 * @return ScannerInfoMap
 	 */
 	function getAsMap() {
 		$infomap = Array();

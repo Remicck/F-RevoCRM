@@ -14,11 +14,11 @@ class MailManager_Search_View extends MailManager_Relation_View {
 	 * Processes the request for search Operation
 	 * @global <type> $currentUserModel
 	 * @param Vtiger_Request $request
-	 * @return bool
+	 * @return MailManager_Response|false
 	 */
 	public function process(Vtiger_Request $request) {
 
-		$response = new MailManager_Response(true);
+		$response = new MailManager_Response(); // コンストラクタは無く、以前渡していた true は使われていなかった
 		$viewer = $this->getViewer($request);
 		if ('popupui' == $this->getOperationArg($request)) {
 			$viewer->view( 'Search.Popupui.tpl', 'MailManager' );

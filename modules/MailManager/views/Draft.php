@@ -20,7 +20,7 @@ class MailManager_Draft_View extends MailManager_Abstract_View {
 
 	/**
 	 * Returns a List of search strings on the internal vtiger Drafts
-	 * @return Array of vtiger Email Fields
+	 * @return array<string, string> of vtiger Email Fields
 	 */
 	public static function getSearchOptions() {
 		$options = array('subject'=>'SUBJECT', 'saved_toid'=>'TO','description'=>'BODY','bccmail'=>'BCC','ccmail'=>'CC');
@@ -29,13 +29,12 @@ class MailManager_Draft_View extends MailManager_Abstract_View {
 
 	/**
 	 * Function which returns the Draft Model
+	 * 以前は $this->mMailboxModel（メールボックス用のプロパティ）に入れて使い回していた。
+	 * MailManager_Draft_Model は状態を持たないので、毎回作っても同じ
 	 * @return MailManager_Draft_Model
 	 */
 	public function connectorWithModel() {
-		if ($this->mMailboxModel === false) {
-			$this->mMailboxModel = MailManager_Draft_Model::getInstance();
-		}
-		return $this->mMailboxModel;
+		return MailManager_Draft_Model::getInstance();
 	}
 }
 ?>

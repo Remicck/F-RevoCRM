@@ -10,6 +10,11 @@
 
 class MailManager_Request extends Vtiger_Request {
 
+	/**
+	 * @param string $key
+	 * @param mixed $defvalue
+	 * @return mixed
+	 */
 	public function get($key, $defvalue = '') {
 		$value = parent::get($key, $defvalue);
 		if (is_array($value)) {

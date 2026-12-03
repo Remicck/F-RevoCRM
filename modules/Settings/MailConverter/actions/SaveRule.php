@@ -10,6 +10,9 @@
 
 class Settings_MailConverter_SaveRule_Action extends Settings_Vtiger_Index_Action {
 
+	/**
+	 * @return bool
+	 */
 	public function checkPermission(Vtiger_Request $request) {
 		parent::checkPermission($request);
 		$recordId = $request->get('record');
@@ -18,6 +21,8 @@ class Settings_MailConverter_SaveRule_Action extends Settings_Vtiger_Index_Actio
 		if (!$scannerId) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', $request->getModule(false)));
 		}
+		// 親（Settings_Vtiger_Index_View::checkPermission()）と同じく true を返す。呼び出し元（WebUI）は戻り値を使わない
+		return true;
 	}
 
 	/**
@@ -32,6 +37,10 @@ class Settings_MailConverter_SaveRule_Action extends Settings_Vtiger_Index_Actio
 
 		if ($recordId) {
 			$recordModel = Settings_MailConverter_RuleRecord_Model::getInstanceById($recordId);
+			// 見つからないときは以前は false のメソッド呼び出しで Error になっていた
+			if (!$recordModel) {
+				throw new AppException(vtranslate('LBL_RECORD_NOT_FOUND'));
+			}
 		} else {
 			$recordModel = Settings_MailConverter_RuleRecord_Model::getCleanInstance($scannerId);
 		}

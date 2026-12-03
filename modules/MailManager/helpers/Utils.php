@@ -14,6 +14,7 @@ include_once dirname(__FILE__) . '/../third-party/HTML.Safe.php';
 class MailManager_Utils_Helper {
 
 	/**
+	 * @param string|null $string
 	 * @return string
 	 */
 	public static function safe_html_string( $string) {
@@ -23,7 +24,7 @@ class MailManager_Utils_Helper {
 		// Since there is no closing tag for this it removes all content. Also if it finds opening tag with ? it searches for closing
 		// tag with ? and removes all content between them. So replacing <?xml to <xml, removing xml tag from deleteTagsContent
 		// and adding it in noClose so that this tag can be there without closing tag.
-		$string = str_replace('<?xml', '<xml', $string);
+		$string = str_replace('<?xml', '<xml', (string) $string); // null は '' と同じ結果になる
 		unset($htmlSafe->deleteTagsContent[array_search('xml', $htmlSafe->deleteTagsContent)]);
 		array_push($htmlSafe->noClose, 'xml');
 		// End
@@ -32,18 +33,22 @@ class MailManager_Utils_Helper {
 	}
 
 	/**
+	 * @param string $filename
 	 * @return bool
 	 */
 	public static function allowedFileExtension($filename) {
 		$parts = explode('.', $filename);
 		if (php7_count($parts) > 1) {
 			$extension = $parts[php7_count($parts)-1];
-			return (in_array(strtolower($extension), vglobal('upload_badext')) === false);
+			/** @var array<string> $upload_badext config.inc.php で配列として定義している */
+			$upload_badext = vglobal('upload_badext');
+			return (in_array(strtolower($extension), $upload_badext) === false);
 		}
 		return false;
 	}
 
 	/**
+	 * @param mixed $object
 	 * @return void
 	 */
 	public static function emitJSON($object) {

@@ -11,27 +11,33 @@
 class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	// getCleanInstance()・getAll() で必ず設定する
+	/** @var Settings_MailConverter_Module_Model */
 	public $module;
 
 	/**
 	 * Function to get Id of this record instance
-	 * @return int Id
+	 * @return int|string|null Id
 	 */
 	public function getId() {
-		return $this->get('scannerid');
+		/** @var int|string|null $id vtiger_mailscanner.scannerid の値か、保存時に設定した ID */
+		$id = $this->get('scannerid');
+		return $id;
 	}
 
 	/**
 	 * Function to get Name of this record instance
-	 * @return string Name
+	 * @return string|null Name
 	 */
 	public function getName() {
-		return $this->get('scannername');
+		/** @var string|null $name vtiger_mailscanner.scannername の値か、画面で入力した値 */
+		$name = $this->get('scannername');
+		return $name;
 	}
 
 	/**
 	 * Function to set module
-	 * @param mixed $moduleModel
+	 * @param Settings_MailConverter_Module_Model $moduleModel
 	 * @return Settings_MailConverter_Record_Model
 	 */
 	public function setModule($moduleModel) {
@@ -41,7 +47,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get module of this record
-	 * @return mixed
+	 * @return Settings_MailConverter_Module_Model
 	 */
 	public function getModule() {
 		return $this->module;
@@ -123,7 +129,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get record links
-	 * @return array List of link models <Vtiger_Link_Model>
+	 * @return list<Vtiger_Link_Model> List of link models <Vtiger_Link_Model>
 	 */
 	public function getRecordLinks() {
 		$qualifiedModuleName = $this->getModule()->getName(true);
@@ -169,14 +175,14 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 	 * Encrypt/Decrypt input.
 	 * @access private
 	 * @param bool $encrypt
-	 * @param string $password
+	 * @param string|null $password
 	 * @return bool|string
 	 */
 	function __crypt($password, $encrypt=true) {
 		vimport('~~include/utils/encryption.php');
 		$cryptobj = new Encryption();
-		if($encrypt) return $cryptobj->encrypt(trim($password));
-		else return $cryptobj->decrypt(trim($password));
+		if($encrypt) return $cryptobj->encrypt(trim((string) $password));
+		else return $cryptobj->decrypt(trim((string) $password));
 	}
 
 	/**
@@ -185,7 +191,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 	 */
 	public function delete() {
         vimport('~~modules/Settings/MailConverter/handlers/MailScannerInfo.php');
-        $scanner = new Vtiger_MailScannerInfo(trim($this->getName()));
+        $scanner = new Vtiger_MailScannerInfo(trim((string) $this->getName()));
 		$scanner->delete();
 	}
 
@@ -212,12 +218,14 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
 		//Checking Server
 		$server = $this->get('server');
-		if($server && !validateServerName($server)) {
+		// 文字列以外（配列）は以前は validateServerName() で TypeError になっていた
+		if($server && (!is_string($server) || !validateServerName($server))) {
 			return false;
 		}
 
 		
 		$isConnected = true;
+		$mailBox = null;
 		$scannerOldInfo = new Vtiger_MailScannerInfo($this->get('scannerOldName'));
 
 		if(!$scannerOldInfo->compare($scannerLatestInfo)) {
@@ -226,7 +234,8 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 			$isConnected = $mailBox->connect();
 		}
 		if($isConnected) {
-			$scannerLatestInfo->connecturl = $mailBox->_imapurl;
+			// 設定が変わっていないときは $mailBox が無く、以前は未定義変数のプロパティ参照（警告・null）だった
+			$scannerLatestInfo->connecturl = $mailBox ? $mailBox->_imapurl : null;
 			//$scannerLatestInfo->isvalid = $scannerOldInfo->isvalid = $isConnected;
             if(!empty($scannerId)){
                 $scannerOldInfo->scannerid = $scannerId;
@@ -247,7 +256,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to scan this record
-	 * @return bool true/false (Scaned/Not)
+	 * @return bool|string|null true/false (Scaned/Not)。フォルダ一覧が取れないときは IMAP のエラー文字列、規則が無いときは null
 	 */
 	public function scanNow() {
 		$isValid = $this->get('isvalid');
@@ -265,7 +274,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Folders list of this record
-	 * @return array Folders list
+	 * @return array<string, array<string, string|null>>|false Folders list
 	 */
 	public function getFoldersList() {
         vimport('~~modules/Settings/MailConverter/handlers/MailBox.php');
@@ -275,7 +284,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Updated folders list
-	 * @return array Folders List
+	 * @return array<string, array<string, string|null>>|false Folders List
 	 */
 	public function getUpdatedFoldersList() {
         vimport('~~modules/Settings/MailConverter/handlers/MailBox.php');
@@ -300,7 +309,8 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 		$foldersData = $this->get('foldersData');
 
 		$updateQuery = "UPDATE vtiger_mailscanner_folders SET enabled = CASE folderid ";
-		foreach ($foldersData as $folderId => $enabled) {
+		// 配列でないときは以前も foreach が警告を出して 1 回も回らなかった
+		foreach (is_array($foldersData) ? $foldersData : array() as $folderId => $enabled) {
 			$updateQuery .= " WHEN $folderId THEN $enabled ";
 		}
 		$updateQuery .= "ELSE 0 END WHERE scannerid = ?";
@@ -310,7 +320,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to update sequence of several rules
-	 * @param array $sequencesList
+	 * @param array<int|string, int|string> $sequencesList
 	 * @return void
 	 */
 	public function updateSequence($sequencesList) {
@@ -333,13 +343,15 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 	 */
 	public static function getCleanInstance() {
 		$recordModel = new self();
-		return $recordModel->setModule(Settings_Vtiger_Module_Model::getInstance('Settings:MailConverter'));
+		/** @var Settings_MailConverter_Module_Model $moduleModel getInstance() は名前からこのクラスを作る */
+		$moduleModel = Settings_Vtiger_Module_Model::getInstance('Settings:MailConverter');
+		return $recordModel->setModule($moduleModel);
 	}
 
 	/**
 	 * Function to get instance of this record using by recordId
-	 * @param int $recordId
-	 * @return Settings_MailConverter_Record_Model
+	 * @param mixed $recordId
+	 * @return Settings_MailConverter_Record_Model|false
 	 */
 	public static function getInstanceById($recordId) {
 		$db = PearDatabase::getInstance();
@@ -347,17 +359,20 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 		if ($db->num_rows($result)) {
 			$recordModel = self::getCleanInstance();
 			$recordModel->setData($db->query_result_rowdata($result));
-            return $recordModel->set('password', $recordModel->__crypt($recordModel->get('password'),false));
+			/** @var string|null $password vtiger_mailscanner.password の値 */
+			$password = $recordModel->get('password');
+            return $recordModel->set('password', $recordModel->__crypt($password,false));
 		}
 		return false;
 	}
 
 	/**
 	 * Function to get List of mail scanner records
-	 * @return array List of record models <Settings_MailConverter_Record_Model>
+	 * @return array<int|string, Settings_MailConverter_Record_Model> List of record models <Settings_MailConverter_Record_Model>
 	 */
 	public static function getAll() {
 		$db = PearDatabase::getInstance();
+		/** @var Settings_MailConverter_Module_Model $moduleModel getInstance() は名前からこのクラスを作る */
 		$moduleModel = Settings_Vtiger_Module_Model::getInstance('Settings:MailConverter');
 
 		$result = $db->pquery('SELECT * FROM vtiger_mailscanner', array());
@@ -372,6 +387,9 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 		return $recordModelsList;
 	}
 
+	/**
+	 * @return int|null
+	 */
 	public static function getCount() {
 		$db = PearDatabase::getInstance();
 		$moduleModel = Settings_Vtiger_Module_Model::getInstance('Settings:MailConverter');
@@ -381,6 +399,9 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 		return $numOfRows;
 	}
 
+	/**
+	 * @return array<string, Settings_MailConverter_Field_Model>
+	 */
 	public function getDetailViewFields() {
         $detailViewIgnoredFields = array('scannername');
         $module = $this->getModule();
@@ -389,12 +410,12 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
             unset($fields[$ignoreFieldName]);
         }
         return $fields;
-        return array_diff($fields,$detailViewIgnoredFields);
 
     }
 
 	/**
 	 * @param Vtiger_Field_Model $fieldModel
+	 * @return bool
 	 */
 	public function isFieldEditable($fieldModel) {
 		return $fieldModel->isEditable();
@@ -402,6 +423,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * @param string $fieldName
+	 * @return mixed 'isvalid'・'time_zone' 以外はレコードの値そのまま
 	 */
 	public function getDisplayValue($fieldName) {
         $value = $this->get($fieldName);

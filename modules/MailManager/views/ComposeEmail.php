@@ -10,7 +10,11 @@
 
 class MailManager_ComposeEmail_View extends Vtiger_ComposeEmail_View {
     
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(Vtiger_Request $request){
+
 		return array();
 	}
 

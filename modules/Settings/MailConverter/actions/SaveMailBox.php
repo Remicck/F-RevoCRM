@@ -19,6 +19,10 @@ class Settings_MailConverter_SaveMailBox_Action extends Settings_Vtiger_Index_Ac
 
 		if ($recordId) {
 			$recordModel = Settings_MailConverter_Record_Model::getInstanceById($recordId);
+			// 見つからないときは以前は false のメソッド呼び出しで Error になっていた
+			if (!$recordModel) {
+				throw new AppException(vtranslate('LBL_RECORD_NOT_FOUND'));
+			}
 		} else {
 			$recordModel = Settings_MailConverter_Record_Model::getCleanInstance();
 		}

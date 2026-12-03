@@ -16,18 +16,25 @@ require_once "include/events/SqlResultIterator.inc";
 class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, Vtiger_MailScannerAction>|null actionid => 処理 */
 	public $actions;
 
+	// 以下は Settings_MailConverter_SaveRule_Action がリクエストの値を入れる
+	/** @var mixed */
 	var $assignedTo = false;
+	/** @var mixed */
 	var $cc = false;
+	/** @var mixed */
 	var $bcc = false;
 
 	/**
 	 * Function to get Id of this record instance
-	 * @return int Id
+	 * @return int|string|null Id
 	 */
 	public function getId() {
-		return $this->get('ruleid');
+		/** @var int|string|null $id vtiger_mailscanner_rules.ruleid の値か、保存時に設定した ID */
+		$id = $this->get('ruleid');
+		return $id;
 	}
 
 	/**
@@ -40,7 +47,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get List of fields for this record
-	 * @return array List of fields
+	 * @return list<string> List of fields
 	 */
 	public function getFields() {
 		return array('fromaddress', 'toaddress', 'cc', 'bcc', 'subjectop', 'subject', 'bodyop', 'body', 'matchusing');
@@ -48,7 +55,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Scanner id of this record
-	 * @return int Scanner id
+	 * @return mixed Scanner id（DB の値か、リクエストの値）
 	 */
 	public function getScannerId() {
 		return $this->get('scannerid');
@@ -82,7 +89,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get record links
-	 * @return array List of link models <Vtiger_Link_Model>
+	 * @return list<Vtiger_Link_Model> List of link models <Vtiger_Link_Model>
 	 */
 	public function getRecordLinks() {
 		$qualifiedModuleName = 'Settings::MailConverter';
@@ -100,6 +107,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 						'linkicon' => 'fa fa-trash'
 				)
 		);
+		$links = array();
 		foreach($recordLinks as $recordLink) {
 			$links[] = Vtiger_Link_Model::getInstanceFromValues($recordLink);
 		}
@@ -109,7 +117,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Actions of this record
-	 * @return array List of actions <Vtiger_MailScannerAction>
+	 * @return array<string, Vtiger_MailScannerAction>|null List of actions <Vtiger_MailScannerAction>
 	 */
 	public function getActions() {
 		$ruleId = $this->getId();
@@ -120,7 +128,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 			for($i=0; $i<$numOfRows; $i++) {
 				$actionId = $db->query_result($result, $i, 'actionid');
-				$this->actions[$actionId] = new Vtiger_MailScannerAction($actionId);
+				$this->actions[(string) $actionId] = new Vtiger_MailScannerAction($actionId); // キーの null は '' になっていた
 			}
 		}
 		return $this->actions;
@@ -137,6 +145,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to save the record
+	 * @return int|string|false|null
 	 */
 	public function save() {
 		$recordId = $this->getId();
@@ -159,11 +168,12 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 			$actionId = '';
 			$actions = $this->getActions();
 			if ($actions) {
-				$actionModel = reset($this->getActions());
+				$actionModel = reset($actions);
 				$actionId = $actionModel->actionid;
 			}
 			//Svaing the Action info
-			$ruleModel->updateAction($actionModel->actionid, str_replace('_', ',', $newActionString));
+			// 以前は $actionModel->actionid を渡し、処理が無いときは未定義変数（null）だった。'' と null は updateAction() で同じに扱われる
+			$ruleModel->updateAction($actionId, str_replace('_', ',', $newActionString));
 		}
 		return $ruleModel->ruleid;
 	}
@@ -172,7 +182,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Clean instance
-	 * @param int $scannerId
+	 * @param int|string $scannerId
 	 * @return Settings_MailConverter_RuleRecord_Model
 	 */
 	public static function getCleanInstance($scannerId) {
@@ -182,8 +192,8 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Instance of this class using by record id
-	 * @param int $recordId
-	 * @return Settings_MailConverter_RuleRecord_Model
+	 * @param mixed $recordId
+	 * @return Settings_MailConverter_RuleRecord_Model|false
 	 */
 	public static function getInstanceById($recordId) {
 		$db = PearDatabase::getInstance();
@@ -191,7 +201,8 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 		if ($db->num_rows($result)) {
 			$recordModel = new self();
 			$recordModel->setData($db->query_result_rowdata($result));
-			$action = reset($recordModel->getActions());
+			$actions = $recordModel->getActions();
+			$action = reset($actions);
 			return $recordModel->set('action', str_replace(',', '_', $action->actiontext));
 		}
 		return false;
@@ -199,8 +210,8 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get List of mail scanner rule records
-	 * @param int $scannerId
-	 * @return array List of rule record models <Settings_MailConverter_RuleRecord_Model>
+	 * @param mixed $scannerId
+	 * @return array<string, Settings_MailConverter_RuleRecord_Model> List of rule record models <Settings_MailConverter_RuleRecord_Model>
 	 */
 	public static function getAll($scannerId) {
 		$db = PearDatabase::getInstance();
@@ -212,7 +223,8 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 			$rowData = $db->query_result_rowdata($result,$i);
 			$ruleModel = new self();
 			$ruleModel->setData($rowData);
-			$action = reset($ruleModel->getActions());
+			$actions = $ruleModel->getActions();
+			$action = reset($actions);
 			$ruleModel->set('action', str_replace(',', '_', $action->actiontext));
 			$assignedTo = Settings_MailConverter_RuleRecord_Model::getAssignedTo($rowData['scannerid'], $rowData['ruleid']);
 			$ruleModel->set('assigned_to', $assignedTo[1]);
@@ -223,8 +235,9 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get mail scanner rule record
-	 * @param int $scannerId
-	 * @return array List of rule record models <Settings_MailConverter_RuleRecord_Model>
+	 * @param mixed $scannerId
+	 * @param mixed $ruleId
+	 * @return Settings_MailConverter_RuleRecord_Model|false
 	 */
 	public static function getRule($scannerId, $ruleId) {
 		$db = PearDatabase::getInstance();
@@ -236,7 +249,8 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 			$ruleModel->setData($rowData);
 			$assignedTo = Settings_MailConverter_RuleRecord_Model::getAssignedTo($scannerId, $ruleId);
 			$ruleModel->set('assigned_to', $assignedTo[1]);
-			$action = reset($ruleModel->getActions());
+			$actions = $ruleModel->getActions();
+			$action = reset($actions);
 			 return $ruleModel->set('action', str_replace(',', '_', $action->actiontext));
 		}
 		return false;
@@ -244,7 +258,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 	
 	/**
 	 * Function to get Default conditions
-	 * @return array List of default conditions
+	 * @return list<string> List of default conditions
 	 */
 	public static function getDefaultConditions() {
 		return array('Contains', 'Not Contains', 'Equals', 'Not Equals', 'Begins With', 'Ends With', 'Regex');
@@ -252,7 +266,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Default actions
-	 * @return array List of default actions
+	 * @return list<string> List of default actions
 	 */
 	public static function getDefaultActions() {
 		return array('CREATE_HelpDesk_FROM', 'UPDATE_HelpDesk_SUBJECT', 'LINK_Contacts_FROM', 'LINK_Contacts_TO', 'LINK_Leads_FROM', 'LINK_Leads_TO', 'LINK_Accounts_FROM', 'LINK_Accounts_TO');
@@ -280,6 +294,11 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
         return $methodNames;
     }
+	/**
+	 * @param mixed $scannerId
+	 * @param mixed $ruleId
+	 * @return array{mixed, mixed} 担当者 ID と名前
+	 */
 	public static function getAssignedTo($scannerId, $ruleId) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery("SELECT assigned_to FROM vtiger_mailscanner_rules WHERE scannerid = ? AND ruleid = ?", array($scannerId, $ruleId));
@@ -291,7 +310,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 		$assignedUserName = getUserFullName($id);
 		if (empty($assignedUserName)) {
 			$groupInfo = getGroupName($id);
-			$assignedUserName = $groupInfo[0];
+			$assignedUserName = $groupInfo[0] ?? null; // 無いときは以前も警告を出して null だった
 		}
 		return array($id, $assignedUserName);
 	}

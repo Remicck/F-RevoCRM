@@ -11,6 +11,7 @@ require_once 'modules/MailManager/runtime/Response.php';
 
 class MailManager_List_View extends MailManager_Abstract_View {
 
+	/** @var array<string, array{class: string}> */
 	static $controllers = array(
 			'mainui' =>	array('class' => 'MailManager_MainUI_View'),
 			'folder' => array('class' => 'MailManager_Folder_View'),
@@ -20,6 +21,9 @@ class MailManager_List_View extends MailManager_Abstract_View {
 			'search'  =>array('class' => 'MailManager_Search_View'),
 	);
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$moduleName = $request->getModule();
@@ -43,20 +47,23 @@ class MailManager_List_View extends MailManager_Abstract_View {
 		$request = MailManager_Request::getInstance($request);
 
 		if (!$request->has('_operation')) {
-			return $this->processRoot($request);
+			$this->processRoot($request); // 戻り値の無い（null の）結果を返していた
+			return null;
 		}
 		$operation = $request->getOperation();
 		$controllerInfo = self::$controllers[$operation];
+		/** @var MailManager_Abstract_View $controller self::$controllers のクラスはすべて MailManager_Abstract_View を継承している */
 		$controller = new $controllerInfo['class'];
 
-		// Making sure to close the open connection
-		if ($controller) $controller->closeConnector();
+		// Making sure to close the open connection（オブジェクトは常に真なので if は外した）
+		$controller->closeConnector();
         if($controller->validateRequest($request)) {
             $response = $controller->process($request);
             if ($response) $response->emit();
         }
 		unset($request);
 		unset($response);
+		return null;
 	}
 
 	/**

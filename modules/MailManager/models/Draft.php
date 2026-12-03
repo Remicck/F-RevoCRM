@@ -15,6 +15,7 @@ include_once 'modules/MailManager/MailManager.php';
 
 class MailManager_Draft_Model {
 
+	/** @var int|null */
 	static $totalDraftCount;
 
 	/**
@@ -33,6 +34,11 @@ class MailManager_Draft_Model {
 
 	/**
 	 * @param string $q
+	 * @param mixed $type 検索する列名（リクエストの値）
+	 * @param int $page
+	 * @param int|numeric-string $limit
+	 * @param MailManager_Folder_Model $folder
+	 * @return list<array<string, mixed>>|string|false
 	 */
 	public function searchDraftMails($q, $type, $page, $limit, $folder) {
 		if($type == "all") {
@@ -51,6 +57,7 @@ class MailManager_Draft_Model {
 	 */
 	public function constructAllClause($query) {
 		$fields = array('bccmail','ccmail','subject','saved_toid','description');
+		$clause = ''; // 未定義のまま .= していた（結果は同じ）
 		for($i=0; $i<php7_count($fields); $i++) {
 			if($i == php7_count($fields)-1) {
 				$clause .=  $fields[$i]." LIKE '%".$query."%'";
@@ -62,7 +69,11 @@ class MailManager_Draft_Model {
 	}
 
 	/**
+	 * @param int $page
+	 * @param int|numeric-string $limit
+	 * @param MailManager_Folder_Model $folder
 	 * @param string|null $where
+	 * @return list<array<string, mixed>>|string|false
 	 */
 	public function getDrafts($page, $limit, $folder, $where = null) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -111,6 +122,9 @@ class MailManager_Draft_Model {
 		return $draftMails ;
 	}
 
+	/**
+	 * @return int
+	 */
 	public function getTotalDraftCount() {
 		$db = PearDatabase::getInstance();
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -126,6 +140,7 @@ class MailManager_Draft_Model {
 
 	/**
 	 * @param Vtiger_Request $request
+	 * @return array<int|string, mixed>|false
 	 */
 	public function getDraftMail($request) {
 		$db = PearDatabase::getInstance();
@@ -146,11 +161,13 @@ class MailManager_Draft_Model {
 
 	/**
 	 * @param string $crmid
+	 * @return array<int, array{name: string|null, size: string|null, docid: string|null, path: string|null, fileid: string|null, attachment: string|null}>|false|null 添付が無いときは未定義変数（null）を返していた
 	 */
 	public function getAttachmentDetails($crmid) {
 		$db = PearDatabase::getInstance();
 
 		if(empty($crmid)) return false;
+		$draftMail = null; // 添付が無いときは未定義変数（null）を返していた
 
 		$documentRes = $db->pquery("SELECT * FROM vtiger_senotesrel
 									INNER JOIN vtiger_crmentity ON vtiger_senotesrel.notesid = vtiger_crmentity.crmid AND vtiger_senotesrel.crmid = ?
@@ -224,13 +241,13 @@ class MailManager_Draft_Model {
 
 	/**
 	 * @param int|string|null $emailId
-	 * @param string $parentIds
+	 * @param string|null $parentIds
 	 * @return void
 	 */
 	public function saveEmailParentRel($emailId, $parentIds) {
 		$db = PearDatabase::getInstance();
 
-		$myids = explode("|", $parentIds);  //2@71|
+		$myids = explode("|", (string) $parentIds);  //2@71|
 		if(!empty($emailId)) {
 			$db->pquery("delete from vtiger_seactivityrel where activityid=?",array($emailId)); //remove all previous relation
 		}
@@ -247,6 +264,9 @@ class MailManager_Draft_Model {
 	}
 
 
+	/**
+	 * @return mixed
+	 */
 	public function getFromEmailAddress() {
 		$db = PearDatabase::getInstance();
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -255,7 +275,7 @@ class MailManager_Draft_Model {
 		if (Vtiger_Version::check('5.2.0', '>=')) {
 			$smtpFromResult = $db->pquery('SELECT from_email_field FROM vtiger_systems WHERE server_type=?', array('email'));
 			if ($db->num_rows($smtpFromResult)) {
-				$fromEmail = decode_html($db->query_result($smtpFromResult, 0, 'from_email_field'));
+				$fromEmail = decode_html((string) $db->query_result($smtpFromResult, 0, 'from_email_field')); // decode_html() は null を '' と同じに扱う
 			}
 		}
 		if (empty($fromEmail)) $fromEmail = $currentUserModel->get('email1');
@@ -264,6 +284,7 @@ class MailManager_Draft_Model {
 
 	/**
 	 * @param Vtiger_Request $request
+	 * @return array<string, mixed>
 	 */
 	public function saveAttachment($request) {
 		$db = PearDatabase::getInstance();
@@ -290,16 +311,17 @@ class MailManager_Draft_Model {
 
 	/**
 	 * @param string $to_string
-	 * @return string
+	 * @return string|null 関連先が無いときは未定義変数（null）を返していた
 	 */
 	public function getParentFromEmails($to_string) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
+		$parentIds = null; // 関連先が無いときは未定義変数（null）を返していた
 
 		if (!empty($to_string)) {
 			$toArray = explode(',', $to_string);
 			foreach($toArray as $to) {
 				$relatedtos = MailManager::lookupMailInVtiger(trim($to), $currentUserModel);
-				if (!empty($relatedtos) && is_array($relatedtos)) {
+				if (!empty($relatedtos)) { // lookupMailInVtiger() は常に配列を返す（以前の is_array() は常に真だった）
 					for($i=0; $i<php7_count($relatedtos); $i++) {
 						$relateto = vtws_getIdComponents($relatedtos[$i]['record']);
 						$parentIds .= $relateto[1]."@1|";
@@ -310,6 +332,9 @@ class MailManager_Draft_Model {
 		return $parentIds;
 	}
 
+	/**
+	 * @return array<string, mixed>
+	 */
 	public function handleUpload() {
 		$allowedFileExtension = array();
 
@@ -322,7 +347,8 @@ class MailManager_Draft_Model {
 	}
 
 	/**
-	 * @param bool|int|string $emailId
+	 * @param bool|int|string|null $emailId
+	 * @param mixed $documentId
 	 * @return void
 	 */
 	public function saveEmailDocumentRel($emailId, $documentId) {
@@ -334,7 +360,8 @@ class MailManager_Draft_Model {
 	}
 
 	/**
-	 * @param bool|int|string $crmid
+	 * @param bool|int|string|null $crmid
+	 * @param mixed $attachId
 	 * @return void
 	 */
 	public function saveAttachmentRel($crmid, $attachId) {
@@ -346,6 +373,7 @@ class MailManager_Draft_Model {
 	}
 
 	/**
+	 * @param string $ids
 	 * @return void
 	 */
 	public function deleteMail($ids) {
@@ -372,6 +400,10 @@ class MailManager_Draft_Model {
 		return false;
 	}
 
+	/**
+	 * @param string|null $filesize
+	 * @return string|null
+	 */
 	public function getFormattedFileSize($filesize) {
 		if($filesize < 1024)
 			$filesize = sprintf("%0.2f",round($filesize, 2)).'b';

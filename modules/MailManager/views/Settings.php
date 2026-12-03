@@ -23,6 +23,7 @@ class MailManager_Settings_View extends MailManager_MainUI_View {
 			$model = $this->getMailBoxModel();
             $connector = $this->getConnector();
 			$serverName = $model->serverName();
+			$folders = null; // 接続できないときは未定義（null）のままテンプレートに渡していた
 
             if ($connector->isConnected()) {
                 $folders = $connector->folders();
@@ -49,7 +50,7 @@ class MailManager_Settings_View extends MailManager_MainUI_View {
             $sentFolder = $request->get('_mbox_sent_folder');
             if($connector->isConnected() && empty($sentFolder)) {
                 $folderInstaces = $connector->folders();
-                foreach($folderInstaces as $folder) {
+                foreach($folderInstaces ?: array() as $folder) {
                     if (strpos(strtolower($folder->name()), 'sent') !== false) {
                         $sentFolder = $folder->name();
                     }
@@ -63,16 +64,14 @@ class MailManager_Settings_View extends MailManager_MainUI_View {
 				return parent::process($request);
 			} else if($connector->hasError()) {
                 $error = $connector->lastError();
-				$response->isJSON(true);
 				// DOM型XSS対策：エラーメッセージをHTMLエスケープ
-				$response->setError(101, htmlspecialchars($error, ENT_QUOTES, 'UTF-8'));
+				$response->setError(101, htmlspecialchars((string) $error, ENT_QUOTES, 'UTF-8'));
 			}
 		} else if ('remove' == $this->getOperationArg($request)) {
 
 			$model = $this->getMailBoxModel();
 			$model->delete();
 
-			$response->isJSON(true);
 			$response->setResult(array('status' => true));
 
 		} else if ('detail' == $this->getOperationArg($request)) {
@@ -90,6 +89,9 @@ class MailManager_Settings_View extends MailManager_MainUI_View {
 		return $response;
 	}
     
+    /**
+     * @return bool
+     */
     public function validateRequest(Vtiger_Request $request) {
         return $request->validateWriteAccess();
     }

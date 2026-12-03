@@ -13,42 +13,61 @@ require_once('modules/Settings/MailConverter/handlers/MailScannerAction.php');
 
 /**
  * Scanner Rule
+ *
+ * @phpstan-type MatchResult array{subrule: string, condition: string, searchfor: string, matches: string|false}
  */
 class Vtiger_MailScannerRule {
     // id of this instance
+	/** @var int|string|false|null */
 	var $ruleid    = false;
     // scanner to which this rule is linked
+    /** @var mixed Vtiger_MailScannerRule の設定画面（Settings_MailConverter_RuleRecord_Model::save()）ではレコードの値 */
     var $scannerid = false;
     // from address criteria
+	/** @var string|false|null */
 	var $fromaddress= false;
     // to address criteria
+    /** @var string|false|null */
     var $toaddress = false;
     // cc address criteria
+    /** @var string|false|null */
     var $cc = false;
     // bcc address criteria
+    /** @var string|false|null */
     var $bcc = false;
     // subject criteria operator
+    /** @var string|false|null */
     var $subjectop = false;
     // subject criteria
+	/** @var string|false|null */
 	var $subject   = false;
     // body criteria operator
+	/** @var string|false|null */
 	var $bodyop    = false;
     // body criteria
+	/** @var string|false|null */
 	var $body      = false;
     // order of this rule
+	/** @var float|int|string|false|null */
 	var $sequence  = false;
     // is this action valid
+	/** @var bool */
 	var $isvalid   = false;
     // match criteria ALL or ANY
+    /** @var string|false|null */
     var $matchusing = false;
     // assigned to user id
+    /** @var mixed Settings_MailConverter_RuleRecord_Model::save() ではレコードの値 */
     var $assigned_to = false;
     // associated actions for this rule
+	/** @var list<Vtiger_MailScannerAction>|false */
 	var $actions  = false;
     // TODO we are restricting one action for one rule right now
+	/** @var Vtiger_MailScannerAction|false */
 	var $useaction= false;
 
 	/** DEBUG functionality **/
+	/** @var bool|null */
 	var $debug     = false;
     /**
      * @param string $message
@@ -62,6 +81,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Constructor
+     * @param int|string|false|null $forruleid
      */
     function __construct($forruleid) {
         $this->initialize($forruleid);
@@ -79,6 +99,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Initialize this instance
+     * @param int|string|false|null $forruleid
      * @return void
      */
     function initialize($forruleid) {
@@ -137,6 +158,9 @@ class Vtiger_MailScannerRule {
 
     /**
      * Check if the rule criteria is matching
+     * @param MatchResult|bool|null $matchfound1
+     * @param MatchResult|bool|null $matchfound2
+     * @return MatchResult|bool|null
      */
 	function isMatching($matchfound1, $matchfound2 = null) {
         if ($matchfound2 === null)
@@ -151,9 +175,10 @@ class Vtiger_MailScannerRule {
 
     /**
      * Apply all the criteria.
-     * @param $mailrecord
-     * @param $includingBody
+     * @param Vtiger_MailRecord $mailrecord
+     * @param bool $includingBody
      * @returns false if not match is found or else all matching result found
+     * @return list<MatchResult>|false
      */
     function applyAll($mailrecord, $includingBody=true) {
         $matchresults = Array();
@@ -200,6 +225,8 @@ class Vtiger_MailScannerRule {
     /**
      * Apply required condition on the mail record.
      * @param string $subrule
+     * @param Vtiger_MailRecord $mailrecord
+     * @return MatchResult|false|null
      */
     function apply($subrule, $mailrecord) {
         $matchfound = false;
@@ -216,7 +243,8 @@ class Vtiger_MailScannerRule {
                 break;
             case 'TO':
                         if($this->toaddress) {
-                            foreach($mailrecord->_to as $toemail) {
+                            // 文字列（MailManager_Message_Model）のときは foreach が警告を出して 1 回も回らなかった
+                            foreach(is_array($mailrecord->_to) ? $mailrecord->_to : array() as $toemail) {
                     $matchfound = $this->find($subrule, 'Contains', $toemail, $this->toaddress);
                                 if($matchfound) break;
                 }
@@ -255,7 +283,7 @@ class Vtiger_MailScannerRule {
                 break;
             case 'BODY':
                 if ($this->bodyop) {
-                $matchfound = $this->find($subrule, $this->bodyop, trim(strip_tags($mailrecord->_body)), trim($this->body));
+                $matchfound = $this->find($subrule, $this->bodyop, trim(strip_tags($mailrecord->_body)), trim((string) $this->body));
                 } else {
                 $matchfound = $this->__CreateDefaultMatchResult($subrule);
                 }
@@ -268,12 +296,16 @@ class Vtiger_MailScannerRule {
     /**
      * Find if the rule matches based on condition and parameters
      * @param string $subrule
+     * @param string $condition
+     * @param string $input
+     * @param string|false|null $searchfor
+     * @return MatchResult|false
      */
     function find($subrule, $condition, $input, $searchfor) {
         if (!$input)
             return false;
-            $input = trim(preg_replace("/\r/", '', decode_html($input))); 
-            $searchfor = decode_html($searchfor);
+            $input = trim((string) preg_replace("/\r/", '', decode_html($input))); 
+            $searchfor = decode_html((string) $searchfor); // decode_html() は false・null を '' と同じに扱う
         $matchfound = false;
         $matches = false;
 
@@ -338,6 +370,10 @@ class Vtiger_MailScannerRule {
     /**
      * Create matching result for the subrule.
      * @param string $subrule
+     * @param string $condition
+     * @param string $searchfor
+     * @param string|false $matches
+     * @return MatchResult
      */
     function __CreateMatchResult($subrule, $condition, $searchfor, $matches) {
 		return Array( 'subrule' => $subrule, 'condition' => $condition, 'searchfor' => $searchfor, 'matches' => $matches);
@@ -346,16 +382,19 @@ class Vtiger_MailScannerRule {
     /**
      * Create default success matching result
      * @param string $subrule
+     * @return MatchResult|false|null
      */
     function __CreateDefaultMatchResult($subrule) {
 		if($this->matchusing == 'OR') return false;
 		if($this->matchusing == 'AND') return $this->__CreateMatchResult($subrule, 'Contains', '', '');
+		return null;
     }
 
     /**
      * Detect if the rule match result has Regex condition
-     * @param $matchresult result of apply obtained earlier
+     * @param list<MatchResult> $matchresult result of apply obtained earlier
      * @returns matchinfo if Regex match is found, false otherwise
+     * @return MatchResult|false
      */
     function hasRegexMatch($matchresult) {
 		foreach($matchresult as $matchinfo) {
@@ -369,6 +408,8 @@ class Vtiger_MailScannerRule {
 
     /**
      * Swap (reset) sequence of two rules.
+     * @param int|string $ruleid1
+     * @param int|string $ruleid2
      * @return bool|null
      */
     static function resetSequence($ruleid1, $ruleid2) {
@@ -384,6 +425,7 @@ class Vtiger_MailScannerRule {
             $adb->pquery("UPDATE vtiger_mailscanner_rules SET sequence = ? WHERE ruleid = ?", Array($rule_partinfo[$ruleid2], $ruleid1));
             $adb->pquery("UPDATE vtiger_mailscanner_rules SET sequence = ? WHERE ruleid = ?", Array($rule_partinfo[$ruleid1], $ruleid2));
         }
+        return null;
     }
 
     /**
@@ -441,6 +483,8 @@ class Vtiger_MailScannerRule {
 
     /**
      * Update action linked to the rule.
+     * @param int|string|false|null $actionid
+     * @param string $actiontext
      * @return void
      */
     function updateAction($actionid, $actiontext) {
@@ -459,11 +503,17 @@ class Vtiger_MailScannerRule {
 
     /**
      * Take action on mail record
+     * @param Vtiger_MailScanner $mailscanner
+     * @param Vtiger_MailRecord $mailrecord
+     * @param list<MatchResult> $matchresult
+     * @return int|string|false|null Vtiger_MailScannerAction::apply() の値。処理が無ければ false
      */
     function takeAction($mailscanner, $mailrecord, $matchresult) {
 		if(empty($this->actions)) return false;
 
         $action = $this->useaction; // Action is limited to One right now
+        // actions があれば initialize() で useaction も設定される。false のままなら以前は apply() の呼び出しでエラーになっていた
+        if($action === false) return false;
         return $action->apply($mailscanner, $mailrecord, $this, $matchresult);
     }
 

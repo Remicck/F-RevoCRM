@@ -17,7 +17,7 @@ class MailManager_UploadFileXHR extends qqUploadedFileXhr {
 	 * Create a Document
 	 * @global Users $current_user
 	 * @global PearDataBase $db
-	 * @return array
+	 * @return array<string, mixed>|false
 	 */
 	public function createDocument() {
 		$db = PearDatabase::getInstance();
@@ -58,7 +58,7 @@ class MailManager_UploadFileXHR extends qqUploadedFileXhr {
 	 * @global PearDataBase $db
 	 * @global Array $upload_badext
 	 * @global Users $current_user
-	 * @return int
+	 * @return int|false
 	 */
 	public function saveAttachment() {
 		$db = PearDatabase::getInstance();
@@ -70,7 +70,9 @@ class MailManager_UploadFileXHR extends qqUploadedFileXhr {
 			$attachid = $db->getUniqueId('vtiger_crmentity');
 
 			//sanitize the filename
-			$binFile = sanitizeUploadFileName($fileName, vglobal('upload_badext'));
+			/** @var array<string> $upload_badext config.inc.php で配列として定義している */
+			$upload_badext = vglobal('upload_badext');
+			$binFile = sanitizeUploadFileName($fileName, $upload_badext);
 			$fileName = ltrim(basename(" ".$binFile));
 
 			$saveAttchment = $this->save($uploadPath.$attachid."_".$fileName);
@@ -96,6 +98,7 @@ class MailManager_UploadFileXHR extends qqUploadedFileXhr {
 
 	/**
 	 * Function used to Create Document and Attachments
+	 * @return array<string, mixed>|false
 	 */
 	public function process() {
 		return $this->createDocument();
@@ -125,6 +128,7 @@ class MailManager_UploadFileForm extends qqUploadedFileForm {
 
 	/**
 	 * Function used to Create Document and Attachments
+	 * @return array<string, mixed>|false
 	 */
 	public function process() {
 		return $this->createDocument();
@@ -135,6 +139,7 @@ class MailManager_UploadFileForm extends qqUploadedFileForm {
 	 * @global Users $current_user
 	 * @global PearDataBase $db
 	 * @global String $currentModule
+	 * @return array<string, mixed>|false
 	 */
 	public function createDocument() {
 		$db = PearDatabase::getInstance();
@@ -175,6 +180,7 @@ class MailManager_UploadFileForm extends qqUploadedFileForm {
 	 * @global PearDataBase $db
 	 * @global Array $upload_badext
 	 * @global Users $current_user
+	 * @return int|false
 	 */
 	public function saveAttachment() {
 		$db = PearDatabase::getInstance();
@@ -186,7 +192,9 @@ class MailManager_UploadFileForm extends qqUploadedFileForm {
 			$attachid = $db->getUniqueId('vtiger_crmentity');
 
 			//sanitize the filename
-			$binFile = sanitizeUploadFileName($fileName, vglobal('upload_badext'));
+			/** @var array<string> $upload_badext config.inc.php で配列として定義している */
+			$upload_badext = vglobal('upload_badext');
+			$binFile = sanitizeUploadFileName($fileName, $upload_badext);
 			$fileName = ltrim(basename(" ".$binFile));
 
 			$saveAttachment = $this->save($uploadPath.$attachid."_".$fileName);
@@ -219,8 +227,8 @@ class MailManager_Upload_Action extends qqFileUploader {
 
 	/**
 	 * Constructor used to invoke the Uploading Handler
-	 * @param Array $allowedExtensions
-	 * @param int $sizeLimit
+	 * @param list<string> $allowedExtensions
+	 * @param int|string|false $sizeLimit
 	 */
 	public function __construct($allowedExtensions, $sizeLimit) {
 
@@ -241,7 +249,7 @@ class MailManager_Upload_Action extends qqFileUploader {
 	 * Function used to handle the upload
 	 * @param String $uploadDirectory
 	 * @param bool $replaceOldFile
-	 * @return Array
+	 * @return array<string, mixed>
 	 */
 	public function handleUpload($uploadDirectory, $replaceOldFile = FALSE) {
 		if(!isPermitted('Documents', 'CreateView')) {
@@ -267,9 +275,9 @@ class MailManager_Upload_Action extends qqFileUploader {
 
 		$pathinfo = pathinfo($this->file->getName());
 		$filename = $pathinfo['filename'];
-		$ext = $pathinfo['extension'];
+		$ext = $pathinfo['extension'] ?? null; // 拡張子が無いときは未定義のキー（null）だった
 
-		if($this->allowedExtensions && !in_array(strtolower($ext), $this->allowedExtensions)) {
+		if($this->allowedExtensions && !in_array(strtolower((string) $ext), $this->allowedExtensions)) {
 			$these = implode(', ', $this->allowedExtensions);
 			return array('error' => 'File has an invalid extension, it should be one of '. $these . '.');
 		}
@@ -286,6 +294,9 @@ class MailManager_Upload_Action extends qqFileUploader {
 	/*
 	 * get the max file upload sizr
 	*/
+	/**
+	 * @return int|string|false
+	 */
 	public function getMaxUploadSize() {
 		return $this->sizeLimit;
 	}
@@ -294,7 +305,7 @@ class MailManager_Upload_Action extends qqFileUploader {
 	 * Sets the max file upload size
 	*/
 	/**
-	 * @param int $value
+	 * @param int|string|false $value
 	 * @return void
 	 */
 	public function setMaxUploadSize($value) {
@@ -304,6 +315,9 @@ class MailManager_Upload_Action extends qqFileUploader {
 	/*
 	 * gets the allowed file extension
 	*/
+	/**
+	 * @return mixed
+	 */
 	public function getAllowedFileExtension() {
 		return $this->allowedExtensions;
 	}
@@ -312,6 +326,7 @@ class MailManager_Upload_Action extends qqFileUploader {
 	 * sets the allowed file extension
 	*/
 	/**
+	 * @param list<string> $values
 	 * @return void
 	 */
 	public function setAllowedFileExtension($values) {

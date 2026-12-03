@@ -12,9 +12,9 @@ require_once 'include/Webservices/Query.php';
 class MailManager {
 
 	/**
-	 * @param string $mailuid
-	 * @param int $emailid
-	 * @param int $crmid
+	 * @param string|false $mailuid
+	 * @param int|string $emailid
+	 * @param int|string $crmid
 	 * @return void
 	 */
 	static function updateMailAssociation($mailuid, $emailid, $crmid) {
@@ -22,6 +22,11 @@ class MailManager {
 		$adb->pquery("INSERT INTO vtiger_mailmanager_mailrel (mailuid, emailid, crmid) VALUES (?,?,?)", array($mailuid, $emailid, $crmid));
 	}
 
+	/**
+	 * @param string $searchTerm
+	 * @param Users_Record_Model $user
+	 * @return list<array{id: mixed, name: string, record: mixed, module: string}>
+	 */
 	static function lookupMailInVtiger($searchTerm, $user) {
 		$handler = vtws_getModuleHandlerFromName('Emails', $user);
 		$meta = $handler->getMeta();
@@ -84,7 +89,8 @@ class MailManager {
 	}
 
 	/**
-	 * @param int $mailuid
+	 * @param string $mailuid
+	 * @return array<int|string, string|null>|false|null
 	 */
 	static function lookupMailAssociation($mailuid) {
 		global $adb;
@@ -101,6 +107,10 @@ class MailManager {
 		return false;
 	}
 
+	/**
+	 * @param mixed $emailId
+	 * @return array<int|string, string|null>|false|null
+	 */
 	static function lookupVTEMailAssociation($emailId) {
 		global $adb;
 		$result = $adb->pquery(

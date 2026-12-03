@@ -10,15 +10,25 @@
 
 class MailManager_Mailbox_Model {
 
+	/** @var string|null */
 	protected $mServer;
+	/** @var string|null */
 	public $mUsername;
+	/** @var string|null */
 	protected $mPassword;
+	/** @var string */
 	protected $mProtocol = 'IMAP4';
+	/** @var string */
 	protected $mSSLType  = 'ssl';
+	/** @var string */
 	protected $mCertValidate = 'novalidate-cert';
+	/** @var string|null */
 	protected $mRefreshTimeOut;
+	/** @var int|string|null */
 	protected $mId;
+	/** @var string|null */
 	protected $mServerName;
+	/** @var string|null */
     protected $mFolder;
 
 	/**
@@ -29,6 +39,7 @@ class MailManager_Mailbox_Model {
 	}
 
 	/**
+	 * @param string|null $value
 	 * @return bool|string
 	 */
 	public function decrypt($value) {
@@ -47,21 +58,31 @@ class MailManager_Mailbox_Model {
 		return $e->encrypt($value);
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function server() {
 		return $this->mServer;
 	}
 
 	/**
+	 * @param string $server
 	 * @return void
 	 */
 	public function setServer($server) {
 		$this->mServer = trim($server);
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function serverName() {
 		return $this->mServerName;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function username() {
 		return $this->mUsername;
 	}
@@ -76,6 +97,7 @@ class MailManager_Mailbox_Model {
 
 	/**
 	 * @param bool $decrypt
+	 * @return bool|string|null
 	 */
 	public function password($decrypt=true) {
 		if ($decrypt) return $this->decrypt($this->mPassword);
@@ -90,17 +112,24 @@ class MailManager_Mailbox_Model {
 		$this->mPassword = $this->encrypt(trim($password));
 	}
 
+	/**
+	 * @return string
+	 */
 	public function protocol() {
 		return $this->mProtocol;
 	}
 
 	/**
+	 * @param string $protocol
 	 * @return void
 	 */
 	public function setProtocol($protocol) {
 		$this->mProtocol = trim($protocol);
 	}
 
+	/**
+	 * @return string
+	 */
 	public function ssltype() {
 		if (strcasecmp($this->mSSLType, 'ssl') === 0) {
 			return $this->mSSLType;
@@ -109,17 +138,22 @@ class MailManager_Mailbox_Model {
 	}
 
 	/**
+	 * @param string $ssltype
 	 * @return void
 	 */
 	public function setSSLType($ssltype) {
 		$this->mSSLType = trim($ssltype);
 	}
 
+	/**
+	 * @return string
+	 */
 	public function certvalidate() {
 		return $this->mCertValidate;
 	}
 
 	/**
+	 * @param string $certvalidate
 	 * @return void
 	 */
 	public function setCertValidate($certvalidate) {
@@ -127,25 +161,33 @@ class MailManager_Mailbox_Model {
 	}
 
 	/**
+	 * @param string|null $value
 	 * @return void
 	 */
 	public function setRefreshTimeOut($value) {
 		$this->mRefreshTimeOut = $value;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function refreshTimeOut() {
 		return $this->mRefreshTimeOut;
 	}
 
     /**
+     * @param string|null $value
      * @return void
      */
     public function setFolder($value) {
 		$this->mFolder = $value;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function folder() {
-		return decode_html($this->mFolder);
+		return decode_html((string) $this->mFolder); // decode_html() は null を '' と同じに扱う
 	}
 
 	/**
@@ -191,6 +233,7 @@ class MailManager_Mailbox_Model {
 	}
 
 	/**
+	 * @param Users_Record_Model|false $currentUserModel
 	 * @return MailManager_Mailbox_Model
 	 */
 	public static function activeInstance($currentUserModel = false) {
@@ -201,15 +244,15 @@ class MailManager_Mailbox_Model {
 
 		$result = $db->pquery("SELECT * FROM vtiger_mail_accounts WHERE user_id=? AND status=1 AND set_default=0", array($currentUserModel->getId()));
 		if ($db->num_rows($result)) {
-			$instance->mServer = trim($db->query_result($result, 0, 'mail_servername'));
-			$instance->mUsername = trim($db->query_result($result, 0, 'mail_username'));
-			$instance->mPassword = trim($db->query_result($result, 0, 'mail_password'));
-			$instance->mProtocol = trim($db->query_result($result, 0, 'mail_protocol'));
-			$instance->mSSLType = trim($db->query_result($result, 0, 'ssltype'));
-			$instance->mCertValidate = trim($db->query_result($result, 0, 'sslmeth'));
-			$instance->mId = trim($db->query_result($result, 0, 'account_id'));
-			$instance->mRefreshTimeOut = trim($db->query_result($result, 0, 'box_refresh'));
-            $instance->mFolder = trim($db->query_result($result, 0, 'sent_folder'));
+			$instance->mServer = trim((string) $db->query_result($result, 0, 'mail_servername'));
+			$instance->mUsername = trim((string) $db->query_result($result, 0, 'mail_username'));
+			$instance->mPassword = trim((string) $db->query_result($result, 0, 'mail_password'));
+			$instance->mProtocol = trim((string) $db->query_result($result, 0, 'mail_protocol'));
+			$instance->mSSLType = trim((string) $db->query_result($result, 0, 'ssltype'));
+			$instance->mCertValidate = trim((string) $db->query_result($result, 0, 'sslmeth'));
+			$instance->mId = trim((string) $db->query_result($result, 0, 'account_id'));
+			$instance->mRefreshTimeOut = trim((string) $db->query_result($result, 0, 'box_refresh'));
+            $instance->mFolder = trim((string) $db->query_result($result, 0, 'sent_folder'));
 			$instance->mServerName = self::setServerName($instance->mServer);
 		}
 		return $instance;

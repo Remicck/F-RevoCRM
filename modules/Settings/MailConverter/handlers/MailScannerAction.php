@@ -19,30 +19,42 @@ require_once ('modules/Accounts/Accounts.php');
 
 /**
  * Mail Scanner Action
+ *
+ * @phpstan-import-type MatchResult from Vtiger_MailScannerRule
  */
 class Vtiger_MailScannerAction {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var float|int|null */
 	public $sequence;
 
 	// actionid for this instance
+	/** @var int|string|false|null */
 	var $actionid	= false;
 	// scanner to which this action is associated
+	/** @var mixed Vtiger_MailScannerRule::$scannerid の値 */
 	var $scannerid	= false;
 	// type of mailscanner action
+	/** @var string|false|null */
 	var $actiontype	= false;
 	// text representation of action
+	/** @var string|false */
 	var $actiontext	= false;
 	// target module for action
+	/** @var string|false|null */
 	var $module		= false;
 	// lookup information while taking action
+	/** @var string|false|null */
 	var $lookup		= false;
 
 	// Storage folder to use
+	/** @var string */
 	var $STORAGE_FOLDER = 'storage/mailscanner/';
 
+	/** @var string */
 	var $recordSource = 'MAIL SCANNER';
 
 	/** DEBUG functionality */
+	/** @var bool|null */
 	var $debug		= false;
 	/**
 	 * @param string $message
@@ -56,6 +68,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Constructor.
+	 * @param int|string|false|null $foractionid
 	 */
 	function __construct($foractionid) {
 		$this->initialize($foractionid);
@@ -63,6 +76,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Initialize this instance.
+	 * @param int|string|false|null $foractionid
 	 * @return void
 	 */
 	function initialize($foractionid) {
@@ -81,6 +95,8 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Create/Update the information of Action into database.
+	 * @param int|string|false|null $ruleid
+	 * @param string $actiontext
 	 * @return void
 	 */
 	function update($ruleid, $actiontext) {
@@ -139,7 +155,11 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Apply the action on the mail record.
-	 * @return bool|int|string|null
+	 * @param Vtiger_MailScanner $mailscanner
+	 * @param Vtiger_MailRecord $mailrecord
+	 * @param Vtiger_MailScannerRule $mailscannerrule
+	 * @param list<MatchResult> $matchresult
+	 * @return int|string|false|null
 	 */
 	function apply($mailscanner, $mailrecord, $mailscannerrule, $matchresult) {
 		$returnid = false;
@@ -176,7 +196,11 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Update ticket action.
-	 * @return bool|int|string|null
+	 * @param Vtiger_MailScanner $mailscanner
+	 * @param Vtiger_MailRecord $mailrecord
+	 * @param MatchResult|false $regexMatchInfo
+	 * @param Vtiger_MailScannerRule $mailscannerrule
+	 * @return int|string|false|null
 	 */
 	function __UpdateTicket($mailscanner, $mailrecord, $regexMatchInfo,$mailscannerrule) {
 		global $adb;
@@ -228,7 +252,10 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Create ticket action.
-	 * @return bool|int|string|null
+	 * @param Vtiger_MailScanner $mailscanner
+	 * @param Vtiger_MailRecord $mailrecord
+	 * @param Vtiger_MailScannerRule $mailscannerrule
+	 * @return int|string|false|null
 	 */
 	function __CreateContact($mailscanner, $mailrecord, $mailscannerrule) {
 		if($mailscanner->LookupContact($mailrecord->_from[0])) {
@@ -261,7 +288,10 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Create Lead action.
-	 * @return bool|int|string|null
+	 * @param Vtiger_MailScanner $mailscanner
+	 * @param Vtiger_MailRecord $mailrecord
+	 * @param Vtiger_MailScannerRule $mailscannerrule
+	 * @return int|string|false|null
 	 */
 	function __CreateLead($mailscanner, $mailrecord, $mailscannerrule) {
 		if($mailscanner->LookupLead($mailrecord->_from[0])) {
@@ -295,7 +325,10 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Create Account action.
-	 * @return bool|int|string|null
+	 * @param Vtiger_MailScanner $mailscanner
+	 * @param Vtiger_MailRecord $mailrecord
+	 * @param Vtiger_MailScannerRule $mailscannerrule
+	 * @return int|string|false|null
 	 */
 	function __CreateAccount($mailscanner, $mailrecord, $mailscannerrule) {
 		if($mailscanner->LookupAccount($mailrecord->_from[0])) {
@@ -327,7 +360,10 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Create ticket action.
-	 * @return bool|int|string|null
+	 * @param Vtiger_MailScanner $mailscanner
+	 * @param Vtiger_MailRecord $mailrecord
+	 * @param Vtiger_MailScannerRule $mailscannerrule
+	 * @return int|string|false|null
 	 */
 	function __CreateTicket($mailscanner, $mailrecord, $mailscannerrule) {
 		// Prepare data to create trouble ticket
@@ -337,6 +373,7 @@ class Vtiger_MailScannerAction {
 		// There will be only on FROM address to email, so pick the first one
 		$fromemail = $mailrecord->_from[0];
 		$contactLinktoid = $mailscanner->LookupContact($fromemail);
+		$linktoid = null; // 連絡先が無いときは未定義（null）のままだった
 		if(!$contactLinktoid) {
 			$contactLinktoid = $this-> __CreateContact($mailscanner, $mailrecord, $mailscannerrule);
 		}
@@ -382,8 +419,9 @@ class Vtiger_MailScannerAction {
 	/**
 	 * Function to link email record to contact/account/lead
 	 * record if exists with same email id
-	 * @param mixed $mailscanner
-	 * @param mixed $mailrecord
+	 * @param Vtiger_MailScanner $mailscanner
+	 * @param Vtiger_MailRecord $mailrecord
+	 * @param int|string|false|null $relatedTo
 	 * @return void
 	 */
 	function linkMail($mailscanner, $mailrecord, $relatedTo) {
@@ -403,7 +441,9 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Add email to CRM record like Contacts/Accounts
-	 * @return bool|int|string|null
+	 * @param Vtiger_MailScanner $mailscanner
+	 * @param Vtiger_MailRecord $mailrecord
+	 * @return int|string|false|null
 	 */
 	function __LinkToRecord($mailscanner, $mailrecord) {
 		$linkfocus = false;
@@ -411,6 +451,8 @@ class Vtiger_MailScannerAction {
 		$useemail = false;
 		if($this->lookup == 'FROM') $useemail = $mailrecord->_from;
 		else if($this->lookup == 'TO') $useemail = $mailrecord->_to;
+		// 配列でないとき（false・文字列）は foreach が警告を出して 1 回も回らなかった
+		if(!is_array($useemail)) $useemail = array();
 
 		if ($this->module == 'Contacts') {
 			foreach ($useemail as $email) {
@@ -441,7 +483,9 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Create new Email record (and link to given record) including attachements
-	 * @param string $module
+	 * @param Vtiger_MailRecord $mailrecord
+	 * @param string|false|null $module
+	 * @param CRMEntity $linkfocus
 	 * @return int|string|null
 	 */
 	function __CreateNewEmail($mailrecord, $module, $linkfocus) {
@@ -462,8 +506,9 @@ class Vtiger_MailScannerAction {
 
 		$focus->column_fields['description'] = $mailrecord->getBodyHTML();
 		$focus->column_fields['assigned_user_id'] = $assignedToId;
-		$focus->column_fields["date_start"] = date('Y-m-d', $mailrecord->_date);
-		$focus->column_fields["time_start"] = date('H:i:s', $mailrecord->_date);
+		// ここでは _date はヘッダーの udate（数値）
+		$focus->column_fields["date_start"] = date('Y-m-d', (int) $mailrecord->_date);
+		$focus->column_fields["time_start"] = date('H:i:s', (int) $mailrecord->_date);
 		$focus->column_fields["email_flag"] = 'MAILSCANNER';
 
 		$from=$mailrecord->_from[0];
@@ -490,7 +535,9 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Save attachments from the email and add it to the module record.
+	 * @param Vtiger_MailRecord $mailrecord
 	 * @param string $basemodule
+	 * @param CRMEntity $basefocus
 	 * @return void
 	 */
 	function __SaveAttachements($mailrecord, $basemodule, $basefocus) {
@@ -505,6 +552,8 @@ class Vtiger_MailScannerAction {
 		$date_var = $adb->formatDate(date('YmdHis'), true);
 
 		foreach($mailrecord->_attachments as $filename=>$filecontent) {
+			// ここではファイル名 => 内容。配列（MailManager_Message_Model の形）は fwrite() などで TypeError になっていた
+			if(is_array($filecontent)) continue;
 			$attachid = $adb->getUniqueId('vtiger_crmentity');
 			$description = $filename;
 			$usetime = $adb->formatDate($date_var, true);
@@ -520,7 +569,7 @@ class Vtiger_MailScannerAction {
 				$document = new Documents();
 				$document->column_fields['notes_title']		= $filename;
 				$document->column_fields['filename']		= $filename;
-				$document->column_fields['filesize']		= mb_strlen($filecontent, '8bit');
+				$document->column_fields['filesize']		= mb_strlen((string) $filecontent, '8bit');
 				$document->column_fields['filestatus']		= 1;
 				$document->column_fields['filelocationtype']= 'I';
 				$document->column_fields['folderid']		= 1; // Default Folder
@@ -550,6 +599,9 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Save the attachment to the file
+	 * @param int|false $attachid
+	 * @param int|string|null $filename
+	 * @param string|false $filecontent
 	 * @return bool
 	 */
 	function __SaveAttachmentFile($attachid, $filename, $filecontent) {
@@ -559,14 +611,14 @@ class Vtiger_MailScannerAction {
 		if(!is_dir($dirname)) mkdir($dirname);
 
 		$description = $filename;
-		$filename = str_replace(' ', '-', $filename);
+		$filename = str_replace(' ', '-', (string) $filename);
 		$saveasfile = "$dirname$attachid" . "_$filename";
 		if(!file_exists($saveasfile)) {
 
 			$this->log("Saved attachement as $saveasfile\n");
 
 			$fh = fopen($saveasfile, 'wb');
-			fwrite($fh, $filecontent);
+			fwrite($fh, (string) $filecontent);
 			fclose($fh);
 		}
 
@@ -604,7 +656,7 @@ class Vtiger_MailScannerAction {
 	/**
 	 * Function to get Mail Sender's Name
 	 * @param Vtiger_MailRecord $mailrecord Object> $mailrecord
-	 * @return array containing First Name and Last Name
+	 * @return array{string, string} containing First Name and Last Name
 	 */
 	function getName($mailrecord) {
 		$name = $mailrecord->_fromname;

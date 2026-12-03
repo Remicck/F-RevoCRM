@@ -10,6 +10,9 @@
 
 class Settings_MailConverter_EditRule_View extends Settings_Vtiger_IndexAjax_View {
 
+	/**
+	 * @return bool
+	 */
 	public function checkPermission(Vtiger_Request $request) {
 		parent::checkPermission($request);
 		$scannerId = $request->get('scannerId');
@@ -17,6 +20,8 @@ class Settings_MailConverter_EditRule_View extends Settings_Vtiger_IndexAjax_Vie
 		if(!$scannerId) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', $request->getModule(false)));
 		}
+		// 親（Settings_Vtiger_Index_View::checkPermission()）と同じく true を返す。呼び出し元（WebUI）は戻り値を使わない
+		return true;
 	}
 
 	/**

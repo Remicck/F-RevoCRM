@@ -18,14 +18,19 @@ require_once('modules/Settings/MailConverter/handlers/MailAttachmentMIME.php');
  */
 class Vtiger_MailScanner {
 	// MailScanner information instance
-	var $_scannerinfo = false;
+	// 以前は既定値 false だったが、コンストラクタで必ず設定する
+	/** @var Vtiger_MailScannerInfo */
+	var $_scannerinfo;
 	// Reference mailbox to use
+	/** @var Vtiger_MailBox|false */
 	var $_mailbox = false;
 
 	// Ignore scanning the folders always
+	/** @var list<string> */
 	var $_generalIgnoreFolders = Array( "INBOX.Trash", "INBOX.Drafts", "[Gmail]/Spam", "[Gmail]/Trash", "[Gmail]/Drafts", "[Gmail]/Important", "[Gmail]/Starred", "[Gmail]/Sent Mail", "[Gmail]/All Mail");
 
 	/** DEBUG functionality. */
+	/** @var bool|null */
 	var $debug = false;
 	/**
 	 * @param string $message
@@ -47,6 +52,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Get mailbox instance configured for the scan
+	 * @return Vtiger_MailBox
 	 */
 	function getMailBox() {
 		if(!$this->_mailbox) {
@@ -58,6 +64,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Start Scanning.
+	 * @return bool|string|null 規則が無いときは null、フォルダ一覧を取れないときは getFolders() の値（エラー文字列か false）
 	 */
 	function performScanNow() {
 		// Check if rules exists to proceed
@@ -65,7 +72,7 @@ class Vtiger_MailScanner {
 
 		if(empty($rules)) {
 			$this->log("No rules setup for scanner [". $this->_scannerinfo->scannername . "] SKIPING\n");
-			return;
+			return null;
 		}
 
 		// Get mailbox instance to work with
@@ -141,7 +148,7 @@ class Vtiger_MailScanner {
 			/* Update lastscan for this folder and reset rescan flag */
 			// TODO: Update lastscan only if all the mail searched was parsed successfully?
 			$rescanFolderFlag = false;
-			$this->updateLastScan($lookAtFolder, $rescanFolderFlag);
+			$this->updateLastscan($lookAtFolder, $rescanFolderFlag);
 		}
 		// Close the mailbox at end
 		$mailbox->close();
@@ -150,7 +157,11 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Apply all the rules configured for a mailbox on the mailrecord.
+	 * @param Vtiger_MailScannerRule $mailscannerrule
+	 * @param Vtiger_MailRecord $mailrecord
+	 * @param Vtiger_MailBox $mailbox
 	 * @param int|string $messageid
+	 * @return int|string|false|null 規則の処理（Vtiger_MailScannerAction::apply()）が返した値。規則が合わなければ false
 	 */
 	function applyRule($mailscannerrule, $mailrecord, $mailbox, $messageid) {
 		// If no actions are set, don't proceed
@@ -179,6 +190,8 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Mark the email as scanned.
+	 * @param Vtiger_MailRecord $mailrecord
+	 * @param mixed $crmid
 	 * @return void
 	 */
 	function markMessageScanned($mailrecord, $crmid=false) {
@@ -191,6 +204,8 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Check if email was scanned.
+	 * @param Vtiger_MailRecord $mailrecord
+	 * @param string $lookAtFolder
 	 * @return bool
 	 */
 	function isMessageScanned($mailrecord, $lookAtFolder) {
@@ -238,15 +253,18 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Update last scan on the folder.
+	 * 以前は第 2 引数を受け取らず捨てていた（呼び出し元は常に false を渡すので、渡しても結果は同じ）
+	 * @param string $folder
+	 * @param bool $rescanFolder
 	 * @return void
 	 */
-	function updateLastscan($folder) {
-		$this->_scannerinfo->updateLastscan($folder);
+	function updateLastscan($folder, $rescanFolder=false) {
+		$this->_scannerinfo->updateLastscan($folder, $rescanFolder);
 	}
 
 	/**
 	 * Convert string to integer value.
-	 * @param $strvalue
+	 * @param string $strvalue
 	 * @returns false if given contain non-digits, else integer value
 	 * @return bool|int
 	 */
@@ -260,18 +278,27 @@ class Vtiger_MailScanner {
 	}
 
 	/** Lookup functionality. */
+	/** @var array<string, string> */
 	var $_cachedContactIds = Array();
+	/** @var array<string, string> */
 	var $_cachedLeadIds = Array();
+	/** @var array<string, string> */
 	var $_cachedAccountIds = Array();
+	/** @var array<int|string, int|string> */
 	var $_cachedTicketIds = Array();
+	/** @var array<int|string, CRMEntity> */
 	var $_cachedAccounts = Array();
+	/** @var array<int|string, CRMEntity> */
 	var $_cachedContacts = Array();
+	/** @var array<int|string, CRMEntity> */
 	var $_cachedLeads = Array();
+	/** @var array<int|string, CRMEntity> */
 	var $_cachedTickets = Array();
 
 	/**
 	 * Lookup Contact record based on the email given.
 	 * @param string $email
+	 * @return string|false|null
 	 */
 	function LookupContact($email) {
 		global $adb;
@@ -299,6 +326,7 @@ class Vtiger_MailScanner {
 	/**
 	 * Lookup Lead record based on the email given.
 	 * @param string $email
+	 * @return string|false|null
 	 */
 	function LookupLead($email) {
 		global $adb;
@@ -326,6 +354,7 @@ class Vtiger_MailScanner {
 	/**
 	 * Lookup Account record based on the email given.
 	 * @param string $email
+	 * @return string|false|null
 	 */
 	function LookupAccount($email) {
 		global $adb;
@@ -353,6 +382,8 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Lookup Ticket record based on the subject or id given.
+	 * @param string $subjectOrId
+	 * @return int|string|false|null
 	 */
 	function LookupTicket($subjectOrId) {
 		global $adb;
@@ -377,12 +408,11 @@ class Vtiger_MailScanner {
 
 		// Verify ticket is not deleted
 		$ticketid = false;
-		if($checkTicketId) {
-			$crmres = $adb->pquery("SELECT setype, deleted FROM vtiger_crmentity WHERE crmid=?", Array($checkTicketId));
-			if($adb->num_rows($crmres)) {
-				if($adb->query_result($crmres, 0, 'setype') == 'HelpDesk' &&
-					$adb->query_result($crmres, 0, 'deleted') == '0') $ticketid = $checkTicketId;
-			}
+		// 以前は if($checkTicketId) で囲んでいたが、直前で偽なら return しているので常に真だった
+		$crmres = $adb->pquery("SELECT setype, deleted FROM vtiger_crmentity WHERE crmid=?", Array($checkTicketId));
+		if($adb->num_rows($crmres)) {
+			if($adb->query_result($crmres, 0, 'setype') == 'HelpDesk' &&
+				$adb->query_result($crmres, 0, 'deleted') == '0') $ticketid = $checkTicketId;
 		}
 		if($ticketid) {
 			$this->log("Caching Ticket Id found for: $subjectOrId");
@@ -396,6 +426,8 @@ class Vtiger_MailScanner {
 	/**
 	 * Get Account record information based on email.
 	 * @param string $email
+	 * @param int|string|false|null $accountid
+	 * @return CRMEntity|false
 	 */
 	function GetAccountRecord($email, $accountid = false) {
 		require_once('modules/Accounts/Accounts.php');
@@ -403,7 +435,7 @@ class Vtiger_MailScanner {
                     $accountid = $this->LookupAccount($email);
 		$account_focus = false;
 		if($accountid) {
-			if($this->_cachedAccounts[$accountid]) {
+			if (isset($this->_cachedAccounts[$accountid])) { // 値は常にオブジェクトなので、真偽の判定と同じ
 				$account_focus = $this->_cachedAccounts[$accountid];
 				$this->log("Reusing Cached Account [" . $account_focus->column_fields["accountname"] . "]");
 			} else {
@@ -421,6 +453,8 @@ class Vtiger_MailScanner {
 	/**
 	 * Get Contact record information based on email.
 	 * @param string $email
+	 * @param int|string|false|null $contactid
+	 * @return CRMEntity|false
 	 */
 	function GetContactRecord($email, $contactid = false) {
 		require_once('modules/Contacts/Contacts.php');
@@ -428,7 +462,7 @@ class Vtiger_MailScanner {
                     $contactid = $this->LookupContact($email);
 		$contact_focus = false;
 		if($contactid) {
-			if($this->_cachedContacts[$contactid]) {
+			if (isset($this->_cachedContacts[$contactid])) { // 値は常にオブジェクトなので、真偽の判定と同じ
 				$contact_focus = $this->_cachedContacts[$contactid];
 				$this->log("Reusing Cached Contact [" . $contact_focus->column_fields["lastname"] .
 				   	'-' . $contact_focus->column_fields["firstname"] . "]");
@@ -448,13 +482,14 @@ class Vtiger_MailScanner {
 	/**
 	 * Get Lead record information based on email.
 	 * @param string $email
+	 * @return CRMEntity|false
 	 */
 	function GetLeadRecord($email) {
 		require_once('modules/Leads/Leads.php');
 		$leadid = $this->LookupLead($email);
 		$lead_focus = false;
 		if ($leadid) {
-			if ($this->_cachedLeads[$leadid]) {
+			if (isset($this->_cachedLeads[$leadid])) { // 値は常にオブジェクトなので、真偽の判定と同じ
 				$lead_focus = $this->_cachedLeads[$leadid];
 				$this->log("Reusing Cached Lead [" . $lead_focus->column_fields["lastname"] .
 						'-' . $lead_focus->column_fields["firstname"] . "]");
@@ -473,6 +508,9 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Lookup Contact or Account based on from email and with respect to given CRMID
+	 * @param string $fromemail
+	 * @param array<string, mixed>|TrackableObject $checkWith
+	 * @return string|false|null
 	 */
 	function LookupContactOrAccount($fromemail, $checkWith) {
 		$recordid = $this->LookupContact($fromemail);
@@ -486,13 +524,16 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Get Ticket record information based on subject or id.
+	 * @param string $subjectOrId
+	 * @param string|false $fromemail
+	 * @return CRMEntity|false
 	 */
 	function GetTicketRecord($subjectOrId, $fromemail=false) {
 		require_once('modules/HelpDesk/HelpDesk.php');
 		$ticketid = $this->LookupTicket($subjectOrId);
 		$ticket_focus = false;
 		if($ticketid) {
-			if($this->_cachedTickets[$ticketid]) {
+			if (isset($this->_cachedTickets[$ticketid])) { // 値は常にオブジェクトなので、真偽の判定と同じ
 				$ticket_focus = $this->_cachedTickets[$ticketid];
 				// Check the parentid association if specified.
 				if ($fromemail && !$this->LookupContactOrAccount($fromemail, $ticket_focus->column_fields)) {
@@ -518,6 +559,10 @@ class Vtiger_MailScanner {
 		return $ticket_focus;
 	}
 
+	/**
+	 * @param mixed $contactId
+	 * @return string|null
+	 */
 	function getAccountId($contactId) {
 		global $adb;
 		$result = $adb->pquery("SELECT accountid FROM vtiger_contactdetails WHERE contactid=?", array($contactId));

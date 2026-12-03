@@ -16,11 +16,15 @@ vimport('modules/Settings/MailConverter/handlers/MailRecord.php');
 
 abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
     
     /**
+     * @param bool $display
      * @return bool|null
      */
     public function preProcess (Vtiger_Request $request, $display = true) {
@@ -28,6 +32,7 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 			return true;
 		} else {
 			parent::preProcess($request, $display);
+			return null;
 		}
 	}
 
@@ -39,6 +44,7 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 			return true;
 		} else {
 			parent::postProcess($request);
+			return null;
 		}
 	}
 
@@ -64,20 +70,20 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 	}
 
 	/**
-	 * Mail Manager Connector
-	 * @var MailManager_Connector_Connector
+	 * Mail Manager Connector（下書きフォルダでは MailManager_Draft_Model）
+	 * @var MailManager_Connector_Connector|MailManager_Draft_Model|false
 	 */
 	protected $mConnector = false;
 
 	/**
-	 * MailBox folder name
-	 * @var string
+	 * MailBox folder name（リクエストの値）
+	 * @var mixed
 	 */
 	protected $mFolder = false;
 
 	/**
 	 * Connector to the IMAP server
-	 * @var MailManager_Mailbox_Model
+	 * @var MailManager_Mailbox_Model|false
 	 */
 	protected $mMailboxModel = false;
 
@@ -103,14 +109,14 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 
 	/**
 	 * Returns a Connector to either MailBox or Internal Drafts
-	 * @param String $folder - Name of the folder
-	 * @return MailManager_Connector_Connector
+	 * @param mixed $folder - Name of the folder
+	 * @return ($folder is '__vt_drafts' ? MailManager_Draft_Model : MailManager_Connector_Connector)
 	 */
 	protected function getConnector($folder='') {
 		if (!$this->mConnector || ($this->mFolder != $folder)) {
 			if($folder == "__vt_drafts") {
-				$draftController = new MailManager_Draft_View();
-				$this->mConnector = $draftController->connectorWithModel();
+				// 以前は new MailManager_Draft_View() の connectorWithModel() で作っていた（新しいインスタンスでは必ず下の値になる）
+				$this->mConnector = MailManager_Draft_Model::getInstance();
 			} else {
 				if ($this->mConnector) $this->mConnector->close();
 

@@ -12,6 +12,7 @@
 class MailScannerEntityMethodManager {
 	
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var PearDatabase */
 	public $adb;
 
 	/**
@@ -52,6 +53,9 @@ $adb->pquery('ALTER TABLE `vtiger_mailscanner_actions`
 	
 	/**
 	 * @param string $moduleName
+	 * @param string $methodName
+	 * @param string $functionPath
+	 * @param string $functionName
 	 * @return void
 	 */
 	function addEntityMethod($moduleName, $methodName, $functionPath, $functionName){
@@ -63,8 +67,10 @@ $adb->pquery('ALTER TABLE `vtiger_mailscanner_actions`
 	
 	
 	/**
-	 * @param string $moduleName
-	 * @return void
+	 * @param string|false|null $moduleName
+	 * @param string|false|null $methodName
+	 * @param array<mixed> $params
+	 * @return null 何も返さない（Vtiger_MailScannerAction::apply() は戻り値を使う）
 	 */
 	function executeMethod($moduleName, $methodName,$params){
 		$adb = $this->adb;
@@ -74,18 +80,21 @@ $adb->pquery('ALTER TABLE `vtiger_mailscanner_actions`
 		$result = $adb->pquery("select function_path, function_name from vtiger_mailscanner_entitymethod where module_name=? and method_name=?", array($moduleName, $methodName));
 		if($adb->num_rows($result)!=0){
 			$data = $adb->raw_query_result_rowdata($result, 0);
+			if ($data === false) return null; // 件数を確かめた後なので起きない
 			$functionPath = $data['function_path'];
 			$functionName = $data['function_name'];
-			if(file_exists($functionPath)){
+			if(file_exists((string) $functionPath)){ // file_exists() は null を '' と同じに扱う
 			require_once($functionPath);
 			$functionName($params);}
 		}
 		}
 	}
+		return null;
 	}
 	
 	/**
 	 * @param string $moduleName
+	 * @return list<mixed>
 	 */
 	function methodsForModule($moduleName){
 		$adb = $this->adb;

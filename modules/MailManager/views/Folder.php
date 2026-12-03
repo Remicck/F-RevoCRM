@@ -18,6 +18,7 @@ class MailManager_Folder_View extends MailManager_Abstract_View {
 	 */
 	public function process(Vtiger_Request $request) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
+		/** @var int|numeric-string $maxEntriesPerPage config.inc.php では '20' のような数字の文字列 */
 		$maxEntriesPerPage = vglobal('list_max_entries_per_page');
 
 		$response = new MailManager_Response();
@@ -101,7 +102,6 @@ class MailManager_Folder_View extends MailManager_Abstract_View {
 					$viewer->assign('FOLDERS', $folders);
 				} else if($connector->hasError()) {
 					$error = $connector->lastError();
-					$response->isJSON(true);
 					$response->setError(101, $error);
 				}
 				$this->closeConnector();
@@ -114,12 +114,15 @@ class MailManager_Folder_View extends MailManager_Abstract_View {
 
 	/**
 	 * Returns the List of search string on the MailBox
-	 * @return string
+	 * @return array<string, string>
 	 */
 	public static function getSearchOptions() {
 		$options = array('SUBJECT'=>'SUBJECT','TO'=>'TO','BODY'=>'BODY','BCC'=>'BCC','CC'=>'CC','FROM'=>'FROM','DATE'=>'ON');
 		return $options;
 	}
+    /**
+     * @return bool
+     */
     public function validateRequest(Vtiger_Request $request) {
         return $request->validateWriteAccess();
     }

@@ -14,6 +14,9 @@ require_once 'modules/MailManager/MailManager.php';
 
 class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 
+	/**
+	 * @param int|string $foractionid 親クラス（Vtiger_MailScannerAction）とそろえた引数。使わない
+	 */
 	public function __construct($foractionid = 0) {
 	}
 
@@ -22,11 +25,12 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	 * @global Users $current_user
 	 * @global PearDataBase $db
 	 * @param  MailManager_Message_Model $mailrecord
-	 * @param String $module
+	 * @param string|null $module
 	 * @param CRMEntity $linkfocus
-	 * @return int
+	 * @return int|string|false|null
 	 */
 	public function __CreateNewEmail($mailrecord, $module, $linkfocus) {
+		/** @var string $site_URL config.inc.php の文字列 */
 		$site_URL = vglobal('site_URL');
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$handler = vtws_getModuleHandlerFromName('Emails', $currentUserModel);
@@ -48,21 +52,23 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 		if (is_array($inlineAttachments)) {
 			foreach ($inlineAttachments as $index => $att) {
 				$cid = $att['cid'];
-				$attch_name = Vtiger_MailRecord::__mime_decode($att['filename']);
+				$attch_name = Vtiger_MailRecord::__mime_decode((string) $att['filename']);
 				$id = $mailrecord->muid();
 				$src = $site_URL . "/index.php?module=MailManager&view=Index&_operation=mail&_operationarg=attachment_dld&_muid=$id&_atname=" . urlencode($attch_name);
-				$body = preg_replace('/cid:' . $cid . '/', $src, $body);
+				$body = preg_replace('/cid:' . $cid . '/', $src, (string) $body);
 				$inline_cid[$attch_name] = $cid;
 			}
 		}
 		$recordModel->set('description', $body);
 		$recordModel->set('assigned_user_id', $currentUserModel->get('id'));
-		$recordModel->set('date_start', date('Y-m-d', $mailrecord->_date));
-        $recordModel->set('time_start', date('H:i',$mailrecord->_date));
+		// 開いたメールの _date は udate（数値、または DB に保存した数字の文字列）
+		$recordModel->set('date_start', date('Y-m-d', (int) $mailrecord->_date));
+        $recordModel->set('time_start', date('H:i',(int) $mailrecord->_date));
 		$recordModel->set('email_flag', 'MailManager');
 
 		$from = $mailrecord->_from[0];
-		$to = implode(',', $mailrecord->_to);
+		// 開いたメールでは配列。文字列を implode() に渡すと TypeError になっていた
+		$to = is_array($mailrecord->_to) ? implode(',', $mailrecord->_to) : $mailrecord->_to;
 		$cc = (!empty($mailrecord->_cc))? implode(',', $mailrecord->_cc) : '';
 		$bcc= (!empty($mailrecord->_bcc))? implode(',', $mailrecord->_bcc) : '';
 		
@@ -123,7 +129,9 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 				$attachRes = $db->pquery("SELECT * FROM vtiger_attachments WHERE attachmentsid = ?", array($attachid));
 				if($db->num_rows($attachRes)) {
 					$filePath = $db->query_result($attachRes, 0, 'path');
-					$completeFilePath = vglobal('root_directory').$filePath. $attachid.'_'. $filename;
+					/** @var string $root_directory config.inc.php の文字列 */
+					$root_directory = vglobal('root_directory');
+					$completeFilePath = $root_directory.$filePath. $attachid.'_'. $filename;
 					if(file_exists($completeFilePath)) {
 						$fileSize = filesize($completeFilePath);
 						$mimetype = MailAttachmentMIME::detect($completeFilePath);
@@ -142,8 +150,8 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	 *
 	 * @global Users $current_user
 	 * @param MailManager_Message_Model $mailrecord
-	 * @param int $linkto
-	 * @return Array
+	 * @param int|string $linkto
+	 * @return array{record: int|string|null, module: string|null, label: string|null, detailviewlink: string}
 	 */
 	public static function associate($mailrecord, $linkto) {
 		$instance = new self();
@@ -168,22 +176,22 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 
 	/**
 	 * Returns the information about the Parent
-	 * @param String $module
-	 * @param int $record
-	 * @param String $label
-	 * @return Array
+	 * @param string|null $module
+	 * @param int|string|null $record
+	 * @param string|null $label
+	 * @return array{record: int|string|null, module: string|null, label: string|null, detailviewlink: string}
 	 */
 	public static function buildDetailViewLink($module, $record, $label) {
 		$detailViewLink = sprintf("<a target='_blank' href='index.php?module=%s&view=Detail&record=%s'>%s</a>",
-				$module, $record, textlength_check($label));
+				$module, $record, textlength_check((string) $label));
 		return array('record'=>$record, 'module'=>$module, 'label'=>$label, 'detailviewlink'=> $detailViewLink);
 	}
 
 	/**
 	 * Returns the related entity for a Mail
 	 * @global PearDataBase $db
-	 * @param int $mailuid - Mail Number
-	 * @return Array
+	 * @param string $mailuid - Mail Number
+	 * @return array{record: int|string|null, module: string|null, label: string|null, detailviewlink: string}|false|null
 	 */
 	public static function associatedLink($mailuid) {
 		$info = MailManager::lookupMailAssociation($mailuid);
@@ -196,8 +204,8 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	/**
 	 * Returns the information about the Parent
 	 * @global PearDataBase $db
-	 * @param int $crmid
-	 * @return Array
+	 * @param int|string|null $crmid
+	 * @return array{record: int|string|null, module: string|null, label: string|null, detailviewlink: string}|null
 	 */
 	public static function getSalesEntityInfo($crmid) {
 		$db = PearDatabase::getInstance();
@@ -207,6 +215,7 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 			$recordlabels = getEntityName($modulename, array($crmid));
 			return self::buildDetailViewLink($modulename, $crmid, $recordlabels[$crmid]);
 		}
+		return null;
 	}
 
 	/**

@@ -10,10 +10,16 @@
 
 class MailManager_MassActionAjax_View extends Vtiger_MassActionAjax_View {
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
     
+    /**
+     * @return array<string, array<int|string, array<string, Vtiger_Field_Model>>>
+     */
     protected function getEmailFieldsInfo(Vtiger_Request $request) {
 		$sourceModules = Array();
 		$linkToModule = $request->get('linktomodule');

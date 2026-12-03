@@ -11,10 +11,18 @@
 
 class Settings_MailConverter_RuleField_Model extends Vtiger_Field_Model {
     
+	/**
+	 * @return string
+	 */
 	public function getFieldDataType() {
-        return $this->get('datatype');
+        /** @var string $dataType Settings_MailConverter_Module_Model::getSetupRuleFields() で設定した値 */
+        $dataType = $this->get('datatype');
+        return $dataType;
     }
 	
+	/**
+	 * @return array<string, string>
+	 */
 	public function getPickListValues() {
         $fieldName = $this->getName();
         $pickListValues = array();
@@ -39,8 +47,13 @@ class Settings_MailConverter_RuleField_Model extends Vtiger_Field_Model {
         return $pickListValues;
     }
 	
+	/**
+	 * @return array<string, string>
+	 */
 	public function getRadioOptions() {
         $fieldName = $this->getName();
+        // ラジオボタンの項目（matchusing）以外では呼ばれない
+        $options = array();
         if($fieldName == 'matchusing') {
             $options['AND'] = vtranslate('LBL_ALL_CONDITIONS','Settings::MailConverter');
             $options['OR'] = vtranslate('LBL_ANY_CONDITIONS','Settings::MailConverter');

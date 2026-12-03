@@ -24,6 +24,7 @@ class Settings_MailConverter_RuleAjax_View extends Settings_Vtiger_IndexAjax_Vie
 		$viewer->assign('SCANNER_ID', $scannerId);
 		$viewer->assign('SCANNER_MODEL', Settings_MailConverter_Record_Model::getInstanceById($scannerId));
 		$viewer->assign('RULE_MODEL', Settings_MailConverter_RuleRecord_Model::getRule($scannerId,$ruleId));
+		/** @var Settings_MailConverter_Module_Model $moduleModel getInstance() は名前からこのクラスを作る */
 		$moduleModel = Settings_Vtiger_Module_Model::getInstance($qualifiedModuleName);
 		$fields = $moduleModel->getSetupRuleFields();
 

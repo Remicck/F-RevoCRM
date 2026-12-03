@@ -42,6 +42,10 @@ class Settings_MailConverter_Edit_View extends Settings_Vtiger_Index_View {
 
 		if ($recordId) {
 			$recordModel = Settings_MailConverter_Record_Model::getInstanceById($recordId);
+			// 見つからないときは以前は false のメソッド呼び出しで Error になっていた
+			if (!$recordModel) {
+				throw new AppException(vtranslate('LBL_RECORD_NOT_FOUND'));
+			}
 		} else {
 			$recordModel = Settings_MailConverter_Record_Model::getCleanInstance();
 		}
@@ -115,6 +119,9 @@ class Settings_MailConverter_Edit_View extends Settings_Vtiger_Index_View {
 		$viewer->view('Step3.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 
