@@ -107,7 +107,7 @@
 		/**
 		 * Get an event triger instance
 		 *
-		 * @param $triggerName The name of the event.
+		 * @param string $triggerName The name of the event.
 		 * @return The trigger object for the event.
 		 */
 		function getTrigger($triggerName){

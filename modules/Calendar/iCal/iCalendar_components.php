@@ -253,6 +253,9 @@ class iCalendar_component {
         return true;
     }
 
+	/**
+	 * @param array<string, array<string, string>|string> $ical_activity
+	 */
 	function generateArray($ical_activity){
 		global $current_user;
 		$activity = array();

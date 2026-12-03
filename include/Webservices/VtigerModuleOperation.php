@@ -248,6 +248,9 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 						'labelFields'	=> $this->meta->getNameFields());
 	}
 	
+	/**
+	 * @return null
+	 */
 	public function describePartial($elementType, $fields=null) {
 		$this->partialDescribeFields = $fields;
 		$result = $this->describe($elementType);

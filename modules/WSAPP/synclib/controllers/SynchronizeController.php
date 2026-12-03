@@ -42,6 +42,9 @@ abstract class WSAPP_SynchronizeController {
 		$this->db = PearDatabase::getInstance();
 	}
 	
+	/**
+	 * @return WSAPP_VtigerConnector
+	 */
 	function getSourceConnector() {
 		$connector =  new WSAPP_VtigerConnector();
 		$connector->setSynchronizeController($this);

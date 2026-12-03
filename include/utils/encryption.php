@@ -11,6 +11,9 @@
 
 class Encryption 
 {
+ 	/**
+ 	 * @return string
+ 	 */
  	function encrypt($message)
  	{
 		//converting a string to binary
@@ -59,6 +62,9 @@ class Encryption
 		return $origStr;
 	}
 
+ 	/**
+ 	 * @return bool|string
+ 	 */
  	function decrypt($message)
  	{
 		$dec_message = $this -> urlsafe_b64decode($message);

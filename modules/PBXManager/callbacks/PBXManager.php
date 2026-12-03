@@ -16,6 +16,7 @@ vimport('includes.http.Request');
 class PBXManager_PBXManager_Callbacks {
     
     /**
+     * @param Vtiger_Request $request
      * @return bool
      */
     function validateRequest($vtigersecretkey,$request) {

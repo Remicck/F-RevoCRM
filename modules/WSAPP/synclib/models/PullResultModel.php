@@ -11,6 +11,9 @@ require_once 'modules/WSAPP/synclib/models/BaseModel.php';
 
 class WSAPP_PullResultModel extends WSAPP_BaseModel{
 
+	/**
+	 * @return $this
+	 */
 	public function setPulledRecords($records){
 		return $this->set('pulledrecords',$records);
 	}
@@ -19,6 +22,9 @@ class WSAPP_PullResultModel extends WSAPP_BaseModel{
 		return $this->get('pulledrecords');
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setNextSyncState(WSAPP_SyncStateModel $syncStateModel){
 		return $this->set('nextsyncstate',$syncStateModel);
 	}
@@ -27,6 +33,9 @@ class WSAPP_PullResultModel extends WSAPP_BaseModel{
 		return $this->get('nextsyncstate');
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setPrevSyncState(WSAPP_SyncStateModel $syncStateModel){
 		return $this->set('prevsyncstate',$syncStateModel);
 	}

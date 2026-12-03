@@ -18,10 +18,16 @@ class WSAPP_SyncStateModel extends WSAPP_BaseModel{
 		return $this->get('lastSyncTime');
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setLastSyncTime($lastSyncTime){
 		return $this->set('lastSyncTime',$lastSyncTime);
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setMoreRecords($more){
 		return $this->set('more',$more);
 	}
@@ -37,6 +43,10 @@ class WSAPP_SyncStateModel extends WSAPP_BaseModel{
 		return $this->get('synctrackerid');
 	}
 
+	/**
+	 * @param string $value
+	 * @return $this
+	 */
 	public function setSyncTrackerId($value){
 		return $this->set('synctrackerid',$value);
 	}
@@ -45,6 +55,9 @@ class WSAPP_SyncStateModel extends WSAPP_BaseModel{
 		return $this->get('synctoken');
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setSyncToken($syncToken){
 		return $this->set('synctoken',$syncToken);
 	}
@@ -61,11 +74,17 @@ class WSAPP_SyncStateModel extends WSAPP_BaseModel{
 		return $this->type;
 	}
 
+	/**
+	 * @return WSAPP_SyncStateModel
+	 */
 	public static function getInstanceFromSyncResult($syncResult){
 		$model = new self();
 		return $model->setLastSyncTime($syncResult['lastModifiedTime'])->setMoreRecords($syncResult['more']);
 	}
 
+	/**
+	 * @return WSAPP_SyncStateModel
+	 */
 	public static function getInstanceFromQueryResult($rowData){
 		$model = new self();
 		return $model->setData($rowData);

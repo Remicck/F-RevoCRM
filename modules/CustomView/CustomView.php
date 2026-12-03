@@ -1321,6 +1321,7 @@ class CustomView extends CRMEntity {
 	 * @returns  $value as a string in the following format
 	 * 	  $tablename.$fieldname comparator
 	 * @param string $datatype
+	 * @return string
 	 */
 	function getRealValues($tablename, $fieldname, $comparator, $value, $datatype) {
 		//we have to add the fieldname/tablename.fieldname and the corresponding value (which we want) we can add here. So that when these LHS field comes then RHS value will be replaced for LHS in the where condition of the query
@@ -1414,9 +1415,11 @@ class CustomView extends CRMEntity {
 
 	/** to get the related name for the given module
 	 * @param $comparator :: type string,
-	 * @param $value :: type string,
-	 * @param $datatype :: type string,
+	 * @param string $value :: type string,
+	 * @param string $datatype :: type string,
 	 * @returns  $value :: string
+	 * @param string $tablename
+	 * @param string $fieldname
 	 * @return string
 	 */
 	function getSalesRelatedName($comparator, $value, $datatype, $tablename, $fieldname) {
@@ -1526,6 +1529,7 @@ class CustomView extends CRMEntity {
 	 * @param $comparator :: type string
 	 * @param $value :: type string
 	 * @returns  $rtvalue in the format $comparator $value
+	 * @param string $datatype
 	 * @return string
 	 */
 	function getAdvComparator($comparator, $value, $datatype = '') {

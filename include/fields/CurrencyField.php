@@ -143,6 +143,7 @@ class CurrencyField {
      * Function that converts the Number into Users Currency
      * @param Users $user
 	 * @param Boolean $skipConversion
+     * @param bool $skipFormatting
      * @return Formatted Currency
      */
     public function getDisplayValue($user=null, $skipConversion=false, $skipFormatting=false) {

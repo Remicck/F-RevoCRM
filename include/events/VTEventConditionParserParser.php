@@ -88,6 +88,9 @@ class VTEventConditionParserParser extends AntlrParser {
 
     // $ANTLR start "statement"
     ///* VTEventConditionParser.g:33:1: statement returns [result] : (exp= comparision | exp= inclause ) ; */
+    /**
+     * @return list<list<string|null>|string|VTEventConditionSymbol|null>|null
+     */
     public function statement(){
         $result = null;
 
@@ -167,6 +170,9 @@ class VTEventConditionParserParser extends AntlrParser {
 
     // $ANTLR start "comparision"
     ///* VTEventConditionParser.g:35:1: comparision returns [result] : lhs= SYMBOL '==' rhs= value ; */
+    /**
+     * @return list<string|VTEventConditionSymbol|null>|null
+     */
     public function comparision(){
         $result = null;
 
@@ -205,6 +211,9 @@ class VTEventConditionParserParser extends AntlrParser {
 
     // $ANTLR start "inclause"
     ///* VTEventConditionParser.g:38:1: inclause returns [result] : lhs= SYMBOL IN rhs= listelement ; */
+    /**
+     * @return list<list<string|null>|string|VTEventConditionSymbol|null>|null
+     */
     public function inclause(){
         $result = null;
 
@@ -243,6 +252,9 @@ class VTEventConditionParserParser extends AntlrParser {
 
     // $ANTLR start "listelement"
     ///* VTEventConditionParser.g:40:1: listelement returns [result] : '[' val= value ( ',' val= value )* ']' ; */
+    /**
+     * @return list<string|null>|null
+     */
     public function listelement(){
         $result = null;
 

@@ -435,6 +435,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param list<string> $names
+	 * @return string
 	 */
 	function focusColumnValues($names, $delimeter="\n") {
 		if(!is_array($names)) {
@@ -452,6 +453,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param bool|string $defvalue
+	 * @param string $key
 	 */
 	function focusColumnValue($key, $defvalue='') {
 		$focus = $this->focus;
@@ -503,6 +505,9 @@ class Vtiger_InventoryPDFController {
 		return DateTimeField::convertToUserFormat($value);
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getMergedDescription($template, $recordId, $moduleName, $startcount = false, $limitcount = false)
 	{
 		// base64データを含むimgタグをpreg_splitで取得した場合、Segmentation fault.が発生する場合がある。
@@ -653,6 +658,10 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param string $childConditions
+	 * @param string $parentModuleName
+	 * @param string $childModuleName
+	 * @param string $childModuleReferenceColumn
+	 * @param string $looplimit
 	 */
 	private static function getChildReferenceRecordIdWithConditions($parentModuleName, $childConditions, $childModuleName, $childModuleReferenceColumn, $recordId, $looplimit, $startcount, $limitcount)
 	{
@@ -728,6 +737,9 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param string $childConditions
+	 * @param string $parentModuleName
+	 * @param string $childModuleName
+	 * @param string $childModuleReferenceColumn
 	 */
 	private static function getChildReferenceRecordCountWithConditions($parentModuleName, $childConditions, $childModuleName, $childModuleReferenceColumn, $recordId)
 	{
@@ -880,6 +892,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param string|null $fieldname
+	 * @return string|null
 	 */
 	private static function convertFieldName($fieldname) {
 		$name = $fieldname;
@@ -1067,6 +1080,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param string $template
+	 * @return string
 	 */
 	public static function applyingAggrFunctions($template, $recordId, $moduleName)
 	{
@@ -1117,6 +1131,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param string $template
+	 * @return string
 	 */
 	public static function applyingFunctions($template, $recordId, $moduleName)
 	{
@@ -1178,6 +1193,8 @@ class Vtiger_InventoryPDFController {
 	/**
 	 * @param string|bool $iftrue
 	 * @param string|bool $iffalse
+	 * @param string $comparator
+	 * @param string $operator
 	 * @return bool|string|null
 	 */
 	private static function customFunction_if($comparator, $operator, $comparisonDestination, $iftrue, $iffalse)
@@ -1255,6 +1272,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param list<string> $matchingvaluearray
+	 * @return string
 	 */
 	private static function customFunction_ifs($matchingvaluearray){
 		$ifcount = php7_count($matchingvaluearray);
@@ -1392,6 +1410,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param float $ifjoincount
+	 * @param list<string> $matchingvaluearray
 	 */
 	private static function getChildReferenceRecordIdForAggrFunction($ifjoincount, $matchingvaluearray, $recordId){
 		$childMouleWhereQuery = "";
@@ -1453,6 +1472,9 @@ class Vtiger_InventoryPDFController {
 		return $referenceRecordIds;
 	}
 
+	/**
+	 * @param string $agg_columnname
+	 */
 	private static function getAggsetSum($referenceRecordIds, $agg_columnname)
 	{
 		$agg_columnname = strip_tags(str_replace("​", "", str_replace('$', '', $agg_columnname)));
@@ -1480,6 +1502,9 @@ class Vtiger_InventoryPDFController {
 		}
 	}
 
+	/**
+	 * @param string $agg_columnname
+	 */
 	private static function getAggsetAverage($referenceRecordIds, $agg_columnname)
 	{
 		$agg_columnname = strip_tags(str_replace("​", "", str_replace('$', '', $agg_columnname)));
@@ -1508,6 +1533,9 @@ class Vtiger_InventoryPDFController {
 		}
 	}
 
+	/**
+	 * @param string $agg_columnname
+	 */
 	private static function getAggsetMin($referenceRecordIds, $agg_columnname)
 	{
 		$agg_columnname = strip_tags(str_replace("​", "", str_replace('$', '', $agg_columnname)));
@@ -1535,6 +1563,9 @@ class Vtiger_InventoryPDFController {
 		}
 	}
 
+	/**
+	 * @param string $agg_columnname
+	 */
 	private static function getAggsetMax($referenceRecordIds, $agg_columnname)
 	{
 		$agg_columnname = strip_tags(str_replace("​", "", str_replace('$', '', $agg_columnname)));

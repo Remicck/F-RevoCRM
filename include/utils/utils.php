@@ -109,9 +109,10 @@ function return_name(&$row, $first_column, $last_column)
   * @param bool $add_blank -- boolean:: Type boolean
   * @param string $status -- user status:: Type string
   * @param $assigned_user -- user id:: Type string
-  * @param $private -- sharing type:: Type string
+  * @param string $private -- sharing type:: Type string
   * @returns $user_array -- user array:: Type array
   *
+* @param bool|string $module
 */
 
 //used in module file
@@ -189,6 +190,8 @@ function get_user_array($add_blank=true, $status="Active", $assigned_user="",$pr
 /**
  * @param bool $add_blank
  * @param string $status
+ * @param string $private
+ * @param bool|string $module
  */
 function get_group_array($add_blank=true, $status="Active", $assigned_user="",$private="",$module = false)
 {
@@ -1066,6 +1069,7 @@ function getInvoiceRelatedSalesOrder($record_id)
 /**
 * the function is like unescape in javascript
 * added by dingjianting on 2006-10-1 for picklist editor
+* @return string|null
 */
 function utf8RawUrlDecode ($source) {
     global $default_charset;
@@ -1107,6 +1111,7 @@ function utf8RawUrlDecode ($source) {
 /**
 *simple HTML to UTF-8 conversion:
   * @param string $data
+  * @return string|null
   */
 function html_to_utf8 ($data)
 {
@@ -1627,6 +1632,9 @@ function addToCallHistory($userExtension, $callfrom, $callto, $status, $adb, $us
  * @param - $secmodule - Secondary module name
  * return Array $rel_array tables and fields to be compared are sent
  * */
+/**
+ * @param string $secmodule
+ */
 function getRelationTables($module,$secmodule){
 	global $adb;
 	$primary_obj = CRMEntity::getInstance($module);
@@ -1669,6 +1677,7 @@ function getRelationTables($module,$secmodule){
 /**
  * This function returns no value but handles the delete functionality of each entity.
  * Input Parameter are $module - module name, $return_module - return module name, $focus - module object, $record - entity id, $return_id - return entity id.
+  * @param string $record
   * @return void
   */
 function DeleteEntity($module,$return_module,$focus,$record,$return_id) {
@@ -1981,6 +1990,9 @@ function getValidDBInsertDateValue($value) {
 	return $insert_date;
 		}
 
+/**
+ * @return string|null
+ */
 function getValidDBInsertDateTimeValue($value) {
 	$value = trim($value);
 	$valueList = explode(' ',$value);
@@ -2278,6 +2290,7 @@ function isLeadConverted($leadId) {
 
 /**
  * @param string $excludedRecords
+ * @param string $module
  */
 function getSelectedRecords($input,$module,$idstring,$excludedRecords) {
 	global $current_user, $adb;
@@ -2344,6 +2357,9 @@ function getSelectedRecords($input,$module,$idstring,$excludedRecords) {
 	return $storearray;
 }
 
+/**
+ * @param string $module
+ */
 function getSelectAllQuery($input,$module) {
 	global $adb,$current_user;
 
@@ -2448,6 +2464,7 @@ function dateDiff($d1, $d2){
 }
 
 /**
+ * @param string $moduleName
  * @return string
  */
 function getExportRecordIds($moduleName, $viewid, $input) {
@@ -2536,7 +2553,31 @@ function lower_array(&$string){
 /**
  * @return bool
  */
+/**
+ * @return bool
+ */
+/**
+ * @return bool
+ */
+/**
+ * @return bool
+ */
+/**
+ * @return bool
+ */
 if (!function_exists('get_magic_quotes_runtime')) { function get_magic_quotes_runtime() { return false; } }
+/**
+ * @return void
+ */
+/**
+ * @return void
+ */
+/**
+ * @return void
+ */
+/**
+ * @return void
+ */
 /**
  * @return void
  */

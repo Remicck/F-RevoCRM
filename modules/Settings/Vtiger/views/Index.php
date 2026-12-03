@@ -33,6 +33,7 @@ class Settings_Vtiger_Index_View extends Vtiger_Basic_View {
 	}
 
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	public function preProcessSettings (Vtiger_Request $request ,$display=true) {

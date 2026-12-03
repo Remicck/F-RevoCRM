@@ -730,6 +730,7 @@ class Documents extends CRMEntity {
 
 	/**
 	 * Function to get query for related list in Documents module
+	 * @return array<string, string>
 	 */
 	function get_related_list($id, $cur_tab_id, $rel_tab_id,$actions = false) {
 		$related_module = vtlib_getModuleNameById($rel_tab_id);

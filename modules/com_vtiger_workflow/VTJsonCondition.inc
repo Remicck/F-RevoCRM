@@ -164,6 +164,9 @@ class VTJsonCondition {
 		return $value;
 	}
 
+	/**
+	 * @return bool|int
+	 */
 	function checkCondition($entityData, $cond, $referredEntityData=null) {
 		$data = $entityData->getData();
 

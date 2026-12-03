@@ -59,6 +59,7 @@ class Webforms_Field_Model {
 	}
 
 	/**
+	 * @param string $defaultvalue
 	 * @return void
 	 */
 	function setDefaultValue($defaultvalue) {

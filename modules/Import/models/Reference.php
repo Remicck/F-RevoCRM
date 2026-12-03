@@ -285,6 +285,8 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	 *
 	 * @param array $fieldGroups 照合単位。各要素は連結して1ラベルを構成する項目名の配列
 	 * @param array $allFieldNames $fieldGroups に現れる全項目名（列の有無判定に使う）
+	 * @param string $module
+	 * @param string $label
 	 * @return array|null 一致した crmid の配列。キャッシュが使えない場合は null
 	 */
 	private static function matchLabelInCache($module, $label, $cache, $fieldGroups, $allFieldNames, $entityIdField) {
@@ -334,6 +336,7 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	 * DB 上でラベルを照合する。
 	 *
 	 * @param array $fieldGroups 照合単位。各要素は連結して1ラベルを構成する項目名の配列
+	 * @param string $label
 	 * @return array 一致した crmid の配列
 	 */
 	private static function matchLabelInDb($label, $fieldGroups, $entityInfo) {

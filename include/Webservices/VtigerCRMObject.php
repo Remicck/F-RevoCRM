@@ -98,6 +98,9 @@ class VtigerCRMObject{
 		
 	}
 	
+	/**
+	 * @return CRMEntity
+	 */
 	private function getModuleClassInstance($moduleName){
 		return CRMEntity::getInstance($moduleName);
 	}
@@ -147,6 +150,9 @@ class VtigerCRMObject{
 		return !$error;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function update($element){
 		
 		global $adb;
@@ -168,6 +174,9 @@ class VtigerCRMObject{
 		return !$error;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function revise($element){
 		global $adb;
 		$error = false;

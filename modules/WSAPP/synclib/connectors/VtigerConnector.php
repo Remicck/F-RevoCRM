@@ -81,12 +81,16 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		return $syncState->get('more');
 	}
 
+	/**
+	 * @return WSAPP_SyncStateModel
+	 */
 	public function intialSync() {
 		$registrationDetails = $this->registerWithTracker();
 		return $this->getSyncStateModelFromTrackerRegisterDetails($registrationDetails);
 	}
 
 	/**
+	 * @param array<string, string> $registerDetails
 	 * @return WSAPP_SyncStateModel
 	 */
 	private function getSyncStateModelFromTrackerRegisterDetails($registerDetails) {
@@ -95,6 +99,9 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		return $syncStateModel;
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	function registerWithTracker() {
 		return wsapp_register($this->getSyncTrackerHandlerName(), $this->getSynchronizeController()->getSyncType(), $this->user);
 	}

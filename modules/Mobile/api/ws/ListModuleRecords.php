@@ -14,16 +14,23 @@ include_once dirname(__FILE__) . '/models/Paging.php';
 class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 
 	/**
+	 * @param string $module
 	 * @return bool
 	 */
 	function isCalendarModule($module) {
 		return ($module == 'Events' || $module == 'Calendar');
 	}
 	
+	/**
+	 * @return Mobile_WS_SearchFilterModel
+	 */
 	function getSearchFilterModel($module, $search) {
 		return Mobile_WS_SearchFilterModel::modelWithCriterias($module, Zend_JSON::decode($search));
 	}
 	
+	/**
+	 * @return Mobile_WS_PagingModel
+	 */
 	function getPagingModel(Mobile_API_Request $request) {
 		$page = $request->get('page', 0);
 		return Mobile_WS_PagingModel::modelWithPageStart($page);
@@ -180,6 +187,10 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 		return $this->queryToSelectFilteredRecords($module, $fieldnames, $filterOrAlertInstance, $pagingModel);
 	}
 	
+	/**
+	 * @param string $module
+	 * @param bool|Mobile_WS_SearchFilterModel $filterOrAlertInstance
+	 */
 	function queryToSelectFilteredRecords($module, $fieldnames, $filterOrAlertInstance, $pagingModel) {
 		
 		if ($filterOrAlertInstance instanceof Mobile_WS_SearchFilterModel) {

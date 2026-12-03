@@ -63,6 +63,9 @@ class VTWorkflowManager{
 	}
 
 
+	/**
+	 * @return array<int, Workflow>
+	 */
 	function getWorkflows(){
 		$adb=$this->adb;
 
@@ -118,6 +121,9 @@ class VTWorkflowManager{
 		return $max_scheduled_workflows;
 	}
 
+	/**
+	 * @return array<int, Workflow>
+	 */
 	function getWorkflowsForModule($moduleName){
 		$adb=$this->adb;
 		$cache= Vtiger_Cache::getInstance();
@@ -206,6 +212,9 @@ class VTWorkflowManager{
 		$adb->pquery("DELETE FROM com_vtiger_workflows WHERE workflow_id=? AND (defaultworkflow IS NULL OR defaultworkflow != 1)", array($id));
 	}
 
+	/**
+	 * @return object
+	 */
 	function newWorkflow($moduleName){
 		$workflow = $this->getWorkflowInstance();
 		$workflow->moduleName = $moduleName;
@@ -378,6 +387,9 @@ class Workflow{
 		$this->workflowname = $row['workflowname'];
 	}
 
+	/**
+	 * @param bool|VTEntityCache $entityCache
+	 */
 	function evaluate($entityCache, $id){
 		if($this->test==""){
 			return true;

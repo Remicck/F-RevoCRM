@@ -136,6 +136,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Apply the action on the mail record.
+	 * @return bool|int|string|null
 	 */
 	function apply($mailscanner, $mailrecord, $mailscannerrule, $matchresult) {
 		$returnid = false;
@@ -172,6 +173,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Update ticket action.
+	 * @return bool|int|string|null
 	 */
 	function __UpdateTicket($mailscanner, $mailrecord, $regexMatchInfo,$mailscannerrule) {
 		global $adb;
@@ -223,6 +225,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Create ticket action.
+	 * @return bool|int|string|null
 	 */
 	function __CreateContact($mailscanner, $mailrecord, $mailscannerrule) {
 		if($mailscanner->LookupContact($mailrecord->_from[0])) {
@@ -255,6 +258,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Create Lead action.
+	 * @return bool|int|string|null
 	 */
 	function __CreateLead($mailscanner, $mailrecord, $mailscannerrule) {
 		if($mailscanner->LookupLead($mailrecord->_from[0])) {
@@ -288,6 +292,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Create Account action.
+	 * @return bool|int|string|null
 	 */
 	function __CreateAccount($mailscanner, $mailrecord, $mailscannerrule) {
 		if($mailscanner->LookupAccount($mailrecord->_from[0])) {
@@ -319,6 +324,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Create ticket action.
+	 * @return bool|int|string|null
 	 */
 	function __CreateTicket($mailscanner, $mailrecord, $mailscannerrule) {
 		// Prepare data to create trouble ticket
@@ -394,6 +400,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Add email to CRM record like Contacts/Accounts
+	 * @return bool|int|string|null
 	 */
 	function __LinkToRecord($mailscanner, $mailrecord) {
 		$linkfocus = false;
@@ -431,6 +438,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Create new Email record (and link to given record) including attachements
+	 * @return int|string|null
 	 */
 	function __CreateNewEmail($mailrecord, $module, $linkfocus) {
 		global $current_user, $adb;

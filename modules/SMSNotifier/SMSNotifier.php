@@ -32,6 +32,7 @@ class SMSNotifier extends SMSNotifierBase {
 	 * @param Integer $ownerid User id to assign the SMS record
 	 * @param mixed $linktoids List of CRM record id to link SMS record
 	 * @param String $linktoModule Modulename of CRM record to link with (if not provided lookup it will be calculated)
+	 * @return int|string|null
 	 */
 	static function sendsms($message, $tonumbers, $ownerid = false, $linktoids = false, $linktoModule = false) {
 		global $current_user, $adb;
@@ -249,6 +250,9 @@ class SMSNotifier extends SMSNotifierBase {
 		}
 	}
 
+	/**
+	 * @param int|string|null $record
+	 */
 	static function getSMSStatusInfo($record) {
 		global $adb;
 		$results = array();
@@ -264,11 +268,17 @@ class SMSNotifier extends SMSNotifierBase {
 
 class SMSNotifierManager {
 
-	/** Server configuration management */
+	/**
+	 * Server configuration management
+	 * @return list<string>
+	 */
 	static function listAvailableProviders() {
 		return SMSProvider::listAll();
 	}
 
+	/**
+	 * @return bool|object
+	 */
 	static function getActiveProviderInstance() {
 		global $adb;
 		$result = $adb->pquery("SELECT * FROM vtiger_smsnotifier_servers WHERE isactive = 1 LIMIT 1", array());

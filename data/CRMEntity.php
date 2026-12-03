@@ -1327,6 +1327,7 @@ class CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @return list<static>|null
 	 */
 	function get_full_list($order_by = "", $where = "") {
 		$this->log->debug("get_full_list:  order_by = '$order_by' and where = '$where'");
@@ -1692,6 +1693,8 @@ class CRMEntity {
 
 	/**
 	 * @param string $mode
+	 * @param string $req_str
+	 * @param string $req_no
 	 */
 	function setModuleSeqNumber($mode, $module, $req_str = '', $req_no = '') {
 		global $adb;
@@ -1853,6 +1856,9 @@ class CRMEntity {
 
 	/* Generic function to get attachments in the related list of a given module */
 
+	/**
+	 * @return array<string, string>
+	 */
 	function get_attachments($id, $cur_tab_id, $rel_tab_id, $actions = false) {
 
 		global $currentModule, $app_strings, $singlepane_view;
@@ -2039,6 +2045,7 @@ class CRMEntity {
 	 * Default (generic) function to handle the related list for the module.
 	 * NOTE: Vtiger_Module::setRelatedList sets reference to this function in vtiger_relatedlists table
 	 * if function name is not explicitly specified.
+	 * @return array<string, string>
 	 */
 	function get_related_list($id, $cur_tab_id, $rel_tab_id, $actions = false) {
 
@@ -2121,6 +2128,9 @@ class CRMEntity {
 
 
 	// フィールドからの関連
+	/**
+	 * @return array<string, string>
+	 */
 	function get_fieldrelated_list($id, $cur_tab_id, $rel_tab_id, $actions = false) {
 		global $currentModule, $app_strings, $singlepane_view;
 
@@ -2201,6 +2211,7 @@ class CRMEntity {
 	 * These dependent records can be retrieved through this function.
 	 * For eg: A trouble ticket can be related to an Account or a Contact.
 	 * From a given Contact/Account if we need to fetch all such dependent trouble tickets, get_dependents_list function can be used.
+	 * @return array<string, string>
 	 */
 	function get_dependents_list($id, $cur_tab_id, $rel_tab_id, $relationId) {
 		global $currentModule, $app_strings, $singlepane_view, $current_user;
@@ -2738,6 +2749,7 @@ class CRMEntity {
 	/**
 	 * @param string $table_name
 	 * @param string $column_name
+	 * @param string $secmodule
 	 * @return string
 	 */
 	function getRelationQuery($module, $secmodule, $table_name, $column_name, $queryPlanner, $reportid = false) {
@@ -3130,6 +3142,7 @@ class CRMEntity {
 	 * @param mixed $user
 	 * @param mixed $parentRole
 	 * @param mixed $userGroups
+	 * @return string
 	 */
 	function getNonAdminAccessQuery($module, $user, $parentRole, $userGroups) {
 		$query = $this->getNonAdminUserAccessQuery($user, $parentRole, $userGroups);
@@ -3223,6 +3236,7 @@ class CRMEntity {
 	 *
 	 * @param String $module - module name for which query needs to be generated.
 	 * @param Users $user - user for which query needs to be generated.
+	 * @param string $scope
 	 * @return String Access control Query for the user.
 	 */
 	function getNonAdminAccessControlQuery($module, $user, $scope = '') {
@@ -3274,6 +3288,9 @@ class CRMEntity {
 	 * between module and this module
 	 */
 
+	/**
+	 * @return array<string, list<string>|string>
+	 */
 	function setRelationTables($secmodule) {
 		$rel_tables = array(
 			"Documents" => array("vtiger_senotesrel" => array("crmid", "notesid"),
@@ -3459,6 +3476,7 @@ class CRMEntity {
 
 	/**
 	 * Function to get relation query for get_activities
+	 * @return array<string, string>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $currentModule;

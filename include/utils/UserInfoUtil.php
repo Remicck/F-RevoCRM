@@ -258,6 +258,7 @@ function getRoleName($roleid)
   * @param $recordid -- Record Id:: Type integer
   * @returns yes or no. If Yes means this action is allowed for the currently logged in user. If no means this action is not allowed for the currently logged in user
   *
+ * @return string
  */
 function isPermitted($module,$actionname,$record_id='')
 {
@@ -1444,6 +1445,7 @@ function getDataShareTableName()
  *  @param $typeString -- Datashare Type Sting :: Type Varchar
  *  @returns Table Name -- Type Varchar
  *
+ * @return string
  */
 function getDSTableNameForType($typeString)
 {
@@ -1812,6 +1814,9 @@ function constructList($array,$data_type)
 	return $list;
 }
 
+/**
+ * @return string
+ */
 function getListViewSecurityParameter($module)
 {
 	global $log;
@@ -2145,6 +2150,7 @@ function getFieldVisibilityPermission($fld_module, $userid, $fieldname, $accessm
  * @param $tablename -- tablename :: Type String
  * @param $columnname -- columnname :: Type String
  * @param $module -- Module Name :: Type varchar
+ * @return string
  */
 function getColumnVisibilityPermission($userid, $columnname, $module, $accessmode='readonly')
 {

@@ -231,6 +231,7 @@ class Emails extends CRMEntity {
 	}
 
 	/**
+	 * @param int|string|null $id
 	 * @return bool
 	 */
 	function saveForwardAttachments($id, $module, $file_details) {
@@ -286,6 +287,7 @@ class Emails extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @return array<string, string>
 	 */
 	function get_contacts($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view, $currentModule, $current_user;
@@ -681,6 +683,7 @@ class Emails extends CRMEntity {
 
 //added for attach the generated pdf with email
 /**
+ * @param int|string|null $id
  * @return bool
  */
 function pdfAttach($obj, $module, $file_name, $id, $filePath = 'storage/') {
@@ -727,6 +730,9 @@ function pdfAttach($obj, $module, $file_name, $id, $filePath = 'storage/') {
 }
 
 //this function check email fields profile permission as well as field access permission
+/**
+ * @return string
+ */
 function emails_checkFieldVisiblityPermission($fieldname, $mode='readonly') {
 	global $current_user;
 	$ret = getFieldVisibilityPermission('Emails', $current_user->id, $fieldname, $mode);

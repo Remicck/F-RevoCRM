@@ -82,26 +82,44 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isCreate() {
 		return $this->checkStatus(self::CREATE);
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isUpdate() {
 		return $this->checkStatus(self::UPDATE);
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isDelete() {
 		return $this->checkStatus(self::DELETE);
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isRestore() {
 		return $this->checkStatus(self::RESTORE);
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isRelationLink() {
 		return $this->checkStatus(self::LINK);
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isRelationUnLink() {
 		return $this->checkStatus(self::UNLINK);
 	}

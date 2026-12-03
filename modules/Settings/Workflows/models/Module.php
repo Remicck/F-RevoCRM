@@ -80,6 +80,9 @@ class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 		return self::$triggerTypes;
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	public static function getExpressions() {
 		$db = PearDatabase::getInstance();
 

@@ -316,6 +316,9 @@ function vtws_getWebserviceEntityId($entityName, $id){
 	return $webserviceObject->getEntityId().'x'.$id;
 }
 
+/**
+ * @return null
+ */
 function vtws_addDefaultModuleTypeEntity($moduleName){
 	global $adb;
 	$isModule = 1;
@@ -369,6 +372,8 @@ function vtws_addDefaultActorTypeEntity($actorName,$actorNameDetails,$withName =
 /**
  * @param string $filePath
  * @param string $className
+ * @param string $moduleName
+ * @param array<string, string> $actorNameDetails
  * @return void
  */
 function vtws_addActorTypeWebserviceEntityWithName($moduleName,$filePath,$className,$actorNameDetails){
@@ -384,6 +389,7 @@ function vtws_addActorTypeWebserviceEntityWithName($moduleName,$filePath,$classN
 /**
  * @param string $filePath
  * @param string $className
+ * @param string $moduleName
  * @return void
  */
 function vtws_addActorTypeWebserviceEntityWithoutName($moduleName,$filePath,$className,$actorNameDetails){
@@ -395,6 +401,9 @@ function vtws_addActorTypeWebserviceEntityWithoutName($moduleName,$filePath,$cla
 }
 
 /**
+ * @param string $fieldNames
+ * @param string $indexColumn
+ * @param string $tableName
  * @return void
  */
 function vtws_addActorTypeName($entityId,$fieldNames,$indexColumn,$tableName){
@@ -571,6 +580,9 @@ function vtws_getActorEntityName ($name, $idList) {
 	return vtws_getActorEntityNameById($entity->getEntityId(), $idList);
 }
 
+/**
+ * @param list<string>|list<int|string> $idList
+ */
 function vtws_getActorEntityNameById ($entityId, $idList) {
 	$db = PearDatabase::getInstance();
 	if (!is_array($idList) && php7_count($idList) == 0) {
@@ -683,6 +695,8 @@ function vtws_getRelatedNotesAttachments($id,$relatedId) {
  *	$leadid - leadid
  *	$relatedid - related entity id (accountid/contactid/potentialid)
  *	$setype - related module(Accounts/Contacts/Potentials)
+ * @param string $relatedId
+ * @param string $leadId
  * @return bool
  */
 function vtws_saveLeadRelatedProducts($leadId, $relatedId, $setype) {
@@ -707,6 +721,8 @@ function vtws_saveLeadRelatedProducts($leadId, $relatedId, $setype) {
  *	$leadid - leadid
  *	$relatedid - related entity id (accountid/contactid/potentialid)
  *	$setype - related module(Accounts/Contacts/Potentials)
+ * @param string $relatedId
+ * @param string $leadId
  * @return bool
  */
 function vtws_saveLeadRelations($leadId, $relatedId, $setype) {
@@ -819,6 +835,8 @@ function vtws_getRelatedActivities($leadId,$accountId,$contactId,$relatedId) {
  * @param $leadid - leadid
  * @param $relatedid - related entity id (contactid/accountid)
  * @param $setype - related module(Accounts/Contacts)
+ * @param string $relatedId
+ * @param string $leadId
  * @return Boolean true on success, false otherwise.
  */
 function vtws_saveLeadRelatedCampaigns($leadId, $relatedId, $seType) {
@@ -851,6 +869,7 @@ function vtws_saveLeadRelatedCampaigns($leadId, $relatedId, $seType) {
  * @param $relatedid - related entity id (contactid/accountid)
  * @param $setype - related module(Accounts/Contacts)
  * @param string $relatedId
+ * @param string $leadId
  * @return void
  */
 function vtws_transferLeadRelatedRecords($leadId, $relatedId, $seType) {
@@ -884,6 +903,8 @@ function vtws_transferLeadRelatedRecords($leadId, $relatedId, $seType) {
 }
 
 /**
+ * @param string $destinationRecordId
+ * @param string $sourceRecordId
  * @return void
  */
 function vtws_transferComments($sourceRecordId, $destinationRecordId) {
@@ -893,6 +914,8 @@ function vtws_transferComments($sourceRecordId, $destinationRecordId) {
 }
 
 /**
+ * @param string $ownerId
+ * @param int|string $newOwnerId
  * @return void
  */
 function vtws_transferOwnership($ownerId, $newOwnerId, $delete=true) {
@@ -972,6 +995,8 @@ function vtws_transferOwnership($ownerId, $newOwnerId, $delete=true) {
 }
 
 /**
+ * @param float|int|string $ownerId
+ * @param float|int|string $newOwnerId
  * @return void
  */
 function vtws_updateWebformsRoundrobinUsersLists($ownerId, $newOwnerId) {
@@ -1083,6 +1108,9 @@ function vtws_transferOwnershipForWorkflowTasks($ownerModel, $newOwnerModel) {
 	}
 }
 
+/**
+ * @param string $label
+ */
 function vtws_getWebserviceTranslatedStringForLanguage($label, $currentLanguage) {
 	static $translations = array();
 	$currentLanguage = vtws_getWebserviceCurrentLanguage();
@@ -1317,6 +1345,9 @@ function vtws_transferRelatedPotentialDocuments($entityId, $relatedId) {
 	return true;
 }
 
+/**
+ * @param object $entityHandler
+ */
 function vtws_validateConvertEntityMandatoryValues($entity, $entityHandler, $module) {
 	$mandatoryFields = $entityHandler->getMeta()->getMandatoryFields();
 	foreach ($mandatoryFields as $field) {
@@ -1354,6 +1385,9 @@ function vtws_getCompanyEncodedImage($logoname) {
 	return $encoded_image;
 }
 
+/**
+ * @return string
+ */
 function vtws_getCompanyId() {
 	$db = PearDatabase::getInstance();
 	$result = $db->pquery('SELECT organization_id FROM vtiger_organizationdetails', array());

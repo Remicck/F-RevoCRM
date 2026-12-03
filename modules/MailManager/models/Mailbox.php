@@ -28,6 +28,9 @@ class MailManager_Mailbox_Model {
 		return !empty($this->mId);
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	public function decrypt($value) {
 		require_once('include/utils/encryption.php');
 		$e = new Encryption();
@@ -36,6 +39,7 @@ class MailManager_Mailbox_Model {
 
 	/**
 	 * @param string $value
+	 * @return string
 	 */
 	public function encrypt($value) {
 		require_once('include/utils/encryption.php');

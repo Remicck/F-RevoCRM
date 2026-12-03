@@ -51,7 +51,7 @@ class VTEntityData{
 	/**
 	 * Get an entity data object.
 	 * @param $adb Pear database instance.
-	 * @param $userId The id of the entity to load.
+	 * @param string $userId The id of the entity to load.
 	 * @return The new entity data object.
 	 */
 	static function fromUserId($adb,$userId){

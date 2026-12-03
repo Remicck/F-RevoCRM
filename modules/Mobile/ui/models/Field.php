@@ -38,6 +38,9 @@ class Mobile_UI_FieldModel {
 		return $this->data['label'];
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function isReferenceType() {
 		static $options = array('101', '116', '117', '26', '357',
 			'50', '51', '52', '53', '57', '58', '59', '66',

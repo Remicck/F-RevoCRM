@@ -759,6 +759,9 @@ class Users extends CRMEntity {
 		$this->db->println("TRANS saveentity ends");
 	}
 
+	/**
+	 * @return string
+	 */
 	function createAccessKey() {
 		global $adb;
 		$accessKey = vtws_generateRandomAccessKey(16);
@@ -1201,6 +1204,7 @@ class Users extends CRMEntity {
 
 	/**
 	 * @param string $home_string
+	 * @param string $inVal
 	 * @return int
 	 */
 	function getDefaultHomeModuleVisibility($home_string,$inVal) {

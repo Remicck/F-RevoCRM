@@ -89,6 +89,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return Settings_Workflows_TaskRecord_Model::getAllForWorkflow($this, $active);
 	}
 
+	/**
+	 * @return list<Settings_Workflows_TaskType_Model>
+	 */
 	public function getTaskTypes() {
 		return Settings_Workflows_TaskType_Model::getAllForModule($this->getModule());
 	}
@@ -189,6 +192,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
             return self::getInstanceFromWorkflowObject($wf);
 	}
 
+	/**
+	 * @return Settings_Workflows_Record_Model
+	 */
 	public static function getCleanInstance($moduleName) {
 		$db = PearDatabase::getInstance();
 		$wm = new VTWorkflowManager($db);

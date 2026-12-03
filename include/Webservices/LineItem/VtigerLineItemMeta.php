@@ -14,6 +14,9 @@
  */
 class VtigerLineItemMeta extends VtigerCRMActorMeta {
 
+	/**
+	 * @return list<WebserviceField>
+	 */
 	protected function getTableFieldList($tableName) {
 		$tableFieldList = array();
 

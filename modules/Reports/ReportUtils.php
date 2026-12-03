@@ -89,6 +89,7 @@ function IsDateField($reportColDetails) {
  * @param ADOFieldObject $dbField
  * @param Array $valueArray
  * @param String $fieldName
+ * @param bool|string $operation
  * @return String
  */
 function getReportFieldValue ($report, $picklistArray, $dbField, $valueArray, $fieldName, $operation = false) {
@@ -326,6 +327,9 @@ function transformAdvFilterListToDBFormat($advFilterList) {
     return $advFilterList;
 }
 
+/**
+ * @param bool|float|int $filterId
+ */
 function getReportSearchCondition($searchParams, $filterId) {
 	if (!empty($searchParams)) {
 		$db = PearDatabase::getInstance();

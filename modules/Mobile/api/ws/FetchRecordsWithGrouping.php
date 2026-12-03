@@ -73,6 +73,9 @@ class Mobile_WS_FetchRecordsWithGrouping extends Mobile_WS_FetchRecordWithGroupi
 		return $resolvedRecords;
 	}
 	
+	/**
+	 * @param bool|object $alert
+	 */
 	function fetchAlertRecords($module, $alert) {		
 		global $adb;
 		

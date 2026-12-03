@@ -50,6 +50,7 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param VTTaskManager $tm
 	 * @return void
 	 */
 	public function setTaskManager($tm) {
@@ -130,6 +131,9 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 		return self::getInstanceFromTaskObject($task, $workflowModel, $tm);
 	}
 
+	/**
+	 * @param Settings_Vtiger_Module_Model|Settings_Workflows_Record_Model $workflowModel
+	 */
 	public static function getCleanInstance($workflowModel, $taskName) {
 		$db = PearDatabase::getInstance();
 		$tm = new VTTaskManager($db);

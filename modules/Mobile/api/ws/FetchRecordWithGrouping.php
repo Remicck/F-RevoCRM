@@ -102,6 +102,7 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 	
 	/**
 	 * @param Mobile_API_Response $response
+	 * @return Mobile_API_Response
 	 */
 	protected function processWithGrouping(Mobile_API_Request $request, $response) {
 		$isTemplateRecord = $this->isTemplateRecordRequest($request);

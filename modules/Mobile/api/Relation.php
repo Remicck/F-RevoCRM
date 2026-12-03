@@ -12,6 +12,7 @@
  * @param string $query
  * @param string $button
  * @param string $returnset
+ * @return array<string, string>
  */
 function GetRelatedList($module,$relatedmodule,$focus,$query,$button,$returnset,$id='',$edit_val='',$del_val='',$skipActions=false) {
 	return array( 'query' => $query );

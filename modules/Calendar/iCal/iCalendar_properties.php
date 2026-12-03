@@ -27,6 +27,7 @@ class iCalendar_property {
     // IMPORTANT: the parameter name MUST BE CAPITALIZED!
     /**
      * @param string $parameter
+     * @return bool|int|null
      */
     function is_valid_parameter($parameter, $value) {
 
@@ -54,6 +55,9 @@ class iCalendar_property {
 
     // If some property is very picky about its values, it should do the work itself
     // Only data type validation is done here
+    /**
+     * @return bool|int
+     */
     function is_valid_value($value) {
         if(is_array($value)) {
             if(!$this->val_multi) {

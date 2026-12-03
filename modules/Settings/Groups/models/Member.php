@@ -51,6 +51,9 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 		return explode(':', $$this->getId());
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	public function getMemberType() {
 		$idComponents = $this->getIdComponents();
 		if($idComponents && php7_count($idComponents) > 0) {
@@ -59,6 +62,9 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	public function getMemberId() {
 		$idComponents = $this->getIdComponents();
 		if($idComponents && php7_count($idComponents) > 1) {
@@ -100,6 +106,8 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 
 	/**
 	 * @param string $type
+	 * @param string $mode
+	 * @return array<string, Vtiger_Base_Model>
 	 */
 	public static function getAllByTypeForGroup($groupModel, $type, $mode = self::GROUP_MODE) {
 		$db = PearDatabase::getInstance();

@@ -47,6 +47,7 @@ class Settings_Workflows_TaskType_Model extends Vtiger_Base_Model {
 
 	/**
 	 * @param bool|class-string $taskClass
+	 * @return Settings_Workflows_TaskType_Model
 	 */
 	public static function getInstanceFromClassName($taskClass) {
 		$db = PearDatabase::getInstance();
@@ -56,6 +57,9 @@ class Settings_Workflows_TaskType_Model extends Vtiger_Base_Model {
 		return self::getInstanceFromTaskTypeObject($taskTypeObject);
 	}
 
+	/**
+	 * @return list<Settings_Workflows_TaskType_Model>
+	 */
 	public static function getAllForModule($moduleModel) {
 		$taskTypes = VTTaskType::getAll($moduleModel->getName());
 		$taskTypeModels = array();
@@ -65,6 +69,9 @@ class Settings_Workflows_TaskType_Model extends Vtiger_Base_Model {
 		return $taskTypeModels;
 	}
 
+	/**
+	 * @return Settings_Workflows_TaskType_Model
+	 */
 	public static function getInstance($taskType) {
 		$taskTypeObject = VTTaskType::getInstanceFromTaskType($taskType);
 		return self::getInstanceFromTaskTypeObject($taskTypeObject);

@@ -318,6 +318,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		vglobal('updateInventoryProductRel_deduct_stock', $currentValue);
 	}
 
+	/**
+	 * @param string $elementType
+	 */
 	public function create($elementType, $element) {
 		$parentId = vtws_getIdComponents($element['parent_id']);
 		$parentId = $parentId[1];

@@ -149,6 +149,9 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		return $relatedListFields;
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	public function getRelatedHistoryListFields() {
 		$entityInstance = CRMEntity::getInstance($this->getName());
         $list_fields = $entityInstance->list_fields;

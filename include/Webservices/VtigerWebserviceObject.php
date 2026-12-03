@@ -107,6 +107,9 @@ class VtigerWebserviceObject{
 		throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED,"Permission to perform the operation is denied for id");
 	}
 	
+	/**
+	 * @return VtigerWebserviceObject
+	 */
 	static function fromQuery($adb,$query){
 		$moduleRegex = "/[fF][rR][Oo][Mm]\s+([^\s;]+)/";
 		$matches = array();

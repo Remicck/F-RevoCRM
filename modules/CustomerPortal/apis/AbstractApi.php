@@ -15,6 +15,7 @@ abstract class CustomerPortal_API_Abstract {
 	protected $resolvedValueCache = array();
 
 	/**
+	 * @param CRMEntity $user
 	 * @return void
 	 */
 	protected function initActiveUser($user) {
@@ -42,6 +43,7 @@ abstract class CustomerPortal_API_Abstract {
 	}
 
 	/**
+	 * @param CRMEntity $customer
 	 * @return void
 	 */
 	protected function initActiveCustomer($customer) {

@@ -245,6 +245,9 @@
 			return $row;
 		}
 
+		/**
+		 * @param bool|null $t
+		 */
 		static function sanitizeOwnerFields($row,$meta,$t=null){
 			global $adb;
 			$ownerFields = $meta->getOwnerFields();

@@ -296,6 +296,7 @@ class PurchaseOrder extends CRMEntity {
 	/** Function to get activities associated with the Purchase Order
 	 *  This function accepts the id as arguments and execute the MySQL query using the id
 	 *  and sends the query and the id as arguments to renderRelatedActivities() method
+	 * @return array<string, string>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -562,6 +563,9 @@ class PurchaseOrder extends CRMEntity {
 
 	/*Function to create records in current module.
 	**This function called while importing records to this module*/
+	/**
+	 * @return bool|null
+	 */
 	function createRecords($obj) {
 		$createRecords = createRecords($obj);
 		return $createRecords;

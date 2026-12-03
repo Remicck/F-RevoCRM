@@ -37,6 +37,9 @@ class RelatedModuleMeta {
 		return new RelatedModuleMeta($module, $relatedModule);
 	}
 
+	/**
+	 * @return array<string, string>|null
+	 */
 	public function getRelationMeta() {
 		$campaignContactRel = array('Campaigns','Contacts');
 		$productInvoiceRel = array('Products','Invoice');

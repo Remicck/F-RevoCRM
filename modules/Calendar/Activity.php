@@ -788,6 +788,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * Function to get Activity related Contacts
 	 * @param  integer   $id      - activityid
 	 * returns related Contacts record in array format
+	 * @return array<string, string>
 	 */
 	function get_contacts($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -829,6 +830,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * Function to get Activity related Users
 	 * @param  integer   $id      - activityid
 	 * returns related Users record in array format
+	 * @return array<string, string>
 	 */
 
 	function get_users($id) {

@@ -13,11 +13,17 @@
 			$this->expTree = $parser->parse();
 		}
 
+		/**
+		 * @return bool|null
+		 */
 		public function evaluate($data){
 			$this->env=$data;
 			return $this->evalGate($this->expTree);
 		}
 		
+		/**
+		 * @return bool|null
+		 */
 		private function evalGate($tree){
 			if(in_array($tree[0], array("and", "or"))){
 				switch($tree[0]){

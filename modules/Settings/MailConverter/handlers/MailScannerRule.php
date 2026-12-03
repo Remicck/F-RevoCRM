@@ -266,6 +266,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Find if the rule matches based on condition and parameters
+     * @param string $subrule
      */
     function find($subrule, $condition, $input, $searchfor) {
         if (!$input)
@@ -335,6 +336,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Create matching result for the subrule.
+     * @param string $subrule
      */
     function __CreateMatchResult($subrule, $condition, $searchfor, $matches) {
 		return Array( 'subrule' => $subrule, 'condition' => $condition, 'searchfor' => $searchfor, 'matches' => $matches);
@@ -342,6 +344,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Create default success matching result
+     * @param string $subrule
      */
     function __CreateDefaultMatchResult($subrule) {
 		if($this->matchusing == 'OR') return false;

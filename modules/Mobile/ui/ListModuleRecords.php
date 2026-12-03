@@ -20,6 +20,9 @@ class Mobile_UI_ListModuleRecords extends Mobile_WS_ListModuleRecords {
 		return false;
 	}
 	
+	/**
+	 * @return Mobile_WS_PagingModel
+	 */
 	function getPagingModel(Mobile_API_Request $request) {
 		$pagingModel =  Mobile_WS_PagingModel::modelWithPageStart($request->get('page'));
 		$pagingModel->setLimit(Mobile::config('Navigation.Limit', 100));
@@ -32,6 +35,9 @@ class Mobile_UI_ListModuleRecords extends Mobile_WS_ListModuleRecords {
 		return $this->sessionGet($cachekey, false);
 	}
 	
+	/**
+	 * @return bool|Mobile_UI_SearchFilterModel
+	 */
 	function getSearchFilterModel($module, $search) {
 		$searchFilter = false;
 		if (!empty($search)) {

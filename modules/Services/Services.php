@@ -1199,6 +1199,7 @@ class Services extends CRMEntity {
 	* Function to get Product's related Products
 	* @param  integer   $id      - productid
 	* returns related Products record in array format
+	* @return array<string, string>
 	*/
 	function get_services($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;

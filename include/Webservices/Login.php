@@ -8,6 +8,9 @@
  * All Rights Reserved.
  *************************************************************************************/
 	
+	/**
+	 * @return Users
+	 */
 	function vtws_login($username,$accessKey){
 		
 		$user = new Users();

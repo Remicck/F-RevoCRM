@@ -42,6 +42,7 @@ define('RFC2445_TYPE_UTC_OFFSET',  13);
 
 /**
  * @param string $string
+ * @return string
  */
 function rfc2445_fold($string) {
     if(strlen($string) <= RFC2445_FOLDED_LINE_LENGTH) {

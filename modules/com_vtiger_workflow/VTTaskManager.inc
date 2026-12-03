@@ -138,6 +138,7 @@
 		}
 
 		/**
+		 * @param VTTaskType|string $taskTypeInstance
 		 * @return void
 		 */
 		private function requireTask($taskType, $taskTypeInstance='') {
@@ -151,6 +152,9 @@
 			}
 		}
 
+		/**
+		 * @param VTTaskType $taskTypeInstance
+		 */
 		public function retrieveTemplatePath($moduleName, $taskTypeInstance) {
 			$taskTemplatePath = $taskTypeInstance->get('templatepath');
 			if(!empty($taskTemplatePath)) {
@@ -238,6 +242,9 @@
 class VTTaskType {
 	var $data;
 
+	/**
+	 * @param string $key
+	 */
 	public function get($key) {
 		return $this->data[$key];
 	}
@@ -258,6 +265,9 @@ class VTTaskType {
 		return $this;
 	}
 
+	/**
+	 * @return VTTaskType
+	 */
 	public static function getInstance($values) {
 		$instance = new self();
 		return $instance->setData($values);
@@ -342,6 +352,9 @@ class VTTaskType {
 		return $taskTypeInstances;
 	}
 
+	/**
+	 * @return VTTaskType
+	 */
 	public static function getInstanceFromTaskType($taskType) {
 		$adb = PearDatabase::getInstance();
 

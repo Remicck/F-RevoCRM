@@ -165,6 +165,9 @@ class MailManager_Draft_Model {
 		return $draftMail;
 	}
 
+	/**
+	 * @return bool|int|string|null
+	 */
 	public function saveDraft($request) {
 		$db = PearDatabase::getInstance();
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -308,6 +311,7 @@ class MailManager_Draft_Model {
 	}
 
 	/**
+	 * @param bool|int|string $emailId
 	 * @return void
 	 */
 	public function saveEmailDocumentRel($emailId, $documentId) {
@@ -319,6 +323,7 @@ class MailManager_Draft_Model {
 	}
 
 	/**
+	 * @param bool|int|string $crmid
 	 * @return void
 	 */
 	public function saveAttachmentRel($crmid, $attachId) {

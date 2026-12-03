@@ -2,6 +2,7 @@
 
 class iCalendar_parameter {
     /**
+     * @param string $parameter
      * @return bool
      */
     function multiple_values_allowed($parameter) {
@@ -31,6 +32,10 @@ class iCalendar_parameter {
         }
     }
 
+    /**
+     * @param string $parameter
+     * @return bool|int|null
+     */
     function is_valid_value(&$parent_property, $parameter, $value) {
         switch($parameter) {
             // These must all be a URI

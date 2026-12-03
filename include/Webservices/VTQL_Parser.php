@@ -345,12 +345,18 @@ function getTables($sqlDump,$columns){
 	$tables = array_keys($tables);
 	return ($tables);
 }
+/**
+ * @return string
+ */
 function getReferenceValue($whereValue){
 	$whereValue = trim($whereValue,'\'"');
 	$whereValue = vtws_getIdComponents($whereValue);
 	$whereValue = $whereValue[1];
 	return $whereValue;	
 }
+/**
+ * @return string
+ */
 function getOwner($whereValue){
 	$whereValue = trim($whereValue,'\'"');
 	$whereValue = vtws_getIdComponents($whereValue);

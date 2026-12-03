@@ -21,6 +21,7 @@ class Mobile_WS_Controller {
 	
 	private $activeUser = false;
 	/**
+	 * @param CRMEntity $user
 	 * @return void
 	 */
 	public function initActiveUser($user) {

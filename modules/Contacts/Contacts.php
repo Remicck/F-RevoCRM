@@ -313,6 +313,7 @@ class Contacts extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	* @return array<string, string>
 	*/
 	function get_opportunities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -384,6 +385,7 @@ class Contacts extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	* @return array<string, string>
 	*/
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -488,6 +490,7 @@ class Contacts extends CRMEntity {
 	* Function to get Contact related Tickets.
 	* @param  integer   $id      - contactid
 	* returns related Ticket records in array format
+	* @return array<string, string>
 	*/
 	function get_tickets($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -546,6 +549,7 @@ class Contacts extends CRMEntity {
 	  * Function to get Contact related Quotes
 	  * @param  integer   $id  - contactid
 	  * returns related Quotes record in array format
+	  * @return array<string, string>
 	  */
 	 function get_quotes($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -594,6 +598,7 @@ class Contacts extends CRMEntity {
 	 * Function to get Contact related SalesOrder
  	 * @param  integer   $id  - contactid
 	 * returns related SalesOrder record in array format
+	 * @return array<string, string>
 	 */
 	 function get_salesorder($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -642,6 +647,7 @@ class Contacts extends CRMEntity {
 	 * Function to get Contact related Products
 	 * @param  integer   $id  - contactid
 	 * returns related Products record in array format
+	 * @return array<string, string>
 	 */
 	 function get_products($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -706,6 +712,7 @@ class Contacts extends CRMEntity {
 	 * Function to get Contact related PurchaseOrder
  	 * @param  integer   $id  - contactid
 	 * returns related PurchaseOrder record in array format
+	 * @return array<string, string>
 	 */
 	 function get_purchase_orders($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -755,6 +762,7 @@ class Contacts extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	* @return array<string, string>
 	*/
 	function get_emails($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -811,6 +819,7 @@ class Contacts extends CRMEntity {
 	/** Returns a list of the associated Campaigns
 	  * @param $id -- campaign id :: Type Integer
 	  * @returns list of campaigns in array format
+	  * @return array<string, string>
 	  */
 
 	function get_campaigns($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -870,6 +879,7 @@ class Contacts extends CRMEntity {
 	* Function to get Contact related Invoices
 	* @param  integer   $id      - contactid
 	* returns related Invoices record in array format
+	* @return array<string, string>
 	*/
 	function get_invoices($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -942,6 +952,7 @@ class Contacts extends CRMEntity {
 	* Function to get Contact related vendors.
 	* @param  integer   $id      - contactid
 	* returns related vendor records in array format
+	* @return array<string, string>
 	*/
 	function get_vendors($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;

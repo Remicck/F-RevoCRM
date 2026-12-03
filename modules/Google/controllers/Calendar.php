@@ -18,6 +18,9 @@ class Google_Calendar_Controller  extends WSAPP_SynchronizeController{
         return $connector;
     }
     
+	/**
+	 * @return Google_Vtiger_Connector
+	 */
 	public function getSourceConnector() {
          $connector = new Google_Vtiger_Connector();
          $connector->setSynchronizeController($this);

@@ -25,6 +25,10 @@ class WorkFlowScheduler {
 		$this->db = $adb;
 	}
 
+	/**
+	 * @param int $start
+	 * @param int $limit
+	 */
 	public function getWorkflowQuery($workflow, $start=0, $limit=0) {
 		$conditions = Zend_Json :: decode(decode_html($workflow->test));
 

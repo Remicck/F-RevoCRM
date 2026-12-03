@@ -803,6 +803,9 @@ function listQueryNonAdminChange($query, $module, $scope = '') {
 	return $instance->listQueryNonAdminChange($query, $scope);
 }
 
+/**
+ * @return int
+ */
 function html_strlen($str) {
 	$chars = preg_split('/(&[^;\s]+;)|/', $str, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
 	return php7_count($chars);

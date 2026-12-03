@@ -50,6 +50,9 @@ class WSAPPAssignToTracker extends VTEventHandler{
 		$syncServer->markRecordAsDeleteForAllCleints($recordWsValues);
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isAssignToChanged($moduleName,$recordId,$user){
 		$wsModuleName = $this->getWsModuleName($moduleName);
 		$handler = vtws_getModuleHandlerFromName($wsModuleName, $user);

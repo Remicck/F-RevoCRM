@@ -22,6 +22,7 @@ class PBXManager_PBXManager_Controller {
      * Function to process the request
      * @params <array> call details
      * return Response object
+     * @param Vtiger_Request $request
      * @return void
      */
     function process($request) {
@@ -54,6 +55,7 @@ class PBXManager_PBXManager_Controller {
      * Function to process Incoming call request
      * @params <array> incoming call details
      * return Response object
+     * @param Vtiger_Request $request
      * @return void
      */
     function processStartupCall($request) {
@@ -101,6 +103,7 @@ class PBXManager_PBXManager_Controller {
      * Function to process Dial call request
      * @params <array> Dial call details
      * return Response object
+     * @param Vtiger_Request $request
      * @return void
      */
     function processDialCall($request) {
@@ -112,6 +115,7 @@ class PBXManager_PBXManager_Controller {
      * Function to process EndCall event
      * @params <array> Dial call details
      * return Response object
+     * @param Vtiger_Request $request
      * @return void
      */
     function processEndCall($request) {
@@ -123,6 +127,7 @@ class PBXManager_PBXManager_Controller {
      * Function to process Hangup call request
      * @params <array> Hangup call details
      * return Response object
+     * @param Vtiger_Request $request
      * @return void
      */
     function processHangupCall($request) {
@@ -134,6 +139,7 @@ class PBXManager_PBXManager_Controller {
      * Function to process recording
      * @params <array> recording details
      * return Response object
+     * @param Vtiger_Request $request
      * @return void
      */
     function processRecording($request) {

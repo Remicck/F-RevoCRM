@@ -38,6 +38,9 @@ class Settings_Currency_Module_Model extends Settings_Vtiger_Module_Model{
 		return self::tableName;
 	}
     
+    /**
+     * @return null
+     */
     public static function tranformCurrency($oldCurrencyId, $newCurrencyId) {
         return transferCurrency($oldCurrencyId,$newCurrencyId);
     }

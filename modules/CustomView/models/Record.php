@@ -194,6 +194,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isDeletable() {
 		if($this->get('viewname') == 'All') {
 			return false;

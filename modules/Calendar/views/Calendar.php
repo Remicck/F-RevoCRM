@@ -65,6 +65,9 @@ class Calendar_Calendar_View extends Vtiger_Index_View {
 		return $headerCssInstances;
 	}
 
+	/**
+	 * @return null
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if($mode == 'settings'){

@@ -294,6 +294,7 @@ function vtlib_setup_modulevars($module, $focus) {
 }
 /**
  * @param string $varname
+ * @return array<int|string, list<string>|string>|bool|string|null
  */
 function __vtlib_get_modulevar_value($module, $varname) {
 	$mod_var_mapping =
@@ -630,6 +631,7 @@ function vtlib_isCustomModule($moduleName) {
 /**
  * Get module specific smarty template path.
  * @param string $module
+ * @param string $templateName
  * @return string
  */
 function vtlib_getModuleTemplate($module, $templateName) {
@@ -638,6 +640,7 @@ function vtlib_getModuleTemplate($module, $templateName) {
 
 /**
  * Check if give path is writeable.
+ * @return bool
  */
 function vtlib_isWriteable($path) {
 	if(is_dir($path)) {
@@ -981,7 +984,31 @@ function php7_compat_ereg($pattern, $str, $ignore_case=false) {
 	return preg_match($regex, $str);
 }
 
+/**
+ * @return bool|int
+ */
+/**
+ * @return bool|int
+ */
+/**
+ * @return bool|int
+ */
+/**
+ * @return bool|int
+ */
 if (!function_exists('ereg')) { function ereg($pattern, $str) { return php7_compat_ereg($pattern, $str); } }
+/**
+ * @return bool|int
+ */
+/**
+ * @return bool|int
+ */
+/**
+ * @return bool|int
+ */
+/**
+ * @return bool|int
+ */
 if (!function_exists('eregi')) { function eregi($pattern, $str) { return php7_compat_ereg($pattern, $str, true); } }
 
 /**

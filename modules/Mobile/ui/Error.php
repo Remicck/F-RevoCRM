@@ -18,6 +18,9 @@ class Mobile_UI_Error  extends Mobile_WS_Controller {
 		$this->error = $e;
 	}
 	
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		$viewer = new Mobile_UI_Viewer();
 		$viewer->assign('errorcode', $this->error['code']);

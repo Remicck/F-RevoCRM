@@ -57,6 +57,9 @@ class Settings_SharingAccess_Action_Model extends Vtiger_Base_Model {
 		return $actionModel->setData($row);
 	}
 
+	/**
+	 * @return Vtiger_Base_Model|null
+	 */
 	public static function getInstance($value) {
 		$db = PearDatabase::getInstance();
 
@@ -73,6 +76,9 @@ class Settings_SharingAccess_Action_Model extends Vtiger_Base_Model {
 		return null;
 	}
 
+	/**
+	 * @return list<Vtiger_Base_Model>
+	 */
 	public static function getAll($configurable=true) {
 		$db = PearDatabase::getInstance();
 

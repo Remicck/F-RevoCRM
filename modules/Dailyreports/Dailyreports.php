@@ -164,6 +164,9 @@ class Dailyreports extends CRMEntity {
 		}
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_activities(".$id.") method ...");

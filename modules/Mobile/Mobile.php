@@ -39,6 +39,8 @@ class Mobile {
 	
 	/**
 	 * Alert management
+	 * @param string $handlerPath
+	 * @param string $handlerClass
 	 */
 	static function alert_lookup($handlerPath, $handlerClass) {
 		global $adb;

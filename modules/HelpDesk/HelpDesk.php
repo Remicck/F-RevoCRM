@@ -816,6 +816,9 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 		$this->column_fields['comments'] = '';
 	}
     
+    /**
+     * @return array<string, string>
+     */
     function get_emails($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $currentModule;
         $related_module = vtlib_getModuleNameById($rel_tab_id);

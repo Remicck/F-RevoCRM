@@ -98,6 +98,9 @@ abstract class Mobile_WS_AlertModel {
 		return $models;
 	}
 	
+	/**
+	 * @return bool|object
+	 */
 	static function modelWithId($alertid) {
 		$models = self::models();
 		foreach($models as $model) {

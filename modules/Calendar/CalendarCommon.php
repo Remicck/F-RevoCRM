@@ -35,6 +35,7 @@ function getSharedCalendarId($sharedid)
  * @param $endtime -- The date&time :: Type string
  * @param string $format -- The format :: Type string
  * @returns $timearr :: Type Array
+* @return array<string, string>|null
 */
 function getaddEventPopupTime($starttime,$endtime,$format)
 {
@@ -114,6 +115,7 @@ function addAcceptEventLink($body,$user_id,$recordModel) {
  * @param   string   $from              - to differenciate from notification to invitation.
  * return   string   $list              - HTML in string format
  * @param string $user_id
+ * @param Vtiger_Record_Model|bool $recordModel
  */
 function getActivityDetails($description,$user_id,$from='',$recordModel=false) {
     global $log,$current_user;

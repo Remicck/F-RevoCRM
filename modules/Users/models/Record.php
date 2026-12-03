@@ -1085,6 +1085,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	// 試行回数のカウントアップ
 	/**
 	 * @deprecated Use countUpLoginAttempt() instead
+	 * @return null
 	 */
 	public function countUpSignatureCount()
 	{
@@ -1106,6 +1107,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * @deprecated Use resetLoginAttempt() instead
+	 * @return null
 	 */
 	public function resetSignatureCount()
 	{

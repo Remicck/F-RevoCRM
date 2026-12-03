@@ -795,6 +795,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
     /**
      * @param bool $checkOnlyDirectlyRelated
+     * @return Vtiger_Base_Model|null
      */
     public static function getInstanceByName($profileName , $checkOnlyDirectlyRelated=false, $excludedRecordId = array()) {
         $db = PearDatabase::getInstance();

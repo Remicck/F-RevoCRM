@@ -54,6 +54,7 @@ class MailManager_Folder_Model {
 	}
 	
 	/**
+	 * @param string $name
 	 * @return void
 	 */
 	public function setName($name) {

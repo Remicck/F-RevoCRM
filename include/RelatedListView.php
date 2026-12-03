@@ -23,6 +23,9 @@ if(!function_exists('GetRelatedList')) {
 }
 
 if(!function_exists('GetHistory')) {
+	/**
+	 * @return null
+	 */
 	function GetHistory($parentmodule,$query,$id) {
 		return GetHistoryBase($parentmodule,$query,$id);
 	}

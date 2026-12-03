@@ -78,6 +78,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return $id;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function __create($elementType,$element){
 		require_once 'include/utils/utils.php';
 		$db = PearDatabase::getInstance();
@@ -164,6 +167,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	
 	/**
 	 * @param string $id
+	 * @return bool
 	 */
 	public function __update($element,$id){
 		$columnStr = 'set '.implode('=?,',array_keys($element)).' =? ';
@@ -192,6 +196,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	
 	/**
 	 * @param string $id
+	 * @return bool
 	 */
 	public function __revise($element,$id){
 		$columnStr = 'set '.implode('=?,',array_keys($element)).' =? ';
@@ -234,6 +239,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	
 	/**
 	 * @param string $elemId
+	 * @return bool
 	 */
 	public function __delete($elemId){
 		$result = null;

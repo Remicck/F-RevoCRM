@@ -16,6 +16,7 @@ class iCal {
     
     /**
      * @param string $filename
+     * @return list<array<string, array<string, string>|string>>
      */
     function iCalReader($filename,$root_directory='') {
         $iCaltoArray = $this->iCalDecoder($filename,$root_directory);
@@ -23,6 +24,7 @@ class iCal {
     }
     
     /**
+     * @param string $file
      * @return list<array<string, array<string, string>|string>>
      */
     function iCalDecoder($file,$root_directory) {

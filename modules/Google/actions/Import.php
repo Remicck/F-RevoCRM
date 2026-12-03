@@ -14,6 +14,9 @@ class Google_Import_Action extends Vtiger_BasicAjax_Action {
 		return array();
 	}
     
+	/**
+	 * @return bool|null
+	 */
 	function process(Vtiger_Request $request) {
 		$request->set('sourcemodule', 'Contacts');
 		$sourceModule = $request->get('sourcemodule');
@@ -76,6 +79,7 @@ class Google_Import_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	function removeSynchronization($request) {

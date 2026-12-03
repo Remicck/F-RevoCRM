@@ -45,6 +45,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function sends mail
+	 * @return bool|string
 	 */
 	public function send($addToQueue = false) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -734,6 +735,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		return $content;
 	}
 
+	/**
+	 * @param string $type
+	 */
 	public function replaceLinkWithShortUrl($content, $toReplace, $search, $type) {
 		if ($type == 'html') {
 			$search = '"' . $search . '"';

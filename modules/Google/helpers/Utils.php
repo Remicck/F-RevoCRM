@@ -133,6 +133,7 @@ class Google_Utils_Helper {
     }
 
     /**
+     * @param Vtiger_Request $request
      * @return void
      */
     static function saveSettings($request) {

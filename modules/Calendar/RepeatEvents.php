@@ -354,6 +354,7 @@ class Calendar_RepeatEvents {
 	 * Repeat Activity instance till given limit.
 	 *
 	 * @param array<mixed, mixed>|null $preSaveData 保存前スナップショット。null なら VTEntityDelta にフォールバックする
+	 * @param CRMEntity $focus
 	 * @return void
 	 */
 	static function repeat($focus, $recurObj, $preSaveData = null) {
@@ -534,6 +535,7 @@ class Calendar_RepeatEvents {
 	
 	/**
 	 * @param int|null|bool $parentId
+	 * @param CRMEntity $focus
 	 * @return void
 	 */
 	static function createRecurringEvents($focus, $recurObj, $recurringDates, $parentId = false) {

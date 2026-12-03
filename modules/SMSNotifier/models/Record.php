@@ -11,6 +11,9 @@ vimport('~~/modules/SMSNotifier/SMSNotifier.php');
 
 class SMSNotifier_Record_Model extends Vtiger_Record_Model {
 
+	/**
+	 * @return int|string|null
+	 */
 	public static function SendSMS($message, $toNumbers, $currentUserId, $recordIds, $moduleName) {
 		return SMSNotifier::sendsms($message, $toNumbers, $currentUserId, $recordIds, $moduleName);
 	}

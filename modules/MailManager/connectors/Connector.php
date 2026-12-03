@@ -130,6 +130,7 @@ class MailManager_Connector_Connector {
 
 	/**
 	 * Returns the last imap error
+	 * @return bool
 	 */
 	public function isError() {
 		$errors = imap_errors();

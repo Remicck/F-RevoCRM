@@ -93,6 +93,7 @@ class Campaigns extends CRMEntity {
 	 * Function to get Campaign related Accouts
 	 * @param  integer   $id      - campaignid
 	 * returns related Accounts record in array format
+	 * @return array<string, string>
 	 */
 	function get_accounts($id, $cur_tab_id, $rel_tab_id, $actions = false) {
 		global $log, $singlepane_view,$currentModule;
@@ -385,6 +386,7 @@ class Campaigns extends CRMEntity {
 	 * Function to get Campaign related Potentials
 	 * @param  integer   $id      - campaignid
 	 * returns related potentials record in array format
+	 * @return array<string, string>
 	 */
 	function get_opportunities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -445,6 +447,7 @@ class Campaigns extends CRMEntity {
 	 * Function to get Campaign related Activities
 	 * @param  integer   $id      - campaignid
 	 * returns related activities record in array format
+	 * @return array<string, string>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;

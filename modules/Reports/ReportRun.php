@@ -393,6 +393,7 @@ class ReportRun extends CRMEntity {
 	 * 					      $tablenamen:$columnnamen:$fieldlabeln:$fieldnamen:$typeofdatan=>$tablenamen.$columnnamen As Header value
 	 * 				      	     )
 	 *
+	 * @param string $outputformat
 	 */
 	function getQueryColumnsList($reportid, $outputformat = '') {
 		// Have we initialized information already?
@@ -1664,6 +1665,7 @@ class ReportRun extends CRMEntity {
 	 *  @ param $advft_criteria_groups : Type Array
 	 *  This function returns  $advfiltersql
 	 *
+	 * @return string
 	 */
 	function RunTimeAdvFilter($advft_criteria, $advft_criteria_groups) {
 		$adb = PearDatabase::getInstance();
@@ -2275,6 +2277,7 @@ class ReportRun extends CRMEntity {
 	/** function to get report query for the given module
 	 *  @ param $module : type String
 	 *  this returns join query for the given module
+	 * @param string $type
 	 * @return string
 	 */
 	function getReportsQuery($module, $type = '') {
@@ -3024,6 +3027,9 @@ class ReportRun extends CRMEntity {
 	 *  @ param $module : Type String
 	 *  this returns join query for the report
 	 * @param bool $chartReport
+	 * @param string $type
+	 * @param bool $startLimit
+	 * @param bool $endLimit
 	 */
 	function sGetSQLforReport($reportid, $filtersql, $type = '', $chartReport = false, $startLimit = false, $endLimit = false) {
 		global $log;

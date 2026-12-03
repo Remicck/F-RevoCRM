@@ -12,6 +12,9 @@ class VTWS_PreserveGlobal{
 	
 	private static $globalData = array();
 	
+	/**
+	 * @param string $name
+	 */
 	static function preserveGlobal($name,$value){
 		//$name store the name of the global.
 		global ${$name};

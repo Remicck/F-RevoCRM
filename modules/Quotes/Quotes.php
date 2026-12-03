@@ -493,6 +493,9 @@ class Quotes extends CRMEntity {
 
 	/*Function to create records in current module.
 	**This function called while importing records to this module*/
+	/**
+	 * @return bool|null
+	 */
 	function createRecords($obj) {
 		$createRecords = createRecords($obj);
 		return $createRecords;

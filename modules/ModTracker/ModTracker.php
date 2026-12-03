@@ -412,6 +412,8 @@ class ModTracker {
     }
 
      /**
+      * @param int $sourceId
+      * @param int $targetId
       * @return void
       */
      static function unLinkRelation($sourceModule, $sourceId, $targetModule, $targetId) {

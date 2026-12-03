@@ -992,6 +992,7 @@ class Products extends CRMEntity {
 	* Function to get Product's related Products
 	* @param  integer   $id      - productid
 	* returns related Products record in array format
+	* @return array<string, string>
 	*/
 	function get_products($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -1054,6 +1055,7 @@ class Products extends CRMEntity {
 	* Function to get Product's related Products
 	* @param  integer   $id      - productid
 	* returns related Products record in array format
+	* @return array<string, string>
 	*/
 	function get_parent_products($id)
 	{

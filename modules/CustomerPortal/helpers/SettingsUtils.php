@@ -27,6 +27,9 @@ class CustomerPortal_Settings_Utils {
 		}
 	}
 
+	/**
+	 * @return string|null
+	 */
 	static function getDefaultAssignee() {
 		global $adb;
 		$sql = "SELECT default_assignee FROM vtiger_customerportal_settings LIMIT 1";

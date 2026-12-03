@@ -159,6 +159,7 @@ class Leads extends CRMEntity {
 	/** Returns a list of the associated tasks
 	 * @param  integer   $id      - leadid
 	 * returns related Task or Event record in array format
+	* @return array<string, string>
 	*/
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -227,6 +228,9 @@ class Leads extends CRMEntity {
 		return $return_value;
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	function get_quotes($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_quotes(".$id.") method ...");
@@ -283,6 +287,7 @@ class Leads extends CRMEntity {
 	/** Returns a list of the associated Campaigns
 	  * @param $id -- campaign id :: Type Integer
 	  * @returns list of campaigns in array format
+	  * @return array<string, string>
 	  */
 	function get_campaigns($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -338,6 +343,7 @@ class Leads extends CRMEntity {
 		/** Returns a list of the associated emails
 		 * @param  integer   $id      - leadid
 		 * returns related emails record in array format
+		* @return array<string, string>
 		*/
 	function get_emails($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
@@ -427,6 +433,7 @@ class Leads extends CRMEntity {
 	* Function to get lead related Products
 	* @param  integer   $id      - leadid
 	* returns related Products record in array format
+	* @return array<string, string>
 	*/
 	function get_products($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;

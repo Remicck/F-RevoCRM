@@ -13,6 +13,9 @@ class VTSimpleTemplate{
 		$this->template = $templateString;
 	}
 
+	/**
+	 * @param VTEntityCache|bool $entityCache
+	 */
 	function render($entityCache, $entityId){
 		$this->cache = $entityCache;
 		$this->parent = $this->cache->forId($entityId);

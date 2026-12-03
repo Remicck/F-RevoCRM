@@ -85,6 +85,7 @@ class Mobile_WS_Utils {
 	}
 	
 	/**
+	 * @param string $module
 	 * @return list<string>
 	 */
 	static function getEntityFieldnames($module) {
@@ -97,6 +98,9 @@ class Mobile_WS_Utils {
 		return $fieldnames;
 	}
 	
+	/**
+	 * @param string $module
+	 */
 	static function getModuleColumnTableByFieldNames($module, $fieldnames) {
 		global $adb;
 		$result = $adb->pquery("SELECT fieldname,columnname,tablename FROM vtiger_field WHERE tabid=? AND fieldname IN (".

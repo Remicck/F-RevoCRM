@@ -1635,6 +1635,7 @@ function getEscapedColumns($selectedfields)
 	 *  This function gets columns to total vtiger_field
 	 *  and generated the html for that vtiger_fields
 	 *  It returns the HTML of the vtiger_fields along with the check boxes
+	 * @return list<list<array<int|string, list<string>|string>>>
 	 */
 
 	function sgetColumntoTotal($primarymodule,$secondarymodule)
@@ -1656,6 +1657,7 @@ function getEscapedColumns($selectedfields)
 	 *  This function gets selected columns of total vtiger_field
 	 *  and generated the html for that vtiger_fields
 	 *  It returns the HTML of the vtiger_fields along with the check boxes
+	 * @return list<list<array<int|string, list<string>|string>>>
 	 */
 
 

@@ -358,6 +358,10 @@ class PearDatabase{
 		}
 	}
 
+    /**
+     * @param bool $dieOnError
+     * @param string $msg
+     */
     function query($sql, $dieOnError=false, $msg='')
     {
 	global $log, $default_charset;
@@ -411,6 +415,9 @@ class PearDatabase{
    	* @param $dieOnError -- Set to true, when query execution fails
    	* @param $msg -- Error message on query execution failure
    	*/
+	/**
+	 * @param bool $dieOnError
+	 */
 	function pquery($sql, $params=array(), $dieOnError=false, $msg='') {
 		global $log, $default_charset;
 		$log->debug('Prepared sql query being executed : '.$sql);

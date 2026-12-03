@@ -514,11 +514,16 @@ class VTCacheUtils {
     }
 
 	static $_report_field_bylabel = array();
+	/**
+	 * @param string $module
+	 * @param string $label
+	 */
 	public static function getReportFieldByLabel($module, $label) {
 		return self::$_report_field_bylabel[$module][$label];
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	public static function setReportFieldByLabel($module, $label, $fieldInfo) {

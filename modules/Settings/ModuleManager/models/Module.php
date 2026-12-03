@@ -20,6 +20,7 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url of new module import
+	 * @return string
 	 */
 	public static function getNewModuleImportUrl() {
 		$importURL = '';

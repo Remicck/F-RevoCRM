@@ -229,6 +229,7 @@ class SyncServer {
 
 	/**
 	 * Register the application
+	 * @param string $name
 	 * @return array<string, string>
 	 */
 	function register($name,$type) {

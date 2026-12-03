@@ -193,6 +193,7 @@ class CustomerPortal_Utils {
 	/**
 	 * @param string $replace
 	 * @param string $str
+	 * @return string
 	 */
 	static function str_replace_last($search, $replace, $str) {
 		if (( $pos = strrpos($str, $search) ) !== false) {

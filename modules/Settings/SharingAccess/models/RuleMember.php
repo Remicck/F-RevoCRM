@@ -32,6 +32,9 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 		return explode(':', $$this->getId());
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	public function getType() {
 		$idComponents = $this->getIdComponents();
 		if($idComponents && php7_count($idComponents) > 0) {
@@ -40,6 +43,9 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	public function getMemberId() {
 		$idComponents = $this->getIdComponents();
 		if($idComponents && php7_count($idComponents) > 1) {

@@ -35,6 +35,9 @@ function wsapp_getApplicationName($key){
     return $name;
 }
 
+/**
+ * @return array<string, string>|null
+ */
 function wsapp_getRecordEntityNameIds($entityNames,$modules,$user){
     $entityMetaList = array();
     $db = PearDatabase::getInstance();

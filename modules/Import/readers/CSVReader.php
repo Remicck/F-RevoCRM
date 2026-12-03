@@ -11,6 +11,11 @@ ini_set("auto_detect_line_endings", true);
 
 class Import_CSVReader_Reader extends Import_FileReader_Reader {
 
+	/**
+	 * @param array<int, bool|string> $key
+	 * @param array<int, bool|string> $value
+	 * @return array<int|string, bool|string>
+	 */
 	public function arrayCombine($key, $value) { 
 		$combine = array(); 
 		$dup = array(); 

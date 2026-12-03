@@ -112,7 +112,10 @@
 			if($name) return $evtinfosbyname[$name];
 			else return $evtinfosbyname;
 		}
-		/** END **/
+		/**
+		 * END *
+		 * @param string $name
+		 */
 
 		function __construct($adb, $name){
 			$this->name=$name;
@@ -177,6 +180,7 @@
 		}
 
 		/**
+		 * @param string $triggerName
 		 * @return VTBatchEventTrigger|VTEventTrigger
 		 */
 		public static function getInstance($adb, $triggerName) {

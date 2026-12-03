@@ -97,6 +97,8 @@ class Mobile_WS_API {
 	private $controller;
 	
 	/**
+	 * @param string $className
+	 * @param string $handlerPath
 	 * @return object
 	 */
 	function initController($className, $handlerPath, $user) {

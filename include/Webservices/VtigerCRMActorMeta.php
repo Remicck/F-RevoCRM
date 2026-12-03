@@ -64,6 +64,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		return $this->moduleFields;
 	}
 	
+	/**
+	 * @return list<WebserviceField>
+	 */
 	protected function getTableFieldList($tableName){
 		$tableFieldList = array();
 		

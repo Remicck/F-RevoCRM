@@ -28,6 +28,9 @@ class Mobile_WS_AlertModel_NewTicketOfMine extends Mobile_WS_AlertModel_PendingT
 		return $sql;
 	}
 	
+	/**
+	 * @return string
+	 */
 	function countQuery() {
 		return str_replace("ORDER BY crmid DESC", "", $this->query());
 	}

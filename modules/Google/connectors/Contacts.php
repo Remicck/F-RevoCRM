@@ -300,6 +300,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * @param string $date
+	 * @return string
 	 */
 	function googleFormat($date) {
 		return str_replace(' ', 'T', $date);

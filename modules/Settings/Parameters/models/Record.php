@@ -204,6 +204,9 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
         return true;
     }
 
+    /**
+     * @return bool
+     */
     private function canUpdate() {
         global $adb;
 

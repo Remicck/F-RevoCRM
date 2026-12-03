@@ -35,11 +35,15 @@ class Mobile_API_Session {
 		return $sessionid;
 	}
 
+	/**
+	 * @param string $key
+	 */
 	static function get($key, $defvalue = '') {
 		return HTTP_Session::get($key, $defvalue);
 	}
 
 	/**
+	 * @param string $key
 	 * @return void
 	 */
 	static function set($key, $value) {

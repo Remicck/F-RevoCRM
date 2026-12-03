@@ -10,6 +10,9 @@
 
 class Reports_Field_Model extends Vtiger_Field_Model {
 
+	/**
+	 * @param string $fieldName
+	 */
 	static function getPicklistValueByField($fieldName) {
 		$picklistValues = false;
 		if ($fieldName == 'reporttype') {

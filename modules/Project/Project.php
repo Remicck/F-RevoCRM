@@ -653,6 +653,9 @@ class Project extends CRMEntity {
 		$log->debug("Exiting transferRelatedRecords...");
 	}
 	
+	/**
+	 * @return array<string, string>
+	 */
 	function get_emails($recordId, $currentTabId, $relTabId, $actions=false) {
 		global $currentModule,$single_pane_view;
 		$relModuleName = vtlib_getModuleNameById($relTabId);

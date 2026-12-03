@@ -24,10 +24,16 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 		return $this->get('id');
 	}
 	
+	/**
+	 * @return $this
+	 */
 	public function setId($id){
 		return $this->set('id',$id);
 	}
 	
+	/**
+	 * @return $this
+	 */
 	public function setModifiedTime($modifiedTime){
 		return $this->set('modifiedtime',$modifiedTime);
 	}
@@ -78,6 +84,9 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 		return $this->get('_syncidentificationkey');
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setSyncIdentificationKey($key){
 		return $this->set('_syncidentificationkey',$key);
 	}

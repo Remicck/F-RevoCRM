@@ -82,6 +82,10 @@ SUCH DAMAGE.
 **/
 
 class mimetype {
+   /**
+    * @param string $filename
+    * @return string
+    */
    function getType($filename) {
       // get base name of the filename provided by user
       $filename = basename($filename);
@@ -98,6 +102,7 @@ class mimetype {
 
    /**
     * @param string $ext
+    * @return string
     */
    function privFindType($ext) {
       // create mimetypes array

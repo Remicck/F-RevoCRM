@@ -27,6 +27,8 @@ class ConfigReader {
 	}
 
 	/**
+	 * @param string $path
+	 * @param string $name
 	 * @return void
 	 */
 	function load($path, $name, $force = false) {

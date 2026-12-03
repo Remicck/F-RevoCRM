@@ -29,6 +29,9 @@ class VTScheduledReport extends Reports {
 	static $SCHEDULED_MONTHLY = 5;
 	static $SCHEDULED_ANNUALLY = 6;
 
+	/**
+	 * @param Users $user
+	 */
 	public function  __construct($adb, $user, $reportid="") {
 		$this->db	= $adb;
 		$this->user = $user;

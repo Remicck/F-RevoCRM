@@ -24,6 +24,9 @@ class ModComments_CommentsModel {
 		return self::$ownerNamesCache[$authorid];
 	}
 	
+	/**
+	 * @return string
+	 */
 	function timestamp(){
 		$date = new DateTimeField($this->data['modifiedtime']);
 		return $date->getDisplayDateTimeValue();

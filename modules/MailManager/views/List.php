@@ -36,6 +36,9 @@ class MailManager_List_View extends MailManager_Abstract_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return null
+	 */
 	public function process(Vtiger_Request $request) {
 		$request = MailManager_Request::getInstance($request);
 

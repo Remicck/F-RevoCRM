@@ -67,6 +67,9 @@ class Import_FileReader_Reader {
 		return null;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getFilePath() {
 		return Import_Utils_Helper::getImportFilePath($this->user);
 	}
@@ -93,6 +96,7 @@ class Import_FileReader_Reader {
 
 	/**
 	 * @param string|null $value
+	 * @return bool|string
 	 */
 	public function convertCharacterEncoding($value, $fromCharset, $toCharset) {
 		if (function_exists("mb_convert_encoding")) {
@@ -154,6 +158,7 @@ class Import_FileReader_Reader {
 
 	/**
 	 * @param list<int|string> $columnNames
+	 * @param list<bool|string|null>|list<bool|string> $fieldValues
 	 * @return void
 	 */
 	public function addRecordToDB($columnNames, $fieldValues) { 
