@@ -35,21 +35,7 @@ if (is_file(__DIR__ . '/config.inc.php')) {
 // PHPStan 実行時は設定ファイルを読まないため、ここで同じ include_path を用意しておく。
 set_include_path(__DIR__ . '/include' . PATH_SEPARATOR . get_include_path());
 
-// Vtiger_Loader::autoLoad（includes/Loader.php で登録される実行時の自動読み込み）を PHPStan に使わせない。
-// 使わせると、PHPStan がクラスの場所を探すたびにアプリのファイルを実際に include し、
-// ファイル先頭の処理（vimport による古い Zend の読み込み、config.inc.php の
-// memory_limit=512M の設定など）まで実行されて、解析が途中で落ちる。
-// 外しても、クラスは phpstan.neon の解析対象・scanDirectories から静的に見つかる。
-//
-// PHPStan は起動時（vendor/autoload.php 読み込み直後）に登録済みの自動読み込みを
-// $GLOBALS['__phpstanAutoloadFunctions'] に控え、解析対象のディレクトリより先にそれを使う。
-// spl_autoload_unregister() では控えた一覧から消えないため、一覧のほうから取り除く。
-// （PHPStan の内部実装に依存する。PHPStan 更新で解析が再び落ちたらここを疑う）
-spl_autoload_unregister('Vtiger_Loader::autoLoad');
-if (isset($GLOBALS['__phpstanAutoloadFunctions']) && is_array($GLOBALS['__phpstanAutoloadFunctions'])) {
-    $GLOBALS['__phpstanAutoloadFunctions'] = array_values(array_filter(
-        $GLOBALS['__phpstanAutoloadFunctions'],
-        static fn ($autoloader): bool => !(is_string($autoloader) && strcasecmp($autoloader, 'Vtiger_Loader::autoLoad') === 0)
-            && !(is_array($autoloader) && ($autoloader[0] ?? null) === 'Vtiger_Loader'),
-    ));
-}
+// Vtiger_Loader::autoLoad を PHPStan に使わせない処理は phpstan-autoload.php にある。
+// --autoload-file（composer scripts で指定）で bootstrap より前に実行されるが、
+// 並列解析のワーカーで確実に効かせるため、ここでも読み込んでおく（2 回実行しても害は無い）。
+require_once __DIR__ . '/phpstan-autoload.php';
