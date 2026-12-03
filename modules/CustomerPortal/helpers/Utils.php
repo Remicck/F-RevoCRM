@@ -13,6 +13,7 @@ class CustomerPortal_Utils {
 	/**
 	 * @param string $module
 	 * @param int|string $recordId
+	 * @return array{imagetype: string, imagedata: string}|null
 	 */
 	static function getImageDetails($recordId, $module) {
 		global $adb;
@@ -40,11 +41,15 @@ class CustomerPortal_Utils {
 		}
 
 		if (!isset($imageDetails))
-			return;
+			return null;
 		else
 			return self::getEncodedImage($imageDetails[0]);
 	}
 
+	/**
+	 * @param array{id: string, orgname: string, path: string, name: string, type: string} $imageDetails
+	 * @return array{imagetype: string, imagedata: string}
+	 */
 	static function getEncodedImage($imageDetails) {
 		global $root_directory;
 		$image = $root_directory.'/'.$imageDetails['path'].'_'.$imageDetails['name'];
@@ -56,7 +61,11 @@ class CustomerPortal_Utils {
 		return $encodedImageData;
 	}
 
+	/**
+	 * @return array<int, string>
+	 */
 	public static function getActiveModules() {
+		/** @var array<int, string>|false|null $activeModules */
 		$activeModules = Vtiger_Cache::get('CustomerPortal', 'activeModules'); // need to flush cache when modules updated at CRM settings
 
 		if (empty($activeModules)) {
@@ -96,6 +105,12 @@ class CustomerPortal_Utils {
 		return false;
 	}
 
+	/**
+	 * @param array<string, mixed>|null $record
+	 * @param Users|null $user
+	 * @param bool $ignoreUnsetFields
+	 * @return array<string, mixed>|null
+	 */
 	static function resolveRecordValues(&$record, $user = null, $ignoreUnsetFields = false) {
 		$userTypeFields = array('assigned_user_id', 'creator', 'userid', 'created_user_id', 'modifiedby', 'folderid');
 
@@ -134,6 +149,8 @@ class CustomerPortal_Utils {
 
 	/**
 	 * @param string $relatedModule
+	 * @param string $parentModule
+	 * @return string|false|null
 	 */
 	static function getRelatedModuleLabel($relatedModule, $parentModule = "Contacts") {
 		$relatedModuleLabel = Vtiger_Cache::get('CustomerPortal', $relatedModule.':label');
@@ -160,8 +177,10 @@ class CustomerPortal_Utils {
 	/**
 	 * @param bool $withPermissions
 	 * @param string $module
+	 * @return array<int|string, mixed>
 	 */
 	static function getActiveFields($module, $withPermissions = false) {
+		/** @var array<string, string>|false|null $activeFields */
 		$activeFields = Vtiger_Cache::get('CustomerPortal', 'activeFields'); // need to flush cache when fields updated at CRM settings
 
 		if (empty($activeFields)) {
@@ -199,6 +218,7 @@ class CustomerPortal_Utils {
 	/**
 	 * @param string $replace
 	 * @param string $str
+	 * @param string $search
 	 * @return string
 	 */
 	static function str_replace_last($search, $replace, $str) {
@@ -215,6 +235,7 @@ class CustomerPortal_Utils {
 	 * @return bool|null
 	 */
 	static function isViewable($fieldName, $module) {
+		$tabId = null;
 		global $db;
 		$db = PearDatabase::getInstance();
 		$tabidSql = "SELECT tabid from vtiger_tab WHERE name = ?";
@@ -234,10 +255,12 @@ class CustomerPortal_Utils {
 				return false;
 			}
 		}
+		return null;
 	}
 
 	/**
 	 * @param string $fieldName
+	 * @param array<string, mixed> $describe
 	 * @return bool
 	 */
 	static function isReferenceType($fieldName, $describe) {
@@ -251,6 +274,7 @@ class CustomerPortal_Utils {
 
 	/**
 	 * @param string $fieldName
+	 * @param array<string, mixed> $describe
 	 * @return bool
 	 */
 	static function isOwnerType($fieldName, $describe) {
@@ -264,6 +288,8 @@ class CustomerPortal_Utils {
 
 	/**
 	 * @param string $fieldName
+	 * @param array<string, mixed> $describe
+	 * @return mixed
 	 */
 	static function getFieldType($fieldName, $describe) {
 		$fields = $describe['fields'];
@@ -276,6 +302,10 @@ class CustomerPortal_Utils {
 		return null;
 	}
 
+	/**
+	 * @param array<string, mixed> $describe
+	 * @return array<string, mixed>
+	 */
 	static function getMandatoryFields($describe) {
 
 		$fields = $describe["fields"];
@@ -290,6 +320,7 @@ class CustomerPortal_Utils {
 
 	/**
 	 * @param string $module
+	 * @return string|null
 	 */
 	static function isModuleRecordCreatable($module) {
 		global $db;
@@ -302,6 +333,7 @@ class CustomerPortal_Utils {
 
 	/**
 	 * @param string $module
+	 * @return string|null
 	 */
 	static function isModuleRecordEditable($module) {
 		global $db;
@@ -316,6 +348,8 @@ class CustomerPortal_Utils {
 
 	/**
 	 * @param string $module
+	 * @param Users $current_user
+	 * @return list<mixed>
 	 */
 	static function getAllRecordIds($module, $current_user) {
 		$relatedIds = array();

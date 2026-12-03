@@ -18,6 +18,10 @@ class Settings_Webforms_ModuleField_Model extends Vtiger_Field_Model {
 		return 'selectedFieldsData['. $fieldName .'][defaultvalue]';
 	}
 
+	/**
+	 * @param bool $forceCheck
+	 * @return bool
+	 */
 	public function isMandatory($forceCheck = false) {
 		if($forceCheck) {
 			return parent::isMandatory();
@@ -27,7 +31,7 @@ class Settings_Webforms_ModuleField_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get the field details
-	 * @return array - array of field values
+	 * @return array<string, mixed> - array of field values
 	 */
 	public function getFieldInfo() {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -89,6 +93,9 @@ class Settings_Webforms_ModuleField_Model extends Vtiger_Field_Model {
 		return $fieldInfo;
 	}
 
+	/**
+	 * @return array<string, string>|null
+	 */
 	public function getPicklistValues() {
 		$fieldDataType = $this->getFieldDataType();
 
@@ -100,6 +107,9 @@ class Settings_Webforms_ModuleField_Model extends Vtiger_Field_Model {
 		return ($pickListValues + parent::getEditablePicklistValues());
 	}
 
+	/**
+	 * @return array<string, string|null>
+	 */
 	public function getPicklistColors() {
 		$picklistColors = array();
 		$fieldDataType = $this->getFieldDataType();
@@ -137,6 +147,9 @@ class Settings_Webforms_ModuleField_Model extends Vtiger_Field_Model {
 		return false;
 	}
 
+	/**
+	 * @return Settings_Webforms_ModuleField_Model
+	 */
 	public static function getInstanceFromFieldObject(Vtiger_Field $fieldObj) {
 		$objectProperties = get_object_vars($fieldObj);
 		$fieldModel = new self();

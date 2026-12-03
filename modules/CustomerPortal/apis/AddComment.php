@@ -38,30 +38,25 @@ class CustomerPortal_AddComment extends CustomerPortal_SaveRecord {
 
 			if (!CustomerPortal_Utils::isModuleActive($relatedModule)) {
 				throw new Exception("Module not accessible.", 1412);
-				exit;
 			}
 
 			if (!empty($parentId)) {
 				if (!$this->isRecordAccessible($parentId)) {
 					throw new Exception("Parent record not accessible.", 1412);
-					exit;
 				}
 				$relatedRecordIds = $this->relatedRecordIds($relatedModule, CustomerPortal_Utils::getRelatedModuleLabel($relatedModule), $parentId);
 
 				if (!in_array($relatedRecordId, $relatedRecordIds)) {
 					throw new Exception("Record not Accessible", 1412);
-					exit;
 				}
 			} else {
 				//If module is Faq by pass this check as we Faq's are not related to Contacts module.
 				if ($relatedModule == 'Faq') {
 					if (!($this->isFaqPublished($relatedRecordId))) {
 						throw new Exception("This Faq is not published", 1412);
-						exit;
 					}
 				} else if (!$this->isRecordAccessible($relatedRecordId)) {
 					throw new Exception("Record not accessible.", 1412);
-					exit;
 				}
 			}
 			// Always set the customer to Portal user when comment is added from portal 
@@ -77,6 +72,7 @@ class CustomerPortal_AddComment extends CustomerPortal_SaveRecord {
 			$response->setResult($result);
 			return $response;
 		}
+		return null;
 	}
 
 }

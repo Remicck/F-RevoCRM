@@ -8,14 +8,21 @@
  * All Rights Reserved.
  * ***********************************************************************************/
 
+/**
+ * 各操作のクラス（サブクラス）が process() を実装する。
+ * @method CustomerPortal_API_Response|null process(CustomerPortal_API_Request $request)
+ */
 abstract class CustomerPortal_API_Abstract {
 
+	/** @var Users|false */
 	private $activeUser = false;
+	/** @var Contacts|false */
 	private $activeCustomer = false;
+	/** @var array<int|string, mixed> */
 	protected $resolvedValueCache = array();
 
 	/**
-	 * @param CRMEntity $user
+	 * @param Users $user
 	 * @return void
 	 */
 	protected function initActiveUser($user) {
@@ -31,19 +38,22 @@ abstract class CustomerPortal_API_Abstract {
 	}
 
 	/**
-	 * @param CRMEntity $user
+	 * @param Users $user
 	 * @return void
 	 */
 	protected function setActiveUser($user) {
 		$this->initActiveUser($user);
 	}
 
+	/**
+	 * @return Users|false
+	 */
 	public function getActiveUser() {
 		return $this->activeUser;
 	}
 
 	/**
-	 * @param CRMEntity $customer
+	 * @param Contacts $customer
 	 * @return void
 	 */
 	protected function initActiveCustomer($customer) {
@@ -59,13 +69,16 @@ abstract class CustomerPortal_API_Abstract {
 	}
 
 	/**
-	 * @param CRMEntity $customer
+	 * @param Contacts $customer
 	 * @return void
 	 */
 	protected function setActiveCustomer($customer) {
 		$this->initActiveCustomer($customer);
 	}
 
+	/**
+	 * @return Contacts|false
+	 */
 	protected function getActiveCustomer() {
 		return $this->activeCustomer;
 	}
@@ -76,6 +89,7 @@ abstract class CustomerPortal_API_Abstract {
 	 * @return bool
 	 */
 	function authenticatePortalUser($username, $password) {
+		$customerId = null;
 		global $adb;
 		$current_date = date("Y-m-d");
 		$sql = "SELECT id, user_name, user_password,last_login_time, isactive, support_start_date, support_end_date, cryptmode FROM vtiger_portalinfo
@@ -102,6 +116,7 @@ abstract class CustomerPortal_API_Abstract {
 			if ($customerId) {
 				$support_end_date = $adb->query_result($result, $i, 'support_end_date');
 				if ($isActive && ($support_end_date >= $current_date || $support_end_date == null)) {
+					/** @var Contacts $current_customer */
 					$current_customer = CRMEntity::getInstance('Contacts');
 					$current_customer->id = $customerId;
 					$userName = $adb->query_result($result, $i, 'user_name');
@@ -109,6 +124,7 @@ abstract class CustomerPortal_API_Abstract {
 					$this->setActiveCustomer($current_customer);
 
 					global $current_user;
+					/** @var Users $current_user */
 					$current_user = CRMEntity::getInstance('Users');
 					$userid = Users::getActiveAdminId();
 					$current_user->retrieveCurrentUserInfoFromFile($userid);
@@ -130,6 +146,7 @@ abstract class CustomerPortal_API_Abstract {
 
 	/**
 	 * @param string $contactId
+	 * @return mixed
 	 */
 	protected function getParent($contactId) {
 		$sql = sprintf("SELECT account_id FROM Contacts WHERE id = '%s';", $contactId);
@@ -139,6 +156,9 @@ abstract class CustomerPortal_API_Abstract {
 
 	/**
 	 * @param string $module
+	 * @param string|false|null $moduleLabel
+	 * @param mixed $parentId
+	 * @return list<mixed>
 	 */
 	protected function relatedRecordIds($module, $moduleLabel, $parentId = null) {
 		global $adb, $log;
@@ -164,6 +184,7 @@ abstract class CustomerPortal_API_Abstract {
 		$handlerPath = $webserviceObject->getHandlerPath();
 		$handlerClass = $webserviceObject->getHandlerClass();
 		require_once $handlerPath;
+		/** @var WebserviceEntityOperation $handler */
 		$handler = new $handlerClass($webserviceObject, $this->getActiveUser(), $adb, $log);
 		$relatedIds = $handler->relatedIds($parentId, $module, $moduleLabel);
 		return $relatedIds;
@@ -171,6 +192,8 @@ abstract class CustomerPortal_API_Abstract {
 
 	/**
 	 * @param int|string $recordId
+	 * @param string|null $module
+	 * @param string|false|null $moduleLabel
 	 * @return bool
 	 */
 	protected function isRecordAccessible($recordId, $module = null, $moduleLabel = null) {

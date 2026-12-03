@@ -32,19 +32,16 @@ class CustomerPortal_DownloadFile extends CustomerPortal_API_Abstract {
 				if ($parentModule === 'Faq') {
 					if (!($this->isFaqPublished($parentId))) {
 						throw new Exception("This Faq is not published", 1412);
-						exit;
 					}
 				} else {
 					if (!$this->isRecordAccessible($parentId)) {
 						throw new Exception("Parent record not Accessible", 1412);
-						exit;
 					}
 					$relatedRecordIds = $this->relatedRecordIds($module, CustomerPortal_Utils::getRelatedModuleLabel($module, $parentModule), $parentId);
 
 
 					if (!in_array($recordId, $relatedRecordIds)) {
 						throw new Exception("Record not Accessible", 1412);
-						exit;
 					}
 				}
 			} else {
@@ -115,10 +112,10 @@ class CustomerPortal_DownloadFile extends CustomerPortal_API_Abstract {
 				$response->setResult($fileDetails);
 			} else {
 				throw new Exception("Download not supported.", 1412);
-				exit;
 			}
 			return $response;
 		}
+		return null;
 	}
 
 	/**

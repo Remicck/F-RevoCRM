@@ -22,9 +22,11 @@ include_once 'vtlib/Vtiger/Module.php';
 class Mobile_ICAL {
 
 	// User context
+	/** @var Users */
 	private $userfocus;
 
 	// DB Connection
+	/** @var PearDatabase */
 	private $db;
 
 	/**
@@ -39,11 +41,13 @@ class Mobile_ICAL {
 	 *
 	 * @param String $username
 	 * @param String $password
-	 * @return True if authenticated, false otherwise
+	 * @return bool
 	 */
 	function authenticate($username, $password) {
 
-		$this->userfocus = CRMEntity::getInstance('Users');
+		/** @var Users $userfocus */
+		$userfocus = CRMEntity::getInstance('Users');
+		$this->userfocus = $userfocus;
 		$this->userfocus->column_fields['user_name'] = $username;
 		$authsuccess = $this->userfocus->doLogin($password);
 

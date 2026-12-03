@@ -11,6 +11,10 @@ include_once 'include/Webservices/Utils.php';
 include_once 'modules/Mobile/Mobile.php';
 include_once dirname(__FILE__) . '/Utils.php';
 
+/**
+ * 各操作のクラス（サブクラス）が process() を実装する。
+ * @method Mobile_API_Response|false process(Mobile_API_Request $request)
+ */
 class Mobile_WS_Controller {
 	/**
 	 * @return bool
@@ -19,9 +23,10 @@ class Mobile_WS_Controller {
 		return true;
 	}
 	
+	/** @var Users|false */
 	private $activeUser = false;
 	/**
-	 * @param CRMEntity $user
+	 * @param Users $user
 	 * @return void
 	 */
 	public function initActiveUser($user) {
@@ -29,7 +34,7 @@ class Mobile_WS_Controller {
 	}
 	
 	/**
-	 * @param CRMEntity $user
+	 * @param Users $user
 	 * @return void
 	 */
 	protected function setActiveUser($user) {
@@ -37,11 +42,16 @@ class Mobile_WS_Controller {
 		$this->initActiveUser($user);
 	}
 	
+	/**
+	 * @return Users|false
+	 */
 	protected function getActiveUser() {
 		if($this->activeUser === false) {
 			$userid = $this->sessionGet('_authenticated_user_id');
 			if(!empty($userid)) {
-				$this->activeUser = CRMEntity::getInstance('Users');
+				/** @var Users $activeUser */
+				$activeUser = CRMEntity::getInstance('Users');
+				$this->activeUser = $activeUser;
 				$this->activeUser->retrieveCurrentUserInfoFromFile($userid);
 				global $current_user;
 				$current_user = $this->activeUser;
@@ -60,6 +70,8 @@ class Mobile_WS_Controller {
 	
 	/**
 	 * @param string $key
+	 * @param mixed $defvaule
+	 * @return mixed
 	 */
 	function sessionGet($key, $defvaule = '') {
 		return Mobile_API_Session::get($key, $defvalue);
@@ -67,6 +79,7 @@ class Mobile_WS_Controller {
 	
 	/**
 	 * @param string $key
+	 * @param mixed $value
 	 * @return void
 	 */
 	function sessionSet($key, $value) {

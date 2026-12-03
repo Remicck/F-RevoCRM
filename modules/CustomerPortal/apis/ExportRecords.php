@@ -14,6 +14,9 @@ class CustomerPortal_ExportRecords extends CustomerPortal_API_Abstract {
 	 * @return CustomerPortal_API_Response|null
 	 */
 	function process(CustomerPortal_API_Request $request) {
+		$groupConditionsBy = null;
+		$moduleLabel = null;
+		$parentId = null;
 		$response = new CustomerPortal_API_Response();
 		$current_user = $this->getActiveUser();
 		$db = PearDatabase::getInstance();
@@ -29,7 +32,6 @@ class CustomerPortal_ExportRecords extends CustomerPortal_API_Abstract {
 			//validate module with portal settings
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception("Module not accessible", 1412);
-				exit;
 			}
 
 			//validate filter fields with portal settings
@@ -38,7 +40,6 @@ class CustomerPortal_ExportRecords extends CustomerPortal_API_Abstract {
 				foreach ($fieldsArray as $key => $value) {
 					if (!in_array($key, $activeFields)) {
 						throw new Exception($key." is not accessible.", 1412);
-						exit;
 					}
 				}
 			}
@@ -116,6 +117,7 @@ class CustomerPortal_ExportRecords extends CustomerPortal_API_Abstract {
 			$response->setResult($records);
 			return $response;
 		}
+		return null;
 	}
 
 }

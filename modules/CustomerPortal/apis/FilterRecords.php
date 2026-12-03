@@ -24,7 +24,6 @@ class CustomerPortal_FilterRecords extends CustomerPortal_API_Abstract {
 
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception("Module not accessible", 1412);
-				exit;
 			}
 
 			$moduleLabel = $request->get('moduleLabel');
@@ -40,7 +39,6 @@ class CustomerPortal_FilterRecords extends CustomerPortal_API_Abstract {
 
 			if (!empty($orderByfield) && !in_array($orderByfield, $activeFields)) {
 				throw new Exception("filter by field not accessible", 1412);
-				exit;
 			}
 
 			$fields = implode(',', $activeFields);
@@ -72,6 +70,7 @@ class CustomerPortal_FilterRecords extends CustomerPortal_API_Abstract {
 			$response->setResult($result);
 			return $response;
 		}
+		return null;
 	}
 
 }

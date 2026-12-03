@@ -41,6 +41,7 @@ class CustomerPortal_Settings_Utils {
 			$userId = vtws_getWebserviceEntityId('Users', $default_assignee);
 			return $userId;
 		}
+		return null;
 	}
 
 }

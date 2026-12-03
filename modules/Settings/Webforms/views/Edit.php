@@ -23,7 +23,7 @@ Class Settings_Webforms_Edit_View extends Settings_Vtiger_Index_View {
 	}
 
 	/**
-	 * @return bool|null
+	 * @return false|null
 	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
@@ -50,7 +50,8 @@ Class Settings_Webforms_Edit_View extends Settings_Vtiger_Index_View {
 			$recordModel = Settings_Webforms_Record_Model::getCleanInstance($qualifiedModuleName);
 			$sourceModule = $request->get('sourceModule');
 			if (!$sourceModule) {
-				$sourceModule = reset(array_keys($supportedModules));
+				$supportedModuleNames = array_keys($supportedModules);
+				$sourceModule = reset($supportedModuleNames);
 			}
 			$recordModel->set('targetmodule',$sourceModule);
 		}
@@ -79,12 +80,13 @@ Class Settings_Webforms_Edit_View extends Settings_Vtiger_Index_View {
 		$viewer->assign('DOCUMENT_FILE_FIELDS', $fileFields);
 
 		$viewer->view('EditView.tpl', $qualifiedModuleName);
+		return null;
 	}
 
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -104,6 +106,7 @@ Class Settings_Webforms_Edit_View extends Settings_Vtiger_Index_View {
 	 * @return void
 	 */
 	public function setModuleInfo($request, $moduleModel){
+		/** @var Vtiger_Request $request */
 		$record = $request->get('record');
 		if ($record) {
 			parent::setModuleInfo($request, $moduleModel);

@@ -36,31 +36,26 @@ class CustomerPortal_FetchRelatedRecords extends CustomerPortal_API_Abstract {
 
 			if ($module != 'ModComments' && !CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception("Module not Accessible", 1412);
-				exit;
 			}
 
 			if (!empty($parentId)) {
 				if (!$this->isRecordAccessible($parentId)) {
 					throw new Exception("Parent record not accessible", 1412);
-					exit;
 				}
 				$baseModule = VtigerWebserviceObject::fromId($adb, $recordId)->getEntityName();
 				$relatedRecordIds = $this->relatedRecordIds($baseModule, CustomerPortal_Utils::getRelatedModuleLabel($baseModule), $parentId);
 
 				if (!in_array($recordId, $relatedRecordIds)) {
 					throw new Exception("Record not Accessible", 1412);
-					exit;
 				}
 			} else if ($parentModule !== 'Faq') {
 				if (!$this->isRecordAccessible($recordId) && $prentModule !== 'Faq') {
 					throw new Exception("Record not accessible", 1412);
-					exit;
 				}
 			} else {
 				//If module is Faq by pass this check as we Faq's are not related to Contacts module.
 				if (!$this->isFaqPublished($recordId)) {
 					throw new Exception("This Faq is not published", 1412);
-					exit;
 				}
 			}
 
@@ -70,7 +65,6 @@ class CustomerPortal_FetchRelatedRecords extends CustomerPortal_API_Abstract {
 
 				if (!CustomerPortal_Utils::isModuleActive($relatedModule)) {
 					throw new Exception("Comments not accessible for this record", 1412);
-					exit;
 				}
 				$result = vtws_query(sprintf("SELECT * FROM ModComments WHERE related_to = '%s' AND is_private='%s' ORDER BY %s DESC LIMIT %s,%s;", $recordId, 0, 'modifiedtime', ($page * $pageLimit), $pageLimit), $current_user);
 
@@ -134,6 +128,7 @@ class CustomerPortal_FetchRelatedRecords extends CustomerPortal_API_Abstract {
 			$response->setResult($result);
 			return $response;
 		}
+		return null;
 	}
 
 }

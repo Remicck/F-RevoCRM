@@ -17,6 +17,7 @@ class CustomerPortal {
 	* @return void
 	*/
 	function vtlib_handler($moduleName, $eventType) {
+		$seq = null;
 
 		require_once('include/utils/utils.php');
 		global $adb,$mod_strings;

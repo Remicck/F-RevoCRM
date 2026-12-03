@@ -31,7 +31,9 @@ class Settings_Webforms_Detail_View extends Settings_Vtiger_Index_View {
 		$qualifiedModuleName = $request->getModule(false);
 
 		$recordModel = Settings_Webforms_Record_Model::getInstanceById($recordId, $qualifiedModuleName);
-		$siteUrl = $postUrl = vglobal('site_URL');
+		/** @var string $siteUrl */
+		$siteUrl = vglobal('site_URL');
+		$postUrl = $siteUrl;
 		if($siteUrl[strlen($siteUrl)-1] != '/') $postUrl .= '/';
 		$postUrl .= 'modules/Webforms/capture.php';
 		$recordModel->set('posturl', $postUrl);
@@ -64,7 +66,7 @@ class Settings_Webforms_Detail_View extends Settings_Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);

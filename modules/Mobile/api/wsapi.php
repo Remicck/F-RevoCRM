@@ -12,11 +12,20 @@
  * Expose the extensions added over webservice API
  */
 
+/**
+ * @param Users $user
+ * @return mixed
+ */
 function mobile_ws_fetchAllAlerts($user) {
 	$request = new Mobile_API_Request();
 	return Mobile_WS_API::process($request, $user, 'Mobile_WS_FetchAllAlerts', 'ws/FetchAllAlerts.php');
 }
 
+/**
+ * @param int|string $alertid
+ * @param Users $user
+ * @return mixed
+ */
 function mobile_ws_alertDetailsWithMessage($alertid, $user) {
 	$request = new Mobile_API_Request();
 	$request->set('alertid', $alertid);
@@ -25,6 +34,8 @@ function mobile_ws_alertDetailsWithMessage($alertid, $user) {
 
 /**
  * @param string $module
+ * @param Users $user
+ * @return mixed
  */
 function mobile_ws_fetchModuleFilters($module, $user) {
 	$request = new Mobile_API_Request();
@@ -34,6 +45,8 @@ function mobile_ws_fetchModuleFilters($module, $user) {
 
 /**
  * @param int|string $record
+ * @param Users $user
+ * @return mixed
  */
 function mobile_ws_fetchRecord($record, $user) {
 	$request = new Mobile_API_Request();
@@ -43,6 +56,8 @@ function mobile_ws_fetchRecord($record, $user) {
 
 /**
  * @param int|string $record
+ * @param Users $user
+ * @return mixed
  */
 function mobile_ws_fetchRecordWithGrouping($record, $user) {
 	$request = new Mobile_API_Request();
@@ -50,12 +65,22 @@ function mobile_ws_fetchRecordWithGrouping($record, $user) {
 	return Mobile_WS_API::process($request, $user, 'Mobile_WS_FetchRecordWithGrouping', 'ws/FetchRecordWithGrouping.php');
 }
 
+/**
+ * @param int|string $filterid
+ * @param Users $user
+ * @return mixed
+ */
 function mobile_ws_filterDetailsWithCount($filterid, $user) {
 	$request = new Mobile_API_Request();
 	$request->set('filterid', $filterid);
 	return Mobile_WS_API::process($request, $user, 'Mobile_WS_FilterDetailsWithCount', 'ws/FilterDetailsWithCount.php');
 }
 
+/**
+ * @param array<string, mixed> $elements
+ * @param Users $user
+ * @return mixed
+ */
 function mobile_ws_listModuleRecords($elements, $user) {
 	$request = new Mobile_API_Request($elements); // elements can have key (module, alertid, filterid, search, page)
 	return Mobile_WS_API::process($request, $user, 'Mobile_WS_ListModuleRecords', 'ws/ListModuleRecords.php');
@@ -64,6 +89,9 @@ function mobile_ws_listModuleRecords($elements, $user) {
 /**
  * @param string $module
  * @param int|string $record
+ * @param mixed $values
+ * @param Users $user
+ * @return mixed
  */
 function mobile_ws_saveRecord($module, $record, $values, $user) {
 	$request = new Mobile_API_Request();
@@ -75,6 +103,10 @@ function mobile_ws_saveRecord($module, $record, $values, $user) {
 
 /**
  * @param string $module
+ * @param mixed $syncToken
+ * @param mixed $page
+ * @param Users $user
+ * @return mixed
  */
 function mobile_ws_syncModuleRecords($module, $syncToken, $page, $user) {
 	$request = new Mobile_API_Request();
@@ -87,6 +119,9 @@ function mobile_ws_syncModuleRecords($module, $syncToken, $page, $user) {
 /**
  * @param string $module
  * @param string $query
+ * @param mixed $page
+ * @param Users $user
+ * @return mixed
  */
 function mobile_ws_query($module, $query, $page, $user) {
 	$request = new Mobile_API_Request();
@@ -99,6 +134,9 @@ function mobile_ws_query($module, $query, $page, $user) {
 /**
  * @param string $module
  * @param string $query
+ * @param mixed $page
+ * @param Users $user
+ * @return mixed
  */
 function mobile_ws_queryWithGrouping($module, $query, $page, $user) {
 	$request = new Mobile_API_Request();
@@ -118,22 +156,29 @@ include_once dirname(__FILE__) . '/Session.php';
 include_once dirname(__FILE__) . '/ws/Controller.php';
 
 class Mobile_WS_API {
+	/** @var Mobile_WS_Controller */
 	private $controller;
 	
 	/**
 	 * @param string $className
 	 * @param string $handlerPath
-	 * @return object
+	 * @param Users $user
+	 * @return Mobile_WS_Controller
 	 */
 	function initController($className, $handlerPath, $user) {
 		include_once dirname(__FILE__) . "/$handlerPath";
 		
-		$this->controller = new $className();
+		/** @var Mobile_WS_Controller $controller */
+		$controller = new $className();
+		$this->controller = $controller;
 		Mobile_API_Session::init(session_id());
 		$this->controller->initActiveUser($user);
 		return $this->controller;
 	}
 	
+	/**
+	 * @return Mobile_WS_Controller
+	 */
 	function getController() {
 		return $this->controller;
 	}
@@ -141,6 +186,8 @@ class Mobile_WS_API {
 	/**
 	 * @param string $className
 	 * @param string $handlerPath
+	 * @param Users $user
+	 * @return mixed
 	 */
 	static function process(Mobile_API_Request $request, $user, $className, $handlerPath) {
 		

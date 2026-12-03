@@ -10,6 +10,7 @@
 
 class CustomerPortal_Config {
 
+	/** @var int */
 	static $DEFAULT_PAGE_LIMIT = 50;
 
 }

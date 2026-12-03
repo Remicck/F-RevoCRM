@@ -25,7 +25,6 @@ class CustomerPortal_ChangePassword extends CustomerPortal_API_Abstract {
 
 			if (!$this->authenticatePortalUser($username, $password)) {
 				throw new Exception("Wrong password.Please try again", 1412);
-				exit;
 			}
 
 			$newPassword = $request->get('newPassword');

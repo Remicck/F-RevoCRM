@@ -14,8 +14,10 @@ class Mobile_UI_ListModuleRecords extends Mobile_WS_ListModuleRecords {
 	
 	/**
 	 * @param string $moduleName
+	 * @return Mobile_UI_ModuleModel|false
 	 */
 	function cachedModule($moduleName) {
+		/** @var list<Mobile_UI_ModuleModel> $modules */
 		$modules = $this->sessionGet('_MODULES'); // Should be available post login
 		foreach($modules as $module) {
 			if ($module->name() == $moduleName) return $module;
@@ -35,6 +37,7 @@ class Mobile_UI_ListModuleRecords extends Mobile_WS_ListModuleRecords {
 	/**
 	 * For search capability
 	 * @param string $module
+	 * @return mixed
 	 */
 	function cachedSearchFields($module) {
 		$cachekey = "_MODULE.{$module}.SEARCHFIELDS";

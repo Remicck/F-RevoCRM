@@ -61,8 +61,12 @@ class Mobile_WS_FetchRecordsWithGrouping extends Mobile_WS_FetchRecordWithGroupi
 	
 	/**
 	 * @param string $module
+	 * @param list<string> $idlist
+	 * @param Users|false $user
+	 * @return list<array<string, mixed>>|null
 	 */
 	function fetchRecordsWithId($module, $idlist, $user) {
+		$resolvedRecords = null;
 		if (empty($idlist)) return array();
 		
 		$wsresult = vtws_query(sprintf("SELECT * FROM {$module} WHERE id IN ('%s');", implode("','", $idlist)), $user);
@@ -77,8 +81,9 @@ class Mobile_WS_FetchRecordsWithGrouping extends Mobile_WS_FetchRecordWithGroupi
 	}
 	
 	/**
-	 * @param bool|object $alert
+	 * @param Mobile_WS_AlertModel $alert
 	 * @param string $module
+	 * @return array<mixed>|null
 	 */
 	function fetchAlertRecords($module, $alert) {		
 		global $adb;

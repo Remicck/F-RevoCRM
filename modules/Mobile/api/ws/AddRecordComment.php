@@ -11,6 +11,9 @@ include_once dirname(__FILE__) . '/SaveRecord.php';
 
 class Mobile_WS_AddRecordComment extends Mobile_WS_SaveRecord {
 	
+	/**
+	 * @return Mobile_API_Response|false
+	 */
 	function process(Mobile_API_Request $request) {
 		$values = Zend_Json::decode($request->get('values','',false));
 		

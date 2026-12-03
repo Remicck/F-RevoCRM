@@ -10,6 +10,9 @@
 
 class CustomerPortal_FetchRecord extends CustomerPortal_API_Abstract {
 
+	/**
+	 * @return array<string, mixed>
+	 */
 	protected function processRetrieve(CustomerPortal_API_Request $request) {
 		global $adb;
 		$parentId = $request->get('parentId');
@@ -18,24 +21,20 @@ class CustomerPortal_FetchRecord extends CustomerPortal_API_Abstract {
 
 		if (!CustomerPortal_Utils::isModuleActive($module)) {
 			throw new Exception("Records not Accessible for this module", 1412);
-			exit;
 		}
 
 		if (!empty($parentId)) {
 			if (!$this->isRecordAccessible($parentId)) {
 				throw new Exception("Parent record not Accessible", 1412);
-				exit;
 			}
 			$relatedRecordIds = $this->relatedRecordIds($module, CustomerPortal_Utils::getRelatedModuleLabel($module), $parentId);
 
 			if (!in_array($recordId, $relatedRecordIds)) {
 				throw new Exception("Record not Accessible", 1412);
-				exit;
 			}
 		} else {
 			if (!$this->isRecordAccessible($recordId, $module)) {
 				throw new Exception("Record not Accessible", 1412);
-				exit;
 			}
 		}
 
@@ -46,7 +45,7 @@ class CustomerPortal_FetchRecord extends CustomerPortal_API_Abstract {
 	}
 
 	/**
-	 * @return CustomerPortal_API_Response
+	 * @return CustomerPortal_API_Response|null
 	 */
 	function process(CustomerPortal_API_Request $request) {
 		$response = new CustomerPortal_API_Response();

@@ -12,13 +12,16 @@ require_once 'include/Webservices/DescribeObject.php';
 
 class Webforms {
 
+	/** @var string */
 	var $LBL_WEBFORMS='Webforms';
 
 	// Cache to speed up describe information store
+	/** @var array<string, array<string, mixed>> */
 	protected static $moduleDescribeCache = array();
 
 	/**
 	 * @param string $moduleName
+	 * @param string $eventType
 	 * @return void
 	 */
 	function vtlib_handler($moduleName, $eventType) {
@@ -55,6 +58,7 @@ class Webforms {
 		global $adb;
 
 		$fieldid = $adb->getUniqueID('vtiger_settings_field');
+		$seq = null;
 		$blockid = getSettingsBlockId('LBL_OTHER_SETTINGS');
 		$seq_res = $adb->pquery("SELECT max(sequence) AS max_seq FROM vtiger_settings_field WHERE blockid = ?", array($blockid));
 		if ($adb->num_rows($seq_res) > 0) {
@@ -70,12 +74,14 @@ class Webforms {
 	}
 
 	/**
+	 * @param Users $user
 	 * @return void
 	 */
 	static function checkAdminAccess($user) {
 		if (is_admin($user))
 			return;
 
+		global $theme, $app_strings;
 		echo "<table border='0' cellpadding='5' cellspacing='0' width='100%' height='450px'><tr><td align='center'>";
 		echo "<div style='border: 3px solid rgb(153, 153, 153); background-color: rgb(255, 255, 255); width: 55%; position: relative; z-index: 10000000;'>
 
@@ -98,6 +104,7 @@ class Webforms {
 
 	/**
 	 * @param string $module
+	 * @return array<string, mixed>
 	 */
 	static function getModuleDescribe($module) {
 		if (!isset(self::$moduleDescribeCache[$module])) {
@@ -110,10 +117,13 @@ class Webforms {
 	/**
 	 * @param string $module
 	 * @param string $fieldname
+	 * @return array<string, mixed>|false
 	 */
 	static function getFieldInfo($module, $fieldname) {
 		$describe = self::getModuleDescribe($module);
-		foreach ($describe['fields'] as $index => $fieldInfo) {
+		/** @var list<array<string, mixed>> $describeFields */
+		$describeFields = $describe['fields'];
+		foreach ($describeFields as $index => $fieldInfo) {
 			if ($fieldInfo['name'] == $fieldname) {
 				return $fieldInfo;
 			}
@@ -123,16 +133,19 @@ class Webforms {
 
 	/**
 	 * @param string $module
+	 * @return array<int, array<string, mixed>>
 	 */
 	static function getFieldInfos($module) {
 		$describe = self::getModuleDescribe($module);
-		foreach ($describe['fields'] as $index => $fieldInfo) {
+		/** @var array<int, array<string, mixed>> $describeFields */
+		$describeFields = $describe['fields'];
+		foreach ($describeFields as $index => $fieldInfo) {
 			if ($fieldInfo['name'] == 'id') {
 
-				unset($describe['fields'][$index]);
+				unset($describeFields[$index]);
 			}
 		}
-		return $describe['fields'];
+		return $describeFields;
 	}
 
 }

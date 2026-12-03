@@ -14,6 +14,7 @@ class CustomerPortal_DescribeModule extends CustomerPortal_API_Abstract {
 	 * @return CustomerPortal_API_Response
 	 */
 	function process(CustomerPortal_API_Request $request) {
+		$fieldList = null;
 		$current_user = $this->getActiveUser();
 		$response = new CustomerPortal_API_Response();
 
@@ -22,7 +23,6 @@ class CustomerPortal_DescribeModule extends CustomerPortal_API_Abstract {
 
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception('Module not accessible', 1412);
-				exit;
 			}
 
 			$describeInfo = vtws_describe($module, $current_user);

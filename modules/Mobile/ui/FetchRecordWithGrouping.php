@@ -13,10 +13,12 @@ include_once dirname(__FILE__) . '/../api/ws/FetchRecordWithGrouping.php';
 class Mobile_UI_FetchRecordWithGrouping extends Mobile_WS_FetchRecordWithGrouping {
 	
 	/**
-	 * @param int|string $recordId
+	 * @param string $recordId
+	 * @return Mobile_UI_ModuleModel|false
 	 */
 	function cachedModuleLookupWithRecordId($recordId) {
 		$recordIdComponents = explode('x', $recordId);
+		/** @var list<Mobile_UI_ModuleModel> $modules */
 		$modules = $this->sessionGet('_MODULES'); // Should be available post login
 		foreach($modules as $module) {
 			if ($module->id() == $recordIdComponents[0]) { return $module; };

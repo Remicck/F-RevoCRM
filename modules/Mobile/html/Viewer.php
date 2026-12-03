@@ -13,15 +13,26 @@ include_once 'includes/runtime/Viewer.php';
 
 class Mobile_HTML_Viewer extends Vtiger_Viewer{
 
+	/** @var array<string, mixed> */
 	private $parameters = array();
+	/** @var Vtiger_Viewer|null */
 	private $_smarty = null;
 	
 	// 親（Vtiger_Viewer::assign）と引数をそろえないと PHP 8 ではシグネチャ不一致の致命的エラーになる。
 	// $nocache はここでは使わない。
+	/**
+	 * アプリ内の呼び出しは常に文字列のキーを渡す
+	 * @param string $key
+	 * @param mixed $value
+	 * @param bool $nocache
+	 */
 	function assign($key, $value = null, $nocache = false) {
 		$this->parameters[$key] = $value;
 	}
 
+	/**
+	 * @return Vtiger_Viewer
+	 */
 	function viewController() {
 		if(!$this->_smarty) {
 			$this->_smarty = Vtiger_Viewer::getInstance();
@@ -38,6 +49,8 @@ class Mobile_HTML_Viewer extends Vtiger_Viewer{
 
 	/**
 	 * @param string $module
+	 * @param string $view
+	 * @return string
 	 */
 	function process($module, $view) {
 		$smarty = $this->viewController();
@@ -86,6 +99,7 @@ class Mobile_HTML_Viewer extends Vtiger_Viewer{
 
 /**
  * @param string $module
+ * @param string $template
  * @return string
  */
 function mobile_templatepath($template, $module) {

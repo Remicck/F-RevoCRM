@@ -11,15 +11,19 @@
 class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Settings_Webforms_Module_Model */
 	public $module;
+	/** @var array<string, Vtiger_Field_Model>|null */
 	public $selectedFields;
 
 	/**
 	 * Function to get Id of this record instance
-	 * @return int Id
+	 * @return int|string|null Id
 	 */
 	public function getId() {
-		return $this->get('id');
+		/** @var int|string|null $id */
+		$id = $this->get('id');
+		return $id;
 	}
 
 	/**
@@ -27,7 +31,9 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return string Name
 	 */
 	public function getName() {
-		return $this->get('name');
+		/** @var string $name */
+		$name = $this->get('name');
+		return $name;
 	}
 
 	/**
@@ -86,7 +92,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get record links
-	 * @return array list of link models <Vtiger_Link_Model>
+	 * @return list<Vtiger_Link_Model> list of link models <Vtiger_Link_Model>
 	 */
 	public function getRecordLinks() {
 		$links = array();
@@ -119,7 +125,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Detail view links for this record instance
-	 * @return array list of link models <Vtiger_Link_Model>
+	 * @return array<string, list<Vtiger_Link_Model>> list of link models <Vtiger_Link_Model>
 	 */
 	public function getDetailViewLinks() {
 		$linkTypes = array('DETAILVIEWBASIC');
@@ -157,7 +163,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to get list of Selected Fields from target module for this record instance
 	 * @param string $mode
-	 * @return array list of field models <Settings_Webforms_Field_Model>
+	 * @return array<string, Vtiger_Field_Model> list of field models <Settings_Webforms_Field_Model>
 	 */
 	public function getSelectedFieldsList($mode='') {
 		if (!$this->selectedFields) {
@@ -176,6 +182,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 				$numOfRows = $db->num_rows($result);
 
 				for($i=0; $i<$numOfRows; $i++) {
+					/** @var array<string, string|null> $fieldData */
 					$fieldData = $db->query_result_rowdata($result, $i);
 					$fieldName = $fieldData['fieldname'];
 					if (array_key_exists($fieldName, $allFields)) {
@@ -214,8 +221,8 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get List of fields
-	 * @param string $targetModule
-	 * @return array list of Field models <Settings_Webforms_Field_Model>
+	 * @param string|false $targetModule
+	 * @return array<string, array<string, Settings_Webforms_ModuleField_Model>> list of Field models <Settings_Webforms_Field_Model>
 	 */
 	public function getAllFieldsList($targetModule = false) {
 		if (!$targetModule) {
@@ -224,6 +231,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 		$targetModuleModel = Vtiger_Module_Model::getInstance($targetModule);
 		$restrictedFields = array('70','52','4','53','999');
 		$blocks = $targetModuleModel->getBlocks();
+		$targetModuleAllFieldsList = array();
 		foreach ($blocks as $blockLabel => $blockModel) {
 			$fieldModelsList = $blockModel->getFields();
 			$webformFieldList = array();
@@ -285,6 +293,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 		$this->setCheckBoxValue('enabled');
 		$this->setCheckBoxValue('captcha');
 		$this->setCheckBoxValue('roundrobin');
+		$roundrobinUsersList = null;
 		if(is_array($this->get('roundrobin_userid'))){
 			$roundrobinUsersList = json_encode($this->get('roundrobin_userid'),JSON_FORCE_OBJECT);
 		}
@@ -305,6 +314,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 		$db->pquery("DELETE FROM vtiger_webforms_field WHERE webformid = ?", array($this->getId()));
 
 		//Saving data of source module fields info for this webform
+		/** @var array<string, array<string, mixed>> $selectedFieldsData */
 		$selectedFieldsData = $this->get('selectedFieldsData');
 		$sourceModuleModel = Vtiger_Module_Model::getInstance($this->get('targetmodule'));
 
@@ -355,6 +365,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 		}
 
 		//Handling document file fields save
+		/** @var array<int|string, array<string, mixed>> $fileFields */
 		$fileFields = $this->get('file_fields');
 		$db->pquery('DELETE FROM vtiger_webform_file_fields WHERE webformid = ?', array($this->getId()));
 		$fileFieldQuery = 'INSERT INTO vtiger_webform_file_fields (webformid, fieldname, fieldlabel, required) VALUES (?, ?, ?, ?)';
@@ -372,9 +383,10 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get document file fields added in webform
-	 * @return array Array of added file fields information.
+	 * @return array<int|string, array<string, mixed>> Array of added file fields information.
 	 */
 	function getFileFields() {
+		/** @var array<int|string, array<string, mixed>>|null $fileFields */
 		$fileFields = $this->get('file_fields');
 		if (!$fileFields) {
 			$fileFields = array();
@@ -383,7 +395,9 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 			$result = $db->pquery('SELECT * FROM vtiger_webform_file_fields WHERE webformid = ?', array($this->getId()));
 			$count = $db->num_rows($result);
 			for ($i = 0; $i < $count; $i++) {
-				$fileFields[$i] = $db->query_result_rowdata($result, $i);
+				/** @var array<string, mixed> $fileFieldRow */
+				$fileFieldRow = $db->query_result_rowdata($result, $i);
+				$fileFields[$i] = $fileFieldRow;
 			}
 			$this->set('file_fields', $fileFields);
 		}
@@ -415,9 +429,9 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get record instance by using id and moduleName
-	 * @param int $recordId
+	 * @param int|string $recordId
 	 * @param string $qualifiedModuleName
-	 * @return Settings_Webforms_Record_Model RecordModel
+	 * @return Settings_Webforms_Record_Model|false RecordModel
 	 */
 	static public function getInstanceById($recordId, $qualifiedModuleName) {
 		$db = PearDatabase::getInstance();
@@ -425,8 +439,11 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 		$result = $db->pquery("SELECT * FROM vtiger_webforms WHERE id = ?", array($recordId));
 		if ($db->num_rows($result)) {
 			$recordModelClass = Vtiger_Loader::getComponentClassName('Model', 'Record', $qualifiedModuleName);
+			/** @var Settings_Webforms_Module_Model $moduleModel */
 			$moduleModel = Settings_Vtiger_Module_Model::getInstance($qualifiedModuleName);
+			/** @var array<string, string|null> $rowData */
 			$rowData = $db->query_result_rowdata($result, 0);
+			/** @var Settings_Webforms_Record_Model $recordModel */
 			$recordModel = new $recordModelClass();
 			$recordModel->setData($rowData)->setModule($moduleModel);
 			return $recordModel;
@@ -437,10 +454,11 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to get clean record instance by using moduleName
 	 * @param string $moduleName
-	 * @return Settings_Vtiger_Module_Model
+	 * @return Settings_Webforms_Record_Model
 	 */
 	static public function getCleanInstance($moduleName) {
 		$recordModel = new self();
+		/** @var Settings_Webforms_Module_Model $moduleModel */
 		$moduleModel = Settings_Vtiger_Module_Model::getInstance($moduleName);
 		return $recordModel->setModule($moduleModel);
 	}
@@ -457,6 +475,10 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 		return false;
 	}
 
+	/**
+	 * @param string $key
+	 * @return mixed
+	 */
 	public function getDisplayValue($key) {
 		$fields = $this->getModule()->getFields();
 		$fieldModel = $fields[$key];

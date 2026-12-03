@@ -10,15 +10,28 @@
 
 class CustomerPortal_API_Request {
 
+	/** @var array<mixed> */
 	private $valuemap;
+	/** @var array<mixed> */
 	private $rawvaluemap;
+	/** @var array<string, mixed> */
 	private $defaultmap = array();
 
+	/**
+	 * @param array<mixed> $values
+	 * @param array<mixed> $rawvalues
+	 */
 	function __construct($values = array(), $rawvalues = array()) {
 		$this->valuemap = $values;
 		$this->rawvaluemap = $rawvalues;
 	}
 
+	/**
+	 * @param string $key
+	 * @param mixed $defvalue
+	 * @param bool $purify
+	 * @return mixed
+	 */
 	function get($key, $defvalue = '', $purify = true) {
 		if (isset($this->valuemap[$key])) {
 			return $purify ? /* vtlib_purify */($this->valuemap[$key]) : $this->valuemap[$key];
@@ -30,12 +43,18 @@ class CustomerPortal_API_Request {
 	}
 
 	/**
+	 * @param string $key
 	 * @return bool
 	 */
 	function has($key) {
 		return isset($this->valuemap[$key]);
 	}
 
+	/**
+	 * @param string $key
+	 * @param mixed $defvalue
+	 * @return mixed
+	 */
 	function getRaw($key, $defvalue = '') {
 		if (isset($this->rawvaluemap[$key])) {
 			return $this->rawvaluemap[$key];
@@ -44,6 +63,8 @@ class CustomerPortal_API_Request {
 	}
 
 	/**
+	 * @param string $key
+	 * @param mixed $newvalue
 	 * @return void
 	 */
 	function set($key, $newvalue) {
@@ -51,12 +72,17 @@ class CustomerPortal_API_Request {
 	}
 
 	/**
+	 * @param string $key
+	 * @param mixed $defvalue
 	 * @return void
 	 */
 	function setDefault($key, $defvalue) {
 		$this->defaultmap[$key] = $defvalue;
 	}
 
+	/**
+	 * @return mixed
+	 */
 	function getOperation() {
 		return $this->get('_operation');
 	}

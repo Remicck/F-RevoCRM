@@ -39,18 +39,25 @@ $mobileAPITestController->doFetchRecord('16x196', false);
 
 class Mobile_API_TestController {
 	
+	/** @var null 値を設定する処理が無い（未使用のテスト用クライアント） */
 	private $URL;
+	/** @var string */
 	private $userid;
+	/** @var string */
 	private $session;
+	/** @var list<array{id: string, name: string}> */
 	private $listing;
 	
 	/**
 	 * @param bool $printResponse
+	 * @param array<string, mixed> $parameters
+	 * @return array{success: bool, result?: mixed, error?: array{code: int|string, message: string}}
 	 */
 	function doPost($parameters, $printResponse = false) {
 		$client = new Vtiger_Net_Client($this->URL);
 		$response = $client->doPost($parameters);
 		if($printResponse) echo $response;
+		/** @var array{success: bool, result?: mixed, error?: array{code: int|string, message: string}} $responseJSON */
 		$responseJSON = Zend_Json::decode($response);
 		return $responseJSON;
 	}
@@ -58,6 +65,7 @@ class Mobile_API_TestController {
 	/**
 	 * @param string $username
 	 * @param string $password
+	 * @return list<mixed>
 	 */
 	function doLoginAndFetchModules($username, $password) {
 		$responseJSON = $this->doPost(array(
@@ -69,6 +77,7 @@ class Mobile_API_TestController {
 		$modules = array();
 			
 		if($responseJSON['success']) {
+			/** @var array{login: array{userid: string, session: string}, modules: list<array{id: string, name: string}>} $result */
 			$result = $responseJSON['result'];
 			
 			$this->userid = $result['login']['userid'];
@@ -83,6 +92,7 @@ class Mobile_API_TestController {
 			}
 			
 		} else {
+			/** @var array{code: int|string, message: string} $error */
 			$error = $responseJSON['error'];
 			echo sprintf("Login failed - %s: %s\n", $error['code'], $error['message']);
 		}
@@ -92,6 +102,7 @@ class Mobile_API_TestController {
 	/**
 	 * @param string $username
 	 * @param string $password
+	 * @return list<mixed>
 	 */
 	function doLogin($username, $password) {
 		$responseJSON = $this->doPost(array(
@@ -103,6 +114,7 @@ class Mobile_API_TestController {
 		$modules = array();
 			
 		if($responseJSON['success']) {
+			/** @var array{login: array{userid: string, session: string}, modules: list<array{id: string, name: string}>} $result */
 			$result = $responseJSON['result'];
 			
 			$this->userid = $result['login']['userid'];
@@ -112,6 +124,7 @@ class Mobile_API_TestController {
 			echo sprintf("Login success - User ID: %s - Session %s\n", $this->userid, $this->session);
 			
 		} else {
+			/** @var array{code: int|string, message: string} $error */
 			$error = $responseJSON['error'];
 			echo sprintf("Login failed - %s: %s\n", $error['code'], $error['message']);
 		}
@@ -132,6 +145,7 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param int|string $filterId
 	 * @return void
 	 */
 	function doFilterDetailsWithCount($filterId) {
@@ -155,6 +169,7 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param int|string $alertid
 	 * @return void
 	 */
 	function doAlertDetailsWithMessage($alertid) {
@@ -215,6 +230,7 @@ class Mobile_API_TestController {
 	/**
 	 * @param string $module
 	 * @param int|string $record
+	 * @param array<string, mixed> $values
 	 * @return void
 	 */
 	function doSave($module, $record, $values) {
@@ -231,6 +247,9 @@ class Mobile_API_TestController {
 	
 	/**
 	 * @param string $module
+	 * @param int|false $page
+	 * @param int|false $lastSyncTime
+	 * @param string $mode
 	 * @return void
 	 */
 	function doSync($module, $page=false, $lastSyncTime = false, $mode='PUBLIC') {
@@ -265,6 +284,8 @@ class Mobile_API_TestController {
 	
 	/**
 	 * @param string $module
+	 * @param string $key
+	 * @param mixed $value
 	 * @return void
 	 */
 	function doFetchRecordsWithGrouping($module, $key, $value) {
@@ -281,6 +302,8 @@ class Mobile_API_TestController {
 	/**
 	 * @param string $module
 	 * @param string $query
+	 * @param int $page
+	 * @param bool $withGrouping
 	 * @return void
 	 */
 	function doQuery($module, $query, $page=0, $withGrouping = false) {
@@ -297,6 +320,8 @@ class Mobile_API_TestController {
 	
 	/**
 	 * @param int|string $record
+	 * @param string $relatedmodule
+	 * @param int $page
 	 * @return void
 	 */
 	function doRelatedRecordsWithGrouping($record, $relatedmodule, $page=0) {
@@ -312,6 +337,7 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param string|list<string> $recordids
 	 * @return void
 	 */
 	function doDeleteRecords($recordids) {

@@ -14,6 +14,7 @@ class CustomerPortal_FetchReferenceRecords extends CustomerPortal_API_Abstract {
 	 * @return CustomerPortal_API_Response
 	 */
 	function process(CustomerPortal_API_Request $request) {
+		$result = null;
 		$response = new CustomerPortal_API_Response();
 		$current_user = $this->getActiveUser();
 
@@ -25,7 +26,6 @@ class CustomerPortal_FetchReferenceRecords extends CustomerPortal_API_Abstract {
 
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception("Module not accessible", 1412);
-				exit;
 			}
 
 			$describe = vtws_describe($module, $current_user);

@@ -25,6 +25,7 @@ class Mobile_WS_Login extends Mobile_WS_Controller {
 		$username = $request->get('username');
 		$password = $request->get('password');
 
+		/** @var Users $current_user */
 		$current_user = CRMEntity::getInstance('Users');
 		$current_user->column_fields['user_name'] = $username;
 
@@ -68,7 +69,8 @@ class Mobile_WS_Login extends Mobile_WS_Controller {
 	}
 
 	/**
-	 * @return Mobile_API_Response
+	 * サブクラス（Mobile_WS_LoginAndFetchModules）は何も返さない
+	 * @return Mobile_API_Response|null
 	 */
 	function postProcess(Mobile_API_Response $response) {
 		return $response;

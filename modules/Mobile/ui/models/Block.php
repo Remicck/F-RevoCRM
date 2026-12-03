@@ -11,10 +11,13 @@
 include_once dirname(__FILE__) . '/Field.php';
 
 class Mobile_UI_BlockModel {
+	/** @var string */
 	private $_label;
+	/** @var list<Mobile_UI_FieldModel> */
 	private $_fields = array();
 	
 	/**
+	 * @param array{label: string, fields?: iterable<array{name: string, value: mixed, label: string, uitype?: int|string, type?: array<string, mixed>, ...}>, ...} $blockData
 	 * @return void
 	 */
 	function initData($blockData) {
@@ -24,15 +27,22 @@ class Mobile_UI_BlockModel {
 		}
 	}
 	
+	/**
+	 * @return string
+	 */
 	function label() {
 		return $this->_label;
 	}
 	
+	/**
+	 * @return list<Mobile_UI_FieldModel>
+	 */
 	function fields() {
 		return $this->_fields;
 	}
 	
 	/**
+	 * @param iterable<array{label: string, fields?: iterable<array{name: string, value: mixed, label: string, uitype?: int|string, type?: array<string, mixed>, ...}>, ...}> $blocks
 	 * @return list<Mobile_UI_BlockModel>
 	 */
 	static function buildModelsFromResponse($blocks) {

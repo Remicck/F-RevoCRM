@@ -23,10 +23,11 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 	
 	/**
 	 * @param string $module
+	 * @param string $search
 	 * @return Mobile_WS_SearchFilterModel
 	 */
 	function getSearchFilterModel($module, $search) {
-		return Mobile_WS_SearchFilterModel::modelWithCriterias($module, Zend_JSON::decode($search));
+		return Mobile_WS_SearchFilterModel::modelWithCriterias($module, Zend_Json::decode($search));
 	}
 	
 	/**
@@ -41,6 +42,7 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 	 * @return Mobile_API_Response
 	 */
 	function process(Mobile_API_Request $request) {
+		$records = null;
 		$current_user = $this->getActiveUser();
 		$module = $request->get('module');
 		$filterId = $request->get('filterid');
@@ -132,7 +134,7 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 	}
 
 	/**
-	 * @param Vtiger_Paging_Model|bool $pagingModel
+	 * @param Mobile_WS_PagingModel|false $pagingModel
 	 * @return Mobile_API_Response
 	 */
 	function processSearchRecordLabelForCalendar(Mobile_API_Request $request, $pagingModel = false) {
@@ -168,8 +170,11 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 	
 	/**
 	 * @param string $module
-	 * @param bool $filterOrAlertInstance
-	 * @param Vtiger_Paging_Model|bool $pagingModel
+	 * @param Users|false $user
+	 * @param list<string> $morefields
+	 * @param Mobile_WS_FilterModel|Mobile_WS_AlertModel|false $filterOrAlertInstance
+	 * @param Mobile_WS_PagingModel|false $pagingModel
+	 * @return list<array<string, mixed>>|string|SqlResultIterator
 	 */
 	function fetchRecordLabelsForModule($module, $user, $morefields=array(), $filterOrAlertInstance=false, $pagingModel = false) {
 		if($this->isCalendarModule($module)) {
@@ -192,8 +197,10 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 	
 	/**
 	 * @param string $module
-	 * @param bool|Mobile_WS_SearchFilterModel $filterOrAlertInstance
-	 * @param Vtiger_Paging_Model $pagingModel
+	 * @param list<string> $fieldnames
+	 * @param Mobile_WS_FilterModel|Mobile_WS_AlertModel $filterOrAlertInstance
+	 * @param Mobile_WS_PagingModel|false $pagingModel
+	 * @return list<array<string, mixed>>|string|SqlResultIterator
 	 */
 	function queryToSelectFilteredRecords($module, $fieldnames, $filterOrAlertInstance, $pagingModel) {
 		

@@ -34,6 +34,8 @@ class Mobile_WS_FetchModuleFilters extends Mobile_WS_Controller {
 
 	/**
 	 * @param string $moduleName
+	 * @param Users $user
+	 * @return list<array<string, mixed>>
 	 */
 	protected function getModuleFilters($moduleName, $user) {
 		
@@ -46,6 +48,7 @@ class Mobile_WS_FetchModuleFilters extends Mobile_WS_Controller {
 
 		if(!is_admin($user)) {
 			require('user_privileges/user_privileges_'.$user->id.'.php');
+			/** @var string $current_user_parent_role_seq */
 			
 			$sql .= " AND (vtiger_customview.status=0 or vtiger_customview.userid = ? or vtiger_customview.status = 3 or vtiger_customview.userid IN
 			(SELECT vtiger_user2role.userid FROM vtiger_user2role INNER JOIN vtiger_users on vtiger_users.id=vtiger_user2role.userid 
@@ -64,6 +67,10 @@ class Mobile_WS_FetchModuleFilters extends Mobile_WS_Controller {
 		return $filters;
 	}
 	
+	/**
+	 * @param array<string, mixed> $resultrow
+	 * @return array<string, mixed>
+	 */
 	protected function prepareFilterDetailUsingResultRow($resultrow) {
 		$filter = array();
 		$filter['cvid'] = $resultrow['cvid'];

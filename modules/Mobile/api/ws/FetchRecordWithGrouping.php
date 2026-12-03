@@ -11,12 +11,19 @@ include_once 'include/Webservices/Retrieve.php';
 include_once dirname(__FILE__) . '/FetchRecord.php';
 include_once 'include/Webservices/DescribeObject.php';
 
+/**
+ * @phpstan-import-type MobileDescribeInfo from Mobile_WS_Utils
+ * @phpstan-import-type MobileDescribeField from Mobile_WS_Utils
+ */
 class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 	
+	/** @var MobileDescribeInfo|false */
 	private $_cachedDescribeInfo = false;
+	/** @var array<string, MobileDescribeField>|false */
 	private $_cachedDescribeFieldInfo = false;
 	
 	/**
+	 * @param MobileDescribeInfo $describeInfo
 	 * @return void
 	 */
 	protected function cacheDescribeInfo($describeInfo) {
@@ -29,12 +36,16 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 		}
 	}
 	
+	/**
+	 * @return MobileDescribeInfo|false
+	 */
 	protected function cachedDescribeInfo() {
 		return $this->_cachedDescribeInfo;
 	}
 	
 	/**
 	 * @param string $fieldname
+	 * @return MobileDescribeField|false
 	 */
 	protected function cachedDescribeFieldInfo($fieldname) {
 		if ($this->_cachedDescribeFieldInfo !== false) {
@@ -63,6 +74,9 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 		return (preg_match("/([0-9]+)x0/", $recordid));
 	}
 	
+	/**
+	 * @return array<string, mixed>|false
+	 */
 	protected function processRetrieve(Mobile_API_Request $request) {
 		$recordid = $request->get('record');
 
@@ -71,6 +85,7 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 			$current_user = $this->getActiveUser();
 			
 			$module = $this->detectModuleName($recordid);
+		 	/** @var MobileDescribeInfo $describeInfo */
 		 	$describeInfo = vtws_describe($module, $current_user);
 		 	Mobile_WS_Utils::fixDescribeFieldInfo($module, $describeInfo);
 
@@ -122,8 +137,10 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 	}
 	
 	/**
+	 * @param array<string, mixed> $resultRecord
 	 * @param bool|int $isTemplateRecord
 	 * @param string $module
+	 * @return array<string, mixed>
 	 */
 	protected function transformRecordWithGrouping($resultRecord, $module, $isTemplateRecord=false) {
 		$current_user = $this->getActiveUser();
@@ -177,15 +194,6 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 				}
 			}
 			$blocks[] = array( 'label' => $blocklabel, 'fields' => $fields );
-		}
-		
-		$sections = array();
-		$moduleFieldGroupKeys = array_keys($moduleFieldGroups);
-		foreach($moduleFieldGroupKeys as $blocklabel) {
-			// Eliminate empty blocks
-			if(isset($groups[$blocklabel]) && !empty($groups[$blocklabel])) {
-				$sections[] = array( 'label' => $blocklabel, 'count' => count($groups[$blocklabel]) );
-			}
 		}
 		
 		$modifiedResult = array('blocks' => $blocks, 'id' => $resultRecord['id']);

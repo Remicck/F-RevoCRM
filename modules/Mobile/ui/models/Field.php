@@ -9,31 +9,45 @@
  ************************************************************************************/
 
 class Mobile_UI_FieldModel {
+	/** @var array{name: string, value: mixed, label: string, uitype?: int|string, type?: array<string, mixed>, ...} */
 	private $data;
 	
 	/**
+	 * @param array{name: string, value: mixed, label: string, uitype?: int|string, type?: array<string, mixed>, ...} $fieldData
 	 * @return void
 	 */
 	function initData($fieldData) {
 		$this->data = $fieldData;
 	}
 	
+	/**
+	 * @return string
+	 */
 	function name() {
 		return $this->data['name'];
 	}
 	
+	/**
+	 * @return mixed
+	 */
 	function value() {
 		$rawValue = $this->data['value'];
 		if (is_array($rawValue)) return $rawValue['value'];
 		return $rawValue;
 	}
 	
+	/**
+	 * @return mixed
+	 */
 	function valueLabel() {
 		$rawValue = $this->data['value'];
 		if (is_array($rawValue)) return $rawValue['label'];
 		return $rawValue;
 	}
 	
+	/**
+	 * @return string
+	 */
 	function label() {
 		return $this->data['label'];
 	}
@@ -75,6 +89,7 @@ class Mobile_UI_FieldModel {
 	}
 	
 	/**
+	 * @param iterable<array{name: string, value: mixed, label: string, uitype?: int|string, type?: array<string, mixed>, ...}> $fields
 	 * @return list<Mobile_UI_FieldModel>
 	 */
 	static function buildModelsFromResponse($fields) {

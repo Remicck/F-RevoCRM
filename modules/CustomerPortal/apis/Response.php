@@ -10,11 +10,14 @@
 
 class CustomerPortal_API_Response {
 
+	/** @var array{code: int|string, message: string}|null */
 	private $error = NULL;
+	/** @var mixed */
 	private $result = NULL;
 
 	/**
 	 * @param string $message
+	 * @param int|string $code
 	 * @return void
 	 */
 	function setError($code, $message) {
@@ -22,6 +25,9 @@ class CustomerPortal_API_Response {
 		$this->error = $error;
 	}
 
+	/**
+	 * @return array{code: int|string, message: string}|null
+	 */
 	function getError() {
 		return $this->error;
 	}
@@ -34,23 +40,32 @@ class CustomerPortal_API_Response {
 	}
 
 	/**
+	 * @param mixed $result
 	 * @return void
 	 */
 	function setResult($result) {
 		$this->result = $result;
 	}
 
+	/**
+	 * @return mixed
+	 */
 	function getResult() {
 		return $this->result;
 	}
 
 	/**
+	 * @param string $key
+	 * @param mixed $value
 	 * @return void
 	 */
 	function addToResult($key, $value) {
 		$this->result[$key] = $value;
 	}
 
+	/**
+	 * @return array{success: bool, error?: array{code: int|string, message: string}|null, result?: mixed}
+	 */
 	function prepareResponse() {
 		$response = array();
 		if ($this->result === NULL) {
@@ -70,6 +85,9 @@ class CustomerPortal_API_Response {
 		return Zend_Json::encode($this->prepareResponse());
 	}
 
+	/**
+	 * @return mixed
+	 */
 	function emitHTML() {
 		if ($this->result === NULL)
 			return (is_string($this->error)) ? $this->error : var_export($this->error, true);

@@ -9,14 +9,19 @@
  ************************************************************************************/
 include_once 'include/Webservices/DescribeObject.php';
 
+/**
+ * @phpstan-import-type MobileDescribeInfo from Mobile_WS_Utils
+ */
 class Mobile_WS_Describe extends Mobile_WS_Controller {
 	
 	/**
 	 * @return Mobile_API_Response
 	 */
 	function process(Mobile_API_Request $request) {
+		$newFields = null;
 		$current_user = $this->getActiveUser();
 		$module = $request->get('module');
+		/** @var MobileDescribeInfo $describeInfo */
 		$describeInfo = vtws_describe($module, $current_user);
 
 		$fields = $describeInfo['fields'];

@@ -12,7 +12,7 @@ include_once dirname(__FILE__) . '/Login.php';
 class Mobile_WS_LoginAndFetchModules extends Mobile_WS_Login {
 	
 	/**
-	 * @return void
+	 * @return null
 	 */
 	function postProcess(Mobile_API_Response $response) {
 		$current_user = $this->getActiveUser();
@@ -22,8 +22,13 @@ class Mobile_WS_LoginAndFetchModules extends Mobile_WS_Login {
 			$result['modules'] = $this->getListing($current_user);
 			$response->setResult($result);
 		}
+		return null;
 	}
 		
+	/**
+	 * @param Users $user
+	 * @return list<array{id: string, name: string, isEntity: mixed, label: mixed, singular: mixed}>
+	 */
 	function getListing($user) {
 		$modulewsids = Mobile_WS_Utils::getEntityModuleWSIds();
 		

@@ -12,8 +12,12 @@ require_once 'modules/Webforms/Webforms.php';
 
 class Webforms_Field_Model {
 
+	/** @var array<string, mixed> */
 	protected $data;
 
+	/**
+	 * @param array<string, mixed> $data
+	 */
 	function __construct($data=array()) {
 		$this->data = $data;
 	}
@@ -27,6 +31,7 @@ class Webforms_Field_Model {
 	}
 
 	/**
+	 * @param int|string $webformid
 	 * @return void
 	 */
 	function setWebformId($webformid) {
@@ -43,6 +48,7 @@ class Webforms_Field_Model {
 
 	/**
 	 * @param string $fieldname
+	 * @param string|false $fieldlabel
 	 * @return void
 	 */
 	function setNeutralizedField($fieldname, $fieldlabel=false) {
@@ -55,6 +61,7 @@ class Webforms_Field_Model {
 	}
 
 	/**
+	 * @param int|string $enabled
 	 * @return void
 	 */
 	function setEnabled($enabled) {
@@ -62,7 +69,7 @@ class Webforms_Field_Model {
 	}
 
 	/**
-	 * @param string $defaultvalue
+	 * @param mixed $defaultvalue
 	 * @return void
 	 */
 	function setDefaultValue($defaultvalue) {
@@ -80,44 +87,78 @@ class Webforms_Field_Model {
 		$this->data["required"] = $required;
 	}
 
+	/**
+	 * @return int|string
+	 */
 	function getId() {
-		return $this->data["id"];
+		/** @var int|string $value */
+		$value = $this->data["id"];
+		return $value;
 	}
 
+	/**
+	 * @return int|string
+	 */
 	function getWebformId() {
-		return $this->data["webformid"];
+		/** @var int|string $value */
+		$value = $this->data["webformid"];
+		return $value;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getFieldName() {
-		return $this->data["fieldname"];
+		/** @var string $value */
+		$value = $this->data["fieldname"];
+		return $value;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getNeutralizedField() {
-		$neutralizedfield = str_replace(" ", "_", $this->data['neutralizedfield']);
+		/** @var string $value */
+		$value = $this->data['neutralizedfield'];
+		$neutralizedfield = str_replace(" ", "_", $value);
 		return $neutralizedfield;
 	}
 
+	/**
+	 * @return mixed
+	 */
 	function getEnabled() {
 		return $this->data["enabled"];
 	}
 
+	/**
+	 * @return mixed
+	 */
 	function getDefaultValue() {
 		$data=$this->data["defaultvalue"];
 		return $data;
 	}
 
+	/**
+	 * @return int|string
+	 */
 	function getRequired() {
-		return $this->data["required"];
+		/** @var int|string $value */
+		$value = $this->data["required"];
+		return $value;
 	}
 
 	/**
+	 * @param int|string $webformid
 	 * @param string $fieldname
+	 * @return string|null
 	 */
 	static function retrieveNeutralizedField($webformid, $fieldname) {
 		global $adb;
 		$sql = "SELECT neutralizedfield FROM vtiger_webforms_field WHERE webformid=? and fieldname=?";
 		$result = $adb->pquery($sql, array($webformid, $fieldname));
 		$model = false;
+		$neutralizedfield = null;
 		if ($adb->num_rows($result)) {
 			$neutralizedfield = $adb->query_result($result, 0, "neutralizedfield");
 		}

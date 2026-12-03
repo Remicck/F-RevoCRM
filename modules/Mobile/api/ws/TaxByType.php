@@ -32,7 +32,12 @@ class Mobile_WS_TaxByType extends Mobile_WS_Controller{
 		}
 	}
     
+    /**
+     * @param string $taxType
+     * @return list<array<string, mixed>>|null
+     */
     protected function getTaxDetails($taxType){
+       $recordDetails = null;
        global $adb;
        $tableName = $this->getTableName($taxType);
        $result = $adb->pquery("SELECT * FROM $tableName WHERE deleted = 0", array());
@@ -48,6 +53,7 @@ class Mobile_WS_TaxByType extends Mobile_WS_Controller{
     
     /**
      * @param int|string $recordId
+     * @return array<mixed>|false
      */
     protected function getCharges($recordId) {
 		global $adb;
@@ -67,19 +73,18 @@ class Mobile_WS_TaxByType extends Mobile_WS_Controller{
     }
     
     /**
+     * @param string $taxType
      * @return string|null
      */
     protected function getTableName($taxType){
         switch($taxType){
             case 'shipping':
                 return 'vtiger_shippingtaxinfo';
-                break;
             case 'inventory':
                 return 'vtiger_inventorytaxinfo';
-                break;
             case 'charges':
                 return 'vtiger_inventorychargesrel';
-                break;
         }
+        return null;
     }
 }

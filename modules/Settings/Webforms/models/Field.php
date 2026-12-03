@@ -11,7 +11,9 @@
 class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var mixed */
 	public $fieldvalue;
+	/** @var Settings_Webforms_Module_Model */
 	public $module;
 
 	/**
@@ -24,7 +26,7 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get instance of Field by using array of data
-	 * @param array $rowData
+	 * @param array<string, mixed> $rowData
 	 * @return Settings_Webforms_Field_Model FieldModel
 	 */
 	static public function getInstanceByRow($rowData) {
@@ -47,11 +49,13 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 	}
 	
 	/**
-	 * @return bool|object
+	 * @return bool|null
 	 */
 	public function isReadOnly() {
 		if ($this->getName() === 'name') {
-			return $this->get('readonly');
+			/** @var bool|null $readonly 'name' 項目だけ EditRecordStructure で true/false を設定している */
+			$readonly = $this->get('readonly');
+			return $readonly;
 		}
 		return false;
 	}
@@ -59,7 +63,7 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
     /**
 	 * Function to get the value of a given property
 	 * @param string $propertyName
-	 * @return object
+	 * @return mixed
 	 * @throws Exception
 	 */
     public function get($propertyName) {
@@ -72,7 +76,7 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 	
     /**
 	 * Function to get Picklist values
-	 * @return array Picklist values
+	 * @return array<string, string> Picklist values
 	 */
 	public function getPicklistValues() {
 		if ($this->getName() === 'targetmodule') {
@@ -83,15 +87,18 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
     
     /**
 	 * Function to get Editable Picklist values
-	 * @return array Editable Picklist values
+	 * @return array<string, string> Editable Picklist values
 	 */
 	public function getEditablePicklistValues() {
 		return $this->getPicklistValues();
 	}
 	
 	/**
+	 * @param mixed $value
 	 * @param int|string|bool $record
+	 * @param Vtiger_Record_Model|false $recordInstance
 	 * @param bool $removeTags
+	 * @return mixed
 	 */
 	public function getDisplayValue($value, $record=false, $recordInstance = false, $removeTags = false) {
 		if ($this->getName() === 'enabled') {
@@ -105,6 +112,7 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 	}
     
 	/**
+	 * @param string $accessmode
 	 * @return bool
 	 */
 	public function getPermissions($accessmode = 'readonly') {
@@ -121,7 +129,7 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get the field details
-	 * @return array - array of field values
+	 * @return array<string, mixed> - array of field values
 	 */
 	public function getFieldInfo() {
 		$currentUser = Users_Record_Model::getCurrentUserModel();

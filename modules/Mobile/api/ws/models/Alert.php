@@ -9,13 +9,20 @@
  ************************************************************************************/
 abstract class Mobile_WS_AlertModel {
 	
+	/** @var int|string */
 	var $alertid;    // Unique id refering the instance
+	/** @var string */
 	var $name;       // Name of the alert - should be unique to make it easy on client side
+	/** @var string|null */
 	var $moduleName; // If alert is targeting module record count, this should be set along with $recordsLinked 
+	/** @var int */
 	var $refreshRate;// Recommended lookup rate in SECONDS
+	/** @var string */
 	var $description;// Describe the purpose of alert to client
+	/** @var bool */
 	var $recordsLinked;// TRUE if message is based on records of module, FALSE otherwise
 	
+	/** @var Users|false */
 	protected $user;
 	
 	function __construct() {
@@ -23,16 +30,23 @@ abstract class Mobile_WS_AlertModel {
 	}
 	
 	/**
+	 * @param Users|false $userInstance
 	 * @return void
 	 */
 	function setUser($userInstance) {
 		$this->user = $userInstance;
 	}
 	
+	/**
+	 * @return Users|false
+	 */
 	function getUser() {
 		return $this->user;
 	}
 	
+	/**
+	 * @return array{alertid: string, name: string, category: string, refreshRate: int, description: string, recordsLinked: bool}
+	 */
 	function serializeToSend() {
 		$category = $this->moduleName;
 		if (empty($category)) {
@@ -48,7 +62,13 @@ abstract class Mobile_WS_AlertModel {
 		);
 	}
 	
+	/**
+	 * @return string|false
+	 */
  	abstract function query();
+	/**
+	 * @return list<mixed>|false
+	 */
 	abstract function queryParameters();
 	
 	/**
@@ -64,6 +84,9 @@ abstract class Mobile_WS_AlertModel {
 		return $result;
 	}*/
 	
+	/**
+	 * @return int|string
+	 */
 	function executeCount() {
 		global $adb;
 		$result = $adb->pquery($this->countQuery(), $this->queryParameters());
@@ -71,12 +94,15 @@ abstract class Mobile_WS_AlertModel {
 	}
 	
 	// Function provided to enable sub-classes to over-ride in case required 
+	/**
+	 * @return string
+	 */
 	protected function countQuery() {
 		return Vtiger_Functions::mkCountQuery($this->query());
 	}
 	
 	/**
-	 * @return list<object>
+	 * @return list<Mobile_WS_AlertModel>
 	 */
 	static function models() {
 		global $adb;
@@ -89,6 +115,7 @@ abstract class Mobile_WS_AlertModel {
 				if (file_exists($handlerPath)) {
 					checkFileAccessForInclusion($handlerPath);
 					include_once $handlerPath;
+					/** @var Mobile_WS_AlertModel $alertModel */
 					$alertModel = new $handlerRow['handler_class'];
 					$alertModel->alertid = $handlerRow['id'];
 					$models[] = $alertModel; 
@@ -99,7 +126,8 @@ abstract class Mobile_WS_AlertModel {
 	}
 	
 	/**
-	 * @return bool|object
+	 * @param int|string $alertid
+	 * @return Mobile_WS_AlertModel|false
 	 */
 	static function modelWithId($alertid) {
 		$models = self::models();

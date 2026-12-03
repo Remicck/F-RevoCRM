@@ -12,6 +12,7 @@ include_once dirname(__FILE__) . '/Filter.php';
 
 class Mobile_WS_SearchFilterModel extends Mobile_WS_FilterModel {
 	
+	/** @var array<string, mixed>|false */
 	protected $criterias;
 	
 	/**
@@ -36,6 +37,7 @@ class Mobile_WS_SearchFilterModel extends Mobile_WS_FilterModel {
 	}
 	
 	/**
+	 * @param array<string, mixed>|false $criterias
 	 * @return void
 	 */
 	function setCriterias($criterias) {
@@ -43,7 +45,9 @@ class Mobile_WS_SearchFilterModel extends Mobile_WS_FilterModel {
 	}
 	
 	/**
-	 * @param Vtiger_Paging_Model|bool $pagingModel
+	 * @param list<string> $fieldnames
+	 * @param Mobile_WS_PagingModel|false $pagingModel
+	 * @return list<array<string, mixed>>|string
 	 */
 	function execute($fieldnames, $pagingModel = false) {
 		
@@ -67,6 +71,7 @@ class Mobile_WS_SearchFilterModel extends Mobile_WS_FilterModel {
 	
 	/**
 	 * @param string $moduleName
+	 * @param array<string, mixed>|false $criterias
 	 * @return Mobile_WS_SearchFilterModel
 	 */
 	static function modelWithCriterias($moduleName, $criterias = false) {

@@ -9,18 +9,29 @@
  ************************************************************************************/
 class Mobile_WS_PagingModel {
 	
+	/** @var int|float */
 	var $_start;
+	/** @var int */
 	var $_limit;
+	/** @var int|string */
 	var $_page;
 	
 	function __construct() {
-		$this->_limit = Mobile::config('API_RECORD_FETCH_LIMIT', 20);
+		/** @var int $limit */
+		$limit = Mobile::config('API_RECORD_FETCH_LIMIT', 20);
+		$this->_limit = $limit;
 	}
 	
+	/**
+	 * @return int|float
+	 */
 	function start() {
 		return $this->_start;
 	}
 	
+	/**
+	 * @return int
+	 */
 	function limit() {
 		return $this->_limit;
 	}
@@ -32,6 +43,9 @@ class Mobile_WS_PagingModel {
 		return ($this->current() * $this->limit());
 	}
 	
+	/**
+	 * @return int|string
+	 */
 	function current() {
 		return $this->_page;
 	}
@@ -51,6 +65,7 @@ class Mobile_WS_PagingModel {
 	}
 	
 	/**
+	 * @param int $countOnPage
 	 * @return bool
 	 */
 	function hasNext($countOnPage) {
@@ -65,6 +80,7 @@ class Mobile_WS_PagingModel {
 	}
 	
 	/**
+	 * @param int|string|null $page
 	 * @return void
 	 */
 	function initStart($page) {
@@ -77,6 +93,7 @@ class Mobile_WS_PagingModel {
 	}
 	
 	/**
+	 * @param int $limit
 	 * @return void
 	 */
 	function setLimit($limit) {
@@ -84,6 +101,7 @@ class Mobile_WS_PagingModel {
 	}
 	
 	/**
+	 * @param int|string|null $start
 	 * @return Mobile_WS_PagingModel
 	 */
 	static function modelWithPageStart($start) {

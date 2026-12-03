@@ -13,9 +13,13 @@ include_once 'include/Webservices/Create.php';
 include_once 'include/Webservices/Update.php';
 
 class Mobile_WS_SaveRecord extends Mobile_WS_FetchRecordWithGrouping {
+	/** @var array<string, mixed>|false */
 	protected $recordValues = false;
 	
 	// Avoid retrieve and return the value obtained after Create or Update
+	/**
+	 * @return array<string, mixed>|false
+	 */
 	protected function processRetrieve(Mobile_API_Request $request) {
 		return $this->recordValues;
 	}

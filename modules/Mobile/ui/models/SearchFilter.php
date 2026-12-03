@@ -9,6 +9,9 @@
  ************************************************************************************/
 include_once dirname(__FILE__) . '/../../api/ws/models/SearchFilter.php';
 
+/**
+ * @phpstan-import-type MobileDescribeInfo from Mobile_WS_Utils
+ */
 class Mobile_UI_SearchFilterModel extends Mobile_WS_SearchFilterModel {
 	
 	/**
@@ -22,6 +25,7 @@ class Mobile_UI_SearchFilterModel extends Mobile_WS_SearchFilterModel {
 		$fieldnames = (isset($this->criterias['fieldnames']))? $this->criterias['fieldnames'] : false;
 		
 		include_once 'include/Webservices/DescribeObject.php';
+		/** @var MobileDescribeInfo $describeInfo */
 		$describeInfo = vtws_describe($this->moduleName, $this->getUser());
 		
 		$fieldinfos = array();

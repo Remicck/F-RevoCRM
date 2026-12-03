@@ -43,6 +43,8 @@ class Mobile_WS_History extends Mobile_WS_FetchRecord {
 	}
 	
 	/**
+	 * @param array<int|string, array<string, mixed>> $items
+	 * @param Users|false $user
 	 * @return void
 	 */
 	protected function resolveReferences(&$items, $user) {
@@ -58,6 +60,8 @@ class Mobile_WS_History extends Mobile_WS_FetchRecord {
 	
 	/**
 	 * @param int|string $id
+	 * @param Users|false $user
+	 * @return array{value: int|string, label: string}
 	 */
 	protected function fetchResolvedValueForId($id, $user) {
 		$label = $this->fetchRecordLabelForId($id, $user);

@@ -10,6 +10,7 @@
 
 class Mobile_APIV1_Controller {
 
+	/** @var array<string, array{file: string, class: string}> */
 	static $opControllers = array(
 		'login'						=> array('file' => '/api/ws/Login.php',						'class' => 'Mobile_WS_Login'),
 		'loginAndFetchModules'		=> array('file' => '/api/ws/LoginAndFetchModules.php',		'class' => 'Mobile_WS_LoginAndFetchModules'),
@@ -38,13 +39,16 @@ class Mobile_APIV1_Controller {
 		'fetchModuleOwners'			=> array('file' => '/api/ws/FetchModuleOwners.php',			'class' => 'Mobile_WS_FetchModuleOwners'),
 	);
 
+	/**
+	 * @return string|false
+	 */
 	protected function initSession(Mobile_API_Request $request) {
 		$sessionid = $request->getSession();
 		return Mobile_API_Session::init($sessionid);
 	}
 
 	/**
-	 * @return object|null
+	 * @return Mobile_WS_Controller|null
 	 */
 	protected function getController(Mobile_API_Request $request) {
 		$operation = $request->getOperation();
@@ -53,9 +57,11 @@ class Mobile_APIV1_Controller {
 			$operationClass= self::$opControllers[$operation]['class'];
 
 			include_once dirname(__FILE__) . $operationFile;
+			/** @var Mobile_WS_Controller $operationController */
 			$operationController = new $operationClass;
 			return $operationController;
 		}
+		return null;
 	}
 
 

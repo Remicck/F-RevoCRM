@@ -31,7 +31,6 @@ class CustomerPortal_API_EntryPoint {
 			header('WWW-Authenticate: Basic realm="Customer Portal"');
 			header('HTTP/1.0 401 Unauthorized');
 			throw new Exception("Login Required", 1412);
-			exit;
 		} else {
 			// Handling the case Contacts module is disabled 
 			if (!vtlib_isModuleActive("Contacts")) {
@@ -66,6 +65,7 @@ class CustomerPortal_API_EntryPoint {
 			$operationFile = sprintf('/apis/%s.php', $operation);
 			$operationClass = sprintf("CustomerPortal_%s", $operation);
 			include_once dirname(__FILE__).$operationFile;
+			/** @var CustomerPortal_API_Abstract $operationController */
 			$operationController = new $operationClass;
 
 			try {
@@ -96,7 +96,11 @@ class CustomerPortal_API_EntryPoint {
 
 }
 
-/** Take care of stripping the slashes */
+/**
+ * Take care of stripping the slashes
+ * @param mixed $value
+ * @return mixed
+ */
 function stripslashes_recursive($value) {
 	$value = is_array($value) ? array_map('stripslashes_recursive', $value) : stripslashes($value);
 	return $value;

@@ -9,9 +9,11 @@
  ************************************************************************************/
 
 class Mobile_UI_Error  extends Mobile_WS_Controller {
+	/** @var array{code: int|string, message: string} */
 	protected $error;
 	
 	/**
+	 * @param array{code: int|string, message: string} $e
 	 * @return void
 	 */
 	function setError($e) {

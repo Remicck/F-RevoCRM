@@ -446,6 +446,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$sourceId of static method ModTracker\\:\\:unLinkRelation\\(\\) expects int, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -2660,6 +2666,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/History.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$moduleName of function vtws_history_entityIdHelper expects string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/History.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$modulename of static method ModTracker\\:\\:isTrackingEnabledForModule\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/History.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -2667,6 +2685,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/History.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$wsrecordid of static method Mobile_WS_Utils\\:\\:detectModulenameFromRecordId\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/History.php',
@@ -6920,6 +6944,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 14,
+	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$transferEntityIds of method CRMEntity\\:\\:transferRelatedRecords\\(\\) expects list\\<int\\|string\\>, array given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -7527,6 +7557,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$recordId of method VTEntityDelta\\:\\:getEntityDelta\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
@@ -8552,6 +8588,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property Campaigns\\:\\:\\$campaignrelstatus has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -9089,6 +9131,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
+	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 11,
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
@@ -10856,43 +10904,43 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/views/EditAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_Config\\:\\:\\$DEFAULT_PAGE_LIMIT has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/Config.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$seq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/CustomerPortal.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getActiveUser\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Access to an undefined property Users\\:\\:\\$language\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:process\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Binary operation "\\." between \'Operation not found…\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function stripslashes_recursive\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot call method emitJSON\\(\\) on CustomerPortal_API_Response\\|null\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function stripslashes_recursive\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$string of function stripslashes expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$controller of static method CustomerPortal_API_EntryPoint\\:\\:authenticate\\(\\) expects CustomerPortal_API_Abstract, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$username of method CustomerPortal_API_Abstract\\:\\:authenticatePortalUser\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$values of class CustomerPortal_API_Request constructor expects array\\<mixed\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$password of method CustomerPortal_API_Abstract\\:\\:authenticatePortalUser\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
@@ -10900,72 +10948,24 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Strict comparison using \\!\\=\\= between CustomerPortal_API_Response\\|null and false will always evaluate to true\\.$#',
+	'identifier' => 'notIdentical.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:relatedIds\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Abstract\\:\\:getActiveCustomer\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Abstract\\:\\:getActiveUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Abstract\\:\\:getParent\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Abstract\\:\\:isRecordAccessible\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Abstract\\:\\:isRecordAccessible\\(\\) has parameter \\$moduleLabel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Abstract\\:\\:relatedRecordIds\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Abstract\\:\\:relatedRecordIds\\(\\) has parameter \\$moduleLabel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Abstract\\:\\:relatedRecordIds\\(\\) has parameter \\$parentId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot access property \\$id on Contacts\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
 ];
@@ -10982,20 +10982,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_API_Abstract\\:\\:\\$activeCustomer has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$id of method WebserviceEntityOperation\\:\\:relatedIds\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_API_Abstract\\:\\:\\$activeUser has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$current_user of static method CustomerPortal_Utils\\:\\:getAllRecordIds\\(\\) expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_API_Abstract\\:\\:\\$resolvedValueCache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$entityId of static method VtigerWebserviceObject\\:\\:fromId\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$relatedLabel of method WebserviceEntityOperation\\:\\:relatedIds\\(\\) expects string, string\\|false\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
 ];
@@ -11006,26 +11018,92 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$customerId might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_AddComment\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
+	'message' => '#^Cannot access offset \'assigned_user_id\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AddComment.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 5,
+	'message' => '#^Cannot access offset \'comment_added_from_portal\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AddComment.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
+	'message' => '#^Cannot access offset \'commentcontent\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AddComment.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'customer\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AddComment.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'from_portal\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AddComment.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'related_to\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AddComment.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$id on Contacts\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AddComment.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of method CustomerPortal_API_Abstract\\:\\:isFaqPublished\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AddComment.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of method CustomerPortal_API_Abstract\\:\\:isRecordAccessible\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AddComment.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function nl2br expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AddComment.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$element of function vtws_create expects array\\<string, mixed\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AddComment.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$entityId of static method VtigerWebserviceObject\\:\\:fromId\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AddComment.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$id on Contacts\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ChangePassword.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$username on Contacts\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ChangePassword.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$password of method CustomerPortal_API_Abstract\\:\\:authenticatePortalUser\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/ChangePassword.php',
 ];
@@ -11084,8 +11162,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
+	'message' => '#^Parameter \\#1 \\$elementType of function vtws_describe expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:getActiveFields\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:isModuleActive\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
 ];
@@ -11096,20 +11186,44 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldList might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DownloadFile.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_DownloadFile\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
+	'message' => '#^Parameter \\#1 \\$module of method CustomerPortal_API_Abstract\\:\\:relatedRecordIds\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DownloadFile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:isModuleActive\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DownloadFile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of method CustomerPortal_API_Abstract\\:\\:isFaqPublished\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DownloadFile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of method CustomerPortal_API_Abstract\\:\\:isRecordAccessible\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DownloadFile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$relatedModule of static method CustomerPortal_Utils\\:\\:getRelatedModuleLabel\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/DownloadFile.php',
 ];
@@ -11120,9 +11234,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/DownloadFile.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 4,
+	'message' => '#^Parameter \\#2 \\$module of method CustomerPortal_API_Abstract\\:\\:isRecordAccessible\\(\\) expects string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DownloadFile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$parentModule of static method CustomerPortal_Utils\\:\\:getRelatedModuleLabel\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/DownloadFile.php',
 ];
 $ignoreErrors[] = [
@@ -11156,14 +11276,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "/" between mixed and 100 results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_ExportRecords\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
+	'message' => '#^Cannot access property \\$id on Contacts\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
 ];
@@ -11174,33 +11300,75 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Settings_Utils\\:\\:getDefaultMode\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:getActiveFields\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:isModuleActive\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$relatedModule of static method CustomerPortal_Utils\\:\\:getRelatedModuleLabel\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$search of static method CustomerPortal_Utils\\:\\:str_replace_last\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<int\\|string, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$id of function vtws_query_related expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$relatedLabel of function vtws_query_related expects string, string\\|false\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
+	'message' => '#^Parameter \\#3 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$groupConditionsBy might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$moduleLabel might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$parentId might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
 ];
 $ignoreErrors[] = [
@@ -11210,25 +11378,109 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchCompanyDetails.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_FetchHistory\\:\\:fetchLabelForUserId\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_FetchHistory\\:\\:resolveReferences\\(\\) has parameter \\$items with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Binary operation "\\*" between mixed and int results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_FetchHistory\\:\\:resolveReferences\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot access offset \'current\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 6,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'previous\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset mixed on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot cast mixed to int\\.$#',
+	'identifier' => 'cast.int',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$fieldName of static method CustomerPortal_Utils\\:\\:isOwnerType\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$fieldName of static method CustomerPortal_Utils\\:\\:isReferenceType\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method CustomerPortal_FetchHistory\\:\\:fetchLabelForUserId\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of method CustomerPortal_API_Abstract\\:\\:relatedRecordIds\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:getActiveFields\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:isModuleActive\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$moduleName of function vtws_history_entityIdHelper expects string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$modulename of static method ModTracker\\:\\:isTrackingEnabledForModule\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$ownerId of function vtws_getOwnerType expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of method CustomerPortal_API_Abstract\\:\\:isRecordAccessible\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$relatedModule of static method CustomerPortal_Utils\\:\\:getRelatedModuleLabel\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
@@ -11240,15 +11492,39 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 5,
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$statuslabel might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#2 \\$id of function vtws_getWebserviceEntityId expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of method CustomerPortal_FetchHistory\\:\\:resolveReferences\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getName expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
 ];
 $ignoreErrors[] = [
@@ -11258,14 +11534,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchLabelFields.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$result might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchLabelFields.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_FetchModules\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
+	'message' => '#^Cannot access property \\$id on Contacts\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchModules.php',
 ];
@@ -11274,6 +11544,42 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchModules.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$id on Contacts\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchProfile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'imagedata\' might not exist on array\\{imagetype\\: string, imagedata\\: string\\}\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchProfile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'imagetype\' might not exist on array\\{imagetype\\: string, imagedata\\: string\\}\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchProfile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of function vtws_retrieve expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchProfile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of static method CustomerPortal_Utils\\:\\:getImageDetails\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchProfile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchProfile.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
@@ -11290,6 +11596,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'widgets\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$id on Contacts\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
 ];
@@ -11336,7 +11648,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$id of function vtws_query_related expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$relatedLabel of function vtws_query_related expects string, string\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
@@ -11354,19 +11678,43 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_FetchRecord\\:\\:processRetrieve\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Method CustomerPortal_FetchRecord\\:\\:processRetrieve\\(\\) should return array\\<string, mixed\\> but returns array\\<string, mixed\\>\\|string\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 4,
+	'message' => '#^Parameter \\#1 \\$recordId of method CustomerPortal_API_Abstract\\:\\:isRecordAccessible\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<int\\|string, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$entityId of static method VtigerWebserviceObject\\:\\:fromId\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#4 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string\\|null supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
@@ -11375,6 +11723,12 @@ $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 3,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\*" between mixed and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 4,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
 ];
 $ignoreErrors[] = [
@@ -11396,8 +11750,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_FetchRecords\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$id on Contacts\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
 ];
@@ -11408,26 +11768,116 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Settings_Utils\\:\\:getDefaultMode\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:getActiveFields\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:isModuleActive\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$search of static method CustomerPortal_Utils\\:\\:str_replace_last\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strtoupper expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<int\\|string, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$id of function vtws_query_related expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 6,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$relatedLabel of function vtws_query_related expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 4,
+	'message' => '#^Parameter \\#3 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 9,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$result might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#4 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#5 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#6 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
+	'message' => '#^Part \\$orderBy \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string\\|null supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$id on Contacts\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
 ];
@@ -11438,9 +11888,39 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementType of function vtws_describe expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Settings_Utils\\:\\:getDefaultMode\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:isModuleActive\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$relatedModule of static method CustomerPortal_Utils\\:\\:getRelatedModuleLabel\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$id of function vtws_query_related expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
 ];
 $ignoreErrors[] = [
@@ -11456,14 +11936,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 1,
+	'message' => '#^Parameter \\#3 \\$relatedLabel of function vtws_query_related expects string, string\\|false\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$result might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#3 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
 ];
@@ -11488,19 +11968,43 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:isModuleActive\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedModules.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedModules.php',
+	'message' => '#^Binary operation "\\*" between mixed and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_FetchRelatedRecords\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Settings_Utils\\:\\:getDefaultMode\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:getActiveFields\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:isModuleActive\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of method CustomerPortal_API_Abstract\\:\\:isFaqPublished\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of method CustomerPortal_API_Abstract\\:\\:isRecordAccessible\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
 ];
 $ignoreErrors[] = [
@@ -11510,7 +12014,49 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<int\\|string, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$entityId of static method VtigerWebserviceObject\\:\\:fromId\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$id of function vtws_query_related expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$relatedLabel of function vtws_query_related expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#6 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
@@ -11531,12 +12077,6 @@ $ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$relatedEmailIds$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 6,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
 ];
 $ignoreErrors[] = [
@@ -11570,20 +12110,80 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_FilterRecords\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
+	'message' => '#^Binary operation "\\." between \' LIMIT \' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 2,
+	'message' => '#^Binary operation "\\." between \' ORDER BY \' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_ForgotPassword\\:\\:getCurrentPortalUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$id on Contacts\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Settings_Utils\\:\\:getDefaultMode\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:getActiveFields\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:isModuleActive\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<int\\|string, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$id of function vtws_query_related expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$relatedLabel of function vtws_query_related expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#4 \\$user of function vtws_query_related expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of method Users\\:\\:retrieveCurrentUserInfoFromFile\\(\\) expects int\\|string, string\\|false\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/ForgotPassword.php',
 ];
@@ -11594,172 +12194,22 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/ForgotPassword.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:__construct\\(\\) has parameter \\$rawvalues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:__construct\\(\\) has parameter \\$values with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:get\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:get\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:get\\(\\) has parameter \\$purify with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:getOperation\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:getRaw\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:getRaw\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:getRaw\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:has\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:set\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:set\\(\\) has parameter \\$newvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:setDefault\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:setDefault\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_API_Request\\:\\:\\$defaultmap has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_API_Request\\:\\:\\$rawvaluemap has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_API_Request\\:\\:\\$valuemap has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:addToResult\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Call to function is_string\\(\\) with array\\{code\\: int\\|string, message\\: string\\}\\|null will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/Response.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:addToResult\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot access offset string on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/Response.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:emitHTML\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:getError\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:getResult\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:prepareResponse\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:setError\\(\\) has parameter \\$code with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:setResult\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_API_Response\\:\\:\\$error has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_API_Response\\:\\:\\$result has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/Response.php',
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method CRMEntity\\:\\:insertintonotesrel\\(\\)\\.$#',
@@ -11769,6 +12219,18 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'refersTo\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'serviceid\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
@@ -11786,8 +12248,92 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_SaveRecord\\:\\:process\\(\\) should return CustomerPortal_API_Response but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
+	'message' => '#^Cannot access offset 0 on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$id on Contacts\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$element of function vtws_update expects array\\{id\\: string, \\.\\.\\.\\<string, mixed\\>\\}, non\\-empty\\-array\\<mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementType of function vtws_create expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementType of function vtws_describe expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of function vtws_retrieve expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:getActiveFields\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:isModuleActive\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:isModuleRecordCreatable\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CustomerPortal_Utils\\:\\:isModuleRecordEditable\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of function vtws_recordExists expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of method CustomerPortal_API_Abstract\\:\\:isRecordAccessible\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$crmid of method Contacts\\:\\:save_related_module\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
 ];
@@ -11798,9 +12344,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$entityId of static method VtigerWebserviceObject\\:\\:fromId\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 4,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
 ];
 $ignoreErrors[] = [
@@ -11810,38 +12374,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_SaveRecord\\:\\:\\$mode has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#4 \\$attachmentType of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_SaveRecord\\:\\:\\$recordValues has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_SearchFaqs\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
+	'message' => '#^Parameter \\#1 \\$string of function htmlspecialchars_decode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SearchFaqs.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/SearchFaqs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_SearchRecords\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
+	'message' => '#^Parameter \\#1 \\$fieldname of method QueryGenerator\\:\\:addCondition\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SearchRecords.php',
 ];
@@ -11854,7 +12406,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SearchRecords.php',
 ];
 $ignoreErrors[] = [
@@ -11864,172 +12416,22 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SearchRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$searchResult might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/SearchRecords.php',
+	'message' => '#^Cannot access property \\$id on Contacts\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/UpdateLoginDetails.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:__construct\\(\\) has parameter \\$rawvalues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:__construct\\(\\) has parameter \\$values with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:get\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:get\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:getLanguage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:getOperation\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:getRaw\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:getRaw\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:getRaw\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:has\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:set\\(\\) has parameter \\$newvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:setDefault\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Request\\:\\:setDefault\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_API_Request\\:\\:\\$defaultmap has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_API_Request\\:\\:\\$rawvaluemap has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_API_Request\\:\\:\\$valuemap has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:addToResult\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Call to function is_string\\(\\) with array\\{code\\: int\\|string, message\\: string\\}\\|null will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Response.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:emitHTML\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access offset string on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:getError\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:getResult\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:prepareResponse\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_API_Response\\:\\:setResult\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_API_Response\\:\\:\\$error has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomerPortal_API_Response\\:\\:\\$result has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Settings_Utils\\:\\:getDefaultAssignee\\(\\) should return string\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/SettingsUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type float\\|int\\|list\\|string\\|false\\|null supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
@@ -12038,163 +12440,67 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'message' => '#^Argument of an invalid type list\\|false\\|null supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access an offset on float\\|int\\|list\\|string\\|false\\|null\\.$#',
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with array\\<int\\|string, mixed\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access an offset on list\\|false\\|null\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on 0\\|0\\.0\\|\'\'\\|\'0\'\\|array\\|false\\|null\\.$#',
+	'message' => '#^Cannot access offset \'mandatory\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getActiveFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'type\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset mixed on array\\|false\\|null\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getActiveModules\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getAllRecordIds\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getAllRecordIds\\(\\) has parameter \\$current_user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getEncodedImage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getEncodedImage\\(\\) has parameter \\$imageDetails with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getFieldType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getFieldType\\(\\) has parameter \\$describe with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getImageDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getMandatoryFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getMandatoryFields\\(\\) has parameter \\$describe with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getRelatedModuleLabel\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:getRelatedModuleLabel\\(\\) has parameter \\$parentModule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:isModuleRecordCreatable\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:isModuleRecordEditable\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:isOwnerType\\(\\) has parameter \\$describe with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:isReferenceType\\(\\) has parameter \\$describe with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:isViewable\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:resolveRecordValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:resolveRecordValues\\(\\) has parameter \\$ignoreUnsetFields with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:resolveRecordValues\\(\\) has parameter \\$record with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:resolveRecordValues\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomerPortal_Utils\\:\\:str_replace_last\\(\\) has parameter \\$search with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot access offset string on array\\|false\\|null\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$fieldName of static method CustomerPortal_Utils\\:\\:isViewable\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of function vtws_getName expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
@@ -12206,20 +12512,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getName expects Users, Users\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Strict comparison using \\!\\=\\= between string\\|null and 4 will always evaluate to true\\.$#',
 	'identifier' => 'notIdentical.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$tabId might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
 ];
@@ -12287,6 +12593,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
+	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
 $ignoreErrors[] = [
@@ -12759,6 +13071,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function trim expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
@@ -16473,6 +16791,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$message_num of function imap_fetchbody expects int, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/Emails.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
@@ -21050,6 +21374,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -25460,6 +25790,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Part \\$where \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
@@ -25757,6 +26093,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
+	'path' => __DIR__ . '/modules/Leads/Leads.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
 ];
 $ignoreErrors[] = [
@@ -27974,48 +28316,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/views/Index.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile\\:\\:alert_deregister\\(\\) has parameter \\$handlerClass with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile\\:\\:alert_deregister\\(\\) has parameter \\$handlerPath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile\\:\\:alert_lookup\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile\\:\\:alert_markdeleted\\(\\) has parameter \\$flag with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile\\:\\:alert_markdeleted\\(\\) has parameter \\$handlerClass with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile\\:\\:alert_markdeleted\\(\\) has parameter \\$handlerPath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile\\:\\:config\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -28026,48 +28326,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_Operation\\:\\:\\$opClass has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_Operation\\:\\:\\$opFile has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_Operation\\:\\:\\$opName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_Operation\\:\\:\\$opType has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_Operation\\:\\:\\$parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function stripslashes_recursive\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function stripslashes_recursive\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$haystack of function stripos expects string, mixed given\\.$#',
@@ -28082,111 +28340,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doAlertDetailsWithMessage\\(\\) has parameter \\$alertid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$string of function stripslashes expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$values of class Mobile_API_Request constructor expects array\\<mixed\\>\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'error\' might not exist on array\\{success\\: false, result\\?\\: mixed, error\\?\\: array\\{code\\: int\\|string, message\\: string\\}\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Mobile/api.test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doDeleteRecords\\(\\) has parameter \\$recordids with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doFetchRecordsWithGrouping\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doFetchRecordsWithGrouping\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doFilterDetailsWithCount\\(\\) has parameter \\$filterId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doLogin\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doLoginAndFetchModules\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doPost\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doPost\\(\\) has parameter \\$parameters with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doQuery\\(\\) has parameter \\$page with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doQuery\\(\\) has parameter \\$withGrouping with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doRelatedRecordsWithGrouping\\(\\) has parameter \\$page with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doRelatedRecordsWithGrouping\\(\\) has parameter \\$relatedmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doSave\\(\\) has parameter \\$values with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doSync\\(\\) has parameter \\$lastSyncTime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doSync\\(\\) has parameter \\$mode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_TestController\\:\\:doSync\\(\\) has parameter \\$page with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_API_TestController\\:\\:\\$URL has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Offset \'result\' might not exist on array\\{success\\: true, result\\?\\: mixed, error\\?\\: array\\{code\\: int\\|string, message\\: string\\}\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Mobile/api.test.php',
 ];
 $ignoreErrors[] = [
@@ -28196,57 +28370,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api.test.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_API_TestController\\:\\:\\$listing has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_API_TestController\\:\\:\\$session has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_API_TestController\\:\\:\\$userid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.test.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:hasActiveUser\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Binary operation "\\." between \'Operation not found…\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api.v1.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:process\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$sessionid of static method Mobile_API_Session\\:\\:init\\(\\) expects string\\|false\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api.v1.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:requireLogin\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.v1.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_APIV1_Controller\\:\\:getController\\(\\) should return object\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.v1.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_APIV1_Controller\\:\\:initSession\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.v1.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_APIV1_Controller\\:\\:\\$opControllers has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Mobile/api.v1.php',
 ];
 $ignoreErrors[] = [
@@ -28256,220 +28394,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api.v1.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$del_val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$edit_val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$relatedmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$skipActions with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:__construct\\(\\) has parameter \\$rawvalues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:__construct\\(\\) has parameter \\$values with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:get\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:get\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:getForSql\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:getForSql\\(\\) has parameter \\$skipEmtpy with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:getOperation\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:getRaw\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:getRaw\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:getRaw\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:getSession\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:has\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Request\\:\\:set\\(\\) has parameter \\$newvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_API_Request\\:\\:\\$defaultmap has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_API_Request\\:\\:\\$rawvaluemap has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_API_Request\\:\\:\\$valuemap has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Request.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Response\\:\\:addToResult\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Call to function is_string\\(\\) with array\\{code\\: int\\|string, message\\: string\\}\\|null will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Response\\:\\:addToResult\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot access offset string on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Response\\:\\:emitHTML\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Response\\:\\:getError\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Response\\:\\:getResult\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Response\\:\\:prepareResponse\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Response\\:\\:setResult\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_API_Response\\:\\:\\$error has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_API_Response\\:\\:\\$result has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Session\\:\\:destroy\\(\\) has parameter \\$sessionid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Session.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Session\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Session.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Session\\:\\:get\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Session.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Session\\:\\:init\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Session.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Session\\:\\:init\\(\\) has parameter \\$sessionid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Session.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_API_Session\\:\\:set\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Session.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$name of static method HTTP_Session\\:\\:start\\(\\) expects string, null given\\.$#',
@@ -28490,74 +28424,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/AddRecordComment.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AddRecordComment\\:\\:process\\(\\) should return Mobile_API_Response but returns Mobile_API_Response\\|false\\.$#',
-	'identifier' => 'return.type',
+	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/AddRecordComment.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method message\\(\\) on object\\|true\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/AddRecordComment.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$alertid of method Mobile_WS_AlertDetailsWithMessage\\:\\:getAlertDetails\\(\\) expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/AlertDetailsWithMessage.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$alertid of static method Mobile_WS_AlertModel\\:\\:modelWithId\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/AlertDetailsWithMessage.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method serializeToSend\\(\\) on object\\|true\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/AlertDetailsWithMessage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method setUser\\(\\) on object\\|true\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/AlertDetailsWithMessage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertDetailsWithMessage\\:\\:getAlertDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/AlertDetailsWithMessage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertDetailsWithMessage\\:\\:getAlertDetails\\(\\) has parameter \\$alertid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/AlertDetailsWithMessage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Controller\\:\\:getActiveUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Controller\\:\\:sessionGet\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Controller\\:\\:sessionGet\\(\\) has parameter \\$defvaule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Controller\\:\\:sessionSet\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_Controller\\:\\:\\$activeUser has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$userid of method Users\\:\\:retrieveCurrentUserInfoFromFile\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
 ];
@@ -28574,115 +28466,55 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/DeleteRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/DeleteRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/DeleteRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
+	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'default\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Offset \'default\' might not exist on array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\: non\\-empty\\-array\\<\'groups\'\\|\'users\'\\|int\\<0, max\\>, array\\<int\\|string, string\\>\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'groups\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Parameter \\#1 \\$elementType of function vtws_describe expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'headerfield\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'picklistValues\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'summaryfield\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'type\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'users\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$newFields might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:serializeToSend\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchAllAlerts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchAllAlerts\\:\\:getAlertDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchAllAlerts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchModuleFilters\\:\\:getModuleFilters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$moduleName of static method CustomView_Record_Model\\:\\:getAllByGroup\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleFilters.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchModuleFilters\\:\\:getModuleFilters\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleFilters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchModuleFilters\\:\\:prepareFilterDetailUsingResultRow\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleFilters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchModuleFilters\\:\\:prepareFilterDetailUsingResultRow\\(\\) has parameter \\$resultrow with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleFilters.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$current_user might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleFilters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleFilters.php',
@@ -28700,86 +28532,98 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchModuleOwners\\:\\:getGroups\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchModuleOwners\\:\\:getUsers\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecord\\:\\:detectModuleName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$userObject of static method Users_Record_Model\\:\\:getInstanceFromUserObject\\(\\) expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$moduleName of method Mobile_WS_FetchModuleOwners\\:\\:getGroups\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$moduleName of method Mobile_WS_FetchModuleOwners\\:\\:getUsers\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$user of method Mobile_WS_LoginAndFetchModules\\:\\:getListing\\(\\) expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModules.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecord\\:\\:fetchRecordLabelForId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$id of function vtws_retrieve expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecord\\:\\:fetchRecordLabelForId\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$id of method Mobile_WS_FetchRecord\\:\\:fetchRecordLabelForId\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecord\\:\\:getRelatedRecordCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$module of static method Mobile_WS_Utils\\:\\:detectFieldnamesToResolve\\(\\) expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecord\\:\\:processRetrieve\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$record of method Mobile_WS_FetchRecord\\:\\:resolveRecordValues\\(\\) expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecord\\:\\:resolveRecordValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$recordid of method Mobile_WS_FetchRecord\\:\\:detectModuleName\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecord\\:\\:resolveRecordValues\\(\\) has parameter \\$ignoreUnsetFields with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecord\\:\\:resolveRecordValues\\(\\) has parameter \\$record with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#2 \\$id of function vtws_getWebserviceEntityId expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecord\\:\\:resolveRecordValues\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#2 \\$method of function method_exists expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_FetchRecord\\:\\:\\$module has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getName expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_FetchRecord\\:\\:\\$resolvedValueCache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_retrieve expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
@@ -28790,74 +28634,92 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecordWithGrouping\\:\\:cacheDescribeInfo\\(\\) has parameter \\$describeInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot access offset \'id\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecordWithGrouping\\:\\:cachedDescribeFieldInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access offset \'labelFields\' on array\\{label\\: string, name\\: string, createable\\: bool, updateable\\: bool, deleteable\\: bool, retrieveable\\: bool, fields\\: array\\<int, array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\}\\>, idPrefix\\: string, \\.\\.\\.\\}\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecordWithGrouping\\:\\:cachedDescribeInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access offset \'record\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecordWithGrouping\\:\\:processRetrieve\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access property \\$column_fields on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecordWithGrouping\\:\\:transformRecordWithGrouping\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'default\' might not exist on array\\{name\\: string, value\\: mixed, label\\: string, uitype\\: int\\|string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, \\.\\.\\.\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecordWithGrouping\\:\\:transformRecordWithGrouping\\(\\) has parameter \\$resultRecord with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Offset \'type\' might not exist on array\\{name\\: string, value\\: mixed, label\\: string, uitype\\: int\\|string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, \\.\\.\\.\\}\\|array\\{name\\: string, value\\: mixed, label\\: string, uitype\\: int\\|string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_FetchRecordWithGrouping\\:\\:\\$_cachedDescribeFieldInfo has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Offset \'type\' on array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\} in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.offset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_FetchRecordWithGrouping\\:\\:\\$_cachedDescribeInfo has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$elementType of function vtws_describe expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Result of && is always false\\.$#',
-	'identifier' => 'booleanAnd.alwaysFalse',
+	'message' => '#^Parameter \\#1 \\$module of static method Mobile_WS_Utils\\:\\:fixDescribeFieldInfo\\(\\) expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$groups$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#1 \\$recordid of method Mobile_WS_FetchRecord\\:\\:detectModuleName\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$resultRecord of method Mobile_WS_FetchRecordWithGrouping\\:\\:transformRecordWithGrouping\\(\\) expects array\\<string, mixed\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$groups in empty\\(\\) is never defined\\.$#',
-	'identifier' => 'empty.variable',
+	'message' => '#^Parameter \\#2 \\$module of method Mobile_WS_FetchRecordWithGrouping\\:\\:transformRecordWithGrouping\\(\\) expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$groups in isset\\(\\) is never defined\\.$#',
-	'identifier' => 'isset.variable',
+	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
@@ -28868,56 +28730,74 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getUser\\(\\) on bool\\|object\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method query\\(\\) on bool\\|object\\.$#',
+	'message' => '#^Cannot call method setUser\\(\\) on Mobile_WS_AlertModel\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method queryParameters\\(\\) on bool\\|object\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Parameter \\#1 \\$alertid of static method Mobile_WS_AlertModel\\:\\:modelWithId\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method setUser\\(\\) on bool\\|object\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecordsWithGrouping\\:\\:fetchAlertRecords\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$module of method Mobile_WS_FetchRecordsWithGrouping\\:\\:fetchAlertRecords\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecordsWithGrouping\\:\\:fetchRecordsWithId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$module of method Mobile_WS_FetchRecordsWithGrouping\\:\\:fetchRecordsWithId\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecordsWithGrouping\\:\\:fetchRecordsWithId\\(\\) has parameter \\$idlist with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$moduleName of static method Mobile_WS_Utils\\:\\:getEntityModuleWSId\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FetchRecordsWithGrouping\\:\\:fetchRecordsWithId\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, mixed\\>\\>\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$resolvedRecords might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#2 \\$alert of method Mobile_WS_FetchRecordsWithGrouping\\:\\:fetchAlertRecords\\(\\) expects Mobile_WS_AlertModel, Mobile_WS_AlertModel\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$idlist of method Mobile_WS_FetchRecordsWithGrouping\\:\\:fetchRecordsWithId\\(\\) expects list\\<string\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, mixed\\>\\>\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Strict comparison using \\!\\=\\= between array\\<mixed\\>\\|null and false will always evaluate to true\\.$#',
+	'identifier' => 'notIdentical.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];
@@ -28934,8 +28814,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Offset \'label\' might not exist on array\\{\\}\\|array\\{label\\: non\\-falsy\\-string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementType of function vtws_describe expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
 ];
@@ -28952,181 +28844,145 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FilterDetailsWithCount\\:\\:getModuleFilterDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#3 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FilterDetailsWithCount.php',
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FilterDetailsWithCount\\:\\:getModuleFilterDetails\\(\\) has parameter \\$filterid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FilterDetailsWithCount.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_History\\:\\:fetchResolvedValueForId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$id of method Mobile_WS_FetchRecord\\:\\:fetchRecordLabelForId\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/History.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_History\\:\\:fetchResolvedValueForId\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$id of method Mobile_WS_History\\:\\:fetchResolvedValueForId\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/History.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_History\\:\\:resolveReferences\\(\\) has parameter \\$items with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$items of method Mobile_WS_History\\:\\:resolveReferences\\(\\) expects array\\<int\\|string, array\\<string, mixed\\>\\>, list\\<mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/History.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_History\\:\\:resolveReferences\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/History.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Paging_Model\\:\\:currentCount\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_history expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
+	'path' => __DIR__ . '/modules/Mobile/api/ws/History.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Paging_Model\\:\\:limit\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method query\\(\\) on bool\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method queryParameters\\(\\) on bool\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class Zend_Json referenced with incorrect case\\: Zend_JSON\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_ListModuleRecords\\:\\:fetchRecordLabelsForModule\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_ListModuleRecords\\:\\:fetchRecordLabelsForModule\\(\\) has parameter \\$morefields with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_ListModuleRecords\\:\\:fetchRecordLabelsForModule\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_ListModuleRecords\\:\\:getSearchFilterModel\\(\\) has parameter \\$search with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_ListModuleRecords\\:\\:queryToSelectFilteredRecords\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_ListModuleRecords\\:\\:queryToSelectFilteredRecords\\(\\) has parameter \\$fieldnames with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$pagingModel of method Mobile_WS_ListModuleRecords\\:\\:queryToSelectFilteredRecords\\(\\) expects Vtiger_Paging_Model, bool\\|Vtiger_Paging_Model given\\.$#',
+	'message' => '#^Parameter \\#1 \\$array of function array_pop expects array, list\\<array\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between Vtiger_Paging_Model and false will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
+	'message' => '#^Parameter \\#1 \\$module of class CustomView constructor expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$records might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
+	'message' => '#^Parameter \\#1 \\$module of method CustomView\\:\\:getViewId\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:doLogin\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$start of static method Mobile_WS_PagingModel\\:\\:modelWithPageStart\\(\\) expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, mixed\\>\\>\\|SqlResultIterator\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$criterias of static method Mobile_WS_SearchFilterModel\\:\\:modelWithCriterias\\(\\) expects array\\<string, mixed\\>\\|false, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, mixed\\>\\>\\|SqlResultIterator\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|false\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$user_name of method Users\\:\\:retrieve_user_id\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$user_password of method Users\\:\\:doLogin\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieve_user_id\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$userid of method Users\\:\\:retrieveCurrentUserInfoFromFile\\(\\) expects int\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_LoginAndFetchModules\\:\\:getListing\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access offset \'modules\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/LoginAndFetchModules.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_LoginAndFetchModules\\:\\:getListing\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/LoginAndFetchModules.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Return type \\(void\\) of method Mobile_WS_LoginAndFetchModules\\:\\:postProcess\\(\\) should be compatible with return type \\(Mobile_API_Response\\) of method Mobile_WS_Login\\:\\:postProcess\\(\\)$#',
-	'identifier' => 'method.childReturnType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/LoginAndFetchModules.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Query\\:\\:processQueryResultRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Query\\:\\:processQueryResultRecord\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$array of function array_pop expects array, list\\<array\\<string, mixed\\>\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$query of function vtws_query expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function rtrim expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
@@ -29138,20 +28994,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_QueryWithGrouping\\:\\:processQueryResultRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/QueryWithGrouping.php',
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_QueryWithGrouping\\:\\:processQueryResultRecord\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/QueryWithGrouping.php',
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_QueryWithGrouping\\:\\:\\$queryModule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/QueryWithGrouping.php',
 ];
@@ -29162,7 +29024,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{CRMEntity, mixed\\} given\\.$#',
+	'message' => '#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{CRMEntity, non\\-falsy\\-string\\} given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
@@ -29174,7 +29042,37 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$sourceModule of static method Mobile_WS_Utils\\:\\:getRelatedFunctionHandler\\(\\) expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function substr expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$wsrecordid of static method Mobile_WS_Utils\\:\\:detectModulenameFromRecordId\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
@@ -29186,37 +29084,109 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_SaveRecord\\:\\:processRetrieve\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#2 \\$targetModule of static method Mobile_WS_Utils\\:\\:getRelatedFunctionHandler\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
+	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_SaveRecord\\:\\:\\$recordValues has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
+	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Parameter \\#1 \\$element of function vtws_update expects array\\{id\\: string, \\.\\.\\.\\<string, mixed\\>\\}, non\\-empty\\-array\\<mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_SyncModuleRecords\\:\\:isModePrivate\\(\\) has parameter \\$defmode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$elementType of function vtws_create expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of function vtws_retrieve expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of function vtws_recordExists expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_retrieve expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_update expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$array of function array_pop expects array, array\\<mixed\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$datetime of function strtotime expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementType of function vtws_describe expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of method Mobile_WS_FetchRecordWithGrouping\\:\\:cachedEntityFieldnames\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method Mobile_WS_Utils\\:\\:querySecurityFromSuffix\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string1 of function strcasecmp expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
@@ -29228,9 +29198,45 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, mixed\\>\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$current_user of static method Mobile_WS_Utils\\:\\:querySecurityFromSuffix\\(\\) expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of method Mobile_WS_FetchRecordWithGrouping\\:\\:transformRecordWithGrouping\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
 ];
 $ignoreErrors[] = [
@@ -29240,58 +29246,94 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_SyncModuleRecords\\:\\:\\$SYNC_MODE_PRIVATE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_SyncModuleRecords\\:\\:\\$SYNC_MODE_PUBLIC has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_TaxByType\\:\\:getCharges\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Method Mobile_WS_TaxByType\\:\\:getCharges\\(\\) should return array\\<mixed\\>\\|false but returns mixed\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/TaxByType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_TaxByType\\:\\:getTableName\\(\\) has parameter \\$taxType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$recordId of method Mobile_WS_TaxByType\\:\\:getCharges\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/TaxByType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_TaxByType\\:\\:getTableName\\(\\) should return string\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
+	'message' => '#^Parameter \\#1 \\$taxType of method Mobile_WS_TaxByType\\:\\:getTaxDetails\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/TaxByType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_TaxByType\\:\\:getTaxDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access property \\$callduration on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/TaxByType.php',
+	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_TaxByType\\:\\:getTaxDetails\\(\\) has parameter \\$taxType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot access property \\$date_format on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/TaxByType.php',
+	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/TaxByType.php',
+	'message' => '#^Cannot access property \\$email1 on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$recordDetails might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Cannot access property \\$first_name on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/TaxByType.php',
+	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$hour_format on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$is_admin on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$last_name on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$othereventduration on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$time_zone on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$user_name on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method CRMEntity\\:\\:create_list_query\\(\\)\\.$#',
@@ -29300,746 +29342,164 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:array_replace\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Method Mobile_WS_Utils\\:\\:salutationValues\\(\\) should return list\\<array\\{value\\: string, label\\: string\\}\\> but returns list\\<array\\{value\\: string\\|null, label\\: string\\|null\\}\\>\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:array_replace\\(\\) has parameter \\$array with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Offset \'picklistValues\' might not exist on array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:array_replace\\(\\) has parameter \\$replace with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Offset \'uitype\' might not exist on array\\{name\\: \'salutationtype\', label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:array_replace\\(\\) has parameter \\$search with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Offset \'uitype\' might not exist on array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:detectFieldnamesToResolve\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\|string\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:detectModulenameFromRecordId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:detectModulenameFromRecordId\\(\\) has parameter \\$wsrecordid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:documentFoldersInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:fixDescribeFieldInfo\\(\\) has parameter \\$describeInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:fixUIType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:fixUIType\\(\\) has parameter \\$uitype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:gatherModuleFieldGroupInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:getEntityModuleWSId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:getEntityModuleWSIds\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:getEntityModuleWSIds\\(\\) has parameter \\$ignoreNonModule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:getModuleColumnTableByFieldNames\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:getModuleColumnTableByFieldNames\\(\\) has parameter \\$fieldnames with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:getModuleListQuery\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:getRelatedFunctionHandler\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:getRelatedFunctionHandler\\(\\) has parameter \\$targetModule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:getVersion\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:getVtigerVersion\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:querySecurityFromSuffix\\(\\) has parameter \\$current_user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:salutationValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_Utils\\:\\:\\$detectFieldnamesToResolveCache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_Utils\\:\\:\\$gatherModuleFieldGroupInfoCache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_Utils\\:\\:\\$moduleWSIdCache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_groups might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#3 \\$uitype of static method Mobile_WS_Utils\\:\\:fixUIType\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter &\\$describeInfo by\\-ref type of method Mobile_WS_Utils\\:\\:fixDescribeFieldInfo\\(\\) expects array\\{label\\: string, name\\: string, createable\\: bool, updateable\\: bool, deleteable\\: bool, retrieveable\\: bool, fields\\: array\\<int, array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\}\\>, idPrefix\\: string, \\.\\.\\.\\}, array\\{label\\: string, name\\: string, createable\\: bool, updateable\\: bool, deleteable\\: bool, retrieveable\\: bool, fields\\: non\\-empty\\-array\\<int, array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\<string, string\\>\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\}\\>, idPrefix\\: string, \\.\\.\\.\\} given\\.$#',
+	'identifier' => 'parameterByRef.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$defaultOrgSharingPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$alertid\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel\\:\\:countQuery\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel\\:\\:executeCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel\\:\\:getUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel\\:\\:modelWithId\\(\\) has parameter \\$alertid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel\\:\\:query\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel\\:\\:queryParameters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel\\:\\:serializeToSend\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel\\:\\:setUser\\(\\) has parameter \\$userInstance with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_AlertModel\\:\\:\\$alertid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_AlertModel\\:\\:\\$description has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_AlertModel\\:\\:\\$moduleName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_AlertModel\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_AlertModel\\:\\:\\$recordsLinked has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_AlertModel\\:\\:\\$refreshRate has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_AlertModel\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Alert.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FilterModel\\:\\:getUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$viewid of method CustomView\\:\\:getModifiedCvListQuery\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Filter.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FilterModel\\:\\:modelWithId\\(\\) has parameter \\$filterid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Filter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FilterModel\\:\\:query\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Filter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_FilterModel\\:\\:setUser\\(\\) has parameter \\$userInstance with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Filter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_FilterModel\\:\\:\\$customView has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Filter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_FilterModel\\:\\:\\$filterid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Filter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_FilterModel\\:\\:\\$moduleName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Filter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_FilterModel\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Filter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_PagingModel\\:\\:current\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Binary operation "\\*" between int\\<1, max\\>\\|non\\-falsy\\-string and int results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_PagingModel\\:\\:hasNext\\(\\) has parameter \\$countOnPage with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Binary operation "\\*" between int\\|string and int results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_PagingModel\\:\\:initStart\\(\\) has parameter \\$page with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Binary operation "\\+" between int\\|string and 1 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_PagingModel\\:\\:limit\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Binary operation "\\-" between int\\<1, max\\>\\|string and 1 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_PagingModel\\:\\:modelWithPageStart\\(\\) has parameter \\$start with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_PagingModel\\:\\:setLimit\\(\\) has parameter \\$limit with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_PagingModel\\:\\:start\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_PagingModel\\:\\:\\$_limit has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_PagingModel\\:\\:\\$_page has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_PagingModel\\:\\:\\$_start has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method currentCount\\(\\) on Vtiger_Paging_Model\\|true\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/SearchFilter.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method limit\\(\\) on Vtiger_Paging_Model\\|true\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Parameter \\#5 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/SearchFilter.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_SearchFilterModel\\:\\:execute\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/SearchFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_SearchFilterModel\\:\\:execute\\(\\) has parameter \\$fieldnames with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/SearchFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_SearchFilterModel\\:\\:modelWithCriterias\\(\\) has parameter \\$criterias with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/SearchFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_SearchFilterModel\\:\\:setCriterias\\(\\) has parameter \\$criterias with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/SearchFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_SearchFilterModel\\:\\:\\$criterias has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/SearchFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel_EventsOfMineToday\\:\\:queryParameters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/alerts/EventsOfMineToday.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel_NewTicketOfMine\\:\\:executeCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/alerts/NewTicketOfMine.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel_PendingTicketsOfMine\\:\\:queryParameters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/alerts/PendingTicketsOfMine.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel_PotentialsDueIn5Days\\:\\:query\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/alerts/PotentialsDueIn5Days.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel_PotentialsDueIn5Days\\:\\:queryParameters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/alerts/PotentialsDueIn5Days.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel_ProjectTasksOfMine\\:\\:queryParameters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/alerts/ProjectTasksOfMine.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_AlertModel_Projects\\:\\:queryParameters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/alerts/Projects.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:initActiveUser\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Cannot call method getError\\(\\) on Mobile_API_Response\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:process\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Cannot call method getResult\\(\\) on Mobile_API_Response\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_alertDetailsWithMessage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot call method hasError\\(\\) on Mobile_API_Response\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_alertDetailsWithMessage\\(\\) has parameter \\$alertid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Offset \'code\' might not exist on array\\{code\\: int\\|string, message\\: string\\}\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_alertDetailsWithMessage\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Offset \'message\' might not exist on array\\{code\\: int\\|string, message\\: string\\}\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_fetchAllAlerts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_fetchAllAlerts\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_fetchModuleFilters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_fetchModuleFilters\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_fetchRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_fetchRecord\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_fetchRecordWithGrouping\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_fetchRecordWithGrouping\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_filterDetailsWithCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_filterDetailsWithCount\\(\\) has parameter \\$filterid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_filterDetailsWithCount\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_listModuleRecords\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_listModuleRecords\\(\\) has parameter \\$elements with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_listModuleRecords\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_query\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_query\\(\\) has parameter \\$page with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_query\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_queryWithGrouping\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_queryWithGrouping\\(\\) has parameter \\$page with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_queryWithGrouping\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_saveRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_saveRecord\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_saveRecord\\(\\) has parameter \\$values with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_syncModuleRecords\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_syncModuleRecords\\(\\) has parameter \\$page with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_syncModuleRecords\\(\\) has parameter \\$syncToken with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function mobile_ws_syncModuleRecords\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_API\\:\\:getController\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_API\\:\\:initController\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_API\\:\\:process\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_API\\:\\:process\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_WS_API\\:\\:\\$controller has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$errCode of class WebServiceException constructor expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between array\\|string and \'/\'\\|\'\\\\\\\\\' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function mobile_templatepath\\(\\) has parameter \\$template with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_HTML_Viewer\\:\\:assign\\(\\) has parameter \\$key with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Mobile_HTML_Viewer\\:\\:assign\\(\\) should return Smarty_Internal_Data but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_HTML_Viewer\\:\\:process\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_HTML_Viewer\\:\\:process\\(\\) has parameter \\$view with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_HTML_Viewer\\:\\:viewController\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
 ];
@@ -30050,32 +29510,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_HTML_Viewer\\:\\:\\$_smarty has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_HTML_Viewer\\:\\:\\$parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:doLogin\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieve_user_id\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Binary operation "\\*" between non\\-falsy\\-string and 60 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ical.php',
 ];
@@ -30098,13 +29534,37 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/ical.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always false\\.$#',
-	'identifier' => 'booleanNot.alwaysFalse',
+	'message' => '#^Parameter \\#1 \\$date of method Mobile_ICAL\\:\\:formatDateTime\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Mobile/ical.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Mobile/ical.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of method Users\\:\\:retrieveCurrentUserInfoFromFile\\(\\) expects int\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ical.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$username of static method Mobile_ICAL\\:\\:process\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ical.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of method Mobile_ICAL\\:\\:formatDateTimestamp\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ical.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of method Mobile_ICAL\\:\\:formatValue\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ical.php',
@@ -30116,26 +29576,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/ical.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_ICAL\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Parameter \\#2 \\$time of method Mobile_ICAL\\:\\:formatDateTime\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Mobile/ical.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_ICAL\\:\\:\\$userfocus has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function stripslashes_recursive\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$module of method Mobile_HTML_Viewer\\:\\:process\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/index.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function stripslashes_recursive\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$string of function stripslashes expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/index.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Mobile/index.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$view of method Mobile_HTML_Viewer\\:\\:process\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/index.php',
 ];
@@ -30146,46 +29612,82 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/index.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_Error\\:\\:setError\\(\\) has parameter \\$e with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/Error.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_UI_Error\\:\\:\\$error has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/Error.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_FetchRecordWithGrouping\\:\\:cachedModuleLookupWithRecordId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
+	'message' => '#^Cannot access offset \'id\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Mobile/ui/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, int\\|string given\\.$#',
+	'message' => '#^Cannot access offset \'record\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Mobile/ui/FetchRecordWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$newId of method Mobile_UI_ModuleRecordModel\\:\\:setId\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ListModuleRecords\\:\\:cachedModule\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$recordData of static method Mobile_UI_ModuleRecordModel\\:\\:buildModelFromResponse\\(\\) expects array\\<string, mixed\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ui/FetchRecordWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of method Mobile_UI_FetchRecordWithGrouping\\:\\:cachedModuleLookupWithRecordId\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ui/FetchRecordWithGrouping.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'module\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/ListModuleRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ListModuleRecords\\:\\:cachedSearchFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access offset \'records\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/ListModuleRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ListModuleRecords\\:\\:getSearchFilterModel\\(\\) has parameter \\$search with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$limit of method Mobile_WS_PagingModel\\:\\:setLimit\\(\\) expects int, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/ListModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$moduleName of method Mobile_UI_ListModuleRecords\\:\\:cachedModule\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ui/ListModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$records of static method Mobile_UI_ModuleRecordModel\\:\\:buildModelsFromResponse\\(\\) expects iterable\\<array\\<string, mixed\\>\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ui/ListModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$start of static method Mobile_WS_PagingModel\\:\\:modelWithPageStart\\(\\) expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ui/ListModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'modules\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ui/LoginAndFetchModules.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$modules of static method Mobile_UI_ModuleModel\\:\\:buildModelsFromResponse\\(\\) expects iterable\\<array\\{id\\: string, name\\: string, label\\: string, \\.\\.\\.\\}\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ui/LoginAndFetchModules.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Static method HTTP_Session2\\:\\:destroy\\(\\) invoked with 1 parameter, 0 required\\.$#',
@@ -30194,22 +29696,34 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/ui/Logout.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_SearchConfig\\:\\:cachedModule\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access offset \'record\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/SearchConfig.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_SearchConfig\\:\\:cachedSearchFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot call method id\\(\\) on Mobile_UI_ModuleModel\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/SearchConfig.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_Viewer\\:\\:assign\\(\\) has parameter \\$key with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Cannot call method name\\(\\) on Mobile_UI_ModuleModel\\|false\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Mobile/ui/SearchConfig.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$moduleName of method Mobile_UI_SearchConfig\\:\\:cachedModule\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/Viewer.php',
+	'path' => __DIR__ . '/modules/Mobile/ui/SearchConfig.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordData of static method Mobile_UI_ModuleRecordModel\\:\\:buildModelFromResponse\\(\\) expects array\\<string, mixed\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ui/SearchConfig.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Mobile_UI_Viewer\\:\\:assign\\(\\) should return Smarty_Internal_Data but return statement is missing\\.$#',
@@ -30218,176 +29732,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/ui/Viewer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_UI_Viewer\\:\\:\\$parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/Viewer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_BlockModel\\:\\:buildModelsFromResponse\\(\\) has parameter \\$blocks with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_BlockModel\\:\\:fields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_BlockModel\\:\\:initData\\(\\) has parameter \\$blockData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_BlockModel\\:\\:label\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_UI_BlockModel\\:\\:\\$_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_UI_BlockModel\\:\\:\\$_label has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_FieldModel\\:\\:buildModelsFromResponse\\(\\) has parameter \\$fields with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Offset \'uitype\' might not exist on array\\{name\\: string, value\\: mixed, label\\: string, uitype\\?\\: int\\|string, type\\?\\: array\\<string, mixed\\>, \\.\\.\\.\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/models/Field.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_FieldModel\\:\\:initData\\(\\) has parameter \\$fieldData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_FieldModel\\:\\:label\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_FieldModel\\:\\:name\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_FieldModel\\:\\:value\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_FieldModel\\:\\:valueLabel\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_UI_FieldModel\\:\\:\\$data has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ModuleModel\\:\\:buildModelsFromResponse\\(\\) has parameter \\$modules with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ModuleModel\\:\\:id\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ModuleModel\\:\\:initData\\(\\) has parameter \\$moduleData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ModuleModel\\:\\:label\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ModuleModel\\:\\:name\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_UI_ModuleModel\\:\\:\\$data has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ModuleRecordModel\\:\\:blocks\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/ModuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ModuleRecordModel\\:\\:buildModelFromResponse\\(\\) has parameter \\$recordData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/ModuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ModuleRecordModel\\:\\:buildModelsFromResponse\\(\\) has parameter \\$records with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/ModuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ModuleRecordModel\\:\\:id\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/ModuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ModuleRecordModel\\:\\:initData\\(\\) has parameter \\$recordData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/ModuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ModuleRecordModel\\:\\:label\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/ModuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_ModuleRecordModel\\:\\:setId\\(\\) has parameter \\$newId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/ModuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_UI_ModuleRecordModel\\:\\:\\$_blocks has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/ModuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Mobile_UI_ModuleRecordModel\\:\\:\\$_id has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$blocks of static method Mobile_UI_BlockModel\\:\\:buildModelsFromResponse\\(\\) expects iterable\\<array\\{label\\: string, fields\\?\\: iterable\\<array\\{name\\: string, value\\: mixed, label\\: string, uitype\\?\\: int\\|string, type\\?\\: array\\<string, mixed\\>, \\.\\.\\.\\}\\>, \\.\\.\\.\\}\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/models/ModuleRecord.php',
 ];
@@ -30398,21 +29750,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/ui/models/ModuleRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Mobile_UI_ModuleRecordModel\\:\\:\\$data has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/ModuleRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
+	'message' => '#^Cannot access offset \'search\' on array\\<string, mixed\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
 ];
 $ignoreErrors[] = [
@@ -30428,27 +29768,33 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_SearchFilterModel\\:\\:execute\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_SearchFilterModel\\:\\:execute\\(\\) has parameter \\$fieldnames with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_UI_SearchFilterModel\\:\\:modelWithCriterias\\(\\) has parameter \\$criterias with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
+	'message' => '#^Parameter \\#1 \\$fieldData of method Mobile_UI_FieldModel\\:\\:initData\\(\\) expects array\\{name\\: string, value\\: mixed, label\\: string, uitype\\?\\: int\\|string, type\\?\\: array\\<string, mixed\\>, \\.\\.\\.\\}, array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\} given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Part \\$searchString \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
 ];
 $ignoreErrors[] = [
@@ -33747,6 +33093,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 6,
+	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$transferEntityIds of method CRMEntity\\:\\:transferRelatedRecords\\(\\) expects list\\<int\\|string\\>, array given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -35463,6 +34815,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 11,
+	'path' => __DIR__ . '/modules/Products/Products.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$file_details of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects array\\{name\\: string, type\\: string, tmp_name\\: string, error\\: int, size\\: int, original_name\\?\\: string\\|null\\}, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -36993,6 +36351,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Project/Project.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$src_image of function imagecopyresized expects GdImage, GdImage\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -37653,6 +37017,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$transferEntityIds of method CRMEntity\\:\\:transferRelatedRecords\\(\\) expects list\\<int\\|string\\>, array given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -38055,6 +37425,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Part \\$where \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
@@ -38376,6 +37752,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
 ];
 $ignoreErrors[] = [
@@ -41445,6 +40827,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Rss/views/List.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Property Settings_Webforms_Field_Model\\:\\:\\$module \\(Settings_Webforms_Module_Model\\) does not accept string\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Rss/views/List.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
@@ -43311,6 +42699,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$tableColumns \\(string\\) of method SalesOrder\\:\\:getQueryForDuplicates\\(\\) should be compatible with parameter \\$tableColumns \\(list\\<string\\>\\) of method CRMEntity\\:\\:getQueryForDuplicates\\(\\)$#',
 	'identifier' => 'method.childParameterType',
 	'count' => 1,
@@ -44046,6 +43440,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$mode of function getBaseConversionRateForProduct expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 6,
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
@@ -52521,475 +51921,91 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Vtiger/views/UI5Embed.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webform_CheckCaptcha\\:\\:sendResponse\\(\\) has parameter \\$callId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'callId\' does not exist on string\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'recaptcha_challenge_field\' does not exist on string\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'recaptcha_response_field\' does not exist on string\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$request of method Webform_CheckCaptcha\\:\\:checkCaptchaNow\\(\\) expects string, array\\<mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$remoteip of function recaptcha_check_answer expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\|Settings_Webforms_Record_Model\\:\\:checkDuplicate\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#3 \\$challenge of function recaptcha_check_answer expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#4 \\$response of function recaptcha_check_answer expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method checkDuplicate\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckDuplicate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\|Settings_Webforms_Record_Model\\:\\:checkDuplicate\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Cannot call method set\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckDuplicate.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method delete\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Delete.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getModule\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Delete.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method checkDuplicate\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Save.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\|Settings_Webforms_Record_Model\\:\\:getDetailViewUrl\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Cannot call method getDetailViewUrl\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Save.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\|Settings_Webforms_Record_Model\\:\\:getModule\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Cannot call method getModule\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Save.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\|Settings_Webforms_Record_Model\\:\\:save\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Cannot call method save\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Save.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Block_Model\\:\\:getAllForModule\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Block_Model\\:\\:getFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Block_Model\\:\\:\\$blocklabel has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Block_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldsList might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_EditRecordStructure_Model\\:\\:getStructure\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/EditRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Field_Model\\:\\:get\\(\\) should return object but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Field_Model\\:\\:getDisplayValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Field_Model\\:\\:getDisplayValue\\(\\) has parameter \\$recordInstance with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Field_Model\\:\\:getDisplayValue\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Field_Model\\:\\:getEditablePicklistValues\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Field_Model\\:\\:getFieldInfo\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Field_Model\\:\\:getInstanceByRow\\(\\) has parameter \\$rowData with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Field_Model\\:\\:getPermissions\\(\\) has parameter \\$accessmode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Field_Model\\:\\:getPicklistValues\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$fieldName of static method Settings_Webforms_Record_Model\\:\\:isCustomField\\(\\) expects string, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Field_Model\\:\\:\\$fieldvalue has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Field_Model\\:\\:\\$module has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Vtiger_Module_Model\\:\\:\\$baseIndex\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Vtiger_Module_Model\\:\\:\\$baseTable\\.$#',
-	'identifier' => 'property.notFound',
+	'message' => '#^Cannot call method set\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Vtiger_Module_Model\\:\\:\\$listFields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Module_Model\\:\\:allowedAllFilesSize\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Module_Model\\:\\:getBlocks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Module_Model\\:\\:getFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Module_Model\\:\\:getModuleBasicLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Module_Model\\:\\:getSupportedModulesList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Module_Model\\:\\:\\$allowedAllFilesSize has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Module_Model\\:\\:\\$baseIndex has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Module_Model\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Module_Model\\:\\:\\$blocks has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Module_Model\\:\\:\\$fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Module_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Module_Model\\:\\:\\$nameFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_ModuleField_Model\\:\\:getFieldInfo\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/ModuleField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_ModuleField_Model\\:\\:getPicklistColors\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/ModuleField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_ModuleField_Model\\:\\:getPicklistValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/ModuleField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_ModuleField_Model\\:\\:isMandatory\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/ModuleField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_ModuleField_Model\\:\\:isMandatory\\(\\) has parameter \\$forceCheck with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/ModuleField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\<int\\|string, int\\|string\\|null\\>\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setData\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'defaultvalue\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'defaultvalue\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'fieldlabel\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'fieldname\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'hidden\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'hidden\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'referenceModule\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'required\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'sequence\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$targetModule \\(false\\) of method Settings_Webforms_Record_Model\\:\\:getAllFieldsList\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getAllFieldsList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getCleanInstance\\(\\) should return Settings_Vtiger_Module_Model but returns Settings_Webforms_Record_Model\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getDetailViewLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getDisplayValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getDisplayValue\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getFileFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getFileFields\\(\\) should return array but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getId\\(\\) should return int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getInstanceById\\(\\) should return Settings_Webforms_Record_Model but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getInstanceById\\(\\) should return Settings_Webforms_Record_Model but returns object\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getName\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getRecordLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Record_Model\\:\\:getSelectedFieldsList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
+	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Save.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$fieldName of static method Settings_Webforms_Record_Model\\:\\:isCustomField\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
+	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$moduleModel of method Settings_Webforms_Record_Model\\:\\:setModule\\(\\) expects Settings_Webforms_Module_Model, Settings_Vtiger_Module_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
@@ -53019,50 +52035,38 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Record_Model\\:\\:\\$module has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Webforms_Record_Model\\:\\:\\$selectedFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$roundrobinUsersList might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$targetModuleAllFieldsList might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\.\\=" between mixed and \'/\' results in an error\\.$#',
-	'identifier' => 'assignOp.invalid',
+	'message' => '#^Cannot call method get\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\.\\=" between mixed and \'modules/Webforms…\' results in an error\\.$#',
-	'identifier' => 'assignOp.invalid',
+	'message' => '#^Cannot call method getDetailViewLinks\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\<\\-1, max\\> on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Cannot call method getFileFields\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Detail_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Cannot call method getModule\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getSelectedFieldsList\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method set\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
 ];
@@ -53073,86 +52077,68 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\|Settings_Webforms_Record_Model\\:\\:getAllFieldsList\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
+	'message' => '#^Cannot call method get\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
+	'message' => '#^Cannot call method getAllFieldsList\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Edit_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
+	'message' => '#^Cannot call method getFileFields\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_Edit_View\\:\\:process\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
+	'message' => '#^Cannot call method getSelectedFieldsList\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function reset is passed by reference, so it expects variables only\\.$#',
-	'identifier' => 'argument.byRef',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\|Settings_Webforms_Record_Model\\:\\:getAllFieldsList\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Cannot call method get\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/GetSourceModuleFields.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_List_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot call method getAllFieldsList\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/List.php',
+	'path' => __DIR__ . '/modules/Settings/Webforms/views/GetSourceModuleFields.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Webforms_List_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Cannot call method getFileFields\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/List.php',
+	'path' => __DIR__ . '/modules/Settings/Webforms/views/GetSourceModuleFields.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \'modules/Settings…\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
+	'message' => '#^Cannot call method getSelectedFieldsList\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/ShowForm.php',
+	'path' => __DIR__ . '/modules/Settings/Webforms/views/GetSourceModuleFields.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \'modules/Webforms…\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/ShowForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\.\\=" between mixed and \'/\' results in an error\\.$#',
-	'identifier' => 'assignOp.invalid',
+	'message' => '#^Cannot call method getFileFields\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/ShowForm.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\<\\-1, max\\> on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Cannot call method getModule\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/ShowForm.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
+	'message' => '#^Cannot call method getSelectedFieldsList\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/views/ShowForm.php',
 ];
@@ -54930,6 +53916,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 7,
+	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
 ];
 $ignoreErrors[] = [
@@ -57345,133 +56337,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/synclib/models/SyncStateModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms\\:\\:checkAdminAccess\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms\\:\\:getFieldInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms\\:\\:getFieldInfos\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms\\:\\:getModuleDescribe\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms\\:\\:vtlib_handler\\(\\) has parameter \\$eventType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Webforms\\:\\:\\$LBL_WEBFORMS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Webforms\\:\\:\\$moduleDescribeCache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$app_strings$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$theme$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$seq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:getActiveAdminId\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method createDocuments\\(\\) on Webforms_Model\\|true\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFields\\(\\) on Webforms_Model\\|true\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getName\\(\\) on Webforms_Model\\|true\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getOwnerId\\(\\) on Webforms_Model\\|true\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getReturnUrl\\(\\) on Webforms_Model\\|true\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getRoundrobin\\(\\) on Webforms_Model\\|true\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getRoundrobinOwnerId\\(\\) on Webforms_Model\\|true\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getTargetModule\\(\\) on Webforms_Model\\|true\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webform_Capture\\:\\:captureNow\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset mixed on non\\-empty\\-array\\<string\\> in isset\\(\\) always exists and is not nullable\\.$#',
+	'message' => '#^Offset string on non\\-empty\\-array\\<string, string\\> in isset\\(\\) always exists and is not nullable\\.$#',
 	'identifier' => 'isset.offset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
@@ -57483,25 +56355,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, string\\|true given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$publicid of static method Webforms_Model\\:\\:retrieveWithPublicId\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userId of static method Users_Record_Model\\:\\:getInstanceFromPreferenceFile\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
@@ -57519,104 +56373,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, CRMEntity given\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with string will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:__construct\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:getDefaultValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:getEnabled\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:getFieldName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:getId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:getNeutralizedField\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:getRequired\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:getWebformId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:retrieveNeutralizedField\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:retrieveNeutralizedField\\(\\) has parameter \\$webformid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:setEnabled\\(\\) has parameter \\$enabled with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:setNeutralizedField\\(\\) has parameter \\$fieldlabel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Field_Model\\:\\:setWebformId\\(\\) has parameter \\$webformid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Webforms_Field_Model\\:\\:\\$data has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$neutralizedfield might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
 ];
@@ -57633,13 +56397,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+\\=" between \\(float\\|int\\) and mixed results in an error\\.$#',
-	'identifier' => 'assignOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'error\' on mixed\\.$#',
+	'message' => '#^Cannot access offset \'label\' on array\\<string, mixed\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -57647,13 +56405,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'size\' on mixed\\.$#',
+	'message' => '#^Cannot access offset \'type\' on array\\<string, mixed\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
@@ -57663,20 +56421,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Expression "\\$this\\-\\>data\\[\'ownerid\'\\]" on a separate line does not do anything\\.$#',
-	'identifier' => 'expr.resultUnused',
+	'message' => '#^Cannot call method getFileFields\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:__construct\\(\\) has parameter \\$values with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:createDocuments\\(\\) has parameter \\$wsRecord with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Cannot call method getModule\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
@@ -57693,20 +56445,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Webforms_Model\\:\\:getId\\(\\) should return string but returns mixed\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
@@ -57747,79 +56487,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:isActive\\(\\) has parameter \\$field with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$date of static method DateTimeField\\:\\:convertToDBFormat\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:isActive\\(\\) has parameter \\$mod with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:isRequired\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:isRequired\\(\\) has parameter \\$webformid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:isWebformField\\(\\) has parameter \\$webformid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:retrieveDefaultValue\\(\\) has parameter \\$webformid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:retrieveWithId\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:setData\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:setDescription\\(\\) has parameter \\$description with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:setFields\\(\\) has parameter \\$fieldNames with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:setOwnerId\\(\\) has parameter \\$ownerid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:setReturnUrl\\(\\) has parameter \\$returnurl with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$fieldNames of method Webforms_Model\\:\\:setFields\\(\\) expects array, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$fieldNames of method Webforms_Model\\:\\:setFields\\(\\) expects array\\<int\\|string, string\\>, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -57831,7 +56505,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of static method Settings_Webforms_Record_Model\\:\\:getInstanceById\\(\\) expects int, string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$sourceRecordId of function vtws_add_related expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -57843,38 +56517,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$relatedRecordId of function vtws_add_related expects list\\<string\\>\\|string, non\\-empty\\-list\\<mixed\\> given\\.$#',
+	'message' => '#^Parameter \\#2 \\$fieldlabel of method Webforms_Field_Model\\:\\:setNeutralizedField\\(\\) expects string\\|false, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$required of method Webforms_Model\\:\\:setFields\\(\\) expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$required of method Webforms_Model\\:\\:setFields\\(\\) expects array\\<string\\>, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$value of method Webforms_Model\\:\\:setFields\\(\\) expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#3 \\$value of method Webforms_Model\\:\\:setFields\\(\\) expects array\\<string, mixed\\>, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Webforms_Model\\:\\:\\$data has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Webforms_Model\\:\\:\\$fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];

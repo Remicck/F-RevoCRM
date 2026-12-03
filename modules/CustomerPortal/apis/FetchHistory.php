@@ -14,6 +14,7 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 	 * @return CustomerPortal_API_Response
 	 */
 	function process(CustomerPortal_API_Request $request) {
+		$statuslabel = null;
 		global $adb;
 		$response = new CustomerPortal_API_Response();
 		$current_user = $this->getActiveUser();
@@ -28,12 +29,10 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception("History not available for this module", 1412);
-				exit;
 			}
 
 			if (!ModTracker::isTrackingEnabledForModule($module)) {
 				throw new Exception("Module not tracked for changes.", 1412);
-				exit;
 			}
 
 			//Incase of ProjectTask and Milestones parent will be Project
@@ -41,7 +40,6 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 			if (!empty($parentId)) {
 				if (!$this->isRecordAccessible($parentId)) {
 					throw new Exception("Parent record not accessible", 1412);
-					exit;
 				} else {
 					$relatedIds = $this->relatedRecordIds($module, CustomerPortal_Utils::getRelatedModuleLabel($module), $parentId);
 				}
@@ -50,14 +48,12 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 			}
 			if (empty($relatedIds)) {
 				throw new Exception("No records found", 1412);
-				exit;
 			}
 			$recordIds = array();
 
 			if (!empty($recordId)) {
 				if (!in_array($recordId, $relatedIds)) {
 					throw new Exception("Record not accessible", 1412);
-					exit;
 				}
 
 				$idComponents = explode("x", $recordId);
@@ -170,6 +166,8 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 
 	/**
 	 * @param string $module
+	 * @param list<array<string, mixed>> $items
+	 * @param Users|false $user
 	 * @return void
 	 */
 	protected function resolveReferences(&$items, $module, $user) {
@@ -227,6 +225,7 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 
 	/**
 	 * @param int|string $id
+	 * @param Users|false $user
 	 * @return array<string, int|string>
 	 */
 	protected function fetchLabelForUserId($id, $user) {

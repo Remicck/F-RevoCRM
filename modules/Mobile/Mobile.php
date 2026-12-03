@@ -27,6 +27,7 @@ class Mobile {
 	/**
 	 * @param string $key
 	 * @param int|bool $defvalue
+	 * @return mixed
 	 */
 	static function config($key, $defvalue = false) {
 		// Defined in the configuration file
@@ -41,6 +42,7 @@ class Mobile {
 	 * Alert management
 	 * @param string $handlerPath
 	 * @param string $handlerClass
+	 * @return string|false
 	 */
 	static function alert_lookup($handlerPath, $handlerClass) {
 		global $adb;
@@ -63,6 +65,8 @@ class Mobile {
 		}
 	}
 	/**
+	 * @param string $handlerPath
+	 * @param string $handlerClass
 	 * @return void
 	 */
 	static function alert_deregister($handlerPath, $handlerClass) {
@@ -71,6 +75,9 @@ class Mobile {
 		$adb->pquery("DELETE FROM vtiger_mobile_alerts WHERE handler_path=? AND handler_class=?", array($handlerPath, $handlerClass));
 	}
 	/**
+	 * @param string $handlerPath
+	 * @param string $handlerClass
+	 * @param int $flag
 	 * @return void
 	 */
 	static function alert_markdeleted($handlerPath, $handlerClass, $flag) {
@@ -212,7 +219,15 @@ class Mobile {
 
 /* Helper functions */
 class Mobile_WS_Operation {
-	var $opName, $opClass, $opFile, $opType;
+	/** @var string */
+	var $opName;
+	/** @var string */
+	var $opClass;
+	/** @var string */
+	var $opFile;
+	/** @var string */
+	var $opType;
+	/** @var list<array{name: string, type: string}> */
 	var $parameters = array();
 	
 	/**

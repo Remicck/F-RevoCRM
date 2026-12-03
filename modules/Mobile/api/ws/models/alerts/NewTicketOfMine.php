@@ -35,6 +35,9 @@ class Mobile_WS_AlertModel_NewTicketOfMine extends Mobile_WS_AlertModel_PendingT
 		return str_replace("ORDER BY crmid DESC", "", $this->query());
 	}
 	
+	/**
+	 * @return int
+	 */
 	function executeCount() {
 		global $adb;
 		$result = $adb->pquery($this->countQuery(), $this->queryParameters());

@@ -26,6 +26,7 @@ include_once 'include/Webservices/AddRelated.php';
 class Webform_Capture {
 
 	/**
+	 * @param array<mixed> $request
 	 * @return void
 	 */
 	function captureNow($request) {
@@ -47,6 +48,7 @@ class Webform_Capture {
 			$roundrobin = $webform->getRoundrobin();
 
 			// Retrieve user information
+			/** @var Users $user */
 			$user = CRMEntity::getInstance('Users');
 			$user->id = $user->getActiveAdminId();
 			$user->retrieve_entity_info($user->id, 'Users');
@@ -70,6 +72,7 @@ class Webform_Capture {
 				if (is_array(vtlib_purify($request[$webformNeutralizedField]))) {
 					$fieldData = implode(" |##| ", vtlib_purify($request[$webformNeutralizedField]));
 				} else {
+					/** @var string $fieldData */
 					$fieldData = vtlib_purify($request[$webformNeutralizedField]);
 					$fieldData = decode_html($fieldData);
 				}
@@ -140,7 +143,7 @@ class Webform_Capture {
 	}
 
 	/**
-	 * @param string|bool $url
+	 * @param string|false $url
 	 * @param string|bool $success
 	 * @param string|bool $failure
 	 * @return void

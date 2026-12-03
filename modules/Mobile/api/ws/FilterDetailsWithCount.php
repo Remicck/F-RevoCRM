@@ -31,6 +31,10 @@ class Mobile_WS_FilterDetailsWithCount extends Mobile_WS_FetchModuleFilters {
 		return $response;
 	}
 	
+	/**
+	 * @param mixed $filterid
+	 * @return array<string, mixed>|null
+	 */
 	protected function getModuleFilterDetails($filterid) {
 		global $adb;
 		$result = $adb->pquery("SELECT * FROM vtiger_customview WHERE cvid=?", array($filterid));
@@ -56,5 +60,6 @@ class Mobile_WS_FilterDetailsWithCount extends Mobile_WS_FetchModuleFilters {
 				
 			return $filter;
 		}
+		return null;
 	}
 }

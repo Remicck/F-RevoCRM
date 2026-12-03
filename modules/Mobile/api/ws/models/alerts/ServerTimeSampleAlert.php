@@ -32,14 +32,14 @@ class Mobile_WS_AlertModel_ServerTimeSampleAlert extends Mobile_WS_AlertModel {
 	
 	/**
 	 * Override base class methods
-	 * @return bool
+	 * @return false
 	 */
 	function query() {
 		return false;
 	}
 
 	/**
-	 * @return bool
+	 * @return false
 	 */
 	function queryParameters() {
 		return false;

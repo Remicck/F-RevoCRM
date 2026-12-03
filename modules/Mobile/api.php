@@ -30,7 +30,11 @@ include_once dirname(__FILE__) . '/api/Session.php';
 include_once dirname(__FILE__) . '/api/ws/Controller.php';
 require_once 'includes/main/WebUI.php';
 
-/** Take care of stripping the slashes */
+/**
+ * Take care of stripping the slashes
+ * @param mixed $value
+ * @return mixed
+ */
 function stripslashes_recursive($value) {
        $value = is_array($value) ? array_map('stripslashes_recursive', $value) : stripslashes($value);
        return $value;

@@ -11,9 +11,14 @@ require_once 'modules/Webforms/model/WebformsFieldModel.php';
 
 class Webforms_Model {
 
+	/** @var array<string, mixed> */
 	public $data;
+	/** @var list<Webforms_Field_Model> */
 	protected $fields = array();
 
+	/**
+	 * @param array<string, mixed> $values
+	 */
 	function __construct($values = array()) {
 		$this->setData($values);
 	}
@@ -26,6 +31,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param array<string, mixed> $data
 	 * @return void
 	 */
 	function setData($data) {
@@ -92,6 +98,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param string|null $description
 	 * @return void
 	 */
 	function setDescription($description) {
@@ -99,6 +106,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param string|null $returnurl
 	 * @return void
 	 */
 	function setReturnUrl($returnurl) {
@@ -106,15 +114,17 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param int|string $ownerid
 	 * @return void
 	 */
 	function setOwnerId($ownerid) {
-		$this->data["ownerid"];
+		$this->data["ownerid"] = $ownerid;
 	}
 
 	/**
-	 * @param string $required
-	 * @param string $value
+	 * @param array<int|string, string> $fieldNames
+	 * @param array<string> $required
+	 * @param array<string, mixed> $value
 	 * @return void
 	 */
 	function setFields(array $fieldNames, $required, $value) {
@@ -158,6 +168,9 @@ class Webforms_Model {
 		return vtlib_purify($this->data["id"]);
 	}
 
+	/**
+	 * @return string
+	 */
 	function getName() {
 		return html_entity_decode(vtlib_purify($this->data["name"]));
 	}
@@ -227,6 +240,9 @@ class Webforms_Model {
         return vtlib_purify($roundrobinOwnerId);
     }
 
+	/**
+	 * @return list<Webforms_Field_Model>
+	 */
 	function getFields() {
 		return $this->fields;
 	}
@@ -303,8 +319,8 @@ class Webforms_Model {
 	}
 
 	/**
-	 * @param string $publicid
-	 * @return bool|Webforms_Model
+	 * @param mixed $publicid
+	 * @return Webforms_Model|false
 	 */
 	static function retrieveWithPublicId($publicid) {
 		global $adb, $log;
@@ -320,7 +336,8 @@ class Webforms_Model {
 	}
 
 	/**
-	 * @return bool|Webforms_Model
+	 * @param int|string $data
+	 * @return Webforms_Model|false
 	 */
 	static function retrieveWithId($data) {
 		global $adb, $log;
@@ -356,6 +373,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param int|string $webformid
 	 * @param string $fieldname
 	 * @return bool
 	 */
@@ -379,7 +397,9 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param int|string $webformid
 	 * @param string $fieldname
+	 * @return string|false
 	 */
 	static function isRequired($webformid, $fieldname) {
 		global $adb;
@@ -393,8 +413,9 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param int|string $webformid
 	 * @param string $fieldname
-	 * @return bool|list<string>
+	 * @return false|list<string>
 	 */
 	static function retrieveDefaultValue($webformid, $fieldname) {
 		require_once 'include/fields/DateTimeField.php';
@@ -429,6 +450,8 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param string $field
+	 * @param string $mod
 	 * @return bool
 	 */
 	static function isActive($field, $mod) {
@@ -447,17 +470,20 @@ class Webforms_Model {
 	/**
 	 * Function to create document records for each submitted files in webform and relate to created target module record.
 	 * @global $current_user
-	 * @param array $wsRecord - Webservice record array of created target module record returned by vtws_create().
+	 * @param array<string, mixed> $wsRecord - Webservice record array of created target module record returned by vtws_create().
 	 * @throws Exception - Throws exception if size of all uploaded files exceeds 50MB.
 	 * @return void
 	 */
 	function createDocuments($wsRecord) {
 		global $current_user;
+		/** @var list<string> $createdDocumentRecords */
 		$createdDocumentRecords = array();
 		$sourceModule = $this->getTargetModule();
 		if (Vtiger_Functions::isDocumentsRelated($sourceModule)) {
 			$allFileSize = 0;
-			foreach ($_FILES as $file) {
+			/** @var array<string, array{name: string, type: string, tmp_name: string, error: int, size: int}> $postedFiles */
+			$postedFiles = $_FILES;
+			foreach ($postedFiles as $file) {
 				$allFileSize += $file['size'];
 			}
 
@@ -475,7 +501,7 @@ class Webforms_Model {
 				$fileFieldsNameArray[] = $fileField['fieldname'];
 			}
 
-			$uploadedFiles = $_FILES;
+			$uploadedFiles = $postedFiles;
 			foreach ($uploadedFiles as $fileFieldName => $uploadedFile) {
 				if (in_array($fileFieldName, $fileFieldsNameArray) && $uploadedFile['error'] == 0 && $uploadedFile['name']) {
 					$data['notes_title'] = $fileFieldsArray[$fileFieldName];
@@ -488,7 +514,9 @@ class Webforms_Model {
 					unset($_FILES);
 					$_FILES['filename'] = $uploadedFile;
 					$record = vtws_create('Documents', $data, $current_user);
-					array_push($createdDocumentRecords, $record['id']);
+					/** @var string $documentId */
+					$documentId = $record['id'];
+					array_push($createdDocumentRecords, $documentId);
 				}
 			}
 

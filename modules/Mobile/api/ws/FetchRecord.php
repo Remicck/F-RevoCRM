@@ -11,12 +11,15 @@ include_once 'include/Webservices/Retrieve.php';
 
 class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 	
+	/** @var string|false */
 	private $module = false;
 	
+	/** @var array<int|string, string> */
 	protected $resolvedValueCache = array();
 	
 	/**
-	 * @param int|string $recordid
+	 * @param string $recordid
+	 * @return string|false
 	 */
 	protected function detectModuleName($recordid) {
 		if($this->module === false) {
@@ -25,6 +28,10 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 		return $this->module;
 	}
 	
+	/**
+	 * サブクラス（Mobile_WS_SaveRecord）は false を返すことがある
+	 * @return array<string, mixed>|false
+	 */
 	protected function processRetrieve(Mobile_API_Request $request) {
 		$current_user = $this->getActiveUser();
 
@@ -64,6 +71,12 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 		}
 	}
 	
+	/**
+	 * @param array<string, mixed> $record
+	 * @param Users|false $user
+	 * @param bool $ignoreUnsetFields
+	 * @return array<string, mixed>|null
+	 */
 	public function resolveRecordValues(&$record, $user, $ignoreUnsetFields=false) {
 		if(empty($record)) return $record;
 
@@ -79,10 +92,13 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 				}
 			}
 		}
+		return null;
 	}
 	
 	/**
 	 * @param int|string $id
+	 * @param Users|false $user
+	 * @return string
 	 */
 	function fetchRecordLabelForId($id, $user) {
 		$value = null;
@@ -98,6 +114,9 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 		return decode_html($value);
 	}
 	
+	/**
+	 * @return array<string, array{count: mixed, relatedModule: mixed}>
+	 */
 	function getRelatedRecordCount(Mobile_API_Request $request) {
 		$record = $request->get('record');
 		$module = $request->get('module');

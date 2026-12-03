@@ -10,7 +10,9 @@
 
 class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 
+	/** @var array<string, mixed>|false */
 	protected $recordValues = false;
+	/** @var string */
 	protected $mode = 'edit';
 
 	/**
@@ -21,6 +23,9 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 		return (preg_match("/([0-9]+)x0/", $recordid));
 	}
 
+	/**
+	 * @return CustomerPortal_API_Response|null
+	 */
 	function process(CustomerPortal_API_Request $request) {
 		$response = new CustomerPortal_API_Response();
 		global $current_user, $adb;
@@ -35,7 +40,6 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
                         }
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception("Module not accessible", 1412);
-				exit;
 			}
 
 
@@ -46,12 +50,10 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 					//Stop edit record if edit is disabled
 					if (!CustomerPortal_Utils::isModuleRecordEditable($module)) {
 						throw new Exception("Module record cannot be edited", 1412);
-						exit;
 					}
 				} else {
 					if (!CustomerPortal_Utils::isModuleRecordCreatable($module)) {
 						throw new Exception("Module record cannot be created", 1412);
-						exit;
 					}
 				}
 				$valuesJSONString = $request->get('values', '', false);
@@ -85,7 +87,6 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 						foreach ($values as $key => $value) {
 							if (!in_array($key, $editableFields)) {
 								throw new Exception("Specified fields not editable", 1412);
-								exit;
 							}
 						}
 					}
@@ -218,6 +219,7 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 			}
 			return $response;
 		}
+		return null;
 	}
 
 }

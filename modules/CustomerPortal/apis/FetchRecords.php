@@ -14,6 +14,7 @@ class CustomerPortal_FetchRecords extends CustomerPortal_API_Abstract {
 	 * @return CustomerPortal_API_Response|null
 	 */
 	function process(CustomerPortal_API_Request $request) {
+		$result = null;
 		$response = new CustomerPortal_API_Response();
 		$current_user = $this->getActiveUser();
 
@@ -34,7 +35,6 @@ class CustomerPortal_FetchRecords extends CustomerPortal_API_Abstract {
 			} else {
 				if (!in_array($orderBy, $activeFields)) {
 					throw new Exception("sort by $orderBy not allowed", 1412);
-					exit;
 				}
 			}
 
@@ -43,7 +43,6 @@ class CustomerPortal_FetchRecords extends CustomerPortal_API_Abstract {
 			} else {
 				if (!in_array(strtoupper($order), array("DESC", "ASC"))) {
 					throw new Exception("Invalid sorting order", 1412);
-					exit;
 				}
 			}
 			$fieldsArray = Zend_Json::decode($fieldsArray);
@@ -62,7 +61,6 @@ class CustomerPortal_FetchRecords extends CustomerPortal_API_Abstract {
 
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception("Module not accessible", 1412);
-				exit;
 			}
 
 			if (empty($mode)) {
@@ -74,7 +72,6 @@ class CustomerPortal_FetchRecords extends CustomerPortal_API_Abstract {
 				foreach ($fieldsArray as $key => $value) {
 					if (!in_array($key, $activeFields)) {
 						throw new Exception($key." is not accessible.", 1412);
-						exit;
 					}
 				}
 			}
@@ -171,6 +168,7 @@ class CustomerPortal_FetchRecords extends CustomerPortal_API_Abstract {
 			$response->addToResult('count', $count);
 			return $response;
 		}
+		return null;
 	}
 
 }

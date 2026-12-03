@@ -14,7 +14,9 @@ include_once 'include/Webservices/Query.php';
 class Mobile_WS_Query extends Mobile_WS_FetchRecordWithGrouping {
 	
 	/**
-	 * @param int|string $record
+	 * @param array<string, mixed> $record
+	 * @param Users|false $user
+	 * @return array<string, mixed>
 	 */
 	function processQueryResultRecord(&$record, $user) {
 		$this->resolveRecordValues($record, $user);
@@ -38,6 +40,7 @@ class Mobile_WS_Query extends Mobile_WS_FetchRecordWithGrouping {
 			$query = rtrim($query, ";");
 
 			$currentPage = intval($request->get('page', 0));
+			/** @var int $FETCH_LIMIT */
 			$FETCH_LIMIT = Mobile::config('API_RECORD_FETCH_LIMIT'); 
 			$startLimit = $currentPage * $FETCH_LIMIT;
 			

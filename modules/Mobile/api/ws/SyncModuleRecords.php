@@ -11,12 +11,18 @@ include_once dirname(__FILE__) . '/SaveRecord.php';
 
 include_once 'include/Webservices/Query.php';
 
+/**
+ * @phpstan-import-type MobileDescribeInfo from Mobile_WS_Utils
+ */
 class Mobile_WS_SyncModuleRecords extends Mobile_WS_SaveRecord {
 
+	/** @var string */
 	static $SYNC_MODE_PUBLIC  = "PUBLIC";
+	/** @var string */
 	static $SYNC_MODE_PRIVATE = "PRIVATE";
 
 	/**
+	 * @param string $defmode
 	 * @return bool
 	 */
 	function isModePrivate(Mobile_API_Request $request, $defmode="PRIVATE") {
@@ -35,12 +41,14 @@ class Mobile_WS_SyncModuleRecords extends Mobile_WS_SaveRecord {
 		$currentPage = intval($request->get('page', 0));
 		$isPrivateMode = $this->isModePrivate($request);
 
+		/** @var int $FETCH_LIMIT */
 		$FETCH_LIMIT = Mobile::config('API_RECORD_FETCH_LIMIT');
 		$startLimit = $currentPage * $FETCH_LIMIT;
 
 		// Keep track of sync-token for futher reference
 		$maxSyncTime = $lastSyncTime;
 
+		/** @var MobileDescribeInfo $describeInfo */
 		$describeInfo = vtws_describe($module, $current_user);
 		$this->cacheDescribeInfo($describeInfo);
 

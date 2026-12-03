@@ -11,15 +11,18 @@
 class Settings_Webforms_Block_Model extends Vtiger_Block_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string */
 	public $blocklabel;
+	/** @var string */
 	public $name;
 
 	/**
 	 * Function to get fields for this block
-	 * @return array list of Field models list <Settings_Webforms_Field_Model>
+	 * @return array<string, Settings_Webforms_Field_Model> list of Field models list <Settings_Webforms_Field_Model>
 	 */
 	public function getFields() {
 		if(empty($this->fields)) {
+			$fieldsList = array();
 			$tableName = 'vtiger_webforms';
 			$tabId = getTabid('Webforms');
             $blockName = $this->get('name');
@@ -117,6 +120,7 @@ class Settings_Webforms_Block_Model extends Vtiger_Block_Model {
                     break;
             }
 			
+			$fieldModelsList = array();
 			foreach ($fieldsList as $fieldName => $fieldDetails) {
 				$fieldModel = Settings_Webforms_Field_Model::getInstanceByRow($fieldDetails);
 				$fieldModel->block = $this;
@@ -131,10 +135,11 @@ class Settings_Webforms_Block_Model extends Vtiger_Block_Model {
 	/**
 	 * Function to get list of all blocks for selected module
 	 * @param Settings_Webforms_Module_Model $moduleModel
-	 * @return array list of Block models
+	 * @return array<string, Settings_Webforms_Block_Model> list of Block models
 	 */
 	public static function getAllForModule($moduleModel) {
 		$blockLabels = array('LBL_WEBFORM_INFORMATION','LBL_ASSIGN_USERS');
+		$blockModels = array();
 
 		foreach ($blockLabels as $blockName) {
 			$blockModels[$blockName] = Settings_Webforms_Block_Model::getInstanceFromName($blockName, $moduleModel);

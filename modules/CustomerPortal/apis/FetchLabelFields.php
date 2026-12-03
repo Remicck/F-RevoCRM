@@ -14,6 +14,7 @@ class CustomerPortal_FetchLabelFields extends CustomerPortal_API_Abstract {
 	 * @return CustomerPortal_API_Response
 	 */
 	function process(CustomerPortal_API_Request $request) {
+		$result = null;
 		$current_user = $this->getActiveUser();
 		$response = new CustomerPortal_API_Response();
 		global $adb;

@@ -14,6 +14,7 @@ class CustomerPortal_SearchRecords extends CustomerPortal_API_Abstract {
 	 * @return CustomerPortal_API_Response|null
 	 */
 	function process(CustomerPortal_API_Request $request) {
+		$searchResult = null;
 		$response = new CustomerPortal_API_Response();
 		$current_user = $this->getActiveUser();
 		global $adb;
@@ -116,6 +117,7 @@ class CustomerPortal_SearchRecords extends CustomerPortal_API_Abstract {
 			$response->setResult($searchResult);
 			return $response;
 		}
+		return null;
 	}
 
 }

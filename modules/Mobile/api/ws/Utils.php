@@ -7,6 +7,12 @@
  * Portions created by vtiger are Copyright (C) vtiger.
  * All Rights Reserved.
  ************************************************************************************/
+/**
+ * vtws_describe() の結果（モバイル API が加工して返す形）
+ * @phpstan-type MobilePicklistOption array{label: string, value: string}
+ * @phpstan-type MobileDescribeField array{name: string, label: string, mandatory: bool, type: array{name: string, picklistValues?: list<MobilePicklistOption>, defaultValue?: string, ...}, isunique: bool, nullable: bool, editable: bool, default?: mixed, uitype?: int|string|null}
+ * @phpstan-type MobileDescribeInfo array{label: string, name: string, createable: bool, updateable: bool, deleteable: bool, retrieveable: bool, fields: array<int, MobileDescribeField>, idPrefix: string, isEntity: bool, allowDuplicates: bool, labelFields: string}
+ */
 class Mobile_WS_Utils {
 	/*
 	static function initAppGlobals() {
@@ -25,17 +31,29 @@ class Mobile_WS_Utils {
 		}
 	}*/
 	
+	/**
+	 * @return string
+	 */
 	static function getVtigerVersion() {
 		global $vtiger_current_version;
 		return $vtiger_current_version;
 	}
 	
+	/**
+	 * @return string
+	 */
 	static function getVersion() {
 		global $adb;
 		$versionResult = $adb->pquery("SELECT version FROM vtiger_tab WHERE name='Mobile'", array());
 		return $adb->query_result($versionResult, 0, 'version');
 	}
 	
+	/**
+	 * @param mixed $search
+	 * @param mixed $replace
+	 * @param array<mixed> $array
+	 * @return array<mixed>
+	 */
 	static function array_replace($search, $replace, $array) {
 		$index = array_search($search, $array);
 		if($index !== false) {
@@ -47,16 +65,19 @@ class Mobile_WS_Utils {
 	/**
 	 * @param string $moduleName
 	 * @param string $where
+	 * @return string
 	 */
 	static function getModuleListQuery($moduleName, $where = '1=1') {
 		$module = CRMEntity::getInstance($moduleName);
 		return $module->create_list_query('', $where);
 	}
 	
+	/** @var array<string, string> */
 	static $moduleWSIdCache = array();
 	
 	/**
 	 * @param string $moduleName
+	 * @return string|null
 	 */
 	static function getEntityModuleWSId($moduleName) {
 		
@@ -70,6 +91,10 @@ class Mobile_WS_Utils {
 		return self::$moduleWSIdCache[$moduleName];
 	}
 	
+	/**
+	 * @param bool $ignoreNonModule
+	 * @return array<string, string>
+	 */
 	static function getEntityModuleWSIds($ignoreNonModule = true) {
 		global $adb;
 		
@@ -103,6 +128,8 @@ class Mobile_WS_Utils {
 	
 	/**
 	 * @param string $module
+	 * @param list<string> $fieldnames
+	 * @return array<string, array{column: string, table: string}>
 	 */
 	static function getModuleColumnTableByFieldNames($module, $fieldnames) {
 		global $adb;
@@ -118,6 +145,10 @@ class Mobile_WS_Utils {
 		return $columnnames;
 	}
 	
+	/**
+	 * @param string $wsrecordid
+	 * @return string|false
+	 */
 	static function detectModulenameFromRecordId($wsrecordid) {
 		global $adb;
 		$idComponents = vtws_getIdComponents($wsrecordid);
@@ -128,10 +159,12 @@ class Mobile_WS_Utils {
 		return false;
 	}
 	
+	/** @var array<string, list<string>> */
 	static $detectFieldnamesToResolveCache = array();
 	
 	/**
 	 * @param string $module
+	 * @return list<string>
 	 */
 	static function detectFieldnamesToResolve($module) {
 		global $adb;
@@ -158,10 +191,12 @@ class Mobile_WS_Utils {
 		return $fieldnames;
 	}
 
+	/** @var array<string, array<string, array<string, array{label: string, uitype: int|string}>>> */
 	static $gatherModuleFieldGroupInfoCache = array();
 	
 	/**
 	 * @param string $module
+	 * @return array<string, array<string, array{label: string, uitype: int|string}>>
 	 */
 	static function gatherModuleFieldGroupInfo($module) {
 		global $adb;
@@ -198,6 +233,9 @@ class Mobile_WS_Utils {
 		return $fieldgroups;
 	}
 	
+	/**
+	 * @return list<array{value: string, label: string}>
+	 */
 	static function documentFoldersInfo() {
 		global $adb;
 		$folders = $adb->pquery("SELECT folderid, foldername FROM vtiger_attachmentsfolder", array());
@@ -209,6 +247,9 @@ class Mobile_WS_Utils {
 		return $folderOptions;
 	}
 	
+	/**
+	 * @return list<array{value: string, label: string}>
+	 */
 	static function salutationValues() {
 		$values = vtlib_getPicklistValues('salutationtype');
 		$options = array();
@@ -232,6 +273,8 @@ class Mobile_WS_Utils {
 	/**
 	 * @param string $module
 	 * @param string $fieldname
+	 * @param int|string $uitype
+	 * @return int|string
 	 */
 	static function fixUIType($module, $fieldname, $uitype) {
 		if ($module == 'Contacts' || $module == 'Leads') {
@@ -250,6 +293,7 @@ class Mobile_WS_Utils {
 	
 	/**
 	 * @param string $module
+	 * @param MobileDescribeInfo $describeInfo
 	 * @return void
 	 */
 	static function fixDescribeFieldInfo($module, &$describeInfo) {
@@ -304,6 +348,8 @@ class Mobile_WS_Utils {
 	
 	/**
 	 * @param string $sourceModule
+	 * @param string $targetModule
+	 * @return string|false
 	 */
 	static function getRelatedFunctionHandler($sourceModule, $targetModule) {
 		global $adb;
@@ -316,11 +362,17 @@ class Mobile_WS_Utils {
 	/**
 	 * Security restriction (sharing privilege) query part
 	 * @param string $module
+	 * @param Users $current_user
 	 * @return string
 	 */
 	static function querySecurityFromSuffix($module, $current_user) {
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+		/** @var bool $is_admin */
+		/** @var array<int, int> $profileGlobalPermission */
+		/** @var array<int, int|string> $defaultOrgSharingPermission */
+		/** @var string $current_user_parent_role_seq */
+		/** @var array<int, int> $current_user_groups */
 
 		$querySuffix = '';
 		$tabid = getTabid($module);

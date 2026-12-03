@@ -8,17 +8,27 @@
  * All Rights Reserved.
  ************************************************************************************/
 class Mobile_API_Request {
+	/** @var array<mixed>|null */
 	private $valuemap;
+	/** @var array<mixed> */
 	private $rawvaluemap;
+	/** @var array<string, string> */
 	private $defaultmap = array();
 	
+	/**
+	 * @param array<mixed>|null $values
+	 * @param array<mixed> $rawvalues
+	 */
 	function __construct($values = array(), $rawvalues = array()) {
 		$this->valuemap = $values;
 		$this->rawvaluemap = $rawvalues;
 	}
 
 	/**
+	 * @param string $key
+	 * @param mixed $defvalue
 	 * @param bool $purify
+	 * @return mixed
 	 */
 	function get($key, $defvalue = '', $purify=true) {
 		if(isset($this->valuemap[$key])) {
@@ -31,12 +41,18 @@ class Mobile_API_Request {
 	}
 	
 	/**
+	 * @param string $key
 	 * @return bool
 	 */
 	function has($key) {
 		return isset($this->valuemap[$key]);
 	}
 	
+	/**
+	 * @param string $key
+	 * @param mixed $defvalue
+	 * @return mixed
+	 */
 	function getRaw($key, $defvalue = '') {
 		if (isset($this->rawvaluemap[$key])) {
 			return $this->rawvaluemap[$key];
@@ -46,6 +62,7 @@ class Mobile_API_Request {
 	
 	/**
 	 * @param string $key
+	 * @param mixed $newvalue
 	 * @return void
 	 */
 	function set($key, $newvalue) {
@@ -61,16 +78,24 @@ class Mobile_API_Request {
 		$this->defaultmap[$key] = $defvalue;
 	}
 	
+	/**
+	 * @return mixed
+	 */
 	function getOperation() {
 		return $this->get('_operation');
 	}
 	
+	/**
+	 * @return mixed
+	 */
 	function getSession() {
 		return $this->get('_session');
 	}
 	
 	/**
 	 * @param string $key
+	 * @param bool $skipEmtpy
+	 * @return mixed
 	 */
 	function getForSql($key, $skipEmtpy=true) {
 		return Vtiger_Util_Helper::validateStringForSql($this->get($key), $skipEmtpy);

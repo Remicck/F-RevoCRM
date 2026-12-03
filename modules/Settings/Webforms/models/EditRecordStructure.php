@@ -16,7 +16,7 @@ class Settings_Webforms_EditRecordStructure_Model extends Vtiger_EditRecordStruc
 
 	/**
 	 * Function to get the values in stuctured format
-	 * @return array - values in structure array('block'=>array(fieldinfo));
+	 * @return array<string, array<string, Vtiger_Field_Model>>
 	 */
 	public function getStructure() {
 		if (!empty($this->structuredValues)) {

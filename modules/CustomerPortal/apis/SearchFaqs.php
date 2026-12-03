@@ -22,7 +22,6 @@ class CustomerPortal_SearchFaqs extends CustomerPortal_API_Abstract {
 		if ($current_user) {
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception($module." not accessible", 1412);
-				exit;
 			}
 
 			$searchKey = $request->get('searchKey');
@@ -48,6 +47,7 @@ class CustomerPortal_SearchFaqs extends CustomerPortal_API_Abstract {
 			$response->setResult($data);
 			return $response;
 		}
+		return null;
 	}
 
 }

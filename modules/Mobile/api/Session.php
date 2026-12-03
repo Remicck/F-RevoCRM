@@ -15,12 +15,17 @@ class Mobile_API_Session {
 	}
 
 	/**
+	 * @param string|false $sessionid
 	 * @return void
 	 */
 	static function destroy($sessionid = false) {
 		HTTP_Session::destroy($sessionid);
 	}
 
+	/**
+	 * @param string|false|null $sessionid
+	 * @return string|false
+	 */
 	static function init($sessionid = false) {
 		if(empty($sessionid)) {
 			HTTP_Session::start(null, null);
@@ -37,6 +42,8 @@ class Mobile_API_Session {
 
 	/**
 	 * @param string $key
+	 * @param mixed $defvalue
+	 * @return mixed
 	 */
 	static function get($key, $defvalue = '') {
 		return HTTP_Session::get($key, $defvalue);
@@ -44,6 +51,7 @@ class Mobile_API_Session {
 
 	/**
 	 * @param string $key
+	 * @param mixed $value
 	 * @return void
 	 */
 	static function set($key, $value) {

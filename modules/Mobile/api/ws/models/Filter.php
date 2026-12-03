@@ -11,8 +11,13 @@ include_once 'modules/CustomView/CustomView.php';
 
 class Mobile_WS_FilterModel {
 	
-	var $filterid, $moduleName;
+	/** @var int|string|null */
+	var $filterid;
+	/** @var string */
+	var $moduleName;
+	/** @var Users|false */
 	var $user;
+	/** @var CustomView */
 	protected $customView;
 	
 	/**
@@ -24,16 +29,24 @@ class Mobile_WS_FilterModel {
 	}
 	
 	/**
+	 * @param Users|false $userInstance
 	 * @return void
 	 */
 	function setUser($userInstance) {
 		$this->user = $userInstance;
 	}
 	
+	/**
+	 * @return Users|false
+	 */
 	function getUser() {
 		return $this->user;
 	}
 	
+	/**
+	 * サブクラス（Mobile_WS_SearchFilterModel）は false を返す
+	 * @return string|false|null
+	 */
 	function query() {
 		$listquery = getListQuery($this->moduleName);
 		$query = $this->customView->getModifiedCvListQuery($this->filterid,$listquery,$this->moduleName);
@@ -49,6 +62,7 @@ class Mobile_WS_FilterModel {
 	
 	/**
 	 * @param string $moduleName
+	 * @param int|string|null $filterid
 	 * @return Mobile_WS_FilterModel
 	 */
 	static function modelWithId($moduleName, $filterid) {

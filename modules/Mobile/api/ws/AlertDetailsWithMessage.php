@@ -37,6 +37,10 @@ class Mobile_WS_AlertDetailsWithMessage extends Mobile_WS_FetchAllAlerts {
 	
 	// 親（Mobile_WS_FetchAllAlerts::getAlertDetails）は引数なしのため、省略可能にしないと
 	// PHP 8 ではシグネチャ不一致の致命的エラーになる。
+	/**
+	 * @param int|string|null $alertid
+	 * @return array{alertid: string, name: string, category: string, refreshRate: int, description: string, recordsLinked: bool, message: string}|false
+	 */
 	function getAlertDetails($alertid = null) {
 		
 		$alertModel = Mobile_WS_AlertModel::modelWithId($alertid);

@@ -11,19 +11,26 @@ include_once dirname(__FILE__) . '/Query.php';
 
 include_once 'include/Webservices/Query.php';
 
+/**
+ * @phpstan-import-type MobileDescribeInfo from Mobile_WS_Utils
+ */
 class Mobile_WS_QueryWithGrouping extends Mobile_WS_Query {
 	
+	/** @var string */
 	private $queryModule;
 	
 	// 親（Mobile_WS_Query::processQueryResultRecord）と同じく参照渡しにしないと
 	// PHP 8 ではシグネチャ不一致の致命的エラーになる。
 	/**
-	 * @param int|string $record
+	 * @param array<string, mixed> $record
+	 * @param Users|false $user
+	 * @return array<string, mixed>
 	 */
 	function processQueryResultRecord(&$record, $user) {
 		parent::processQueryResultRecord($record, $user);
 
 		if ($this->cachedDescribeInfo() === false) {
+			/** @var MobileDescribeInfo $describeInfo */
 			$describeInfo = vtws_describe($this->queryModule, $user);
 			$this->cacheDescribeInfo($describeInfo);
 		}
@@ -34,7 +41,9 @@ class Mobile_WS_QueryWithGrouping extends Mobile_WS_Query {
 	}
 	
 	function process(Mobile_API_Request $request) {
-		$this->queryModule = $request->get('module');
+		/** @var string $queryModule */
+		$queryModule = $request->get('module');
+		$this->queryModule = $queryModule;
 		return parent::process($request);
 	}
 }

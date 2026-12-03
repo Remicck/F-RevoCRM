@@ -40,6 +40,7 @@ Class Settings_Webforms_ShowForm_View extends Settings_Vtiger_IndexAjax_View {
 		$viewer->assign('MODULE', $moduleName);
 		$viewer->assign('QUALIFIED_MODULE', $qualifiedModuleName);
 		$viewer->assign('SELECTED_FIELD_MODELS_LIST', $selectedFieldsList);
+		/** @var string $siteUrl */
 		$siteUrl = vglobal('site_URL');
 		if($siteUrl[strlen($siteUrl)-1] != '/') $siteUrl .= '/';
 		$viewer->assign('ACTION_PATH', $siteUrl.'modules/Webforms/capture.php');

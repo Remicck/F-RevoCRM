@@ -22,7 +22,6 @@ class CustomerPortal_FetchRelatedModules extends CustomerPortal_API_Abstract {
 
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception("Module not accessible", 1412);
-				exit;
 			}
 			global $adb;
 			$sql = "SELECT  vtiger_customerportal_relatedmoduleinfo.relatedmodules FROM  vtiger_customerportal_relatedmoduleinfo 

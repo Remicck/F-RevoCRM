@@ -26,6 +26,9 @@ class Mobile_WS_FetchAllAlerts extends Mobile_WS_Controller {
 		return $response;
 	}
 	
+	/**
+	 * @return list<array{alertid: string, name: string, category: string, refreshRate: int, description: string, recordsLinked: bool}>|array{alertid: string, name: string, category: string, refreshRate: int, description: string, recordsLinked: bool, message: string}|false
+	 */
 	function getAlertDetails() {
 		$alertModels = Mobile_WS_AlertModel::models();
 		

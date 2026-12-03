@@ -11,16 +11,27 @@
 class Settings_Webforms_Module_Model extends Settings_Vtiger_Module_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, Settings_Webforms_Block_Model>|null */
 	public $blocks;
+	/** @var array<string, Settings_Webforms_Field_Model>|null */
 	public $fields;
 
+	/** @var string */
 	var $baseTable = 'vtiger_webforms';
+	/** @var string */
 	var $baseIndex = 'id';
+	/** @var list<string> */
 	var $nameFields = array('name');
+	/** @var array<string, string> */
 	var $listFields = array('name'=>'WebForm Name', 'targetmodule' => 'Module', 'publicid'=>'Public Id', 'returnurl' => 'Return Url', 'enabled' => 'Status');
+	/** @var string */
 	var $name = 'Webforms';
+	/** @var int */
 	var $allowedAllFilesSize = 52428800; //50MB
 
+	/**
+	 * @return array<string, string>
+	 */
 	public static function getSupportedModulesList() {
 		$webformModules = array('Contacts', 'Accounts', 'Leads', 'Potentials', 'HelpDesk', 'Vendors');
 		$sourceModule = array();
@@ -52,7 +63,7 @@ class Settings_Webforms_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get list of Blocks
-	 * @return array list of Block models <Settings_Webforms_Block_Model>
+	 * @return array<string, Settings_Webforms_Block_Model> list of Block models <Settings_Webforms_Block_Model>
 	 */
 	public function getBlocks() {
 		if(empty($this->blocks)) {
@@ -63,7 +74,7 @@ class Settings_Webforms_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get list of fields
-	 * @return array list of Field models <Settings_Webforms_Field_Model>
+	 * @return array<string, Settings_Webforms_Field_Model> list of Field models <Settings_Webforms_Field_Model>
 	 */
 	public function getFields() {
 		if (!$this->fields) {
@@ -103,7 +114,7 @@ class Settings_Webforms_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get Module Header Links (for Vtiger7)
-	 * @return array
+	 * @return list<array<string, string>>
 	 */
 	public function getModuleBasicLinks(){
 	   $createPermission = Users_Privileges_Model::isPermitted($this->getName(), 'CreateView');
@@ -127,6 +138,9 @@ class Settings_Webforms_Module_Model extends Settings_Vtiger_Module_Model {
 		return false;
 	}
 
+	/**
+	 * @return int
+	 */
 	public function allowedAllFilesSize() {
 		return $this->allowedAllFilesSize;
 	}

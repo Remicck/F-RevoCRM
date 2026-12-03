@@ -61,6 +61,7 @@ class CustomerPortal_FetchModules extends CustomerPortal_API_Abstract {
 			$response->setResult($result);
 			return $response;
 		}
+		return null;
 	}
 
 }

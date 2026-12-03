@@ -91,6 +91,9 @@ class CustomerPortal_ForgotPassword extends CustomerPortal_API_Abstract {
 		return true;
 	}
 
+	/**
+	 * @return string|false|null
+	 */
 	public function getCurrentPortalUser() {
 		$db = PearDatabase::getInstance();
 
