@@ -30,7 +30,7 @@ class Emails_ViewInBrowser_Handler {
 	 * by replacing merge tags with appropriate values.
 	 * @global type $current_user
 	 * @global type $site_URL
-	 * @param type $data
+	 * @param mixed $data
 	 */
 	function viewInBrowser($data) {
 		$request = new Vtiger_Request(vtlib_purify($_REQUEST));
@@ -69,7 +69,7 @@ class Emails_ViewInBrowser_Handler {
 	/**
 	 * Function to add doctype if not exist
 	 * @staticvar string $DEFAULT_DOCTYPE
-	 * @param type $htmlContent
+	 * @param mixed $htmlContent
 	 * @return string
 	 */
 	static function addDoctypeIfNotExist($htmlContent) {

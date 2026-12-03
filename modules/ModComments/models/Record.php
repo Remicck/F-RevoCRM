@@ -55,8 +55,8 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Funtion returns the fi
-	 * @param type $recordId
-	 * @return type
+	 * @param mixed $recordId
+	 * @return mixed
 	 */
 	public function getFileNameAndDownloadURL($recordId = false,$attachmentId = false){
 		if(empty($recordId))

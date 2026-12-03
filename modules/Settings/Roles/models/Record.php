@@ -490,7 +490,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 	
 	/* Function to get the instance of the role by Name
-    * @param type $name -- name of the role
+    * @param mixed $name -- name of the role
     * @return null/role instance
     */
    public static function getInstanceByName($name, $excludedRecordId = array()) {

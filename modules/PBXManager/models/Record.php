@@ -53,7 +53,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     /**
      * To update call status from 'ringing' to 'no-response', if status not updated 
      * for more than 5 minutes
-     * @param type $recordIds
+     * @param mixed $recordIds
      */
     public function updateCallStatus($recordIds) {
         $db = PearDatabase::getInstance();

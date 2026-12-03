@@ -29,7 +29,7 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to delete the pdf template
-	 * @param type $recordIds
+	 * @param mixed $recordIds
 	 */
 	public function delete(){
 		$this->getModule()->deleteRecord($this);
@@ -37,7 +37,7 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to delete all the pdf templates
-	 * @param type $recordIds
+	 * @param mixed $recordIds
 	 */
 	public function deleteAllRecords(){
 		$this->getModule()->deleteAllRecords();
@@ -54,7 +54,7 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get the PDF Template Record
-	 * @param type $record
+	 * @param mixed $record
 	 * @return <PDFTemplate_Record_Model>
 	 */
 	

@@ -484,7 +484,7 @@ class Workflow{
 	/**
 	 * Function gets the next trigger for the workflows
 	 * @global <String> $default_timezone
-	 * @return type
+	 * @return mixed
 	 */
 	function getNextTriggerTime() {
 		global $default_timezone;
@@ -528,7 +528,7 @@ class Workflow{
 
 	/**
 	 * get next trigger time for daily
-	 * @param type $schTime
+	 * @param mixed $schTime
 	 * @return time
 	 */
 	function getNextTriggerTimeForDaily($scheduledTime) {
@@ -544,8 +544,8 @@ class Workflow{
 
 	/**
 	 * get next trigger Time For weekly
-	 * @param type $scheduledDaysOfWeek
-	 * @param type $scheduledTime
+	 * @param mixed $scheduledDaysOfWeek
+	 * @param mixed $scheduledTime
 	 * @return <time>
 	 */
 	function getNextTriggerTimeForWeekly($scheduledDaysOfWeek, $scheduledTime) {
@@ -599,8 +599,8 @@ class Workflow{
 
 	/**
 	 * get next triggertime for monthly
-	 * @param type $scheduledDayOfMonth
-	 * @param type $scheduledTime
+	 * @param mixed $scheduledDayOfMonth
+	 * @param mixed $scheduledTime
 	 * @return <time>
 	 */
 	function getNextTriggerTimeForMonthlyByDate($scheduledDayOfMonth, $scheduledTime){
@@ -643,8 +643,8 @@ class Workflow{
 
 	/**
 	 * to get next trigger time for weekday of the month
-	 * @param type $scheduledWeekDayOfMonth
-	 * @param type $scheduledTime
+	 * @param mixed $scheduledWeekDayOfMonth
+	 * @param mixed $scheduledTime
 	 * @return <time>
 	 */
 	function getNextTriggerTimeForMonthlyByWeekDay($scheduledWeekDayOfMonth, $scheduledTime){
@@ -667,8 +667,8 @@ class Workflow{
 
 	/**
 	 * to get next trigger time
-	 * @param type $annualDates
-	 * @param type $scheduledTime
+	 * @param mixed $annualDates
+	 * @param mixed $scheduledTime
 	 * @return <time>
 	 */
 	function getNextTriggerTimeForAnnualDates($annualDates, $scheduledTime){

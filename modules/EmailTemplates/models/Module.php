@@ -63,7 +63,7 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to delete the email template
-	 * @param type $recordIds
+	 * @param mixed $recordIds
 	 */
 	public function deleteRecord(Vtiger_Record_Model $recordModel) {
 		$recordId = $recordModel->getId();
@@ -73,7 +73,7 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to delete all the email templates
-	 * @param type $recordIds
+	 * @param mixed $recordIds
 	 */
 	public function deleteAllRecords() {
 		$db = PearDatabase::getInstance();
@@ -179,8 +179,8 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get module fields
-	 * @param type $module
-	 * @param type $currentUserModel
+	 * @param mixed $module
+	 * @param mixed $currentUserModel
 	 * @return <arrau>
 	 */
 	function getRelatedFields($module, $currentUserModel) {
@@ -216,8 +216,8 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get related module fields
-	 * @param type $relModule
-	 * @param type $user
+	 * @param mixed $relModule
+	 * @param mixed $user
 	 * @return null
 	 */
 
@@ -249,7 +249,7 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get module list which has the email field.
-	 * @return type
+	 * @return mixed
 	 */
 	public function getAllModuleList(){
 		$db = PearDatabase::getInstance();

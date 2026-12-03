@@ -53,8 +53,8 @@ Class Settings_Groups_Edit_View extends Settings_Vtiger_Index_View {
     
     /**
      * Setting module related Information to $viewer (for Vtiger7)
-     * @param type $request
-     * @param type $moduleModel
+     * @param mixed $request
+     * @param mixed $moduleModel
      */
     public function setModuleInfo($request, $moduleModel){
         $record = $request->get('record');

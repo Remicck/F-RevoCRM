@@ -129,7 +129,7 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 
 	/**
 	 * Function returns all the email fields for the workflow record structure
-	 * @return type
+	 * @return mixed
 	 */
 	public function getAllEmailFields() {
 		return $this->getFieldsByType('email');
@@ -137,7 +137,7 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 
 	/**
 	 * Function returns all the date time fields for the workflow record structure
-	 * @return type
+	 * @return mixed
 	 */
 	public function getAllDateTimeFields() {
 		$fieldTypes = array('date','datetime');
@@ -146,7 +146,7 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 
 	/**
 	 * Function returns fields based on type
-	 * @return type
+	 * @return mixed
 	 */
 	public function getFieldsByType($fieldTypes) {
 		$fieldTypesArray = array();

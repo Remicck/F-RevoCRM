@@ -37,8 +37,8 @@ class Import_FileReader_Reader {
 
 	/**
 	 * To set number of records read from CSV to DB
-	 * @param type $table
-	 * @param type $db
+	 * @param mixed $table
+	 * @param mixed $db
 	 */
 	public function setNumberOfRecordsRead($table,$db){
 		$query = "SELECT count(*) AS count FROM $table";

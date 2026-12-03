@@ -129,8 +129,8 @@ class ModComments extends ModCommentsCore {
 
 	/**
 	 * Function to copy the comments from parent record to the target record.
-	 * @param type $currentParentId
-	 * @param type $targetParentId
+	 * @param mixed $currentParentId
+	 * @param mixed $targetParentId
 	 */
 	public static function copyCommentsToRelatedRecord($currentParentId, $targetParentId) {
 		$db = PearDatabase::getInstance();

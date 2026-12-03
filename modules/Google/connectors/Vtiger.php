@@ -18,9 +18,9 @@ class Google_Vtiger_Connector extends WSAPP_VtigerConnector {
 
 	/**
 	 * function to push data to vtiger
-	 * @param type $recordList
-	 * @param type $syncStateModel
-	 * @return type
+	 * @param mixed $recordList
+	 * @param mixed $syncStateModel
+	 * @return mixed
 	 */
 	public function push($recordList, $syncStateModel) {
 		return parent::push($recordList, $syncStateModel);
@@ -28,8 +28,8 @@ class Google_Vtiger_Connector extends WSAPP_VtigerConnector {
 
 	/**
 	 * function to get data from vtiger
-	 * @param type $syncStateModel
-	 * @return type
+	 * @param mixed $syncStateModel
+	 * @return mixed
 	 */
 	public function pull($syncStateModel) {
 		$records = parent::pull($syncStateModel);

@@ -13,7 +13,7 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 	/**
 	 * Function returns the Query for the relationhips
 	 * @param <Vtiger_Record_Model> $recordModel
-	 * @param type $actions
+	 * @param mixed $actions
 	 * @return <String>
 	 */
 	public function getQuery($recordModel, $actions=false){
@@ -83,8 +83,8 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 	
 	/**
 	 * Function to delete the product to product relation(product bundles)
-	 * @param type $sourceRecordId
-	 * @param type $relatedRecordId true / false
+	 * @param mixed $sourceRecordId
+	 * @param mixed $relatedRecordId true / false
 	 * @return <boolean>
 	 */
 	public function deleteProductToProductRelation($sourceRecordId, $relatedRecordId) {

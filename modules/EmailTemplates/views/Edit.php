@@ -71,8 +71,8 @@ Class EmailTemplates_Edit_View extends Vtiger_Index_View {
 	/**
 	 * Replacing keyword $site_URL with value
 	 * @global type $site_URL
-	 * @param type $content
-	 * @return type
+	 * @param mixed $content
+	 * @return mixed
 	 */
 	public function replaceSiteURLByValue($content) {
 		global $site_URL;

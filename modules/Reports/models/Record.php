@@ -48,7 +48,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to existing shared members of a report
-	 * @return type
+	 * @return mixed
 	 */
 	public function getMembers() {
 		if($this->members == false) {
@@ -249,7 +249,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Report enabled Modules
-	 * @return type
+	 * @return mixed
 	 */
 	function getReportRelatedModules() {
 		$report = $this->report;
@@ -285,8 +285,8 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function checks whether a non admin user is having permission to access record
 	 * and also function returns the list of shared records for a user, it parameter is true
-	 * @param type $getSharedReport
-	 * @return type
+	 * @param mixed $getSharedReport
+	 * @return mixed
 	 */
 	function isRecordHasViewAccess($reportType){
 		$db = PearDatabase::getInstance();
@@ -369,7 +369,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Report Calculation Fields
-	 * @return type
+	 * @return mixed
 	 */
 	function getSelectedCalculationFields() {
 		$db = PearDatabase::getInstance();
@@ -387,7 +387,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Report Sort Fields
-	 * @return type
+	 * @return mixed
 	 */
 	function getSelectedSortFields() {
 		$db = PearDatabase::getInstance();
@@ -408,7 +408,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Reports Standard Filters
-	 * @return type
+	 * @return mixed
 	 */
 	function getSelectedStandardFilter() {
 		$db = PearDatabase::getInstance();
@@ -444,7 +444,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Reports Advanced Filters
-	 * @return type
+	 * @return mixed
 	 */
 	function getSelectedAdvancedFilter() {
 		$report = $this->report;

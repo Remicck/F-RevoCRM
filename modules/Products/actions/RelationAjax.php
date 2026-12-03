@@ -80,7 +80,7 @@ class Products_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 	
 	/**
 	 * Function adds Products/Services-PriceBooks Relation
-	 * @param type $request
+	 * @param mixed $request
 	 */
 	function addListPrice($request) {
 		$sourceModule = $request->getModule();

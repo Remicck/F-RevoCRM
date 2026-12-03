@@ -70,7 +70,7 @@ class Migration_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Function to update the latest vtiger version in db
-	 * @return type
+	 * @return mixed
 	 */
 	public function updateVtigerVersion(){
 		$db = PearDatabase::getInstance();

@@ -121,8 +121,8 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 	
 	/**
      * Function which will give the picklist values for a recurrence field
-     * @param type $fieldName -- string
-     * @return type -- array of values
+     * @param mixed $fieldName -- string
+     * @return mixed -- array of values
      */
     public static function getReccurencePicklistValues() {
 		$currentUser = Users_Record_Model::getCurrentUserModel();

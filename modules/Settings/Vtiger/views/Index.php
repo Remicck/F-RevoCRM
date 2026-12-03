@@ -165,8 +165,8 @@ class Settings_Vtiger_Index_View extends Vtiger_Basic_View {
 
 	/**
 	 * Setting module related Information to $viewer (for Vtiger7)
-	 * @param type $request
-	 * @param type $moduleModel
+	 * @param mixed $request
+	 * @param mixed $moduleModel
 	 */
 	public function setModuleInfo($request, $moduleModel){
 		$fieldsInfo = array();

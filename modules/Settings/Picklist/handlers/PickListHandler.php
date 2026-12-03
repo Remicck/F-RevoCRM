@@ -22,7 +22,7 @@ class PickListHandler extends VTEventHandler {
 
 	/**
 	 * Function to perform operation after picklist rename
-	 * @param type $entityData
+	 * @param mixed $entityData
 	 */
 	function operationsAfterPicklistRename($entityData) {
 		
@@ -190,7 +190,7 @@ class PickListHandler extends VTEventHandler {
 	
 	/**
 	 * Function to perform operation after picklist delete
-	 * @param type $entityData
+	 * @param mixed $entityData
 	 */
 	function operationsAfterPicklistDelete($entityData) {
 		$db = PearDatabase::getInstance();

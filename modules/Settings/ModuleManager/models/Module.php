@@ -45,7 +45,7 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to disable a module 
-	 * @param type $moduleName - name of the module
+	 * @param mixed $moduleName - name of the module
 	 */
 	public function disableModule($moduleName) {
 		//Handling events after disable module
@@ -54,7 +54,7 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to enable the module
-	 * @param type $moduleName -- name of the module
+	 * @param mixed $moduleName -- name of the module
 	 */
 	public function enableModule($moduleName) {
 		//Handling events after enable module

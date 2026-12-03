@@ -12,7 +12,7 @@ class Inventory_ServicesPopup_View extends Inventory_ProductsPopup_View {
 
 	/**
 	 * Function returns module name for which Popup will be initialized
-	 * @param type $request
+	 * @param mixed $request
 	 */
 	function getModule($request) {
 		return 'Services';

@@ -90,7 +90,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the Number of Leads created per week
-	 * @param type $data
+	 * @param mixed $data
 	 * @return <Array>
 	 */
 	public function getLeadsCreated($owner, $dateFilter) {
@@ -125,7 +125,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Leads grouped by Status
-	 * @param type $data
+	 * @param mixed $data
 	 * @return <Array>
 	 */
 	public function getLeadsByStatus($owner,$dateFilter) {
@@ -176,7 +176,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Leads grouped by Source
-	 * @param type $data
+	 * @param mixed $data
 	 * @return <Array>
 	 */
 	public function getLeadsBySource($owner,$dateFilter) {
@@ -226,7 +226,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Leads grouped by Industry
-	 * @param type $data
+	 * @param mixed $data
 	 * @return <Array>
 	 */
 	public function getLeadsByIndustry($owner,$dateFilter) {

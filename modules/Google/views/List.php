@@ -168,7 +168,7 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 
 	/**
 	 * Return the sync record added,updated and deleted count
-	 * @param type $syncRecords
+	 * @param mixed $syncRecords
 	 * @return array
 	 */
 	public function getSyncRecordsCount($syncRecords) {

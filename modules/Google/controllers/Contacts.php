@@ -35,7 +35,7 @@ class Google_Contacts_Controller extends WSAPP_SynchronizeController {
 
     /**
      * Return the types of snyc 
-     * @return type
+     * @return mixed
      */
     public function getSyncType() {
         return WSAPP_SynchronizeController::WSAPP_SYNCHRONIZECONTROLLER_USER_SYNCTYPE;

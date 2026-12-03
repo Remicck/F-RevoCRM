@@ -104,7 +104,7 @@ class Install_Utils_Model {
 
 	/**
 	 * Returns the recommended php settings for vtigerCRM
-	 * @return type
+	 * @return mixed
 	 */
 	public static function getRecommendedDirectives(){
 		if (PHP_VERSION_ID < 80400) {
@@ -212,7 +212,7 @@ class Install_Utils_Model {
 
 	/**
 	 * Function returns gd library information
-	 * @var type
+	 * @var mixed
 	 */
 	public static $gdInfoAlternate = 'function gd_info() {
 		$array = Array(
@@ -337,8 +337,8 @@ class Install_Utils_Model {
 
 	/**
 	 * Function checks if its mysql type
-	 * @param type $dbType
-	 * @return type
+	 * @param mixed $dbType
+	 * @return mixed
 	 */
 	static function isMySQL($dbType) {
 		return (stripos($dbType ,'mysql') === 0);
@@ -346,8 +346,8 @@ class Install_Utils_Model {
 
 	/**
 	 * Function returns mysql version
-	 * @param type $serverInfo
-	 * @return type
+	 * @param mixed $serverInfo
+	 * @return mixed
 	 */
 	public static function getMySQLVersion($serverInfo) {
 		if(!is_array($serverInfo)) {

@@ -2442,7 +2442,7 @@ function getRecordOwnerReportsToId($record) {
 
 /**
  * Function to get last week range of give date
- * @param type $date
+ * @param mixed $date
  * @return array($timestamps)
  */
 function getLastWeekRange($date) {
@@ -2464,7 +2464,7 @@ function getLastWeekRange($date) {
 
 /**
  * Function to get current week range of given date
- * @param type $date
+ * @param mixed $date
  * @return array($timestamps)
  */
 function getCurrentWeekRange($date) {

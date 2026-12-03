@@ -39,7 +39,7 @@ class WSAPP_BaseModel {
 
 	/**
 	 * Function to check if the key is empty.
-	 * @param type $key
+	 * @param mixed $key
 	 */
 	public function isEmpty($key) {
 		return (!isset($this->data[$key]) || empty($this->data[$key]));

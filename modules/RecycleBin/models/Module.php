@@ -216,7 +216,7 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to deleted the records perminently in CRM
-	 * @param type $reocrdIds
+	 * @param mixed $reocrdIds
 	 */
 	public function deleteRecords($recordIds){
 		$db = PearDatabase::getInstance();
@@ -246,7 +246,7 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**Function to delete files from CRM.
-	 *@param type $recordIds
+	 *@param mixed $recordIds
 	 */
 	public function deleteFiles($recordIds){
 		global $db;
@@ -284,8 +284,8 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to restore the deleted records.
-	 * @param type $sourceModule
-	 * @param type $recordIds
+	 * @param mixed $sourceModule
+	 * @param mixed $recordIds
 	 */
 	public function restore($sourceModule, $recordIds){
 		$focus = CRMEntity::getInstance($sourceModule);
@@ -340,7 +340,7 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
     
     /**
 	 * Function to remove emails related to given records
-	 * @param type $recordIds
+	 * @param mixed $recordIds
 	 */
 	public function deleteRelatedEmails($recordIds) {
 		$db = PearDatabase::getInstance();

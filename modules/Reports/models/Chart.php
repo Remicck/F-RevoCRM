@@ -241,7 +241,7 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 
 	/**
 	 * Function returns labels for aggregate functions
-	 * @param type $aggregateFunction
+	 * @param mixed $aggregateFunction
 	 * @return string
 	 */
 	function getAggregateFunctionLabel($aggregateFunction) {
@@ -717,8 +717,8 @@ class VerticalbarChart extends Base_Chart {
 
 	/**
 	 * Functin to sort the report data by month order
-	 * @param type $data
-	 * @return type
+	 * @param mixed $data
+	 * @return mixed
 	 */
 	function sortReportByMonth($data) {
 		$sortedLabels = array();

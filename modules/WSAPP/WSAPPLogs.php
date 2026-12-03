@@ -15,7 +15,7 @@ class WSAPP_Logs {
 	/**
 	 * Function to add sync details
 	 * @global type $adb
-	 * @param type $syncRecords
+	 * @param mixed $syncRecords
 	 */
 	static function add($syncRecords) {
 		global $adb;
@@ -57,9 +57,9 @@ class WSAPP_Logs {
 	/**
 	 * Function to get the sync count based on Extension or Extension and Module
 	 * @global type $adb
-	 * @param type $pagingModel
-	 * @param type $extension
-	 * @param type $module
+	 * @param mixed $pagingModel
+	 * @param mixed $extension
+	 * @param mixed $module
 	 * @return $syncCounts
 	 */
 	static function getSyncCounts($pagingModel, $extension, $module = false) {
@@ -132,8 +132,8 @@ class WSAPP_Logs {
 	/**
 	 * Function to get details of sync for a logid
 	 * @global type $adb
-	 * @param type $logId
-	 * @param type $pagingModel
+	 * @param mixed $logId
+	 * @param mixed $pagingModel
 	 * @return $syncRecordDetails
 	 */
 	static function getSyncCountDetails($logId) {
@@ -153,8 +153,8 @@ class WSAPP_Logs {
 
 	/**
 	 * Fuction to get sync count and details from sync record list
-	 * @param type $syncRecords
-	 * @return type
+	 * @param mixed $syncRecords
+	 * @return mixed
 	 */
 	function getSyncRecordsDetails($syncRecords) {
 		$a = $b = $c = $d = $i = $j = $k = $l = 0;
@@ -241,7 +241,7 @@ class WSAPP_Logs {
 	/**
 	 * Function to purge all the log entries for an Entension every 6 months
 	 * @global type $adb
-	 * @param type $extensiontabid
+	 * @param mixed $extensiontabid
 	 */
 	static function purge($extensiontabid) {
 		global $adb;

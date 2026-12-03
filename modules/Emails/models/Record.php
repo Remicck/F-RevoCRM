@@ -607,8 +607,8 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function stores emailid,parentmodule and generates shorturl 
-	 * @param type $parentModule 
-	 * @return type 
+	 * @param mixed $parentModule 
+	 * @return mixed 
 	 */
 	public function getTrackingShortUrl($parentModule) {
 		$options = array(
@@ -626,10 +626,10 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to replace browser merge tag with value 
-	 * @param type $mergedDescription 
-	 * @param type $parentModule 
-	 * @param type $recipientId 
-	 * @return type 
+	 * @param mixed $mergedDescription 
+	 * @param mixed $parentModule 
+	 * @param mixed $recipientId 
+	 * @return mixed 
 	 */
 	public function replaceBrowserMergeTagWithValue($mergedDescription, $parentModule, $recipientId) {
 		global $application_unique_key;
@@ -748,8 +748,8 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to save email lookup value for searching
-	 * @param type $fieldName
-	 * @param type $values
+	 * @param mixed $fieldName
+	 * @param mixed $values
 	 */
 	function recieveEmailLookup($fieldId, $values) {
 		$db = PearDatabase::getInstance();
@@ -764,8 +764,8 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	 /**
 	 * Function to delete email lookup value for searching
-	 * @param type $crmid
-	 * @param type $fieldid
+	 * @param mixed $crmid
+	 * @param mixed $fieldid
 	 */
 	function deleteEmailLookup($crmid, $fieldid = false) {
 		$db = PearDatabase::getInstance();

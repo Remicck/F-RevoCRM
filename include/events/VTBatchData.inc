@@ -37,7 +37,7 @@
 
 		/**
 		 * Function sets the module name
-		 * @param type $module
+		 * @param mixed $module
 		 */
 		function setModuleName($module) {
 			$this->moduleName = $module;
