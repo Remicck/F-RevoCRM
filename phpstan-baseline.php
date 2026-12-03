@@ -866,12 +866,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ChartUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 4,
-	'path' => __DIR__ . '/include/ChartUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'targetLink\' might not exist on array\\{error\\?\\: string, xaxisData\\?\\: array\\<int, string\\|null\\>, yaxisData\\?\\: array\\<int, string\\|null\\>, targetLink\\?\\: list\\<string\\>\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
@@ -886,6 +880,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset \'yaxisData\' might not exist on array\\{error\\?\\: string, xaxisData\\?\\: array\\<int, string\\|null\\>, yaxisData\\?\\: array\\<int, string\\|null\\>, targetLink\\?\\: list\\<string\\>\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/include/ChartUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/include/ChartUtils.php',
 ];
@@ -1370,6 +1370,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "/" between string and 1024 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/ListView/ListViewController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "/" between string and 1048576 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/ListView/ListViewController.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with array\\<int\\|string, string\\|null\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
@@ -1379,12 +1391,6 @@ $ignoreErrors[] = [
 	'message' => '#^Function getAllPickListValues invoked with 3 parameters, 1\\-2 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 2,
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
@@ -1438,7 +1444,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$field_val of function textlength_check expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 13,
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
@@ -1454,13 +1460,31 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$roleid of function getRoleName expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/ListView/ListViewController.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/ListView/ListViewController.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/ListView/ListViewController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function decimalFormat expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
@@ -2504,12 +2528,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$amount of static method CurrencyField\\:\\:convertToDollar\\(\\) expects float\\|int\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -2564,6 +2582,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -2607,6 +2631,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$encoding of function html_entity_decode expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
@@ -3278,6 +3308,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -3674,12 +3710,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_getActorEntityNameById\\(\\) should return array\\<int\\|string, string\\> but returns array\\<string, string\\|null\\>\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
@@ -3734,6 +3764,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userid of function getUserFullName expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -3753,6 +3789,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$col of method PearDatabase\\:\\:query_result\\(\\) expects int\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$encoding of function html_entity_decode expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
@@ -4234,6 +4276,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property VtigerCRMObject\\:\\:\\$moduleName \\(string\\) does not accept string\\|null\\.$#',
 	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Strict comparison using \\=\\=\\= between numeric\\-string\\|null and false will always evaluate to false\\.$#',
+	'identifier' => 'identical.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
 ];
@@ -5222,12 +5270,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/fields/CurrencyField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 3,
-	'path' => __DIR__ . '/include/fields/CurrencyField.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always true\\.$#',
 	'identifier' => 'booleanNot.alwaysTrue',
 	'count' => 1,
@@ -5507,6 +5549,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$num of function number_format expects float, float\\|int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
 	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
 ];
 $ignoreErrors[] = [
@@ -5816,6 +5864,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function nl2br expects string, array\\<string\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -6046,12 +6100,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function getEntityIdByColumns\\(\\) should return int but returns string\\|null\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
@@ -8528,8 +8576,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
 ];
@@ -9710,12 +9764,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\!\\= between non\\-empty\\-string and \'\' will always evaluate to true\\.$#',
 	'identifier' => 'notEqual.alwaysTrue',
 	'count' => 2,
@@ -9908,12 +9956,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\!\\= between int\\<min, 0\\>\\|int\\<2, max\\> and 1 will always evaluate to true\\.$#',
 	'identifier' => 'notEqual.alwaysTrue',
 	'count' => 1,
@@ -9950,7 +9992,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset int\\<0, max\\> on array\\<string, array\\{columns\\: array\\<int\\<0, max\\>, array\\{columnname\\: mixed, comparator\\: string\\|null, value\\: mixed, column_condition\\: string\\|null\\}\\>, condition\\: string\\|null\\}\\> in empty\\(\\) does not exist\\.$#',
+	'message' => '#^Offset int\\<0, max\\> on array\\<string, array\\{columns\\: array\\<int\\<0, max\\>, array\\{columnname\\: string, comparator\\: string\\|null, value\\: mixed, column_condition\\: string\\|null\\}\\>, condition\\: string\\|null\\}\\> in empty\\(\\) does not exist\\.$#',
 	'identifier' => 'empty.offset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
@@ -9986,6 +10028,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, float\\|int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -10007,6 +10061,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$encoding of function html_entity_decode expects string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -12044,13 +12104,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/actions/DownloadVersion.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#3 \\$encoding of function html_entity_decode expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/actions/DownloadVersion.php',
@@ -12146,13 +12206,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$encoding of function html_entity_decode expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/models/Record.php',
@@ -12194,13 +12260,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/views/EditAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
+	'message' => '#^Parameter \\#2 \\$length of function fread expects int\\<1, max\\>, int\\<\\-1023, max\\> given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$length of function fread expects int\\<1, max\\>, int\\<\\-1023, max\\> given\\.$#',
+	'message' => '#^Parameter \\#3 \\$encoding of function html_entity_decode expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
@@ -12362,666 +12428,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/actions/DownloadFile.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "&" between string\\|false and 1 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function array_key_exists\\(\\) with 1 and array\\{0\\: string, 1\\: string, 2\\: string, 3\\: string, 4\\: string, 5\\?\\: non\\-empty\\-string\\} will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function array_key_exists\\(\\) with 2 and array\\{0\\: string, 1\\: string, 2\\: string, 3\\: string, 4\\: string, 5\\?\\: non\\-empty\\-string\\} will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function array_key_exists\\(\\) with 2 and array\\{list\\<string\\>, list\\<non\\-falsy\\-string\\>, list\\<string\\>\\} will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function array_key_exists\\(\\) with 3 and array\\{0\\: string, 1\\: string, 2\\: string, 3\\: string, 4\\: string, 5\\?\\: non\\-empty\\-string\\} will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_a\\(\\) with SMTP and \'SMTP\' will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_null\\(\\) with SMTP will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_null\\(\\) with int will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_null\\(\\) with string will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_object\\(\\) with SMTP will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'bits\' on array\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot cast array\\|string to string\\.$#',
-	'identifier' => 'cast.string',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:addOrEnqueueAnAddress\\(\\) should return bool but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:addrAppend\\(\\) has parameter \\$addr with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:addrFormat\\(\\) has parameter \\$addr with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:doCallback\\(\\) has parameter \\$bcc with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:doCallback\\(\\) has parameter \\$cc with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:doCallback\\(\\) has parameter \\$to with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:encodeQP\\(\\) should return string but returns string\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:getAllRecipientAddresses\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:getAttachments\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:getBccAddresses\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:getCcAddresses\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:getCustomHeaders\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:getReplyToAddresses\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:getToAddresses\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:getTranslations\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:mb_pathinfo\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:normalizeBreaks\\(\\) should return string but returns string\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:parseAddresses\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PHPMailer\\:\\:smtpConnect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'extension\' might not exist on array\\|string\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 2 might not exist on array\\{0\\: non\\-falsy\\-string, 1\\: non\\-falsy\\-string, 2\\?\\: \';base64\'\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$domain of function idn_to_ascii expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function stristr expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$html of method PHPMailer\\:\\:html2text\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$key of function openssl_pkey_free expects OpenSSLAsymmetricKey, OpenSSLAsymmetricKey\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$key of function openssl_pkey_get_details expects OpenSSLAsymmetricKey, OpenSSLAsymmetricKey\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$prefix of function uniqid expects string, int\\<1, max\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$private_key of function openssl_pkey_get_private expects array\\|OpenSSLAsymmetricKey\\|OpenSSLCertificate\\|string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$separator of function explode expects non\\-empty\\-string, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of method PHPMailer\\:\\:encodeString\\(\\) expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function htmlentities expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$text of method PHPMailer\\:\\:normalizeBreaks\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$length of function chunk_split expects int\\<1, max\\>, int\\<min, 71\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$offset of function substr expects int, int\\<0, max\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$start of function mb_substr expects int, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$value of method PHPMailer\\:\\:headerLine\\(\\) expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$length of function mb_substr expects int\\|null, float given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$private_key of function openssl_private_encrypt expects array\\|OpenSSLAsymmetricKey\\|OpenSSLCertificate\\|string, OpenSSLAsymmetricKey\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$private_key of function openssl_sign expects array\\|OpenSSLAsymmetricKey\\|OpenSSLCertificate\\|string, OpenSSLAsymmetricKey\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$params of method PHPMailer\\:\\:mailPassthru\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$CustomHeader type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$RecipientsQueue type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$ReplyTo type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$ReplyToQueue type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$SMTPOptions type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$Sendmail \\(string\\) does not accept string\\|false\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$SingleToArray type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$all_recipients type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$attachment type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$bcc type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$boundary type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$cc type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$language type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$to type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$_SERVER in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method NTLMResponse\\(\\) on an unknown class ntlm_sasl_client_class\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method initialize\\(\\) on an unknown class ntlm_sasl_client_class\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method typeMsg1\\(\\) on an unknown class ntlm_sasl_client_class\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method typeMsg3\\(\\) on an unknown class ntlm_sasl_client_class\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class ntlm_sasl_client_class not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMTP\\:\\:authenticate\\(\\) has parameter \\$OAuth with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMTP\\:\\:connect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMTP\\:\\:getDebugOutput\\(\\) should return string but returns \\(callable\\)\\|string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMTP\\:\\:getError\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMTP\\:\\:getServerExtList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMTP\\:\\:sendCommand\\(\\) has parameter \\$expect with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMTP\\:\\:startTLS\\(\\) should return bool but returns bool\\|int\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'AUTH\' might not exist on array\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 2 might not exist on array\\{0\\: non\\-falsy\\-string, 1\\: non\\-falsy\\-string&numeric\\-string, 2\\?\\: non\\-falsy\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 3 on string in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.offset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function htmlentities expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$detail of method SMTP\\:\\:setError\\(\\) expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$detail of method SMTP\\:\\:setError\\(\\) expects string, int\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$detail of method SMTP\\:\\:setError\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$length of function substr expects int\\|null, int\\<0, max\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$smtp_code of method SMTP\\:\\:setError\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$smtp_code_ex of method SMTP\\:\\:setError\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Path in require_once\\(\\) "extras/ntlm_sasl_client\\.php" is not a file or it does not exist\\.$#',
-	'identifier' => 'requireOnce.fileNotFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMTP\\:\\:\\$error type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMTP\\:\\:\\$last_smtp_transaction_id \\(string\\) does not accept false\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMTP\\:\\:\\$last_smtp_transaction_id \\(string\\) does not accept null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMTP\\:\\:\\$server_caps type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMTP\\:\\:\\$smtp_conn \\(resource\\) does not accept null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMTP\\:\\:\\$smtp_conn \\(resource\\) does not accept resource\\|false\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMTP\\:\\:\\$smtp_transaction_id_patterns type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fields in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.smtp.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'Email ids are…\' and list results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
@@ -13104,12 +12510,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$imap of function imap_append expects IMAP\\\\Connection, IMAP\\\\Connection\\|false\\|null given\\.$#',
@@ -13394,12 +12794,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$data of function simplexml_load_string expects string, string\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -13407,6 +12801,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$json of function json_decode expects string, string\\|false\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
@@ -16010,6 +15410,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Module.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Module.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
@@ -16286,6 +15698,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$decimals of function number_format expects int, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
@@ -16364,6 +15788,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/TaxRecord.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/TaxRegion.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$regionModel might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -16391,6 +15821,12 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot cast mixed to float\\.$#',
 	'identifier' => 'cast.double',
 	'count' => 4,
+	'path' => __DIR__ . '/modules/Inventory/views/Detail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/views/Detail.php',
 ];
 $ignoreErrors[] = [
@@ -18356,6 +17792,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/620_to_630.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$tabid of function getFieldid expects int\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Migration/schema/650_to_660.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
@@ -18519,6 +17961,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
@@ -21182,12 +20630,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/views/FilePreview.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/views/FilePreview.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ModComments_FilePreview_View\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
 	'count' => 1,
@@ -21201,6 +20643,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$length of function fread expects int\\<1, max\\>, int\\<\\-1023, max\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/views/FilePreview.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$encoding of function html_entity_decode expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModComments/views/FilePreview.php',
@@ -25119,6 +24567,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$type of function getProductTaxPercentage expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -26481,15 +25941,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/actions/CompanyDetails.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/PurchaseOrder/actions/CompanyDetails.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
+	'path' => __DIR__ . '/modules/PurchaseOrder/actions/CompanyDetails.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 6,
 	'path' => __DIR__ . '/modules/PurchaseOrder/actions/CompanyDetails.php',
 ];
 $ignoreErrors[] = [
@@ -27120,12 +26580,6 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot use array destructuring on list\\<string\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonArray',
 	'count' => 7,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -34653,12 +34107,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/PBXManager/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Parameters/apis/GetRecord.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always false\\.$#',
 	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 1,
@@ -37326,6 +36774,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
+	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/TaxAjax.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/TaxAjax.php',
 ];
 $ignoreErrors[] = [
@@ -40443,12 +39897,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/models/Privileges.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Users/models/PublicKeyCredentialSourceRepository.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 2,
@@ -40464,12 +39912,6 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot call method isPrivate\\(\\) on Settings_SharingAccess_Module_Model\\|true\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Users/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -40637,12 +40079,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between mixed and \'/test…\' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Utilities/Merge.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Utilities/Merge.php',
 ];
@@ -41013,12 +40449,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset string on non\\-empty\\-array\\<string, string\\> in isset\\(\\) always exists and is not nullable\\.$#',
 	'identifier' => 'isset.offset',
 	'count' => 1,
@@ -41187,6 +40617,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -41239,12 +40675,6 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEmailRecipientsTemplate.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityCache.inc',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VTWorkflowEntity\\:\\:getId\\(\\) should return string but returns mixed\\.$#',
@@ -43455,7 +42885,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getChanged\\(\\) on array\\<string, mixed\\>\\.$#',
+	'message' => '#^Cannot call method getChanged\\(\\) on array\\<string, string\\>\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
@@ -43470,12 +42900,6 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot call method resumeTracking\\(\\) on array\\<string, mixed\\>\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
@@ -43572,6 +42996,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$row of static method DataTransform\\:\\:sanitizeDateFieldsForInsert\\(\\) expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|TrackableObject given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
