@@ -1095,7 +1095,10 @@ function utf8RawUrlDecode ($source) {
   */
 function html_to_utf8 ($data)
 {
-	return preg_replace("/\\&\\#([0-9]{3,10})\\;/e", '_html_to_utf8("\\1")', $data);
+	// 以前は /e 修飾子（PHP 7 で廃止）を使っており、警告を出して null を返すだけになっていた。
+	return preg_replace_callback('/&#([0-9]{3,10});/', static function ($matches) {
+		return _html_to_utf8($matches[1]);
+	}, $data);
 	}
 
 function _html_to_utf8 ($data)
