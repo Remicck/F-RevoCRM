@@ -10,6 +10,9 @@
 
 class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 
+	/**
+	 * @return CustomerPortal_API_Response
+	 */
 	function process(CustomerPortal_API_Request $request) {
 		global $adb;
 		$response = new CustomerPortal_API_Response();
@@ -165,6 +168,9 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 		return $response;
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function resolveReferences(&$items, $module, $user) {
 		$ids = array();
 

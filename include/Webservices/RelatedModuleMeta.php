@@ -60,6 +60,9 @@ class RelatedModuleMeta {
 		}
 	}
 
+	/**
+	 * @return array<string, string>|null
+	 */
 	private function getRelationMetaInfo($relationId) {
 		switch($relationId) {
 			case $this->CAMPAIGNCONTACTREL: return array(

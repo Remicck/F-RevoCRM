@@ -29,6 +29,9 @@ class Reports_Save_Action extends Vtiger_Save_Action {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 

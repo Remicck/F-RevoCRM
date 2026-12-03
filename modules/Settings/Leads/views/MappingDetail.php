@@ -20,6 +20,9 @@ class Settings_Leads_MappingDetail_View extends Settings_Vtiger_Index_View {
 		return parent::checkPermission($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$qualifiedModuleName = $request->getModule(false);
 

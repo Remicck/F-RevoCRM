@@ -53,6 +53,7 @@ function GetRelatedListBase($module,$relatedmodule,$focus,$query,$button,$return
   * @param $id -- id:: Type string
   * @returns $return_data -- return data:: Type string array
   *
+  * @return void
   */
 
 function GetHistoryBase($parentmodule,$query,$id)
@@ -179,6 +180,9 @@ function getPriceBookRelatedProducts($query,$focus,$returnset='')
 	return $return_data;
 }
 
+/**
+ * @return string
+ */
 function CheckFieldPermission($fieldname,$module) {
 	global $current_user,$adb;
 	require('user_privileges/user_privileges_'.$current_user->id.'.php');

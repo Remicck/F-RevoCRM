@@ -11,6 +11,9 @@
 
 class Settings_Vtiger_AnnouncementEdit_View extends Settings_Vtiger_Index_View {
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $currentUser = Users_Record_Model::getCurrentUserModel();
         $annoucementModel = Settings_Vtiger_Announcement_Model::getInstanceByCreator($currentUser);

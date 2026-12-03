@@ -15,6 +15,9 @@ class Products_Mass_Action extends Vtiger_Mass_Action {
 		$this->exposeMethod('isChildProduct');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -25,6 +28,9 @@ class Products_Mass_Action extends Vtiger_Mass_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function isChildProduct(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordIdsList = $this->getRecordsListFromRequest($request);

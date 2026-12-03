@@ -15,6 +15,9 @@ class Google_SaveSettings_Action extends Vtiger_BasicAjax_Action {
 		return array();
 	}
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $sourceModule = $request->get('sourcemodule');
         $fieldMapping = $request->get('fieldmapping');

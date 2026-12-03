@@ -71,10 +71,16 @@ class Vendors extends CRMEntity {
             $this->column_fields = getColumnFields('Vendors');
             $this->log->debug("Exiting Vendor method ...");
         }
+	/**
+	 * @return void
+	 */
 	function Vendors() {
             self::__construct();
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_module($module)
 	{
 	}
@@ -190,6 +196,7 @@ class Vendors extends CRMEntity {
         /** Function to export the vendors in CSV Format
         * @param mixed $where reference variable - where condition is passed when the query is executed
         * Returns Export Vendors Query.
+        * @return string
         */
         function create_export_query($where)
         {
@@ -290,6 +297,7 @@ class Vendors extends CRMEntity {
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;
@@ -387,6 +395,9 @@ class Vendors extends CRMEntity {
 	 * @param - $module Primary module name
 	 * returns the query string formed on fetching the related data for report for primary module
 	 */
+	/**
+	 * @return string
+	 */
 	function generateReportsQuery($module, $queryPlanner) {
 		$moduletable = $this->table_name;
 		$moduleindex = $this->table_index;
@@ -410,6 +421,9 @@ class Vendors extends CRMEntity {
 	 * @param - $module primary module name
 	 * @param - $secmodule secondary module name
 	 * returns the query string formed on fetching the related data for report for secondary module
+	 */
+	/**
+	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule, $queryPlanner, $reportid = false) {
 
@@ -451,6 +465,9 @@ class Vendors extends CRMEntity {
 	 * @param - $secmodule secondary module name
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
+	/**
+	 * @return array<string, list<string>|string>
+	 */
 	function setRelationTables($secmodule){
 		$rel_tables = array (
 			"Products" =>array("vtiger_products"=>array("vendor_id","productid"),"vtiger_vendor"=>"vendorid"),
@@ -463,6 +480,9 @@ class Vendors extends CRMEntity {
 	}
 
 	// Function to unlink all the dependent entities of the given Entity by Id
+	/**
+	 * @return void
+	 */
 	function unlinkDependencies($module, $id) {
 		global $log;
 		//Deleting Vendor related PO.
@@ -518,6 +538,9 @@ class Vendors extends CRMEntity {
 		parent::unlinkDependencies($module, $id);
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_related_module($module, $crmid, $with_module, $with_crmids, $otherParams = array()) {
 		$adb = PearDatabase::getInstance();
 
@@ -534,6 +557,9 @@ class Vendors extends CRMEntity {
 	}
 
 	// Function to unlink an entity with given Id from another entity
+	/**
+	 * @return void
+	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
 		global $log;
 		if(empty($return_module) || empty($return_id)) return;

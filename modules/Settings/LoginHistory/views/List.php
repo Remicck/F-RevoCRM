@@ -10,6 +10,9 @@
 
 class Settings_LoginHistory_List_View extends Settings_Vtiger_List_View {
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		$viewer = $this->getViewer($request);
 		$this->initializeUsersList($request);
@@ -18,6 +21,9 @@ class Settings_LoginHistory_List_View extends Settings_Vtiger_List_View {
 		parent::preProcess($request, false);
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$viewer->assign('IS_PORTAL',$request->get('search_value'));
@@ -26,6 +32,9 @@ class Settings_LoginHistory_List_View extends Settings_Vtiger_List_View {
 		parent::process($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	function initializeUsersList(Vtiger_Request $request){
 		$viewer = $this->getViewer($request);
 		$loginHistoryRecordModel = new  Settings_LoginHistory_Record_Model();

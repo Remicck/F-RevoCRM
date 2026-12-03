@@ -10,6 +10,9 @@
 
 class Faq_Edit_View extends Vtiger_Edit_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();

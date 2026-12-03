@@ -244,11 +244,17 @@ require_once 'include/Webservices/DescribeObject.php';
 		return $output;
 	}
 	
+	/**
+	 * @return bool|int
+	 */
 	function vtws_getSeconds($modifiedTimeString){
 		//TODO handle timezone and change time to gmt.
 		return strtotime($modifiedTimeString);
 	}
 
+	/**
+	 * @return bool
+	 */
 	function vtws_isRecordDeleted($recordDetails,$deleteColumnDetails,$deletedValues){
 		$deletedRecord = false;
 		$i=0;
@@ -261,6 +267,9 @@ require_once 'include/Webservices/DescribeObject.php';
 		return $deletedRecord;
 	}
 
+	/**
+	 * @return string
+	 */
 	function vtws_getEmailFromClause(){
 		$q = "FROM vtiger_activity
 				INNER JOIN vtiger_crmentity ON vtiger_activity.activityid = vtiger_crmentity.crmid
@@ -275,6 +284,9 @@ require_once 'include/Webservices/DescribeObject.php';
 		return $q;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getSyncQueryBaseTable($elementType){
 		if($elementType!="Calendar" && $elementType!="Events"){
 			return "vtiger_crmentity";
@@ -286,6 +298,9 @@ require_once 'include/Webservices/DescribeObject.php';
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	function getCalendarTypeCondition($elementType){
 		if($elementType == "Events")
 			$activityCondition = "vtiger_activity.activitytype !='Task' and vtiger_activity.activitytype !='Emails'";
@@ -294,6 +309,9 @@ require_once 'include/Webservices/DescribeObject.php';
 		return $activityCondition;
 	}
     
+    /**
+     * @return list<int|string>
+     */
     function getSelectClauseFields($module,$moduleMeta,$user){
         $moduleFieldNames = $moduleMeta->getModuleFields();
         $inventoryModules = getInventoryModules();

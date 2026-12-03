@@ -103,10 +103,16 @@ class ModComments_Module_Model extends Vtiger_Module_Model{
 		return $rollupSettings;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isStarredEnabled() {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isTagsEnabled() {
 		return false;
 	}

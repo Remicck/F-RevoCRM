@@ -4,6 +4,9 @@ require_once 'vtlib/Vtiger/Module.php';
 require_once dirname(__FILE__) .'/ModTracker.php';
 class ModTrackerUtils
 {
+	/**
+	 * @return void
+	 */
 	static function modTrac_changeModuleVisibility($tabid,$status) {
 		if($status == 'module_disable'){
 			ModTracker::disableTrackingForModule($tabid);

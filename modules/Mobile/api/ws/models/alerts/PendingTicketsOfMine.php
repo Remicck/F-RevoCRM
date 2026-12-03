@@ -19,6 +19,9 @@ class Mobile_WS_AlertModel_PendingTicketsOfMine extends Mobile_WS_AlertModel {
 		$this->description='Alert sent when ticket assigned is not yet closed';
 	}
 	
+	/**
+	 * @return string
+	 */
 	function query() {
 		$sql = "SELECT crmid FROM vtiger_troubletickets INNER JOIN 
 				vtiger_crmentity ON vtiger_crmentity.crmid=vtiger_troubletickets.ticketid 

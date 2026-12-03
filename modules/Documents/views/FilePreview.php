@@ -27,6 +27,9 @@ class Documents_FilePreview_View extends Vtiger_IndexAjax_View {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');

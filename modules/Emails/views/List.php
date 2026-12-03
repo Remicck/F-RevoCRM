@@ -22,9 +22,15 @@ class Emails_List_View extends Vtiger_List_View {
 		return parent::checkPermission($request);
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		header('Location: index.php?module=MailManager&view=List');
 	}

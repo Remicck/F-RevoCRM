@@ -16,6 +16,9 @@ class Settings_Vtiger_List_View extends Settings_Vtiger_Index_View {
 		parent::__construct();
 	}
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, true);
 
@@ -26,6 +29,9 @@ class Settings_Vtiger_List_View extends Settings_Vtiger_Index_View {
 		$viewer->view('ListViewHeader.tpl', $request->getModule(false));
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$this->initializeListViewContents($request, $viewer);
@@ -34,6 +40,9 @@ class Settings_Vtiger_List_View extends Settings_Vtiger_Index_View {
 
 	/*
 	 * Function to initialize the required data in smarty to display the List View Contents
+	 */
+	/**
+	 * @return void
 	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		$moduleName = $request->getModule();
@@ -137,6 +146,9 @@ class Settings_Vtiger_List_View extends Settings_Vtiger_Index_View {
 		}
 	}
     
+    /**
+     * @return void
+     */
     public function postProcess(Vtiger_Request $request) {
         $viewer = $this->getViewer($request);
         $viewer->view('ListViewFooter.tpl', $request->getModule(false));
@@ -169,6 +181,7 @@ class Settings_Vtiger_List_View extends Settings_Vtiger_Index_View {
      * Setting module related Information to $viewer (for Vtiger7)
      * @param mixed $request
      * @param mixed $moduleModel
+     * @return void
      */
     public function setModuleInfo($request, $moduleModel){
         

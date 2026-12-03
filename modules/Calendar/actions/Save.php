@@ -24,6 +24,9 @@ class Calendar_Save_Action extends Vtiger_Save_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		try {
 			$recordModel = $this->saveRecord($request);

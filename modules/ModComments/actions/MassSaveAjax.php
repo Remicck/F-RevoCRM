@@ -20,6 +20,9 @@ class ModComments_MassSaveAjax_Action extends Vtiger_Mass_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordModels = $this->getRecordModelsFromRequest($request);
 		foreach($recordModels as $recordId => $recordModel) {

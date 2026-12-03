@@ -18,10 +18,16 @@ class Webforms_Model {
 		$this->setData($values);
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function addField(Webforms_Field_Model $field) {
 		$this->fields[] = $field;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setData($data) {
 		$this->data = $data;
 		if (isset($data["fields"])) {
@@ -38,42 +44,72 @@ class Webforms_Model {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	function hasId() {
 		return!empty($this->data['id']);
 	}
 
+	/**
+	 * @return void
+	 */
 	function setId($id) {
 		$this->data["id"] = $id;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setName($name) {
 		$this->data["name"] = $name;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setTargetModule($module) {
 		$this->data["targetmodule"] = $module;
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function setPublicId($publicid) {
 		$this->data["publicid"] = $publicid;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setEnabled($enabled) {
 		$this->data["enabled"] = $enabled;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setDescription($description) {
 		$this->data["description"] = $description;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setReturnUrl($returnurl) {
 		$this->data["returnurl"] = $returnurl;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setOwnerId($ownerid) {
 		$this->data["ownerid"];
 	}
 
+	/**
+	 * @return void
+	 */
 	function setFields(array $fieldNames, $required, $value) {
 		require_once 'include/fields/DateTimeField.php';
 		foreach ($fieldNames as $ind => $fieldname) {
@@ -108,6 +144,9 @@ class Webforms_Model {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	function getId() {
 		return vtlib_purify($this->data["id"]);
 	}
@@ -116,34 +155,58 @@ class Webforms_Model {
 		return html_entity_decode(vtlib_purify($this->data["name"]));
 	}
 
+	/**
+	 * @return string
+	 */
 	function getTargetModule() {
 		return vtlib_purify($this->data["targetmodule"]);
 	}
 
+	/**
+	 * @return string
+	 */
 	function getPublicId() {
 		return vtlib_purify($this->data["publicid"]);
 	}
 
+	/**
+	 * @return string
+	 */
 	function getEnabled() {
 		return vtlib_purify($this->data["enabled"]);
 	}
     
+	/**
+	 * @return string
+	 */
 	function getDescription() {
 		return vtlib_purify($this->data["description"]);
 	}
 
+	/**
+	 * @return string
+	 */
 	function getReturnUrl() {
 		return vtlib_purify($this->data["returnurl"]);
 	}
 
+	/**
+	 * @return string
+	 */
 	function getOwnerId() {
 		return vtlib_purify($this->data["ownerid"]);
 	}
     
+    /**
+     * @return string
+     */
     function getRoundrobin() {
         return vtlib_purify($this->data["roundrobin"]);
     }
     
+    /**
+     * @return string
+     */
     function getRoundrobinOwnerId() {
         global $adb;
         $roundrobin_userid = vtlib_purify($this->data["roundrobin_userid"]);
@@ -161,12 +224,18 @@ class Webforms_Model {
 		return $this->fields;
 	}
 
+	/**
+	 * @return string
+	 */
 	function generatePublicId($name) {
 		global $adb, $log;
 		$uid = md5(microtime(true) + $name);
 		return $uid;
 	}
 
+	/**
+	 * @return $this
+	 */
 	function retrieveFields() {
 		global $adb;
 		$fieldsResult = $adb->pquery("SELECT * FROM vtiger_webforms_field WHERE webformid=?", array($this->getId()));
@@ -176,6 +245,9 @@ class Webforms_Model {
 		return $this;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function save() {
 		global $adb, $log;
 
@@ -211,6 +283,9 @@ class Webforms_Model {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function delete() {
 		global $adb, $log;
 
@@ -219,6 +294,9 @@ class Webforms_Model {
 		return true;
 	}
 
+	/**
+	 * @return bool|Webforms_Model
+	 */
 	static function retrieveWithPublicId($publicid) {
 		global $adb, $log;
 
@@ -232,6 +310,9 @@ class Webforms_Model {
 		return $model;
 	}
 
+	/**
+	 * @return bool|Webforms_Model
+	 */
 	static function retrieveWithId($data) {
 		global $adb, $log;
 
@@ -246,6 +327,9 @@ class Webforms_Model {
 		return $model;
 	}
 
+	/**
+	 * @return list<Webforms_Model>
+	 */
 	static function listAll() {
 		global $adb, $log;
 		$webforms = array();
@@ -262,6 +346,9 @@ class Webforms_Model {
 		return $webforms;
 	}
 
+	/**
+	 * @return bool
+	 */
 	static function isWebformField($webformid, $fieldname) {
 		global $adb, $log;
 
@@ -270,6 +357,9 @@ class Webforms_Model {
 		return (($adb->num_rows($result)) ? true : false);
 	}
 
+	/**
+	 * @return bool
+	 */
 	static function isCustomField($fieldname) {
 		if (substr($fieldname, 0, 3) === "cf_") {
 			return true;
@@ -288,6 +378,9 @@ class Webforms_Model {
 		return $required;
 	}
 
+	/**
+	 * @return bool|list<string>
+	 */
 	static function retrieveDefaultValue($webformid, $fieldname) {
 		require_once 'include/fields/DateTimeField.php';
 		global $adb,$current_user,$current_;
@@ -306,6 +399,9 @@ class Webforms_Model {
 		return $defaultvalue;
 	}
 
+	/**
+	 * @return bool
+	 */
 	static function existWebformWithName($name) {
 		global $adb;
 		$checkSQL = "SELECT 1 FROM vtiger_webforms WHERE name=?";
@@ -316,6 +412,9 @@ class Webforms_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	static function isActive($field, $mod) {
 		global $adb;
 		$tabid = getTabid($mod);
@@ -334,6 +433,7 @@ class Webforms_Model {
 	 * @global $current_user
 	 * @param array $wsRecord - Webservice record array of created target module record returned by vtws_create().
 	 * @throws Exception - Throws exception if size of all uploaded files exceeds 50MB.
+	 * @return void
 	 */
 	function createDocuments($wsRecord) {
 		global $current_user;

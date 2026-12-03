@@ -50,6 +50,9 @@ class Google_Oauth_Connector {
         $this->db = PearDatabase::getInstance();
     }
 
+    /**
+     * @return string
+     */
     protected function getCurrentUrl() {
         global $_SERVER;
         /**
@@ -72,6 +75,9 @@ class Google_Oauth_Connector {
         return $protocol . $host . $port . $php_request_uri;
     }
 
+    /**
+     * @return bool
+     */
     function hasStoredToken($service, $accessToken = false, $requestToken = false) {
         if(!$this->userId)
             $this->userId = Users_Record_Model::getCurrentUserModel()->getId();
@@ -100,6 +106,7 @@ class Google_Oauth_Connector {
      * TODO:
      * Store token-data in DB instead of serializing in session.
      * Rebuild object with the token-data stored.
+     * @return void
      */
     protected function storeAccessToken($service, $token) {
         $user = Users_Record_Model::getCurrentUserModel();
@@ -126,6 +133,9 @@ class Google_Oauth_Connector {
         return $token;
     }
 
+    /**
+     * @return void
+     */
     protected function storeRequestToken($service, $token) {
         $user = Users_Record_Model::getCurrentUserModel();
         $query = "DELETE FROM vtiger_google_oauth where service=? and userid=?";
@@ -179,6 +189,9 @@ class Google_Oauth_Connector {
     }
     
     
+	 /**
+	  * @return void
+	  */
 	 public static function initializeSchema(){
 		 if(!Vtiger_Utils::CheckTable('vtiger_google_oauth')) {
                 Vtiger_Utils::CreateTable('vtiger_google_oauth',

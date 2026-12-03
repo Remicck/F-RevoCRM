@@ -24,6 +24,9 @@ function __vt_add($arr){
 	}
 }
 
+/**
+ * @return float|int|string
+ */
 function __vt_sub($arr){
 	if(sizeof($arr)==1){
 		return -$arr[0];
@@ -37,36 +40,60 @@ function __vt_sub($arr){
 	}
 }
 
+/**
+ * @return float|int
+ */
 function __vt_mul($arr){
 	return $arr[0]*$arr[1];
 }
 
+/**
+ * @return float|int
+ */
 function __vt_div($arr){
 	if($arr[1] == 0 || empty($arr[1]))
 		return 0;
 	return $arr[0]/$arr[1];
 }
 
+/**
+ * @return bool
+ */
 function __vt_equals($arr){
 	return $arr[0] == $arr[1];
 }
 
+/**
+ * @return bool
+ */
 function __vt_ltequals($arr) {
 	return $arr[0] <= $arr[1];
 }
 
+/**
+ * @return bool
+ */
 function __vt_gtequals($arr) {
 	return $arr[0] >= $arr[1];
 }
 
+/**
+ * @return bool
+ */
 function __vt_lt($arr) {
 	return $arr[0] < $arr[1];
 }
 
+/**
+ * @return bool
+ */
 function __vt_gt($arr) {
 	return $arr[0] > $arr[1];
 }
 
+/**
+ * @return string
+ */
 function __vt_concat($arr){
 	return implode($arr);
 }
@@ -77,6 +104,9 @@ function __vt_concat($arr){
  * @return int difference timestamp
  */
 
+/**
+ * @return int|string
+ */
 function __vt_time_diff($arr) {
 	$storedTimeZone = date_default_timezone_get();
 	$defaultTimezone = vglobal('default_timezone');
@@ -187,6 +217,9 @@ function __vt_time_diffdays($arr) {
 	return $days_diff;
 }
 
+/**
+ * @return string
+ */
 function __vt_add_days($arr) {
 
 	if (php7_count($arr) > 1) {
@@ -205,6 +238,9 @@ function __vt_add_days($arr) {
 	return $date;
 }
 
+/**
+ * @return string
+ */
 function __vt_sub_days($arr) {
 
 	if (php7_count($arr) > 1) {
@@ -222,6 +258,9 @@ function __vt_sub_days($arr) {
 	$date = date('Y-m-d', $baseDate - ($noOfDays * 24 * 60 * 60));
 	return $date;
 }
+/**
+ * @return int
+ */
 function __vt_get_age($arr){
 	$time_current = date('Y/m/d');
 	$time_current_int = (int)date('Ymd', strtotime($time_current)); 
@@ -230,6 +269,9 @@ function __vt_get_age($arr){
 	return $age;
 }
 
+/**
+ * @return string
+ */
 function __vt_get_date($arr) {
 	$type = $arr[0];
 	switch ($type) {
@@ -244,6 +286,9 @@ function __vt_get_date($arr) {
 	}
 }
 
+/**
+ * @return string
+ */
 function __vt_add_time($arr) {
 	if(php7_count($arr) > 1) {
 		$baseTime = $arr[0];
@@ -256,6 +301,9 @@ function __vt_add_time($arr) {
 	return date('H:i:s',$endTime);
 }
 
+/**
+ * @return string
+ */
 function __vt_sub_time($arr) {
 	if(php7_count($arr) > 1) {
 		$baseTime = $arr[0];
@@ -268,6 +316,9 @@ function __vt_sub_time($arr) {
 	return date('H:i:s',$endTime);
 }
 
+/**
+ * @return float|int
+ */
 function __vt_power($elements) {
 	if(!empty($elements[0])) {
 		$exponent = ($elements[1]) ? $elements[1] : 0;

@@ -28,10 +28,16 @@ class Google_Calendar_Controller  extends WSAPP_SynchronizeController{
          return $connector->setName('Vtiger_'.$targetName);
      }
 	
+    /**
+     * @return string
+     */
     public function getSyncType() {
         return WSAPP_SynchronizeController::WSAPP_SYNCHRONIZECONTROLLER_USER_SYNCTYPE;
     }
     
+    /**
+     * @return string
+     */
     public function getSourceType() {
         return 'Events';
     }

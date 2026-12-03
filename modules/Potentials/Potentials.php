@@ -97,10 +97,16 @@ class Potentials extends CRMEntity {
             $this->db = PearDatabase::getInstance();
             $this->column_fields = getColumnFields('Potentials');
         }   
+        /**
+         * @return void
+         */
         function Potentials() {
             self::__construct();
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_module($module)
 	{
 	}
@@ -108,6 +114,7 @@ class Potentials extends CRMEntity {
 	/** Function to create list query
 	* @param mixed $order_by reference variable - where condition is passed when the query is executed
 	* Returns Query.
+	* @return string
 	*/
 	function create_list_query($order_by, $where)
 	{
@@ -146,6 +153,7 @@ class Potentials extends CRMEntity {
 	* @param mixed $where reference variable - order by is passed when the query is executed
 	* @param mixed reference variable - where condition is passed when the query is executed
 	* Returns Export Potentials Query.
+	* @return string
 	*/
 	function create_export_query($where)
 	{
@@ -446,6 +454,7 @@ class Potentials extends CRMEntity {
 	* Function to get Potential related Task & Event which have activity type Held, Completed or Deferred.
 	* @param  integer   $id
 	* returns related Task or Event record in array format
+	* @return string
 	*/
 	function get_history($id)
 	{
@@ -600,6 +609,7 @@ class Potentials extends CRMEntity {
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;
@@ -644,6 +654,9 @@ class Potentials extends CRMEntity {
 	 * @param - $module primary module name
 	 * @param - $secmodule secondary module name
 	 * returns the query string formed on fetching the related data for report for secondary module
+	 */
+	/**
+	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
 		$matrix = $queryPlanner->newDependencyMatrix();
@@ -696,6 +709,9 @@ class Potentials extends CRMEntity {
 	 * @param - $secmodule secondary module name
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
+	/**
+	 * @return array<string, list<string>|string>
+	 */
 	function setRelationTables($secmodule){
 		$rel_tables = array (
 			"Calendar" => array("vtiger_seactivityrel"=>array("crmid","activityid"),"vtiger_potential"=>"potentialid"),
@@ -711,6 +727,9 @@ class Potentials extends CRMEntity {
 	}
 
 	// Function to unlink all the dependent entities of the given Entity by Id
+	/**
+	 * @return void
+	 */
 	function unlinkDependencies($module, $id) {
 		global $log;
 		/*//Backup Activity-Potentials Relation
@@ -731,6 +750,9 @@ class Potentials extends CRMEntity {
 	}
 
 	// Function to unlink an entity with given Id from another entity
+	/**
+	 * @return void
+	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
 		global $log;
 		if(empty($return_module) || empty($return_id)) return;
@@ -765,6 +787,9 @@ class Potentials extends CRMEntity {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_related_module($module, $crmid, $with_module, $with_crmids, $otherParams = array()) {
 		$adb = PearDatabase::getInstance();
 
@@ -818,6 +843,7 @@ class Potentials extends CRMEntity {
 	 * Invoked when special actions are to be performed on the module.
 	 * @param String $moduleName Module name
 	 * @param String $eventType Event Type
+	 * @return void
 	 */
 	function vtlib_handler($moduleName, $eventType) {
 		if ($moduleName == 'Potentials') {

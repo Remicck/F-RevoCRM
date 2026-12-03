@@ -20,10 +20,16 @@ class Inventory_TaxRegion_Model extends Vtiger_Base_Model {
 		return $this->get('name');
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEditRegionUrl() {
 		return '?module=Vtiger&parent=Settings&view=TaxAjax&mode=editTaxRegion&taxRegionId='.$this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getDeleteRegionUrl() {
 		return '?module=Vtiger&parent=Settings&action=TaxAjax&mode=deleteTaxRegion&taxRegionId='.$this->getId();
 	}

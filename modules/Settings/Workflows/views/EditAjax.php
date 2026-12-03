@@ -11,10 +11,16 @@
 
 class Settings_Workflows_EditAjax_View extends Settings_Workflows_Edit_View {
 
+   /**
+    * @return bool
+    */
    public function preProcess(Vtiger_Request $request, $display=true) {
       return true;
    }
 
+   /**
+    * @return bool
+    */
    public function postProcess(Vtiger_Request $request) {
       return true;
    }
@@ -24,6 +30,9 @@ class Settings_Workflows_EditAjax_View extends Settings_Workflows_Edit_View {
       $this->exposeMethod('getWorkflowConditions');
    }
 
+   /**
+    * @return void
+    */
    public function process(Vtiger_Request $request) {
       $mode = $request->get('mode');
       if (!empty($mode)) {
@@ -32,6 +41,9 @@ class Settings_Workflows_EditAjax_View extends Settings_Workflows_Edit_View {
       }
    }
 
+   /**
+    * @return void
+    */
    function getWorkflowConditions(Vtiger_Request $request) {
       $viewer = $this->getViewer($request);
       $moduleName = $request->getModule();

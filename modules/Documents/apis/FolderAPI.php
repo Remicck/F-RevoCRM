@@ -141,6 +141,9 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 		));
 	}
 
+	/**
+	 * @return void
+	 */
 	public function save($request) {
 		$moduleName = $request->getModule();
 		$folderName = $request->get('foldername');
@@ -332,6 +335,9 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 		return $segments;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function delete($request) {
 		$moduleName = $request->getModule();
 		$folderId = $request->get('folderid');
@@ -628,6 +634,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	 * @param int $parentFolderId 指定された親フォルダ（0 はルート）
 	 * @param string $moduleName
 	 * @throws Exception 妥当でない場合
+	 * @return void
 	 */
 	private function assertValidParentFolder($db, $folderId, $parentFolderId, $moduleName) {
 		if ($parentFolderId <= 0) {
@@ -676,6 +683,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	 * @param PearDatabase $db
 	 * @param int $folderId 0 はルート（フォルダ単位の制限なし）
 	 * @throws Exception 権限が無い場合
+	 * @return void
 	 */
 	private function assertCanEditFolder($db, $folderId) {
 		$folderId = (int) $folderId;
@@ -700,6 +708,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	 * @param PearDatabase $db
 	 * @param int $folderId
 	 * @param array|null $permissions 画面から送られた権限（未指定は null）
+	 * @return void
 	 */
 	private function addDefaultFolderPermission($db, $folderId, $permissions = null) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -725,6 +734,9 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 		Documents_FolderPermission::clearCache();
 	}
 
+	/**
+	 * @return void
+	 */
 	function validateRequest(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (in_array($mode, array('tree', 'getPermissions', 'getPermissionTargets'))) {

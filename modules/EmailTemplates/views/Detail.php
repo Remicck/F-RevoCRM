@@ -23,6 +23,9 @@ class EmailTemplates_Detail_View extends Vtiger_Index_View {
         return true;
     }
     
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);
 
@@ -58,10 +61,16 @@ class EmailTemplates_Detail_View extends Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	function preProcessTplName(Vtiger_Request $request) {
 		return 'DetailViewPreProcess.tpl';
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$record = $request->get('record');

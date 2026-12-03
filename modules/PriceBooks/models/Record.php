@@ -47,6 +47,7 @@ class PriceBooks_Record_Model extends Vtiger_Record_Model {
 	 * Function updates ListPrice for PriceBook-Product/Service relation
 	 * @param int $relatedRecordId - Product/Service Id
 	 * @param int $price - listprice
+	 * @return void
 	 */
 	function updateListPrice($relatedRecordId, $price) {
 		$db = PearDatabase::getInstance();
@@ -65,6 +66,7 @@ class PriceBooks_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function deletes the List Price for PriceBooks-Product/Services relationship
 	 * @param int $relatedRecordId - Product/Service Id
+	 * @return void
 	 */
 	function deleteListPrice($relatedRecordId) {
 		$db = PearDatabase::getInstance();

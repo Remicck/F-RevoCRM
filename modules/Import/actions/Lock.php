@@ -13,10 +13,16 @@ class Import_Lock_Action extends Vtiger_Action_Controller {
 	public function  __construct() {
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function process(Vtiger_Request $request) {
 		return false;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function lock($importId, $module, $user) {
 		$adb = PearDatabase::getInstance();
 
@@ -35,6 +41,9 @@ class Import_Lock_Action extends Vtiger_Action_Controller {
 						array($adb->getUniqueID('vtiger_import_locks'), $user->id, getTabid($module), $importId, date('Y-m-d H:i:s')));
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function unLock($user, $module=false) {
 		$adb = PearDatabase::getInstance();
 		if(Vtiger_Utils::CheckTable('vtiger_import_locks')) {

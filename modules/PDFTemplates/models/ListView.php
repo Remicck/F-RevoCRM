@@ -13,6 +13,9 @@ class PDFTemplates_ListView_Model extends Vtiger_ListView_Model {
 	private $querySelectColumns = array('templatename', 'foldername', 'systemtemplate', 'module', 'description');
 	private $listViewColumns = array('templatename', 'description', 'module');
 
+	/**
+	 * @return $this
+	 */
 	public function addColumnToSelectClause($columName) {
 		if (!is_array($columName))
 			$columNameList = array($columName);
@@ -182,6 +185,9 @@ class PDFTemplates_ListView_Model extends Vtiger_ListView_Model {
 		return $links;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getQuery() {
 		$listQuery = 'SELECT templateid,'.implode(',',$this->querySelectColumns).' FROM vtiger_pdftemplates
 						LEFT JOIN vtiger_tab ON vtiger_tab.name = vtiger_pdftemplates.module

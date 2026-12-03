@@ -29,6 +29,9 @@ class Calendar_CalendarActions_Action extends Vtiger_BasicAjax_Action {
 		return $permissions;
 	}
     
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode) && $this->isMethodExposed($mode)) {
@@ -37,6 +40,9 @@ class Calendar_CalendarActions_Action extends Vtiger_BasicAjax_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function fetchAgendaViewEventDetails(Vtiger_Request $request) {
 			$result = array();
 			$eventId = $request->get('id');

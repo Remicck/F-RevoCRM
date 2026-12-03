@@ -26,6 +26,9 @@ class Calendar_Detail_View extends Vtiger_Detail_View {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);
 

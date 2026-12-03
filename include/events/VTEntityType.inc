@@ -41,6 +41,9 @@ class VTEntityType{
 		return $arr;
 	}
 	
+	/**
+	 * @return VTFieldType
+	 */
 	function getFieldType($fieldName){
 		$adb = $this->adb;
 		$result = $adb->pquery("select * from vtiger_field where fieldname=? and tabid=? and vtiger_field.presence in (0,2)", 

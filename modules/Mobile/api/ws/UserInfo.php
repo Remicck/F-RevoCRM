@@ -11,6 +11,9 @@ include_once dirname(__FILE__) . '/../../api/ws/LoginAndFetchModules.php';
 
 class Mobile_WS_UserInfo extends Mobile_WS_Controller {
 
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		$current_user = $this->getActiveUser();
 		
@@ -49,6 +52,9 @@ class Mobile_WS_UserInfo extends Mobile_WS_Controller {
 		return $response;
 	}
 	
+	/**
+	 * @return string
+	 */
 	function _getDefaultApp() {
 		return '';
 	}

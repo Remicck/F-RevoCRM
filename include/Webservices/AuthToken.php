@@ -8,6 +8,9 @@
  * All Rights Reserved.
  *************************************************************************************/
 	
+	/**
+	 * @return array<string, int|string>
+	 */
 	function vtws_getchallenge($username){
 		
 		global $adb;

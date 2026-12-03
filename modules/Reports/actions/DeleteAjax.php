@@ -17,6 +17,9 @@ class Reports_DeleteAjax_Action extends Vtiger_DeleteAjax_Action {
 		return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');

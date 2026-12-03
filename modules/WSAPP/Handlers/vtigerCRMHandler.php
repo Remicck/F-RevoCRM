@@ -456,15 +456,24 @@ class vtigerCRMHandler extends SyncHandler {
 		return $transformedRecords;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setClientSyncType($syncType = 'user') {
 		$this->clientSyncType = $syncType;
 		return $this;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isClientUserSyncType() {
 		return ($this->clientSyncType == 'user') ? true : false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isClientUserAndGroupSyncType() {
 		return ($this->clientSyncType == 'userandgroup') ? true : false;
 	}

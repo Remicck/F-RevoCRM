@@ -32,6 +32,9 @@ class Vtiger_MailBox {
 
 	/** DEBUG functionality. */
 	var $debug = false;
+	/**
+	 * @return void
+	 */
 	function log($message, $force=false) {
 		global $log;
 		if($log && ($force || $this->debug)) { $log->debug($message); }
@@ -70,6 +73,7 @@ class Vtiger_MailBox {
 
 	/**
 	 * Connect to mail box folder.
+	 * @return bool
 	 */
 	function connect($folder='INBOX') {
 		$imap = false;
@@ -199,6 +203,7 @@ class Vtiger_MailBox {
 	 * Fetch the email based on the messageid.
 	 * @param $messageid messageid of the email
 	 * @param $fetchbody set to false to defer fetching the body, (default: true)
+	 * @return Vtiger_MailRecord
 	 */
 	function getMessage($messageid, $fetchbody=true) {
 		return new Vtiger_MailRecord($this->_imap, $messageid, $fetchbody);
@@ -206,6 +211,7 @@ class Vtiger_MailBox {
 
 	/**
 	 * Mark the message in the mailbox.
+	 * @return void
 	 */
 	function markMessage($messageid) {
 		$markas = $this->_scannerinfo->markas;
@@ -221,6 +227,7 @@ class Vtiger_MailBox {
 
 	/**
 	 * Close the open IMAP connection.
+	 * @return void
 	 */
 	function close() {
 		if($this->_needExpunge) {

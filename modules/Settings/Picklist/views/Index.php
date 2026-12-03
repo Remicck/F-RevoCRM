@@ -11,6 +11,9 @@
 
 class Settings_Picklist_Index_View extends Settings_Vtiger_Index_View {
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         
         $sourceModule = $request->get('source_module');

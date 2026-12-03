@@ -30,6 +30,7 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to delete the pdf template
 	 * @param mixed $recordIds
+	 * @return void
 	 */
 	public function delete(){
 		$this->getModule()->deleteRecord($this);
@@ -38,6 +39,7 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to delete all the pdf templates
 	 * @param mixed $recordIds
+	 * @return void
 	 */
 	public function deleteAllRecords(){
 		$this->getModule()->deleteAllRecords();
@@ -75,6 +77,9 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
         return $this->get('subject');
     }
 	
+	/**
+	 * @return bool
+	 */
 	public function isSystemTemplate() {
 		if($this->get('systemtemplate') == '1') {
 			return true;
@@ -117,6 +122,9 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
         return $recordModels;
     }
 	
+	/**
+	 * @return PDFTemplates_Record_Model|null
+	 */
 	public static function getSystemTemplateBySubject($subject) {
         $db = PearDatabase::getInstance();
 		$sql = 'SELECT * FROM vtiger_pdftemplates WHERE subject = ? AND systemtemplate = ?';
@@ -131,6 +139,9 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 		}
     }
 
+	/**
+	 * @return bool
+	 */
 	public function isDeleted() {
 		if ($this->get('deleted') == '1') {
 			return true;
@@ -139,6 +150,9 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateImageName($imageName) {
 		$db = PearDatabase::getInstance();
 		if (!empty($imageName)) {

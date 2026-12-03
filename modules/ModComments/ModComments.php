@@ -18,6 +18,7 @@ class ModComments extends ModCommentsCore {
 	 * Invoked when special actions are performed on the module.
 	 * @param String $modulename Module name
 	 * @param String $event_type Event Type (module.postinstall, module.disabled, module.enabled, module.preuninstall)
+	 * @return void
 	 */
 	function vtlib_handler($modulename, $event_type) {
 		parent::vtlib_handler($modulename, $event_type);
@@ -36,6 +37,7 @@ class ModComments extends ModCommentsCore {
 	 * Transfer the comment records from one parent record to another.
 	 * @param mixed $currentParentId CRMID Source parent record id
 	 * @param mixed $targetParentId CRMID Target parent record id
+	 * @return void
 	 */
 	static function transferRecords($currentParentId, $targetParentId) {
 		global $adb;
@@ -117,6 +119,7 @@ class ModComments extends ModCommentsCore {
 
 	/**
 	 * Wrap this instance as a model
+	 * @return ModComments_CommentsModel
 	 */
 	function getAsCommentModel() {
 		return new ModComments_CommentsModel($this->column_fields);
@@ -131,6 +134,7 @@ class ModComments extends ModCommentsCore {
 	 * Function to copy the comments from parent record to the target record.
 	 * @param mixed $currentParentId
 	 * @param mixed $targetParentId
+	 * @return void
 	 */
 	public static function copyCommentsToRelatedRecord($currentParentId, $targetParentId) {
 		$db = PearDatabase::getInstance();

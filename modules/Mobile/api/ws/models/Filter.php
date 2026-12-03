@@ -20,6 +20,9 @@ class Mobile_WS_FilterModel {
 		$this->customView = new CustomView($moduleName);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function setUser($userInstance) {
 		$this->user = $userInstance;
 	}
@@ -34,10 +37,16 @@ class Mobile_WS_FilterModel {
 		return $query;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function queryParameters() {
 		return false;
 	}
 	
+	/**
+	 * @return Mobile_WS_FilterModel
+	 */
 	static function modelWithId($moduleName, $filterid) {
 		$model = new Mobile_WS_FilterModel($moduleName);
 		$model->filterid = $filterid;

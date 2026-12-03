@@ -10,6 +10,9 @@
 
 class Settings_SMSNotifier_SaveAjax_Action extends Settings_Vtiger_Index_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$qualifiedModuleName = $request->getModule(false);
@@ -59,6 +62,9 @@ class Settings_SMSNotifier_SaveAjax_Action extends Settings_Vtiger_Index_Action 
 		$response->emit();
 	}
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

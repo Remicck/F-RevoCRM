@@ -10,6 +10,9 @@
 
 class PBXManager_List_View extends Vtiger_List_View {
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -32,6 +35,9 @@ class PBXManager_List_View extends Vtiger_List_View {
 		$viewer->view('ListViewContents.tpl', $moduleName);
 	}
 
+	/**
+	 * @return array<string, bool>
+	 */
 	public function getRecordActionsFromModule($moduleModel) {
 		$recordActions = array();
 		$recordActions['edit'] = false;

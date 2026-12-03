@@ -11,6 +11,9 @@
 
 class Settings_LanguageConverter_EditAjax_View extends Settings_Vtiger_IndexAjax_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();

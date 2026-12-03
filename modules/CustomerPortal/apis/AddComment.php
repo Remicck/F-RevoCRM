@@ -12,6 +12,9 @@ include_once dirname(__FILE__).'/SaveRecord.php';
 
 class CustomerPortal_AddComment extends CustomerPortal_SaveRecord {
 
+	/**
+	 * @return CustomerPortal_API_Response|null
+	 */
 	function process(CustomerPortal_API_Request $request) {
 		$response = new CustomerPortal_API_Response();
 		global $adb;

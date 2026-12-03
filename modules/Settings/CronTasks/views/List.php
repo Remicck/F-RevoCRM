@@ -12,6 +12,9 @@ include_once 'include/utils/CronDispatcher.php';
 
 class Settings_CronTasks_List_View extends Settings_Vtiger_List_View {
 
+	/**
+	 * @return void
+	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		$moduleName = $request->getModule();
 		$qualifiedModuleName = $request->getModule(false);

@@ -79,6 +79,9 @@ class Inventory_ListView_Model extends Vtiger_ListView_Model {
 		return $links;
 	}
 
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function getExportPDFLinks()
 	{
 		global $adb;

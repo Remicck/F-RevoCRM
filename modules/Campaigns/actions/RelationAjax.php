@@ -42,6 +42,7 @@ class Campaigns_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 	/**
 	 * Function to add relations using related module viewid
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function addRelationsFromRelatedModuleViewId(Vtiger_Request $request) {
 		$sourceRecordId = $request->get('sourceRecord');
@@ -87,6 +88,7 @@ class Campaigns_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 	/**
 	 * Function to update Relation status
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function updateStatus(Vtiger_Request $request) {
 		$relatedModuleName = $request->get('relatedModule');

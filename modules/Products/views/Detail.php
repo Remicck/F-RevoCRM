@@ -29,6 +29,9 @@ class Products_Detail_View extends Vtiger_Detail_View {
 		return $permissions;
 	}
 	
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();

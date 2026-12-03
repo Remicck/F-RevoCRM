@@ -14,10 +14,16 @@ class Users_UserSetup_View extends Vtiger_Index_View {
 		return array();
 	}
     
+    /**
+     * @return bool
+     */
     public function preProcess(Vtiger_Request $request, $display=true) {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$userName = $request->get('user_name');
@@ -59,6 +65,9 @@ class Users_UserSetup_View extends Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return true;
 	}

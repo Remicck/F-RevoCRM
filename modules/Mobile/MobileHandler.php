@@ -9,6 +9,9 @@
  ************************************************************************************/
 class MobileHandler extends VTEventHandler {
 
+	/**
+	 * @return void
+	 */
 	function handleEvent($eventName, $data) {
 
 		if($eventName == 'vtiger.entity.beforesave') {

@@ -149,6 +149,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 	/**
 	 * Function to save the mapping info
 	 * @param array $mapping info
+	 * @return void
 	 */
 	public function save($mapping) {
 		$db = PearDatabase::getInstance();
@@ -281,6 +282,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 	/**
 	 * Function to delate the mapping
 	 * @param array $mappingIdsList
+	 * @return void
 	 */
 	public static function deleteMapping($mappingIdsList) {
 		$db = PearDatabase::getInstance();

@@ -12,6 +12,7 @@ class Settings_Webforms_ListView_Model extends Settings_Vtiger_ListView_Model {
     
      /**
 	 * Function which returns Basic List Query for webform. 
+	 * @return string
 	 */
     public function getBasicListQuery() {
         $module = $this->getModule();

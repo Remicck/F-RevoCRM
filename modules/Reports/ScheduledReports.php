@@ -36,6 +36,9 @@ class VTScheduledReport extends Reports {
 		parent::__construct($reportid);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function getReportScheduleInfo() {
 		global $adb;
 
@@ -119,6 +122,9 @@ class VTScheduledReport extends Reports {
 		return $recipientsEmails;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function sendEmail() {
 		global $currentModule;
 		require_once 'vtlib/Vtiger/Mailer.php';
@@ -172,6 +178,9 @@ class VTScheduledReport extends Reports {
 		}
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getNextTriggerTime() {
 		$scheduleInfo = $this->scheduledInterval;
 
@@ -244,6 +253,9 @@ class VTScheduledReport extends Reports {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateNextTriggerTime() {
 		$adb = $this->db;
 
@@ -254,6 +266,9 @@ class VTScheduledReport extends Reports {
 		$adb->pquery('UPDATE vtiger_scheduled_reports SET next_trigger_time=? WHERE reportid=?', array($nextTriggerTime, $this->id));
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function generateRecipientOption($type, $value, $name='') {
 		switch($type) {
 			case "users"	:	if(empty($name)) $name = getUserFullName($value);
@@ -279,6 +294,9 @@ class VTScheduledReport extends Reports {
 		return '<option value="'.$optionValue.'">'.$optionName.'</option>';
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getSelectedRecipientsHTML() {
 		$selectedRecipientsHTML = '';
 		if(!empty($this->scheduledRecipients)) {
@@ -291,6 +309,9 @@ class VTScheduledReport extends Reports {
 		return $selectedRecipientsHTML;
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getAvailableUsersHTML() {
 		$userDetails = getAllUserName();
 		$usersHTML = '<select id="availableRecipients" name="availableRecipients" multiple size="10" class="small crmFormList">';
@@ -301,6 +322,9 @@ class VTScheduledReport extends Reports {
 		return $usersHTML;
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getAvailableGroupsHTML() {
 		$grpDetails = getAllGroupName();
 		$groupsHTML = '<select id="availableRecipients" name="availableRecipients" multiple size="10" class="small crmFormList">';
@@ -311,6 +335,9 @@ class VTScheduledReport extends Reports {
 		return $groupsHTML;
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getAvailableRolesHTML() {
 		$roleDetails = getAllRoleDetails();
 		$rolesHTML = '<select id="availableRecipients" name="availableRecipients" multiple size="10" class="small crmFormList">';
@@ -321,6 +348,9 @@ class VTScheduledReport extends Reports {
 		return $rolesHTML;
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getAvailableRolesAndSubordinatesHTML() {
 		$roleDetails = getAllRoleDetails();
 		$rolesAndSubHTML = '<select id="availableRecipients" name="availableRecipients" multiple size="10" class="small crmFormList">';
@@ -331,6 +361,9 @@ class VTScheduledReport extends Reports {
 		return $rolesAndSubHTML;
 	}
 
+	/**
+	 * @return list<VTScheduledReport>
+	 */
 	public static function getScheduledReports($adb, $user) {
 
 		$currentTime = date('Y-m-d H:i:s');
@@ -357,6 +390,9 @@ class VTScheduledReport extends Reports {
 		return $scheduledReports;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function runScheduledReports($adb) {
 		require_once 'modules/com_vtiger_workflow/VTWorkflowUtils.php';
 		$util = new VTWorkflowUtils();

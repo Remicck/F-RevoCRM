@@ -16,10 +16,16 @@ class VTCreateEntityTask extends VTTask {
 	//array which contains the focus instances of reference fields 
 	private $referenceFieldFocusList = array();
 
+	/**
+	 * @return list<string>
+	 */
 	public function getFieldNames() {
 		return array('entity_type', 'reference_field', 'field_value_mapping');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function doTask($entity) {
 		global $adb, $current_user,$default_timezone;
 		$util = new VTWorkflowUtils();

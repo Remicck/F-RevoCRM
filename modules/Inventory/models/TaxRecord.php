@@ -37,18 +37,30 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		return $this->get('method');
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isDeleted() {
 		return $this->get('deleted') == 0 ? false : true;
 	}
 
+	/**
+	 * @return Vtiger_Base_Model
+	 */
 	public function markDeleted() {
 		return $this->set('deleted','1');
 	}
 
+	/**
+	 * @return Vtiger_Base_Model
+	 */
 	public function unMarkDeleted() {
 		return $this->set('deleted','0');
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setType($type) {
 		$this->type = $type;
 		return $this;
@@ -58,18 +70,30 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		return $this->type;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isProductTax() {
 		return ($this->getType() == self::PRODUCT_AND_SERVICE_TAX) ? true : false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isShippingTax() {
 		return ($this->getType() == self::SHIPPING_AND_HANDLING_TAX) ? true : false;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getCreateTaxUrl() {
 		return '?module=Vtiger&parent=Settings&view=TaxAjax&mode=editTax';
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEditTaxUrl() {
 		return '?module=Vtiger&parent=Settings&view=TaxAjax&mode=editTax&type='.$this->getType().'&taxid='.$this->getId();
 	}
@@ -90,6 +114,9 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		return array();
 	}
 
+	/**
+	 * @return string
+	 */
 	private function getTableNameFromType() {
 		$tablename = self::INVENTORY_TAXES_TABLE_NAME;
 
@@ -232,6 +259,9 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		return $recordList;
 	}
 
+	/**
+	 * @return Inventory_TaxRecord_Model
+	 */
 	public static function getInstanceById($id, $type = self::PRODUCT_AND_SERVICE_TAX) {
 		$db = PearDatabase::getInstance();
 		$tablename = self::INVENTORY_TAXES_TABLE_NAME;
@@ -250,6 +280,9 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		return $taxRecordModel;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public static function checkDuplicate($label, $excludedId = false, $type = self::PRODUCT_AND_SERVICE_TAX) {
 		$db = PearDatabase::getInstance();
 		$tablename = self::INVENTORY_TAXES_TABLE_NAME;

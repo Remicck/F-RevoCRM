@@ -25,6 +25,9 @@ class Mobile_WS_PagingModel {
 		return $this->_limit;
 	}
 	
+	/**
+	 * @return float|int
+	 */
 	function currentCount() {
 		return ($this->current() * $this->limit());
 	}
@@ -33,22 +36,37 @@ class Mobile_WS_PagingModel {
 		return $this->_page;
 	}
 	
+	/**
+	 * @return float|int
+	 */
 	function next() {
 		return ($this->current()+1);
 	}
 	
+	/**
+	 * @return float|int
+	 */
 	function previous() {
 		return ($this->current() < 1? 0 : ($this->current()-1));
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function hasNext($countOnPage) {
 		return ($countOnPage >= $this->limit());
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function hasPrevious() {
 		return ($this->start() != 0);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function initStart($page) {
 		
 		if(empty($page)) $page = 0;
@@ -58,10 +76,16 @@ class Mobile_WS_PagingModel {
 		else $this->_start = ($page * $this->_limit);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function setLimit($limit) {
 		$this->_limit = $limit;
 	}
 	
+	/**
+	 * @return Mobile_WS_PagingModel
+	 */
 	static function modelWithPageStart($start) {
 		$instance = new self();
 		$instance->initStart($start);

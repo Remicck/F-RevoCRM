@@ -15,6 +15,9 @@ class VTEntityMethodManager{
 	}
 	
 	
+	/**
+	 * @return void
+	 */
 	function addEntityMethod($moduleName, $methodName, $functionPath, $functionName){
 		$adb = $this->adb;
 		$id = $adb->getUniqueId("com_vtiger_workflowtasks_entitymethod");
@@ -23,6 +26,9 @@ class VTEntityMethodManager{
 	
 	
 	
+	/**
+	 * @return void
+	 */
 	function executeMethod($entityData, $methodName){
 		$adb = $this->adb;
 		$moduleName = $entityData->getModuleName();
@@ -63,6 +69,7 @@ class VTEntityMethodManager{
 	 * Function to remove workflowtasks entity method 
 	 * @param string $moduleName Module Name
 	 * @param string $methodName Entity Method Name.
+	 * @return void
 	 */
 	function removeEntityMethod($moduleName, $methodName){
 		$adb = $this->adb;

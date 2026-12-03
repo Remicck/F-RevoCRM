@@ -17,14 +17,23 @@ class Portal_ListAjax_View extends Vtiger_List_View {
 		$this->exposeMethod('getListViewCount');
 	}
 
+	/**
+	 * @return bool
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if (!empty($mode)) {
@@ -39,6 +48,9 @@ class Portal_ListAjax_View extends Vtiger_List_View {
 		return $countResult;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function getRecordCount(Vtiger_Request $request) {
 
 		$countResult = $this->getListViewCount($request);

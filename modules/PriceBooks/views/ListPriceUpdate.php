@@ -19,9 +19,15 @@ class PriceBooks_ListPriceUpdate_View extends Vtiger_View_Controller {
 		return $permissions;
 	}
 	
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$priceBookId = $request->get('record');
@@ -37,6 +43,9 @@ class PriceBooks_ListPriceUpdate_View extends Vtiger_View_Controller {
 		$viewer->view('ListPriceUpdate.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	function postProcess(Vtiger_Request $request) {
 	}
 }

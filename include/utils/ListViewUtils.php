@@ -516,6 +516,9 @@ function getListQuery($module, $where = '') {
  * Return type void.
  */
 
+/**
+ * @return void
+ */
 function setSessionVar($lv_array, $noofrows, $max_ent, $module = '', $related = '') {
 	$start = '';
 	if ($noofrows >= 1) {
@@ -563,6 +566,9 @@ function setSessionVar($lv_array, $noofrows, $max_ent, $module = '', $related = 
  * Returns an string value
  */
 
+/**
+ * @return string|null
+ */
 function getRelatedTableHeaderNavigation($navigation_array, $url_qry, $module, $related_module, $recordid) {
 	global $log, $app_strings, $adb;
 	$log->debug("Entering getTableHeaderNavigation(" . $navigation_array . "," . $url_qry . "," . $module . "," . $action_val . "," . $viewid . ") method ...");
@@ -631,6 +637,9 @@ function getRelatedTableHeaderNavigation($navigation_array, $url_qry, $module, $
 
 /* Function to get the Entity Id of a given Entity Name */
 
+/**
+ * @return int
+ */
 function getEntityId($module, $entityName) {
 	global $log;
 	$log->info("in getEntityId " . $entityName);
@@ -650,6 +659,9 @@ function getEntityId($module, $entityName) {
 }
 
 // カラム名から関連項目を取得
+/**
+ * @return int
+ */
 function getEntityIdByColumns($module, $referenceValueList, $cache) {
 	global $log;
 	$log->info("in getEntityIdByColumns " . (is_array($referenceValueList) ? json_encode($referenceValueList) : $referenceValueList));
@@ -763,6 +775,9 @@ function VT_getSimpleNavigationValues($start, $size, $total) {
 		'prev' => $prev, 'next' => $next, 'verylast' => $lastPage);
 }
 
+/**
+ * @return string
+ */
 function getRecordRangeMessage($listResult, $limitStartRecord, $totalRows = '') {
 	global $adb, $app_strings;
 	$numRows = $adb->num_rows($listResult);
@@ -787,6 +802,9 @@ function html_strlen($str) {
 	return php7_count($chars);
 }
 
+/**
+ * @return string
+ */
 function html_substr($str, $start, $length = NULL) {
 	if ($length === 0)
 		return "";
@@ -825,6 +843,9 @@ function html_substr($str, $start, $length = NULL) {
 	}
 }
 
+/**
+ * @return float|int
+ */
 function counterValue() {
 	static $counter = 0;
 	$counter = $counter + 1;

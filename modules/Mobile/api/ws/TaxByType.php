@@ -10,6 +10,9 @@
 
 class Mobile_WS_TaxByType extends Mobile_WS_Controller{
     
+    /**
+     * @return Mobile_API_Response
+     */
     function process(Mobile_API_Request $request) {
 		global $current_user;
 		$response = new Mobile_API_Response();
@@ -60,6 +63,9 @@ class Mobile_WS_TaxByType extends Mobile_WS_Controller{
 		}
     }
     
+    /**
+     * @return string|null
+     */
     protected function getTableName($taxType){
         switch($taxType){
             case 'shipping':

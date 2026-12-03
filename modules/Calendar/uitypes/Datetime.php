@@ -19,6 +19,9 @@ class Calendar_Datetime_UIType extends Vtiger_Datetime_UIType {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasTimeComponent($value) {
 		$component = explode(' ', $value);
 		if(!empty($component[1])) {

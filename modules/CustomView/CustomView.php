@@ -67,6 +67,9 @@ class CustomView extends CRMEntity {
                     $this->meta = $this->getMeta($module, $current_user);
             }
         }   
+	/**
+	 * @return void
+	 */
 	function CustomView($module = "") {
             self::__construct($module);
 	}
@@ -198,6 +201,7 @@ class CustomView extends CRMEntity {
 	 * @param $viewid :: Type Integer
 	 * $viewid will make the corresponding selected
 	 * @returns  $customviewCombo :: Type String
+	 * @return string
 	 */
 	function getCustomViewCombo($viewid = '', $markselected = true) {
 		global $adb, $current_user;
@@ -520,6 +524,7 @@ class CustomView extends CRMEntity {
 	 * 		 1 => array('value'=>$filterkey1,'text'=>$mod_strings[$filterkey1],'selected'=>$selected)
 	 * 		 		|
 	 * 		 n => array('value'=>$filterkeyn,'text'=>$mod_strings[$filterkeyn],'selected'=>$selected)
+	 * @return list<array<string, string>>
 	 */
 	function getStdFilterCriteria($selcriteria = "") {
 		global $mod_strings;
@@ -571,6 +576,7 @@ class CustomView extends CRMEntity {
 	 * @returns  $jsStr : Type String
 	 * This function will return the script to set the start data and end date
 	 * for the standard selection criteria
+	 * @return string
 	 */
 	function getCriteriaJS() {
 
@@ -1045,6 +1051,7 @@ class CustomView extends CRMEntity {
 	 *
 	 * @param String $columnname
 	 * @param String $tablename
+	 * @return bool
 	 */
 	function isFieldPresent_ByColumnTable($columnname, $tablename) {
 		global $adb;
@@ -1075,6 +1082,7 @@ class CustomView extends CRMEntity {
 	 * This function will return the columns for the given customfield in comma seperated values in the format
 	 * $tablename.$columnname,$tablename1.$columnname1, ------ $tablenamen.$columnnamen
 	 *
+	 * @return string
 	 */
 	function getCvColumnListSQL($cvid) {
 		global $adb;
@@ -1126,6 +1134,7 @@ class CustomView extends CRMEntity {
 	 * @returns  $stdfiltersql as a string
 	 * This function will return the standard filter criteria for the given customfield
 	 *
+	 * @return string
 	 */
 	function getCVStdFilterSQL($cvid) {
 		global $adb;
@@ -1207,6 +1216,7 @@ class CustomView extends CRMEntity {
 	 * @returns  $advfiltersql as a string
 	 * This function will return the advanced filter criteria for the given customfield
 	 *
+	 * @return string
 	 */
 	// Needs to be modified according to the new advanced filter (support for grouping).
 	// Not modified as of now, as this function is not used for now (Instead Query Generator is used for better performance).
@@ -1402,6 +1412,7 @@ class CustomView extends CRMEntity {
 	 * @param $value :: type string,
 	 * @param $datatype :: type string,
 	 * @returns  $value :: string
+	 * @return string
 	 */
 	function getSalesRelatedName($comparator, $value, $datatype, $tablename, $fieldname) {
 		global $log;
@@ -1510,6 +1521,7 @@ class CustomView extends CRMEntity {
 	 * @param $comparator :: type string
 	 * @param $value :: type string
 	 * @returns  $rtvalue in the format $comparator $value
+	 * @return string
 	 */
 	function getAdvComparator($comparator, $value, $datatype = '') {
 
@@ -1806,6 +1818,7 @@ class CustomView extends CRMEntity {
 	 * @param $listquery (List View Query):: type string
 	 * @param $module (Module Name):: type string
 	 * @returns  $query
+	 * @return string
 	 */
 	//CHANGE : TO IMPROVE PERFORMANCE
 	function getModifiedCvListQuery($viewid, $listquery, $module) {
@@ -1852,6 +1865,7 @@ class CustomView extends CRMEntity {
 	 * @param $listquery (List View Query):: type string
 	 * @param $module (Module Name):: type string
 	 * @returns  $query
+	 * @return string
 	 */
 	function getMetricsCvListQuery($viewid, $listquery, $module) {
 		if ($viewid != "" && $listquery != "") {
@@ -1974,6 +1988,9 @@ class CustomView extends CRMEntity {
 	}
 
 	//Function to check if the current user is able to see the customView
+	/**
+	 * @return string
+	 */
 	function isPermittedCustomView($record_id, $action, $module) {
 		global $log, $adb;
 		global $current_user;

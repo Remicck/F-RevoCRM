@@ -11,6 +11,9 @@ require_once 'modules/WSAPP/synclib/connectors/BaseConnector.php';
 
 abstract class WSAPP_TargetConnector extends WSAPP_BaseConnector{
 
+	/**
+	 * @return list<object>
+	 */
 	public function transformToTargetRecord($sourceRecords){
 		$destinationRecordList = array();
 		foreach($sourceRecords as $record){
@@ -25,6 +28,9 @@ abstract class WSAPP_TargetConnector extends WSAPP_BaseConnector{
 		}
 		return $destinationRecordList;
 	}
+	/**
+	 * @return list<object>
+	 */
 	public function transformToSourceRecord($targetRecords){
 		$sourceRcordList = array();
 		foreach($targetRecords as $record){

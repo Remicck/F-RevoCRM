@@ -10,6 +10,9 @@
 
 class Settings_MailConverter_RuleAjax_View extends Settings_Vtiger_IndexAjax_View {
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$scannerId = $request->get('scannerId');
 		$ruleId = $request->get('record');

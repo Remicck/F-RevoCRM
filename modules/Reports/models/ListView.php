@@ -55,6 +55,9 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 		return $links;
 	}
 
+	/**
+	 * @return array<string, array<string, string>>
+	 */
 	public function getListViewHeadersForVtiger7($folderId){
 		$headers = array(
 			'reporttype' => array('label' => 'Report Type', 'type' => 'picklist'),
@@ -127,6 +130,9 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 		return $reportFolderModel->getReportsCount();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getCreateRecordUrl(){
 		return 'javascript:Reports_List_Js.addReport("'.$this->getModule()->getCreateRecordUrl().'")';
 	}

@@ -17,6 +17,7 @@ class Google_Map_Helper {
     
     /**
      *  Creates table if not exists
+     * @return void
      */
     private static function initializeSchema() {
         if (!Vtiger_Utils::CheckTable('vtiger_google_map')) {

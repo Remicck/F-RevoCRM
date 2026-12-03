@@ -102,6 +102,9 @@ class Products_ListView_Model extends Vtiger_ListView_Model {
 		return $listViewRecordModels;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function addSubProductsQuery($listQuery){
 		$productId = $this->get('productId');
 
@@ -113,6 +116,9 @@ class Products_ListView_Model extends Vtiger_ListView_Model {
 		return $listQuery;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function getSubProducts($subProductId){
 		$flag = false;
 		if(!empty($subProductId)){

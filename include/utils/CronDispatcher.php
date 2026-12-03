@@ -318,6 +318,7 @@ class FR_CronDispatcher {
 	 *
 	 * プロセスが異常終了した場合も、接続が切れた時点で MySQL 側が自動的に解放する。
 	 * ディスパッチャは CLI で実行され、プロセス終了とともに接続も切れるため取り残されない。
+	 * @return void
 	 */
 	public function releaseLock() {
 		global $adb;
@@ -431,6 +432,7 @@ class FR_CronDispatcher {
 	 * 「どのサーバーの、どのプロセスが担当か」を確認できるようにする。
 	 *
 	 * @param Vtiger_Cron $cronTask
+	 * @return void
 	 */
 	public static function recordChildPid($cronTask) {
 		global $adb;
@@ -445,6 +447,7 @@ class FR_CronDispatcher {
 	 * これが途絶えることが、担当サーバーが落ちたことの唯一の手掛かりになる。
 	 *
 	 * @param Vtiger_Cron $cronTask
+	 * @return void
 	 */
 	public static function heartbeat($cronTask) {
 		// インスタンス側の値も一緒に更新されるので、同じ処理の後続の判定が古い値を見ない

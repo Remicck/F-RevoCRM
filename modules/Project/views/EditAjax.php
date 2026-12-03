@@ -15,6 +15,9 @@ class Project_EditAjax_View extends Vtiger_IndexAjax_View {
 		$this->exposeMethod('editColor');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if (!empty($mode)) {
@@ -23,6 +26,9 @@ class Project_EditAjax_View extends Vtiger_IndexAjax_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function editColor(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->get('module');

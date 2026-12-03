@@ -14,10 +14,16 @@ Class Settings_PBXManager_Edit_View extends Vtiger_Edit_View {
         $this->exposeMethod('showPopup');
     }
 
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
             $this->showPopup($request);
     }
     
+    /**
+     * @return void
+     */
     public function showPopup(Vtiger_Request $request) {
         $id = $request->get('id');
         $qualifiedModuleName = $request->getModule(false);

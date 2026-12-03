@@ -29,6 +29,9 @@ class Potentials_Forecast_Dashboard extends Vtiger_IndexAjax_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$viewer = $this->getViewer($request);

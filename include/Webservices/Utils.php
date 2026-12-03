@@ -52,6 +52,9 @@ function vtws_getUsersInTheSameGroup($id){
 	return $allUsers;
 }
 
+/**
+ * @return string
+ */
 function vtws_generateRandomAccessKey($length=10){
 	$source = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 	$accesskey = "";
@@ -116,10 +119,16 @@ function vtws_getUserWebservicesGroups($tabId,$user){
 	return vtws_getWebserviceGroupFromGroups($groups);
 }
 
+/**
+ * @return list<string>
+ */
 function vtws_getIdComponents($elementid){
 	return explode("x",$elementid);
 }
 
+/**
+ * @return string
+ */
 function vtws_getId($objId, $elemId){
 	return $objId."x".$elemId;
 }
@@ -246,6 +255,9 @@ function vtws_isRecordOwnerGroup($ownerId){
 	return $ownedByGroup;
 }
 
+/**
+ * @return bool|string
+ */
 function vtws_getOwnerType($ownerId){
 	if(vtws_isRecordOwnerGroup($ownerId) == true){
 		return 'Groups';
@@ -257,6 +269,9 @@ function vtws_getOwnerType($ownerId){
 //	throw new WebServiceException(WebServiceErrorCode::$INVALIDID,"Invalid owner of the record");
 }
 
+/**
+ * @return bool
+ */
 function vtws_runQueryAsTransaction($query,$params,&$result){
 	global $adb;
 
@@ -267,6 +282,9 @@ function vtws_runQueryAsTransaction($query,$params,&$result){
 	return !$error;
 }
 
+/**
+ * @return string
+ */
 function vtws_getCalendarEntityType($id){
 	global $adb;
 
@@ -287,6 +305,9 @@ function vtws_getCalendarEntityType($id){
 /***
  * Get the webservice reference Id given the entity's id and it's type name
  */
+/**
+ * @return string
+ */
 function vtws_getWebserviceEntityId($entityName, $id){
 	global $adb;
 	$webserviceObject = VtigerWebserviceObject::fromName($adb,$entityName);
@@ -301,6 +322,9 @@ function vtws_addDefaultModuleTypeEntity($moduleName){
 	return vtws_addModuleTypeWebserviceEntity($moduleName,$moduleHandler['file'],$moduleHandler['class'],$isModule);
 }
 
+/**
+ * @return void
+ */
 function vtws_addModuleTypeWebserviceEntity($moduleName,$filePath,$className){
 	global $adb;
 	$checkres = $adb->pquery('SELECT id FROM vtiger_ws_entity WHERE name=? AND handler_path=? AND handler_class=?',
@@ -313,11 +337,17 @@ function vtws_addModuleTypeWebserviceEntity($moduleName,$filePath,$className){
 	}
 }
 
+/**
+ * @return void
+ */
 function vtws_deleteWebserviceEntity($moduleName) {
 	global $adb;
 	$adb->pquery('DELETE FROM vtiger_ws_entity WHERE name=?',array($moduleName));
 }
 
+/**
+ * @return void
+ */
 function vtws_addDefaultActorTypeEntity($actorName,$actorNameDetails,$withName = true){
 	$actorHandler = array('file'=>'include/Webservices/VtigerActorOperation.php',
 		'class'=>'VtigerActorOperation');
@@ -330,6 +360,9 @@ function vtws_addDefaultActorTypeEntity($actorName,$actorNameDetails,$withName =
 	}
 }
 
+/**
+ * @return void
+ */
 function vtws_addActorTypeWebserviceEntityWithName($moduleName,$filePath,$className,$actorNameDetails){
 	global $adb;
 	$isModule=0;
@@ -340,6 +373,9 @@ function vtws_addActorTypeWebserviceEntityWithName($moduleName,$filePath,$classN
 		$actorNameDetails['tableName']);
 }
 
+/**
+ * @return void
+ */
 function vtws_addActorTypeWebserviceEntityWithoutName($moduleName,$filePath,$className,$actorNameDetails){
 	global $adb;
 	$isModule=0;
@@ -348,6 +384,9 @@ function vtws_addActorTypeWebserviceEntityWithoutName($moduleName,$filePath,$cla
 		array($entityId,$moduleName,$filePath,$className,$isModule));
 }
 
+/**
+ * @return void
+ */
 function vtws_addActorTypeName($entityId,$fieldNames,$indexColumn,$tableName){
 	global $adb;
 	$adb->pquery('insert into vtiger_ws_entity_name(entity_id,name_fields,index_field,table_name) values (?,?,?,?)',
@@ -407,6 +446,9 @@ function vtws_addWebserviceOperation($name,$handlerFilePath,$handlerMethodName,$
 	return null;
 }
 
+/**
+ * @return bool
+ */
 function vtws_deleteWebServiceOperation($oprationId) {
 	global $adb;
 	$params = array();
@@ -463,6 +505,9 @@ function vtws_getModuleHandlerFromName($name,$user){
 	return $handler;
 }
 
+/**
+ * @return object
+ */
 function vtws_getModuleHandlerFromId($id,$user){
 	global $adb, $log;
 	$webserviceObject = VtigerWebserviceObject::fromId($adb,$id);
@@ -549,6 +594,9 @@ function vtws_getActorEntityNameById ($entityId, $idList) {
 	return array();
 }
 
+/**
+ * @return bool
+ */
 function vtws_isRoleBasedPicklist($name) {
 	$db = PearDatabase::getInstance();
 	$sql = "select picklistid from vtiger_picklist where name = ?";
@@ -576,6 +624,7 @@ function vtws_getConvertLeadFieldMapping(){
 /**	Function used to get the lead related Notes and Attachments with other entities Account, Contact and Potential
  *	@param integer $id - leadid
  *	@param integer $relatedId -  related entity id (accountid / contactid)
+ * @return bool
  */
 function vtws_getRelatedNotesAttachments($id,$relatedId) {
 	global $adb,$log;
@@ -618,6 +667,7 @@ function vtws_getRelatedNotesAttachments($id,$relatedId) {
  *	$leadid - leadid
  *	$relatedid - related entity id (accountid/contactid/potentialid)
  *	$setype - related module(Accounts/Contacts/Potentials)
+ * @return bool
  */
 function vtws_saveLeadRelatedProducts($leadId, $relatedId, $setype) {
 	global $adb;
@@ -641,6 +691,7 @@ function vtws_saveLeadRelatedProducts($leadId, $relatedId, $setype) {
  *	$leadid - leadid
  *	$relatedid - related entity id (accountid/contactid/potentialid)
  *	$setype - related module(Accounts/Contacts/Potentials)
+ * @return bool
  */
 function vtws_saveLeadRelations($leadId, $relatedId, $setype) {
 	global $adb;
@@ -691,6 +742,7 @@ function vtws_getFieldfromFieldId($fieldId, $fieldObjectList){
  *	@param integer $accountId - related account id
  *	@param integer $contactId -  related contact id
  *	@param integer $relatedId - related entity id to which the records need to be transferred
+ * @return bool
  */
 function vtws_getRelatedActivities($leadId,$accountId,$contactId,$relatedId) {
 
@@ -782,6 +834,7 @@ function vtws_saveLeadRelatedCampaigns($leadId, $relatedId, $seType) {
  * @param $leadid - leadid
  * @param $relatedid - related entity id (contactid/accountid)
  * @param $setype - related module(Accounts/Contacts)
+ * @return void
  */
 function vtws_transferLeadRelatedRecords($leadId, $relatedId, $seType) {
 
@@ -813,12 +866,18 @@ function vtws_transferLeadRelatedRecords($leadId, $relatedId, $seType) {
 	vtws_transferComments($leadId, $relatedId);
 }
 
+/**
+ * @return void
+ */
 function vtws_transferComments($sourceRecordId, $destinationRecordId) {
 	if(vtlib_isModuleActive('ModComments')) {
 		CRMEntity::getInstance('ModComments'); ModComments::transferRecords($sourceRecordId, $destinationRecordId);
 	}
 }
 
+/**
+ * @return void
+ */
 function vtws_transferOwnership($ownerId, $newOwnerId, $delete=true) {
 	$db = PearDatabase::getInstance();
 	//Updating the smownerid, modifiedby in vtiger_crmentity
@@ -895,6 +954,9 @@ function vtws_transferOwnership($ownerId, $newOwnerId, $delete=true) {
 	}
 }
 
+/**
+ * @return void
+ */
 function vtws_updateWebformsRoundrobinUsersLists($ownerId, $newOwnerId) {
 	$db = PearDatabase::getInstance();
 	$sql = 'SELECT id,roundrobin_userid FROM vtiger_webforms;';
@@ -930,6 +992,9 @@ function vtws_updateWebformsRoundrobinUsersLists($ownerId, $newOwnerId) {
 	}
 }
 
+/**
+ * @return void
+ */
 function vtws_transferOwnershipForWorkflowTasks($ownerModel, $newOwnerModel) {
 	$db = PearDatabase::getInstance();
 	
@@ -1056,6 +1121,7 @@ function vtws_getWebserviceDefaultLanguage() {
  * @param $leadid - potentialid
  * @param $relatedid - related entity id (projectid)
  * @param $setype - related module(Project)
+ * @return void
  */
 function vtws_transferPotentialRelatedRecords($potentialId, $relatedId, $seType) {
 
@@ -1080,6 +1146,7 @@ function vtws_transferPotentialRelatedRecords($potentialId, $relatedId, $seType)
 /** 	Function used to get the potential related activities and transfer to Project
  * 	@param integer $entityId - potential entity id
  * 	@param integer $relatedId - related entity id to which the records need to be transferred
+ * @return bool
  */
 function vtws_transferRelatedPotentialActivities($entityId, $relatedId) {
 	global $adb;
@@ -1253,6 +1320,9 @@ function vtws_getConvertEntityFieldInfo($module, $fieldname) {
 	return false;
 }
 
+/**
+ * @return string
+ */
 function vtws_getCompanyEncodedImage($logoname) {
 	global $root_directory;
 	$image = "$root_directory/public/logo/$logoname";
@@ -1270,11 +1340,17 @@ function vtws_getCompanyId() {
 	return vtws_getWebserviceEntityId('CompanyDetails', $id);
 }
 
+/**
+ * @return bool
+ */
 function vtws_recordExists($recordId) {
 	$ids = vtws_getIdComponents($recordId);
 	return !Vtiger_Util_Helper::CheckRecordExistance($ids[1]);
 }
 
+/**
+ * @return bool
+ */
 function vtws_isDuplicatesAllowed($webserviceObject){
 	$moduleName = $webserviceObject->getEntityName();
 	$allowed = true;

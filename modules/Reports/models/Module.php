@@ -13,6 +13,7 @@ class Reports_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function deletes report
 	 * @param Reports_Record_Model $reportModel
+	 * @return bool
 	 */
 	function deleteRecord(Vtiger_Record_Model $reportModel) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -145,6 +146,9 @@ class Reports_Module_Model extends Vtiger_Module_Model {
     
     /*
      * Function to get supported utility actions for a module
+     */
+    /**
+     * @return list<string>
      */
     function getUtilityActionsNames() {
         return array('Export');

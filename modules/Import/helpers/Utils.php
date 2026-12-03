@@ -48,12 +48,18 @@ class Import_Utils_Helper {
 		return $upload_maxsize;
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getImportDirectory() {
 		global $import_dir;
 		$importDir = dirname(__FILE__). '/../../../'.$import_dir;
 		return $importDir;
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getImportFilePath($user) {
 		$importDirectory = self::getImportDirectory();
 		return $importDirectory. "IMPORT_".$user->id;
@@ -69,6 +75,9 @@ class Import_Utils_Helper {
 		return null;
 	}
 
+	/**
+	 * @return object|null
+	 */
 	public static function getFileReader($request, $user) {
 		$fileReaderInfo = self::getFileReaderInfo(mb_strtolower($request->get('type')));
 		if(!empty($fileReaderInfo)) {
@@ -80,6 +89,9 @@ class Import_Utils_Helper {
 		return $fileReader;
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getDbTableName($user, $importId=null) {
 		$configReader = new Import_Config_Model();
 		$userImportTablePrefix = $configReader->get('userImportTablePrefix');
@@ -100,6 +112,9 @@ class Import_Utils_Helper {
 		return $tableName;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function showErrorPage($errorMessage, $errorDetails=false, $customActions=false) {
 		$viewer = new Vtiger_Viewer();
 
@@ -111,6 +126,9 @@ class Import_Utils_Helper {
 		$viewer->view('ImportError.tpl', 'Import');
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function showImportLockedError($lockInfo) {
 		$moduleName = getTabModuleName($lockInfo['tabid']);
 		$userName = getUserFullName($lockInfo['userid']);
@@ -118,6 +136,9 @@ class Import_Utils_Helper {
 		self::showErrorPage($errorMessage);
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function showImportTableBlockedError($moduleName, $user) {
 
 		$errorMessage = vtranslate('ERR_UNIMPORTED_RECORDS_EXIST', 'Import');
@@ -126,6 +147,9 @@ class Import_Utils_Helper {
 		self::showErrorPage($errorMessage, '', $customActions);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public static function isUserImportBlocked($user) {
 		$adb = PearDatabase::getInstance();
 		$tableName = self::getDbTableName($user);
@@ -139,6 +163,9 @@ class Import_Utils_Helper {
 		return false;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function clearUserImportInfo($user) {
 		// $adb = PearDatabase::getInstance();
 		// $tableName = self::getDbTableName($user);
@@ -170,6 +197,9 @@ class Import_Utils_Helper {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	public static function hasAssignPrivilege($moduleName, $assignToUserId) {
 		$assignableUsersList = self::getAssignedToUserList($moduleName);
 		if(array_key_exists($assignToUserId, $assignableUsersList)) {
@@ -182,6 +212,9 @@ class Import_Utils_Helper {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public static function validateFileUpload($request) {
 		$current_user = Users_Record_Model::getCurrentUserModel();
 
@@ -249,6 +282,9 @@ class Import_Utils_Helper {
 		return true;
 	}
 
+	/**
+	 * @return string
+	 */
 	static function fileUploadErrorMessage($error_code) {
 		switch ($error_code) {
 			case 1	:	$errorMessage = 'The uploaded file exceeds the upload_max_filesize directive in php.ini';

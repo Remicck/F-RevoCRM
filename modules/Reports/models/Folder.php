@@ -22,6 +22,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to set the if for the folder
 	 * @param int|float $value
+	 * @return void
 	 */
 	function setId($value) {
 		$this->set('folderid', $value);
@@ -45,6 +46,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function saves the folder
+	 * @return void
 	 */
 	function save() {
 		$db = PearDatabase::getInstance();
@@ -64,6 +66,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function deletes the folder
+	 * @return void
 	 */
 	function delete() {
 		$db = PearDatabase::getInstance();

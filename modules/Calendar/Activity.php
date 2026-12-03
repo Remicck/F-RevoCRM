@@ -128,10 +128,16 @@ class Activity extends CRMEntity {
             $this->db = PearDatabase::getInstance();
             $this->column_fields = getColumnFields('Calendar');
         }
+	/**
+	 * @return void
+	 */
 	function Activity() {
             self::__construct();
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_module($module)
 	{
 		global $adb;
@@ -295,6 +301,7 @@ class Activity extends CRMEntity {
 
 	/** Function to insert values in vtiger_activity_reminder_popup table for the specified module
 	  * @param $cbmodule -- module:: Type varchar
+	 * @return void
 	 */
 	function insertIntoActivityReminderPopup($cbmodule) {
 
@@ -345,6 +352,7 @@ class Activity extends CRMEntity {
 	/** Function to insert values in vtiger_activity_remainder table for the specified module,
 	  * @param $table_name -- table name:: Type varchar
 	  * @param $module -- module:: Type varchar
+	 * @return void
 	 */
 	function insertIntoReminderTable($table_name,$module,$recurid)
 	{
@@ -388,6 +396,7 @@ class Activity extends CRMEntity {
 	// Code included by Jaguar - starts
 	/** Function to insert values in vtiger_recurringevents table for the specified tablename,module
 	  * @param $recurObj -- Recurring Object:: Type varchar
+	 * @return void
 	 */
 function insertIntoRecurringTable(& $recurObj)
 {
@@ -468,6 +477,7 @@ function insertIntoRecurringTable(& $recurObj)
 	  * @param $table_name -- table name:: Type varchar
 	  * @param $module -- module:: Type varchar
 	  * @param $invitees_array Array
+	 * @return void
 	 */
 	function insertIntoInviteeTable($module,$invitees_array)
 	{
@@ -620,6 +630,7 @@ function insertIntoRecurringTable(& $recurObj)
 
 	/** Function to insert values in vtiger_salesmanactivityrel table for the specified module
 	  * @param $module -- module:: Type varchar
+	 * @return void
 	 */
 
 	function insertIntoSmActivityRel($module, $invitees_array)
@@ -655,6 +666,9 @@ function insertIntoRecurringTable(& $recurObj)
 	}
 }
 
+	/**
+	 * @return void
+	 */
 	function restore($module, $id) {
 		if($module === 'Calendar') {
 			$this->restoreCalenderEvent($module, $id);
@@ -663,6 +677,9 @@ function insertIntoRecurringTable(& $recurObj)
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function restoreCalenderEvent($module, $id)
 	{
 		global $adb;
@@ -691,6 +708,9 @@ function insertIntoRecurringTable(& $recurObj)
 		$this->restoreInviteeInformation($id);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function restoreInviteeInformation($id) 
 	{
 		global $adb;
@@ -837,6 +857,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * Function to get activities for given criteria
 	 * @param string $criteria - query string
 	 * returns  activity records in array format($list) or null value
+		 * @return list<$this>|null
 		 */
 	function get_full_list($criteria='', $where='') { 
 		global $log;
@@ -995,6 +1016,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * @param  integer   $reminder_sent   - 0 or 1
 	 * @param  integer   $recurid         - recuring eventid
 	 * @param  string    $remindermode    - string like 'edit'
+	 * @return void
 	 */
 	function activity_reminder($activity_id,$reminder_time,$reminder_sent=0,$recurid,$remindermode='')
 	{
@@ -1030,6 +1052,7 @@ function insertIntoRecurringTable(& $recurObj)
 	* Function to get tasks to display in outlookplugin
 	* @param   string    $username     -  User name
 	* return   string    $query        -  sql query
+	* @return string
 	*/
 	function get_tasksforol($username)
 	{
@@ -1089,6 +1112,7 @@ function insertIntoRecurringTable(& $recurObj)
 	/**
 	 * Function to get calendar query for outlookplugin
 	 * @param	string	$user_name	-  User name
+	 * @return string
 	 */
 	function get_calendarsforol($user_name)
 	{
@@ -1153,6 +1177,9 @@ function insertIntoRecurringTable(& $recurObj)
 	}
 
 	// Function to unlink all the dependent entities of the given Entity by Id
+	/**
+	 * @return void
+	 */
 	function unlinkDependencies($module, $id) {
 		global $log;
 
@@ -1169,6 +1196,9 @@ function insertIntoRecurringTable(& $recurObj)
 	}
 
 	// Function to unlink an entity with given Id from another entity
+	/**
+	 * @return void
+	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
 		global $log;
 		if(empty($return_module) || empty($return_id)) return;
@@ -1216,6 +1246,9 @@ function insertIntoRecurringTable(& $recurObj)
 	 * @param - $secmodule secondary module name
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
+	/**
+	 * @return array<string, list<string>|string>
+	 */
 	function setRelationTables($secmodule){
 		$rel_tables = array (
 			"Contacts" => array("vtiger_cntactivityrel"=>array("activityid","contactid"),"vtiger_activity"=>"activityid"),
@@ -1232,6 +1265,9 @@ function insertIntoRecurringTable(& $recurObj)
 	 * @param - $module primary module name
 	 * @param - $secmodule secondary module name
 	 * returns the query string formed on fetching the related data for report for secondary module
+	 */
+	/**
+	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
 		$matrix = $queryPlanner->newDependencyMatrix();
@@ -1375,6 +1411,9 @@ function insertIntoRecurringTable(& $recurObj)
 		return $query;
 	}
 
+	/**
+	 * @return bool
+	 */
 	protected function setupTemporaryTableForEvents($tableName, $tabId, $user, $parentRole, $userGroups) {
 		$module = null;
 		if (!empty($tabId)) {
@@ -1401,6 +1440,9 @@ function insertIntoRecurringTable(& $recurObj)
 		return false;
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	protected function setupTemporaryTableForTask($tableName, $tabId, $user, $parentRole, $userGroups, $sharingPermission) {
 		$module = null;
 		if (!empty($tabId)) {
@@ -1434,6 +1476,9 @@ function insertIntoRecurringTable(& $recurObj)
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	protected function getListViewAccessibleUsers($sharedid) {
 		$db = PearDatabase::getInstance();;
 		$query = "SELECT vtiger_users.id as userid FROM vtiger_sharedcalendar
@@ -1456,6 +1501,7 @@ function insertIntoRecurringTable(& $recurObj)
 	/**
 	 * 非管理者ユーザーの権限に基づくアクセス制御SQLを生成する。
 	 * ※ vt_tmp系のCalendar共有判定は一時的に無効化中。今後、カレンダー設定の選択ユーザー表示仕様に合わせて見直す予定。
+	* @return string
 	*/
 	public function buildWhereClauseConditionForCalendar($scope = '') {
 		// $userModel = Users_Record_Model::getCurrentUserModel();
@@ -1471,6 +1517,9 @@ function insertIntoRecurringTable(& $recurObj)
 		return $query;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setInviteeParentId() {
 		global $adb;
 
@@ -1501,6 +1550,9 @@ function insertIntoRecurringTable(& $recurObj)
 		return $this->invitee_array;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setAllDay() {
 		global $adb;
 
@@ -1514,6 +1566,9 @@ function insertIntoRecurringTable(& $recurObj)
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateLastActionDate($module) {
 		global $adb, $log;
 		$accountids = array();
@@ -1602,6 +1657,9 @@ function insertIntoRecurringTable(& $recurObj)
 	}
 
 	#関連IDから最終活動日を得る
+	/**
+	 * @return string|null
+	 */
 	public function getParentLastActionDate($parent_id, $moduleName) {
 		global $adb;
 		if ($moduleName == "Contacts") {
@@ -1650,6 +1708,9 @@ function insertIntoRecurringTable(& $recurObj)
 	}
 
 	#関連IDの配列から最終活動日を得る
+	/**
+	 * @return int|string|null
+	 */
 	public function getLastActionDateFromList($parentIdList, $moduleName) {
 		$parentLastActionDateList = array();
 		foreach ($parentIdList as $parentId) {

@@ -27,6 +27,9 @@
 			$this->user = $user;
 		}
 
+		/**
+		 * @return void
+		 */
 		function Parser($user, $q){
 			// PHP4-style constructor.
 			// This will NOT be invoked, unless a sub-class that extends `foo` calls it.
@@ -34,6 +37,9 @@
 			self::__construct($user, $q);
 		}
 		
+		/**
+		 * @return bool
+		 */
 		function parse(){
 			
 			$lex = new VTQL_Lexer($this->query);

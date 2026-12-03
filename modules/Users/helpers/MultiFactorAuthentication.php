@@ -30,6 +30,9 @@ use PragmaRX\Google2FA\Google2FA;
 class Users_MultiFactorAuthentication_Helper {
     // ここのCompany name or identifierを変更すると、google authenticatorの登録名が変わります。
     // 変更しない場合は、'F-RevoCRM:「ユーザー名」
+    /**
+     * @return string
+     */
     public static function getQRcodeUrl($username, $totp_secret) {
         $google2fa = new Google2FA;
         return $google2fa->getQRCodeUrl(
@@ -39,6 +42,9 @@ class Users_MultiFactorAuthentication_Helper {
             );
     }
 
+    /**
+     * @return bool|string|null
+     */
     public static function getSecret($type){
         try {
             if( $type == "totp" )
@@ -57,6 +63,9 @@ class Users_MultiFactorAuthentication_Helper {
         
     }
 
+    /**
+     * @return bool|int
+     */
     public static function totpVerifyKey($totp_secret, $totp_code)
     {
         $google2fa = new Google2FA;
@@ -72,6 +81,9 @@ class Users_MultiFactorAuthentication_Helper {
     }
 
     // セッションチャンレンジが成功するかどうか比較するメソッド
+    /**
+     * @return bool
+     */
     public static function challengeCompare($challenge) {
         global $log;
         $session_challenge = $_SESSION['challenge'] ?? '';
@@ -90,6 +102,9 @@ class Users_MultiFactorAuthentication_Helper {
         return true;
     }
 
+    /**
+     * @return bool|null
+     */
     public static function passkeyLoginVerifyKey($challenge, $credential, $userid, $username) {
         global $log, $adb;
         $sessionChallengeResult = self::challengeCompare($challenge);
@@ -294,6 +309,9 @@ class Users_MultiFactorAuthentication_Helper {
         }
     }
 
+    /**
+     * @return bool|string
+     */
     private static function decodeChallenge($challenge) {
         try {
             if (empty($challenge)) {
@@ -334,6 +352,9 @@ class Users_MultiFactorAuthentication_Helper {
     }
 
     // $type: totp or passkey
+    /**
+     * @return void
+     */
     public static function LoginProcess($userid, $username, $type){
         unset($_SESSION['force_2fa_registration']);
         unset($_SESSION['registration_userid']);

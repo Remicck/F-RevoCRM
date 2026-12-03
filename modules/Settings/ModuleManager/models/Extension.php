@@ -18,6 +18,9 @@ class Settings_ModuleManager_Extension_Model extends Vtiger_Base_Model {
 
 	var $fileName;
 
+	/**
+	 * @return string
+	 */
 	public static function getUploadDirectory($isChild = false) {
 		$uploadDir .= 'test/vtlib';
 		if ($isChild) {

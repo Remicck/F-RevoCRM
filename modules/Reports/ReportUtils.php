@@ -51,6 +51,9 @@ function getFieldByReportLabel($module, $label, $mode = 'label') {
 	return null;
 }
 
+/**
+ * @return bool
+ */
 function isReferenceUIType($uitype) {
 	static $options = array('101', '116', '117', '26', '357',
 		'50', '51', '52', '53', '57', '58', '59', '66', '68',
@@ -63,6 +66,9 @@ function isReferenceUIType($uitype) {
 	return false;
 }
 
+/**
+ * @return bool
+ */
 function IsDateField($reportColDetails) {
 	list($tablename, $colname, $module_field, $fieldname, $typeOfData) = split(":", $reportColDetails);
 	if ($typeOfData == "D") {

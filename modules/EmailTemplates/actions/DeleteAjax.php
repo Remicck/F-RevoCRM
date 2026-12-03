@@ -23,6 +23,9 @@ class EmailTemplates_DeleteAjax_Action extends Vtiger_Delete_Action {
         return true;
     }
     
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');

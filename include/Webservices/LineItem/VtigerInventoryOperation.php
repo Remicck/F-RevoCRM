@@ -404,6 +404,7 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 	 * Function to trigger the events which are before save
 	 * @param mixed $element
 	 * @param mixed $eventManager
+	 * @return void
 	 */
 	public function triggerBeforeSaveEvents($element, $eventManager) {
 		global $VTIGER_BULK_SAVE_MODE;
@@ -424,6 +425,7 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 	 * Function to trigger the events which are after save
 	 * @param mixed $element
 	 * @param mixed $eventManager
+	 * @return void
 	 */
 	public function triggerAfterSaveEvents($element, $eventManager) {
 		global $VTIGER_BULK_SAVE_MODE;

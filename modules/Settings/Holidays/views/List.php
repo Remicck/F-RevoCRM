@@ -8,6 +8,9 @@
  */
 class Settings_Holidays_List_View extends Settings_Vtiger_Index_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$qualifiedModuleName = $request->getModule(false);
@@ -22,6 +25,9 @@ class Settings_Holidays_List_View extends Settings_Vtiger_Index_View {
 		$viewer->view('HolidaysList.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		return true;
 	}

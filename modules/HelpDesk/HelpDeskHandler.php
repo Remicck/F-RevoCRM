@@ -12,6 +12,9 @@ require_once 'modules/Emails/mail.php';
 
 class HelpDeskHandler extends VTEventHandler {
 
+	/**
+	 * @return void
+	 */
 	function handleEvent($eventName, $entityData) {
 		global $log, $adb;
 
@@ -25,6 +28,9 @@ class HelpDeskHandler extends VTEventHandler {
 	}
 }
 
+/**
+ * @return void
+ */
 function HelpDesk_nofifyOnPortalTicketCreation($entityData) {
 	global $HELPDESK_SUPPORT_NAME,$HELPDESK_SUPPORT_EMAIL_ID;
 	$adb = PearDatabase::getInstance();
@@ -63,6 +69,9 @@ function HelpDesk_nofifyOnPortalTicketCreation($entityData) {
 	$mail_status = send_mail('Contacts',$contact_email,$HELPDESK_SUPPORT_NAME,$HELPDESK_SUPPORT_EMAIL_ID,$subject,$contents);
 }
 
+/**
+ * @return void
+ */
 function HelpDesk_notifyOnPortalTicketComment($entityData) {
 	$adb = PearDatabase::getInstance();
 	$moduleName = $entityData->getModuleName();
@@ -111,6 +120,9 @@ function HelpDesk_notifyOnPortalTicketComment($entityData) {
 	send_mail('HelpDesk',$to_email,'',$from_email,$subject,$contents);
 }
 
+/**
+ * @return void
+ */
 function HelpDesk_notifyParentOnTicketChange($entityData) {
 	global $HELPDESK_SUPPORT_NAME,$HELPDESK_SUPPORT_EMAIL_ID;
 	$adb = PearDatabase::getInstance();
@@ -176,6 +188,9 @@ function HelpDesk_notifyParentOnTicketChange($entityData) {
 	}
 }
 
+/**
+ * @return void
+ */
 function HelpDesk_notifyOwnerOnTicketChange($entityData) {
 	global $HELPDESK_SUPPORT_NAME,$HELPDESK_SUPPORT_EMAIL_ID;
 

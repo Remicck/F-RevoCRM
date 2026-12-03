@@ -20,6 +20,9 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
         $this->key = $appkey;
     }
 
+	/**
+	 * @return SyncServer
+	 */
 	public function getSyncServerInstance(){
 		return new SyncServer();
 	}
@@ -54,6 +57,9 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
         return $this->syncServer->map($this->key,$olMapElement, $user);
 	 }
 
+	 /**
+	  * @return void
+	  */
 	 public function nativeToSyncFormat($element){
 
 	 }
@@ -86,6 +92,7 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
 
 	 /**
 	  * Keeps the mapping of client id and synckey
+	  * @return void
 	  */
 	 public function storeClientIdAndSynkeyMapping($records){
 		 foreach($records as $record){

@@ -17,6 +17,9 @@ class Settings_LayoutEditor_Block_Action extends Settings_Vtiger_Index_Action {
         $this->exposeMethod('delete');
     }
     
+    /**
+     * @return void
+     */
     public function save(Vtiger_Request $request) {
         $blockId = $request->get('blockid');
         $sourceModule = $request->get('sourceModule');
@@ -63,6 +66,9 @@ class Settings_LayoutEditor_Block_Action extends Settings_Vtiger_Index_Action {
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function updateSequenceNumber(Vtiger_Request $request) {
         $response = new Vtiger_Response();
         try{
@@ -76,6 +82,9 @@ class Settings_LayoutEditor_Block_Action extends Settings_Vtiger_Index_Action {
     }
     
     
+    /**
+     * @return void
+     */
     public function delete(Vtiger_Request $request) {
         $response = new Vtiger_Response();
         $blockId = $request->get('blockid');
@@ -103,6 +112,9 @@ class Settings_LayoutEditor_Block_Action extends Settings_Vtiger_Index_Action {
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

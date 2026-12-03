@@ -612,6 +612,7 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 /** This function returns the data type of the vtiger_fields, with vtiger_field label, which is used for javascript validation.
 * Param $validationData - array of vtiger_fieldnames with datatype
 * Return type array
+* @return array<string, string>
 */
 
 function split_validationdataArray($validationData)

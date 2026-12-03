@@ -16,14 +16,23 @@ class Reports_MassDelete_Action extends Vtiger_Mass_Action {
 		return $permissions;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function preProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$parentModule = 'Reports';
 		$recordIds = Reports_Record_Model::getRecordsListFromRequest($request);

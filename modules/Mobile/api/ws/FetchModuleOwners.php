@@ -11,6 +11,9 @@
 
 class Mobile_WS_FetchModuleOwners extends Mobile_WS_Controller {
 
+    /**
+     * @return Mobile_API_Response
+     */
     function process(Mobile_API_Request $request) {
         global $current_user;
         

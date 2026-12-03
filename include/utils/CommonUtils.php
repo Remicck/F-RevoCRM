@@ -355,7 +355,9 @@ function ChangeTypeOfData_Filter($table_name, $column_name, $type_of_data) {
 
 /** Clear the Smarty cache files(in Smarty/smarty_c)
  * * This function will called after migration.
- * */
+ * *
+ * @return void
+ */
 function clear_smarty_cache($path = null) {
 	Vtiger_Deprecated::clearSmartyCompiledFiles($path);
 }
@@ -368,7 +370,10 @@ function get_smarty_compiled_file($template_file, $path = null) {
 	return Vtiger_Deprecated::getSmartyCompiledTemplateFile($template_file, $path);
 }
 
-/** Function to carry out all the necessary actions after migration */
+/**
+ * Function to carry out all the necessary actions after migration
+ * @return void
+ */
 function perform_post_migration_activities() {
 	Vtiger_Deprecated::postApplicationMigrationTasks();
 }
@@ -383,17 +388,26 @@ function getPickListValues($tablename, $roleid) {
 	return Vtiger_Functions::getPickListValuesFromTableForRole($tablename, $roleid);
 }
 
-/** Function to check the file access is made within web root directory and whether it is not from unsafe directories */
+/**
+ * Function to check the file access is made within web root directory and whether it is not from unsafe directories
+ * @return void
+ */
 function checkFileAccessForInclusion($filepath) {
 	Vtiger_Deprecated::checkFileAccessForInclusion($filepath);
 }
 
-/** Function to check the file deletion within the deletable (safe) directories*/
+/**
+ * Function to check the file deletion within the deletable (safe) directories
+ * @return void
+ */
 function checkFileAccessForDeletion($filepath) {
 	Vtiger_Deprecated::checkFileAccessForDeletion($filepath);
 }
 
-/** Function to check the file access is made within web root directory. */
+/**
+ * Function to check the file access is made within web root directory.
+ * @return void
+ */
 function checkFileAccess($filepath) {
 	Vtiger_Deprecated::checkFileAccess($filepath);
 }

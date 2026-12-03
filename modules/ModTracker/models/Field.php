@@ -13,6 +13,7 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to set parent to this model
 	 * @param Vtiger_Record_Model $parent
+	 * @return $this
 	 */
 	public function setParent($parent) {
 		$this->parent = $parent;
@@ -30,6 +31,7 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to set Field instance
 	 * @param Vtiger_Field_Model $fieldModel
+	 * @return $this
 	 */
 	public function setFieldInstance($fieldModel) {
 		$this->fieldInstance = $fieldModel;

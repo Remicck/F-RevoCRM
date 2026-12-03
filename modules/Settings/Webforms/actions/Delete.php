@@ -23,6 +23,9 @@ class Settings_Webforms_Delete_Action extends Settings_Vtiger_Index_Action {
         return true;
 	}
 
+	/**
+	 * @return Vtiger_Response
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$qualifiedModuleName = $request->getModule(false);
@@ -38,6 +41,9 @@ class Settings_Webforms_Delete_Action extends Settings_Vtiger_Index_Action {
 		return $response;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateWriteAccess();
 	}

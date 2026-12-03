@@ -32,6 +32,9 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 		$viewer = $this->getViewer($request);
 		$record = $request->get('record');
@@ -64,6 +67,9 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 		parent::preProcess($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode)) {
@@ -73,6 +79,9 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 		$this->step1($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	function step1(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -136,6 +145,9 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 		$viewer->view('Step1.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	function step2(Vtiger_request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -233,6 +245,9 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 		$viewer->view('step2.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	function step3(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();

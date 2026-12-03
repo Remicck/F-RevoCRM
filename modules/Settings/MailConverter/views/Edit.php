@@ -17,6 +17,9 @@ class Settings_MailConverter_Edit_View extends Settings_Vtiger_Index_View {
 		$this->exposeMethod('step3');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if (!empty($mode)) {
@@ -25,6 +28,9 @@ class Settings_MailConverter_Edit_View extends Settings_Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display=true) {
 		parent::preProcess($request);
 		$recordId = $request->get('record');
@@ -53,12 +59,18 @@ class Settings_MailConverter_Edit_View extends Settings_Vtiger_Index_View {
 		$viewer->view('EditHeader.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function step1(Vtiger_Request $request) {
 		$qualifiedModuleName = $request->getModule(false);
 		$viewer = $this->getViewer($request);
 		$viewer->view('Step1.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function step2(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$qualifiedModuleName = $request->getModule(false);
@@ -75,6 +87,9 @@ class Settings_MailConverter_Edit_View extends Settings_Vtiger_Index_View {
 		$viewer->view('Step2.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function step3(Vtiger_Request $request) {
 		$scannerId = $request->get('record');
 		$moduleName = $request->getModule();

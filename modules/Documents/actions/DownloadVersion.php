@@ -22,6 +22,9 @@ class Documents_DownloadVersion_Action extends Vtiger_Action_Controller {
         return true;
     }
 
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $recordId = (int) $request->get('record');
         $versionNumber = (int) $request->get('version');

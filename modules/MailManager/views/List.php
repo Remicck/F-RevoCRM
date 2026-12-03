@@ -56,6 +56,9 @@ class MailManager_List_View extends MailManager_Abstract_View {
 		unset($response);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function processRoot(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$viewer = $this->getViewer($request);

@@ -77,6 +77,9 @@ function wsapp_getRecordEntityNameIds($entityNames,$modules,$user){
  * Converts default time zone to specifiedTimeZone
  */
 
+/**
+ * @return string
+ */
 function wsapp_convertDateTimeToTimeZone($dateTime,$toTimeZone){
     global $log,$default_timezone;
     $time_zone = $default_timezone;
@@ -141,6 +144,9 @@ function wsapp_getAppSyncType($appKey){
     return $syncType;
 }
 
+/**
+ * @return void
+ */
 function wsapp_RegisterHandler($type,$handlerClass,$handlerPath){
 	$db = PearDatabase::getInstance();
 	$query = "SELECT 1 FROM vtiger_wsapp_handlerdetails where type=?";
@@ -155,6 +161,9 @@ function wsapp_RegisterHandler($type,$handlerClass,$handlerPath){
 	$db->pquery($saveQuery,$parameters);
 }
 
+/**
+ * @return void
+ */
 function wsapp_DeleteHandler($type){
 	if(!is_array($type)) $type = array($type);
 	$db = PearDatabase::getInstance();

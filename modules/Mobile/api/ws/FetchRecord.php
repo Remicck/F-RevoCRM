@@ -35,6 +35,9 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 		return $record;
 	}
 	
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		$current_user = $this->getActiveUser();
 		$mode = $request->get('mode');

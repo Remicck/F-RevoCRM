@@ -11,6 +11,9 @@
 include_once 'include/InventoryPDFController.php';
 
 class Vtiger_InvoicePDFController extends Vtiger_InventoryPDFController{
+	/**
+	 * @return string
+	 */
 	function buildHeaderModelTitle() {
 		$singularModuleNameKey = 'SINGLE_'.$this->moduleName;
 		$translatedSingularModuleLabel = getTranslatedString($singularModuleNameKey, $this->moduleName);

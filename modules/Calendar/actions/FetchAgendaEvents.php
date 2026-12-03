@@ -12,6 +12,9 @@ vimport('~~/include/Webservices/Query.php');
 
 class Calendar_FetchAgendaEvents_Action extends Vtiger_BasicAjax_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$result = array();
 		$start = $request->get('startDate');
@@ -92,6 +95,9 @@ class Calendar_FetchAgendaEvents_Action extends Vtiger_BasicAjax_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function addDays($datetime, $daysToAdd) {
 		$datetime = strtotime($datetime);
 		$secondsDelta = 24 * 60 * 60 * $daysToAdd;

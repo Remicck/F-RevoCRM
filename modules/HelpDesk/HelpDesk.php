@@ -107,12 +107,18 @@ class HelpDesk extends CRMEntity {
             $this->column_fields = getColumnFields('HelpDesk');
             $this->log->debug("Exiting HelpDesk method ...");
         }   
+	/**
+	 * @return void
+	 */
 	function HelpDesk()
 	{
             self::__construct();
 	}
 
 
+	/**
+	 * @return void
+	 */
 	function save_module($module)
 	{
 		//Inserting into Ticket Comment Table
@@ -133,6 +139,9 @@ class HelpDesk extends CRMEntity {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_related_module($module, $crmid, $with_module, $with_crmid, $otherParams = array()) {
 		parent::save_related_module($module, $crmid, $with_module, $with_crmid);
 		if ($with_module == 'ServiceContracts') {
@@ -145,6 +154,7 @@ class HelpDesk extends CRMEntity {
 	/** Function to insert values in vtiger_ticketcomments  for the specified tablename and  module
   	  * @param $table_name -- table name:: Type varchar
   	  * @param $module -- module:: Type varchar
+ 	 * @return void
  	 */
 	function insertIntoTicketCommentTable($table_name, $module)
 	{
@@ -175,6 +185,7 @@ class HelpDesk extends CRMEntity {
 	 *      This function is used to add the vtiger_attachments. This will call the function uploadAndSaveFile which will upload the attachment into the server and save that attachment information in the database.
 	 *      @param int $id  - entity id to which the vtiger_files to be uploaded
 	 *      @param string $module  - the current module name
+	* @return void
 	*/
 	function insertIntoAttachment($id,$module)
 	{
@@ -394,6 +405,7 @@ class HelpDesk extends CRMEntity {
         /** Function to export the ticket records in CSV Format
         * @param mixed $where reference variable - where condition is passed when the query is executed
         * Returns Export Tickets Query.
+        * @return string
         */
         function create_export_query($where)
         {
@@ -469,6 +481,7 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 
 	/** Function to get the update ticket history for the specified ticketid
 	  * @param $id -- $ticketid:: Type Integer
+	 * @return string
 	 */
 	function constructUpdateLog($focus, $mode, $assigned_group_name, $assigntype)
 	{
@@ -551,6 +564,7 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;
@@ -589,6 +603,9 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 	 * @param - $module primary module name
 	 * @param - $secmodule secondary module name
 	 * returns the query string formed on fetching the related data for report for secondary module
+	 */
+	/**
+	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule, $queryPlanner, $reportid = false) {
 		$matrix = $queryPlanner->newDependencyMatrix();
@@ -646,6 +663,9 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 	 * @param - $secmodule secondary module name
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
+	/**
+	 * @return array<string, list<string>|string>
+	 */
 	function setRelationTables($secmodule){
 		$rel_tables = array (
 			"Calendar" => array("vtiger_seactivityrel"=>array("crmid","activityid"),"vtiger_troubletickets"=>"ticketid"),
@@ -658,6 +678,9 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 	}
 
 	// Function to unlink an entity with given Id from another entity
+	/**
+	 * @return void
+	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
 		global $log;
 		if(empty($return_module) || empty($return_id)) return;
@@ -683,6 +706,9 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getTicketEmailContents($entityData, $toOwner=false) {
 		global $HELPDESK_SUPPORT_NAME;
 		$adb = PearDatabase::getInstance();
@@ -745,6 +771,9 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 		return $desc;
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getPortalTicketEmailContents($entityData) {
 		require_once 'config.inc.php';
 		global $PORTAL_URL, $HELPDESK_SUPPORT_NAME;
@@ -779,6 +808,9 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 		return $contents;
 	}
 
+	/**
+	 * @return void
+	 */
 	function clearSingletonSaveFields() {
 		$this->column_fields['comments'] = '';
 	}

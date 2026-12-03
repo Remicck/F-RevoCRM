@@ -17,6 +17,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Checks if the key is in property or data.
+	 * @return bool
 	 */
 	public function has($key) {
 		return property_exists($this, $key) || parent::has($key);
@@ -67,14 +68,23 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		return 'index.php?module='.$this->getModuleName().'&view=PreferenceDetail&parent=Settings&record='.$this->getId();
 	}
 	
+	/**
+	 * @return string
+	 */
 	public function getCalendarSettingsDetailViewUrl(){
 		return 'index.php?module=' .$this->getModuleName() . '&parent=Settings&view=Calendar&record='.$this->getId();
 	}
 	
+	/**
+	 * @return string
+	 */
 	public function getCalendarSettingsEditViewUrl(){
 		return 'index.php?module='.$this->getModuleName() . '&parent=Settings&view=Calendar&mode=Edit&record='.$this->getId();
 	}
     
+    /**
+     * @return string
+     */
     public function getMyTagSettingsListUrl() {
         return 'index.php?module=Tags&parent=Settings&view=List&record='.$this->getId();
     }
@@ -114,10 +124,16 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		return 'index.php?module='.$this->getModuleName().'&parent=Settings&view='.$module->getDeleteActionName().'User&record='.$this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getChangeUsernameUrl(){
 		return 'index.php?module='.$this->getModuleName().'&view=EditAjax&mode=changeUsername&record='.$this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getChangePwdUrl(){
 		return 'index.php?module='.$this->getModuleName().'&view=EditAjax&mode=changePassword&recordId='.$this->getId();
 	}
@@ -149,6 +165,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to save the current Record Model
+	 * @return void
 	 */
 	public function save() {
         $newUser = false;
@@ -164,6 +181,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Funtion to add default Dashboard Tab in Vtiger7 Home Page
+     * @return void
      */
     function addDashboardTabs(){
         $db = PearDatabase::getInstance();
@@ -552,6 +570,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to delete corresponding image
 	 * @param mixed $imageId
+	 * @return bool
 	 */
 	public function deleteImage($imageId) {
 		$db = PearDatabase::getInstance();
@@ -599,6 +618,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns if tag cloud is enabled or not
+	 * @return bool
 	 */
 	function getTagCloudStatus() {
 		$db = PearDatabase::getInstance();
@@ -612,6 +632,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function saves tag cloud
+	 * @return void
 	 */
 	function saveTagCloud() {
 		$db = PearDatabase::getInstance();
@@ -727,11 +748,15 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to delete the current Record Model
+	 * @return void
 	 */
 	public function delete() {
 		$this->getModule()->deleteRecord($this);
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function isAccountOwner() {
 		$db = PearDatabase::getInstance();
 		$query = 'SELECT is_owner FROM vtiger_users WHERE id = ?';
@@ -764,6 +789,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		return $users;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function isFirstTimeLogin($userId) {
 		$db = PearDatabase::getInstance();
 
@@ -782,6 +810,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * 
 	 * @param User Ids of user to be deleted and user
 	 * to whom records should be assigned
+	 */
+	/**
+	 * @return void
 	 */
 	public static function deleteUserPermanently($userId, $newOwnerId) {
 		$db = PearDatabase::getInstance();
@@ -828,6 +859,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to return user object from preference file.
+	 * @return Users_Record_Model
 	 */
 	public static function getInstanceFromPreferenceFile($userId) {
 		$focusObj = new Users();
@@ -1055,6 +1087,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		return $this->countUpLoginAttempt();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setLockTime()
 	{
 		global $adb;
@@ -1073,6 +1108,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		return $this->resetLoginAttempt();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function resetLockTime()
 	{
 		global $adb;
@@ -1124,6 +1162,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * ログイン試行回数をカウントアップ
 	 * パスワード認証・MFA両方で使用
+	 * @return void
 	 */
 	public function countUpLoginAttempt()
 	{
@@ -1138,6 +1177,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * ログイン試行回数をリセット
 	 * ログイン成功時に呼び出し
+	 * @return void
 	 */
 	public function resetLoginAttempt()
 	{
@@ -1178,6 +1218,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	}
 
 	// ユーザーをロックするメソッド
+	/**
+	 * @return void
+	 */
 	public function setUserLock()
 	{
 		global $adb;
@@ -1200,6 +1243,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * 多要素の削除を行うメソッド
 	 * @param int $id
+	 * @return void
 	 */
 	public function deleteMultiFactorAuthentication($id) {
 		global $adb;
@@ -1234,6 +1278,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 			
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	public function totpRegisterUserCredential($totp_secret, $device_name)
 	{
 		global $log, $adb;

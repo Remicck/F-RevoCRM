@@ -19,6 +19,9 @@ class Users_DeleteImage_Action extends Vtiger_Action_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');

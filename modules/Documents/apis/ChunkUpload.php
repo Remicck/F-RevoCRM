@@ -46,6 +46,7 @@ class Documents_ChunkUpload_Api extends Vtiger_Api_Controller {
 
     /**
      * 分割アップロードの設定値を返す
+     * @return array<string, int|string>
      */
     private function getUploadInfo() {
         $maxSize = Documents_Module_Model::getChunkUploadMaxSizeInBytes();
@@ -99,6 +100,7 @@ class Documents_ChunkUpload_Api extends Vtiger_Api_Controller {
 
     /**
      * アップロードを中断して一時ファイルを削除する
+     * @return array<string, bool|string>
      */
     private function abortUpload(Vtiger_Request $request) {
         $uploadId = (string) $request->get('upload_id');
@@ -117,6 +119,7 @@ class Documents_ChunkUpload_Api extends Vtiger_Api_Controller {
 
     /**
      * 実行ユーザーIDを取得する
+     * @return int
      */
     private function getCurrentUserId() {
         $currentUser = Users_Record_Model::getCurrentUserModel();

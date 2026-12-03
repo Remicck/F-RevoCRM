@@ -24,6 +24,9 @@ class Documents_ListLegacy_View extends Vtiger_List_View {
 	public function checkPermission(Vtiger_Request $request) {
 		return parent::checkPermission($request);
 	}
+	/**
+	 * @return void
+	 */
 	function preProcess (Vtiger_Request $request, $display=true) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();
@@ -41,6 +44,9 @@ class Documents_ListLegacy_View extends Vtiger_List_View {
 
 	/*
 	 * Function to initialize the required data in smarty to display the List View Contents
+	 */
+	/**
+	 * @return void
 	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		$moduleName = $request->getModule();
@@ -305,6 +311,9 @@ class Documents_ListLegacy_View extends Vtiger_List_View {
 		$viewer->assign('CUSTOM_VIEWS', CustomView_Record_Model::getAllByGroup($moduleName));
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		return true;
 	}

@@ -10,6 +10,9 @@
 
 class PickListHandler extends VTEventHandler {
 
+	/**
+	 * @return void
+	 */
 	function handleEvent($eventName, $entityData) {
 		global $log, $adb;
 
@@ -23,6 +26,7 @@ class PickListHandler extends VTEventHandler {
 	/**
 	 * Function to perform operation after picklist rename
 	 * @param mixed $entityData
+	 * @return void
 	 */
 	function operationsAfterPicklistRename($entityData) {
 		
@@ -191,6 +195,7 @@ class PickListHandler extends VTEventHandler {
 	/**
 	 * Function to perform operation after picklist delete
 	 * @param mixed $entityData
+	 * @return void
 	 */
 	function operationsAfterPicklistDelete($entityData) {
 		$db = PearDatabase::getInstance();

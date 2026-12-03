@@ -11,6 +11,9 @@
 
 class Settings_Vtiger_AnnouncementSaveAjax_Action extends Settings_Vtiger_Basic_Action {
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $currentUser = Users_Record_Model::getCurrentUserModel();
         $annoucementModel = Settings_Vtiger_Announcement_Model::getInstanceByCreator($currentUser);
@@ -21,6 +24,9 @@ class Settings_Vtiger_AnnouncementSaveAjax_Action extends Settings_Vtiger_Basic_
         $responce->emit();
     }
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

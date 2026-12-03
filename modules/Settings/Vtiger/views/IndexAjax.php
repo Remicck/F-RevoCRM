@@ -14,14 +14,23 @@ class Settings_Vtiger_IndexAjax_View extends Settings_Vtiger_Index_View {
 		$this->exposeMethod('getSettingsShortCutBlock');
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function preProcess (Vtiger_Request $request, $display=true) {
 		return;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function postProcess (Vtiger_Request $request) {
 		return;
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process (Vtiger_Request $request) {
 		$mode = $request->getMode();
 
@@ -31,6 +40,9 @@ class Settings_Vtiger_IndexAjax_View extends Settings_Vtiger_Index_View {
 		}
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function getSettingsShortCutBlock(Vtiger_Request $request) {
 		$fieldid = $request->get('fieldid');
 		$viewer = $this->getViewer($request);

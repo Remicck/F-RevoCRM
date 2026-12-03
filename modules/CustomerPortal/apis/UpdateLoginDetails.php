@@ -10,6 +10,9 @@
 
 class CustomerPortal_UpdateLoginDetails extends CustomerPortal_API_Abstract {
 
+	/**
+	 * @return CustomerPortal_API_Response
+	 */
 	function process(CustomerPortal_API_Request $request) {
 		$response = new CustomerPortal_API_Response();
 		$customer = $this->getActiveCustomer();

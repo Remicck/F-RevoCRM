@@ -15,6 +15,9 @@ class CustomView_SaveAjax_Action extends CustomView_Save_Action {
 		$this->exposeMethod('updateColumns');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
 		$cvId = $request->get('record');
@@ -41,6 +44,7 @@ class CustomView_SaveAjax_Action extends CustomView_Save_Action {
 	/**
 	 * Function to updated selected Custom view columns
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	 public function updateColumns(Vtiger_Request $request) {
 		$cvid = $request->get('record');

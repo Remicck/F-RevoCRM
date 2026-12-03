@@ -24,14 +24,23 @@ class Users_ListAjax_Action extends Vtiger_BasicAjax_Action{
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	function preProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {

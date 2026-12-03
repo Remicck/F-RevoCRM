@@ -55,6 +55,9 @@ class VTExpressionParser{
 		return $this->tokenQueue[$n-1];
 	}
 
+	/**
+	 * @return void
+	 */
 	function consume($label, $value){
 		$token=$this->nextToken();
 		if($token->label!=$label || $token->value!=$value){
@@ -62,11 +65,17 @@ class VTExpressionParser{
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function consumeSymbol($sym){
 		$this->consume('SYMBOL', new VTExpressionSymbol($sym));
 	}
 
 
+	/**
+	 * @return bool
+	 */
 	function check($token, $label, $value){
 		return $token->label == $label && $token->value==$value;
 	}
@@ -98,6 +107,9 @@ class VTExpressionParser{
 		}
 	}
 
+	/**
+	 * @return VTExpressionTreeNode
+	 */
 	function ifCondition(){
 		$this->consumeSymbol('if');
 		$cond = $this->expression();

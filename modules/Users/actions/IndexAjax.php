@@ -20,6 +20,9 @@ class Users_IndexAjax_Action extends Vtiger_BasicAjax_Action {
 		return array();
 	}
     
+    /**
+     * @return void
+     */
     function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {
@@ -28,6 +31,9 @@ class Users_IndexAjax_Action extends Vtiger_BasicAjax_Action {
 		}
 	}
     
+    /**
+     * @return void
+     */
     public function toggleLeftPanel (Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$recordModel = Vtiger_Record_Model::getInstanceById($currentUser->getId(), 'Users');

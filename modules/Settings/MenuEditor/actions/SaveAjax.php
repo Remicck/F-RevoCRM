@@ -17,6 +17,9 @@ Class Settings_MenuEditor_SaveAjax_Action extends Settings_Vtiger_IndexAjax_View
 		$this->exposeMethod('saveSequence');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if (!empty($mode)) {
@@ -25,6 +28,9 @@ Class Settings_MenuEditor_SaveAjax_Action extends Settings_Vtiger_IndexAjax_View
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function removeModule(Vtiger_Request $request) {
 		$sourceModule = $request->get('sourceModule');
 		$appName = $request->get('appname');
@@ -36,6 +42,9 @@ Class Settings_MenuEditor_SaveAjax_Action extends Settings_Vtiger_IndexAjax_View
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	function addModule(Vtiger_Request $request) {
 		$sourceModules = array($request->get('sourceModule'));
 		if ($request->has('sourceModules')) {
@@ -52,6 +61,9 @@ Class Settings_MenuEditor_SaveAjax_Action extends Settings_Vtiger_IndexAjax_View
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	function saveSequence(Vtiger_Request $request) {
 		$moduleSequence = $request->get('sequence');
 		$appName = $request->get('appname');

@@ -10,10 +10,16 @@
 
 Class Settings_ModuleManager_Index_View extends Settings_Vtiger_Index_View {
 
+	/**
+	 * @return void
+	 */
 	public function  preProcess(Vtiger_Request $request, $display = true) {
 		parent::preProcess($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();

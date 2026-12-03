@@ -25,6 +25,9 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 		return $this->get('id');
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public function getIdComponents() {
 		return explode(':', $$this->getId());
 	}
@@ -61,14 +64,23 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 		return self::$ruleTypeLabel[$this->getType()].' - '.$this->get('name');
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public static function getIdComponentsFromQualifiedId($id) {
 		return explode(':', $id);
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getQualifiedId($type, $id) {
 		return $type.':'.$id;
 	}
 
+	/**
+	 * @return bool|Vtiger_Base_Model
+	 */
 	public static function getInstance($qualifiedId) {
 		$db = PearDatabase::getInstance();
 

@@ -10,6 +10,9 @@
 
 Class PurchaseOrder_Edit_View extends Inventory_Edit_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		parent::process($request);
 	}

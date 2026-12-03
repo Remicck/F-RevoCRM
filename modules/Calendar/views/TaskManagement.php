@@ -16,6 +16,9 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 		$this->exposeMethod('getContentsOfPriority');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode) && $this->isMethodExposed($mode)) {
@@ -24,6 +27,9 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function showManagementView(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -53,6 +59,9 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 		$viewer->view('TaskManagement.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function getAllContents(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$module = Vtiger_Module_Model::getInstance($moduleName);
@@ -109,6 +118,9 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 		return $colors;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getColor($priority) {
 		$color = '';
 		switch ($priority) {
@@ -121,6 +133,9 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 		return $color;
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function setFiltersInSession($filters) {
 		if (!isset($filters['status'])) {
 			$filters['status'] = array();

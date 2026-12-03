@@ -10,6 +10,9 @@
 
 class Settings_Vtiger_ListUI5_View extends Settings_Vtiger_UI5Embed_View {
 	
+	/**
+	 * @return string|null
+	 */
 	protected function getUI5EmbedURL(Vtiger_Request $request) {
         $module = $request->getModule();
         if($module == 'EmailTemplate') {

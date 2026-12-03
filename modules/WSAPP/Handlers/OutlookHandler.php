@@ -124,6 +124,9 @@ Class OutlookHandler extends SyncHandler {
         return $syncMapFormatElements;
     }
 
+    /**
+     * @return void
+     */
     private function convertReminderTimeToSecond($records){
         foreach($records as $record){
             if(!empty($record['values'])){

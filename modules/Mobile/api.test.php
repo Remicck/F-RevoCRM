@@ -107,6 +107,9 @@ class Mobile_API_TestController {
 		return $modules;
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doFetchModuleFilters($moduleName) {
 		$responseJSON = $this->doPost(array(
 				'_operation' => 'fetchModuleFilters',
@@ -116,6 +119,9 @@ class Mobile_API_TestController {
 		//print_r($responseJSON);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doFilterDetailsWithCount($filterId) {
 		$responseJSON = $this->doPost(array(
 				'_operation' => 'filterDetailsWithCount',
@@ -125,6 +131,9 @@ class Mobile_API_TestController {
 		//print_r($responseJSON);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doFetchAllAlerts() {
 		$responseJSON = $this->doPost(array(
 				'_operation' => 'fetchAllAlerts',
@@ -133,6 +142,9 @@ class Mobile_API_TestController {
 		//print_r($responseJSON);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doAlertDetailsWithMessage($alertid) {
 		$responseJSON = $this->doPost(array(
 				'_operation' => 'alertDetailsWithMessage',
@@ -142,6 +154,9 @@ class Mobile_API_TestController {
 		//print_r($responseJSON);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doListModuleRecords($module) {
 		$responseJSON = $this->doPost(array(
 				'_operation' => 'listModuleRecords',
@@ -154,6 +169,9 @@ class Mobile_API_TestController {
 		//print_r($responseJSON);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doFetchRecord($recordid, $withGrouping = false) {
 		$parameters = array(
 				'_session' => $this->session,
@@ -167,6 +185,9 @@ class Mobile_API_TestController {
 		$responseJSON = $this->doPost($parameters, true);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doDescribe($module) {
 		$responseJSON = $this->doPost(array(
 				'_session' => $this->session,
@@ -175,6 +196,9 @@ class Mobile_API_TestController {
 			), true);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doSave($module, $record, $values) {
 		$parameters = array(
 				'_session' => $this->session,
@@ -187,6 +211,9 @@ class Mobile_API_TestController {
 		$responseJSON = $this->doPost($parameters, true);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doSync($module, $page=false, $lastSyncTime = false, $mode='PUBLIC') {
 		$parameters = array(
 				'_session' => $this->session,
@@ -204,6 +231,9 @@ class Mobile_API_TestController {
 		$responseJSON = $this->doPost($parameters, true);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doScanImage($module) {
 		$parameters = array(
 				'_session' => $this->session,
@@ -213,6 +243,9 @@ class Mobile_API_TestController {
 		$responseJSON = $this->doPost($parameters, true);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doFetchRecordsWithGrouping($module, $key, $value) {
 		$parameters = array(
 				'_session' => $this->session,
@@ -224,6 +257,9 @@ class Mobile_API_TestController {
 		$responseJSON = $this->doPost($parameters, true);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doQuery($module, $query, $page=0, $withGrouping = false) {
 		$parameters = array(
 				'_session' => $this->session,
@@ -236,6 +272,9 @@ class Mobile_API_TestController {
 		$responseJSON = $this->doPost($parameters, true);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doRelatedRecordsWithGrouping($record, $relatedmodule, $page=0) {
 		$parameters = array(
 				'_session' => $this->session,
@@ -248,6 +287,9 @@ class Mobile_API_TestController {
 		$responseJSON = $this->doPost($parameters, true);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doDeleteRecords($recordids) {
 		$key = 'record'; $value = $recordids;
 		if (is_array($recordids)) {
@@ -263,6 +305,9 @@ class Mobile_API_TestController {
 		$responseJSON = $this->doPost($parameters, true);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function doHistory($module, $record='') {
 		$parameters = array(
 			'_session' => $this->session,

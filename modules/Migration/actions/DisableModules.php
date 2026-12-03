@@ -10,6 +10,9 @@
 
 class Migration_DisableModules_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$modulesList = $request->get('modulesList');
 		if ($modulesList) {

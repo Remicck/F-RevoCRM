@@ -182,6 +182,7 @@ class Mobile_ICAL {
 	 *
 	 * @param String $username
 	 * @param String $password
+	 * @return void
 	 */
 	static function process($username, $password) {
 		$mobileical = new Mobile_ICAL();

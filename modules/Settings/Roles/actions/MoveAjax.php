@@ -10,14 +10,23 @@
 
 class Settings_Roles_MoveAjax_Action extends Settings_Vtiger_Basic_Action {
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 		return;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function postProcess(Vtiger_Request $request) {
 		return;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');

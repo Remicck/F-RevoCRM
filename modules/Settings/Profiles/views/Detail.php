@@ -10,6 +10,9 @@
 
 class Settings_Profiles_Detail_View extends Settings_Vtiger_Index_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();
@@ -32,6 +35,7 @@ class Settings_Profiles_Detail_View extends Settings_Vtiger_Index_View {
      * Setting module related Information to $viewer (for Vtiger7)
      * @param mixed $request
      * @param mixed $moduleModel
+     * @return void
      */
     public function setModuleInfo($request, $moduleModel){
     }

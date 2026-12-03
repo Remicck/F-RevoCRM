@@ -18,6 +18,9 @@ class Google_Setting_View extends Vtiger_PopupAjax_View {
 		return array();
 	}
     
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		switch ($request->get('sourcemodule')) {
 			case "Contacts" : $this->emitContactsSyncSettingUI($request);
@@ -27,6 +30,9 @@ class Google_Setting_View extends Vtiger_PopupAjax_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function emitCalendarSyncSettingUI(Vtiger_Request $request) {
 		$user = Users_Record_Model::getCurrentUserModel();
 		$connector = new Google_Contacts_Connector(FALSE);
@@ -61,6 +67,9 @@ class Google_Setting_View extends Vtiger_PopupAjax_View {
 		echo $viewer->view('CalendarSyncSettings.tpl', $request->getModule(), true);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function emitContactsSyncSettingUI(Vtiger_Request $request) {
 	   echo $this->intializeContactsSyncSettingParameters($request);
 	}

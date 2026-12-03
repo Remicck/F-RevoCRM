@@ -20,14 +20,23 @@ class CustomView_DeleteAjax_Action extends Vtiger_Action_Controller {
 		return parent::checkPermission($request);
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function preProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$customViewModel = CustomView_Record_Model::getInstanceById($request->get('record'));
 		$customViewOwner = $customViewModel->getOwnerId();
@@ -38,6 +47,9 @@ class CustomView_DeleteAjax_Action extends Vtiger_Action_Controller {
 		$customViewModel->delete();
 	}
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

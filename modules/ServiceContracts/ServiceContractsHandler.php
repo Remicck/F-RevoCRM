@@ -10,6 +10,9 @@
  
 class ServiceContractsHandler extends VTEventHandler {
 
+	/**
+	 * @return void
+	 */
 	function handleEvent($eventName, $entityData) {
 		global $log, $adb;
 

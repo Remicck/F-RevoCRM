@@ -10,6 +10,9 @@
 
 class LeadHandler extends VTEventHandler {
 
+	/**
+	 * @return void
+	 */
 	function handleEvent($eventName, $entityData) {
 		if($eventName === 'vtiger.lead.convertlead'){
 		}

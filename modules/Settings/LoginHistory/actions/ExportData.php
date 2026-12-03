@@ -79,6 +79,9 @@ class Settings_LoginHistory_ExportData_Action extends Vtiger_ExportData_Action {
 		return $listview->getBasicListQuery();
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
         $request->validateReadAccess();
     }

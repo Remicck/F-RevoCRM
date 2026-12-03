@@ -16,6 +16,9 @@ class Settings_Vtiger_Systems_Model extends Vtiger_Base_Model{
         return $this->get('id');
     }
 
+    /**
+     * @return bool
+     */
     public function isSmtpAuthEnabled() {
         $smtp_auth_value = $this->get('smtp_auth');
         return ($smtp_auth_value == 'on' || $smtp_auth_value == 1 || $smtp_auth_value == 'true') ? true : false;
@@ -53,6 +56,9 @@ class Settings_Vtiger_Systems_Model extends Vtiger_Base_Model{
         return $id;
     }
 
+    /**
+     * @return object
+     */
     public static function getInstanceFromServerType($type,$componentName) {
         $db = PearDatabase::getInstance();
         $query = 'SELECT * FROM '.self::tableName.' WHERE server_type=?';

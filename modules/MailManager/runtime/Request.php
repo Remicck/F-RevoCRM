@@ -20,6 +20,9 @@ class MailManager_Request extends Vtiger_Request {
        	return urldecode($value);
 	}
 
+	/**
+	 * @return MailManager_Request
+	 */
 	public static function getInstance($request) {
 		return new MailManager_Request($request->getAll(), $request->getAll());
 	}

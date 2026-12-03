@@ -94,15 +94,24 @@ class VTWorkflowEntity{
 		return $this->data[$fieldName];
 	}
 
+	/**
+	 * @return void
+	 */
 	function set($fieldName, $value){
 
 		$this->data[$fieldName] = $value;
 	}
 
+	/**
+	 * @return void
+	 */
 	function save(){
 		vtws_update($this->data,$this->user);
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isNew() {
 		$wsId = $this->data['id'];
 		$parts = explode('x', $wsId);
@@ -142,10 +151,16 @@ class VTEntityCache{
 		return self::$_vtWorflow_entity_cache[$id];
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function setCachedEntity($id, $entity) {
 		self::$_vtWorflow_entity_cache[$id] = $entity;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function unsetCachedEntity($id) {
 		unset(self::$_vtWorflow_entity_cache[$id]);
 	}

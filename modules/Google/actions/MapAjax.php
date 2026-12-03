@@ -15,6 +15,9 @@ class Google_MapAjax_Action extends Vtiger_BasicAjax_Action {
 		return array();
 	}
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         switch ($request->get("mode")) {
             case 'getLocation'	:	$result = $this->getLocation($request);
@@ -33,6 +36,9 @@ class Google_MapAjax_Action extends Vtiger_BasicAjax_Action {
         return $result;
     }
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateReadAccess();
     }

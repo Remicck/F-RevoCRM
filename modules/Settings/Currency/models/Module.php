@@ -17,14 +17,23 @@ class Settings_Currency_Module_Model extends Settings_Vtiger_Module_Model{
                             'conversion_rate'=> 'Conversion Rate', 'currency_status' => 'Status');
 	var $name = 'Currency';
     
+    /**
+     * @return bool
+     */
     public function isPagingSupported() {
         return false;
     }
     
+    /**
+     * @return string
+     */
     public function getCreateRecordUrl() {
         return "javascript:Settings_Currency_Js.triggerAdd(event)";
     }
     
+    /**
+     * @return string
+     */
     public function getBaseTable() {
 		return self::tableName;
 	}
@@ -33,6 +42,9 @@ class Settings_Currency_Module_Model extends Settings_Vtiger_Module_Model{
         return transferCurrency($oldCurrencyId,$newCurrencyId);
     }
     
+    /**
+     * @return void
+     */
     public static function delete($recordId) {
         $db = PearDatabase::getInstance();
         $query = 'UPDATE '.self::tableName.' SET deleted=1 WHERE id=?';

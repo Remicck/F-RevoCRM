@@ -51,6 +51,9 @@ class Vtiger_MailRecord {
 
 	/** DEBUG Functionality. */
 	var $debug = false;
+	/**
+	 * @return void
+	 */
 	function log($message=false) {
 		if(!$message) $message = $this->__toString();
 
@@ -116,6 +119,7 @@ class Vtiger_MailRecord {
 
 	/**
 	 * Fetch the mail body from server.
+	 * @return void
 	 */
 	function fetchBody($imap, $messageid) {
 		if(!$this->_bodyparsed) $this->__parseBody($imap, $messageid);
@@ -124,6 +128,7 @@ class Vtiger_MailRecord {
 	/**
 	 * Parse the email id from the mail header text.
 	 * @access private
+	 * @return list<string>
 	 */
 	function __getEmailIdList($inarray) {
 		if(empty($inarray)) return Array();
@@ -212,6 +217,7 @@ class Vtiger_MailRecord {
 	/**
 	 * Parse header of the email.
 	 * @access private
+	 * @return void
 	 */
 	function __parseHeader($imap, $messageid) {
 		$this->_from = Array();
@@ -234,6 +240,9 @@ class Vtiger_MailRecord {
 		if(!$this->_subject) $this->_subject = 'Untitled';
 	}
 	// Modified: http://in2.php.net/manual/en/function.imap-fetchstructure.php#85685
+	/**
+	 * @return void
+	 */
 	function __parseBody($imap, $messageid) {
 		$structure = imap_fetchstructure($imap, $messageid);
 
@@ -277,6 +286,9 @@ class Vtiger_MailRecord {
 		$this->_bodyparsed = true;
 	}
 	// Modified: http://in2.php.net/manual/en/function.imap-fetchstructure.php#85685	
+	/**
+	 * @return void
+	 */
 	function __getpart($imap, $messageid, $p, $partno) {
 	    // $partno = '1', '2', '2.1', '2.1.3', etc if multipart, 0 if not multipart
     	

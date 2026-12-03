@@ -11,6 +11,9 @@ include_once dirname(__FILE__) . '/../api/ws/LoginAndFetchModules.php';
 
 class Mobile_UI_LoginAndFetchModules extends Mobile_WS_LoginAndFetchModules {
 	
+	/**
+	 * @return void
+	 */
 	protected function cacheModules($modules) {
 		$this->sessionSet("_MODULES", $modules);
 	}

@@ -10,9 +10,15 @@
 
 class Migration_Extract_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return bool
+	 */
 	public function loginRequired() {
 		return false;
 	}
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		global $root_directory, $log;
 		@session_start();

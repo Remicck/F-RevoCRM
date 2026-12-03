@@ -37,18 +37,30 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return parent::get($key);
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEditViewUrl() {
 		return 'index.php?module=Workflows&parent=Settings&view=Edit&record='.$this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getTasksListUrl() {
 		return 'index.php?module=Workflows&parent=Settings&view=TasksList&record='.$this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getAddTaskUrl() {
 		return 'index.php?module=Workflows&parent=Settings&view=EditTask&for_workflow='.$this->getId();
 	}
 
+	/**
+	 * @return $this
+	 */
 	protected function setWorkflowObject($wf) {
 		$this->workflow_object = $wf;
 		return $this;
@@ -62,6 +74,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return $this->module;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setModule($moduleName) {
 		$this->module = Vtiger_Module_Model::getInstance($moduleName);
 		return $this;
@@ -75,6 +90,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return Settings_Workflows_TaskType_Model::getAllForModule($this->getModule());
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isDefault() {
 		$wf = $this->getWorkflowObject();
 		if($wf->defaultworkflow == 1) {
@@ -83,6 +101,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return false;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
 		$wm = new VTWorkflowManager($db);
@@ -108,6 +129,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		$this->set('workflow_id', $wf->id);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function delete() {
 		$db = PearDatabase::getInstance();
 		$wm = new VTWorkflowManager($db);
@@ -171,6 +195,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return self::getInstanceFromWorkflowObject($wf);
 	}
 
+	/**
+	 * @return Settings_Workflows_Record_Model
+	 */
 	public static function getInstanceFromWorkflowObject($wf) {
 		$workflowModel = new self();
 
@@ -195,6 +222,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return $workflowModel;
 	}
 
+	/**
+	 * @return string
+	 */
 	function executionConditionAsLabel($executionCondition=null){
 		if($executionCondition == null) {
 			$executionCondition = $this->get('execution_condition');
@@ -218,6 +248,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return $arr[$executionCondition-1];
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isFilterSavedInNew() {
 		$wf = $this->getWorkflowObject();
 		if($wf->filtersavedinnew == '6') {
@@ -288,6 +321,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function transforms Advance filter to workflow conditions
+	 * @return void
 	 */
 	function transformAdvanceFilterToWorkFlowFilter() {
 		$conditions = $this->get('conditions');
@@ -359,6 +393,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		}
 		return false;
 	}
+	/**
+	 * @return void
+	 */
 	public function updateNextTriggerTime() {
 		$db = PearDatabase::getInstance();
 		$wm = new VTWorkflowManager($db);
@@ -370,6 +407,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	 * function to delete the update workflow related to a field
 	 * @param mixed $moduleName
 	 * @param mixed $fieldName
+	 * @return void
 	 */
 	public static function deleteUpadateFieldWorkflow($moduleName, $fieldName) {
 		$ids = Settings_Workflows_Record_Model::getUpdateFieldTaskIdsForModule($moduleName, $fieldName);
@@ -418,12 +456,18 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return false;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function updateWorkflowStatus($record, $status){
 	  $db = PearDatabase::getInstance();
 	  $sql = 'UPDATE com_vtiger_workflows SET status = ? WHERE workflow_id = ?';
 	  $db->pquery($sql, array($status, $record));
 	}
 
+	/**
+	 * @return array<string, list<string>>
+	 */
 	function getConditonDisplayValue() {
 		$test = $this->get('raw_test');
 		$moduleName = $this->get('raw_module_name');

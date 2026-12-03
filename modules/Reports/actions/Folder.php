@@ -22,6 +22,9 @@ class Reports_Folder_Action extends Vtiger_Action_Controller {
 		return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {
@@ -33,6 +36,7 @@ class Reports_Folder_Action extends Vtiger_Action_Controller {
 	/**
 	 * Function that saves/updates the Folder
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function save(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -62,6 +66,7 @@ class Reports_Folder_Action extends Vtiger_Action_Controller {
 	/**
 	 * Function that deletes the Folder
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function delete(Vtiger_Request $request) {
 		$folderId = $request->get('folderid');
@@ -88,6 +93,9 @@ class Reports_Folder_Action extends Vtiger_Action_Controller {
 		}
 	}
     
+    /**
+     * @return bool
+     */
     public function validateRequest(Vtiger_Request $request) {
         return true;
     }

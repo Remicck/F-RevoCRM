@@ -17,6 +17,9 @@ class Settings_Vtiger_TaxAjax_View extends Settings_Vtiger_Index_View {
 		$this->exposeMethod('editCharge');
 	}
 
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode)) {
@@ -25,6 +28,9 @@ class Settings_Vtiger_TaxAjax_View extends Settings_Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function editTax(Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();
@@ -48,6 +54,9 @@ class Settings_Vtiger_TaxAjax_View extends Settings_Vtiger_Index_View {
 		echo $viewer->view('EditTax.tpl', $qualifiedModuleName, true);
     }
 
+	/**
+	 * @return void
+	 */
 	public function editTaxRegion(Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();
@@ -62,6 +71,9 @@ class Settings_Vtiger_TaxAjax_View extends Settings_Vtiger_Index_View {
 		echo $viewer->view('EditRegion.tpl', $qualifiedModuleName, true);
     }
 
+	/**
+	 * @return void
+	 */
 	public function editCharge(Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();

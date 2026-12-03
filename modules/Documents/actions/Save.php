@@ -26,6 +26,9 @@ class Documents_Save_Action extends Vtiger_Save_Action {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$this->prepareChunkUploadedFile($request);
 		try {
@@ -40,6 +43,7 @@ class Documents_Save_Action extends Vtiger_Save_Action {
 	 *
 	 * @param Vtiger_Request $request
 	 * @throws Exception 結合が完了していない、または他ユーザーのアップロードの場合
+	 * @return void
 	 */
 	private function prepareChunkUploadedFile(Vtiger_Request $request) {
 		$uploadId = trim((string) $request->get('chunk_upload_id'));
@@ -65,6 +69,7 @@ class Documents_Save_Action extends Vtiger_Save_Action {
 
 	/**
 	 * 一時ファイルを削除する
+	 * @return void
 	 */
 	private function cleanupChunkUpload() {
 		if ($this->chunkUploadId === null) {

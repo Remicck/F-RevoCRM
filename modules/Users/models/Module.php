@@ -74,6 +74,9 @@ class Users_Module_Model extends Vtiger_Module_Model {
 		return 'index.php?module=' . $this->get('name') . '&parent=Settings&view=' . $this->getEditViewName();
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function checkDuplicateUser($userName){
 		$status = false;
 		// To check username existence in db
@@ -89,6 +92,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to delete a given record model of the current module
 	 * @param Vtiger_Record_Model $recordModel
+	 * @return void
 	 */
 	public function deleteRecord(Vtiger_Record_Model $recordModel) {
 		$db = PearDatabase::getInstance();
@@ -111,6 +115,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	/**
 	* Function to update Base Currency of Product
 	* @param mixed $currencyName - $_REQUEST array
+	* @return void
 	*/
 	public function updateBaseCurrency($currencyName) {
 		$db = PearDatabase::getInstance();
@@ -132,6 +137,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	/**
 	* Function to update Config file
 	* @param mixed $currencyName - $_REQUEST array
+	* @return void
 	*/
 	public function updateConfigFile($currencyName) {
 		$currencyName = '$currency_name = \''.$currencyName.'\'';
@@ -167,6 +173,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to store the login history
 	 * @param mixed $username
+	 * @return bool|null
 	 */
 	public function saveLoginHistory($username, $isCustomerPortal = false, $loginType = 'password'){
 		$adb = PearDatabase::getInstance();
@@ -192,6 +199,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to store the logout history
 	 * @param mixed $username
+	 * @return void
 	 */
 	public function saveLogoutHistory($isCustomerPortal = false){
 		$adb = PearDatabase::getInstance();
@@ -218,6 +226,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to store the login error history
 	 * @param mixed $username
+	 * @return bool|null
 	 */
 	public function saveLoginErrorHistory($username, $isCustomerPortal = false){
 		$adb = PearDatabase::getInstance();
@@ -244,6 +253,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to save packages info
 	 * @param mixed $packagesList
+	 * @return void
 	 */
 	public static function savePackagesInfo($packagesList) {
 		$adb = PearDatabase::getInstance();
@@ -343,6 +353,9 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/*
 	 * Function to get change owner url for Users
+	 */
+	/**
+	 * @return string
 	 */
 	public function getChangeOwnerUrl() {
 		return 'javascript:Settings_Users_List_Js.showTransferOwnershipForm()';

@@ -23,15 +23,24 @@ class Mobile_WS_AlertModel_ServerTimeSampleAlert extends Mobile_WS_AlertModel {
 		// If set to true $this->moduleName needs to be set.
 	}
 	
+	/**
+	 * @return string
+	 */
 	function message() {
 		return date('Y-m-d H:i:s');
 	}
 	
-	/** Override base class methods */
+	/**
+	 * Override base class methods
+	 * @return bool
+	 */
 	function query() {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function queryParameters() {
 		return false;
 	}

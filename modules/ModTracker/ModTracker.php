@@ -24,12 +24,16 @@ class ModTracker {
     public static $UNLINK = '5';
     
 	/* Entry point will invoke this function no need to act on */
+	/**
+	 * @return void
+	 */
 	function track_view($user_id, $current_module,$id='') {}
 	
    /**
 	* Invoked when special actions are performed on the module.
 	* @param String $moduleName Module name
 	* @param String $eventType Event Type
+	* @return void
 	*/	
 	function vtlib_handler($moduleName, $eventType) {
  		global $adb, $currentModule;
@@ -101,6 +105,7 @@ class ModTracker {
 	/**
 	 *Invoked to disable tracking for the module.
 	 * @param Integer $tabid
+	 * @return void
 	 */
 	static function disableTrackingForModule($tabid){
 		global $adb;
@@ -120,6 +125,7 @@ class ModTracker {
 	/**
 	 *Invoked to enable tracking for the module.
 	 * @param Integer $tabid
+	 * @return void
 	 */
 	static function enableTrackingForModule($tabid){
 		global $adb;
@@ -142,6 +148,7 @@ class ModTracker {
 	/**
 	 *Invoked to check if tracking is enabled or disabled for the module.
 	 * @param String $modulename
+	 * @return bool
 	 */
 	static function isTrackingEnabledForModule($modulename){
 		global $adb;
@@ -170,6 +177,7 @@ class ModTracker {
 	/**
 	 *Invoked to check if the module is present in the table or not.
 	 * @param Integer $tabid
+	 * @return bool
 	 */
 	static function isModulePresent($tabid){
 		global $adb;
@@ -190,6 +198,7 @@ class ModTracker {
 	/**
 	 *Invoked to check if ModTracker links are enabled for the module.
 	 * @param Integer $tabid
+	 * @return bool
 	 */
 	static function isModtrackerLinkPresent($tabid){
 		global $adb;
@@ -206,6 +215,7 @@ class ModTracker {
 	 *Invoked to update cache.
 	 * @param Integer $tabid
 	 * @param Boolean $visible
+	 * @return void
 	 */
 	static function updateCache($tabid,$visible){
 		self::$__cache_modtracker[$tabid] = array(
@@ -217,6 +227,7 @@ class ModTracker {
 	/**
 	 *Invoked to check the ModTracker cache.
 	 * @param Integer $tabid
+	 * @return bool
 	 */
 	static function checkModuleInModTrackerCache($tabid){
 		if(isset(self::$__cache_modtracker[$tabid])) {
@@ -366,6 +377,9 @@ class ModTracker {
         return $fields;
     }
 
+	/**
+	 * @return bool
+	 */
 	static function isViewPermitted($linkData) {
 		$moduleName = $linkData->getModule();
 		$recordId = $linkData->getInputParameter('record');
@@ -375,6 +389,9 @@ class ModTracker {
 		return false;
 	}
 
+    /**
+     * @return void
+     */
     static function trackRelation($sourceModule, $sourceId, $targetModule, $targetId, $type) {
         global $adb, $current_user;
         $currentTime = date('Y-m-d H:i:s');
@@ -387,10 +404,16 @@ class ModTracker {
             VALUES(?,?,?,?)', array($id, $targetModule, $targetId, $currentTime));
     }
     
+    /**
+     * @return void
+     */
     static function linkRelation($sourceModule, $sourceId, $targetModule, $targetId) {
         self::trackRelation($sourceModule, $sourceId, $targetModule, $targetId, self::$LINK);
     }
 
+     /**
+      * @return void
+      */
      static function unLinkRelation($sourceModule, $sourceId, $targetModule, $targetId) {
         self::trackRelation($sourceModule, $sourceId, $targetModule, $targetId, self::$UNLINK);
     }

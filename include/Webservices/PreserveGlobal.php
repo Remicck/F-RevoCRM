@@ -29,6 +29,9 @@ class VTWS_PreserveGlobal{
 		return ${$name};
 	}
 	
+	/**
+	 * @return void
+	 */
 	static function restore($name){
 		//$name store the name of the global.
 		global ${$name};
@@ -44,6 +47,9 @@ class VTWS_PreserveGlobal{
 		return VTWS_PreserveGlobal::preserveGlobal($name,${$name});
 	}
 	
+	/**
+	 * @return void
+	 */
 	static function flush(){
 		foreach (VTWS_PreserveGlobal::$globalData as $name => $detail) {
 			//$name store the name of the global.

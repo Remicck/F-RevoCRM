@@ -49,6 +49,9 @@ class Users_Privileges_Model extends Users_Record_Model {
 		return ($this->isAdminUser() || $this->getGlobalWritePermission() === Settings_Profiles_Module_Model::IS_PERMITTED_VALUE);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasGlobalPermission($actionId) {
 		if($actionId == Settings_Profiles_Module_Model::GLOBAL_ACTION_VIEW) {
 			return $this->hasGlobalReadPermission();

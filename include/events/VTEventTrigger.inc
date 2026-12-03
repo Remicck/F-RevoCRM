@@ -19,6 +19,9 @@
 
 		const CACHE_LOOKUP_TYPE_ALL = 'ALL';
 
+		/**
+		 * @return void
+		 */
 		static function initCache($name = false, $force = false) {
 			global $adb;
 
@@ -40,6 +43,9 @@
 				}
 			}
 		}
+		/**
+		 * @return bool
+		 */
 		static function isCached($name = false) {
 			if($name === false) {
 				if(self::$cacheLookupType == self::CACHE_LOOKUP_TYPE_ALL) {
@@ -51,6 +57,9 @@
 			}
 			return false;
 		}
+		/**
+		 * @return void
+		 */
 		static function clearCache($name = false) {
 			if($name === false) {
 				self::$cache = array();
@@ -107,6 +116,9 @@
 			$this->adb = $adb;
 		}
 
+		/**
+		 * @return void
+		 */
 		function trigger($data){
 			$adb = $this->adb;
 
@@ -161,6 +173,9 @@
 			}
 		}
 
+		/**
+		 * @return VTBatchEventTrigger|VTEventTrigger
+		 */
 		public static function getInstance($adb, $triggerName) {
 			if(stripos($triggerName, 'batch')) {
 				return new VTBatchEventTrigger($adb, $triggerName);

@@ -14,6 +14,9 @@ require_once("include/Zend/Json.php");
 
 require_once 'modules/com_vtiger_workflow/expression_engine/VTExpressionsManager.inc';
 
+/**
+ * @return void
+ */
 function vtJsonFields($adb, $request) {
 	$moduleName = $request['modulename'];
 	$mem = new VTExpressionsManager($adb);
@@ -21,12 +24,18 @@ function vtJsonFields($adb, $request) {
 	echo Zend_Json::encode(array('moduleFields' => $fields));
 }
 
+/**
+ * @return void
+ */
 function vtJsonFunctions($adb) {
 	$mem = new VTExpressionsManager($adb);
 	$functions = $mem->expressionFunctions();
 	echo Zend_Json::encode($functions);
 }
 
+/**
+ * @return void
+ */
 function vtJsonDependentModules($adb, $request) {
 	$moduleName = $request['modulename'];
     
@@ -72,6 +81,9 @@ function vtJsonDependentModules($adb, $request) {
 	echo Zend_Json::encode($returnValue);
 }
 
+/**
+ * @return void
+ */
 function vtJsonOwnersList($adb) {
 	$ownersList = array();
 	$activeUsersList = get_user_array(false);

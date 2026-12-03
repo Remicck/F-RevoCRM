@@ -50,6 +50,9 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 		return $recordInstances;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setParent($id, $moduleName) {
 		if(!Vtiger_Util_Helper::checkRecordExistance($id)) {
 			$this->parent = Vtiger_Record_Model::getInstanceById($id, $moduleName);
@@ -64,6 +67,9 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 		return $this->parent;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function checkStatus($callerStatus) {
 		$status = $this->get('status');
 		if ($status == $callerStatus) {
@@ -96,6 +102,9 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 		return $this->checkStatus(self::UNLINK);
 	}
 
+	/**
+	 * @return Vtiger_Record_Model
+	 */
 	function getModifiedBy() {
 		$changeUserId = $this->get('whodid');
 		return Users_Record_Model::getInstanceById($changeUserId, 'Users');
@@ -105,6 +114,9 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 		return $this->get('changedon');
 	}
 
+	/**
+	 * @return list<ModTracker_Field_Model>
+	 */
 	function getFieldInstances() {
 		$id = $this->get('id');
 		$db = PearDatabase::getInstance();
@@ -130,6 +142,9 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 		return $fieldInstances;
 	}
 
+	/**
+	 * @return ModTracker_Relation_Model
+	 */
 	function getRelationInstance() {
 		$id = $this->get('id');
 		$db = PearDatabase::getInstance();

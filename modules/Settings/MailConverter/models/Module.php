@@ -85,10 +85,16 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 		return 'index.php?module='.$this->getName().'&parent='.$this->getParentName().'&view=List';
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isPagingSupported() {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public static function MailBoxExists() {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery("SELECT COUNT(*) AS count FROM vtiger_mailscanner", array());
@@ -163,6 +169,9 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 		return $scannerName;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function updateFolders($scannerId, $folders) {
 		include_once 'modules/Settings/MailConverter/handlers/MailScannerInfo.php';
 		$db = PearDatabase::getInstance();
@@ -175,6 +184,9 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasCreatePermissions() {
 		$permissions = false;
 		$recordsCount = Settings_MailConverter_Record_Model::getCount();

@@ -75,6 +75,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	 * @param Integer $messageid - Mail Number
 	 * @param Object $p
 	 * @param Integer $partno
+	 * @return void
 	 */
 	// Modified: http://in2.php.net/manual/en/function.imap-fetchstructure.php#85685
 	public function __getpart($imap, $messageid, $p, $partno) {
@@ -157,6 +158,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	 * @global PearDataBase Instance $db
 	 * @global Users Instance $currentUserModel
 	 * @param Integer $waybacktime
+	 * @return void
 	 */
 	public static function pruneOlderInDB($waybacktime) {
 		$db = PearDatabase::getInstance();
@@ -176,6 +178,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	 * @global Users Instance $currentUserModel
 	 * @global PearDataBase Instance $db
 	 * @param Integer $waybacktime - timestamp
+	 * @return void
 	 */
 	public static function removeSavedAttachmentFiles($waybacktime) {
 		$db = PearDatabase::getInstance();
@@ -248,6 +251,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	 * @param Boolean $withContent - Used to load the Attachments with/withoud content
 	 * @param String $aName - Attachment Name
 	 * @param Integer $aId - Attachment Id (to eliminate friction with same Attachment Name)
+	 * @return void
 	 */
 	protected function loadAttachmentsFromDB($withContent, $aName=false, $aId=false) {
 		$db = PearDatabase::getInstance();
@@ -434,6 +438,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	/**
 	 * Sets the Mail Subject
 	 * @param String $subject
+	 * @return void
 	 */
 	public function setSubject($subject) {
 		$mailSubject = str_replace("_", " ", $subject);
@@ -478,6 +483,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	/**
 	 * Sets the Mail From Email Address
 	 * @param Email $from
+	 * @return void
 	 */
 	public function setFrom($from) {
 		$mailFrom = str_replace("_", " ", $from);
@@ -487,6 +493,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	/**
 	 * Sets the Mail To Email Address
 	 * @param Email $to
+	 * @return void
 	 */
 	public function setTo($to) {
 		$mailTo = str_replace("_", " ", $to);
@@ -566,6 +573,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	/**
 	 * Sets the Mail Date
 	 * @param Date $date
+	 * @return void
 	 */
 	public function setDate($date) {
 		$this->_date = $date;
@@ -582,6 +590,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	/**
 	 * Sets if the Mail is read
 	 * @param Boolean $read
+	 * @return void
 	 */
 	public function setRead($read) {
 		$this->mRead = $read;
@@ -599,6 +608,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	/**
 	 * Sets the Mail Message Number
 	 * @param Integer $msgno
+	 * @return void
 	 */
 	public function setMsgNo($msgno) {
 		$this->mMsgNo = $msgno;
@@ -624,6 +634,9 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 		return $instance;
 	}
 	
+	/**
+	 * @return string|null
+	 */
 	public function getInlineBody() {
 		$bodytext = $this->body();
 		$bodytext = preg_replace("/<br>/", " ", $bodytext);
@@ -632,6 +645,9 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 		return $bodytext;
 	}
 
+	/**
+	 * @return string
+	 */
 	function convertFileSize($size) {
 		$type = 'Bytes';
 		if($size > 1048575) {
@@ -644,6 +660,9 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 		return $size.' '.$type;
 	}
 	
+	/**
+	 * @return string
+	 */
 	public function getAttachmentIcon($fileName) {
 		$ext = pathinfo($fileName, PATHINFO_EXTENSION);
 		$icon = '';

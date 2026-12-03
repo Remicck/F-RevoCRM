@@ -51,6 +51,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		}
 		$this->tabId = null;
 	}
+	/**
+	 * @return void
+	 */
 	function VtigerCRMObjectMeta($webserviceObject,$user){
 		// PHP4-style constructor.
 		// This will NOT be invoked, unless a sub-class that extends `foo` calls it.
@@ -85,6 +88,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return $this->objectName;
 	}
 
+	/**
+	 * @return void
+	 */
 	private function computeAccess(){
 
 		global $adb;
@@ -220,6 +226,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return $this->hasDeleteAccess;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function hasPermission($operation,$webserviceId){
 
 		$idComponents = vtws_getIdComponents($webserviceId);
@@ -232,6 +241,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function hasAssignPrivilege($webserviceId){
 		global $adb;
 
@@ -369,6 +381,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return null;
 	}
 
+	/**
+	 * @return void
+	 */
 	function retrieveMeta(){
 
 		require_once('modules/CustomView/CustomView.php');
@@ -393,6 +408,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		VTWS_PreserveGlobal::flush();
 	}
 
+	/**
+	 * @return void
+	 */
 	private function retrieveUserHierarchy(){
 
 		$heirarchyUsers = get_user_array(false,"Active",$this->user->id);
@@ -401,6 +419,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		$this->assign = true;
 	}
 
+	/**
+	 * @return void
+	 */
 	private function retrieveMetaForBlock($block){
 
 		global $adb;
@@ -495,6 +516,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return $seType;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function exists($recordId){
 		global $adb;
 
@@ -557,6 +581,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return $nameList[$id];
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEntityAccessControlQuery(){
 		$accessControlQuery = '';
 		$instance = vtws_getModuleInstance($this->webserviceObject);
@@ -567,11 +594,17 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return $accessControlQuery;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getJoinClause($tableName) {
 		$instance = vtws_getModuleInstance($this->webserviceObject);
 		return $instance->getJoinClause($tableName);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isModuleEntity() {
 		return true;
 	}

@@ -21,6 +21,9 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 		return array();
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		switch ($request->get('operation')) {
 			case "sync" : $this->renderSyncUI($request);
@@ -41,6 +44,9 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function renderWidgetUI(Vtiger_Request $request) {
 		$sourceModule = $request->get('sourcemodule');
 		$viewer = $this->getViewer($request);
@@ -57,6 +63,9 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 		$viewer->view('Contents.tpl', $request->getModule());
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	function renderSyncUI(Vtiger_Request $request) {
 		$sourceModule = $request->get('sourcemodule');
 		$viewer = $this->getViewer($request);
@@ -153,6 +162,7 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 
 	/**
 	 * Removes Synchronization
+	 * @return void
 	 */
 	function removeSynchronization($request) {
 		$sourceModule = $request->get('sourcemodule');
@@ -160,6 +170,9 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 		Google_Module_Model::removeSync($sourceModule, $userModel->getId());
 	}
 
+	/**
+	 * @return void
+	 */
 	function deleteSync($request) {
 		$sourceModule = $request->get('sourcemodule');
 		$userModel = Users_Record_Model::getCurrentUserModel();
@@ -231,6 +244,9 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		//don't do validation because there is a redirection from google
 	}

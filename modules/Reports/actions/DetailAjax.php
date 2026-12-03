@@ -21,6 +21,9 @@ class Reports_DetailAjax_Action extends Vtiger_BasicAjax_Action{
 		return $permissions;
 	}
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {

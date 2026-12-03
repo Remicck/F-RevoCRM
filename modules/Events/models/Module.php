@@ -24,6 +24,7 @@ class Events_Module_Model extends Calendar_Module_Model {
    /**
 	 * Function to save a given record model of the current module
 	 * @param Vtiger_Record_Model $recordModel
+	 * @return void
 	 */
 	public function saveRecord(Vtiger_Record_Model $recordModel) {
         $recordModel = parent::saveRecord($recordModel);

@@ -21,6 +21,9 @@ class ServiceContracts_Module_Model extends Vtiger_Module_Model {
 	/*
 	 * Function to get supported utility actions for a module
 	 */
+	/**
+	 * @return list<string>
+	 */
 	function getUtilityActionsNames() {
 		return array('Import', 'Export', 'DuplicatesHandling');
 	}

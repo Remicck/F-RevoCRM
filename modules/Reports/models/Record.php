@@ -164,6 +164,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function initializes Report
+	 * @return void
 	 */
 	function initialize() {
 		$reportId = $this->getId();
@@ -198,6 +199,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function sets the Primary Module of the Report
 	 * @param string $module
+	 * @return void
 	 */
 	function setPrimaryModule($module) {
 		$this->report->primodule = $module;
@@ -206,6 +208,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function sets the Secondary Modules for the Report
 	 * @param string $modules, modules separated with colon(:)
+	 * @return void
 	 */
 	function setSecondaryModule($modules) {
 		$this->report->secmodule = $modules;
@@ -214,6 +217,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function sets the Primary and Secondary join column for the Report
 	 * @param string $joinColumn, secondary_module_name@join_key separated with comma(,), and join_key is $this->getRelationTables().
+	 * @return void
 	 */
 	function setJoinColumn($joinColumn) {
 		$this->report->joinColumn = $joinColumn;
@@ -454,6 +458,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function saves a Report
+	 * @return void
 	 */
 	function save() {
 		$db = PearDatabase::getInstance();
@@ -538,6 +543,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function saves Reports Sorting Fields
+	 * @return void
 	 */
 	function saveSortFields() {
 		$db = PearDatabase::getInstance();
@@ -571,6 +577,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function saves Reports Calculation Fields information
+	 * @return void
 	 */
 	function saveCalculationFields() {
 		$db = PearDatabase::getInstance();
@@ -593,6 +600,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function saves Reports Standard Filter information
+	 * @return void
 	 */
 	function saveStandardFilter() {
 		$db = PearDatabase::getInstance();
@@ -607,6 +615,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function saves Reports Sharing information
+	 * @return void
 	 */
 	function saveSharingInformation() {
 		$db = PearDatabase::getInstance();
@@ -654,6 +663,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Functions saves Reports selected fields
+	 * @return void
 	 */
 	function saveSelectedFields() {
 		$db = PearDatabase::getInstance();
@@ -680,6 +690,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function saves Reports Filter information
+	 * @return void
 	 */
 	function saveAdvancedFilters() {
 		$db = PearDatabase::getInstance();
@@ -779,6 +790,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function saves Reports Scheduling information
+	 * @return void
 	 */
 	function saveScheduleInformation() {
 		$db = PearDatabase::getInstance();
@@ -793,6 +805,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function deletes report scheduling information
+	 * @return void
 	 */
 	function deleteScheduling() {
 		$db = PearDatabase::getInstance();
@@ -854,6 +867,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * Function exports reports data into a Excel file
+	 * @return void
 	 */
 	function getReportXLS($type = false) {
 		$reportRun = ReportRun::getInstance($this->getId());
@@ -882,6 +896,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function exports reports data into a csv file
+	 * @return void
 	 */
 	function getReportCSV($type = false) {
 		$reportRun = ReportRun::getInstance($this->getId());
@@ -954,6 +969,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function move report to another specified folder
 	 * @param mixed $folderId folderid
+	 * @return void
 	 */
 	function move($folderId) {
 		$db = PearDatabase::getInstance();
@@ -1261,6 +1277,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		return $moduleFields;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	function getAggregateFunctions(){
 		$functions = array('SUM','AVG','MIN','MAX');
 		return $functions;
@@ -1268,6 +1287,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to save reprot tyep data
+	 * @return void
 	 */
 	function saveReportType(){
 		$db = PearDatabase::getInstance();
@@ -1369,6 +1389,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		return $fields;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isInventoryModuleSelected() {
 		$inventoryModules = getInventoryModules();
 		$primaryModule = $this->getPrimaryModule();
@@ -1382,6 +1405,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isPinnedToDashboard() {
 		$db = PearDatabase::getInstance();
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -1392,6 +1418,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isEditableBySharing() {
 		$db = PearDatabase::getInstance();
 		$currentUserId = Users_Record_Model::getCurrentUserModel()->getId();
@@ -1415,6 +1444,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		}
 	}
     
+    /**
+     * @return bool
+     */
     public static function isReportExists($recordId) {
 		$db = PearDatabase::getInstance();
 		$reportResult = $db->pquery('SELECT * FROM vtiger_report WHERE reportid = ?', array($recordId));

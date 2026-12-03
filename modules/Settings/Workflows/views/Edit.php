@@ -10,6 +10,9 @@
 
 class Settings_Workflows_Edit_View extends Settings_Vtiger_Index_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if ($mode == 'v7Edit') {
@@ -21,6 +24,9 @@ class Settings_Workflows_Edit_View extends Settings_Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display=true) {
 		parent::preProcess($request);
 		$viewer = $this->getViewer($request);
@@ -35,6 +41,9 @@ class Settings_Workflows_Edit_View extends Settings_Vtiger_Index_View {
 		$viewer->view('EditHeader.tpl', $request->getModule(false));
 	}
 
+	/**
+	 * @return void
+	 */
 	public function step1(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$viewer = $this->getViewer($request);
@@ -70,6 +79,9 @@ class Settings_Workflows_Edit_View extends Settings_Vtiger_Index_View {
 		$viewer->view('Step1.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function step2(Vtiger_Request $request) {
 
 		$viewer = $this->getViewer($request);
@@ -146,6 +158,9 @@ class Settings_Workflows_Edit_View extends Settings_Vtiger_Index_View {
 		$viewer->view('Step2.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	function Step3(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -209,6 +224,9 @@ class Settings_Workflows_Edit_View extends Settings_Vtiger_Index_View {
 		return $headerCssInstances;
 	}
     
+   /**
+    * @return void
+    */
    function v7Edit(Vtiger_Request $request) {
       $currentUser = Users_Record_Model::getCurrentUserModel();
       $viewer = $this->getViewer($request);

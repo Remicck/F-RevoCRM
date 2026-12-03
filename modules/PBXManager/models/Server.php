@@ -12,6 +12,9 @@ class PBXManager_Server_Model extends Vtiger_Base_Model{
 
     const tableName = 'vtiger_pbxmanager_gateway';
     
+    /**
+     * @return PBXManager_Server_Model
+     */
     public static function getCleanInstance(){
         return new self; 
     }
@@ -41,6 +44,9 @@ class PBXManager_Server_Model extends Vtiger_Base_Model{
         return $serverModel;
     }
     
+    /**
+     * @return bool
+     */
     public static function checkPermissionForOutgoingCall(){
             Users_Privileges_Model::getCurrentUserPrivilegesModel();
             $permission = Users_Privileges_Model::isPermitted('PBXManager', 'MakeOutgoingCalls');
@@ -55,10 +61,16 @@ class PBXManager_Server_Model extends Vtiger_Base_Model{
             }
     }
     
+    /**
+     * @return string
+     */
     public static function generateVtigerSecretKey() {
         return uniqid(rand());
     }
     
+    /**
+     * @return PBXManager_PBXManager_Connector
+     */
     public function getConnector(){
         return new PBXManager_PBXManager_Connector;
     }

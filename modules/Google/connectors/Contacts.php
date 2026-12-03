@@ -400,6 +400,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 		return $response;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function mbEncode($str) {
 		global $default_charset;
 		$convmap = array(0x080, 0xFFFF, 0, 0xFFFF);
@@ -411,6 +414,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	 * @param mixed $entry
 	 * @param Google_Contacts_Model $entity
 	 * @param Users_Record_Model $user
+	 * @return void
 	 */
 	protected function addEntityDetailsToAtomEntry(&$entry,$entity,$user) {
 		$gdNS = $this->NS['gd'];
@@ -527,6 +531,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	 * @param mixed $feed
 	 * @param Google_Contacts_Model $entity
 	 * @param Users_Record_Model $user
+	 * @return void
 	 */
 	protected function addUpdateContactEntry(&$feed,$entity,$user,$contactsGroupMap=array()) {
 		$batchNS = $this->NS['batch'];
@@ -562,6 +567,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	 * Function to add delete contact entry to atom feed
 	 * @param mixed $feed
 	 * @param Google_Contacts_Model $entity
+	 * @return void
 	 */
 	protected function addDeleteContactEntry(&$feed,$entity) {  
 		$batchNS = $this->NS['batch'];
@@ -580,6 +586,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	 * @param mixed $feed
 	 * @param Google_Contacts_Model $entity
 	 * @param Users_Record_Model $user
+	 * @return void
 	 */
 	protected function addCreateContactEntry(&$feed,$entity,$user) {
 		$entry = $feed->addChild("entry");
@@ -609,6 +616,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	 * @param mixed $feed
 	 * @param Google_Contacts_Model $entity
 	 * @param Users_Record_Model $user
+	 * @return void
 	 */
 	protected function addRetrieveContactEntry(&$feed, $entity, $user) {
 		$entryId = $entity->get('_id');

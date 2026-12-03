@@ -22,6 +22,9 @@ class Settings_Webforms_CheckDuplicate_Action extends Settings_Vtiger_Index_Acti
         return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$qualifiedModuleName = $request->getModule(false);

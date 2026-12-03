@@ -25,18 +25,30 @@ class Settings_Holidays_Module_Model extends Settings_Vtiger_Module_Model {
 
 	public $name = 'Holidays';
 
+	/**
+	 * @return string
+	 */
 	public function getBaseTable() {
 		return self::tableName;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getBaseIndex() {
 		return 'holidayid';
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isPagingSupported() {
 		return true;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getCreateRecordUrl() {
 		return "javascript:Settings_Holidays_Js.triggerAdd(event)";
 	}

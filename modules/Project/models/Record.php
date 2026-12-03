@@ -151,12 +151,18 @@
 		return $statusColorMap;
 	}
 
+	/**
+	 * @return string
+	 */
 	static function getGanttStatusCss($status, $color) {
 		return '.taskStatus[status="'.self::getGanttStatus($status).'"]{
 					background-color: '.$color.';
 				}';
 	}
 
+	/**
+	 * @return string
+	 */
 	static function getGanttSvgStatusCss($status, $color) {
 		return '.taskStatusSVG[status="'.self::getGanttStatus($status).'"]{
 					fill: '.$color.';

@@ -10,6 +10,9 @@
 
 class Settings_Workflows_DeleteAjax_Action extends Settings_Vtiger_Index_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$qualifiedModule = $request->getModule(false);
 		$recordId = $request->get('record');
@@ -25,6 +28,9 @@ class Settings_Workflows_DeleteAjax_Action extends Settings_Vtiger_Index_Action 
 		$response->emit();
 	}
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

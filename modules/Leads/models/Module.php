@@ -56,6 +56,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
     /**
     * Function returns deleted records condition
+    * @return string
     */
     public function getDeletedRecordCondition() {
        return 'vtiger_crmentity.deleted = 0 AND vtiger_leaddetails.converted = 0';
@@ -378,12 +379,18 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getDefaultSearchField(){
 		return "lastname";
 	}
 
 	/*
 	 * Function to get supported utility actions for a module
+	 */
+	/**
+	 * @return list<string>
 	 */
 	public function getUtilityActionsNames() {
 		return array('Import', 'Export', 'Merge', 'ConvertLead', 'DuplicatesHandling');

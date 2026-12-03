@@ -487,6 +487,7 @@ class Documents_FolderPermission {
 
     /**
      * 判定結果のキャッシュを破棄する（権限を変更した後に呼ぶ）
+     * @return void
      */
     public static function clearCache() {
         self::$cache = array();

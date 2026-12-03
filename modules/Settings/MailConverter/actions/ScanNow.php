@@ -19,6 +19,9 @@ class Settings_MailConverter_ScanNow_Action extends Settings_Vtiger_Index_Action
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$qualifiedModuleName = $request->getModule(false);

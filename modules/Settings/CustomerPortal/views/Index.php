@@ -11,6 +11,9 @@
 
 class Settings_CustomerPortal_Index_View extends Settings_Vtiger_Index_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$qualifiedModuleName = $request->getModule(false);

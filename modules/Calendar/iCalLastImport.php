@@ -18,6 +18,9 @@ class iCalLastImport {
 	function  __construct() {
 	}
 
+	/**
+	 * @return void
+	 */
 	function clearRecords($userId) {
 		$adb = PearDatabase::getInstance();
 		if(Vtiger_Utils::CheckTable($this->tableName)) {
@@ -25,6 +28,9 @@ class iCalLastImport {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function setFields($data) {
 		if(!empty($data)) {
 			foreach($data as $name => $value) {
@@ -33,6 +39,9 @@ class iCalLastImport {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function save() {
 		$adb = PearDatabase::getInstance();
 

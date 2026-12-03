@@ -96,6 +96,9 @@ include_once dirname(__FILE__) . '/ws/Controller.php';
 class Mobile_WS_API {
 	private $controller;
 	
+	/**
+	 * @return object
+	 */
 	function initController($className, $handlerPath, $user) {
 		include_once dirname(__FILE__) . "/$handlerPath";
 		

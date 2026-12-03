@@ -19,6 +19,9 @@ class Users_UnlockUserAjax_Action extends Vtiger_Action_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
 		$recordId = $request->get('record');

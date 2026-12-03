@@ -86,6 +86,9 @@ class Faq extends CRMEntity {
             $this->column_fields = getColumnFields('Faq');
             $this->log->debug("Exiting Faq method ...");
         }   
+	/**
+	 * @return void
+	 */
 	function Faq() {
             self::__construct();
 	}
@@ -93,6 +96,7 @@ class Faq extends CRMEntity {
 	/**
 	 * コメントブロック廃止により保存処理は不要になったが、data/CRMEntity.php の save() から
 	 * 呼ばれるため空実装で残している（削除すると保存時に Fatal error になる）。
+	 * @return void
 	 */
 	function save_module($module) {}
 
@@ -100,6 +104,9 @@ class Faq extends CRMEntity {
 	 * Function to get the primary query part of a report
 	 * @param - $module Primary module name
 	 * returns the query string formed on fetching the related data for report for primary module
+	 */
+	/**
+	 * @return string
 	 */
 	function generateReportsQuery($module, $queryPlanner) {
 		$moduletable = $this->table_name;
@@ -122,6 +129,9 @@ class Faq extends CRMEntity {
 	 * Function to get the relation tables for related modules
 	 * @param - $secmodule secondary module name
 	 * returns the array with table names and fieldnames storing relations between module and this module
+	 */
+	/**
+	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule){
 		$rel_tables = array (

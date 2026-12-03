@@ -19,6 +19,9 @@ class Mobile_WS_AlertModel_IdleTicketsOfMine extends Mobile_WS_AlertModel_Pendin
 		$this->description='Alert sent when ticket has not been updated in 24 hours';
 	}
 	
+	/**
+	 * @return string
+	 */
 	function query() {
 		$sql = parent::query();
 		$sql .= " AND DATEDIFF(CURDATE(), vtiger_crmentity.modifiedtime) > 1";

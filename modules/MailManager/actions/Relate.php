@@ -87,6 +87,7 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	 * @param MailManager_Message_Model $mailrecord
 	 * @param String $basemodule
 	 * @param Vtiger_Record_Model $recordModel
+	 * @return void
 	 */
 	public function __SaveAttachements($mailrecord, $basemodule, $recordModel) {
 		$db = PearDatabase::getInstance();
@@ -226,6 +227,7 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	 * @global PearDataBase $db
 	 * @param Integer $crmId
 	 * @param Integer $attachId
+	 * @return void
 	 */
 	public function relateAttachment($crmId, $attachId) {
 		$db = PearDatabase::getInstance();

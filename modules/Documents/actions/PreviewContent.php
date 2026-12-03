@@ -33,6 +33,9 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
 		try {
@@ -93,6 +96,7 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * XLSXをHTMLテーブルに変換
+	 * @return string
 	 */
 	private function convertXlsx($filePath, $fileName) {
 		$zip = new ZipArchive();
@@ -277,6 +281,7 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * PPTXをHTMLに変換
+	 * @return string
 	 */
 	private function convertPptx($filePath, $fileName) {
 		$zip = new ZipArchive();
@@ -358,6 +363,7 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * DOCXをHTMLに変換
+	 * @return string
 	 */
 	private function convertDocx($filePath, $fileName) {
 		$zip = new ZipArchive();
@@ -446,6 +452,7 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * Excel列参照(A, B, ..., AA, AB...)をインデックスに変換
+	 * @return int
 	 */
 	private function colToIndex($cellRef) {
 		preg_match('/^([A-Z]+)/', $cellRef, $matches);
@@ -459,6 +466,9 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 		return $index - 1;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateReadAccess();
 	}

@@ -33,6 +33,7 @@ class Install_InitSchema_Model {
 
 	/**
 	 * Function starts applying schema changes
+	 * @return void
 	 */
 	public static function initialize() {
 		global $adb;
@@ -82,6 +83,7 @@ class Install_InitSchema_Model {
 
 	/**
 	 * Function upgrades the schema with changes post 540 version
+	 * @return void
 	 */
 	public static function upgrade() {
 		$migrateVersions = Migration_Module_Model::getInstance('')->getAllowedMigrationVersions();
@@ -116,6 +118,7 @@ class Install_InitSchema_Model {
 
 	/**
 	 * Function creates default user's Role, Profiles
+	 * @return void
 	 */
 	public static function createDefaultUsersAccess() {
       	$adb = PearDatabase::getInstance();
@@ -902,6 +905,7 @@ class Install_InitSchema_Model {
 
 	/**
 	 * Function add necessary schema for event handlers and workflows, also add defaul workflows
+	 * @return void
 	 */
 	public static function installDefaultEventsAndWorkflows() {
 		$adb = PearDatabase::getInstance();
@@ -927,6 +931,7 @@ class Install_InitSchema_Model {
 
 	/**
 	 *  Register all the Cron Tasks
+	 * @return void
 	 */
 	public static function registerCronTasks() {
 		vimport('~~vtlib/Vtiger/Cron.php');
@@ -939,6 +944,7 @@ class Install_InitSchema_Model {
 
 	/**
 	 * Function registers all the event handlers
+	 * @return void
 	 */
 	static function registerEvents($adb) {
 		vimport('~~include/events/include.inc');
@@ -967,6 +973,7 @@ class Install_InitSchema_Model {
 	/**
 	 * Function registers all the work flow custom entity methods
 	 * @param PearDatabase $adb
+	 * @return void
 	 */
 	static function registerEntityMethods($adb) {
 		vimport("~~modules/com_vtiger_workflow/include.inc");
@@ -997,6 +1004,7 @@ class Install_InitSchema_Model {
 	/**
 	 * Function adds default system workflows
 	 * @param PearDatabase $adb
+	 * @return void
 	 */
 	static function populateDefaultWorkflows($adb) {
 		vimport("~~modules/com_vtiger_workflow/include.inc");
@@ -1240,6 +1248,7 @@ class Install_InitSchema_Model {
 
 	/**
 	 * Function adds default details view links
+	 * @return void
 	 */
 	public static function populateLinks() {
 		vimport('~~vtlib/Vtiger/Module.php');
@@ -1271,6 +1280,7 @@ class Install_InitSchema_Model {
 
 	/**
 	 * Function add help information on special fields
+	 * @return void
 	 */
 	public static function setFieldHelpInfo() {
 		// Added Help Info for Hours and Days fields of HelpDesk module.
@@ -1326,6 +1336,7 @@ class Install_InitSchema_Model {
 	/**
 	 * F-RevoCRMマイグレーションシステムを実行する
 	 * setup/migration/scripts/以下のマイグレーションファイルをすべて実行する
+	 * @return void
 	 */
 	public static function executeFRMigrations() {
 		// マイグレーションシステムのパスを設定

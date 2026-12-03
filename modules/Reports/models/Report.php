@@ -16,6 +16,9 @@ class Vtiger_Report_Model extends Reports {
 		return $self->Reports($reportId);
 	}
 
+	/**
+	 * @return $this
+	 */
 	function Reports($reportId = "") {
 		$db = PearDatabase::getInstance();
 		$currentUser = Users_Record_Model::getCurrentUserModel();

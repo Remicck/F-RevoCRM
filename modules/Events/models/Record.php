@@ -160,6 +160,7 @@ class Events_Record_Model extends Calendar_Record_Model {
       * @param int $activityId
       * @param int $userId
       * @param string $status
+      * @return void
       */
      public function updateInvitationStatus($activityId,$userId,$status) {
          $adb = PearDatabase::getInstance();

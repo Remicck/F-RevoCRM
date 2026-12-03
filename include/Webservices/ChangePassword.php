@@ -22,6 +22,7 @@
  * @param String $confirmPassword
  * @param Users $user 
  * 
+ * @return array<string, string>|null
  */
 function vtws_changePassword($id, $oldPassword, $newPassword, $confirmPassword, $user) {
 	vtws_preserveGlobal('current_user',$user);

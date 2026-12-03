@@ -268,6 +268,7 @@ class FR_JapaneseHolidays {
 
     /**
      * 春分日（1980〜2099年に有効な近似式）
+     * @return int
      */
     private static function vernalEquinoxDay($year) {
         return (int) floor(20.8431 + 0.242194 * ($year - 1980) - floor(($year - 1980) / 4));
@@ -275,6 +276,7 @@ class FR_JapaneseHolidays {
 
     /**
      * 秋分日（1980〜2099年に有効な近似式）
+     * @return int
      */
     private static function autumnalEquinoxDay($year) {
         return (int) floor(23.2488 + 0.242194 * ($year - 1980) - floor(($year - 1980) / 4));

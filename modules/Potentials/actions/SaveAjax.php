@@ -10,6 +10,9 @@
 
 class Potentials_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		//Restrict to store indirect relationship from Potentials to Contacts
 		$sourceModule = $request->get('sourceModule');

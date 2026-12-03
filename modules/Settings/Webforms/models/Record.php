@@ -249,6 +249,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to delete this record
+	 * @return void
 	 */
 	public function delete() {
 		$this->getModule()->deleteRecord($this);
@@ -257,6 +258,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to set db insert value value for checkbox
 	 * @param string $fieldName
+	 * @return void
 	 */
 	public function setCheckBoxValue($fieldName) {
 		if($this->get($fieldName) == "on"){
@@ -268,6 +270,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to save the record
+	 * @return void
 	 */
 	public function save() {
 		$currentUser = Users_Record_Model::getCurrentUserModel();

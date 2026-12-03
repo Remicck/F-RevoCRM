@@ -19,6 +19,9 @@ class Settings_MailConverter_DeleteMailBox_Action extends Settings_Vtiger_Index_
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$qualifiedModuleName = $request->getModule(false);
@@ -33,6 +36,9 @@ class Settings_MailConverter_DeleteMailBox_Action extends Settings_Vtiger_Index_
 		$response->emit();
 	}
         
+        /**
+         * @return void
+         */
         public function validateRequest(Vtiger_Request $request) { 
             $request->validateWriteAccess(); 
         }

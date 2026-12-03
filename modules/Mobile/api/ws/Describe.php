@@ -11,6 +11,9 @@ include_once 'include/Webservices/DescribeObject.php';
 
 class Mobile_WS_Describe extends Mobile_WS_Controller {
 	
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		$current_user = $this->getActiveUser();
 		$module = $request->get('module');

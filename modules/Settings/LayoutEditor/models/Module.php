@@ -90,6 +90,9 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 		return $this->blocks;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public function getAddSupportedFieldTypes() {
 		return array(
 			//Skypeサービス終了のため、Skype項目を削除
@@ -141,6 +144,9 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 		return $fieldTypesInfo;
 	}
 
+	/**
+	 * @return Settings_LayoutEditor_Field_Model
+	 */
 	public function addField($fieldType, $blockId, $params) {
 
 		$db = PearDatabase::getInstance();
@@ -242,6 +248,9 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 		return $fieldModel;
 	}
 
+	/**
+	 * @return array<string, int|string>
+	 */
 	public function getTypeDetailsForAddField($fieldType,$params) {
 		switch ($fieldType) {
 				Case 'Text' :
@@ -354,6 +363,9 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function checkFieldExists($fieldLabel) {
 		$db = PearDatabase::getInstance();
 		$tabId = array($this->getId());
@@ -374,6 +386,9 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 	}
 
 
+	/**
+	 * @return Settings_LayoutEditor_Module_Model
+	 */
 	public static function getInstanceByName($moduleName) {
 		$moduleInstance = Vtiger_Module_Model::getInstance($moduleName);
 		$objectProperties = get_object_vars($moduleInstance);
@@ -485,12 +500,18 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 		return $this->relations;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getRelationTypeFromRelationField($fieldModel) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT 1 FROM vtiger_relatedlists WHERE relationfieldid=?',array($fieldModel->getId()));
 		return ($db->num_rows($result) > 0) ? self::MANY_TO_ONE : self::ONE_TO_ONE;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function updateDuplicateHandling($rule, $fieldIdsList = array(), $syncActionId = 1) {
 		$db = PearDatabase::getInstance();
 		$tabId = $this->getId();

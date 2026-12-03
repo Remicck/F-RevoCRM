@@ -21,6 +21,9 @@ class EnhancedQueryGenerator extends QueryGenerator {
 		$this->referenceFieldList = array_keys($this->referenceFieldInfoList);
 	}
 
+	/**
+	 * @return void
+	 */
 	function addTableIndexList($tablesList) {
 		if ($tablesList) {
 			$this->tableIndexList = array_merge($this->tableIndexList, $tablesList);
@@ -82,6 +85,9 @@ class EnhancedQueryGenerator extends QueryGenerator {
 		return $this->moduleFields;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function parseAdvFilterList($advFilterList, $glue = '') {
 		if ($glue) {
 			$this->addConditionGlue($glue);
@@ -204,6 +210,9 @@ class EnhancedQueryGenerator extends QueryGenerator {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getSQLColumn($name, $fieldObject = false) {
 		if ($name == 'id') {
 			$baseTable = $this->meta->getEntityBaseTable();
@@ -229,6 +238,9 @@ class EnhancedQueryGenerator extends QueryGenerator {
 		return $field->getTableName().$referenceField.'.'.$column;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getSelectClauseColumnSQL() {
 		$columns = array();
 		$moduleFields = $this->getModuleFields();

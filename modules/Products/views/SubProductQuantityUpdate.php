@@ -16,10 +16,16 @@ class Products_SubProductQuantityUpdate_View extends Vtiger_View_Controller {
 		return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');
@@ -35,6 +41,9 @@ class Products_SubProductQuantityUpdate_View extends Vtiger_View_Controller {
 		$viewer->view('QuantityUpdate.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function postProcess(Vtiger_Request $request) {
 		
 	}

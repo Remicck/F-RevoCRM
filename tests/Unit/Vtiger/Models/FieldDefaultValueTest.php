@@ -33,6 +33,9 @@ class DataTypeRecordingFieldModel extends Vtiger_Field_Model
     {
     }
 
+    /**
+     * @return string
+     */
     public function getFieldDataType()
     {
         $this->dataTypeCalls++;

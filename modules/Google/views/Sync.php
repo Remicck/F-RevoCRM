@@ -10,6 +10,9 @@
 
 class Google_Sync_View extends Google_List_View {
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$modules = array('Contacts', 'Calendar');
 		$syncRecordList = array();

@@ -14,10 +14,16 @@ class Users_SystemSetup_View extends Vtiger_Index_View {
 		return array();
 	}
     
+    /**
+     * @return bool
+     */
     public function preProcess(Vtiger_Request $request, $display=true) {
 		return true;
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$viewer = $this->getViewer($request);
@@ -40,6 +46,9 @@ class Users_SystemSetup_View extends Vtiger_Index_View {
 		}
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return true;
 	}

@@ -35,6 +35,9 @@ class Reports_ListViewQuickPreview_View extends Vtiger_ListViewQuickPreview_View
         }
 	}
     
+    /**
+     * @return void
+     */
     function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$viewer = $this->getViewer($request);

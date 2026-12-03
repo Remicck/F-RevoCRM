@@ -14,6 +14,9 @@ class Import_VCardReader_Reader extends Import_FileReader_Reader {
 	protected $skipLabels = array('BEGIN', 'END', 'VERSION');
 	static $fileContents = null;
 
+	/**
+	 * @return bool
+	 */
 	public function hasHeader() {
 		return true;
 	}
@@ -44,6 +47,9 @@ class Import_VCardReader_Reader extends Import_FileReader_Reader {
 		return $data;
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	public function read() {
 		global $default_charset;
 

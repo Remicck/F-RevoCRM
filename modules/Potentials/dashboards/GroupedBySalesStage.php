@@ -23,6 +23,9 @@ class Potentials_GroupedBySalesStage_Dashboard extends Vtiger_IndexAjax_View {
 		return $headerCssScriptInstances;
 	}
     
+    /**
+     * @return string
+     */
     function getSearchParams($stage,$assignedto,$dates) {
         $listSearchParams = array();
         $conditions = array();
@@ -48,6 +51,9 @@ class Potentials_GroupedBySalesStage_Dashboard extends Vtiger_IndexAjax_View {
         return '&search_params='. json_encode($listSearchParams);
     }
     
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$viewer = $this->getViewer($request);

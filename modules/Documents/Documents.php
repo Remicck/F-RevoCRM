@@ -78,10 +78,16 @@ class Documents extends CRMEntity {
             $this->column_fields = getColumnFields('Documents');
             $this->log->debug("Exiting Documents method ...");
         }   
+	/**
+	 * @return void
+	 */
 	function Documents() {
             self::__construct();
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_module($module)
 	{
 		global $log,$adb,$upload_badext;
@@ -250,6 +256,7 @@ class Documents extends CRMEntity {
 
 	/**
 	 * ファイルバージョンを記録する
+	 * @return void
 	 */
 	private function recordFileVersion($notesId, $fileHash, $fileSize, $insertionMode) {
 		global $adb;
@@ -300,6 +307,7 @@ class Documents extends CRMEntity {
 	 *      This function is used to add the vtiger_attachments. This will call the function uploadAndSaveFile which will upload the attachment into the server and save that attachment information in the database.
 	 *      @param int $id  - entity id to which the vtiger_files to be uploaded
 	 *      @param string $module  - the current module name
+	* @return bool|null
 	*/
 	function insertIntoAttachment($id,$module)
 	{
@@ -399,6 +407,7 @@ class Documents extends CRMEntity {
 	/** Function to export the notes in CSV Format
 	* @param mixed $where reference variable - where condition is passed when the query is executed
 	* Returns Export Documents Query.
+	* @return string
 	*/
 	function create_export_query($where)
 	{
@@ -431,6 +440,9 @@ class Documents extends CRMEntity {
 				return $query;
 	}
 
+	/**
+	 * @return void
+	 */
 	function del_create_def_folder($query)
 	{
 		global $adb;
@@ -452,6 +464,9 @@ class Documents extends CRMEntity {
 
 	}
 
+	/**
+	 * @return void
+	 */
 	function insertintonotesrel($relid,$id)
 	{
 		global $adb;
@@ -467,6 +482,9 @@ class Documents extends CRMEntity {
 	 * Function to get the primary query part of a report
 	 * @param - $module Primary module name
 	 * returns the query string formed on fetching the related data for report for primary module
+	 */
+	/**
+	 * @return string
 	 */
 	function generateReportsQuery($module,$queryplanner){
 		$moduletable = $this->table_name;
@@ -502,6 +520,9 @@ class Documents extends CRMEntity {
 	 * @param - $module primary module name
 	 * @param - $secmodule secondary module name
 	 * returns the query string formed on fetching the related data for report for secondary module
+	 */
+	/**
+	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false) {
 
@@ -545,12 +566,18 @@ class Documents extends CRMEntity {
 	 * @param - $secmodule secondary module name
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
+	/**
+	 * @return array<string, list<string>|string>
+	 */
 	function setRelationTables($secmodule){
 		// どのモジュールと紐づいてもvtiger_senotesrelで紐づけられている
 		return array("vtiger_senotesrel"=>array("notesid","crmid"),"".$this->table_name."" => "".$this->table_index."");
 	}
 
 	// Function to unlink all the dependent entities of the given Entity by Id
+	/**
+	 * @return void
+	 */
 	function unlinkDependencies($module, $id) {
 		global $log;
 		/*//Backup Documents Related Records
@@ -571,6 +598,9 @@ class Documents extends CRMEntity {
 	}
 
 	// Function to unlink an entity with given Id from another entity
+	/**
+	 * @return void
+	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
 		global $log;
 		if(empty($return_module) || empty($return_id)) return;
@@ -626,6 +656,7 @@ class Documents extends CRMEntity {
 
 	/**
 	 * Check the existence of folder by folderid
+	 * @return bool
 	 */
 	function isFolderPresent($folderid) {
 		global $adb;
@@ -636,6 +667,7 @@ class Documents extends CRMEntity {
 
 	/**
 	 * Customizing the restore procedure.
+	 * @return void
 	 */
 	function restore($modulename, $id) {
 		parent::restore($modulename, $id);
@@ -664,6 +696,9 @@ class Documents extends CRMEntity {
 		}
 	}
 
+	/**
+	 * @return string|null
+	 */
 	function getQueryByModuleField($module, $fieldname, $srcrecord, $query) {
 		if($module == "MailManager") {
 			$tempQuery = split('WHERE', $query);
@@ -680,6 +715,7 @@ class Documents extends CRMEntity {
 	/**
 	 * Function to check the module active and user action permissions before showing as link in other modules
 	 * like in more actions of detail view.
+	 * @return bool
 	 */
 	static function isLinkPermitted($linkData) {
 		$moduleName = "Documents";

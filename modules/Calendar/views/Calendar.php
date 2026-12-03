@@ -10,6 +10,9 @@
 
 class Calendar_Calendar_View extends Vtiger_Index_View {
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -25,6 +28,9 @@ class Calendar_Calendar_View extends Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	protected function preProcessTplName(Vtiger_Request $request) {
 		return 'CalendarViewPreProcess.tpl';
 	}
@@ -77,6 +83,9 @@ class Calendar_Calendar_View extends Vtiger_Index_View {
 
 	/*
 	 * Function to get the calendar settings view
+	 */
+	/**
+	 * @return void
 	 */
 	public function getCalendarSettings(Vtiger_Request $request){
 

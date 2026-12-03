@@ -10,6 +10,9 @@
 
 class Products_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		//the new values are added to $_REQUEST for Ajax Save, are removing the Tax details depend on the 'ajxaction' value
 		$_REQUEST['action'] = 'MassEditSave';

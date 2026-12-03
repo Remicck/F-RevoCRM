@@ -16,6 +16,9 @@ class Settings_Workflows_ValidateExpression_Action extends Settings_Vtiger_Basic
 		$this->exposeMethod('ForWorkflowEdit');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode)) {
@@ -24,6 +27,9 @@ class Settings_Workflows_ValidateExpression_Action extends Settings_Vtiger_Basic
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function ForTaskEdit(Vtiger_Request $request) {
 		require_once 'modules/com_vtiger_workflow/expression_engine/include.inc';
 
@@ -48,6 +54,9 @@ class Settings_Workflows_ValidateExpression_Action extends Settings_Vtiger_Basic
 		$result->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function ForWorkflowEdit(Vtiger_Request $request) {
 		require_once 'modules/com_vtiger_workflow/expression_engine/include.inc';
 

@@ -29,6 +29,7 @@ class Faq_Module_Model extends Vtiger_Module_Model {
 
 	 /**
 	* Function is used to give links in the All menu bar
+	* @return list<Vtiger_Link_Model>
 	*/
 	public function getQuickMenuModels() {
 		if($this->isEntityModule()) {

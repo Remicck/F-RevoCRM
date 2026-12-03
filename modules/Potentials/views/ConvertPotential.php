@@ -19,6 +19,9 @@ class Potentials_ConvertPotential_View extends Vtiger_Index_View {
 		return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$currentUserPriviligeModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
 

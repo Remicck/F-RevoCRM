@@ -100,6 +100,9 @@ class Users_PublicKeyCredentialSourceRepository_Model implements PublicKeyCreden
         return $userCredentialList;
     }
 
+    /**
+     * @return string
+     */
     private function cleanBase64Padding($credential) {
         $cleanCredential = $credential;
         $cleanCredential = base64_encode($cleanCredential);

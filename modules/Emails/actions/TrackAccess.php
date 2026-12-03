@@ -37,6 +37,9 @@ class Emails_TrackAccess_Action extends Vtiger_Action_Controller {
 		return parent::checkPermission($request);
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		if (vglobal('application_unique_key') !== $request->get('applicationKey')) {
 			exit;

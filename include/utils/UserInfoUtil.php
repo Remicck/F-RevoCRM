@@ -53,6 +53,7 @@ function fetchUserRole($userid)
  * This function accepts the user id as arguments and
  * returns the groupids related with the user id
  * as a comma seperated string
+* @return string
 */
 function fetchUserGroupids($userid)
 {
@@ -211,6 +212,7 @@ function getAllDefaultSharingAction()
   * @param $roleid -- Role Id:: Type varchar
   * @param $userid User Id:: Type integer
   *
+ * @return void
  */
 function updateUser2RoleMapping($roleid,$userid)
 {
@@ -612,6 +614,7 @@ function isPermitted($module,$actionname,$record_id='')
   * @param $recordid -- Record Id:: Type integer
   * @param $tabid -- Tab Id:: Type integer
   * @returns yes or no. If Yes means this action is allowed for the currently logged in user. If no means this action is not allowed for the currently logged in user
+ * @return string
  */
 function isReadPermittedBySharing($module,$tabid,$actionid,$record_id)
 {
@@ -753,6 +756,7 @@ function isReadPermittedBySharing($module,$tabid,$actionid,$record_id)
   * @param $recordid -- Record Id:: Type integer
   * @param $tabid -- Tab Id:: Type integer
   * @returns yes or no. If Yes means this action is allowed for the currently logged in user. If no means this action is not allowed for the currently logged in user
+ * @return string
  */
 function isReadWritePermittedBySharing($module,$tabid,$actionid,$record_id)
 {
@@ -1246,6 +1250,7 @@ function getRoleAndSubordinatesRoleIds($roleId)
 
 /** Function to delete the vtiger_role related sharing rules
   * @param $roleid -- RoleId :: Type varchar
+ * @return void
  */
 function deleteRoleRelatedSharingRules($roleId)
 {
@@ -1286,6 +1291,7 @@ function deleteRoleRelatedSharingRules($roleId)
 
 /** Function to delete the group related sharing rules
   * @param $roleid -- RoleId :: Type varchar
+ * @return void
  */
 function deleteGroupRelatedSharingRules($grpId)
 {
@@ -1378,6 +1384,7 @@ function getAllGroupName()
 /** This function is to delete the organisation level sharing rule
   * It takes the following input parameters:
   *     $shareid -- Id of the Sharing Rule to be updated
+  * @return void
   */
 function deleteSharingRule($shareid)
 {
@@ -1411,6 +1418,7 @@ function deleteSharingRule($shareid)
  *				    'RS::GRP'=>'datashare_rs2grp',
  *				    'RS::ROLE'=>'datashare_rs2role',
  *				    'RS::RS'=>'datashare_rs2rs');
+ * @return array<string, string>
  */
 function getDataShareTableName()
 {
@@ -1625,6 +1633,7 @@ function getCombinedUserActionPermissions($userId)
   * @param $roleid -- The Role Id:: Type varchar
   * @returns  parent vtiger_role array in the following format:
   *     $parentRoleArray=(roleid1,roleid2,.......,roleidn);
+ * @return list<string>
  */
 function getParentRole($roleId)
 {
@@ -2063,6 +2072,7 @@ function getGrpId($groupname)
   * @param $fieldname -- Field Name :: Type varchar
   * @returns $rolename -- Role Name :: Type varchar
   *
+ * @return string
  */
 function getFieldVisibilityPermission($fld_module, $userid, $fieldname, $accessmode='readonly')
 {
@@ -2227,6 +2237,7 @@ function getPermittedModuleIdList() {
 /** Function to recalculate the Sharing Rules for all the vtiger_users
   * This function will recalculate all the sharing rules for all the vtiger_users in the Organization and will write them in flat vtiger_files
   *
+ * @return void
  */
 function RecalculateSharingRules()
 {
@@ -2276,6 +2287,9 @@ function getSharingModuleList($eliminateModules=false)
 }
 
 
+/**
+ * @return string
+ */
 function isCalendarPermittedBySharing($recordId)
 {
 	global $adb, $current_user;
@@ -2303,6 +2317,9 @@ function isCalendarPermittedBySharing($recordId)
 	return $permission;
 }
 
+/**
+ * @return bool
+ */
 function isCalendarPermittedForInvitee($module, $recordId)
 {
 
@@ -2331,6 +2348,9 @@ function isCalendarPermittedForInvitee($module, $recordId)
 	return $isPermission;
 }
 
+/**
+ * @return string
+ */
 function isToDoPermittedBySharing($recordId) {
 	global $current_user;
 	require('user_privileges/user_privileges_'.$current_user->id.'.php');
@@ -2361,6 +2381,7 @@ function isToDoPermittedBySharing($recordId) {
 /** Function to check if the field is Active
  *  @params  $modulename -- Module Name :: String Type
  *   		 $fieldname  -- Field Name  :: String Type
+ * @return bool
  */
 function isFieldActive($modulename,$fieldname){
 	$fieldid = getFieldid(getTabid($modulename), $fieldname, true);
@@ -2378,6 +2399,9 @@ function getNonAdminAccessControlQuery($module,$user,$scope=''){
 	return $instance->getNonAdminAccessControlQuery($module,$user,$scope);
 }
 
+/**
+ * @return string
+ */
 function appendFromClauseToQuery($query,$fromClause) {
 	$query = preg_replace('/\s+/', ' ', $query);
 	$condition = substr($query, strripos($query,' where '),strlen($query));

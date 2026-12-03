@@ -37,16 +37,25 @@ abstract class WSAPP_BaseConnector {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postEvent($type, $synchronizedRecords, $syncStateModel){
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function preEvent($type){
 		return false;
 	}
 
 	abstract function getName();
 
+	/**
+	 * @return WSAPP_SyncStateModel
+	 */
 	function getSyncState(){
 		return new WSAPP_SyncStateModel();
 	}
@@ -62,6 +71,9 @@ abstract class WSAPP_BaseConnector {
 		return $this->syncController;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setSynchronizeController($syncController){
 		$this->syncController = $syncController;
 	}
@@ -73,6 +85,9 @@ abstract class WSAPP_BaseConnector {
 	 *			Target record refers to record to which data has to be copied
 	 *
 	 */
+	/**
+	 * @return WSAPP_SyncRecordModel
+	 */
 	public function performBasicTransformations(WSAPP_SyncRecordModel $sourceRecord,WSAPP_SyncRecordModel $targetRecord){
 		$targetRecord->setType($sourceRecord->getType())
 				     ->setMode($sourceRecord->getMode())
@@ -80,12 +95,18 @@ abstract class WSAPP_BaseConnector {
 		return $targetRecord;
 	}
 
+	/**
+	 * @return WSAPP_SyncRecordModel
+	 */
 	public function performBasicTransformationsToSourceRecords(WSAPP_SyncRecordModel $sourceRecord, WSAPP_SyncRecordModel $targetRecord){
 		$sourceRecord->setId($targetRecord->getId())
 					->setModifiedTime($targetRecord->getModifiedTime());
 		return $sourceRecord;
 	}
 
+	/**
+	 * @return WSAPP_SyncRecordModel
+	 */
 	public function performBasicTransformationsToTargetRecords(WSAPP_SyncRecordModel $sourceRecord, WSAPP_SyncRecordModel $targetRecord){
 		$sourceRecord->setId($targetRecord->get('_id'))
 					->setModifiedTime($targetRecord->get('_modifiedtime'));

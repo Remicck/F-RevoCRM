@@ -16,6 +16,9 @@ class Calendar_ViewTypes_View extends Vtiger_IndexAjax_View {
 		$this->exposeMethod('getSharedUsersList');
 	}
 
+	/**
+	 * @return void
+	 */
 	function getViewTypes(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -32,6 +35,7 @@ class Calendar_ViewTypes_View extends Vtiger_IndexAjax_View {
 	/**
 	 * Function to get Shared Users
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function getSharedUsersList(Vtiger_Request $request){
 		$viewer = $this->getViewer($request);

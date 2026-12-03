@@ -101,6 +101,9 @@ class QueryGenerator {
 		return $this->referenceModuleMetaInfo[$module];
 	}
 
+	/**
+	 * @return void
+	 */
 	public function reset() {
 		$this->fromClause = null;
 		$this->whereClause = null;
@@ -108,6 +111,9 @@ class QueryGenerator {
 		$this->query = null;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setFields($fields) {
 		$this->fields = $fields;
 	}
@@ -124,6 +130,9 @@ class QueryGenerator {
 		return $this->whereFields;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function addWhereField($fieldName) {
 		$this->whereFields[] = $fieldName;
 	}
@@ -170,12 +179,18 @@ class QueryGenerator {
 		return $this->getCustomViewQueryById($viewId);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function initForDefaultCustomView() {
 		$customView = new CustomView($this->module);
 		$viewId = $customView->getViewId($this->module);
 		$this->initForCustomViewById($viewId);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function initForCustomViewById($viewId) {
 		$customView = new CustomView($this->module);
 		$this->customViewColumnList = $customView->getColumnsListByCvid($viewId);
@@ -235,6 +250,9 @@ class QueryGenerator {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function parseAdvFilterList($advFilterList, $glue=''){
 		if(!empty($glue)) $this->addConditionGlue($glue);
 
@@ -374,6 +392,9 @@ class QueryGenerator {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getSQLColumn($name, $fieldObj=false) {
 		if ($name == 'id') {
 			$baseTable = $this->meta->getEntityBaseTable();
@@ -391,6 +412,9 @@ class QueryGenerator {
 		return $field->getTableName().'.'.$column;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getSelectClauseColumnSQL(){
 		$columns = array();
 		$moduleFields = $this->getModuleFields();
@@ -946,6 +970,7 @@ class QueryGenerator {
 	 * @param mixed $value
 	 * @param String $operator
 	 * @param WebserviceField $field
+	 * @return list<string>
 	 */
 	protected function getConditionValue($value, $operator, $field) {
 
@@ -1222,18 +1247,30 @@ class QueryGenerator {
 		return $groupSql;
 	}
 
+	/**
+	 * @return bool
+	 */
 	protected function isRelativeSearchOperators($operator) {
 		$nonDaySearchOperators = array('l','g','m','h');
 		return in_array($operator, $nonDaySearchOperators);
 	}
+	/**
+	 * @return bool
+	 */
 	protected function isNumericType($type) {
 		return ($type == 'integer' || $type == 'double' || $type == 'currency');
 	}
 
+	/**
+	 * @return bool
+	 */
 	protected function isStringType($type) {
 		return ($type == 'string' || $type == 'text' || $type == 'email' || $type == 'reference');
 	}
 
+	/**
+	 * @return bool
+	 */
 	protected function isDateType($type) {
 		return ($type == 'date' || $type == 'datetime');
 	}
@@ -1254,6 +1291,9 @@ class QueryGenerator {
 		return $value;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function clearConditionals(){
 		$this->conditionals = null;
 		$this->conditionInstanceCount = 0;
@@ -1261,6 +1301,9 @@ class QueryGenerator {
 		$this->whereFields = null;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function addCondition($fieldname,$value,$operator,$glue= null,$newGroup = false,
 		$newGroupType = null, $ignoreComma = false) {
 		$conditionNumber = $this->conditionInstanceCount++;
@@ -1275,6 +1318,9 @@ class QueryGenerator {
 				$value, $operator);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasConditionals() {
 		if(php7_count($this->conditionals) > 0) {
 			return true;
@@ -1282,6 +1328,9 @@ class QueryGenerator {
 		return false;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function addRelatedModuleCondition($relatedModule,$column, $value, $SQLOperator) {
 		$conditionNumber = $this->conditionInstanceCount++;
 		$this->groupInfo .= "$conditionNumber ";
@@ -1289,6 +1338,9 @@ class QueryGenerator {
 			$relatedModule,'column'=>$column,'value'=>$value,'SQLOperator'=>$SQLOperator);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function addReferenceModuleFieldCondition($relatedModule, $referenceField, $fieldName, $value, $SQLOperator, $glue=null) {
 		$conditionNumber = $this->conditionInstanceCount++;
 		if($glue != null && $conditionNumber > 0)
@@ -1308,18 +1360,30 @@ class QueryGenerator {
 		return array('name'=>$fieldname,'value'=>$value,'operator'=>$operator);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function startGroup($groupType) {
 		$this->groupInfo .= " $groupType (";
 	}
 
+	/**
+	 * @return void
+	 */
 	public function endGroup() {
 		$this->groupInfo .= ')';
 	}
 
+	/**
+	 * @return void
+	 */
 	public function addConditionGlue($glue) {
 		$this->groupInfo .= " $glue ";
 	}
 
+	/**
+	 * @return void
+	 */
 	public function addUserSearchConditions($input) {
 		global $log,$default_charset;
 		if($input['searchtype']=='advance') {
@@ -1461,6 +1525,9 @@ class QueryGenerator {
 		}
 	}
 
+	/**
+	 * @return array<string, list<array<string, string>>>
+	 */
 	public function getDashBoardConditionList() {
 		if(isset($_REQUEST['leadsource'])) {
 			$leadSource = vtlib_purify($_REQUEST['leadsource']);
@@ -1544,6 +1611,9 @@ class QueryGenerator {
 		return array('conditions'=>$conditionList,'relatedConditions'=>$relatedConditionList);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function initForGlobalSearchByType($type, $value, $operator='s') {
 		$fieldList = $this->meta->getFieldNameListByType($type);
 		if($this->conditionInstanceCount <= 0) {

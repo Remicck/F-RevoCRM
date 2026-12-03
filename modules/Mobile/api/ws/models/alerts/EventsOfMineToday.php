@@ -19,6 +19,9 @@ class Mobile_WS_AlertModel_EventsOfMineToday extends Mobile_WS_AlertModel {
 		$this->description='Alert sent when events are scheduled for the day';
 	}
 	
+	/**
+	 * @return string
+	 */
 	function query() {
 		$today = date('Y-m-d');
 		$sql = "SELECT crmid, activitytype FROM vtiger_activity INNER JOIN 

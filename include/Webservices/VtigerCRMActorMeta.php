@@ -24,6 +24,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		$this->tableIndexList = null;
 		$this->defaultTableList = array();
 	}
+	/**
+	 * @return void
+	 */
 	function VtigerCRMActorMeta($tableName,$webserviceObject,$adb,$user){
 		// PHP4-style constructor.
 		// This will NOT be invoked, unless a sub-class that extends `foo` calls it.
@@ -176,6 +179,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		return VtigerCRMActorMeta::$fieldTypeMapping[$tableName][$dbField->name]['fieldtype'];
 	}
 	
+	/**
+	 * @return string
+	 */
 	protected function getTypeOfDataForType($type){
 		switch($type){
 			case 'email': return 'E';
@@ -209,6 +215,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		}
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function hasPermission($operation,$webserviceId){
 		if(is_admin($this->user)){
 			return true;
@@ -220,6 +229,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		}
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function hasAssignPrivilege($ownerWebserviceId){
 		if(is_admin($this->user)){
 			return true;
@@ -233,6 +245,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		}
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function hasDeleteAccess(){
 		if(is_admin($this->user)){
 			return true;
@@ -241,14 +256,23 @@ class VtigerCRMActorMeta extends EntityMeta {
 		}
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function hasAccess(){
 		return true;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function hasReadAccess(){
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasCreateAccess() {
 		if (is_admin($this->user)) {
 			return true;
@@ -257,6 +281,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasWriteAccess(){
 		if(is_admin($this->user)){
 			return true;
@@ -283,6 +310,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		return null;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function exists($recordId){
 		$exists = false;
 		$sql = 'select 1 from '.$this->baseTable.' where '.$this->getObectIndexColumn().'=?';
@@ -318,10 +348,16 @@ class VtigerCRMActorMeta extends EntityMeta {
 		return $nameList[$id];
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEntityAccessControlQuery() {
 		return '';
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEntityDeletedQuery() {
 		if($this->getEntityName() == 'Currency'){
 			return 'vtiger_currency_info.deleted=0';
@@ -330,6 +366,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		return '';
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isModuleEntity() {
 		return false;
 	}

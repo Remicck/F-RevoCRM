@@ -61,10 +61,16 @@ class PriceBooks extends CRMEntity {
             $this->column_fields = getColumnFields('PriceBooks');
             $this->log->debug("Exiting PriceBook method ...");
         }
+	/**
+	 * @return void
+	 */
 	function PriceBooks() {
             self::__construct();
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_module($module)
 	{
 		// Update the list prices in the price book with the unit price, if the Currency has been changed
@@ -73,6 +79,9 @@ class PriceBooks extends CRMEntity {
 
 	/* Function to Update the List prices for all the products of a current price book
 	   with its Unit price, if the Currency for Price book has changed. */
+	/**
+	 * @return void
+	 */
 	function updateListPrices() {
 		global $log, $adb;
 		$log->debug("Entering function updateListPrices...");
@@ -249,6 +258,9 @@ class PriceBooks extends CRMEntity {
 	 * @param - $module Primary module name
 	 * returns the query string formed on fetching the related data for report for primary module
 	 */
+	/**
+	 * @return string
+	 */
 	function generateReportsQuery($module,$queryplanner){
 	 			$moduletable = $this->table_name;
 	 			$moduleindex = $this->table_index;
@@ -288,6 +300,9 @@ class PriceBooks extends CRMEntity {
 	 * @param - $module primary module name
 	 * @param - $secmodule secondary module name
 	 * returns the query string formed on fetching the related data for report for secondary module
+	 */
+	/**
+	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false) {
 
@@ -334,6 +349,9 @@ class PriceBooks extends CRMEntity {
 	 * @param - $secmodule secondary module name
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
+	/**
+	 * @return array<string, list<string>|string>
+	 */
 	function setRelationTables($secmodule){
 		$rel_tables = array (
 			"Products" => array("vtiger_pricebookproductrel"=>array("pricebookid","productid"),"vtiger_pricebook"=>"pricebookid"),
@@ -343,6 +361,9 @@ class PriceBooks extends CRMEntity {
 		return $rel_tables[$secmodule];
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	function createRecords($obj){
 		global $adb;
 		$moduleName = $obj->module;
@@ -479,6 +500,9 @@ class PriceBooks extends CRMEntity {
 		return $entityInfo;
 	}
 
+	/**
+	 * @return void
+	 */
 	function relatePriceBookWithProduct($entityinfo, $productList, $cache) {
 		if(php7_count($productList) > 0){
 			foreach($productList as $product){
@@ -512,6 +536,9 @@ class PriceBooks extends CRMEntity {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isProductsExistInDB($productList, $cache) {
 		$isProductsExist = false;
 		$entityIds = array();
@@ -541,6 +568,9 @@ class PriceBooks extends CRMEntity {
 		return $isProductsExist;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getGroupQuery($tableName){
 		return 'SELECT status FROM '.$tableName.' GROUP BY bookname';
 	}

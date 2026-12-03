@@ -10,6 +10,9 @@
 
 class DailyreportsHandler extends VTEventHandler {
 
+    /**
+     * @return void
+     */
     public function handleEvent($handlerType, $data) {
 
         echo "This handler has been called for the $name event";

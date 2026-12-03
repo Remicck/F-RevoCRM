@@ -487,6 +487,7 @@ class Install_Utils_Model {
 
 	/**
 	 * Function installs all the available modules
+	 * @return void
 	 */
 	public static function installModules() {
 		require_once('vtlib/Vtiger/Package.php');
@@ -522,6 +523,9 @@ class Install_Utils_Model {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function initSchemas() {
 		installVtlibModuleWithoutFiles('Import', 'packages/vtiger/mandatory/Import.zip', false, false);
 		installVtlibModuleWithoutFiles('ModTracker', 'packages/vtiger/mandatory/ModTracker.zip', false, false);
@@ -594,6 +598,9 @@ class Install_Utils_Model {
 
 	/* 
 	 * Register installed user detail to inform about product updates and news.
+	 */
+	/**
+	 * @return void
 	 */
 	public static function registerUser($name, $email, $industry) {
 		require_once 'vtlib/Vtiger/Net/Client.php';

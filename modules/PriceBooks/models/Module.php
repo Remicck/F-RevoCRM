@@ -112,6 +112,7 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
     
     /**
 	* Function is used to give links in the All menu bar
+	* @return list<Vtiger_Link_Model>
 	*/
 	public function getQuickMenuModels() {
 		if($this->isEntityModule()) {
@@ -134,6 +135,9 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 
 	/*
      * Function to get supported utility actions for a module
+	 */
+	/**
+	 * @return list<string>
 	 */
 	function getUtilityActionsNames() {
         return array('Import', 'Export');

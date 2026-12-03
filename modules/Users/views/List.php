@@ -25,6 +25,9 @@ class Users_List_View extends Settings_Vtiger_List_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$this->initializeListViewContents($request, $viewer);
@@ -33,6 +36,9 @@ class Users_List_View extends Settings_Vtiger_List_View {
 
 	/*
 	 * Function to initialize the required data in smarty to display the List View Contents
+	 */
+	/**
+	 * @return void
 	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		$moduleName = $request->getModule();
@@ -185,6 +191,7 @@ class Users_List_View extends Settings_Vtiger_List_View {
 	/**
 	 * Function returns the number of records for the current filter
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function getRecordsCount(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -262,6 +269,7 @@ class Users_List_View extends Settings_Vtiger_List_View {
 	 * Setting module related Information to $viewer (for Vtiger7)
 	 * @param mixed $request
 	 * @param mixed $moduleModel
+	 * @return void
 	 */
 	public function setModuleInfo($request, $moduleModel){
 		$fieldsInfo = array();

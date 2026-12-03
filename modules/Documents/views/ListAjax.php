@@ -17,14 +17,23 @@ class Documents_ListAjax_View extends Documents_List_View {
 		$this->exposeMethod('ShowListColumnsEdit');
 	}
 
+	/**
+	 * @return bool
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {
@@ -36,6 +45,7 @@ class Documents_ListAjax_View extends Documents_List_View {
 	/**
 	 * Extending Vtiger List Ajax API to show Advance Search results
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function showSearchResults(Vtiger_Request $request) {
 		$vtigerListAjaxInstance = new Vtiger_ListAjax_View();
@@ -45,6 +55,7 @@ class Documents_ListAjax_View extends Documents_List_View {
 	/**
 	 * Extending Vtiger List Ajax API to show List Columns Edit view
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function ShowListColumnsEdit(Vtiger_Request $request){
 		$vtigerListAjaxInstance = new Vtiger_ListAjax_View();

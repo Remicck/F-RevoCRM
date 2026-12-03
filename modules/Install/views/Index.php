@@ -13,6 +13,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 	protected $debug = false;
 	protected $viewer = null;
 
+	/**
+	 * @return bool
+	 */
 	function loginRequired() {
 		return false;
 	}
@@ -28,6 +31,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 	}
 
 	// Release tarball does not ship tabdata.php / parent_tabdata.php; git clone does. Create empties so writable checks and later includes succeed.
+	/**
+	 * @return void
+	 */
 	protected function ensureRequiredFiles() {
 		foreach (array('tabdata.php', 'parent_tabdata.php') as $file) {
 			if (!file_exists($file)) {
@@ -36,6 +42,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function applyInstallFriendlyEnv() {
 		// config.inc.php - will not be ready to control this yet.
 		$_e_strict = (PHP_VERSION_ID < 80400) ? E_STRICT : 0;
@@ -43,6 +52,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 		set_time_limit(0); // override limits on execution time to allow install to finish
 	}
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 		$this->applyInstallFriendlyEnv();
 		$this->ensureRequiredFiles();
@@ -76,12 +88,18 @@ class Install_Index_view extends Vtiger_View_Controller {
 		$this->Step1($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function postProcess(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
 		$viewer->view('InstallPostProcess.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function Step1(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -91,6 +109,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 		$viewer->view('Step1.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function Step2(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -98,6 +119,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 		$viewer->view('Step2.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function Step3(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -109,6 +133,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 		$viewer->view('Step3.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function Step4(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -139,6 +166,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 		$viewer->view('Step4.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function Step5(Vtiger_Request $request) {
 		set_time_limit(0); // Override default limit to let install complete.
 		$viewer = $this->getViewer($request);
@@ -190,6 +220,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 		$viewer->view('Step5.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function Step6(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$viewer = $this->getViewer($request);
@@ -199,6 +232,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 		$viewer->view('Step6.tpl', $moduleName);
 	}
 
+	/**
+	 * @return Vtiger_Response|null
+	 */
 	public function Step7(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$webuiInstance = new Vtiger_WebUI();
@@ -284,6 +320,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 		return $request->validateWriteAccess(true); 
 	}
 
+	/**
+	 * @return void
+	 */
 	private function sendSurvery() {
 		$description = '';
 		$reg_survey = $_REQUEST['reg_survey'];

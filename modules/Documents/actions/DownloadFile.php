@@ -24,6 +24,9 @@ class Documents_DownloadFile_Action extends Vtiger_Action_Controller {
 		return true;
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 

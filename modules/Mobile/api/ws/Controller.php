@@ -12,15 +12,24 @@ include_once 'modules/Mobile/Mobile.php';
 include_once dirname(__FILE__) . '/Utils.php';
 
 class Mobile_WS_Controller {
+	/**
+	 * @return bool
+	 */
 	function requireLogin() {
 		return true;
 	}
 	
 	private $activeUser = false;
+	/**
+	 * @return void
+	 */
 	public function initActiveUser($user) {
 		$this->activeUser = $user;
 	}
 	
+	/**
+	 * @return void
+	 */
 	protected function setActiveUser($user) {
 		$this->sessionSet('_authenticated_user_id', $user->id);
 		$this->initActiveUser($user);
@@ -39,6 +48,9 @@ class Mobile_WS_Controller {
 		return $this->activeUser;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function hasActiveUser() {
 		$user = $this->getActiveUser();
 		return ($user !== false);
@@ -48,6 +60,9 @@ class Mobile_WS_Controller {
 		return Mobile_API_Session::get($key, $defvalue);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function sessionSet($key, $value) {
 		Mobile_API_Session::set($key, $value);
 	}

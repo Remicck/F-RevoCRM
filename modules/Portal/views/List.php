@@ -17,6 +17,9 @@ class Portal_List_View extends Vtiger_Index_View {
 		return $permissions;
 	}
 	
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		parent::preProcess($request);
 
@@ -25,6 +28,9 @@ class Portal_List_View extends Vtiger_Index_View {
 		$viewer->view('ListViewHeader.tpl', $request->getModule(false));
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 
@@ -36,6 +42,9 @@ class Portal_List_View extends Vtiger_Index_View {
 		$viewer->view('ListViewContents.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		$moduleName = $request->getModule();
 		$pageNumber = $request->get('page');

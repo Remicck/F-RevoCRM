@@ -16,6 +16,9 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 	private $_cachedDescribeInfo = false;
 	private $_cachedDescribeFieldInfo = false;
 	
+	/**
+	 * @return void
+	 */
 	protected function cacheDescribeInfo($describeInfo) {
 		$this->_cachedDescribeInfo = $describeInfo;
 		$this->_cachedDescribeFieldInfo = array();
@@ -39,12 +42,18 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 		return false;
 	}
 	
+	/**
+	 * @return list<string>
+	 */
 	protected function cachedEntityFieldnames($module) {
 		$describeInfo = $this->cachedDescribeInfo();
 		$labelFields = $describeInfo['labelFields'];
 		return explode(',', $labelFields);
 	}
 	
+	/**
+	 * @return bool|int
+	 */
 	protected function isTemplateRecordRequest(Mobile_API_Request $request) {
 		$recordid = $request->get('record');
 		return (preg_match("/([0-9]+)x0/", $recordid));

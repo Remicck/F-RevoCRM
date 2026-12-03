@@ -18,6 +18,9 @@ class Mobile_WS_Query extends Mobile_WS_FetchRecordWithGrouping {
 		return $record;
 	}
 	
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		$current_user = $this->getActiveUser();
 		

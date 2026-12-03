@@ -16,6 +16,9 @@ class Rss_GetHtml_Action extends Vtiger_Action_Controller {
 		return $permissions;
 	} 
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$module = $request->get('module');
         $url = $request->get('url');

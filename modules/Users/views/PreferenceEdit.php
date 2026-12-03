@@ -31,11 +31,17 @@ Class Users_PreferenceEdit_View extends Vtiger_Edit_View {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	function preProcessTplName(Vtiger_Request $request) {
 		return 'UserEditViewPreProcess.tpl';
 	}
 
 
+	/**
+	 * @return void
+	 */
 	public function preProcess (Vtiger_Request $request, $display=true) {
 		if($this->checkPermission($request)) {
 			$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -128,11 +134,17 @@ Class Users_PreferenceEdit_View extends Vtiger_Edit_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function preProcessDisplay(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$viewer->view($this->preProcessTplName($request), $request->getModule());
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');

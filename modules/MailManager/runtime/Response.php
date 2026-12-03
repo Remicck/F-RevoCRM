@@ -14,6 +14,7 @@ class MailManager_Response extends Vtiger_Response {
 
 	/**
 	 * Emit response wrapper as JSONString
+	 * @return void
 	 */
 	protected function emitJSON() {
 		require_once 'include/Zend/Json/Encoder.php';

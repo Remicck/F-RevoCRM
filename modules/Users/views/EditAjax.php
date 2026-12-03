@@ -27,6 +27,9 @@ Class Users_EditAjax_View extends Vtiger_IndexAjax_View {
 		}
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if (!empty($mode)) {
@@ -35,6 +38,9 @@ Class Users_EditAjax_View extends Vtiger_IndexAjax_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function changePassword(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->get('module');
@@ -46,6 +52,9 @@ Class Users_EditAjax_View extends Vtiger_IndexAjax_View {
 		$viewer->view('ChangePassword.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function changeUsername(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();

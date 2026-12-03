@@ -1,6 +1,9 @@
 <?php // $Id: iCalendar_parameters.php,v 1.7 2005/07/21 23:17:21 defacer Exp $
 
 class iCalendar_parameter {
+    /**
+     * @return bool
+     */
     function multiple_values_allowed($parameter) {
         switch($parameter) {
             case 'DELEGATED-FROM':
@@ -12,6 +15,9 @@ class iCalendar_parameter {
         }
     }
 
+    /**
+     * @return string|null
+     */
     function default_value($parameter) {
         switch($parameter) {
             case 'CUTYPE':   return 'INDIVIDUAL';
@@ -219,6 +225,9 @@ class iCalendar_parameter {
         }
     }
 
+    /**
+     * @return void
+     */
     function undo_value_formatting($parameter, $value) {
     }
 

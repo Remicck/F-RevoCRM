@@ -10,6 +10,9 @@
 
 class Settings_MenuEditor_Save_Action extends Settings_Vtiger_Index_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule(false);
 		$menuEditorModuleModel = Settings_Vtiger_Module_Model::getInstance($moduleName);
@@ -23,6 +26,9 @@ class Settings_MenuEditor_Save_Action extends Settings_Vtiger_Index_Action {
 		header("Location: $loadUrl");
 	}
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

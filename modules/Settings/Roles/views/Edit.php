@@ -10,6 +10,9 @@
 
 Class Settings_Roles_Edit_View extends Settings_Roles_Index_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();

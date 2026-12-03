@@ -39,6 +39,7 @@ class Import_FileReader_Reader {
 	 * To set number of records read from CSV to DB
 	 * @param mixed $table
 	 * @param mixed $db
+	 * @return void
 	 */
 	public function setNumberOfRecordsRead($table,$db){
 		$query = "SELECT count(*) AS count FROM $table";
@@ -47,6 +48,9 @@ class Import_FileReader_Reader {
 		$this->numberOfRecordsRead = $count;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasHeader() {
 		if($this->request->get('has_header') == 'on'
 				|| $this->request->get('has_header') == 1
@@ -56,6 +60,9 @@ class Import_FileReader_Reader {
 		return false;
 	}
 
+	/**
+	 * @return null
+	 */
 	public function getFirstRowData($hasHeader=true) {
 		return null;
 	}
@@ -64,6 +71,9 @@ class Import_FileReader_Reader {
 		return Import_Utils_Helper::getImportFilePath($this->user);
 	}
 
+	/**
+	 * @return bool|resource
+	 */
 	public function getFileHandler() {
 		$filePath = $this->getFilePath();
 		if(!file_exists($filePath)) {
@@ -90,15 +100,24 @@ class Import_FileReader_Reader {
 		return $value;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function read() {
 		// Sub-class need to implement this
 	}
 
+	/**
+	 * @return void
+	 */
 	public function deleteFile() {
 		$filePath = $this->getFilePath();
 		@unlink($filePath);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function createTable() {
 		$db = PearDatabase::getInstance();
 
@@ -130,6 +149,9 @@ class Import_FileReader_Reader {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function addRecordToDB($columnNames, $fieldValues) { 
 		$db = PearDatabase::getInstance(); 
 		foreach($fieldValues as $key => $fieldVal){ 

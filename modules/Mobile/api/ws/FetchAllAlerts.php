@@ -11,6 +11,9 @@ include_once dirname(__FILE__) . '/models/Alert.php';
 
 class Mobile_WS_FetchAllAlerts extends Mobile_WS_Controller {
 	
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		$response = new Mobile_API_Response();
 

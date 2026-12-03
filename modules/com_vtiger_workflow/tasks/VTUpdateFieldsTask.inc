@@ -19,10 +19,16 @@ class VTUpdateFieldsTask extends VTTask {
 
 	public static $executedTasks = array();
 
+	/**
+	 * @return list<string>
+	 */
 	public function getFieldNames() {
 		return array('field_value_mapping');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function doTask($entity, $allowDeleted = false, &$aggregateArray = false) {
 		$tmpFiles = $_FILES;
 		unset($_FILES);

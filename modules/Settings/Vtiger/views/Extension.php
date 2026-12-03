@@ -53,6 +53,9 @@ class Settings_Vtiger_Extension_View extends Settings_Vtiger_Index_View {
 		return $links['EXTENSIONLINK'];
 	}
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		parent::preProcess($request, false);
 		$viewer = $this->getViewer($request);
@@ -65,6 +68,9 @@ class Settings_Vtiger_Extension_View extends Settings_Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$extensionViewInstance = $this->getExtensionViewInstance($request);
 		$extensionViewInstance->process($request);

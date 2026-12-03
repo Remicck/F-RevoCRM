@@ -38,6 +38,9 @@ class MailManager_Folder_Model {
 		}
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function isSentFolder() {
 		$mailBoxModel = MailManager_Mailbox_Model::activeInstance();
 		$folderName = $mailBoxModel->folder();
@@ -47,6 +50,9 @@ class MailManager_Folder_Model {
 		return false;
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function setName($name) {
 		$this->mName = $name;
 	}
@@ -59,14 +65,23 @@ class MailManager_Folder_Model {
 		return $this->mMailIds;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setMailIds($ids){
 		$this->mMailIds = $ids;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setMails($mails) {
 		$this->mMails = $mails;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setPaging($start, $end, $limit, $total, $current) {
 		$this->mPageStart = intval($start);
 		$this->mPageEnd = intval($end);
@@ -83,6 +98,9 @@ class MailManager_Folder_Model {
 		return $this->mPageEnd;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function pageInfo() {
 		$offset = 0;
 		if($this->mPageCurrent != 0) {	// this is needed as set the start correctly
@@ -105,10 +123,16 @@ class MailManager_Folder_Model {
 		return $this->mPageCurrent + $offset;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasNextPage() {
 		return ($this->mPageStart > 1);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasPrevPage() {
 		return ($this->mPageStart != $this->mPageEnd) && ($this->mPageEnd < $this->mCount);
 	}
@@ -117,6 +141,9 @@ class MailManager_Folder_Model {
 		return $this->mCount;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setCount($count) {
 		$this->mCount = $count;
 	}
@@ -125,6 +152,9 @@ class MailManager_Folder_Model {
 		return $this->mUnreadCount;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setUnreadCount($unreadCount) {
 		$this->mUnreadCount = $unreadCount;
 	}

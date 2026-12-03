@@ -31,10 +31,16 @@ class Settings_Workflows_TaskType_Model extends Vtiger_Base_Model {
 		return $this->get('templatepath');
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEditViewUrl() {
 		return '?module=Workflows&parent=Settings&view=EditTask&type='.$this->getName();
 	}
     
+    /**
+     * @return string
+     */
     public function getV7EditViewUrl() {
 		return '?module=Workflows&parent=Settings&view=EditV7Task&type='.$this->getName();
 	}
@@ -61,6 +67,9 @@ class Settings_Workflows_TaskType_Model extends Vtiger_Base_Model {
 		return self::getInstanceFromTaskTypeObject($taskTypeObject);
 	}
 
+	/**
+	 * @return Settings_Workflows_TaskType_Model
+	 */
 	public static function getInstanceFromTaskTypeObject($taskTypeObject) {
 		return new self($taskTypeObject->data);
 	}

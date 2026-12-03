@@ -190,6 +190,7 @@ class Documents_ComplianceChecker {
 
     /**
      * 設定値のキャッシュを破棄する
+     * @return void
      */
     public static function clearCache() {
         self::$categoryModules = null;

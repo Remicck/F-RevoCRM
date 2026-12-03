@@ -60,6 +60,9 @@ class Portal_ListView_Model extends Vtiger_ListView_Model {
         return $listViewRecordModels;
     }
     
+    /**
+     * @return string
+     */
     public function getQuery() {
         $query = 'SELECT portalid, portalname, portalurl, createdtime FROM vtiger_portal';
 		$searchValue = Vtiger_Functions::realEscapeString($this->get('search_value'));

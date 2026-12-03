@@ -10,6 +10,9 @@
 
 class PriceBooks_ProductPriceBookPopupAjax_View extends PriceBooks_ProductPriceBookPopup_View {
 
+	/**
+	 * @return void
+	 */
 	public function process (Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();

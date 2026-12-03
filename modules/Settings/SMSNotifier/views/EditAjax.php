@@ -10,6 +10,9 @@
 
 class Settings_SMSNotifier_EditAjax_View extends Settings_Vtiger_IndexAjax_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$providerName = $request->get('provider');
 		$qualifiedModuleName = $request->getModule(false);

@@ -16,6 +16,9 @@ class Settings_Potentials_MappingDelete_Action extends Settings_Vtiger_Index_Act
 		return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('mappingId');
 		$qualifiedModuleName = $request->getModule(false);
@@ -30,6 +33,9 @@ class Settings_Potentials_MappingDelete_Action extends Settings_Vtiger_Index_Act
 		$response->emit();
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateWriteAccess();
 	}

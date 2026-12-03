@@ -15,6 +15,9 @@ class RecurringInvoiceHandler extends VTEventHandler {
 	
 	private $entityData;
 	
+	/**
+	 * @return void
+	 */
 	public function handleEvent($handlerType, $entityData) {
 		$this->entityData = $entityData;
 	
@@ -23,6 +26,9 @@ class RecurringInvoiceHandler extends VTEventHandler {
 		}
 	}
 	
+	/**
+	 * @return void
+	 */
 	private function handleRecurringInvoiceGeneration() {
 		if ($this->isRecurringInvoiceEnabled()) {
 			if (empty($this->getNextInvoiceDate()) || $this->isStartDateAfterNextInvoiceDate()) {
@@ -33,6 +39,9 @@ class RecurringInvoiceHandler extends VTEventHandler {
 		}
 	}
 	
+	/**
+	 * @return bool
+	 */
 	private function isStartDateAfterNextInvoiceDate()
 	{
 		$startPeriod = new DateTime($this->getStartDate());
@@ -41,10 +50,16 @@ class RecurringInvoiceHandler extends VTEventHandler {
 		return $startPeriod > $nextInvoiceDate;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	private function isSalesOrderModule() {
 		return $this->entityData->getModuleName() == 'SalesOrder';
 	}
 	
+	/**
+	 * @return string
+	 */
 	private function getStartDate()
 	{
 		$data = $this->entityData->getData();
@@ -56,11 +71,17 @@ class RecurringInvoiceHandler extends VTEventHandler {
 		return $data['last_recurring_date'];
 	}
 	
+	/**
+	 * @return bool
+	 */
 	private function isRecurringInvoiceEnabled() {
 		$data = $this->entityData->getData();
 		return !empty($data['enable_recurring']);
 	}
 	
+	/**
+	 * @return void
+	 */
 	private function setNextInvoiceDateEqualsToStartDate()
 	{
 		$db = PearDatabase::getInstance();
@@ -68,6 +89,9 @@ class RecurringInvoiceHandler extends VTEventHandler {
 		$db->pquery($query, [$this->entityData->getId()]);
 	}
 	
+	/**
+	 * @return void
+	 */
 	private function deleteRecurringInvoiceData()
 	{
 		$db = PearDatabase::getInstance();

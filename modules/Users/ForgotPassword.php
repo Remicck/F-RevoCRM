@@ -10,6 +10,9 @@
 
 class Users_ForgotPassword_Handler {
 
+	/**
+	 * @return void
+	 */
 	public function changePassword($data){
 		global $site_URL;
         $request = new Vtiger_Request($data);

@@ -19,6 +19,9 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		$this->meta = $this->getMetaInstance();
 		$this->tabId = $this->meta->getTabId();
 	}
+	/**
+	 * @return void
+	 */
 	public function VtigerModuleOperation($webserviceObject,$user,$adb,$log){
 		// PHP4-style constructor.
 		// This will NOT be invoked, unless a sub-class that extends `foo` calls it.
@@ -153,6 +156,9 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		return DataTransform::filterAndSanitize($crmObject->getFields(),$this->meta);
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	public function delete($id){
 		$ids = vtws_getIdComponents($id);
 		$elemid = $ids[1];

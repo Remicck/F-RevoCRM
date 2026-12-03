@@ -24,6 +24,9 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 		return parent::checkPermission($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -35,6 +38,7 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 	/**
 	 * Function Sends/Saves mass emails
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function massSave(Vtiger_Request $request) {
 		global $upload_badext;
@@ -302,6 +306,9 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 		return array();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateWriteAccess();
 	}

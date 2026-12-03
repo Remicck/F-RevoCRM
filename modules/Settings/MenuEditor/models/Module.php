@@ -14,6 +14,7 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to save the menu structure
+	 * @return void
 	 */
 	public function saveMenuStruncture() {
 		$db = PearDatabase::getInstance();
@@ -83,6 +84,9 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 		return $modules;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function addModuleToApp($moduleName, $parent) {
 		if (empty($moduleName) || empty($parent)) return;
 
@@ -105,6 +109,9 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function updateModuleApp($moduleName, $parent, $oldParent = false) {
 		$db = PearDatabase::getInstance();
 

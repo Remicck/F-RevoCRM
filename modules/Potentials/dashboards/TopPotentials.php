@@ -10,6 +10,9 @@
 
 class Potentials_TopPotentials_Dashboard extends Vtiger_IndexAjax_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$viewer = $this->getViewer($request);

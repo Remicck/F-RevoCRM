@@ -13,6 +13,7 @@ class Inventory_ServicesPopup_View extends Inventory_ProductsPopup_View {
 	/**
 	 * Function returns module name for which Popup will be initialized
 	 * @param mixed $request
+	 * @return string
 	 */
 	function getModule($request) {
 		return 'Services';
@@ -20,6 +21,9 @@ class Inventory_ServicesPopup_View extends Inventory_ProductsPopup_View {
 
 	/*
 	 * Function to initialize the required data in smarty to display the List View Contents
+	 */
+	/**
+	 * @return void
 	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		//src_module value is added just to stop showing inactive services

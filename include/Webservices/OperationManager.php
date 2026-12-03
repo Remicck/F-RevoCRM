@@ -8,6 +8,9 @@
  * All Rights Reserved.
  *************************************************************************************/
 	
+	/**
+	 * @return void
+	 */
 	function setBuiltIn($json){
 		$json->useBuiltinEncoderDecoder = true;
 	}
@@ -57,6 +60,9 @@
 			$this->inParamProcess["encoded"] = &$this->formatObjects[$this->format]["decode"];
 			$this->fillOperationDetails($operationName);
 		}
+		/**
+		 * @return void
+		 */
 		function OperationManager($adb,$operationName,$format, $sessionManager){
 			// PHP4-style constructor.
 			// This will NOT be invoked, unless a sub-class that extends `foo` calls it.
@@ -65,10 +71,16 @@
 			
 		}
 		
+		/**
+		 * @return bool
+		 */
 		function isPreLoginOperation(){
 			return $this->preLogin == 1;
 		}
 		
+		/**
+		 * @return void
+		 */
 		private function fillOperationDetails($operationName){
 			$sql = "select * from vtiger_ws_operation where name=?";
 			$result = $this->pearDB->pquery($sql,array($operationName));
@@ -89,6 +101,9 @@
 			throw new WebServiceException(WebServiceErrorCode::$UNKNOWNOPERATION,"Unknown operation requested");
 		}
 		
+		/**
+		 * @return void
+		 */
 		private function fillOperationParameters(){
 			$sql = "select * from vtiger_ws_operation_parameters where operationid=? order by sequence";
 			$result = $this->pearDB->pquery($sql,array($this->operationId));

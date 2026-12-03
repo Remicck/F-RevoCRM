@@ -15,6 +15,9 @@ vimport('includes.http.Request');
 
 class PBXManager_PBXManager_Callbacks {
     
+    /**
+     * @return bool
+     */
     function validateRequest($vtigersecretkey,$request) {
         if($vtigersecretkey == $request->get('vtigersignature')){
             return true;
@@ -22,6 +25,9 @@ class PBXManager_PBXManager_Callbacks {
         return false;
     }
 
+    /**
+     * @return void
+     */
     function process($request){
 	$pbxmanagerController = new PBXManager_PBXManager_Controller();
         $connector = $pbxmanagerController->getConnector();

@@ -14,6 +14,7 @@ class Mobile {
 	
 	/**
 	 * Detect if request is from IPhone
+	 * @return bool
 	 */
 	static function isSafari() {
 		if(isset($_SERVER['HTTP_USER_AGENT'])) {
@@ -43,6 +44,9 @@ class Mobile {
 		}
 		return false;
 	}
+	/**
+	 * @return void
+	 */
 	static function alert_register($handlerPath, $handlerClass) {
 		global $adb;
 		if (self::alert_lookup($handlerPath, $handlerClass) === false) {
@@ -50,11 +54,17 @@ class Mobile {
 			$adb->pquery("INSERT INTO vtiger_mobile_alerts (handler_path, handler_class, deleted) VALUES(?,?,?)", array($handlerPath, $handlerClass, 0));
 		}
 	}
+	/**
+	 * @return void
+	 */
 	static function alert_deregister($handlerPath, $handlerClass) {
 		global $adb;
 		Vtiger_Utils::Log("De-registered alert {$handlerClass} [$handlerPath]");
 		$adb->pquery("DELETE FROM vtiger_mobile_alerts WHERE handler_path=? AND handler_class=?", array($handlerPath, $handlerClass));
 	}
+	/**
+	 * @return void
+	 */
 	static function alert_markdeleted($handlerPath, $handlerClass, $flag) {
 		global $adb;
 		$adb->pquery("UPDATE vtiger_mobile_alerts SET deleted=? WHERE handler_path=? AND handler_class=?", array($flag, $handlerPath, $handlerClass));
@@ -64,6 +74,7 @@ class Mobile {
 	 * Invoked when special actions are performed on the module.
 	 * @param String $modulename Module name
 	 * @param String $event_type Event Type (module.postinstall, module.disabled, module.enabled, module.preuninstall)
+	 * @return void
 	 */
 	function vtlib_handler($modulename, $event_type) {
 		
@@ -203,11 +214,17 @@ class Mobile_WS_Operation {
 		$this->opType = $reqType;
 	}
 	
+	/**
+	 * @return $this
+	 */
 	function addParameter($name, $type) {
 		$this->parameters[] = array('name' => $name, 'type' => $type);
 		return $this;
 	}
 	
+	/**
+	 * @return void
+	 */
 	function register() {
 		global $adb;
 		$checkresult = $adb->pquery("SELECT 1 FROM vtiger_ws_operation WHERE name = ?", array($this->opName));

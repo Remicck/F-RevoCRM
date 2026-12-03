@@ -16,6 +16,9 @@ class Settings_Leads_MappingSave_Action extends Settings_Vtiger_Index_Action {
 		return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$qualifiedModuleName = $request->getModule(false);
 		$mapping = $request->get('mapping');
@@ -38,6 +41,9 @@ class Settings_Leads_MappingSave_Action extends Settings_Vtiger_Index_Action {
 		$response->emit();
 	}
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

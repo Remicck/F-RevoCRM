@@ -101,12 +101,18 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 		return false;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setModule($moduleName) {
 		$module = Settings_SharingAccess_Module_Model::getInstance($moduleName);
 		$this->module = $module;
 		return $this;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setModuleFromInstance($module) {
 		$this->module = $module;
 		return $this;
@@ -180,6 +186,9 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isReadOnly() {
 		if($this->getId()) {
 			$permission = $this->getPermission();
@@ -188,6 +197,9 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isReadWrite() {
 		if($this->getId()) {
 			$permission = $this->getPermission();
@@ -196,10 +208,16 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 		return false;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEditViewUrl() {
 		return '?module=SharingAccess&parent=Settings&view=IndexAjax&mode=editRule&for_module='.$this->getModule()->getId().'&record='.$this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getDeleteActionUrl() {
 		return '?module=SharingAccess&parent=Settings&action=IndexAjax&mode=deleteRule&for_module='.$this->getModule()->getId().'&record='.$this->getId();
 	}
@@ -286,6 +304,9 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 		return $links;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
 		$ruleId = $this->getId();
@@ -334,6 +355,9 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
         Settings_SharingAccess_Module_Model::recalculateSharingRules();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function delete() {
 		$db = PearDatabase::getInstance();
 

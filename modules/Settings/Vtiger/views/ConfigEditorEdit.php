@@ -10,6 +10,9 @@
 
 class Settings_Vtiger_ConfigEditorEdit_View extends Settings_Vtiger_Index_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$qualifiedName = $request->getModule(false);
 		$moduleModel = Settings_Vtiger_ConfigModule_Model::getInstance();

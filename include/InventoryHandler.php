@@ -8,6 +8,9 @@
  * All Rights Reserved.
  ************************************************************************************/
 
+/**
+ * @return void
+ */
 function handleInventoryProductRel($entity){
 	require_once("include/utils/InventoryUtils.php");
 	updateInventoryProductRel($entity);

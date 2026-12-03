@@ -41,6 +41,9 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 
 		$mode = $request->get('mode');
@@ -176,6 +179,9 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
                     return $existingRecordModel->get($fieldName);
             }
         }
+        /**
+         * @return void
+         */
         public function userExists(Vtiger_Request $request){
 		$module = $request->getModule();
 		$userName = $request->get('user_name');
@@ -185,6 +191,9 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function savePassword(Vtiger_Request $request) {
 		$module = $request->getModule();
 		$userModel = vglobal('current_user');
@@ -206,6 +215,9 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 		/*
 		 * To restore a user
 		 * @param Vtiger_Request Object
+		 */
+		/**
+		 * @return void
 		 */
 		public function restoreUser(Vtiger_Request $request) {
 			$moduleName = $request->getModule();
@@ -231,6 +243,9 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 	/*
 	 * Function to transfer CRM owner without deleting User
 	 */
+	/**
+	 * @return void
+	 */
 	public function transferOwner(Vtiger_Request $request) {
 		$moduleName = $request->getModule(false);
 		$record = $request->get('record');
@@ -247,6 +262,7 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 
 	/**
 	 * Function to change username
+	 * @return void
 	 */
 	public function changeUsername(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
@@ -261,6 +277,9 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function changeAccessKey(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();

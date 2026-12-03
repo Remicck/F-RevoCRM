@@ -14,6 +14,9 @@ class Users_UI5_Action extends Vtiger_Action_Controller {
 		return array();
 	}
     
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		setcookie('vtigerui', 5, time() + 60 * 60 * 24 * 30, '/');
 		$HTTP_REFERER = $_SERVER['HTTP_REFERER'];

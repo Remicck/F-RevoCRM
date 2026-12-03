@@ -10,6 +10,9 @@
 
 class Products_PriceBookProductPopup_View extends Vtiger_Popup_View {
 
+	/**
+	 * @return void
+	 */
 	function process (Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();
@@ -48,6 +51,9 @@ class Products_PriceBookProductPopup_View extends Vtiger_Popup_View {
 
 	/*
 	 * Function to initialize the required data in smarty to display the List View Contents
+	 */
+	/**
+	 * @return void
 	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		$moduleName = $request->getModule();

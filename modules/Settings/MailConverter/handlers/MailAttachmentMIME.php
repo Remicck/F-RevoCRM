@@ -109,6 +109,9 @@ class mimetype {
          
    }
 
+   /**
+    * @return array<string, string>
+    */
    function privBuildMimeArray() {
       return array(
          "ez" => "application/andrew-inset",

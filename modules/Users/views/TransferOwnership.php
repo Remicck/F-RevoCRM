@@ -21,6 +21,9 @@ class Users_TransferOwnership_View extends Vtiger_Index_View {
 		}
 	}
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $moduleName = $request->getModule();
         $usersList = Users_Record_Model::getActiveAdminUsers();
@@ -32,6 +35,9 @@ class Users_TransferOwnership_View extends Vtiger_Index_View {
         $viewer->view('TransferOwnership.tpl', $moduleName);
     }
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

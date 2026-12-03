@@ -16,6 +16,9 @@ class Reports_MoveReports_Action extends Vtiger_Mass_Action {
 		return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$parentModule = 'Reports';
 		$reportIdsList = Reports_Record_Model::getRecordsListFromRequest($request);

@@ -173,6 +173,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * 対象が存在するドキュメントかどうか
+	 * @return bool
 	 */
 	private function isDocument($recordId) {
 		$db = PearDatabase::getInstance();
@@ -186,6 +187,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * ドキュメントのフォルダIDを返す
+	 * @return int
 	 */
 	private function getFolderIdOf($recordId) {
 		$db = PearDatabase::getInstance();
@@ -200,6 +202,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 	 * 削除できるか（フォルダを変更できて、削除権限がある）
 	 *
 	 * 参照のみのフォルダに入っているドキュメントは削除させない。
+	 * @return bool
 	 */
 	private function canDelete($recordId) {
 		return Documents_FolderPermission::canEditDocument($recordId)
@@ -210,6 +213,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 	 * 編集できるか（フォルダを変更できて、編集権限がある）
 	 *
 	 * 参照のみのフォルダに入っているドキュメントは移動もさせない。
+	 * @return bool
 	 */
 	private function canEdit($recordId) {
 		return Documents_FolderPermission::canEditDocument($recordId)
@@ -221,6 +225,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 	 *
 	 * @param int $folderId
 	 * @throws Exception
+	 * @return void
 	 */
 	private function assertFolderIsWritable($folderId) {
 		$db = PearDatabase::getInstance();
@@ -238,6 +243,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * 実行ユーザーIDを取得する
+	 * @return int
 	 */
 	private function getCurrentUserId() {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -246,6 +252,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * 1件の失敗で全体を止めないため、ログにだけ残す
+	 * @return void
 	 */
 	private function logError($message, $exception) {
 		global $log;
@@ -254,6 +261,9 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function validateRequest(Vtiger_Request $request) {
 		$request->validateWriteAccess();
 	}

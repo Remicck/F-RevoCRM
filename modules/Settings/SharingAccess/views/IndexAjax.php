@@ -15,6 +15,9 @@ Class Settings_SharingAccess_IndexAjax_View extends Settings_Vtiger_IndexAjax_Vi
 		$this->exposeMethod('editRule');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {
@@ -23,6 +26,9 @@ Class Settings_SharingAccess_IndexAjax_View extends Settings_Vtiger_IndexAjax_Vi
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function showRules(Vtiger_Request $request) {
 
 		$viewer = $this->getViewer ($request);
@@ -43,6 +49,9 @@ Class Settings_SharingAccess_IndexAjax_View extends Settings_Vtiger_IndexAjax_Vi
 		echo $viewer->view('ListRules.tpl', $qualifiedModuleName, true);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function editRule(Vtiger_Request $request) {
 
 		$viewer = $this->getViewer ($request);

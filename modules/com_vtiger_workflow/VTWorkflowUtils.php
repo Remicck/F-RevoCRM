@@ -23,6 +23,7 @@ class VTWorkflowUtils {
 
 	/**
 	 * Check whether the given identifier is valid.
+	 * @return bool|int
 	 */
 	function validIdentifier($identifier) {
 		if (is_string($identifier)) {
@@ -36,6 +37,7 @@ class VTWorkflowUtils {
 	 * Push the admin user on to the user stack
 	 * and make it the $current_user
 	 *
+	 * @return Users
 	 */
 	function adminUser() {
         $user = Users::getActiveAdminUser();
@@ -98,6 +100,7 @@ class VTWorkflowUtils {
 
 	/**
 	 * Insert redirection script
+	 * @return void
 	 */
 	function redirectTo($to, $message) {
 ?>
@@ -110,6 +113,7 @@ class VTWorkflowUtils {
 
 	/**
 	 * Check if the current user is admin
+	 * @return bool
 	 */
 	function checkAdminAccess() {
 		global $current_user;
@@ -120,6 +124,9 @@ class VTWorkflowUtils {
 	 * @params :: $modulename - name of the module
 	 */
 
+	/**
+	 * @return bool
+	 */
 	public static function checkModuleWorkflow($modulename) {
 		$result = true;
 		if (in_array($modulename, array('Emails', 'Faq', 'PBXManager', 'Users')) || !getTabid($modulename)) {

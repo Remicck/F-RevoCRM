@@ -23,6 +23,9 @@ class EmailTemplates_ShowTemplateContent_Action extends Vtiger_Action_Controller
         return true;
     }
     
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode)) {
@@ -32,6 +35,9 @@ class EmailTemplates_ShowTemplateContent_Action extends Vtiger_Action_Controller
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function getContent(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
 		$recordId = $request->get('record');

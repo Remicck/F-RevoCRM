@@ -71,6 +71,9 @@ class Vtiger_DependencyPicklist {
 		return $fieldlist;
 	}
 
+	/**
+	 * @return void
+	 */
 	static function savePickListDependencies($module, $dependencyMap) {
 		global $adb;
 		$tabId = getTabid($module);
@@ -112,6 +115,9 @@ class Vtiger_DependencyPicklist {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	static function deletePickListDependencies($module, $sourceField, $targetField) {
 		global $adb;
 
@@ -191,11 +197,17 @@ class Vtiger_DependencyPicklist {
 		return $picklistDependencyDatasource;
 	}
 
+	/**
+	 * @return string
+	 */
 	static function getJSPicklistDependencyDatasource($module) {
 		$picklistDependencyDatasource = Vtiger_DependencyPicklist::getPicklistDependencyDatasource($module);
 		return Zend_Json::encode($picklistDependencyDatasource);
 	}
 
+	/**
+	 * @return bool
+	 */
 	static function checkCyclicDependency($module, $sourceField, $targetField) {
 		$adb = PearDatabase::getInstance();
 

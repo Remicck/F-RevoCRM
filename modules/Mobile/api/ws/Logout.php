@@ -9,6 +9,9 @@
  ************************************************************************************/
 class Mobile_WS_Logout extends Mobile_WS_Controller {
 
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		Mobile_API_Session::destroy();
 		

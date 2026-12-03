@@ -23,6 +23,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to save an Email
+	 * @return void
 	 */
 	public function save() {
 		//Opensource fix for MailManager data mail attachment
@@ -389,6 +390,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to save details of document and email
+	 * @return void
 	 */
 	public function saveDocumentDetails() {
 		$db = PearDatabase::getInstance();
@@ -405,6 +407,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function which will remove all the exising document links with email
 	 * @param array $idList - array of ids
+	 * @return void
 	 */
 	public function deleteDocumentLink($idList = array()){
 		$db = PearDatabase::getInstance();
@@ -420,6 +423,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function which will delete the existing attachments for the emails
 	 * @param array $emailAttachmentDetails - array of value which will be having fileid key as attachement id which need to be deleted
+	 * @return void
 	 */
 	public function deleteAttachment($emailAttachmentDetails = array()) {
 		$db = PearDatabase::getInstance();
@@ -503,6 +507,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to update Email track(opens) details.
 	 * @param string $parentId
+	 * @return void
 	 */
 	public function updateTrackDetails($parentId) {
 		$db = PearDatabase::getInstance();
@@ -520,6 +525,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to set Access count value by default as 0
+	 * @return void
 	 */
 	public function setAccessCountValue() {
 		$record = $this->getId();
@@ -643,6 +649,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		return str_replace(EmailTemplates_Module_Model::$BROWSER_MERGE_TAG, $URL, $mergedDescription);
 	}
 
+	/**
+	 * @return string
+	 */
 	public function generateSecureKey($urlParameters) {
 		return md5($urlParameters);
 	}
@@ -650,6 +659,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Functiont to track clicks
 	 * @param int $parentId
+	 * @return void
 	 */
 	public function trackClicks($parentId) {
 		$db = PearDatabase::getInstance();
@@ -750,6 +760,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	 * Function to save email lookup value for searching
 	 * @param mixed $fieldName
 	 * @param mixed $values
+	 * @return void
 	 */
 	function recieveEmailLookup($fieldId, $values) {
 		$db = PearDatabase::getInstance();
@@ -766,6 +777,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	 * Function to delete email lookup value for searching
 	 * @param mixed $crmid
 	 * @param mixed $fieldid
+	 * @return void
 	 */
 	function deleteEmailLookup($crmid, $fieldid = false) {
 		$db = PearDatabase::getInstance();
@@ -780,6 +792,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	 /**
 	 * Function to update Email flag if SMTP fails
+	 * @return void
 	 */
 	public function updateEmailFlag() {
 		$db = PearDatabase::getInstance();
@@ -787,6 +800,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		$db->pquery($query, array($this->get('id')));
 	}
 
+	/**
+	 * @return void
+	 */
 	function replaceMergeTags($id) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$entityType = $this->getEntityType($id);

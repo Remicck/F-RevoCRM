@@ -23,14 +23,23 @@ class Reports_ExportReport_View extends Vtiger_View_Controller {
 		return $permissions;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return false;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -41,6 +50,7 @@ class Reports_ExportReport_View extends Vtiger_View_Controller {
 	/**
 	 * Function exports the report in a Excel sheet
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function GetXLS(Vtiger_Request $request) {
 		$recordId = $request->get('record');
@@ -53,6 +63,7 @@ class Reports_ExportReport_View extends Vtiger_View_Controller {
 	/**
 	 * Function exports report in a CSV file
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function GetCSV(Vtiger_Request $request) {
 		$recordId = $request->get('record');
@@ -65,6 +76,7 @@ class Reports_ExportReport_View extends Vtiger_View_Controller {
 	/**
 	 * Function displays the report in printable format
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function GetPrintReport(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
@@ -85,6 +97,9 @@ class Reports_ExportReport_View extends Vtiger_View_Controller {
 		$viewer->view('PrintReport.tpl', $moduleName);
 	}
     
+    /**
+     * @return void
+     */
     function checkReportModulePermission(Vtiger_Request $request){
         $viewer = $this->getViewer($request);
         $recordId = $request->get('record');

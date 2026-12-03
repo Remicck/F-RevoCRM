@@ -22,12 +22,18 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 		return $this->module;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setModule($name) {
 		$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'Module', $name);
 		$this->module = new $modelClassName();
 		return $this;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setModuleFromInstance($module) {
 		$this->module = $module;
 		return $this;
@@ -42,6 +48,9 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 		return $module->getListFields();
 	}
     
+    /**
+     * @return string
+     */
     public function getBasicListQuery() {
         $module = $this->getModule();
         return 'SELECT * FROM '. $module->getBaseTable();
@@ -110,6 +119,9 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 		return $listViewRecordModels;
 	}
 	
+	/**
+	 * @return array<string, list<Vtiger_Link_Model>>
+	 */
 	public function getListViewLinks() {
 		$links = array();
 		$basicLinks = $this->getBasicLinks();

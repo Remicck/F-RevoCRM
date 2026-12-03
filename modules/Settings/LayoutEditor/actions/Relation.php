@@ -11,6 +11,9 @@
 
 class Settings_LayoutEditor_Relation_Action extends Settings_Vtiger_Index_Action {
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $relationInfo = $request->get('related_info');
         $updatedRelatedList = $relationInfo['updated'];
@@ -49,6 +52,9 @@ class Settings_LayoutEditor_Relation_Action extends Settings_Vtiger_Index_Action
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) { 
         $request->validateWriteAccess(); 
     } 

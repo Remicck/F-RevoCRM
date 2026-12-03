@@ -11,6 +11,9 @@
 class Mobile_UI_Error  extends Mobile_WS_Controller {
 	protected $error;
 	
+	/**
+	 * @return void
+	 */
 	function setError($e) {
 		$this->error = $e;
 	}

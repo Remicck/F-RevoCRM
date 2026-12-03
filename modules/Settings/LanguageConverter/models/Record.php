@@ -62,6 +62,9 @@ class Settings_LanguageConverter_Record_Model extends Settings_Vtiger_Record_Mod
 		return $fieldValue;
     }
 
+    /**
+     * @return Settings_LanguageConverter_Record_Model
+     */
     public static function getInstanceById($id) {
         global $adb;
         
@@ -84,6 +87,9 @@ class Settings_LanguageConverter_Record_Model extends Settings_Vtiger_Record_Mod
         return $record;
     }
 
+    /**
+     * @return void
+     */
     public function delete() {
         global $adb;
         $table = Settings_LanguageConverter_Module_Model::$TABLE_NAME;
@@ -96,6 +102,9 @@ class Settings_LanguageConverter_Record_Model extends Settings_Vtiger_Record_Mod
         $adb->pquery("DELETE FROM $table WHERE id = ?", array($this->id));
     }
 
+    /**
+     * @return int
+     */
     public function save() {
         if(empty($this->id)) {
             $this->insert();
@@ -105,6 +114,9 @@ class Settings_LanguageConverter_Record_Model extends Settings_Vtiger_Record_Mod
         return $this->getId();
     }
 
+    /**
+     * @return void
+     */
     private function insert() {
         global $adb;
         $table = Settings_LanguageConverter_Module_Model::$TABLE_NAME;
@@ -118,6 +130,9 @@ class Settings_LanguageConverter_Record_Model extends Settings_Vtiger_Record_Mod
         }
     }
 
+    /**
+     * @return void
+     */
     private function update() {
         global $adb;
         $table = Settings_LanguageConverter_Module_Model::$TABLE_NAME;
@@ -129,10 +144,16 @@ class Settings_LanguageConverter_Record_Model extends Settings_Vtiger_Record_Mod
     /*
      * Function to get Edit view url 
      */
+    /**
+     * @return string
+     */
     public function getEditViewUrl() {
         return 'module=LanguageConverter&parent=Settings&view=EditAjax&record='.$this->getId();
     }
 
+    /**
+     * @return list<Vtiger_Link_Model>
+     */
     public function getRecordLinks() {
         $editLink = array(
             'linkurl' => "javascript:Settings_LanguageConverter_Js.triggerEdit(event, '".$this->getId()."')",

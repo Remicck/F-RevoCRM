@@ -23,10 +23,16 @@ class Settings_SharingAccess_Action_Model extends Vtiger_Base_Model {
 		return $this->get('share_action_name');
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isUtilityTool() {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isModuleEnabled($module) {
 		$db = PearDatabase::getInstance();
 		$tabId = $module->getId();
@@ -40,6 +46,9 @@ class Settings_SharingAccess_Action_Model extends Vtiger_Base_Model {
 		return false;
 	}
 
+	/**
+	 * @return Vtiger_Base_Model
+	 */
 	public static function getInstanceFromQResult($result, $rowNo=0) {
 		$db = PearDatabase::getInstance();
 		$row = $db->query_result_rowdata($result, $rowNo);

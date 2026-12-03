@@ -21,11 +21,15 @@ class Inventory_SubProductsPopup_View extends Vtiger_Popup_View {
 	/**
 	 * Function returns module name for which Popup will be initialized
 	 * @param mixed $request
+	 * @return string
 	 */
 	function getModule($request) {
 		return 'Products';
 	}
 
+	/**
+	 * @return void
+	 */
 	function process (Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$companyDetails = Vtiger_CompanyDetails_Model::getInstanceById();
@@ -40,6 +44,9 @@ class Inventory_SubProductsPopup_View extends Vtiger_Popup_View {
 	}
 	/*
 	 * Function to initialize the required data in smarty to display the List View Contents
+	 */
+	/**
+	 * @return void
 	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		//src_module value is added to just to stop showing inactive products

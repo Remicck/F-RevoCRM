@@ -49,10 +49,16 @@ class ListViewController {
 		return $this->headerSortingEnabled;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setHeaderSorting($enabled) {
 		$this->headerSortingEnabled = $enabled;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setupAccessiblePicklistValueList($name) {
 		$isRoleBased = vtws_isRoleBasedPicklist($name);
 		$this->picklistRoleMap[$name] = $isRoleBased;
@@ -61,6 +67,9 @@ class ListViewController {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function fetchNameList($field, $result) {
 		$referenceFieldInfoList = $this->queryGenerator->getReferenceFieldInfoList();
 		$fieldName = $field->getFieldName();

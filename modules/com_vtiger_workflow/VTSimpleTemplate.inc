@@ -127,6 +127,9 @@ class VTSimpleTemplate{
 
 	}
 
+	/**
+	 * @return bool
+	 */
 	protected function useValue($data, $fieldname) {
 		return true;
 	}

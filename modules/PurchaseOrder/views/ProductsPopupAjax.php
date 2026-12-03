@@ -17,14 +17,23 @@ class PurchaseOrder_ProductsPopupAjax_View extends PurchaseOrder_ProductsPopup_V
 		$this->exposeMethod('getPageCount');
 	}
 
+	/**
+	 * @return bool
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process (Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {

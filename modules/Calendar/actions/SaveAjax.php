@@ -25,6 +25,9 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
 		try {
@@ -235,7 +238,9 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 	
 	/**
 	 * Helper API. See #1301 on code.vtiger.com
-	**/
+	 * *
+	 * @return string
+	 */
 	public function getFormattedDateTime($date, $time) {
         return trim($date . ' ' . $time);
     }

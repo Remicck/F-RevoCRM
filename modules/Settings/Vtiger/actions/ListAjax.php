@@ -17,6 +17,7 @@ class Settings_Vtiger_ListAjax_Action extends Settings_Vtiger_ListAjax_View{
 	/**
 	 * Function returns the number of records for the current filter
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function getRecordsCount(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -52,6 +53,9 @@ class Settings_Vtiger_ListAjax_Action extends Settings_Vtiger_ListAjax_View{
 		return $listViewModel->getListViewCount();
     }
     
+    /**
+     * @return void
+     */
     public function getPageCount(Vtiger_Request $request) {
         $numOfRecords = $this->getListViewCount($request);
         $pagingModel = new Vtiger_Paging_Model();

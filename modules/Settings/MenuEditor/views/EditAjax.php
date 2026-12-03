@@ -15,6 +15,9 @@ class Settings_MenuEditor_EditAjax_View extends Settings_Vtiger_Index_View {
 		$this->exposeMethod('showAddModule');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode)) {
@@ -23,6 +26,9 @@ class Settings_MenuEditor_EditAjax_View extends Settings_Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function showAddModule(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$qualifiedModuleName = $request->getModule(false);

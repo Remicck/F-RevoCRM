@@ -16,10 +16,16 @@ class Settings_Workflows_TaskAjax_Action extends Settings_Vtiger_IndexAjax_View 
 		$this->exposeMethod('ChangeStatus');
 		$this->exposeMethod('Save');
 	}
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateWriteAccess();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -28,6 +34,9 @@ class Settings_Workflows_TaskAjax_Action extends Settings_Vtiger_IndexAjax_View 
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function Delete(Vtiger_Request $request){
 		$record = $request->get('task_id');
 		if(!empty($record)) {
@@ -39,6 +48,9 @@ class Settings_Workflows_TaskAjax_Action extends Settings_Vtiger_IndexAjax_View 
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function ChangeStatus(Vtiger_Request $request) {
 		$record = $request->get('task_id');
 		if(!empty($record)) {
@@ -55,6 +67,9 @@ class Settings_Workflows_TaskAjax_Action extends Settings_Vtiger_IndexAjax_View 
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function Save(Vtiger_Request $request) {
 
 		$workflowId = $request->get('for_workflow');

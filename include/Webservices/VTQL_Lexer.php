@@ -4,18 +4,27 @@ $where_col = false;
 $orderby = false;
 $in_started = false;
 $count = false;
+/**
+ * @return void
+ */
 function incrementN($lexer, $count){
 $i = 0;
 for(;$i<$count;$i++){
 incState($lexer);
 }
 }
+/**
+ * @return void
+ */
 function incState($lexer){
 $lexer->current_state++;
 if($lexer->current_state === sizeof($lexer->mandatory_states)){
 $lexer->mandatory = false;
 }
 }
+/**
+ * @return int|null
+ */
 function handleselect($lexer, $val){
 if($lexer->mandatory){
 if(strcasecmp($val, $lexer->mandatory_states[$lexer->current_state])===0){
@@ -24,6 +33,9 @@ return VTQL_Parser::SELECT;
 }
 }
 }
+/**
+ * @return int|null
+ */
 function handlecolumn_list($lexer, $val){
 global $count;
 if($lexer->mandatory){
@@ -51,12 +63,18 @@ return VTQL_Parser::FRM;
 }
 }
 }
+/**
+ * @return int|null
+ */
 function handlefrom($lexer, $val){
 if((strcasecmp($val, $lexer->mandatory_states[$lexer->current_state])===0)){
 incState($lexer);
 return VTQL_Parser::FRM;
 }
 }
+/**
+ * @return int|null
+ */
 function handletable($lexer, $val){
 if($lexer->mandatory){
 $lexer->current_state =0;
@@ -66,6 +84,9 @@ return VTQL_Parser::TABLENAME;
 }
 }
 }
+/**
+ * @return int
+ */
 function handlewhere($lexer, $val){
 global $where_col,$in_started;
 $val = trim($val);
@@ -112,6 +133,9 @@ $where_col = false;
 return VTQL_Parser::VALUE;
 }
 }
+/**
+ * @return int
+ */
 function handleorderby($lexer, $val){
 global $orderby;
 if(!$orderby){
@@ -128,6 +152,9 @@ return VTQL_Parser::DESC;
 return VTQL_Parser::COLUMNNAME;
 }
 }
+/**
+ * @return int
+ */
 function handlelimit($lexer, $val){
 if((strcasecmp($val, "limit")===0)){
 return VTQL_Parser::LIMIT;
@@ -141,6 +168,9 @@ return VTQL_Parser::COMMA;
 return VTQL_Parser::VALUE;
 }
 }
+/**
+ * @return int
+ */
 function handleend($lexer, $val){
 return VTQL_Parser::SEMICOLON;
 }
@@ -175,17 +205,26 @@ return $this->token."";
         return $this->{'yylex' . $this->_yy_state}();
     }
 
+    /**
+     * @return void
+     */
     function yypushstate($state)
     {
         array_push($this->_yy_stack, $this->_yy_state);
         $this->_yy_state = $state;
     }
 
+    /**
+     * @return void
+     */
     function yypopstate()
     {
         $this->_yy_state = array_pop($this->_yy_stack);
     }
 
+    /**
+     * @return void
+     */
     function yybegin($state)
     {
         $this->_yy_state = $state;
@@ -275,6 +314,9 @@ return $this->token."";
 
 
     const INITR = 1;
+    /**
+     * @return bool|null
+     */
     function yy_r1_1($yy_subpatterns)
     {
 
@@ -305,6 +347,9 @@ $handler = 'handle'.$this->optional_states[$this->current_state];
 $this->token = $handler($this, $this->value);
 }//$this->yypushstate($this->value);
     }
+    /**
+     * @return bool
+     */
     function yy_r1_4($yy_subpatterns)
     {
 

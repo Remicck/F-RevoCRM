@@ -14,6 +14,7 @@ class Project_Relation_Model extends Vtiger_Relation_Model{
 	 * Function that deletes Project related records information
 	 * @param int $sourceRecordId - Project Id
 	 * @param int $relatedRecordId - Related Record Id
+	 * @return bool
 	 */
 	public function deleteRelation($sourceRecordId, $relatedRecordId){
 		$sourceModule = $this->getParentModuleModel();

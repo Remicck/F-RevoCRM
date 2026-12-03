@@ -22,6 +22,9 @@ abstract class Mobile_WS_AlertModel {
 		$this->recordsLinked = true;
 	}
 	
+	/**
+	 * @return void
+	 */
 	function setUser($userInstance) {
 		$this->user = $userInstance;
 	}
@@ -48,6 +51,9 @@ abstract class Mobile_WS_AlertModel {
  	abstract function query();
 	abstract function queryParameters();
 	
+	/**
+	 * @return string
+	 */
 	function message() {
 		return (string) $this->executeCount();
 	}
@@ -69,6 +75,9 @@ abstract class Mobile_WS_AlertModel {
 		return Vtiger_Functions::mkCountQuery($this->query());
 	}
 	
+	/**
+	 * @return list<object>
+	 */
 	static function models() {
 		global $adb;
 		

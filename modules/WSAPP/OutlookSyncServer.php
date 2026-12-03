@@ -21,6 +21,9 @@ class OutlookSyncServer extends SyncServer{
     private $update = "update";
     private $delete = "delete"; 
     
+    /**
+     * @return array<string, string>
+     */
     function getDestinationHandleDetails(){
         return array('handlerclass' => 'OutlookVtigerCRMHandler',
             'handlerpath' => 'modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php');

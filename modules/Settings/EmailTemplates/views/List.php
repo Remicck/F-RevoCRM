@@ -15,6 +15,9 @@ class Settings_EmailTemplates_List_View extends Vtiger_Footer_View {
 		return true;
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();

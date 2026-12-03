@@ -23,6 +23,9 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	 */
 	const RECURRING_DATE_LIMIT = 365;
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) 
 	{
 		global $log;

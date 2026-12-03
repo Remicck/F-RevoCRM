@@ -21,6 +21,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     /**
      * Function to get call details(polling)
      * return <array> calls
+     * @return list<PBXManager_Record_Model>
      */
     public function searchIncomingCall(){
         $db = PearDatabase::getInstance();
@@ -54,6 +55,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
      * To update call status from 'ringing' to 'no-response', if status not updated 
      * for more than 5 minutes
      * @param mixed $recordIds
+     * @return void
      */
     public function updateCallStatus($recordIds) {
         $db = PearDatabase::getInstance();
@@ -86,6 +88,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
      * @param array $details
      * $param <string> $callid
      * return true
+     * @return bool
      */
     public function updateCallDetails($details){
         $db = PearDatabase::getInstance();
@@ -104,6 +107,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     
     /**
      * To update Assigned to with user who answered the call 
+     * @return bool
      */
     public function updateAssignedUser($userid){
         $callid = $this->get('pbxmanagerid');
@@ -128,6 +132,9 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
         return $record;
     }
     
+    /**
+     * @return PBXManager_Record_Model
+     */
     public static function getInstanceBySourceUUID($sourceuuid){
         $db = PearDatabase::getInstance();
         $record = new self();
@@ -145,6 +152,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     /**
      * Function to save/update contact/account/lead record in Phonelookup table on every save
      * @param array $details
+     * @return bool
      */
     public function receivePhoneLookUpRecord($fieldName, $details, $new){
         $recordid = $details['crmid'];
@@ -165,6 +173,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
      /**
       * Function to delete contact/account/lead record in Phonelookup table on every delete
       * @param string $recordid
+      * @return void
       */
     public function deletePhoneLookUpRecord($recordid){
         $db = PearDatabase::getInstance();
@@ -218,6 +227,9 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     }    
     
     // Because, User is not related to crmentity 
+    /**
+     * @return bool|string
+     */
     public function buildSearchQueryWithUIType($uitype, $value, $module){
         if (empty($value)) {
             return false;

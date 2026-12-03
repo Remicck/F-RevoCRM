@@ -10,11 +10,17 @@
 
 Class Users_Edit_View extends Users_PreferenceEdit_View {
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);
 		$this->preProcessSettings($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function preProcessSettings(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -65,12 +71,18 @@ Class Users_Edit_View extends Users_PreferenceEdit_View {
 		$viewer->view('SettingsMenuStart.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function postProcessSettings(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$qualifiedModuleName = $request->getModule(false);
 		$viewer->view('SettingsMenuEnd.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function postProcess(Vtiger_Request $request) {
 		$this->postProcessSettings($request);
 		parent::postProcess($request);
@@ -90,6 +102,9 @@ Class Users_Edit_View extends Users_PreferenceEdit_View {
 		return $headerScriptInstances;
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		parent::process($request);
 	}

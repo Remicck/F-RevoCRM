@@ -10,6 +10,9 @@
 include_once 'include/InventoryPDFController.php';
 include_once dirname(__FILE__). '/SalesOrderPDFHeaderViewer.php';
 class Vtiger_SalesOrderPDFController extends Vtiger_InventoryPDFController{
+	/**
+	 * @return string
+	 */
 	function buildHeaderModelTitle() {
 		$singularModuleNameKey = 'SINGLE_'.$this->moduleName;
 		$translatedSingularModuleLabel = getTranslatedString($singularModuleNameKey, $this->moduleName);
@@ -19,6 +22,9 @@ class Vtiger_SalesOrderPDFController extends Vtiger_InventoryPDFController{
 		return sprintf("%s: %s", $translatedSingularModuleLabel, $this->focusColumnValue('salesorder_no'));
 	}
 
+	/**
+	 * @return SalesOrderPDFHeaderViewer
+	 */
 	function getHeaderViewer() {
 		$headerViewer = new SalesOrderPDFHeaderViewer();
 		$headerViewer->setModel($this->buildHeaderModel());

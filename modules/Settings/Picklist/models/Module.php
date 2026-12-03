@@ -10,6 +10,9 @@
 
 class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 
+	/**
+	 * @return string
+	 */
 	public function getPickListTableName($fieldName) {
 		return 'vtiger_'.$fieldName;
 	}
@@ -79,6 +82,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 		return array('picklistValueId' => $picklist_valueid, 'id' => $id);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function renamePickListValues($pickListFieldName, $oldValue, $newValue, $moduleName, $id, $rolesList = false, $color = '') {
 		$db = PearDatabase::getInstance();
 
@@ -137,6 +143,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function remove($pickListFieldName , $valueToDeleteId, $replaceValueId , $moduleName) {
 		$db = PearDatabase::getInstance();
 		if(!is_array($valueToDeleteId)) {
@@ -238,6 +247,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function enableOrDisableValuesForRole($picklistFieldName, $valuesToEnables, $valuesToDisable, $roleIdList) {
 		$db = PearDatabase::getInstance();
 		//To disable die On error since we will be doing insert without chekcing
@@ -306,6 +318,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 
 	}
 
+    /**
+     * @return void
+     */
     public function updateSequence($pickListFieldName , $picklistValues, $rolesList = false) {
 		$db = PearDatabase::getInstance();
 
@@ -323,6 +338,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	}
 
 
+	/**
+	 * @return list<Settings_Picklist_Module_Model>
+	 */
 	public static function getPicklistSupportedModules() {
 		$db = PearDatabase::getInstance();
 		$unsupportedModuleIds = array(getTabId('Emails'));
@@ -349,6 +367,7 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Static Function to get the instance of Vtiger Module Model for the given id or name
 	 * @param mixed $value id or name of the module
+	 * @return bool|Vtiger_Module_Model
 	 */
 	public static function getInstance($value) {
 		//TODO : add caching
@@ -374,6 +393,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 		return $moduleModel;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function handleLabels($moduleName, $newValues, $oldValues, $mode) {
 		if (!is_array($newValues)) {
 			$newValues = array($newValues);
@@ -560,6 +582,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 		return $color;
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getTextColor($hexcolor) {
 		$hexcolor = str_replace('#', '', $hexcolor);
 		$r = intval(substr($hexcolor,0,2), 16);
@@ -570,6 +595,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 		return ($yiq >= 128) ? 'black' : 'white';
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function updatePicklistColor($pickListFieldName, $id, $color = '') {
 		$db = PearDatabase::getInstance();
 

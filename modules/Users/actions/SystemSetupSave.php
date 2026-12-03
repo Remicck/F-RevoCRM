@@ -17,6 +17,9 @@ class Users_SystemSetupSave_Action extends Users_Save_Action {
 		}
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$packages = $request->get('packages');

@@ -9,6 +9,9 @@
  *************************************************************************************/
 
 class Inventory_Detail_View extends Vtiger_Detail_View {
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		$viewer = $this->getViewer($request);
 		$viewer->assign('NO_SUMMARY', true);
@@ -72,6 +75,7 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 	/**
 	 * Function returns Inventory Line Items
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function showLineItemDetails(Vtiger_Request $request) {
 		$record = $request->get('record');

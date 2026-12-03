@@ -36,6 +36,9 @@ class Vtiger_MailParser {
 		return $result;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	function getNextNode($node) {
 		$nextNode = $node->nextSibling;
 		while($nextNode != null) {
@@ -52,6 +55,9 @@ class Vtiger_MailParser {
 		return $nextNodeName;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	function getPrevNode($node) {
 		$prevNode = $node->previousSibling;
 		while ($prevNode != null) {
@@ -68,6 +74,9 @@ class Vtiger_MailParser {
 		return $prevNodeName;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	function parse($node) {
 		if($node instanceof DOMText) {
 			return preg_replace("/[\\t\\n\\f\\r ]+/im", " ", $node->wholeText);

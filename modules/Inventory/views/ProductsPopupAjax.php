@@ -20,19 +20,29 @@ class Inventory_ProductsPopupAjax_View extends Inventory_ProductsPopup_View {
 	/**
 	 * Function returns module name for which Popup will be initialized
 	 * @param mixed $request
+	 * @return string
 	 */
 	public function getModule($request) {
 		return 'Products';
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process (Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {

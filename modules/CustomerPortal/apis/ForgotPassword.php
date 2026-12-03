@@ -10,6 +10,9 @@
 
 class CustomerPortal_ForgotPassword extends CustomerPortal_API_Abstract {
 
+	/**
+	 * @return CustomerPortal_API_Response
+	 */
 	function process(CustomerPortal_API_Request $request) {
 		global $adb, $PORTAL_URL, $current_user;
 		$userId = $this->getCurrentPortalUser();
@@ -78,6 +81,9 @@ class CustomerPortal_ForgotPassword extends CustomerPortal_API_Abstract {
 		return $response;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function authenticatePortalUser($username, $password) {
 		// always return true
 		return true;

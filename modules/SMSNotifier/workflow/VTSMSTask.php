@@ -17,10 +17,16 @@ require_once('modules/SMSNotifier/SMSNotifier.php');
 class VTSMSTask extends VTTask {
 	public $executeImmediately = true; 
 	
+	/**
+	 * @return list<string>
+	 */
 	public function getFieldNames(){
 		return array('content', 'sms_recepient');
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function doTask($entity){
 		
 		if(SMSNotifier::checkServer()) {

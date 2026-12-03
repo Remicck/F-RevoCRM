@@ -12,6 +12,9 @@ include_once dirname(__FILE__) . '/FetchAllAlerts.php';
 
 class Mobile_WS_AlertDetailsWithMessage extends Mobile_WS_FetchAllAlerts {
 	
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		global $current_user;
 

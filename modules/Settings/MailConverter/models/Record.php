@@ -66,6 +66,9 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 		return 'index.php?module=' . $moduleModel->getName() . '&parent=' . $moduleModel->getParentName() . '&record=' . $this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getListUrl() {
 		$moduleModel = $this->getModule();
 		return 'index.php?module=' . $moduleModel->getName() . '&parent=' . $moduleModel->getParentName() . '&view=List';
@@ -97,6 +100,9 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 		return $this->getDefaultUrl() . '&create=existing&view=Edit';
 	}
 
+	/**
+	 * @return string
+	 */
 	public function  getCreateRuleRecordUrl() {
 		$moduleModel = $this->getModule();
 		$url = 'index.php?module='. $moduleModel->getName() .'&parent=Settings&scannerId='.$this->getId().'&view=EditRule';
@@ -169,6 +175,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Functon to delete this record
+	 * @return void
 	 */
 	public function delete() {
         vimport('~~modules/Settings/MailConverter/handlers/MailScannerInfo.php');
@@ -279,6 +286,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to Save the folders for this record
+	 * @return void
 	 */
 	public function saveFolders() {
 		$recordId = $this->getId();
@@ -297,6 +305,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to update sequence of several rules
 	 * @param array $sequencesList
+	 * @return void
 	 */
 	public function updateSequence($sequencesList) {
 		$db = PearDatabase::getInstance();

@@ -10,6 +10,9 @@
 
 class Settings_CustomerPortal_EditAjax_View extends Settings_Vtiger_IndexAjax_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$sourceModule = $request->get('targetModule');
 		$viewer = $this->getViewer($request);

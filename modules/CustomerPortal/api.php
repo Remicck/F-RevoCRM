@@ -14,6 +14,9 @@
  
 class CustomerPortal_API_EntryPoint {
 
+	/**
+	 * @return void
+	 */
 	protected static function authenticate(CustomerPortal_API_Abstract $controller, CustomerPortal_API_Request $request) {
 		// Fix: https://bugs.php.net/bug.php?id=35752
 		if (!isset($_SERVER['PHP_AUTH_USER']) && isset($_SERVER['HTTP_AUTHORIZATION'])) {
@@ -49,6 +52,9 @@ class CustomerPortal_API_EntryPoint {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	static function process(CustomerPortal_API_Request $request) {
 		$operation = $request->getOperation();
 		$response = false;

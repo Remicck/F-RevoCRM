@@ -18,6 +18,9 @@ include_once 'include/recaptcha/recaptchalib.php';
 
 class Webform_CheckCaptcha {
 
+	/**
+	 * @return void
+	 */
 	function checkCaptchaNow($request) {
         // reCAPTCHA public and private keys to validate
 		$publickey = "6Lchg-wSAAAAAIkV51_LSksz6fFdD2vgy59jwa38";
@@ -42,6 +45,9 @@ class Webform_CheckCaptcha {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function sendResponse($success, $callId) {
         $response = new Vtiger_Response();
         if ($success)

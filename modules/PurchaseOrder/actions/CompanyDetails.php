@@ -34,6 +34,9 @@ class PurchaseOrder_CompanyDetails_Action extends Vtiger_Action_Controller {
 		return $permissions;
 	}
      
+	/**
+	 * @return bool|null
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -43,6 +46,9 @@ class PurchaseOrder_CompanyDetails_Action extends Vtiger_Action_Controller {
 		return false;
 	}
 
+    /**
+     * @return void
+     */
     function getCompanyDetails($request){
         $companyModel = Vtiger_CompanyDetails_Model::getInstanceById();
         $companyDetails = array(
@@ -57,6 +63,9 @@ class PurchaseOrder_CompanyDetails_Action extends Vtiger_Action_Controller {
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	function getAddressDetails($request){
 		$recordModel = Vtiger_Record_Model::getInstanceById($request->get('recordId'));
 		$addressType = $request->get('type');

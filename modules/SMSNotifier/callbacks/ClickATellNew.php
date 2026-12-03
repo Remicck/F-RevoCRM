@@ -13,6 +13,9 @@ vimport('includes.http.Request');
 
 class SMSNotifier_ClickATellNew_Callbacks {
 	
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		if(vtlib_isModuleActive('SMSNotifier')) {
 			$providerModel = SMSNotifier_Provider_Model::getInstance('ClickATellNew');

@@ -41,6 +41,9 @@ class Reports_Detail_View extends Vtiger_Index_View {
 
 	const REPORT_LIMIT = 500;
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -153,6 +156,9 @@ class Reports_Detail_View extends Vtiger_Index_View {
 		$viewer->view('ReportHeader.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -162,6 +168,9 @@ class Reports_Detail_View extends Vtiger_Index_View {
 		echo $this->getReport($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	function getReport(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();

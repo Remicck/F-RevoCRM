@@ -17,6 +17,9 @@ class Mobile_WS_AlertModel_Projects extends Mobile_WS_AlertModel {
 		$this->description='Projects Related To Me';
 	}
 
+	/**
+	 * @return string
+	 */
 	function query() {
 		$sql = "SELECT crmid FROM vtiger_crmentity INNER JOIN vtiger_project ON
                     vtiger_project.projectid=vtiger_crmentity.crmid WHERE vtiger_crmentity.deleted=0 AND vtiger_crmentity.smownerid=? AND

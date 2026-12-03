@@ -16,6 +16,9 @@ class Users_Index_View extends Vtiger_Basic_View {
 		}
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function preProcess (Vtiger_Request $request, $display=true) {
 		parent::preProcess($request);
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -25,6 +28,9 @@ class Users_Index_View extends Vtiger_Basic_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function postProcess(Vtiger_Request $request) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		if($currentUserModel->isAdminUser()) {
@@ -34,6 +40,9 @@ class Users_Index_View extends Vtiger_Basic_View {
 		parent::postProcess($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 	}
 

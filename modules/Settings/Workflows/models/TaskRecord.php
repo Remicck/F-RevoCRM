@@ -26,6 +26,9 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 		return $this->get('summary');
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isActive() {
 		return $this->get('status') == self::TASK_STATUS_ACTIVE;
 	}
@@ -34,6 +37,9 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 		return $this->task_object;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setTaskObject($task) {
 		$this->task_object = $task;
 		return $this;
@@ -43,22 +49,37 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 		return $this->task_manager;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setTaskManager($tm) {
 		$this->task_manager = $tm;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEditViewUrl() {
 		return 'index.php?module=Workflows&parent=Settings&view=EditTask&type='.$this->getTaskType()->getName().'&task_id='.$this->getId().'&for_workflow='.$this->getWorkflow()->getId();
 	}
     
+    /**
+     * @return string
+     */
     public function getV7EditViewUrl() {
 		return 'index.php?module=Workflows&parent=Settings&view=EditV7Task&type='.$this->getTaskType()->getName().'&task_id='.$this->getId().'&for_workflow='.$this->getWorkflow()->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getDeleteActionUrl() {
 		return 'index.php?module=Workflows&parent=Settings&action=TaskAjax&mode=Delete&task_id='.$this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getChangeStatusUrl() {
 		return 'index.php?module=Workflows&parent=Settings&action=TaskAjax&mode=ChangeStatus&task_id='.$this->getId();
 	}
@@ -67,6 +88,9 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 		return $this->workflow;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setWorkflowFromInstance($workflowModel) {
 		$this->workflow = $workflowModel;
 		return $this;
@@ -126,6 +150,7 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function deletes workflow task
+	 * @return void
 	 */
 	public function delete() {
 		$this->task_manager->deleteTask($this->getId());
@@ -133,6 +158,7 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function saves workflow task
+	 * @return void
 	 */
 	public function save() {
 		$taskObject = $this->getTaskObject();

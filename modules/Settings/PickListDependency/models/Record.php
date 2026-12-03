@@ -24,10 +24,16 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 		return '';
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getName() {
 		return '';
 	}
 
+	/**
+	 * @return list<Vtiger_Link_Model>
+	 */
 	public function getRecordLinks() {
 		$soureModule = $this->get('sourceModule');
 		$sourceField = $this->get('sourcefield');
@@ -123,6 +129,9 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 		return $this->nonMappedSourcePickListValues;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function save($mapping) {
 		$dependencyMap = array();
 		$dependencyMap['sourcefield'] = $this->get('sourcefield');
@@ -132,11 +141,17 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function delete() {
 		Vtiger_DependencyPicklist::deletePickListDependencies($this->get('sourceModule'), $this->get('sourcefield'), $this->get('targetfield'));
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	private function loadFieldLabels()  {
 		$db = PearDatabase::getInstance();
 
@@ -174,6 +189,9 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 		return vtranslate($this->get('targetlabel'), $this->get('sourceModule'));
 	}
 
+	/**
+	 * @return Settings_PickListDependency_Record_Model
+	 */
 	public static function getInstanceWith($module, $sourceField, $targetField) {
 		$self = new self();
 		$self->set('sourceModule', $module)

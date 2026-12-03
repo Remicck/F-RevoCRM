@@ -14,6 +14,9 @@ class Mobile_UI_ModuleRecordModel {
 	private $_id;
 	private $_blocks = array();
 	
+	/**
+	 * @return void
+	 */
 	function initData($recordData) {
 		$this->data = $recordData;
 		if (isset($recordData['blocks'])) {
@@ -24,6 +27,9 @@ class Mobile_UI_ModuleRecordModel {
 		}
 	}
 	
+	/**
+	 * @return void
+	 */
 	function setId($newId) {
 		$this->_id = $newId;
 	}
@@ -40,12 +46,18 @@ class Mobile_UI_ModuleRecordModel {
 		return $this->_blocks;
 	}
 	
+	/**
+	 * @return Mobile_UI_ModuleRecordModel
+	 */
 	static function buildModelFromResponse($recordData) {
 		$instance = new self();
 		$instance->initData($recordData);
 		return $instance;
 	}
 	
+	/**
+	 * @return list<Mobile_UI_ModuleRecordModel>
+	 */
 	static function buildModelsFromResponse($records) {
 		$instances = array();
 		foreach($records as $recordData) {

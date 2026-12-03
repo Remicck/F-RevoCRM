@@ -71,6 +71,9 @@ class Mobile_HTML_Viewer extends Vtiger_Viewer{
 		return $smarty->fetch($templatePath);
 	}
 	
+	/**
+	 * @return string
+	 */
 	function _getBaseTemplatePath() {
 		$smarty = $this->viewController();
 		return $smarty->getTemplateDir(0) . DIRECTORY_SEPARATOR . "modules/Mobile/". Mobile::config('Default.Layout');
@@ -78,6 +81,9 @@ class Mobile_HTML_Viewer extends Vtiger_Viewer{
 
 }
 
+/**
+ * @return string
+ */
 function mobile_templatepath($template, $module) {
     $smarty = Vtiger_Viewer::getInstance();
     $templateBasePath = $smarty->getTemplateDir(0) . DIRECTORY_SEPARATOR . "modules/Mobile/". Mobile::config('Default.Layout');

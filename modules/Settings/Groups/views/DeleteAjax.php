@@ -10,14 +10,23 @@
 
 class Settings_Groups_DeleteAjax_View extends Settings_Vtiger_Index_View {
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		return;
 	}
 
+	/**
+	 * @return void
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();

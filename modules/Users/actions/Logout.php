@@ -14,6 +14,9 @@ class Users_Logout_Action extends Vtiger_Action_Controller {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		//Redirect into the referer page
 		$logoutURL = $this->getLogoutURL();

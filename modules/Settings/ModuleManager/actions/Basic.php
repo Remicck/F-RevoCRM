@@ -17,6 +17,9 @@ class Settings_ModuleManager_Basic_Action extends Settings_Vtiger_IndexAjax_View
 		$this->exposeMethod('updateUserModuleStep3');
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -25,6 +28,9 @@ class Settings_ModuleManager_Basic_Action extends Settings_Vtiger_IndexAjax_View
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateModuleStatus(Vtiger_Request $request) {
 		$moduleName = $request->get('forModule');
 		$updateStatus = $request->get('updateStatus');
@@ -40,6 +46,9 @@ class Settings_ModuleManager_Basic_Action extends Settings_Vtiger_IndexAjax_View
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function importUserModuleStep3(Vtiger_Request $request) {
 		$importModuleName = $request->get('module_import_name');
 		$uploadFile = $request->get('module_import_file');
@@ -66,6 +75,9 @@ class Settings_ModuleManager_Basic_Action extends Settings_Vtiger_IndexAjax_View
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateUserModuleStep3(Vtiger_Request $request){
 		$importModuleName = $request->get('module_import_name');
 		$uploadFile = $request->get('module_import_file');
@@ -97,6 +109,9 @@ class Settings_ModuleManager_Basic_Action extends Settings_Vtiger_IndexAjax_View
 		$response->emit();
 	}
 
+	 /**
+	  * @return void
+	  */
 	 public function validateRequest(Vtiger_Request $request) { 
 		$request->validateWriteAccess(); 
 	} 

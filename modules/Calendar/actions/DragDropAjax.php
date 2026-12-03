@@ -15,6 +15,9 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 		$this->exposeMethod('updateDeltaOnDrop');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode) && $this->isMethodExposed($mode)) {
@@ -24,6 +27,9 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateDeltaOnResize(Vtiger_Request $request){
 		$moduleName = $request->getModule();
 		$activityType = $request->get('activitytype');
@@ -139,6 +145,9 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	function setRecurrenceInfo($recordModel) {
 		//Activity.php insertIntoRecurringTable api depends on $_REQUEST mode edit
 		$_REQUEST['mode'] = 'edit';
@@ -176,6 +185,9 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateDeltaOnDrop(Vtiger_Request $request){
 		$moduleName = $request->getModule();
 		$activityType = $request->get('activitytype');
@@ -309,6 +321,9 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 	}
 	/* *
 	 * Function adds days and minutes to datetime string
+	 */
+	/**
+	 * @return string
 	 */
 	public function changeDateTime($datetime,$daysToAdd,$minutesToAdd,$secondsDelta=NULL){
 		$datetime = strtotime($datetime);

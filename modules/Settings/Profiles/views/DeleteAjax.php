@@ -10,6 +10,9 @@
 
 class Settings_Profiles_DeleteAjax_View extends Settings_Profiles_IndexAjax_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();

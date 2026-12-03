@@ -11,6 +11,9 @@
 
 class Leads_Edit_View extends Vtiger_Edit_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');

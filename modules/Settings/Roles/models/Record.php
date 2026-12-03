@@ -248,6 +248,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to move the current role and all its children nodes to the new parent role
 	 * @param Settings_Roles_Record_Model $newParentRole
+	 * @return void
 	 */
 	public function moveTo($newParentRole) {
 		$currentDepth = $this->getDepth();
@@ -280,6 +281,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to save the role
+	 * @return void
 	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
@@ -334,6 +336,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to delete the role
 	 * @param Settings_Roles_Record_Model $transferToRole
+	 * @return void
 	 */
 	public function delete($transferToRole) {
 		require_once('modules/Users/CreateUserPrivilegeFile.php');
@@ -492,6 +495,9 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 	/* Function to get the instance of the role by Name
     * @param mixed $name -- name of the role
     * @return null/role instance
+    */
+   /**
+    * @return Settings_Roles_Record_Model|null
     */
    public static function getInstanceByName($name, $excludedRecordId = array()) {
        $db = PearDatabase::getInstance();

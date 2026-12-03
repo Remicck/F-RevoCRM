@@ -42,6 +42,9 @@
 			//otherwise it subtracts the time from previous time
 			HTTP_Session2::setIdle($this->idleLife, true);
 		}
+		/**
+		 * @return void
+		 */
 		function SessionManager(){
 			// PHP4-style constructor.
 			// This will NOT be invoked, unless a sub-class that extends `foo` calls it.
@@ -50,6 +53,9 @@
 			
 		}
 		
+		/**
+		 * @return bool
+		 */
 		function isValid(){
 			
 			$valid = true;
@@ -78,6 +84,9 @@
 			return $valid;
 		}
 		
+		/**
+		 * @return string|null
+		 */
 		function startSession($sid = null,$adoptSession=false){
 			
 //			if($sid){
@@ -111,10 +120,16 @@
 			
 		}
 		
+		/**
+		 * @return string
+		 */
 		function getSessionId(){
 			return HTTP_Session2::id();
 		}
 		
+		/**
+		 * @return void
+		 */
 		function set($var_name, $var_value){
 			//TODO test setRef and getRef combination
 			//echo "<br>setting name: ",$var_name," :value: ",$var_value;
@@ -130,6 +145,9 @@
 			return $this->error;
 		}
 		
+		/**
+		 * @return void
+		 */
 		function destroy(){
 			HTTP_Session2::destroy();
 		}

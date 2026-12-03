@@ -12,7 +12,13 @@ class VTEntityMethodTask extends VTTask{
 	
 	public $executeImmediately = true;
 	
+	/**
+	 * @return list<string>
+	 */
 	public function getFieldNames(){return array('methodName');}
+	/**
+	 * @return void
+	 */
 	public function doTask($entityData){
 		global $adb;
 		$emm = new VTEntityMethodManager($adb);

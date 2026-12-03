@@ -7,6 +7,9 @@ class iCal {
     function __construct() {
         $this->folders = 'cache/import/';
     }
+    /**
+     * @return void
+     */
     function iCal() {
         self::__construct();
     }
@@ -16,6 +19,9 @@ class iCal {
         return $iCaltoArray;
     }
     
+    /**
+     * @return list<array<string, array<string, string>|string>>
+     */
     function iCalDecoder($file,$root_directory) {
         $ical = file_get_contents($root_directory.$this->folders.$file);
         preg_match_all('/BEGIN:VEVENT.*?END:VEVENT/si', $ical, $eventresult, PREG_PATTERN_ORDER);

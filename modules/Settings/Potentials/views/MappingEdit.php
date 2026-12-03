@@ -16,6 +16,9 @@ class Settings_Potentials_MappingEdit_View extends Settings_Vtiger_Index_View {
 		return $permissions;
 	}
     
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$qualifiedModuleName = $request->getModule(false);
 		$viewer = $this->getViewer($request);

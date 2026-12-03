@@ -20,6 +20,9 @@ class Settings_Picklist_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
         $this->exposeMethod('edit');
     }
 
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $mode = $request->get('mode');
         $this->invokeExposedMethod($mode, $request);
@@ -28,6 +31,9 @@ class Settings_Picklist_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
     /*
      * @function updates user tables with new picklist value for default event and status fields
      */
+	/**
+	 * @return void
+	 */
 	public function updateDefaultPicklistValues($pickListFieldName,$oldValue,$newValue) {
 
 		// No change in value - likely a color change.
@@ -68,6 +74,9 @@ class Settings_Picklist_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
             }
     }
     
+    /**
+     * @return void
+     */
     public function add(Vtiger_Request $request) {
         $newValues = $request->getRaw('newValue');
         $pickListName = $request->get('picklistName');
@@ -104,6 +113,9 @@ class Settings_Picklist_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function rename(Vtiger_Request $request) {
         $moduleName = $request->get('source_module');
         
@@ -132,6 +144,9 @@ class Settings_Picklist_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function remove(Vtiger_Request $request) {
         $moduleName = $request->get('source_module');
         $valueToDelete = $request->getRaw('delete_value');
@@ -161,6 +176,7 @@ class Settings_Picklist_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
     /**
      * Function which will assign existing values to the roles
      * @param Vtiger_Request $request
+     * @return void
      */
     public function assignValueToRole(Vtiger_Request $request) {
         $pickListFieldName = $request->get('picklistName');
@@ -190,6 +206,9 @@ class Settings_Picklist_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function saveOrder(Vtiger_Request $request) {
         $pickListFieldName = $request->get('picklistName');
         
@@ -209,6 +228,9 @@ class Settings_Picklist_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function enableOrDisable(Vtiger_Request $request) {
         $pickListFieldName = $request->get('picklistName');
         $enabledValues = $request->getRaw('enabled_values',array());
@@ -226,10 +248,16 @@ class Settings_Picklist_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
         $response->emit();
     }
             
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }
     
+    /**
+     * @return void
+     */
     public function edit(Vtiger_Request $request) {
         $moduleName = $request->get('source_module');
         

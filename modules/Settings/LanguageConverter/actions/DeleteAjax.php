@@ -11,6 +11,9 @@
 
 class Settings_LanguageConverter_DeleteAjax_Action extends Settings_Vtiger_Basic_Action {
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $response = new Vtiger_Response();
         try{
@@ -24,6 +27,9 @@ class Settings_LanguageConverter_DeleteAjax_Action extends Settings_Vtiger_Basic
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

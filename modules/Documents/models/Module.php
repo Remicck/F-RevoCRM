@@ -221,6 +221,9 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 		return false;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function isExcelEditAllowed() {
 		return false;
 	}
@@ -303,6 +306,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Function to get Alphabet Search Field 
+	 * @return string
 	 */
 	public function getAlphabetSearchField(){
 		return 'notes_title';
@@ -324,6 +328,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
     
     /**
 	* Function is used to give links in the All menu bar
+	* @return list<Vtiger_Link_Model>
 	*/
 	public function getQuickMenuModels() {
 		if($this->isEntityModule()) {
@@ -361,6 +366,9 @@ class Documents_Module_Model extends Vtiger_Module_Model {
     /*
      * Function to get supported utility actions for a module
      */
+    /**
+     * @return list<string>
+     */
     function getUtilityActionsNames() {
         return array('Export');
     }
@@ -387,6 +395,9 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 		return $relatedListFields;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isFieldsDuplicateCheckAllowed() {
 		return false;
 	}

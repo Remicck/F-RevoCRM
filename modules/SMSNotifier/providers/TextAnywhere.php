@@ -33,11 +33,17 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		return 'TextAnywhere';
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setAuthParameters($username, $password) {
 		$this->userName = $username;
 		$this->password = $password;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setParameter($key, $value) {
 		$this->parameters[$key] = $value;
 	}
@@ -53,6 +59,9 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		return self::$REQUIRED_PARAMETERS;
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	public function getServiceURL($type = false) {
 		if ($type) {
 			switch (strtoupper($type)) {
@@ -90,10 +99,16 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		return preg_replace($pattern, $replacement, $numbers);
 	}
 
+	/**
+	 * @return string
+	 */
 	private function generateClientMessageReference() {
 		return uniqid();
 	}
 
+	/**
+	 * @return bool
+	 */
 	private function validEmail($email) {
 		$isValid = true;
 		$atIndex = strrpos($email, "@");
@@ -133,6 +148,9 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		return $isValid;
 	}
 
+	/**
+	 * @return int
+	 */
 	private function getReplyMethodID($originator) {
 		if (substr($originator, 0, 1) === '+' && is_numeric(substr($originator, 1))) {
 			return 4;
@@ -271,6 +289,9 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		return $result;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getProviderEditFieldTemplateName() {
 		return 'TextAnyWhereEditField.tpl';
 	}

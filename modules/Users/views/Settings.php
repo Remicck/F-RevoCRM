@@ -14,11 +14,17 @@ class Users_Settings_View extends Vtiger_Basic_View {
         return true;
 	}
     
+    /**
+     * @return void
+     */
     public function preProcess (Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);
 		$this->preProcessSettings($request,$display);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function preProcessSettings (Vtiger_Request $request ,$display=true) {
 		$viewer = $this->getViewer($request);
 
@@ -36,16 +42,25 @@ class Users_Settings_View extends Vtiger_Basic_View {
 		}
 	}
     
+    /**
+     * @return string
+     */
     public function preProcessTplName(Vtiger_Request $request) {
         return 'UsersSettingsMenuStart.tpl';
 	}
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         //Redirect to My Preference Page
         $userModel = Users_Record_Model::getCurrentUserModel();
         header('Location: ' . $userModel->getPreferenceDetailViewUrl());
     }
     
+    /**
+     * @return void
+     */
     public function postProcessSettings (Vtiger_Request $request) {
 
 		$viewer = $this->getViewer($request);
@@ -53,6 +68,9 @@ class Users_Settings_View extends Vtiger_Basic_View {
 		$viewer->view('UsersSettingsMenuEnd.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function postProcess (Vtiger_Request $request) {
 		$this->postProcessSettings($request);
 		parent::postProcess($request);
@@ -80,6 +98,7 @@ class Users_Settings_View extends Vtiger_Basic_View {
      * Setting module related Information to $viewer (for Vtiger7)
      * @param mixed $request
      * @param mixed $moduleModel
+     * @return void
      */
     public function setModuleInfo($request, $moduleModel){
         $fieldsInfo = array();

@@ -66,6 +66,7 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url for converting potential
+	 * @return string
 	 */
 	function getConvertPotentialUrl() {
 		return 'index.php?module='.$this->getModuleName().'&view=ConvertPotential&record='.$this->getId();

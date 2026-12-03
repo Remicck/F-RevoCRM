@@ -11,6 +11,9 @@
 class Mobile_UI_FieldModel {
 	private $data;
 	
+	/**
+	 * @return void
+	 */
 	function initData($fieldData) {
 		$this->data = $fieldData;
 	}
@@ -55,6 +58,9 @@ class Mobile_UI_FieldModel {
 		return $this->isMultiReferenceType();
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function isMultiReferenceType() {
 		static $options = array('10', '68');
 		
@@ -65,6 +71,9 @@ class Mobile_UI_FieldModel {
 		return false;
 	}
 	
+	/**
+	 * @return list<Mobile_UI_FieldModel>
+	 */
 	static function buildModelsFromResponse($fields) {
 		$instances = array();
 

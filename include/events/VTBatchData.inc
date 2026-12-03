@@ -22,6 +22,7 @@
 		/**
 		 * Function gives an array of VTEntityData
 		 * @param array $data of VTEntityData> $data
+		 * @return void
 		 */
 		function setData($data) {
 			$this->data = $data;
@@ -38,6 +39,7 @@
 		/**
 		 * Function sets the module name
 		 * @param mixed $module
+		 * @return void
 		 */
 		function setModuleName($module) {
 			$this->moduleName = $module;

@@ -11,6 +11,7 @@
  require_once("include/events/include.inc");
 /**
  * @author MAK
+ * @return array<string, string>
  */
 
 function vtws_deleteUser($id, $newOwnerId,$user){

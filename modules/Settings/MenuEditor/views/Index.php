@@ -10,6 +10,9 @@
 
 class Settings_MenuEditor_Index_View extends Settings_Vtiger_Index_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$allModelsList = Vtiger_Menu_Model::getAll(true);
 		$menuModelStructure = Vtiger_MenuStructure_Model::getInstanceFromMenuList($allModelsList);

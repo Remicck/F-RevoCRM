@@ -17,6 +17,9 @@ function _vt_processtoken_id($token){
 	return $token;
 }
 
+/**
+ * @return VTEXpressionSymbol
+ */
 function _vt_processtoken_symbol($token){
 	return new VTEXpressionSymbol($token);
 }

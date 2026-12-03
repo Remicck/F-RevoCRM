@@ -20,6 +20,9 @@ class Settings_MailConverter_DeleteRule_Action extends Settings_Vtiger_Index_Act
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$qualifiedModuleName = $request->getModule(false);
@@ -37,6 +40,9 @@ class Settings_MailConverter_DeleteRule_Action extends Settings_Vtiger_Index_Act
 		$response->emit();
 	}
         
+        /**
+         * @return void
+         */
         public function validateRequest(Vtiger_Request $request) { 
             $request->validateWriteAccess(); 
         } 

@@ -11,6 +11,9 @@ require_once 'include/Webservices/Query.php';
 
 class MailManager {
 
+	/**
+	 * @return void
+	 */
 	static function updateMailAssociation($mailuid, $emailid, $crmid) {
 		global $adb;
 		$adb->pquery("INSERT INTO vtiger_mailmanager_mailrel (mailuid, emailid, crmid) VALUES (?,?,?)", array($mailuid, $emailid, $crmid));
@@ -105,6 +108,9 @@ class MailManager {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	static function checkModuleWriteAccessForCurrentUser($module) {
 		global $current_user;
 		if (isPermitted($module, 'CreateView') == "yes" && vtlib_isModuleActive($module)) {
@@ -131,6 +137,7 @@ class MailManager {
 	 * Invoked when special actions are performed on the module.
 	 * @param String $modulename - Module name
 	 * @param String $event_type - Event Type (module.postinstall, module.disabled, module.enabled, module.preuninstall)
+	 * @return void
 	 */
 	function vtlib_handler($modulename, $event_type) {
 		if($event_type == 'module.postinstall') {

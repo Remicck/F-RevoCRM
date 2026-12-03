@@ -227,6 +227,7 @@ class Documents_ChunkUploadStore {
 
     /**
      * 結合中ファイルのパスを返す
+     * @return string
      */
     private static function getDataPath($uploadId) {
         return self::getUploadDir($uploadId) . DIRECTORY_SEPARATOR . 'data.part';
@@ -234,6 +235,7 @@ class Documents_ChunkUploadStore {
 
     /**
      * メタ情報を書き込む
+     * @return void
      */
     private static function writeMeta($uploadId, $meta) {
         $path = self::getUploadDir($uploadId) . DIRECTORY_SEPARATOR . 'meta.json';
@@ -272,6 +274,7 @@ class Documents_ChunkUploadStore {
      *
      * @param int $fileSize
      * @throws Exception
+     * @return void
      */
     private static function assertDiskSpace($fileSize) {
         if (!is_dir(self::STORAGE_DIR)) {

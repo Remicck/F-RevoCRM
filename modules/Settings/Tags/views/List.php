@@ -19,6 +19,9 @@ class Settings_Tags_List_View extends Settings_Vtiger_List_View {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		parent::initializeListViewContents($request, $viewer);
 		$viewer->assign('SHOW_LISTVIEW_CHECKBOX', false);

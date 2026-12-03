@@ -13,6 +13,9 @@ include_once 'modules/CustomView/CustomView.php';
 
 class Mobile_WS_FilterDetailsWithCount extends Mobile_WS_FetchModuleFilters {
 	
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		global $current_user;
 		

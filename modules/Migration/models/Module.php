@@ -24,11 +24,15 @@ class Migration_Module_Model extends Vtiger_Module_Model {
     /**
 	 * Static Function to get the instance of Vtiger Module Model for the given id or name
 	 * @param mixed $value id or name of the module
+	 * @return Migration_Module_Model
 	 */
 	public static function getInstance($value=null) {
 		return new self($value);
 	}
 	
+	/**
+	 * @return list<array<int|string, string>>
+	 */
 	public function getAllowedMigrationVersions(){
 		$versions = array(
 			array('540'   => '5.4.0'),
@@ -81,6 +85,7 @@ class Migration_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to rename the migration file and folder
 	 * Writing tab data in flat file
+	 * @return void
 	 */
 	public function postMigrateActivities(){
 		//Writing tab data in flat file

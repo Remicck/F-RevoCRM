@@ -42,6 +42,9 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 		return true;
 	}
 	
+	/**
+	 * @return bool|object
+	 */
 	public function isReadOnly() {
 		if ($this->getName() === 'name') {
 			return $this->get('readonly');
@@ -93,12 +96,16 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 		return parent::getDisplayValue($value, false, false, $removeTags);
 	}
     
+	/**
+	 * @return bool
+	 */
 	public function getPermissions($accessmode = 'readonly') {
 		return true;
 	}
     
     /**
      * Function which will check if empty piclist option should be given
+     * @return bool
      */
     public function isEmptyPicklistOptionAllowed() {
         return false;

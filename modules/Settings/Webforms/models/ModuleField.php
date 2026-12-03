@@ -10,6 +10,9 @@
 
 class Settings_Webforms_ModuleField_Model extends Vtiger_Field_Model {
 
+	/**
+	 * @return string
+	 */
 	public function getFieldName() {
 		$fieldName = parent::getFieldName();
 		return 'selectedFieldsData['. $fieldName .'][defaultvalue]';
@@ -128,6 +131,7 @@ class Settings_Webforms_ModuleField_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function which will check if empty piclist option should be given
+	 * @return bool
 	 */
 	public function isEmptyPicklistOptionAllowed() {
 		return false;

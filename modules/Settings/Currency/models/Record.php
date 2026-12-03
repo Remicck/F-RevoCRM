@@ -34,10 +34,16 @@ class Settings_Currency_Record_Model extends Settings_Vtiger_Record_Model{
         return $disabledRestircted;
     }
     
+    /**
+     * @return bool
+     */
     public function isBaseCurrency() {
         return ($this->get('defaultid') != '-11') ? false : true;
     }
 
+	/**
+	 * @return list<Vtiger_Link_Model>
+	 */
 	public function getRecordLinks() {
 		if($this->isBaseCurrency()){
 			//NO Edit and delete link for base currency 

@@ -18,6 +18,9 @@ class ModComments_FilePreview_View extends Vtiger_IndexAjax_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');

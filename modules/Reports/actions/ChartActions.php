@@ -22,6 +22,9 @@ class Reports_ChartActions_Action extends Vtiger_Action_Controller {
 		return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {
@@ -33,6 +36,7 @@ class Reports_ChartActions_Action extends Vtiger_Action_Controller {
     /**
      * Function to add the report chart to dashboard
      * @param Vtiger_Request $request
+     * @return void
      */
     public function pinChartToDashboard(Vtiger_Request $request){
         $db = PearDatabase::getInstance();
@@ -70,6 +74,9 @@ class Reports_ChartActions_Action extends Vtiger_Action_Controller {
         
     }
     
+	/**
+	 * @return void
+	 */
 	function unpinChartFromDashboard($request) {
 		$db = PearDatabase::getInstance();
         $reportid = $request->get('reportid');

@@ -19,6 +19,9 @@ class Settings_MailConverter_UpdateSequence_Action extends Settings_Vtiger_Index
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$qualifiedModuleName = $request->getModule(false);
 		$scannerId = $request->get('scannerId');
@@ -37,6 +40,9 @@ class Settings_MailConverter_UpdateSequence_Action extends Settings_Vtiger_Index
 		$response->emit();
 	}
         
+        /**
+         * @return void
+         */
         public function validateRequest(Vtiger_Request $request) { 
             $request->validateWriteAccess(); 
         } 

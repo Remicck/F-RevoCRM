@@ -19,6 +19,7 @@ class Calendar_RepeatEvents {
 
 	/**
 	 * Get timing using YYYY-MM-DD HH:MM:SS input string.
+	 * @return bool|int
 	 */
 	static function mktime($fulldateString) {
 		$splitpart = self::splittime($fulldateString);
@@ -28,12 +29,14 @@ class Calendar_RepeatEvents {
 	}
 	/**
 	 * Increment the time by interval and return value in YYYY-MM-DD HH:MM format.
+	 * @return string
 	 */
 	static function nexttime($basetiming, $interval) {
 		return date('Y-m-d H:i', strtotime($interval, $basetiming));
 	}
 	/**
 	 * Based on user time format convert the YYYY-MM-DD HH:MM value.
+	 * @return string
 	 */
 	static function formattime($timeInYMDHIS) {
 		global $current_user;
@@ -61,6 +64,7 @@ class Calendar_RepeatEvents {
 	}
 	/**
 	 * Calculate the time interval to create repeated event entries.
+	 * @return list<float|int>
 	 */
 	static function getRepeatInterval($type, $frequency, $recurringInfo, $start_date, $limit_date) {
 		$repeatInterval = Array();
@@ -348,6 +352,7 @@ class Calendar_RepeatEvents {
 	 * Repeat Activity instance till given limit.
 	 *
 	 * @param array<mixed, mixed>|null $preSaveData 保存前スナップショット。null なら VTEntityDelta にフォールバックする
+	 * @return void
 	 */
 	static function repeat($focus, $recurObj, $preSaveData = null) {
 		$adb = PearDatabase::getInstance();
@@ -525,6 +530,9 @@ class Calendar_RepeatEvents {
 		}
 	}
 	
+	/**
+	 * @return void
+	 */
 	static function createRecurringEvents($focus, $recurObj, $recurringDates, $parentId = false) {
 		$adb = PearDatabase::getInstance();
 		$base_focus = CRMEntity::getInstance('Events');
@@ -584,6 +592,7 @@ class Calendar_RepeatEvents {
 	 * リクエストの繰り返し設定をもとに系列を作り直す。
 	 *
 	 * @param array<mixed, mixed>|null $preSaveData 保存前スナップショット。repeat() へそのまま渡す
+	 * @return void
 	 */
 	static function repeatFromRequest($focus, $recurObjDb = false, $preSaveData = null) {
 		global $log, $default_charset, $current_user;
@@ -617,6 +626,9 @@ class Calendar_RepeatEvents {
 		}
 	}
     
+	/**
+	 * @return void
+	 */
 	static function deleteRepeatEvents($parentId) {
 		$adb = PearDatabase::getInstance();
 		$recordModel = Vtiger_Record_Model::getCleanInstance('Events');
@@ -636,6 +648,9 @@ class Calendar_RepeatEvents {
 		}
 	}
 	
+    /**
+     * @return bool
+     */
     static function checkRecurringDataChanged($recurObjRequest, $recurObjDb) {
         if(($recurObjRequest->recur_type == $recurObjDb->recur_type) && ($recurObjRequest->recur_freq == $recurObjDb->recur_freq)
                 && ($recurObjRequest->recurringdates[0] == $recurObjDb->recurringdates[0]) && ($recurObjRequest->recurringenddate == $recurObjDb->recurringenddate)

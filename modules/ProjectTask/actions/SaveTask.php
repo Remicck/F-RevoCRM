@@ -10,6 +10,9 @@
 
 class ProjectTask_SaveTask_Action extends Vtiger_Save_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
 		try {

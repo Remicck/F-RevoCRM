@@ -27,10 +27,16 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	function checkFileIntegrityURL() {
 		return "javascript:Documents_Detail_Js.checkFileIntegrity('index.php?module=".$this->getModuleName()."&action=CheckFileIntegrity&record=".$this->getId()."')";
 	}
 
+	/**
+	 * @return bool
+	 */
 	function checkFileIntegrity() {
 		$recordId = $this->get('id');
 		$downloadType = $this->get('filelocationtype');
@@ -66,6 +72,9 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 		return $fileDetails;
 	}
 
+	/**
+	 * @return void
+	 */
 	function downloadFile($attachmentId = false) {
 		// フォルダ権限の最後の砦。Documents の DownloadFile だけでなく、
 		// 共通の DownloadAttachment アクションからも呼ばれるため、
@@ -100,6 +109,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 	 * ダウンロードを変更履歴（監査ログ）に記録する
 	 *
 	 * 記録に失敗してもダウンロード自体は続ける。
+	 * @return void
 	 */
 	private function logDownload() {
 		$recordId = $this->getId();
@@ -205,12 +215,18 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 		return str_replace(array("\r", "\n", "\0"), '', (string) $value);
 	}
 
+	/**
+	 * @return void
+	 */
 	function updateFileStatus() {
 		$db = PearDatabase::getInstance();
 
 		$db->pquery("UPDATE vtiger_notes SET filestatus = 0 WHERE notesid= ?", array($this->get('id')));
 	}
 
+	/**
+	 * @return void
+	 */
 	function updateDownloadCount() {
 		$db = PearDatabase::getInstance();
 		$notesId = $this->get('id');
@@ -221,6 +237,9 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 		$db->pquery("UPDATE vtiger_notes SET filedownloadcount = ? WHERE notesid = ?", array($downloadCount, $notesId));
 	}
 
+	/**
+	 * @return string
+	 */
 	function getDownloadCountUpdateUrl() {
 		return "index.php?module=Documents&action=UpdateDownloadCount&record=".$this->getId();
 	}
@@ -240,6 +259,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 	 * ドキュメントがエラー表示もなく登録されてしまうため、保存前に例外を投げる。
 	 *
 	 * @throws Exception アップロードエラー時
+	 * @return void
 	 */
 	protected function validateUploadedFile() {
 		$fieldName = 'filename';
@@ -297,6 +317,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 	 * ファイル差替えの履歴は Documents::save_module() で記録されるため、
 	 * ここでは項目値の変更のみを対象とする。
 	 * 併せてスキャナ保存の入力期限を受領日から再計算する。
+	 * @return void
 	 */
 	public function save() {
 		require_once 'modules/Documents/utils/AuditLogger.php';
@@ -347,6 +368,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 	 *
 	 * ファイルハッシュは parent::save() の中で計算・保存済みのため、
 	 * ここで判定すると「ハッシュ未計算」を誤検知しない。
+	 * @return void
 	 */
 	private function recheckCompliance() {
 		$recordId = $this->getId();
@@ -373,6 +395,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 	 * スキャナ保存の入力期限を再計算して保存する
 	 *
 	 * 期限は自動計算値のため、計算に失敗しても保存自体は成功として扱う。
+	 * @return void
 	 */
 	private function recalculateInputDeadline() {
 		$recordId = $this->getId();
@@ -421,6 +444,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 	 * このメソッドを通るため、まとめてここで止める。
 	 *
 	 * @throws AppException 電帳法対象、またはフォルダが参照のみの場合
+	 * @return void
 	 */
 	public function delete() {
 		if ($this->isComplianceTarget()) {
@@ -466,6 +490,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 	 * 新規登録は保存先のフォルダだけを見る。
 	 *
 	 * @throws AppException 参照のみのフォルダが絡む場合
+	 * @return void
 	 */
 	private function assertFolderIsEditable() {
 		require_once 'modules/Documents/utils/FolderPermission.php';
@@ -487,6 +512,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 	 * 参照のみで変更できないことを例外で伝える
 	 *
 	 * @throws AppException
+	 * @return void
 	 */
 	private function throwReadOnly() {
 		// cron や CLI 経由でも動くように読み込みを保証する
@@ -518,6 +544,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 	 * すべての削除を記録する。
 	 *
 	 * 記録に失敗しても削除自体は完了しているため、例外は投げずにログへ残す。
+	 * @return void
 	 */
 	function logDeletion() {
 		$recordId = $this->getId();

@@ -11,6 +11,9 @@
 
 class Settings_LayoutEditor_Block_Model extends Vtiger_Block_Model {
 
+    /**
+     * @return bool
+     */
     public function isActionsAllowed() {
         if(strtolower($this->module->name) == 'events' && $this->get('label') == 'LBL_INVITE_USER_BLOCK') {
 			return false;
@@ -44,6 +47,9 @@ class Settings_LayoutEditor_Block_Model extends Vtiger_Block_Model {
         return true;
     }
 
+    /**
+     * @return void
+     */
     public static function updateFieldSequenceNumber($blockFieldSequence, $moduleModel = false) {
         $fieldIdList = array();
         $db = PearDatabase::getInstance();
@@ -77,6 +83,9 @@ class Settings_LayoutEditor_Block_Model extends Vtiger_Block_Model {
         Vtiger_Cache::flushModuleandBlockFieldsCache($moduleModel);
     }
 
+    /**
+     * @return Vtiger_Block_Model
+     */
     public static function getInstance($value, $moduleInstance = false) {
 		$blockInstance = parent::getInstance($value, $moduleInstance);
 		$blockModel = self::getInstanceFromBlockObject($blockInstance);
@@ -126,6 +135,9 @@ class Settings_LayoutEditor_Block_Model extends Vtiger_Block_Model {
 		return $activeFields;
 	}
 
+	/**
+	 * @return int
+	 */
 	public function getCustomFieldsCount() {
 		$customFieldsCount = 0;
 		$blockFields = $this->getFields();

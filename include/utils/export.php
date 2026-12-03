@@ -93,6 +93,7 @@ function br2nl_vt($str)
  * This function exports all the data for a given module
  * Param $type - module name
  * Return type text
+ * @return bool
  */
 function export($type){
     global $log,$list_max_entries_per_page;
@@ -280,6 +281,9 @@ class ExportUtils{
 	{
 		self::__init($module, $fields_array);
 	}
+	/**
+	 * @return void
+	 */
 	function ExportUtils($module, $fields_array){
 		// PHP4-style constructor.
 		// This will NOT be invoked, unless a sub-class that extends calls it.
@@ -288,6 +292,9 @@ class ExportUtils{
 	}
 	
 	
+	/**
+	 * @return void
+	 */
 	function __init($module, $fields_array){
 		$infoArr = self::getInformationArray($module);
 		

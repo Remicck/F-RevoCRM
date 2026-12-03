@@ -24,6 +24,9 @@ class Google_Import_Action extends Vtiger_BasicAjax_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function saveSettings($request) {
 		$sourceModule = $request->get('sourcemodule');
 		$fieldMapping = $request->get('fieldmapping');
@@ -38,6 +41,9 @@ class Google_Import_Action extends Vtiger_BasicAjax_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	function import($request) {
 		try {
 			$records = $this->importContacts();
@@ -67,6 +73,9 @@ class Google_Import_Action extends Vtiger_BasicAjax_Action {
 		return $syncRecords;
 	}
 
+	/**
+	 * @return void
+	 */
 	function removeSynchronization($request) {
 		$sourceModule = $request->get('sourcemodule');
 		$userModel = Users_Record_Model::getCurrentUserModel();

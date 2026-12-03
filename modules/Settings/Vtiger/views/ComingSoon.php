@@ -9,10 +9,16 @@
  ************************************************************************************/
 
 class Settings_Vtiger_ComingSoon_View extends Settings_Vtiger_Index_View {
+    /**
+     * @return string
+     */
     protected function preProcessTplName(Vtiger_Request $request) {
         return 'ComingSoon.tpl';
 	}
 
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         
     }

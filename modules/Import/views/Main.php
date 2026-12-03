@@ -15,6 +15,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 	var $user;
 	var $numberOfRecords;
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		return;
 	}
@@ -24,6 +27,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 		$this->user = $user;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function import($request, $user) {
 		$importController = new Import_Main_View($request, $user);
 		Import_Queue_Action::add($request, $user);
@@ -49,6 +55,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function triggerImport($batchImport=false) {
 		$importInfo = Import_Queue_Action::getImportInfo($this->request->get('module'), $this->user);
 		$importDataController = new Import_Data_Action($importInfo, $this->user);
@@ -67,6 +76,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 		self::showImportStatus($importInfo, $this->user);
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function showImportStatus($importInfo, $user) {
 		if($importInfo == null) {
 			Import_Utils_Helper::showErrorPage(vtranslate('ERR_IMPORT_INTERRUPTED', 'Import'));
@@ -100,6 +112,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function showCurrentStatus($importInfo, $importStatusCount, $continueImport) {
 		$moduleName = $importInfo['module'];
 		$importId = $importInfo['id'];
@@ -121,6 +136,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 		$viewer->view('ImportStatus.tpl', 'Import');
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function showResult($importInfo, $importStatusCount) {
 		$moduleName = $importInfo['module'];
 		$ownerId = $importInfo['user_id'];
@@ -142,6 +160,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 		$viewer->view('ImportResult.tpl', 'Import');
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function showScheduledStatus($importInfo, $enableCronStatus) {
 		$moduleName = $importInfo['module'];
 		$importId = $importInfo['id'];
@@ -155,6 +176,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 		$viewer->view('ImportSchedule.tpl', 'Import');
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	public function saveMap() {
 		$saveMap = $this->request->get('save_map');
 		$mapName = $this->request->get('save_map_as');
@@ -187,6 +211,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function copyFromFileToDB() {
 		$fileReader = Import_Utils_Helper::getFileReader($this->request, $this->user);
 		$fileReader->read();
@@ -200,6 +227,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function queueDataImport() {
 		$configReader = new Import_Config_Model();
 		$immediateImportRecordLimit = $configReader->get('immediateImportLimit');
@@ -225,6 +255,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 		Import_Queue_Action::add($this->request, $this->user);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateQueueData($importId) {
 		$configReader = new Import_Config_Model();
 		$immediateImportRecordLimit = $configReader->get('immediateImportLimit');
@@ -250,6 +283,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 		Import_Queue_Action::updateQueueInfo($importId, $this->request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function deleteMap($request) {
 		$moduleName = $request->getModule();
 		$mapId = $request->get('mapid');
@@ -264,6 +300,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 		$viewer->view('Import_Saved_Maps.tpl', 'Import');
 	}
 
+	/**
+	 * @return void
+	 */
 	static function updateMap($request) {
 		$moduleName = $request->getModule();
 		$mapId = $request->get('mapid');

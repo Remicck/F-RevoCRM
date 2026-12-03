@@ -18,6 +18,9 @@ class Leads_SaveConvertLead_View extends Vtiger_View_Controller {
 		return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$modules = $request->get('modules');
@@ -96,6 +99,9 @@ class Leads_SaveConvertLead_View extends Vtiger_View_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function showError($request, $exception=false) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -117,6 +123,9 @@ class Leads_SaveConvertLead_View extends Vtiger_View_Controller {
 		$viewer->view('ConvertLeadError.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateWriteAccess();
 	}

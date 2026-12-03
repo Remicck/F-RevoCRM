@@ -56,10 +56,16 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 		return ($this->get('editstatus') == self::SHARING_ACCESS_PUBLIC);
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getRulesListUrl() {
 		return '?module=SharingAccess&parent=Settings&view=IndexAjax&mode=showRules&for_module='.$this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getCreateRuleUrl() {
 		return '?module=SharingAccess&parent=Settings&view=IndexAjax&mode=editRule&for_module='.$this->getId();
 	}
@@ -72,6 +78,9 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 		return Settings_SharingAccess_Rule_Model::getAllByModule($this);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
 
@@ -83,6 +92,7 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Static Function to get the instance of Vtiger Module Model for the given id or name
 	 * @param mixed $value id or name of the module
+	 * @return bool|Settings_SharingAccess_Module_Model
 	 */
 	public static function getInstance($value) {
 		$db = PearDatabase::getInstance();
@@ -145,6 +155,7 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 	}
 	/**
 	 * Function recalculate the sharing rules
+	 * @return void
 	 */
 	public static function recalculateSharingRules() {
 		set_time_limit(vglobal('php_max_execution_time'));

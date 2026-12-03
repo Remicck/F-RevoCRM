@@ -10,6 +10,9 @@
 
 class PriceBooks_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 
+	/**
+	 * @return Vtiger_Record_Model
+	 */
 	public function saveRecord($request) {
 		$recordModel = $this->getRecordModelFromRequest($request);
         vglobal('VTIGER_TIMESTAMP_NO_CHANGE_MODE', $request->get('_timeStampNoChangeMode',false));

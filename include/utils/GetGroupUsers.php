@@ -26,6 +26,7 @@ class GetGroupUsers {
 	 * @params $groupId --> Group Id :: Type Integer
 	 * @returns the vtiger_users present in the group in the variable $parent_groups of the class
 	 * @returns the sub vtiger_groups present in the group in the variable $group_subgroups of the class
+	 * @return void
 	 */
 	function getAllUsersInGroup($groupid) {
 		global $adb, $log;

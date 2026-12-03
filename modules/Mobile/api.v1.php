@@ -43,6 +43,9 @@ class Mobile_APIV1_Controller {
 		return Mobile_API_Session::init($sessionid);
 	}
 
+	/**
+	 * @return object|null
+	 */
 	protected function getController(Mobile_API_Request $request) {
 		$operation = $request->getOperation();
 		if(isset(self::$opControllers[$operation])) {
@@ -56,6 +59,9 @@ class Mobile_APIV1_Controller {
 	}
 
 
+	/**
+	 * @return void
+	 */
 	function process(Mobile_API_Request $request) {
 		$operation = $request->getOperation();
 
@@ -97,6 +103,9 @@ class Mobile_APIV1_Controller {
 		}
 	}
 
+	/**
+	 * @return static
+	 */
 	static function getInstance() {
 		$instance = new static();
 		return $instance;

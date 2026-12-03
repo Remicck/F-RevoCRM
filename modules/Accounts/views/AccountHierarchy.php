@@ -20,9 +20,15 @@ class Accounts_AccountHierarchy_View extends Vtiger_View_Controller {
 		return parent::checkPermission($request);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -36,6 +42,9 @@ class Accounts_AccountHierarchy_View extends Vtiger_View_Controller {
 		$viewer->view('AccountHierarchy.tpl', $moduleName);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function postProcess(Vtiger_Request $request) {
 	}
 }

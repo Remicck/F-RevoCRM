@@ -19,11 +19,17 @@ class WSAPP_BaseModel {
 		return $this->data;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setData($values){
 		$this->data = $values;
 		return $this;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function set($key,$value){
 		$this->data[$key] = $value;
 		return $this;
@@ -33,6 +39,9 @@ class WSAPP_BaseModel {
 		return $this->data[$key];
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function has($key) {
 		return array_key_exists($key, $this->data);
 	}
@@ -40,6 +49,7 @@ class WSAPP_BaseModel {
 	/**
 	 * Function to check if the key is empty.
 	 * @param mixed $key
+	 * @return bool
 	 */
 	public function isEmpty($key) {
 		return (!isset($this->data[$key]) || empty($this->data[$key]));

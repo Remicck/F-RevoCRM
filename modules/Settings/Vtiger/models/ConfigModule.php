@@ -113,6 +113,7 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to save the data
+	 * @return string
 	 */
 	public function save() {
 		$fileContent = $this->completeData;

@@ -14,6 +14,7 @@
  * @param $relatedRecordId - Related record webservice id(s). One record id or array of ids for same module.
  * @param $relationIdLabel - Relation id or label as in vtiger_relatedlists table.
  * @param $user
+ * @return array<string, string>
  */
 function vtws_add_related($sourceRecordId, $relatedRecordId, $relationIdLabel = false, $user = false) {
 	$db = PearDatabase::getInstance();

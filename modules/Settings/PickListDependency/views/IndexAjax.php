@@ -15,14 +15,23 @@ class Settings_PickListDependency_IndexAjax_View extends Settings_PickListDepend
         $this->exposeMethod('getDependencyGraph');
     }
     
+    /**
+     * @return bool
+     */
     public function preProcess(Vtiger_Request $request, $display = true) {
         return true;
     }
     
+    /**
+     * @return bool
+     */
     public function postProcess(Vtiger_Request $request) {
         return true;
     }
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $mode = $request->getMode();
 

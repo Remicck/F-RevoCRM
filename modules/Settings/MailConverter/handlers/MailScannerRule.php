@@ -50,6 +50,9 @@ class Vtiger_MailScannerRule {
 
 	/** DEBUG functionality **/
 	var $debug     = false;
+    /**
+     * @return void
+     */
     function log($message) {
 	global $log;
 		if($log && $this->debug) { $log->debug($message); }
@@ -75,6 +78,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Initialize this instance
+     * @return void
      */
     function initialize($forruleid) {
         global $adb;
@@ -103,6 +107,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Initialize the actions
+     * @return void
      */
     function initializeActions() {
         global $adb;
@@ -123,6 +128,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Is body rule defined?
+     * @return bool
      */
     function hasBodyRule() {
         return (!empty($this->bodyop));
@@ -178,6 +184,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Check if at least one condition is set for this rule.
+     * @return bool
      */
     function hasACondition() {
         $hasFromAddress = $this->fromaddress ? true : false;
@@ -357,6 +364,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Swap (reset) sequence of two rules.
+     * @return bool|null
      */
     static function resetSequence($ruleid1, $ruleid2) {
         global $adb;
@@ -375,6 +383,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Update rule information in database.
+     * @return void
      */
     function update() {
         global $adb;
@@ -393,6 +402,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Get next sequence to use
+     * @return float|int
      */
     function __nextsequence() {
         global $adb;
@@ -407,6 +417,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Delete the rule and associated information.
+     * @return void
      */
     function delete() {
         global $adb;
@@ -425,6 +436,7 @@ class Vtiger_MailScannerRule {
 
     /**
      * Update action linked to the rule.
+     * @return void
      */
     function updateAction($actionid, $actiontext) {
         $action = $this->useaction;

@@ -164,6 +164,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		return ($this->get('status') == self::CV_STATUS_PUBLIC || $this->get('status') == self::CV_STATUS_PENDING);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isCvEditable() {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		if ($this->get('viewname') == 'All' && !$currentUser->isAdminUser()) {
@@ -176,6 +179,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isEditable() {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		if($currentUser->isAdminUser()) {
@@ -297,6 +303,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		return $validConditions;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function save($partial = false) {
 		$db = PearDatabase::getInstance();
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -565,6 +574,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function saveSelectedFields($selectedColumnsList){
 		if(!empty($selectedColumnsList)) {
 			$db = PearDatabase::getInstance();
@@ -578,6 +590,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function deleteSelectedFields() {
 		$db = PearDatabase::getInstance();
 		$cvId = $this->getId();
@@ -586,6 +601,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to delete the custom view record
+	 * @return void
 	 */
 	public function delete() {
 		if(!$this->isDeletable()) {
@@ -899,6 +915,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		return 'index.php?module=CustomView&view=EditAjax&source_module='.$this->getModule()->get('name');
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getCreateViewUrl($moduleName) {
 		return 'index.php?module=CustomView&view=EditAjax&source_module='.$moduleName;
 	}
@@ -911,10 +930,16 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		return 'index.php?module=CustomView&view=EditAjax&source_module='.$this->getModule()->get('name').'&record='.$this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getDuplicateUrl() {
 		return 'index.php?module=CustomView&view=EditAjax&source_module='.$this->getModule()->get('name').'&source_viewname='.$this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getToggleDefaultUrl() {
 		return 'index.php?module=CustomView&source_module='.$this->getModule()->get('name').'&action=SaveAjax&record='.$this->getId();
 	}
@@ -943,12 +968,18 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		return 'index.php?module=CustomView&action=Delete&sourceModule='.$this->getModule()->get('name').'&record='.$this->getId();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function approve() {
 		$db = PearDatabase::getInstance();
 		$db->pquery('UPDATE vtiger_customview SET status = ? WHERE cvid = ?',
 				array(self::CV_STATUS_PUBLIC, $this->getId()));
 	}
 
+	/**
+	 * @return void
+	 */
 	public function deny() {
 		$db = PearDatabase::getInstance();
 		$db->pquery('UPDATE vtiger_customview SET status = ? WHERE cvid = ?',
@@ -1400,6 +1431,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	/*
 	 *  Function used to tranform the standard filter as like as advanced filter format
 	 *	@returns array of tranformed standard filter
+	 */
+	/**
+	 * @return bool|list<array<string, string>>
 	 */
 	public function transformStandardFilter(){
 		$standardFilter = $this->getStandardCriteria();

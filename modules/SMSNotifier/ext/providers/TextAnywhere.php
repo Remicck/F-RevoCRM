@@ -25,11 +25,17 @@ class TextAnywhere implements ISMSProvider {
 		
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setAuthParameters($username, $password) {
 		$this->_username = $username;
 		$this->_password = $password;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setParameter($key, $value) {
 		$this->_parameters[$key] = $value;
 	}
@@ -45,6 +51,9 @@ class TextAnywhere implements ISMSProvider {
 		return self::$REQUIRED_PARAMETERS;
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	public function getServiceURL($type = false) {
 		if ($type) {
 			switch (strtoupper($type)) {
@@ -82,10 +91,16 @@ class TextAnywhere implements ISMSProvider {
 		return preg_replace($pattern, $replacement, $numbers);
 	}
 
+	/**
+	 * @return string
+	 */
 	private function generateClientMessageReference() {
 		return uniqid();
 	}
 
+	/**
+	 * @return bool
+	 */
 	private function validEmail($email) {
 		$isValid = true;
 		$atIndex = strrpos($email, "@");
@@ -125,6 +140,9 @@ class TextAnywhere implements ISMSProvider {
 		return $isValid;
 	}
 
+	/**
+	 * @return int
+	 */
 	private function getReplyMethodID($originator) {
 		if (substr($originator, 0, 1) === '+' && is_numeric(substr($originator, 1))) {
 			return 4;

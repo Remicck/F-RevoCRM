@@ -10,6 +10,9 @@
 
 class Inventory_BasicAjax_Action extends Vtiger_BasicAjax_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$searchValue = $request->get('search_value');
 		$searchModule = $request->get('search_module');

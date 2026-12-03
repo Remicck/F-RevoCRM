@@ -10,6 +10,9 @@
 
 class Settings_Vtiger_UI5Embed_View extends Settings_Vtiger_Index_View {
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$qualifiedModuleName = $request->getModule(false);
 		

@@ -61,6 +61,9 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		$this->paging = $importInfo['paging'];
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		return;
 	}
@@ -112,12 +115,18 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		return $defaultValues;
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	public function import() {
 		if(!$this->initializeImport()) return false;
 		$this->importData();
 		$this->finishImport();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function importData() {
 		$focus = CRMEntity::getInstance($this->module);
 		$moduleModel = Vtiger_Module_Model::getInstance($this->module);
@@ -133,6 +142,9 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function initializeImport() {
 		global $adb;
 		$lockInfo = Import_Lock_Action::isLockedForModule($this->module);
@@ -161,17 +173,26 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function finishImport() {
 		Import_Lock_Action::unLock($this->user, $this->module);
 		Import_Queue_Action::finish($this->user, $this->id);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateModuleSequenceNumber() {
 		$moduleName = $this->module;
 		$focus = CRMEntity::getInstance($moduleName);
 		$focus->updateMissingSeqNumber($moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateImportStatus($entryId, $entityInfo) {
 		$adb = PearDatabase::getInstance();
 		$recordId = null;
@@ -182,6 +203,9 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		$adb->pquery('UPDATE '.Import_Utils_Helper::getDbTableName($this->user, $this->id).' SET status=?, recordid=? WHERE id=?', array($entityInfo['status'], $recordId, $entryId));
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	public function createRecords() {
 		$adb = PearDatabase::getInstance();
 		$moduleName = $this->module;
@@ -834,6 +858,9 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		return $statusCount;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function runScheduledImport() {
 		global $current_user, $adb;
 		$scheduledImports = self::getScheduledImport();

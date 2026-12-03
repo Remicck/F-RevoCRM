@@ -14,6 +14,9 @@ class Mobile_UI_BlockModel {
 	private $_label;
 	private $_fields = array();
 	
+	/**
+	 * @return void
+	 */
 	function initData($blockData) {
 		$this->_label = $blockData['label'];
 		if (isset($blockData['fields'])) {
@@ -29,6 +32,9 @@ class Mobile_UI_BlockModel {
 		return $this->_fields;
 	}
 	
+	/**
+	 * @return list<Mobile_UI_BlockModel>
+	 */
 	static function buildModelsFromResponse($blocks) {
 		$instances = array();
 		foreach($blocks as $blockData) {

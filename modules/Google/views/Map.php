@@ -46,6 +46,7 @@ class Google_Map_View extends Vtiger_Detail_View {
 	 * if viewtype : detail then show location
 	 * TODO : if viewtype : list then show the optimal route.
 	 * @param Vtiger_Request $request 
+	 * @return void
 	 */
 	function process(Vtiger_Request $request) {
 		switch ($request->get('viewtype')) {
@@ -58,6 +59,7 @@ class Google_Map_View extends Vtiger_Detail_View {
 	/**
 	 * display the template.
 	 * @param Vtiger_Request $request 
+	 * @return void
 	 */
 	function showLocation(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);

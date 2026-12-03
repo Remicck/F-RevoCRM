@@ -13,6 +13,9 @@ include_once dirname(__FILE__) . '/models/Paging.php';
 
 class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 
+	/**
+	 * @return bool
+	 */
 	function isCalendarModule($module) {
 		return ($module == 'Events' || $module == 'Calendar');
 	}
@@ -26,6 +29,9 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 		return Mobile_WS_PagingModel::modelWithPageStart($page);
 	}
 
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		$current_user = $this->getActiveUser();
 		$module = $request->get('module');
@@ -117,6 +123,9 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 		return $response;
 	}
 
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function processSearchRecordLabelForCalendar(Mobile_API_Request $request, $pagingModel = false) {
 		$current_user = $this->getActiveUser();
 		

@@ -16,6 +16,9 @@ Class Reports_ChartEdit_View extends Vtiger_Edit_View {
 		$this->exposeMethod('step3');
 	}
 
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
 		return $permissions;
@@ -33,6 +36,9 @@ Class Reports_ChartEdit_View extends Vtiger_Edit_View {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 		$viewer = $this->getViewer($request);
 		$record = $request->get('record');
@@ -63,6 +69,9 @@ Class Reports_ChartEdit_View extends Vtiger_Edit_View {
 		parent::preProcess($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode)) {
@@ -72,6 +81,9 @@ Class Reports_ChartEdit_View extends Vtiger_Edit_View {
 		$this->step1($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	function step1(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -137,6 +149,9 @@ Class Reports_ChartEdit_View extends Vtiger_Edit_View {
 		$viewer->view('ChartEditStep1.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	function step2(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -210,6 +225,9 @@ Class Reports_ChartEdit_View extends Vtiger_Edit_View {
 		$viewer->view('ChartEditStep2.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	function step3(Vtiger_request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();

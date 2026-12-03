@@ -17,6 +17,9 @@ class ModComments_DownloadFile_Action extends Vtiger_Action_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$modCommentsRecordModel = Vtiger_Record_Model::getInstanceById($request->get('record'), $moduleName);

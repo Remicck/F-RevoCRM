@@ -10,11 +10,17 @@
 
 class Rss_Save_Action extends Vtiger_Save_Action {
 
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
 		return $permissions;
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
         $response = new Vtiger_Response();
 		$moduleName = $request->getModule();

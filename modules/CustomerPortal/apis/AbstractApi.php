@@ -14,15 +14,24 @@ abstract class CustomerPortal_API_Abstract {
 	private $activeCustomer = false;
 	protected $resolvedValueCache = array();
 
+	/**
+	 * @return void
+	 */
 	protected function initActiveUser($user) {
 		$this->activeUser = $user;
 	}
 
+	/**
+	 * @return bool
+	 */
 	protected function hasActiveUser() {
 		$user = $this->getActiveUser();
 		return ($user !== false);
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function setActiveUser($user) {
 		$this->initActiveUser($user);
 	}
@@ -31,15 +40,24 @@ abstract class CustomerPortal_API_Abstract {
 		return $this->activeUser;
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function initActiveCustomer($customer) {
 		$this->activeCustomer = $customer;
 	}
 
+	/**
+	 * @return bool
+	 */
 	protected function hasActiveCustomer() {
 		$customer = $this->getActiveCustomer();
 		return ($customer !== false);
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function setActiveCustomer($customer) {
 		$this->initActiveCustomer($customer);
 	}
@@ -48,6 +66,9 @@ abstract class CustomerPortal_API_Abstract {
 		return $this->activeCustomer;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function authenticatePortalUser($username, $password) {
 		global $adb;
 		$current_date = date("Y-m-d");
@@ -136,6 +157,9 @@ abstract class CustomerPortal_API_Abstract {
 		return $relatedIds;
 	}
 
+	/**
+	 * @return bool
+	 */
 	protected function isRecordAccessible($recordId, $module = null, $moduleLabel = null) {
 		global $adb;
 
@@ -156,6 +180,9 @@ abstract class CustomerPortal_API_Abstract {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	protected function isFaqPublished($recordId) {
 		$sql = sprintf('SELECT faqstatus FROM %s WHERE id=\'%s\';', 'Faq', $recordId);
 		$result = vtws_query($sql, $this->getActiveUser());

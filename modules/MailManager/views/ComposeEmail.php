@@ -14,6 +14,9 @@ class MailManager_ComposeEmail_View extends Vtiger_ComposeEmail_View {
 		return array();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function composeMailData($request) {
 		$moduleName = 'Emails';
 		$fieldModule = $request->get('fieldModule');

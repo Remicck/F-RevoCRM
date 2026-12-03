@@ -18,6 +18,9 @@ class WSAPPAssignToTracker extends VTEventHandler{
 
 	}
 
+	/**
+	 * @return void
+	 */
 	function handleEvent($eventName, $entityData) {
 		global $current_user;
 		$db = PearDatabase::getInstance();

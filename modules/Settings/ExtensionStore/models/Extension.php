@@ -135,6 +135,9 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool|Settings_ExtensionStore_Extension_Model
+	 */
 	public static function getLanguageInstance($lang) {
 		$sql = 'SELECT id,name,prefix FROM vtiger_language WHERE name = ? OR prefix = ?';
 		$db = PearDatabase::getInstance();
@@ -327,6 +330,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get registration status of user
+	 * @return bool
 	 */
 	public function checkRegistration() {
 		$tableName = $this->getExtensionTable();
@@ -347,6 +351,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get password status of extension store
+	 * @return bool
 	 */
 	public function passwordStatus() {
 		$tableName = $this->getExtensionTable();
@@ -385,6 +390,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to Logout from extension store
+	 * @return void
 	 */
 	public function logoutMarketPlace(Vtiger_Request $request) {
 		$sql = 'DELETE FROM vtiger_extnstore_users';
@@ -427,6 +433,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get screen shots of given extension
+	 * @return array<string, Settings_ExtensionStore_Extension_Model>|null
 	 */
 	public function getScreenShots($extensionId) {
 		$screenShotListings = array();
@@ -442,6 +449,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to verify extension purchase
+	 * @return bool|null
 	 */
 	public function verifyPurchase($listingName) {
 		$connector = $this->getConnector();
@@ -613,10 +621,16 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 		}
 	}
 
+	/**
+	 * @return Settings_ExtensionStore_Extension_Model
+	 */
 	public static function getInstance() {
 		return new self();
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getUploadDirectory($isChild = false) {
 		$uploadDir .= 'test/vtlib';
 		if ($isChild) {
@@ -625,6 +639,9 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 		return $uploadDir;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getLocationUrl($extensionId, $extensionName) {
 		global $current_user;
 
@@ -647,6 +664,9 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 		return array('success' => false, 'error' => 'Invalid EmailAddress!');
 	}
 
+	 /**
+	  * @return self|null
+	  */
 	 public function getConnector() {
 		$connector = null;
 		$url = $this->getExtensionsLookUpUrl();

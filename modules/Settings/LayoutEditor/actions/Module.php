@@ -15,6 +15,9 @@ class Settings_LayoutEditor_Module_Action extends Settings_Vtiger_Index_Action {
         $this->exposeMethod('updateEditReadonlyDisplay');
     }
     
+    /**
+     * @return void
+     */
     public function updateEditReadonlyDisplay(Vtiger_Request $request) {
         $response = new Vtiger_Response();
         try {
@@ -35,6 +38,9 @@ class Settings_LayoutEditor_Module_Action extends Settings_Vtiger_Index_Action {
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

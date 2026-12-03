@@ -18,6 +18,9 @@ class VTEntityDelta extends VTEventHandler {
 		
 	}
 
+	/**
+	 * @return void
+	 */
 	function handleEvent($eventName, $entityData) {
 
 		$adb = PearDatabase::getInstance();
@@ -43,6 +46,9 @@ class VTEntityDelta extends VTEventHandler {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function fetchEntity($moduleName, $recordId) {
 		$adb = PearDatabase::getInstance();
 		$entityData = VTEntityData::fromEntityId($adb, $recordId, $moduleName);
@@ -57,6 +63,9 @@ class VTEntityDelta extends VTEventHandler {
 		self::$newEntity[$moduleName][$recordId] = $entityData;
 	}
 
+	/**
+	 * @return void
+	 */
 	function computeDelta($moduleName, $recordId) {
 
 		$delta = array();
@@ -127,6 +136,9 @@ class VTEntityDelta extends VTEventHandler {
 		return self::$newEntity[$moduleName][$recordId] = $newEntity;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function hasChanged($moduleName, $recordId, $fieldName, $fieldValue = NULL, $isCheckOrg = false) {
 		if($isCheckOrg) {
 			$recordId = $recordId."_org";
@@ -158,6 +170,9 @@ class VTEntityDelta extends VTEventHandler {
 		return $result;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function hasChangedWithPostTranslatedWording($moduleName, $recordId, $fieldName, $fieldValue = NULL, $isCheckOrg = false){
 		if($isCheckOrg) {
 			$recordId = $recordId."_org";

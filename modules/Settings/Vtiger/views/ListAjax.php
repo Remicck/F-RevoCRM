@@ -15,14 +15,23 @@ class Settings_Vtiger_ListAjax_View extends Settings_Vtiger_List_View {
         $this->exposeMethod('getPageCount');
     }
 
+	/**
+	 * @return bool
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {
@@ -34,6 +43,7 @@ class Settings_Vtiger_ListAjax_View extends Settings_Vtiger_List_View {
     /**
 	 * Function returns the number of records for the current filter
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function getRecordsCount(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -69,6 +79,9 @@ class Settings_Vtiger_ListAjax_View extends Settings_Vtiger_List_View {
 		return $listViewModel->getListViewCount();
     }
     
+    /**
+     * @return void
+     */
     public function getPageCount(Vtiger_Request $request) {
         $numOfRecords = $this->getListViewCount($request);
         $pagingModel = new Vtiger_Paging_Model();

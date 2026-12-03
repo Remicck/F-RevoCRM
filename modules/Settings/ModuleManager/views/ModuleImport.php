@@ -18,6 +18,9 @@ class Settings_ModuleManager_ModuleImport_View extends Settings_Vtiger_Index_Vie
 		$this->exposeMethod('importUserModuleStep2');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -34,6 +37,9 @@ class Settings_ModuleManager_ModuleImport_View extends Settings_Vtiger_Index_Vie
 		$viewer->view('Step1.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function step2(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$upgradeError = true;
@@ -93,6 +99,9 @@ class Settings_ModuleManager_ModuleImport_View extends Settings_Vtiger_Index_Vie
 		$viewer->view('Step2.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function step3(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		global $Vtiger_Utils_Log;
@@ -148,6 +157,9 @@ class Settings_ModuleManager_ModuleImport_View extends Settings_Vtiger_Index_Vie
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function importUserModuleStep1(Vtiger_Request $request){
 		$viewer = $this->getViewer($request);
 		$qualifiedModuleName = $request->getModule(false);
@@ -155,6 +167,9 @@ class Settings_ModuleManager_ModuleImport_View extends Settings_Vtiger_Index_Vie
 		$viewer->view('ImportUserModuleStep1.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function importUserModuleStep2(Vtiger_Request $request){
 		$viewer = $this->getViewer($request);
 		$uploadDir = Settings_ModuleManager_Extension_Model::getUploadDirectory();
@@ -199,6 +214,9 @@ class Settings_ModuleManager_ModuleImport_View extends Settings_Vtiger_Index_Vie
 		$viewer->view('ImportUserModuleStep2.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateReadAccess();
 	}

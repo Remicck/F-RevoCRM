@@ -29,6 +29,9 @@ class Users_DeleteAjax_Action extends Vtiger_Delete_Action {
         }
 	}
 
+    /**
+     * @return void
+     */
     public function deleteUserCredential($userid, $credentialId) {
         $response = new Vtiger_Response();
 
@@ -58,6 +61,9 @@ class Users_DeleteAjax_Action extends Vtiger_Delete_Action {
         $response->emit();
     }
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
         $ownerId = $request->get('userid');

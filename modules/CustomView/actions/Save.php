@@ -15,6 +15,9 @@ class CustomView_Save_Action extends Vtiger_Action_Controller {
 		return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
         $sourceModuleName = $request->get('source_module');
         $moduleModel = Vtiger_Module_Model::getInstance($sourceModuleName);
@@ -83,6 +86,9 @@ class CustomView_Save_Action extends Vtiger_Action_Controller {
 		return $customViewModel->setData($customViewData);
 	}
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

@@ -71,6 +71,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Initialize this instance.
+	 * @return void
 	 */
 	function initialize($scannername) {
 		global $adb;
@@ -99,6 +100,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Initialize the folder details
+	 * @return void
 	 */
 	function initializeFolderInfo() {
 		global $adb;
@@ -121,6 +123,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Delete lastscan details with this scanner
+	 * @return void
 	 */
 	function clearLastscan() {
 		global $adb;
@@ -130,6 +133,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Update rescan flag on all folders
+	 * @return void
 	 */
 	function updateAllFolderRescan($rescanFlag=false) {
 		global $adb;
@@ -143,6 +147,9 @@ class Vtiger_MailScannerInfo {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	function dateBasedOnMailServerTimezone($format='d-M-Y') {
 		$returnDate = NULL;
 		##--Fix for trac : http://trac.vtiger.com/cgi-bin/trac.cgi/ticket/8051-## 
@@ -160,6 +167,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Update lastscan information on folder (or set for rescan next)
+	 * @return void
 	 */
 	function updateLastscan($folderName, $rescanFolder=false, $enabledForScan=1) {
 		global $adb;
@@ -246,6 +254,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Update the folder information with given folder names
+	 * @return void
 	 */
 	function updateFolderInfo($foldernames, $rescanFolder=false) {
 		if($this->scannerid && !empty($foldernames)) {
@@ -263,6 +272,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Enable only given folders for scanning
+	 * @return void
 	 */
 	function enableFoldersForScan($folderinfo) {
 		if($this->scannerid) {
@@ -279,6 +289,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Initialize scanner rule information
+	 * @return void
 	 */
 	function initializeRules() {
 		global $adb;
@@ -313,6 +324,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Compare this instance with give instance
+	 * @return bool
 	 */
 	function compare($otherInstance) {
 		$checkkeys = Array('server', 'scannername', 'protocol', 'username', 'password', 'ssltype', 'sslmethod', 'searchfor', 'markas');
@@ -324,6 +336,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Create/Update the scanner information in database
+	 * @return bool
 	 */
 	function update($otherInstance) {
 		$mailServerChanged = false;
@@ -371,6 +384,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * Delete the scanner information from database
+	 * @return void
 	 */
 	function delete() {
 		global $adb;
@@ -399,6 +413,7 @@ class Vtiger_MailScannerInfo {
 
 	/**
 	 * List all the mail-scanners configured.
+	 * @return list<Vtiger_MailScannerInfo>
 	 */
 	static function listAll() {
 		$scanners = array();

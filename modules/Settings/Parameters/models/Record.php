@@ -83,6 +83,9 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
         return $fieldValue;
     }
 
+    /**
+     * @return Settings_Parameters_Record_Model
+     */
     public static function getInstanceById($id) {
         global $adb;
         
@@ -119,6 +122,9 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
         return $record;
     }
 
+    /**
+     * @return Settings_Parameters_Record_Model
+     */
     public static function getInstanceByKey($key) {
         global $adb;
         
@@ -153,11 +159,17 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
         return $record;
     }
 
+    /**
+     * @return void
+     */
     public function delete() {
         global $adb;
         $adb->pquery("DELETE FROM vtiger_parameters WHERE `id` = ?", array($this->id));
     }
 
+    /**
+     * @return int
+     */
     public function save() {
         global $adb;
         if(empty($this->id)) {
@@ -179,6 +191,9 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
         return $this->getId();
     }
 
+    /**
+     * @return bool
+     */
     private function exsitsKey() {
         global $adb;
         $result = $adb->pquery("SELECT `id` FROM vtiger_parameters WHERE `key` = ?", array($this->get('key')));
@@ -205,6 +220,9 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
         return $this->exsitsKey();
     }
 
+    /**
+     * @return list<Vtiger_Link_Model>
+     */
     public function getRecordLinks() {
         $editLink = array(
             'linkurl' => "javascript:Settings_Parameters_Js.triggerEdit(event, '".$this->getId()."')",

@@ -26,6 +26,9 @@ class VtigerCRMObject{
 		$this->instance = null;
 		$this->getInstance();
 	}
+	/**
+	 * @return void
+	 */
 	function VtigerCRMObject($moduleCredential, $isId=false){
 		// PHP4-style constructor.
 		// This will NOT be invoked, unless a sub-class that extends `foo` calls it.
@@ -55,6 +58,9 @@ class VtigerCRMObject{
 		return $this->instance->id;
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function setObjectId($id){
 		if($this->instance==null){
 			$this->getInstance();
@@ -62,6 +68,9 @@ class VtigerCRMObject{
 		$this->instance->id = $id;
 	}
 	
+	/**
+	 * @return string
+	 */
 	private function titleCase($str){
 		$first = substr($str, 0, 1);
 		return strtoupper($first).substr($str,1);
@@ -105,6 +114,9 @@ class VtigerCRMObject{
 		return $this->moduleName;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function read($id){
 		global $adb;
 		
@@ -116,6 +128,9 @@ class VtigerCRMObject{
 		return !$error;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function create($element){
 		global $adb;
 		
@@ -181,6 +196,9 @@ class VtigerCRMObject{
 		return !$error;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function delete($id){
 		global $adb;
 		$error = false;
@@ -195,6 +213,9 @@ class VtigerCRMObject{
 		return $this->instance->column_fields;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function exists($id){
 		global $adb;
 		

@@ -23,14 +23,23 @@ class Project_ExportChart_View extends Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return false;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_request $request) {
 		$this->GetPrintReport($request);
 	}
@@ -38,6 +47,7 @@ class Project_ExportChart_View extends Vtiger_Index_View {
 	/**
 	 * Function displays the report in printable format
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function GetPrintReport(Vtiger_Request $request) {
 		$parentId = $request->get('record');

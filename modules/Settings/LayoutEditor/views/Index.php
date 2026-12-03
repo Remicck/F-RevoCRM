@@ -19,6 +19,9 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 		$this->exposeMethod('showDuplicationHandling');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		switch($mode) {
@@ -54,6 +57,9 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function showFieldLayout(Vtiger_Request $request) {
 		$sourceModule = $request->get('sourceModule');
 		$supportedModulesList = Settings_LayoutEditor_Module_Model::getSupportedModules();
@@ -119,6 +125,9 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function showRelatedListLayout(Vtiger_Request $request) {
 		$sourceModule = $request->get('sourceModule');
 		$supportedModulesList = Settings_LayoutEditor_Module_Model::getSupportedModules();
@@ -171,6 +180,9 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function showFieldEdit(Vtiger_Request $request) {
 		$sourceModule = $request->get('sourceModule');
 		$fieldId = $request->get('fieldid');
@@ -206,6 +218,9 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 		$viewer->view('FieldCreate.tpl', $qualifiedModule);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function showDuplicationHandling(Vtiger_Request $request) {
 		$qualifiedModule = $request->getModule(false);
 		$sourceModuleName = $request->get('sourceModule');
@@ -264,6 +279,7 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 	 * Setting module related Information to $viewer (for Vtiger7)
 	 * @param mixed $request
 	 * @param mixed $moduleModel
+	 * @return void
 	 */
 	public function setModuleInfo($request, $moduleModel, $cleanFieldModel = false) {
 		$fieldsInfo = array();

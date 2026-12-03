@@ -23,6 +23,9 @@ class PDFTemplates_Save_Action extends Vtiger_Save_Action {
         return true;
     }
     
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$site_URL = vglobal('site_URL');
 		$moduleName = $request->getModule();

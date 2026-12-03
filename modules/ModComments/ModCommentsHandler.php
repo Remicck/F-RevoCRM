@@ -14,6 +14,9 @@ require_once 'modules/HelpDesk/HelpDesk.php';
 
 class ModCommentsHandler extends VTEventHandler {
 
+	/**
+	 * @return void
+	 */
 	function handleEvent($eventName, $data) {
 
 		if($eventName == 'vtiger.entity.beforesave') {
@@ -68,6 +71,9 @@ class ModCommentsHandler extends VTEventHandler {
 }
 
 
+/**
+ * @return void
+ */
 function CustomerCommentFromPortal($entityData) {
 	$adb = PearDatabase::getInstance();
 
@@ -108,6 +114,9 @@ function CustomerCommentFromPortal($entityData) {
 	}
 }
 
+/**
+ * @return void
+ */
 function TicketOwnerComments($entityData) {
 	global $HELPDESK_SUPPORT_NAME, $HELPDESK_SUPPORT_EMAIL_ID;
 	$adb = PearDatabase::getInstance();

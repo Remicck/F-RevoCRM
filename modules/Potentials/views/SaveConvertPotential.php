@@ -20,6 +20,9 @@ class Potentials_SaveConvertPotential_View extends Vtiger_View_Controller {
 		return $permissions;
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$modules = $request->get('modules');
@@ -86,6 +89,9 @@ class Potentials_SaveConvertPotential_View extends Vtiger_View_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function showError($request, $exception=false) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -107,6 +113,9 @@ class Potentials_SaveConvertPotential_View extends Vtiger_View_Controller {
 		$viewer->view('ConvertPotentialError.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateWriteAccess();
 	}

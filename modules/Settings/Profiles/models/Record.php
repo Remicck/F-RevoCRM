@@ -107,6 +107,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return $this->global_permissions;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasGlobalReadPermission() {
 		$globalPermissions = $this->getGlobalPermissions();
 		$viewAllPermission = $globalPermissions[Settings_Profiles_Module_Model::GLOBAL_ACTION_VIEW];
@@ -116,6 +119,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasGlobalWritePermission() {
 		$globalPermissions = $this->getGlobalPermissions();
 		$editAllPermission = $globalPermissions[Settings_Profiles_Module_Model::GLOBAL_ACTION_EDIT];
@@ -127,6 +133,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasModulePermission($module) {
 		$moduleModule = $this->getProfileTabModel($module);
 		$modulePermissions = $moduleModule->get('permissions');
@@ -137,6 +146,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasModuleActionPermission($module, $action) {
 		$actionId = false;
 		if(is_object($action) && is_a($action, 'Vtiger_Action_Model')) {
@@ -163,6 +175,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasModuleFieldPermission($module, $field) {
 		$fieldModel = $this->getProfileTabFieldModel($module, $field);
 		$fieldPermissions = $fieldModel->get('permissions');
@@ -173,6 +188,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasModuleFieldWritePermission($module, $field) {
 		$fieldModel = $this->getProfileTabFieldModel($module, $field);
 		$fieldPermissions = $fieldModel->get('permissions');
@@ -186,6 +204,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return false;
 	}
 
+	/**
+	 * @return int
+	 */
 	public function getModuleFieldPermissionValue($module, $field) {
 		if(!$this->hasModuleFieldPermission($module, $field)) {
 			return self::PROFILE_FIELD_INACTIVE;
@@ -197,6 +218,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isModuleFieldLocked($module, $field) {
 		$fieldModel = $this->getProfileTabFieldModel($module, $field);
         if(!$fieldModel->isEditable() || $fieldModel->isMandatory()
@@ -376,6 +400,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return $this->module_permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function delete($transferToRecord) {
 		$db = PearDatabase::getInstance();
 		$profileId = $this->getId();
@@ -490,6 +517,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
         return $profileId;
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function saveModulePermissions($moduleModel, $permissions) {
 		$db = PearDatabase::getInstance();
 		$profileId = $this->getId();
@@ -644,6 +674,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		}
 	}
 
+	/**
+	 * @return int
+	 */
 	protected function tranformInputPermissionValue($value) {
 		if($value == 'on' || $value == '1') {
 			return Settings_Profiles_Module_Model::IS_PERMITTED_VALUE;
@@ -687,6 +720,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return $links;
 	}
 
+	/**
+	 * @return Vtiger_Base_Model
+	 */
 	public static function getInstanceFromQResult($result, $rowNo=0) {
 		$db = PearDatabase::getInstance();
 		$row = $db->query_result_rowdata($result, $rowNo);
@@ -797,6 +833,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function recalculate the sharing rules
+	 * @return void
 	 */
 	public function recalculate() {
 		set_time_limit(vglobal('php_max_execution_time'));
@@ -841,6 +878,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	 * Function to save user fields in vtiger_profile2field table
 	 * We need user field values to generating the Email Templates variable valuues.
 	 * @param mixed $profileId
+	 * @return void
 	 */
 	public function saveUserAccessbleFieldsIntoProfile2Field(){
 		$profileId = $this->getId();

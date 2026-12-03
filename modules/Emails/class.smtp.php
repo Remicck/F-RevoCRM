@@ -762,6 +762,7 @@ class SMTP
      * In case of HELO, the only parameter that can be discovered is a server name.
      * @access protected
      * @param string $type - 'HELO' or 'EHLO'
+     * @return void
      */
     protected function parseHelloFields($type)
     {
@@ -1129,6 +1130,7 @@ class SMTP
     /**
      * Enable or disable VERP address generation.
      * @param boolean $enabled
+     * @return void
      */
     public function setVerp($enabled = false)
     {
@@ -1150,6 +1152,7 @@ class SMTP
      * @param string $detail Further detail on the error
      * @param string $smtp_code An associated SMTP error code
      * @param string $smtp_code_ex Extended SMTP code
+     * @return void
      */
     protected function setError($message, $detail = '', $smtp_code = '', $smtp_code_ex = '')
     {
@@ -1164,6 +1167,7 @@ class SMTP
     /**
      * Set debug output method.
      * @param string|callable $method The name of the mechanism to use for debugging output, or a callable to handle it.
+     * @return void
      */
     public function setDebugOutput($method = 'echo')
     {
@@ -1182,6 +1186,7 @@ class SMTP
     /**
      * Set debug output level.
      * @param integer $level
+     * @return void
      */
     public function setDebugLevel($level = 0)
     {
@@ -1200,6 +1205,7 @@ class SMTP
     /**
      * Set SMTP timeout.
      * @param integer $timeout
+     * @return void
      */
     public function setTimeout($timeout = 0)
     {
@@ -1221,6 +1227,7 @@ class SMTP
      * @param string $errmsg The error message returned by PHP.
      * @param string $errfile The file the error occurred in
      * @param integer $errline The line number the error occurred on
+     * @return void
      */
     protected function errorHandler($errno, $errmsg, $errfile = '', $errline = 0)
     {

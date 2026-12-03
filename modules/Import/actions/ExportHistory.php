@@ -10,6 +10,9 @@
 
 class Import_ExportHistory_Action extends Vtiger_Action_Controller {
 
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $db = PearDatabase::getInstance();        
         $obj = new Vtiger_ExportData_Action();

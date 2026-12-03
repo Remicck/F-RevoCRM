@@ -20,6 +20,9 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 		return array();
 	}
     
+    /**
+     * @return bool|null
+     */
     public function preProcess (Vtiger_Request $request, $display = true) {
 		if ($this->getOperationArg($request) === 'attachment_dld') {
 			return true;
@@ -28,6 +31,9 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	public function postProcess(Vtiger_Request $request) {
 		if ($this->getOperationArg($request) === 'attachment_dld') {
 			return true;
@@ -118,6 +124,7 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 
 	/**
 	 * Function that closes connection to IMAP server
+	 * @return void
 	 */
 	public function closeConnector() {
 		if ($this->mConnector) {

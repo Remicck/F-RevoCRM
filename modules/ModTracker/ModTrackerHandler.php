@@ -12,6 +12,9 @@ require_once 'data/VTEntityDelta.php';
 
 class ModTrackerHandler extends VTEventHandler {
 
+	/**
+	 * @return void
+	 */
 	function handleEvent($eventName, $data) {
 		global $adb;
 		$current_user_id=$_SESSION["authenticated_user_id"];

@@ -37,11 +37,15 @@ class PBXManager_PBXManager_Connector {
     /**
      * Function to get provider name
      * returns <string>
+     * @return string
      */
     public function getGatewayName() {
         return 'PBXManager';
     }
 
+    /**
+     * @return void
+     */
     public function getPicklistValues($field) {
     }
 
@@ -61,6 +65,9 @@ class PBXManager_PBXManager_Connector {
         return $this->vtigersecretkey;
     }
 
+    /**
+     * @return string
+     */
     public function getXmlResponse() {
         header("Content-type: text/xml; charset=utf-8");
         $response = '<?xml version="1.0" encoding="utf-8"?>';
@@ -73,6 +80,7 @@ class PBXManager_PBXManager_Connector {
     /**
      * Function to set server parameters
      * @param array $serverModel authdetails
+     * @return void
      */
     public function setServerParameters($serverModel) {
         $this->webappurl = $serverModel->get('webappurl');
@@ -104,6 +112,7 @@ class PBXManager_PBXManager_Connector {
     /**
      * Function to handle the dial call event
      * @param Vtiger_Request $details 
+     * @return void
      */
     public function handleDialCall($details) {
         $callid = $details->get('callUUID');
@@ -134,6 +143,7 @@ class PBXManager_PBXManager_Connector {
     /**
      * Function to handle the EndCall event
      * @param Vtiger_Request $details 
+     * @return void
      */
     public function handleEndCall($details) {
         $callid = $details->get('callUUID');
@@ -150,6 +160,7 @@ class PBXManager_PBXManager_Connector {
     /**
      * Function to handle the hangup call event
      * @param Vtiger_Request $details 
+     * @return void
      */
     public function handleHangupCall($details) {
         $callid = $details->get('callUUID');
@@ -186,6 +197,7 @@ class PBXManager_PBXManager_Connector {
     /**
      * Function to handle record event
      * @param Vtiger_Request $details 
+     * @return void
      */
     public function handleRecording($details) {
         $callid = $details->get('callUUID');
@@ -197,6 +209,7 @@ class PBXManager_PBXManager_Connector {
     /**
      * Function to handle AGI event
      * @param Vtiger_Request $details 
+     * @return void
      */
     public function handleStartupCall($details, $userInfo, $customerInfo) {
         global $current_user;
@@ -231,6 +244,7 @@ class PBXManager_PBXManager_Connector {
     /**
      * Function to respond for incoming calls
      * @param Vtiger_Request $details 
+     * @return void
      */
     public function respondToIncomingCall($details) {
         global $current_user;
@@ -277,6 +291,7 @@ class PBXManager_PBXManager_Connector {
     /**
      * Function to respond for outgoing calls
      * @param Vtiger_Request $details 
+     * @return void
      */
     public function respondToOutgoingCall($to) {
         header("Content-type: text/xml; charset=utf-8");
@@ -305,6 +320,7 @@ class PBXManager_PBXManager_Connector {
      * Function to make outbound call 
      * @param string $number (Customer)
      * @param string $recordid
+     * @return bool
      */
     function call($number, $record) {
         $user = Users_Record_Model::getCurrentUserModel();

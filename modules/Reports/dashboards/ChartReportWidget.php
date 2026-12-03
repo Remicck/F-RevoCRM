@@ -10,6 +10,9 @@
 
 class Reports_ChartReportWidget_Dashboard extends Vtiger_IndexAjax_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
         $viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();

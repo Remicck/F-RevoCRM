@@ -10,6 +10,9 @@
 
 class HelpDesk_OpenTickets_Dashboard extends Vtiger_IndexAjax_View {
     
+    /**
+     * @return string
+     */
     function getSearchParams($value) {
         $listSearchParams = array();
         $conditions = array(array('ticketstatus','e','Open'),array('assigned_user_id','e',decode_html(urlencode(escapeSlashes($value)))));
@@ -17,6 +20,9 @@ class HelpDesk_OpenTickets_Dashboard extends Vtiger_IndexAjax_View {
         return '&search_params='. json_encode($listSearchParams);
     }
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$viewer = $this->getViewer($request);

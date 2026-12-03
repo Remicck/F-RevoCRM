@@ -35,6 +35,9 @@ class Calendar
             $this->constructLayout();
         }
 	//var $groupTable = Array('vtiger_activitygrouprelation','activityid');
+	/**
+	 * @return void
+	 */
 	function Calendar($view='',$data=Array())
 	{
             self::__construct($view,$data);
@@ -43,6 +46,7 @@ class Calendar
 	 * Function to get calendarview Label
 	 * @param string  $view   - calendarview
 	 * return string  - calendarview Label 
+	* @return string|null
 	*/
 	function getCalendarView($view)
 	{
@@ -61,6 +65,7 @@ class Calendar
 
 	/**
 	 * Function to set values for calendar object depends on calendar view
+	* @return void
 	*/
 	function constructLayout()
 	{
@@ -168,6 +173,7 @@ class Calendar
 	 * Function to get activities
 	 * @param  array $current_user  - user data
 	 * @param  string $free_busy    - 
+	 * @return void
 	 */
 	function add_Activities($current_user,$free_busy='')
 	{
@@ -274,6 +280,9 @@ class Layout
                 $this->end_time = $this->start_time->getHourendtime();
             }
         }
+	/**
+	 * @return void
+	 */
 	function Layout($view,$time)
         {
             self::__construct($view,$time);    

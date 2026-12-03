@@ -22,15 +22,24 @@ class SMSNotifier_SMS99_Provider implements SMSNotifier_ISMSProvider_Model {
 		
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getName() {
 		return 'SMS99';
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setAuthParameters($username, $password) {
 		$this->_username = $username;
 		$this->_password = $password;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setParameter($key, $value) {
 		$this->_parameters[$key] = $value;
 	}
@@ -46,6 +55,9 @@ class SMSNotifier_SMS99_Provider implements SMSNotifier_ISMSProvider_Model {
 		return self::$REQUIRED_PARAMETERS;
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	public function getServiceURL($type = false) {
 		if ($type) {
 			switch (strtoupper($type)) {
@@ -98,6 +110,9 @@ class SMSNotifier_SMS99_Provider implements SMSNotifier_ISMSProvider_Model {
 		return $results;
 	}
 
+	/**
+	 * @return array<string, int|string>
+	 */
 	public function query($messageid) {
 		$params = array('username' => $this->_username, 'password' => $this->_password, 'msgid' => $messageid);
 		$serviceURL = $this->getServiceURL(self::SERVICE_QUERY);

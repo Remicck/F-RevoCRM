@@ -20,6 +20,9 @@ class Calendar_QuickCreateAjax_View extends Vtiger_QuickCreateAjax_View {
 		return $permissions;
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function  process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 

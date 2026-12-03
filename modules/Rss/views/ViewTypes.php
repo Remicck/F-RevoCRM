@@ -19,6 +19,7 @@ class Rss_ViewTypes_View extends Vtiger_IndexAjax_View {
 	/**
      * Function to display rss sidebar widget
      * @param Vtiger_Request $request 
+     * @return void
      */
     public function getRssWidget(Vtiger_Request $request) {
         $module = $request->get('module');
@@ -33,6 +34,7 @@ class Rss_ViewTypes_View extends Vtiger_IndexAjax_View {
     /**
      * Function to get the rss add form 
      * @param Vtiger_Request $request
+     * @return void
      */
     public function getRssAddForm(Vtiger_Request $request) { 
         $module = $request->getModule();

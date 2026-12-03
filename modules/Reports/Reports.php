@@ -192,12 +192,18 @@ class Reports extends CRMEntity{
                 } 
             }
         }
+	/**
+	 * @return void
+	 */
 	function Reports($reportid="")
 	{
             self::__construct($reportid);
 	}
 
 	// Update the module list for listing columns for report creation.
+	/**
+	 * @return void
+	 */
 	function updateModuleList($module) {
 		global $adb;
 		if (!isset($module)) return;
@@ -220,6 +226,9 @@ class Reports extends CRMEntity{
 	}
 
 	// Initializes the module list for listing columns for report creation.
+	/**
+	 * @return void
+	 */
 	function initListOfModules() {
 		global $adb, $current_user, $old_related_modules;
 
@@ -647,6 +656,7 @@ class Reports extends CRMEntity{
 	 *  Javascript
 	 *  It returns the array of ids
 	 *  Array('1RptFldr','2RptFldr',........,'9RptFldr','10RptFldr')
+	 * @return string
 	 */
 
 	function sgetJsRptFldr()
@@ -660,6 +670,7 @@ class Reports extends CRMEntity{
 	 *  This function sets the primary module columns for the given Report
 	 *  It accepts the Primary module as the argument and set the vtiger_fields of the module
 	 *  to the varialbe pri_module_columnslist and returns true if sucess
+	 * @return bool
 	 */
 
 	function getPriModuleColumnsList($module)
@@ -694,6 +705,7 @@ class Reports extends CRMEntity{
 	 *  This function sets the secondary module columns for the given module
 	 *  It accepts the module as the argument and set the vtiger_fields of the module
 	 *  to the varialbe sec_module_columnslist and returns true if sucess
+	 * @return bool
 	 */
 
 	function getSecModuleColumnsList($module)
@@ -919,6 +931,7 @@ class Reports extends CRMEntity{
 	 *  This function gets the standard filter vtiger_fields for the given vtiger_report
 	 *  and set the values to the corresponding variables
 	 *  It accepts the repordid as argument
+	 * @return void
 	 */
 
 	function getSelectedStandardCriteria($reportid) {
@@ -945,6 +958,7 @@ class Reports extends CRMEntity{
 	/** Function to get the combo values for the standard filter
 	 *  This function get the combo values for the standard filter for the given vtiger_report
 	 *  and return a HTML string
+	 * @return string
 	 */
 
 	function getSelectedStdFilterCriteria($selecteddatefilter = "")
@@ -1039,6 +1053,7 @@ class Reports extends CRMEntity{
 	/** Function to form a javascript to determine the start date and end date for a standard filter
 	 *  This function is to form a javascript to determine
 	 *  the start date and End date from the value selected in the combo lists
+	 * @return string
 	 */
 
 	function getCriteriaJS()
@@ -1323,6 +1338,9 @@ class Reports extends CRMEntity{
 
 		return $sjsStr;
 	}
+/**
+ * @return string
+ */
 function getEscapedColumns($selectedfields)
 	{
 		$fieldname = $selectedfields[3];
@@ -1419,6 +1437,7 @@ function getEscapedColumns($selectedfields)
 	 *  This function accepts the vtiger_reportid as the argument and get the selected columns
 	 *  for the given vtiger_reportid and it forms a combo lists and returns
 	 *  HTML of the combo values
+	 * @return string
 	 */
 
 	function getSelectedColumnsList($reportid)
@@ -1484,6 +1503,9 @@ function getEscapedColumns($selectedfields)
 		$log->info("ReportRun :: Successfully returned getQueryColumnsList".$reportid);
 		return $shtml;
 	}
+	/**
+	 * @return bool
+	 */
 	function getAdvancedFilterList($reportid)
 	{
 		global $adb;
@@ -1581,6 +1603,7 @@ function getEscapedColumns($selectedfields)
 	 *  This function gets the vtiger_report folders from database and form
 	 *  a combo values of the folders and return
 	 *  HTML of the combo values
+	 * @return string
 	 */
 
 	function sgetRptFldrSaveReport()
@@ -1668,6 +1691,7 @@ function getEscapedColumns($selectedfields)
 	 *  This function formulates the HTML format of the
 	 *  vtiger_fields along with four checkboxes
 	 *  It returns the HTML of the vtiger_fields along with the check boxes
+	 * @return list<array<int|string, list<string>|string>>
 	 */
 
 
@@ -1824,6 +1848,7 @@ function getEscapedColumns($selectedfields)
 	 *  This function accepts The option in the advenced filter as an argument
 	 *  This generate filter criteria for the advanced filter
 	 *  It returns a HTML string of combo values
+	 * @return string
 	 */
 	public static function getAdvCriteriaHTML($selected="") {
 		global $adv_filter_options;
@@ -1887,6 +1912,9 @@ function getReportRelatedModules($module,$focus)
 	return $optionhtml;
 }
 
+/**
+ * @return void
+ */
 function updateAdvancedCriteria($reportid, $advft_criteria, $advft_criteria_groups) {
 
 	global $adb, $log;

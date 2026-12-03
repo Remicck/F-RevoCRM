@@ -76,6 +76,9 @@ class RecurringType {
 		
 		$this->recurringdates = $this->_getRecurringDates();
 	}
+	/**
+	 * @return void
+	 */
 	function RecurringType($repeat_arr) {
 		// PHP4-style constructor.
 		// This will NOT be invoked, unless a sub-class that extends `foo` calls it.
@@ -83,6 +86,9 @@ class RecurringType {
 		self::__construct($repeat_arr);
 	}
 
+	/**
+	 * @return RecurringType
+	 */
 	public static function fromUserRequest($requestArray) {
 		// All the information from the user is received in User Time zone
 		// Convert Start date and Time to DB Time zone
@@ -169,6 +175,9 @@ class RecurringType {
 		return new RecurringType($requestArray);
 	}
 
+	/**
+	 * @return RecurringType
+	 */
 	public static function fromDBRequest($resultRow) {
 		// All the information from the database is received in DB Time zone
 		

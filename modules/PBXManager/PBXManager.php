@@ -78,6 +78,9 @@ class PBXManager extends CRMEntity {
         $this->db = PearDatabase::getInstance();
         $this->column_fields = getColumnFields('PBXManager');
     }
+    /**
+     * @return void
+     */
     function PBXManager(){
         self::__construct();
     }
@@ -86,6 +89,7 @@ class PBXManager extends CRMEntity {
      * Invoked when special actions are performed on the module.
      * @param String $modulename Module name
      * @param String $event_type Event Type (module.postinstall, module.disabled, module.enabled, module.preuninstall)
+     * @return void
      */
     function vtlib_handler($modulename, $event_type) {
          if ($event_type == 'module.postinstall') {
@@ -123,12 +127,14 @@ class PBXManager extends CRMEntity {
     
     
     /** Function to handle module specific operations when saving a entity
+	* @return void
 	*/
 	function save_module($module){
 	}
         
     /**
      * To add a phone extension field in user preferences page 
+     * @return void
      */
     function addUserExtensionField(){
         global $log;
@@ -149,6 +155,7 @@ class PBXManager extends CRMEntity {
     
     /**
      * To register phone lookup events 
+     * @return void
      */
     function registerLookupEvents(){
         global $log;
@@ -174,6 +181,7 @@ class PBXManager extends CRMEntity {
     
     /**
      * To add PBXManager module in module($this->dependentModules) related lists
+    * @return void
     */
     function setModuleRelatedDependencies(){
         global $log;
@@ -187,6 +195,7 @@ class PBXManager extends CRMEntity {
     
     /**
      * To remove PBXManager module from module($this->dependentModules) related lists
+    * @return void
     */
     function unsetModuleRelatedDependencies(){
         global $log;
@@ -200,6 +209,7 @@ class PBXManager extends CRMEntity {
      
     /**
      * To unregister phone lookup events 
+     * @return void
      */
     function unregisterLookupEvents(){
         global $log;
@@ -214,6 +224,7 @@ class PBXManager extends CRMEntity {
     
      /**
      * To add a link in vtiger_links which is to load our PBXManagerJS.js 
+     * @return void
      */
      function addLinksForPBXManager() {
          global $log;
@@ -227,6 +238,7 @@ class PBXManager extends CRMEntity {
     
      /**
      * To remove link for PBXManagerJS.js from vtiger_links
+     * @return void
      */
     function removeLinksForPBXManager() {
         global $log;
@@ -237,6 +249,7 @@ class PBXManager extends CRMEntity {
     
     /**
      * To add Integration->PBXManager block in Settings page
+    * @return void
     */
     function addSettingsLinks(){
         global $log;
@@ -265,6 +278,7 @@ class PBXManager extends CRMEntity {
     
     /**
      * To delete Integration->PBXManager block in Settings page
+    * @return void
     */
     function removeSettingsLinks(){
         global $log;
@@ -276,6 +290,7 @@ class PBXManager extends CRMEntity {
     
      /**
      * To enable(ReceiveIncomingCall & MakeOutgoingCall) tool in profile
+     * @return void
      */
      function addActionMapping() {
         global $log;
@@ -306,6 +321,7 @@ class PBXManager extends CRMEntity {
     
     /**
      * To remove(ReceiveIncomingCall & MakeOutgoingCall) tool from profile
+     * @return void
      */
     function removeActionMapping() {
         global $log;
@@ -324,6 +340,9 @@ class PBXManager extends CRMEntity {
         $log->fatal('MakeOutgoingCalls ActionName Removed');
     }
     
+    /**
+     * @return bool
+     */
     static function checkLinkPermission($linkData){
         $module = new Vtiger_Module();
         $moduleInstance = $module->getInstance('PBXManager');

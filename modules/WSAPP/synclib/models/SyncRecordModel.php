@@ -36,6 +36,9 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 		return $this->get('modifiedtime');
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setType($type){
 		$this->type = $type;
 		return $this;
@@ -45,6 +48,9 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 		return $this->type;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setMode($mode){
 		$this->mode = $mode;
 		return $this;
@@ -54,10 +60,16 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 		return $this->mode;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isDeleteMode(){
 		return ($this->mode == self::WSAPP_DELETE_MODE) ? true :false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isCreateMode(){
 		return ($this->mode == self::WSAPP_CREATE_MODE) ? true : false;
 	}
@@ -70,6 +82,9 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 		return $this->set('_syncidentificationkey',$key);
 	}
 
+	/**
+	 * @return WSAPP_SyncRecordModel
+	 */
 	public static function getInstanceFromValues($recordValues){
 		$model = new WSAPP_SyncRecordModel($recordValues);
 		return $model;

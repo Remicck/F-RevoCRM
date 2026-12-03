@@ -93,6 +93,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to save the details of Portal modules
+	 * @return void
 	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
@@ -198,6 +199,9 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 		return $relatedModules;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function getDashboardInfo() {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT * FROM vtiger_customerportal_settings', array());
@@ -228,11 +232,17 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 		return $fieldInfo;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function updateFields($tabId, $fieldJson) {
 		$db = PearDatabase::getInstance();
 		$db->pquery('INSERT INTO vtiger_customerportal_fields(tabid, fieldinfo) VALUES(?,?) ON DUPLICATE KEY UPDATE fieldinfo = ?', array($tabId, $fieldJson, $fieldJson));
 	}
 
+	/**
+	 * @return array<string, int>
+	 */
 	public function getRecordVisiblity($tabId) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT records_visible FROM vtiger_customerportal_fields WHERE tabid= ?', array($tabId));
@@ -272,6 +282,9 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 	//Function to check if the field is editable on Portal depending on its
 	//module field name and wether it is editable in CRM or No.,
 
+	/**
+	 * @return int
+	 */
 	public static function isFieldCustomerPortalEditable($crmStatus, $value, $module) {
 		$isFieldEditable = 0;
 		if ($crmStatus && $value->name !== 'assigned_user_id' && $value->name !== 'contact_id') {

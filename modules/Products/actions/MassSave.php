@@ -10,6 +10,9 @@
 
 class Products_MassSave_Action extends Vtiger_MassSave_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		//the new values are added to $_REQUEST for MassSave, are removing the Tax details depend on the 'action' value
 		$_REQUEST['action'] = 'MassEditSave';

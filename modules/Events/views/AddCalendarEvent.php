@@ -10,6 +10,9 @@
 
 class Events_AddCalendarEvent_View extends Vtiger_QuickCreateAjax_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 

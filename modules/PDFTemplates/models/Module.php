@@ -14,6 +14,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 	public static $BROWSER_MERGE_TAG = '$custom-viewinbrowser$';
 	/**
 	 * Function to get Alphabet Search Field 
+	 * @return string
 	 */
 	public function getAlphabetSearchField() {
 		return 'templatename';
@@ -65,6 +66,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to delete the pdf template
 	 * @param mixed $recordIds
+	 * @return void
 	 */
 	public function deleteRecord(Vtiger_Record_Model $recordModel) {
 		$recordId = $recordModel->getId();
@@ -75,6 +77,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to delete all the pdf templates
 	 * @param mixed $recordIds
+	 * @return void
 	 */
 	public function deleteAllRecords() {
 		$db = PearDatabase::getInstance();
@@ -348,11 +351,15 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Funxtion to identify if the module supports quick search or not
+	 * @return bool
 	 */
 	public function isQuickSearchEnabled() {
 		return false;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getPopupUrl() {
 		return 'module=PDFTemplates&view=Popup';
 	}
@@ -397,10 +404,16 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 		return $basicLinks;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isFilterColumnEnabled() {
 		return false;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	function getPDFFormats()
 	{
 		$pdfFormats = array('A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6','Letter', 'Legal', 'Tabloid', 'Ledger');

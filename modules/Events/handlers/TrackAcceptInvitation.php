@@ -10,6 +10,9 @@
 
 class Events_TrackAcceptInvitation_Handler {
 
+	/**
+	 * @return void
+	 */
 	function acceptInvitation($data) {
 		global $current_user;
 		$eventId = $data['eventId'];

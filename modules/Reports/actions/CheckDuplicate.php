@@ -16,6 +16,9 @@ class Reports_CheckDuplicate_Action extends Vtiger_Action_Controller {
 		return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$reportName = $request->get('reportname');

@@ -35,18 +35,30 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
         return $this->get('percentage');
     }
 	
+    /**
+     * @return bool
+     */
     public function isDeleted() {
         return $this->get('deleted') == 0 ? false : true;
     }
     
+    /**
+     * @return Vtiger_Base_Model
+     */
     public function markDeleted() {
         return $this->set('deleted','1');
     }
     
+    /**
+     * @return Vtiger_Base_Model
+     */
     public function unMarkDeleted() {
         return $this->set('deleted','0');
     }
     
+    /**
+     * @return $this
+     */
     public function setType($type) {
         $this->type = $type;
         return $this;
@@ -56,22 +68,37 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
         return $this->type;
     }
     
+    /**
+     * @return bool
+     */
     public function isProductTax() {
         return ($this->getType() == self::PRODUCT_AND_SERVICE_TAX) ? true : false;
     }
     
+    /**
+     * @return bool
+     */
     public function isShippingTax() {
         return ($this->getType() == self::SHIPPING_AND_HANDLING_TAX) ? true : false;
     }
     
+	/**
+	 * @return string
+	 */
 	public function getCreateTaxUrl() {
 		return '?module=Vtiger&parent=Settings&view=TaxAjax';
 	}
 	
+	/**
+	 * @return string
+	 */
 	public function getEditTaxUrl() {
 		return '?module=Vtiger&parent=Settings&view=TaxAjax&type='.$this->getType().'&taxid='.$this->getId();
 	}
 	
+    /**
+     * @return string
+     */
     private function getTableNameFromType(){
         $tablename = 'vtiger_inventorytaxinfo';
         
@@ -163,6 +190,9 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
         throw new Error('Error occurred while adding tax');
     }
     
+    /**
+     * @return list<Settings_Vtiger_TaxRecord_Model>
+     */
     public static function getProductTaxes() {
         vimport('~~/include/utils/InventoryUtils.php');
         $taxes = getAllTaxes();
@@ -175,6 +205,9 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
         return $recordList;
     }
     
+    /**
+     * @return list<Settings_Vtiger_TaxRecord_Model>
+     */
     public static function getShippingTaxes() {
         vimport('~~/include/utils/InventoryUtils.php');
         $taxes = getAllTaxes('all','sh');
@@ -187,6 +220,9 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
         return $recordList;
     }
     
+    /**
+     * @return Settings_Vtiger_TaxRecord_Model
+     */
     public static function getInstanceById($id, $type = self::PRODUCT_AND_SERVICE_TAX) {
         $db = PearDatabase::getInstance();
         $tablename = 'vtiger_inventorytaxinfo';
@@ -205,6 +241,9 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
         return $taxRecordModel;
     }
 	
+	/**
+	 * @return bool
+	 */
 	public static function checkDuplicate($label, $excludedIds = array(), $type = self::PRODUCT_AND_SERVICE_TAX) {
 		$db = PearDatabase::getInstance();
 		

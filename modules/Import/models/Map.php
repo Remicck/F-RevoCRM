@@ -19,6 +19,9 @@ class Import_Map_Model extends Vtiger_Base_Model {
 		$this->user = $user;
 	}
 
+	/**
+	 * @return Import_Map_Model
+	 */
 	public static function getInstanceFromDb($row, $user) {
 		$map = array();
 		foreach($row as $key=>$value) {
@@ -40,6 +43,9 @@ class Import_Map_Model extends Vtiger_Base_Model {
 		return new Import_Map_Model($map, $user);
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function markAsDeleted($mapId) {
 		$db = PearDatabase::getInstance();
 		$db->pquery('UPDATE vtiger_import_maps SET deleted=1 WHERE id=?', array($mapId));
@@ -59,6 +65,9 @@ class Import_Map_Model extends Vtiger_Base_Model {
 		return $map[$key];
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getStringifiedContent() {
 		if(empty($this->map['content'])) return;
 		$content = $this->map['content'];
@@ -72,6 +81,9 @@ class Import_Map_Model extends Vtiger_Base_Model {
 		return $stringifiedContent;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
 

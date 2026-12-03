@@ -85,6 +85,9 @@ class Users_ExportData_Action extends Vtiger_ExportData_Action {
 		return $queryGenerator->getQuery();
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
         $request->validateReadAccess();
     }

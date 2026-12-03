@@ -23,14 +23,23 @@ class PDFTemplates_MassDelete_Action extends Vtiger_Mass_Action {
         return true;
     }
     
+	/**
+	 * @return bool
+	 */
 	function preProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 

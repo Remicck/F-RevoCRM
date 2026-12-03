@@ -173,6 +173,9 @@ function __construct($user, $lex,$out){
 function __toString(){
 	return $this->value."";
 }
+/**
+ * @return void
+ */
 function buildSelectStmt($sqlDump){
 	$meta = $sqlDump['meta'];
 	$fieldcol = $meta->getFieldColumnMapping();
@@ -326,6 +329,9 @@ function buildSelectStmt($sqlDump){
 	}
 	$this->query = $this->query.';';
 }
+/**
+ * @return list<int|string>
+ */
 function getTables($sqlDump,$columns){
 	$meta = $sqlDump['meta'];
 	$coltable = $meta->getColumnTableMapping();
@@ -601,6 +607,7 @@ static public $yy_action = array(
      * - None.
      * @param resource $TraceFILE
      * @param string $zTracePrompt
+     * @return void
      */
     static function Trace($TraceFILE, $zTracePrompt)
     {
@@ -615,6 +622,7 @@ static public $yy_action = array(
 
     /**
      * Output debug information to output (php://output stream)
+     * @return void
      */
     static function PrintTrace()
     {
@@ -737,6 +745,7 @@ static public $yy_action = array(
      * symbol.  The symbol can be either a terminal or nonterminal.
      * @param int $yymajor the symbol code
      * @param mixed $yypminor the symbol's value
+     * @return void
      */
     static function yy_destructor($yymajor, $yypminor)
     {
@@ -1027,6 +1036,7 @@ static public $yy_action = array(
      * @param int $yyNewState The new state to shift in
      * @param int $yyMajor The major token to shift in
      * @param mixed $yypMinor the minor token to shift in
+     * @return void
      */
     function yy_shift($yyNewState, $yyMajor, $yypMinor)
     {
@@ -1160,6 +1170,9 @@ static public $yy_action = array(
     **  #line <lineno> <thisfile>
     */
 #line 5 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r1(){ 
 if($this->yystack[$this->yyidx + -7]->minor){
 $this->out['select'] = $this->yystack[$this->yyidx + -7]->minor;
@@ -1176,21 +1189,33 @@ $this->buildSelectStmt($this->out);
     }
 #line 1176 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 19 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r2(){ 
 $this->out['column_list'][] = $this->yystack[$this->yyidx + 0]->minor;
     }
 #line 1181 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 22 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r3(){
 $this->out['column_list'][] = $this->yystack[$this->yyidx + 0]->minor;
     }
 #line 1186 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 25 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r4(){
 $this->out['column_list'][] = 'count(*)';
     }
 #line 1191 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 30 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r7(){
 if(!in_array("*", $this->out["column_list"]) && !in_array("count(*)", array_map('strtolower', $this->out["column_list"]))){
 if(!in_array("id",$this->out["column_list"])){
@@ -1210,11 +1235,17 @@ $this->out['tableName'] = implode(',',$objectMeta->getEntityTableList());
     }
 #line 1210 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 50 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r11(){
 $this->out['where_condition']['operators'][] = $this->yystack[$this->yyidx + 0]->minor;
     }
 #line 1215 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 57 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r14(){
 $this->out['columnDone']=true;
 $this->out['where_condition']['column_names'][] = $this->yystack[$this->yyidx + -2]->minor;
@@ -1240,6 +1271,9 @@ $this->out['where_condition']['column_values'][sizeof($this->out['where_conditio
     }
 #line 1240 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 82 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r17(){
 $length = ($this->out['where_condition']['column_values'])? sizeof($this->out['where_condition']['column_values']):0;
 $pos = $length - 1;
@@ -1261,72 +1295,114 @@ $this->out['where_condition']['column_values'][] = $this->yystack[$this->yyidx +
     }
 #line 1261 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 103 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r20(){
 $this->out['where_condition']['column_operators'][] = '=';
     }
 #line 1266 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 106 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r21(){
 $this->out['where_condition']['column_operators'][] = '<';
     }
 #line 1271 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 109 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r22(){
 $this->out['where_condition']['column_operators'][] = '>';
     }
 #line 1276 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 112 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r23(){
 $this->out['where_condition']['column_operators'][] = '<=';
     }
 #line 1281 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 115 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r24(){
 $this->out['where_condition']['column_operators'][] = '>=';
     }
 #line 1286 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 118 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r25(){
 $this->out['where_condition']['column_operators'][] = '!=';
     }
 #line 1291 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 121 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r26(){
 $this->out['where_condition']['column_operators'][] = 'IN';
     }
 #line 1296 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 124 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r27(){
 $this->out['where_condition']['column_operators'][] = 'LIKE';
     }
 #line 1301 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 130 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r31(){
 $this->out['orderby'][] = $this->yystack[$this->yyidx + 0]->minor;
     }
 #line 1306 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 135 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r34(){
 $this->out['sortOrder'] = 'ASC';
     }
 #line 1311 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 138 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r35(){
 $this->out['sortOrder'] = 'DESC';
     }
 #line 1316 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 144 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r39(){
 $this->out['limit'][] = $this->yystack[$this->yyidx + 0]->minor;
     }
 #line 1321 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 147 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r40(){
 $this->out['limit'][] = $this->yystack[$this->yyidx + -2]->minor;
 $this->out['limit'][] = $this->yystack[$this->yyidx + 0]->minor;
     }
 #line 1327 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 #line 151 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.y"
+    /**
+     * @return void
+     */
     function yy_r41(){
 global $adb;
 if(!$this->out['meta']){
@@ -1413,6 +1489,7 @@ if($firstTable!=$table){
      * back on to the stack with the resulting state reduced to (as described in the .out
      * file)
      * @param int $yyruleno Number of the rule by which to reduce
+     * @return void
      */
     function yy_reduce($yyruleno)
     {
@@ -1468,6 +1545,7 @@ if($firstTable!=$table){
      * The following code executes when the parse fails
      * 
      * Code from %parse_fail is inserted here
+     * @return void
      */
     function yy_parse_failed()
     {
@@ -1493,6 +1571,7 @@ if($firstTable!=$table){
      * %syntax_error code is inserted here
      * @param int $yymajor The major type of the error token
      * @param mixed $TOKEN The minor type of the error token
+     * @return void
      */
     function yy_syntax_error($yymajor, $TOKEN)
     {
@@ -1514,6 +1593,7 @@ if($firstTable!=$table){
      * The following is executed when the parser accepts
      * 
      * %parse_accept code is inserted here
+     * @return void
      */
     function yy_accept()
     {
@@ -1540,6 +1620,7 @@ if($firstTable!=$table){
      * @param int $yymajor the token number
      * @param mixed $yytokenvalue the token value
      * @param mixed any extra arguments that should be passed to handlers
+     * @return void
      */
     function doParse($yymajor, $yytokenvalue)
     {

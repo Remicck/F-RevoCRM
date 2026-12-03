@@ -10,6 +10,9 @@
 
 class PBXManagerHandler extends VTEventHandler {
 
+    /**
+     * @return void
+     */
     function handleEvent($eventName, $entityData) {
         $moduleName = $entityData->getModuleName();
 
@@ -34,6 +37,9 @@ class PBXManagerHandler extends VTEventHandler {
         }
     }
 
+    /**
+     * @return void
+     */
     static function handlePhoneLookUpSaveEvent($entityData, $moduleName) {
         $recordid = $entityData->getId();
         $data = $entityData->getData();
@@ -54,12 +60,18 @@ class PBXManagerHandler extends VTEventHandler {
         }
     }
     
+    /**
+     * @return void
+     */
     static function handlePhoneLookupDeleteEvent($entityData){
         $recordid = $entityData->getId();
         $recordModel = new PBXManager_Record_Model;
         $recordModel->deletePhoneLookUpRecord($recordid);
     }
     
+    /**
+     * @return void
+     */
     protected function handlePhoneLookUpRestoreEvent($entityData, $moduleName) {
         $recordid = $entityData->getId();
 
@@ -86,6 +98,9 @@ class PBXManagerHandler extends VTEventHandler {
 
 class PBXManagerBatchHandler extends VTEventHandler {
     
+    /**
+     * @return void
+     */
     function handleEvent($eventName, $entityDatas) {
         foreach ($entityDatas as $entityData) {
             $moduleName = $entityData->getModuleName();

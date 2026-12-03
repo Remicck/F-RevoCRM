@@ -9,6 +9,9 @@
  * *********************************************************************************** */
 class Google_Module_Model extends Vtiger_Module_Model {
     
+    /**
+     * @return void
+     */
     public static function removeSync($module, $id) {
         $db = PearDatabase::getInstance();
         $query = "DELETE FROM vtiger_google_oauth WHERE service = ? AND userid = ?";
@@ -19,6 +22,7 @@ class Google_Module_Model extends Vtiger_Module_Model {
      * Function to delete google synchronization completely. Deletes all mapping information stored.
      * @param string $module - Module Name
      * @param int $user - User Id
+     * @return void
      */
     public function deleteSync($module, $user) {
         $module = str_replace("Google", '', $module);

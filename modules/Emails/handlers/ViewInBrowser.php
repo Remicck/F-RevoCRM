@@ -11,6 +11,9 @@ include_once 'modules/Users/Users.php';
 
 class Emails_ViewInBrowser_Handler {
 
+	/**
+	 * @return bool
+	 */
 	function isRequestAuthorized(Vtiger_Request $request) {
 		$urlParameters = array();
 		$urlParameters['rid'] = $request->get('rid');
@@ -31,6 +34,7 @@ class Emails_ViewInBrowser_Handler {
 	 * @global type $current_user
 	 * @global type $site_URL
 	 * @param mixed $data
+	 * @return void
 	 */
 	function viewInBrowser($data) {
 		$request = new Vtiger_Request(vtlib_purify($_REQUEST));

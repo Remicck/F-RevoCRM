@@ -10,6 +10,9 @@
 
 class Settings_Webforms_List_View extends Settings_Vtiger_List_View {
 	
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		$viewer = $this->getViewer($request);
 		$viewer->assign('DESCRIPTION', 'LBL_ALLOWS_YOU_TO_MANAGE_WEBFORMS');

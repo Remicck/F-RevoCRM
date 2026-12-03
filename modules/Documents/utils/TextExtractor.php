@@ -129,6 +129,7 @@ class Documents_TextExtractor {
 	 * 抽出したテキストをDBに保存
 	 * @param int $recordId
 	 * @param string|null $text
+	 * @return void
 	 */
 	public static function saveIndexedContent($recordId, $text) {
 		$db = PearDatabase::getInstance();
@@ -153,10 +154,16 @@ class Documents_TextExtractor {
 	}
 
 	// --- PDF ---
+	/**
+	 * @return bool
+	 */
 	private static function isPdf($mime, $ext) {
 		return $ext === 'pdf' || strpos($mime, 'pdf') !== false;
 	}
 
+	/**
+	 * @return string
+	 */
 	private static function extractFromPdf($filePath) {
 		if (!class_exists('Smalot\PdfParser\Parser')) {
 			require_once 'vendor/autoload.php';
@@ -260,12 +267,18 @@ class Documents_TextExtractor {
 	}
 
 	// --- DOCX ---
+	/**
+	 * @return bool
+	 */
 	private static function isDocx($mime, $ext) {
 		return $ext === 'docx'
 			|| strpos($mime, 'wordprocessingml') !== false
 			|| strpos($mime, 'msword') !== false;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	private static function extractFromDocx($filePath) {
 		$zip = new ZipArchive();
 		if ($zip->open($filePath) !== true) {
@@ -280,11 +293,17 @@ class Documents_TextExtractor {
 	}
 
 	// --- XLSX ---
+	/**
+	 * @return bool
+	 */
 	private static function isXlsx($mime, $ext) {
 		return $ext === 'xlsx'
 			|| strpos($mime, 'spreadsheetml') !== false;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	private static function extractFromXlsx($filePath) {
 		$zip = new ZipArchive();
 		if ($zip->open($filePath) !== true) {
@@ -319,11 +338,17 @@ class Documents_TextExtractor {
 	}
 
 	// --- PPTX ---
+	/**
+	 * @return bool
+	 */
 	private static function isPptx($mime, $ext) {
 		return $ext === 'pptx'
 			|| strpos($mime, 'presentationml') !== false;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	private static function extractFromPptx($filePath) {
 		$zip = new ZipArchive();
 		if ($zip->open($filePath) !== true) {
@@ -349,11 +374,17 @@ class Documents_TextExtractor {
 	}
 
 	// --- Plain Text ---
+	/**
+	 * @return bool
+	 */
 	private static function isPlainText($mime, $ext) {
 		return in_array($ext, array('txt', 'csv', 'log', 'md', 'json', 'xml', 'html', 'htm'))
 			|| strpos($mime, 'text/') === 0;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	private static function extractFromText($filePath) {
 		// file_get_contents の上限はバイト数。UTF-8 は1文字最大4バイトなので、
 		// 文字数の上限を満たすだけ読んでから文字数で切る
@@ -397,6 +428,7 @@ class Documents_TextExtractor {
 
 	/**
 	 * XMLタグを除去してテキストのみ抽出
+	 * @return string
 	 */
 	private static function stripXmlTags($xmlContent) {
 		// XMLをパースしてテキストノードを抽出
@@ -491,6 +523,7 @@ class Documents_TextExtractor {
 
 	/**
 	 * テキストを正規化（余分な空白・改行を整理）
+	 * @return string
 	 */
 	private static function normalizeText($text) {
 		// 連続する空白・改行を1つのスペースに

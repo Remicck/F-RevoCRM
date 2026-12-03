@@ -42,6 +42,7 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 	/**
 	 * Function exports the data based on the mode
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function ExportData(Vtiger_Request $request) {
 		$this->moduleCall = true;
@@ -68,6 +69,7 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 	 * @param Vtiger_Request $request
 	 * @param array $result
 	 * @param Vtiger_Module_Model $moduleModel
+	 * @return void
 	 */
 	public function outputIcal($request, $result, $moduleModel) {
 		$fileName = $request->getModule();
@@ -155,6 +157,9 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 		echo $myiCal->serialize();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getExportQuery(Vtiger_Request $request) {
 		$query = parent::getExportQuery($request);
 

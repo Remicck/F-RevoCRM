@@ -35,6 +35,7 @@ class VTWorkflowEventHandler extends VTEventHandler {
 	/**
 	 * Push tasks to the task queue if the conditions are true
 	 * @param $entityData A VTEntityData object representing the entity.
+	 * @return void
 	 */
 	function handleEvent($eventName, $entityData, $entityCache = false, $relatedInfo = false) {
 		$util = new VTWorkflowUtils();

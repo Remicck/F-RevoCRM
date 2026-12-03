@@ -10,6 +10,9 @@
 
 class Settings_PickListDependency_List_View extends Settings_Vtiger_List_View {
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 		$moduleModelList = Settings_PickListDependency_Module_Model::getPicklistSupportedModules();
 		$forModule = $request->get('formodule');
@@ -19,6 +22,9 @@ class Settings_PickListDependency_List_View extends Settings_Vtiger_List_View {
 		parent::preProcess($request, $display);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 	   if($request->isAjax()) {
 			$moduleModelList = Settings_PickListDependency_Module_Model::getPicklistSupportedModules();
@@ -69,6 +75,9 @@ class Settings_PickListDependency_List_View extends Settings_Vtiger_List_View {
 
 	/*
 	 * Function to initialize the required data in smarty to display the List View Contents
+	 */
+	/**
+	 * @return void
 	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		parent::initializeListViewContents($request, $viewer);

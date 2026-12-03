@@ -23,6 +23,9 @@ Class EmailTemplates_Edit_View extends Vtiger_Index_View {
         return true;
     }
     
+    /**
+     * @return void
+     */
     public function preProcess(Vtiger_Request $request, $display = true) {
 		$record = $request->get('record');
 		if (!empty($record)) {
@@ -33,6 +36,9 @@ Class EmailTemplates_Edit_View extends Vtiger_Index_View {
 		parent::preProcess($request, $display);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setModuleInfo($request, $moduleModel) {
 		$fieldsInfo = array();
 		$basicLinks = array();
@@ -79,6 +85,9 @@ Class EmailTemplates_Edit_View extends Vtiger_Index_View {
 		return str_replace('{$site_URL}', $site_URL, $content);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function initializeContents(Vtiger_Request $request, Vtiger_Viewer $viewer){
 		$moduleName = $request->getModule();
 		$record = $request->get('record');
@@ -124,6 +133,7 @@ Class EmailTemplates_Edit_View extends Vtiger_Index_View {
 	/**
 	 * Funtioin to process the Edit view
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);

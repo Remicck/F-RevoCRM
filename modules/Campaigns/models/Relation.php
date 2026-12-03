@@ -42,6 +42,7 @@ class Campaigns_Relation_Model extends Vtiger_Relation_Model {
 	 * Function to update the status of relation
 	 * @param int|float $sourceRecordId Campaign record id
 	 * @param array $statusDetails
+	 * @return void
 	 */
 	public function updateStatus($sourceRecordId, $statusDetails = array()) {
 		if ($sourceRecordId && $statusDetails) {

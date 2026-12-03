@@ -14,6 +14,9 @@ class Settings_PickListDependency_AddDependency_View extends Settings_Vtiger_Ind
 		$this->exposeMethod('GetPickListFields');
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode) && method_exists($this, $mode)) {
@@ -32,6 +35,7 @@ class Settings_PickListDependency_AddDependency_View extends Settings_Vtiger_Ind
 	/**
 	 * Function returns the picklist field for a module
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function GetPickListFields(Vtiger_Request $request) {
 		$module = $request->get('sourceModule');
@@ -43,6 +47,9 @@ class Settings_PickListDependency_AddDependency_View extends Settings_Vtiger_Ind
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	function CheckCyclicDependency() {
 
 	}

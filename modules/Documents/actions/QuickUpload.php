@@ -12,6 +12,9 @@ class Documents_QuickUpload_Action extends Vtiger_Action_Controller {
 		return parent::checkPermission($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
 		try {
@@ -129,6 +132,9 @@ class Documents_QuickUpload_Action extends Vtiger_Action_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateWriteAccess();
 	}

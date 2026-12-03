@@ -10,6 +10,9 @@
 
 class SMSNotifier_CheckStatus_View extends Vtiger_IndexAjax_View {
 
+    /**
+     * @return void
+     */
     function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();

@@ -16,6 +16,9 @@ class Settings_Vtiger_TaxIndex_View extends Settings_Vtiger_Index_View {
 		$this->exposeMethod('showTaxRegions');
 	}
 
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -35,6 +38,9 @@ class Settings_Vtiger_TaxIndex_View extends Settings_Vtiger_Index_View {
 		$viewer->view('TaxIndex.tpl', $qualifiedModuleName);
     }
 
+	/**
+	 * @return void
+	 */
 	public function showChargesAndItsTaxes(Vtiger_Request $request) {
 		$qualifiedModuleName = $request->getModule(false);
 		$taxRecordModel = new Inventory_TaxRecord_Model();
@@ -50,6 +56,9 @@ class Settings_Vtiger_TaxIndex_View extends Settings_Vtiger_Index_View {
 		$viewer->view('ChargesAndItsTaxes.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function showTaxRegions(Vtiger_Request $request) {
 		$qualifiedModuleName = $request->getModule(false);
 		$taxRegions = Inventory_TaxRegion_Model::getAllTaxRegions();

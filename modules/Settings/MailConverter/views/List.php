@@ -10,6 +10,9 @@
 
 class Settings_MailConverter_List_View extends Settings_Vtiger_Index_View {
 
+	/**
+	 * @return void
+	 */
 	public function preProcess (Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);
 		$qualifiedModuleName = $request->getModule(false);
@@ -25,6 +28,9 @@ class Settings_MailConverter_List_View extends Settings_Vtiger_Index_View {
 		return parent::preProcessTplName($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$scannerId = $request->get('record');

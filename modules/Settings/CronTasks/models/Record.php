@@ -78,6 +78,9 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 		return $this;
 	}
 
+    /**
+     * @return bool
+     */
     public function isDisabled() {
         if($this->get('status') == self::$STATUS_DISABLED){
             return true;
@@ -85,6 +88,9 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
         return false;
     }
     
+    /**
+     * @return bool
+     */
     public function isRunning() {
         if($this->get('status') == self::$STATUS_RUNNING){
             return true;
@@ -92,6 +98,9 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
         return false;
     }
     
+    /**
+     * @return bool
+     */
     public function isCompleted() {
         if($this->get('status') == self::$STATUS_COMPLETED){
             return true;
@@ -99,6 +108,9 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
         return false;
     }
     
+    /**
+     * @return bool
+     */
     public function isEnabled() {
         if($this->get('status') == self::$STATUS_ENABLED){
             return true;
@@ -108,6 +120,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
     
     /**
      * Detect if the task was started by never finished.
+     * @return bool
      */
     function hadTimedout() {
 		$laststart = intval($this->get('laststart'));
@@ -141,6 +154,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
     
     /**
      * Get Time taken to complete task
+     * @return int
      */
     function getTimeDiff() {
         $lastStart = intval($this->get('laststart'));
@@ -331,6 +345,9 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	
 	/*
 	 * Function to get Edit view url
+	 */
+	/**
+	 * @return string
 	 */
 	public function getEditViewUrl() {
 		return 'module=CronTasks&parent=Settings&view=EditAjax&record='.$this->getId();
@@ -524,6 +541,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to save the record
+	 * @return void
 	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
@@ -675,6 +693,9 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 		return false;
 	}
 	
+    /**
+     * @return bool|Settings_CronTasks_Record_Model
+     */
     public static function getInstanceByName($name) {
         $db = PearDatabase::getInstance();
 

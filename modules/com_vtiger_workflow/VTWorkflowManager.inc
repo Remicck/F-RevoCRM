@@ -26,6 +26,9 @@ class VTWorkflowManager{
 		$this->adb = $adb;
 	}
 
+	/**
+	 * @return void
+	 */
 	function save($workflow){
 		$adb=$this->adb;
 		if(isset($workflow->id)){
@@ -136,6 +139,9 @@ class VTWorkflowManager{
 		}
 	}
 
+	/**
+	 * @return array<int, Workflow>
+	 */
 	protected function getWorkflowsForResult($result){
 		$adb=$this->adb;
 
@@ -153,6 +159,9 @@ class VTWorkflowManager{
 		return $workflows;
 	}
 
+	/**
+	 * @return object
+	 */
 	protected function getWorkflowInstance($type='basic') {
 		$configReader = new ConfigReader('modules/com_vtiger_workflow/config.inc', 'workflowConfig');
 		$workflowTypeConfig = $configReader->getConfig($type);
@@ -186,6 +195,9 @@ class VTWorkflowManager{
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function delete($id){
 		$adb=$this->adb;
 		$adb->pquery("DELETE FROM com_vtiger_workflowtasks WHERE workflow_id IN
@@ -208,6 +220,7 @@ class VTWorkflowManager{
 	 * Export a workflow as a json encoded string
 	 *
 	 * @param $workflow The workflow instance to export.
+	 * @return string
 	 */
 	public function serializeWorkflow($workflow){
 		$exp = array();
@@ -259,6 +272,7 @@ class VTWorkflowManager{
 	}
 	/**
 	 * Update the Next trigger timestamp for a workflow
+	 * @return void
 	 */
 	public function updateNexTriggerTime($workflow) {
 		$nextTriggerTime = $workflow->getNextTriggerTime();
@@ -341,6 +355,9 @@ class Workflow{
 		$this->conditionStrategy = new VTJsonCondition();
 	}
 
+	/**
+	 * @return void
+	 */
 	function setup($row) {
 		$this->id = $row['workflow_id'];
 		$this->moduleName = $row['module_name'];
@@ -370,6 +387,9 @@ class Workflow{
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isCompletedForRecord($recordId) {
 		global $adb;
 
@@ -389,6 +409,9 @@ class Workflow{
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function markAsCompletedForRecord($recordId) {
 		global $adb;
 
@@ -396,6 +419,9 @@ class Workflow{
 			VALUES (?,?)", array($recordId, $this->id));
 	}
 
+	/**
+	 * @return void
+	 */
 	function performTasks($entityData,$relatedInfo = false) {
 		global $adb;
 		$scheduleDates = array();
@@ -440,6 +466,9 @@ class Workflow{
 		}
 	}
 
+	/**
+	 * @return string|null
+	 */
 	function executionConditionAsLabel($label=null){
 		if($label==null){
 			$arr = array('ON_FIRST_SAVE', 'ONCE', 'ON_EVERY_SAVE', 'ON_MODIFY', '', '', 'MANUAL');
@@ -449,6 +478,9 @@ class Workflow{
 			$this->executionCondition = $arr[$label];
 		}
 	}
+	/**
+	 * @return void
+	 */
 	function setNextTriggerTime($time) {
 		if($time) {
 			$db = PearDatabase::getInstance();

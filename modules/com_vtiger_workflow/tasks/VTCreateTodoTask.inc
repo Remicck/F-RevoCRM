@@ -24,8 +24,14 @@ require_once("modules/Users/Users.php");
 class VTCreateTodoTask extends VTTask{
 	public $executeImmediately = true;
 
+	/**
+	 * @return list<string>
+	 */
 	public function getFieldNames(){return array('todo', 'description', 'sendNotification', 'time', 'date', 'status', 'priority', 'days', 'direction', 'datefield', 'sendNotification', 'assigned_user_id');}
 
+	/**
+	 * @return Users
+	 */
 	function getAdmin(){
 		$user = Users::getActiveAdminUser();
 		global $current_user;
@@ -34,6 +40,9 @@ class VTCreateTodoTask extends VTTask{
 		return $user;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function doTask($entityData){
 		$moduleName = 'Calendar';
 		if(!vtlib_isModuleActive($moduleName)) {
@@ -200,6 +209,9 @@ class VTCreateTodoTask extends VTTask{
 		$current_user = $this->originalUser;
 	}
 
+	/**
+	 * @return string
+	 */
 	static function conv12to24hour($timeStr){
 		$arr = array();
 		preg_match('/(\d{1,2}):(\d{1,2})(am|pm)/', $timeStr, $arr);
@@ -211,6 +223,9 @@ class VTCreateTodoTask extends VTTask{
 		return str_pad($hours, 2, '0', STR_PAD_LEFT).':'.str_pad($arr[2], 2, '0', STR_PAD_LEFT);
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public function getTimeFieldList() {
 		return array('time');
 	}

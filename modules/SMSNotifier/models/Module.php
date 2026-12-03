@@ -81,6 +81,7 @@ class SMSNotifier_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* Function is used to give links in the All menu bar
+	* @return void
 	*/
 	public function getQuickMenuModels() {
 		return;
@@ -97,10 +98,16 @@ class SMSNotifier_Module_Model extends Vtiger_Module_Model {
 		return array();
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isStarredEnabled(){
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isTagsEnabled() {
 		return false;
 	}

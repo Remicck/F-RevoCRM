@@ -16,6 +16,7 @@
  * Param $ext_prod_arr - existing vtiger_products
  * Param $module - module name
  * return type void
+ * @return void
  */
 
 function updateStk($product_id,$qty,$mode,$ext_prod_arr,$module)
@@ -47,6 +48,7 @@ function updateStk($product_id,$qty,$mode,$ext_prod_arr,$module)
  * Param $qty - quantity
  * Param $module - module name
  * return type void
+ * @return bool|null
  */
 
 function sendPrdStckMail($product_id,$upd_qty,$prod_name,$qtyinstk,$qty,$module)
@@ -209,6 +211,7 @@ function getProductTaxPercentage($type,$productid,$default='')
  *	@param string 	$relatedname	- parent name of the entity ie, required field venor name for PO and account name for SO, Quotes and Invoice
  *	@param float 	$total		- grand total value of the product details included tax
  *	@param string 	$history_fldval	- history field value ie., quotestage for Quotes and status for PO, SO and Invoice
+ * @return void
  */
 function addInventoryHistory($module, $id, $relatedname, $total, $history_fldval)
 {
@@ -431,6 +434,9 @@ function deleteInventoryProductDetails($focus)
 	$log->debug("Exit from function deleteInventoryProductDetails(".$focus->id.")");
 }
 
+/**
+ * @return void
+ */
 function updateInventoryProductRel($entity) {
 	global $log, $adb,$updateInventoryProductRel_update_product_array,$updateInventoryProductRel_deduct_stock;
 	$entity_id = vtws_getIdComponents($entity->getId());
@@ -1248,6 +1254,9 @@ function getPriceBookCurrency($pricebook_id) {
 }
 
 // deduct products from stock - if status will be changed from cancel to other status.
+/**
+ * @return void
+ */
 function deductProductsFromStock($recordId) {
 	global $adb;
 	$adb->pquery("UPDATE vtiger_inventoryproductrel SET incrementondel=1 WHERE id=?",array($recordId));
@@ -1275,6 +1284,9 @@ function deductProductsFromStock($recordId) {
 }
 
 // Add Products to stock - status changed to cancel or delete the invoice
+/**
+ * @return void
+ */
 function addProductsToStock($recordId) {
 	global $adb;
 
@@ -1300,11 +1312,17 @@ function addProductsToStock($recordId) {
 	}
 }
 
+/**
+ * @return int
+ */
 function getImportBatchLimit() {
 	$importBatchLimit = 100;
 	return $importBatchLimit;
 }
 
+/**
+ * @return bool|null
+ */
 function createRecords($obj) {
 	global $adb;
 	$moduleName = $obj->module;
@@ -1424,6 +1442,9 @@ function createRecords($obj) {
 	unset($result);
 	return true;
 }
+/**
+ * @return bool
+ */
 function isRecordExistInDB($fieldData, $moduleMeta, $user, $cache) {
 	global $adb, $log;
 	$moduleFields = $moduleMeta->getModuleFields();
@@ -1555,6 +1576,9 @@ function getImportStatusCount($obj) {
 	return $statusCount;
 }
 
+/**
+ * @return void
+ */
 function undoLastImport($obj, $user) {
 	global $adb;
 	$moduleName = $obj->get('module');
@@ -1590,6 +1614,9 @@ function undoLastImport($obj, $user) {
 	$viewer->view('ImportUndoResult.tpl');
 }
 
+/**
+ * @return string
+ */
 function getInventoryFieldsForExport($tableName) {
 
 	$sql = ','.$tableName.'.adjustment AS "Adjustment", '.$tableName.'.total AS "Total", '.$tableName.'.subtotal AS "Sub Total", ';

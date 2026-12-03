@@ -14,6 +14,9 @@ include_once dirname(__FILE__) . '/models/Alert.php';
 
 class Mobile_WS_FetchRecordsWithGrouping extends Mobile_WS_FetchRecordWithGrouping {
 	
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		$response = new Mobile_API_Response();
 		$current_user = $this->getActiveUser();

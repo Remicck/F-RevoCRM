@@ -10,6 +10,9 @@
 
 class Settings_Profiles_Delete_Action extends Settings_Vtiger_Basic_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$qualifiedModuleName = $request->getModule(false);
@@ -30,6 +33,9 @@ class Settings_Profiles_Delete_Action extends Settings_Vtiger_Basic_Action {
 		$response->emit();
 	}
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

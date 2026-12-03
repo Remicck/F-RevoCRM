@@ -368,6 +368,7 @@ class FR_BusinessDay {
 
     /**
      * キャッシュを破棄する（マスタ・設定を更新した後に呼ぶ）
+     * @return void
      */
     public static function clearCache() {
         self::$cache = array();
@@ -391,6 +392,7 @@ class FR_BusinessDay {
      * 指定年のマスタをまとめて読み込む（日付ごとのクエリを避ける）
      *
      * @param int $year
+     * @return void
      */
     private static function loadYear($year) {
         if (isset(self::$loadedYears[$year])) {

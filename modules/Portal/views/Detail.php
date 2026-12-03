@@ -17,10 +17,16 @@ class Portal_Detail_View extends Vtiger_Index_View {
 		return $permissions;
 	}
 	
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		parent::preProcess($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$module = $request->getModule();

@@ -11,6 +11,9 @@
 
 class PBXManager_PBXManager_Controller {
 
+    /**
+     * @return PBXManager_PBXManager_Connector
+     */
     function getConnector() {
         return new PBXManager_PBXManager_Connector;
     }
@@ -19,6 +22,7 @@ class PBXManager_PBXManager_Controller {
      * Function to process the request
      * @params <array> call details
      * return Response object
+     * @return void
      */
     function process($request) {
         $mode = $request->get('callstatus');
@@ -50,6 +54,7 @@ class PBXManager_PBXManager_Controller {
      * Function to process Incoming call request
      * @params <array> incoming call details
      * return Response object
+     * @return void
      */
     function processStartupCall($request) {
         $connector = $this->getConnector();
@@ -96,6 +101,7 @@ class PBXManager_PBXManager_Controller {
      * Function to process Dial call request
      * @params <array> Dial call details
      * return Response object
+     * @return void
      */
     function processDialCall($request) {
         $connector = $this->getConnector();
@@ -106,6 +112,7 @@ class PBXManager_PBXManager_Controller {
      * Function to process EndCall event
      * @params <array> Dial call details
      * return Response object
+     * @return void
      */
     function processEndCall($request) {
         $connector = $this->getConnector();
@@ -116,6 +123,7 @@ class PBXManager_PBXManager_Controller {
      * Function to process Hangup call request
      * @params <array> Hangup call details
      * return Response object
+     * @return void
      */
     function processHangupCall($request) {
         $connector = $this->getConnector();
@@ -126,6 +134,7 @@ class PBXManager_PBXManager_Controller {
      * Function to process recording
      * @params <array> recording details
      * return Response object
+     * @return void
      */
     function processRecording($request) {
         $connector = $this->getConnector();

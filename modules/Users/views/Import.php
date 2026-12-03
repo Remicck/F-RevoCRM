@@ -23,6 +23,9 @@ class Users_Import_View extends Vtiger_Import_View {
         return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function initializeMappingParameters(Vtiger_Request $request) {
 		parent::initializeMappingParameters($request);
 		$moduleName = $request->getModule();
@@ -33,6 +36,9 @@ class Users_Import_View extends Vtiger_Import_View {
 		$viewer->assign('IMPORTABLE_FIELDS', $moduleModel->getImportableFieldModels($moduleName));
 	}
 
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         if($request->getMode() != 'undoImport') {
             parent::process($request);

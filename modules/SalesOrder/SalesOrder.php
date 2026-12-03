@@ -111,10 +111,16 @@ class SalesOrder extends CRMEntity {
             $this->db = PearDatabase::getInstance();
             $this->column_fields = getColumnFields('SalesOrder');
         }
+	/**
+	 * @return void
+	 */
 	function SalesOrder() {
             self::__construct();
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_module($module)
 	{
 		/* $_REQUEST['REQUEST_FROM_WS'] is set from webservices script.
@@ -193,6 +199,7 @@ class SalesOrder extends CRMEntity {
 	/** Function to get the activities history associated with the Sales Order
 	 *  This function accepts the id as arguments and execute the MySQL query using the id
 	 *  and sends the query and the id as arguments to renderRelatedHistory() method
+	 * @return string
 	 */
 	function get_history($id)
 	{
@@ -327,6 +334,9 @@ class SalesOrder extends CRMEntity {
 	 * @param - $secmodule secondary module name
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
+	/**
+	 * @return string
+	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
 		$matrix = $queryPlanner->newDependencyMatrix();
 		$matrix->setDependency('vtiger_crmentitySalesOrder', array('vtiger_usersSalesOrder', 'vtiger_groupsSalesOrder', 'vtiger_lastModifiedBySalesOrder'));
@@ -403,6 +413,9 @@ class SalesOrder extends CRMEntity {
 	 * @param - $secmodule secondary module name
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
+	/**
+	 * @return array<string, list<string>|string>
+	 */
 	function setRelationTables($secmodule){
 		$rel_tables = array (
 			"Calendar" =>array("vtiger_seactivityrel"=>array("crmid","activityid"),"vtiger_salesorder"=>"salesorderid"),
@@ -413,6 +426,9 @@ class SalesOrder extends CRMEntity {
 	}
 
 	// Function to unlink an entity with given Id from another entity
+	/**
+	 * @return void
+	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
 		global $log;
 		if(empty($return_module) || empty($return_id)) return;
@@ -446,6 +462,9 @@ class SalesOrder extends CRMEntity {
 		return parent::getJoinClause($tableName);
 	}
 
+	/**
+	 * @return void
+	 */
 	function insertIntoEntityTable($table_name, $module, $fileid = '')  {
 		//Ignore relation table insertions while saving of the record
 		if($table_name == 'vtiger_inventoryproductrel') {
@@ -475,6 +494,9 @@ class SalesOrder extends CRMEntity {
 		return $statusCount;
 	}
 
+	/**
+	 * @return void
+	 */
 	function undoLastImport($obj, $user) {
 		$undoLastImport = undoLastImport($obj, $user);
 	}
@@ -482,6 +504,7 @@ class SalesOrder extends CRMEntity {
 	/** Function to export the lead records in CSV Format
 	* @param mixed $where reference variable - where condition is passed when the query is executed
 	* Returns Export SalesOrder Query.
+	* @return string
 	*/
 	function create_export_query($where)
 	{

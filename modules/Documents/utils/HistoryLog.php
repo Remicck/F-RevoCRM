@@ -159,6 +159,7 @@ class Documents_HistoryLog {
      *
      * @param array $entries 参照で更新する（キーは vtiger_modtracker_basic.id）
      * @param array $ids
+     * @return void
      */
     private static function attachChanges(&$entries, $ids) {
         $db = PearDatabase::getInstance();

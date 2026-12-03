@@ -33,6 +33,7 @@ class Settings_CronTasks_Module_Model extends Settings_Vtiger_Module_Model {
 	/**
 	 * Function to update sequence of several records
 	 * @param array $sequencesList
+	 * @return void
 	 */
 	public function updateSequence($sequencesList) {
 		$db = PearDatabase::getInstance();
@@ -46,10 +47,16 @@ class Settings_CronTasks_Module_Model extends Settings_Vtiger_Module_Model {
 		$db->pquery($updateQuery, array());
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function hasCreatePermissions() {
 		return false;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function isPagingSupported() {
 		return false;
 	}

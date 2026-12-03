@@ -30,6 +30,9 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);
 		$viewer = $this->getViewer ($request);
@@ -49,10 +52,16 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	function preProcessTplName(Vtiger_Request $request) {
 		return 'ListViewPreProcess.tpl';
 	}
 
+	/**
+	 * @return void
+	 */
 	function process (Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();
@@ -66,6 +75,9 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 		$viewer->view('ListViewContents.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	function postProcess(Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();
@@ -76,6 +88,9 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 
 	/*
 	 * Function to initialize the required data in smarty to display the List View Contents
+	 */
+	/**
+	 * @return void
 	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		$moduleName = $request->getModule();
@@ -296,6 +311,7 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 	/**
 	 * Function returns the number of records for the current filter
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function getRecordsCount(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -320,6 +336,7 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 	 * Setting module related Information to $viewer (for Vtiger7)
 	 * @param mixed $request
 	 * @param mixed $moduleModel
+	 * @return void
 	 */
 	public function setModuleInfo($request, $moduleModel) {
 		$fieldsInfo = array();

@@ -14,6 +14,9 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 	const RECORD_STRUCTURE_MODE_FILTER = 'Filter';
 	const RECORD_STRUCTURE_MODE_EDITTASK = 'EditTask';
 
+	/**
+	 * @return void
+	 */
 	function setWorkFlowModel($workFlowModel) {
 		$this->workFlowModel = $workFlowModel;
 	}
@@ -170,6 +173,9 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 		return $fieldsBasedOnType;
 	}
 
+	/**
+	 * @return object
+	 */
 	public static function getInstanceForWorkFlowModule($workFlowModel, $mode) {
 		$className = Vtiger_Loader::getComponentClassName('Model', $mode.'RecordStructure', 'Settings:Workflows');
 		$instance = new $className();

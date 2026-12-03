@@ -21,6 +21,7 @@ require_once('include/utils/UserInfoUtil.php');
 	 * @param string     $duration_hours        -   duration in hours
 	 * @param string     $duration_minutes      -   duration in minutes
 	 * return string     $end_time              -   time string
+	 * @return string
 	 */
 	function get_duration($time_start,$duration_hours,$duration_minutes)
 	{
@@ -48,6 +49,7 @@ require_once('include/utils/UserInfoUtil.php');
 	 * Function to convert time to number 
 	 * @param string     $time_start            -   activity start time
 	 * return integer    $start_time            -   time
+	 * @return string
 	 */
 	function time_to_number($time_start)
 	{
@@ -76,6 +78,7 @@ require_once('include/utils/UserInfoUtil.php');
 	  * @param string     $activity_start_time     -   time string 
 	  * @param string     $activity_end_time       -   time string 
 	  * return string     $availability            -   html img tag in string
+	  * @return string
 	  */
 	function status_availability($owner,$userid,$activity_id,$avail_date,$activity_start_time,$activity_end_time)	
 	{

@@ -10,6 +10,9 @@
 
 class SMSProvider {
 
+	/**
+	 * @return bool|object
+	 */
 	static function getInstance($providername) {
 		if (!empty($providername)) {
 			$providername = trim($providername);
@@ -26,6 +29,9 @@ class SMSProvider {
 		return false;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	static function listAll() {
 		$providers = array();
 		if ($handle = opendir(dirname(__FILE__) . '/../providers')) {

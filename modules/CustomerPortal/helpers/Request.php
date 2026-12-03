@@ -29,6 +29,9 @@ class CustomerPortal_API_Request {
 		return $defvalue;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function has($key) {
 		return isset($this->valuemap[$key]);
 	}
@@ -40,10 +43,16 @@ class CustomerPortal_API_Request {
 		return $this->get($key, $defvalue);
 	}
 
+	/**
+	 * @return void
+	 */
 	function set($key, $newvalue) {
 		$this->valuemap[$key] = $newvalue;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setDefault($key, $defvalue) {
 		$this->defaultmap[$key] = $defvalue;
 	}

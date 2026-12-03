@@ -9,6 +9,9 @@
  *************************************************************************************/
 vimport('~~/modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php');
 class Google_VtigerSync_Handler extends WSAPP_VtigerSyncEventHandler {
+	/**
+	 * @return Google_SyncServer_Controller
+	 */
 	public function getSyncServerInstance(){
 		return new Google_SyncServer_Controller();
 	}

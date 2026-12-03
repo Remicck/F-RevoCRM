@@ -13,6 +13,9 @@ include_once 'include/Webservices/Query.php';
 
 class Mobile_WS_FetchReferenceRecords extends Mobile_WS_Controller {
     
+    /**
+     * @return Mobile_API_Response
+     */
     function process(Mobile_API_Request $request) {
         
         $response = new Mobile_API_Response();

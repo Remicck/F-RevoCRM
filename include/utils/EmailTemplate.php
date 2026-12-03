@@ -39,6 +39,9 @@ class EmailTemplate {
 		$this->setDescription($description);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setDescription($description) {
         // Because if we have two dollars like this "$$" it's not working because it'll be like escape char
         $description = preg_replace("/\\$\\$/","$ $",$description);
@@ -64,6 +67,9 @@ class EmailTemplate {
 		return $this->templateFields[strtolower($module)];
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process($params, $depth=0) {
 		if($depth > self::MAX_DEPTH) {
 			return ;
@@ -318,6 +324,9 @@ s								 */
 		$this->processed = true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isProcessingReferenceField($params) {
 		if (!empty($params['referencedMeta'])
 				&& (!empty($params['id']))
@@ -336,6 +345,9 @@ s								 */
 		return $this->processedDescription;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isModuleActive($module) {
 		include_once 'include/utils/VtlibUtils.php';
 		if (vtlib_isModuleActive($module) && ((isPermitted($module, 'EditView') == 'yes'))) {
@@ -344,6 +356,9 @@ s								 */
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isActive($field, $mod) {
 		global $adb;
 		$tabid = getTabid($mod);

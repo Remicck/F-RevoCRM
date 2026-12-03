@@ -19,6 +19,9 @@ class Mobile_WS_AlertModel_NewTicketOfMine extends Mobile_WS_AlertModel_PendingT
 		$this->description='Alert sent when a ticket is assigned to you';
 	}
 	
+	/**
+	 * @return string
+	 */
 	function query() {
 		$sql = parent::query();
 		$sql .= " ORDER BY crmid DESC";

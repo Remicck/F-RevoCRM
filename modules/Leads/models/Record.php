@@ -12,6 +12,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url for converting lead
+	 * @return string
 	 */
 	function getConvertLeadUrl() {
 		return 'index.php?module='.$this->getModuleName().'&view=ConvertLead&record='.$this->getId();

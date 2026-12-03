@@ -44,6 +44,7 @@ class Accounts_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function returns the url for create todo
 	 * @retun <String>
+	 * @return string
 	 */
 	function getCreateTaskUrl() {
 		$calendarModuleModel = Vtiger_Module_Model::getInstance('Calendar');

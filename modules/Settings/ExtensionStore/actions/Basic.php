@@ -24,6 +24,9 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 		$this->exposeMethod('forgotPassword');
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode)) {
@@ -39,6 +42,9 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 		return $this->modelInstance;
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function postReview(Vtiger_Request $request) {
 		$listing = $request->get('listing');
 		$comment = $request->get('comment');
@@ -66,11 +72,17 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 		return $dateString;
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function logoutMarketPlace(Vtiger_Request $request) {
 		$modelInstance = $this->getModelInstance();
 		$modelInstance->logoutMarketPlace($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function uninstallExtension(Vtiger_Request $request) {
 		$extensionName = $request->get('extensionName');
 		$extensionInstance = Settings_ExtensionStore_Extension_Model::getModuleFromExtnName($extensionName);
@@ -129,6 +141,9 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 	}
 
 	//Source from http:/		/php.net/manual/en/function.rmdir.php
+	/**
+	 * @return bool
+	 */
 	protected function deleteRecursively($dirName) {
 		$files = array_diff(scandir($dirName), array('.', '..'));
 		foreach ($files as $file) {
@@ -141,6 +156,9 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function registerAccount(Vtiger_Request $request) {
 		$options = array();
 		$userAction = $request->get('userAction');
@@ -169,6 +187,9 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function updateTrialMode(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
 		$importedModuleName = $request->get('extensionName');
@@ -179,6 +200,9 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function updateCardDetails(Vtiger_Request $request) {
 		$number = $request->get('cardNumber');
 		$expmonth = (int) $request->get('expMonth');
@@ -202,6 +226,9 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function forgotPassword(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
 		$qualifiedModuleName = $request->getModule(false);
@@ -216,6 +243,9 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateWriteAccess();
 	}

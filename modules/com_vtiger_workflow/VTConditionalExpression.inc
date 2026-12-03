@@ -31,6 +31,9 @@
 			}
 		}
 		
+		/**
+		 * @return bool|null
+		 */
 		private function evalCondition($tree){
 			switch($tree[0]){
 				case "=":
@@ -63,6 +66,9 @@ class VTConditionalParser{
 		$this->pos = 0;
 	}
 	
+	/**
+	 * @return list<list<string>>
+	 */
 	private function getTokens($expression){
 		preg_match_all('/and|or|\\d+|=|\\w+|\\(|\\)/',$expression, $matches, PREG_SET_ORDER);
 		$tokens=array();

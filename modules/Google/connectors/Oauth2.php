@@ -88,10 +88,16 @@ class Google_Oauth2_Connector {
         return $this->approval_prompt;
     }
     
+    /**
+     * @return bool|string
+     */
     public function getAccessToken() {
         return json_encode($this->token['access_token']);
     }
     
+    /**
+     * @return string
+     */
     protected function getAuthUrl() {
         $params = array(
             'response_type='.  urlencode($this->response_type),
@@ -105,6 +111,9 @@ class Google_Oauth2_Connector {
         return self::OAUTH2_AUTH_URL . "?$queryString";
     }
   
+    /**
+     * @return bool
+     */
     public function hasStoredToken() {
         if(!isset($this->user_id)) $this->user_id = Users_Record_Model::getCurrentUserModel()->getId();
         if(!isset($this->db)) $this->db = PearDatabase::getInstance(); 
@@ -115,6 +124,9 @@ class Google_Oauth2_Connector {
         return $hasStoredToken;
     }
     
+    /**
+     * @return bool|string
+     */
     public function getState($source) {
         global $site_URL;
         $callbackUri = rtrim($site_URL, '/') . '/index.php?module=Google&view=List&operation=sync&sourcemodule='.$this->source_module . '&service=' . $source;
@@ -127,10 +139,16 @@ class Google_Oauth2_Connector {
         return $state;
     }
     
+    /**
+     * @return void
+     */
     protected function setState() {
         $this->state = $this->getState($this->service_name);
     }
 
+    /**
+     * @return void
+     */
     protected function showConsentScreen() {
         header('Location: ' . $this->getAuthUrl());
     }
@@ -161,6 +179,9 @@ class Google_Oauth2_Connector {
         return $response;
     }
     
+    /**
+     * @return void
+     */
     protected function storeToken($token) {
         if(!isset($this->user_id)) $this->user_id = Users_Record_Model::getCurrentUserModel()->getId();
         if(!isset($this->db)) $this->db = PearDatabase::getInstance(); 
@@ -191,10 +212,16 @@ class Google_Oauth2_Connector {
         );
     }
     
+    /**
+     * @return void
+     */
     protected function setToken($token) {
         $this->token = $token;
     }
     
+    /**
+     * @return bool
+     */
     public function isTokenExpired() {
         if (null == $this->token || null == $this->token['access_token']) return true;
         // If the token is set to expire in the next 30 seconds.
@@ -203,6 +230,9 @@ class Google_Oauth2_Connector {
         return $expired;
     }
     
+    /**
+     * @return void
+     */
     protected function updateAccessToken($accesstoken,$refreshtoken) {
         if(!isset($this->db)) $this->db = PearDatabase::getInstance();
         $sql = 'UPDATE ' . $this->table_name . ' SET access_token = ? WHERE refresh_token = ? AND service = ?';
@@ -210,6 +240,9 @@ class Google_Oauth2_Connector {
         $this->db->pquery($sql,$params);
     }
 
+    /**
+     * @return void
+     */
     public function refreshToken() {
         if($this->token['refresh_token'] == null) throw new AppException('refresh token is null');
         $params = array(
@@ -229,6 +262,9 @@ class Google_Oauth2_Connector {
 		}
     }
 
+    /**
+     * @return $this|null
+     */
     public function authorize() {
         if($this->hasStoredToken()) {
             $token = $this->retreiveToken();

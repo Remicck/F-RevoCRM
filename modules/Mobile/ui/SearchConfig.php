@@ -20,6 +20,9 @@ class Mobile_UI_SearchConfig extends Mobile_WS_FetchRecordWithGrouping {
 		return false;
 	}
 	
+	/**
+	 * @return void
+	 */
 	function cacheSearchFields($module, $fieldnames) {
 		$this->sessionSet("_MODULE.{$module}.SEARCHFIELDS", $fieldnames);
 	}

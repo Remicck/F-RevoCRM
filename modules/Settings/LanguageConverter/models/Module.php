@@ -31,6 +31,9 @@ class Settings_LanguageConverter_Module_Model extends Settings_Vtiger_Module_Mod
         return array('modulename', 'before_string', 'after_string');
     }
 
+    /**
+     * @return void
+     */
     private static function createTable() {
         global $adb;
 
@@ -77,6 +80,9 @@ class Settings_LanguageConverter_Module_Model extends Settings_Vtiger_Module_Mod
         return $str;
     }
 
+    /**
+     * @return void
+     */
     private static function loadAll() {
         global $adb;
         $table = self::$TABLE_NAME;
@@ -115,12 +121,18 @@ class Settings_LanguageConverter_Module_Model extends Settings_Vtiger_Module_Mod
         return self::$cache;
     }
 
+    /**
+     * @return bool
+     */
     public function isPagingSupported() {
         return false;
     }
 
     /*
      * Function to get Create view url 
+     */
+    /**
+     * @return string
      */
     public function getCreateRecordUrl() {
         return "javascript:Settings_LanguageConverter_Js.triggerAdd(event)";

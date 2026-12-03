@@ -110,12 +110,16 @@ class ProjectTask extends CRMEntity {
 		$this->log = $log;
 	}
 
+   /**
+    * @return void
+    */
    function save_module($module) {
 	}
 
 	/**
 	 * Return query to use based on given modulename, fieldname
 	 * Useful to handle specific case handling for Popup
+	 * @return void
 	 */
 	function getQueryByModuleField($module, $fieldname, $srcrecord) {
 		// $srcrecord could be empty
@@ -123,6 +127,7 @@ class ProjectTask extends CRMEntity {
 
 	/**
 	 * Get list view query (send more WHERE clause condition if required)
+	 * @return string
 	 */
 	function getListQuery($module, $where='') {
 		$query = "SELECT vtiger_crmentity.*, $this->table_name.*";
@@ -179,6 +184,7 @@ class ProjectTask extends CRMEntity {
 
 	/**
 	 * Apply security restriction (sharing privilege) query part for List view.
+	 * @return string
 	 */
 	function getListViewSecurityParameter($module) {
 		global $current_user;
@@ -224,6 +230,7 @@ class ProjectTask extends CRMEntity {
 
 	/**
 	 * Create query to export the records.
+	 * @return string
 	 */
 	function create_export_query($where)
 	{
@@ -281,6 +288,7 @@ class ProjectTask extends CRMEntity {
 
 	/**
 	 * Function which will give the basic query to find duplicates
+	 * @return string
 	 */
 	function getDuplicatesQuery($module,$table_cols,$field_values,$ui_type_arr,$select_cols='') {
 		$select_clause = "SELECT ". $this->table_name .".".$this->table_index ." AS recordid, vtiger_users_last_import.deleted,".$table_cols;
@@ -329,6 +337,7 @@ class ProjectTask extends CRMEntity {
 	 * Invoked when special actions are performed on the module.
 	 * @param String $modulename Module name
 	 * @param String $event_type Event Type (module.postinstall, module.disabled, module.enabled, module.preuninstall)
+	 * @return void
 	 */
 	function vtlib_handler($modulename, $event_type) {
 		global $adb;
@@ -388,6 +397,7 @@ class ProjectTask extends CRMEntity {
 	/**
 	 * Function to check the module active and user action permissions before showing as link in other modules
 	 * like in more actions of detail view(Projects).
+	 * @return bool
 	 */
 	static function isLinkPermitted($linkData) {
 		$moduleName = "ProjectTask";
@@ -422,6 +432,7 @@ class ProjectTask extends CRMEntity {
 	 * Handle getting dependents list information.
 	 * NOTE: This function has been added to CRMEntity (base class).
 	 * You can override the behavior by re-defining it here.
+	 * @return string
 	 */
 	//function get_dependents_list($id, $cur_tab_id, $rel_tab_id, $actions=false) { }
 
@@ -513,6 +524,7 @@ class ProjectTask extends CRMEntity {
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb;

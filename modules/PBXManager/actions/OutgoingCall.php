@@ -21,6 +21,9 @@ class PBXManager_OutgoingCall_Action extends Vtiger_Action_Controller{
 		}
 	}
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $serverModel = PBXManager_Server_Model::getInstance();
         $gateway = $serverModel->get("gateway");

@@ -15,6 +15,9 @@ class VTJsonCondition {
 
 	}
 
+	/**
+	 * @return bool
+	 */
 	function evaluate($condition, $entityCache, $id) {
 		$expr = Zend_Json::decode($condition);
 		$finalResult = TRUE;
@@ -123,6 +126,9 @@ class VTJsonCondition {
 		return $finalResult;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function startsWith($str, $subStr) {
 		$sl = strlen($str);
 		$ssl = strlen($subStr);
@@ -133,6 +139,9 @@ class VTJsonCondition {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	function endsWith($str, $subStr) {
 		$sl = strlen($str);
 		$ssl = strlen($subStr);
@@ -143,6 +152,9 @@ class VTJsonCondition {
 		}
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	function getPicklistArray($value){
 		if ($value && strpos($value, ' |##| ') !== false){
 			$value = explode(' |##| ', $value);

@@ -10,6 +10,9 @@
 
 class Reports_ChartSave_Action extends Reports_Save_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 

@@ -17,6 +17,9 @@ class Webforms {
 	// Cache to speed up describe information store
 	protected static $moduleDescribeCache = array();
 
+	/**
+	 * @return void
+	 */
 	function vtlib_handler($moduleName, $eventType) {
 		require_once('include/utils/utils.php');
 		global $adb;
@@ -44,6 +47,9 @@ class Webforms {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function updateSettings(){
 		global $adb;
 
@@ -62,6 +68,9 @@ class Webforms {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	static function checkAdminAccess($user) {
 		if (is_admin($user))
 			return;

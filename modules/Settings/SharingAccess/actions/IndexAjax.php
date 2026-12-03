@@ -16,6 +16,9 @@ Class Settings_SharingAccess_IndexAjax_Action extends Settings_Vtiger_IndexAjax_
 		$this->exposeMethod('deleteRule');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {
@@ -24,6 +27,9 @@ Class Settings_SharingAccess_IndexAjax_Action extends Settings_Vtiger_IndexAjax_
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function saveRule(Vtiger_Request $request) {
 		$forModule = $request->get('for_module');
 		$ruleId = $request->get('record');
@@ -50,6 +56,9 @@ Class Settings_SharingAccess_IndexAjax_Action extends Settings_Vtiger_IndexAjax_
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function deleteRule(Vtiger_Request $request) {
 		$forModule = $request->get('for_module');
 		$ruleId = $request->get('record');
@@ -67,6 +76,9 @@ Class Settings_SharingAccess_IndexAjax_Action extends Settings_Vtiger_IndexAjax_
 		$response->emit();
 	}
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

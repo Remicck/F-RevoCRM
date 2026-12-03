@@ -10,6 +10,9 @@
 
 class Users_MultiFactorAuthLogin_View extends Vtiger_View_Controller {
 
+    /**
+     * @return bool
+     */
     function loginRequired() {
         return false;
     }
@@ -18,6 +21,9 @@ class Users_MultiFactorAuthLogin_View extends Vtiger_View_Controller {
         return true;
     }
 
+    /**
+     * @return void
+     */
     function preProcess(Vtiger_Request $request, $display = true) {
         $viewer = $this->getViewer($request);
         $viewer->assign('PAGETITLE', $this->getPageTitle($request));
@@ -31,6 +37,9 @@ class Users_MultiFactorAuthLogin_View extends Vtiger_View_Controller {
         }
     }
 
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request)
     {
         $viewer = $this->getViewer($request);
@@ -90,6 +99,9 @@ class Users_MultiFactorAuthLogin_View extends Vtiger_View_Controller {
         }
     }
 
+    /**
+     * @return void
+     */
     function postProcess(Vtiger_Request $request) {
         $moduleName = $request->getModule();
         $viewer = $this->getViewer($request);

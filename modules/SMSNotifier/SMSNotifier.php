@@ -118,6 +118,9 @@ class SMSNotifier extends SMSNotifierBase {
 
 	}
 
+	/**
+	 * @return string
+	 */
 	protected function isUserOrGroup($id) {
 		global $adb;
 		$result = $adb->pquery("SELECT 1 FROM vtiger_users WHERE id=?", array($id));
@@ -128,6 +131,9 @@ class SMSNotifier extends SMSNotifierBase {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function smsAssignedTo() {
 		global $adb;
 
@@ -166,6 +172,9 @@ class SMSNotifier extends SMSNotifierBase {
       	}
 	}
 
+	/**
+	 * @return void
+	 */
 	private function processFireSendSMSResponse($responses) {
 
 		if(empty($responses)) return;
@@ -298,6 +307,9 @@ class SMSNotifierManager {
 		}
 		return $servers;
 	}
+	/**
+	 * @return void
+	 */
 	static function updateConfiguredServer($id, $frmvalues) {
 		global $adb;
 		$providertype = vtlib_purify($frmvalues['smsserver_provider']);
@@ -328,6 +340,9 @@ class SMSNotifierManager {
 				array($username, $password, $isactive, $providertype, $parameters, $id));
 		}
 	}
+	/**
+	 * @return void
+	 */
 	static function deleteConfiguredServer($id) {
 		global $adb;
 		$adb->pquery("DELETE FROM vtiger_smsnotifier_servers WHERE id=?", array($id));

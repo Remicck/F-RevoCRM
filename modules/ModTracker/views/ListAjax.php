@@ -10,6 +10,9 @@
 
 class ModTracker_ListAjax_View extends Vtiger_IndexAjax_View {
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$parentRecordId = $request->get('parent_id');
 		$pageNumber = $request->get('page');

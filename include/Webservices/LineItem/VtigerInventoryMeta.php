@@ -18,11 +18,17 @@ class VtigerInventoryMeta extends VtigerCRMObjectMeta {
 	private $metaTableList = array('vtiger_inventorytaxinfo','vtiger_shippingtaxinfo');
 	private $metaTablePrefix = array('vtiger_inventorytaxinfo'=>'', 'vtiger_shippingtaxinfo'=>'S & H ');
 	
+	/**
+	 * @return void
+	 */
 	public function retrieveMeta() {
 		parent::retrieveMeta();
 		$this->retrieveMetaForTables();
 	}
 
+	/**
+	 * @return void
+	 */
 	function retrieveMetaForTables() {
 		$db = PearDatabase::getInstance();
 		foreach ($this->metaTableList as $tableName) {

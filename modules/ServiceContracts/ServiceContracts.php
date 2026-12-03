@@ -110,6 +110,9 @@ class ServiceContracts extends CRMEntity {
 		$this->log = $log;
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_module($module) {
 		$return_action = $_REQUEST['return_action'];
 		$for_module = $_REQUEST['return_module'];
@@ -125,6 +128,7 @@ class ServiceContracts extends CRMEntity {
 	/**
 	 * Return query to use based on given modulename, fieldname
 	 * Useful to handle specific case handling for Popup
+	 * @return void
 	 */
 	function getQueryByModuleField($module, $fieldname, $srcrecord) {
 		// $srcrecord could be empty
@@ -132,6 +136,7 @@ class ServiceContracts extends CRMEntity {
 
 	/**
 	 * Get list view query.
+	 * @return string
 	 */
 	function getListQuery($module, $where='') {
 		$query = "SELECT vtiger_crmentity.*, $this->table_name.*";
@@ -176,6 +181,7 @@ class ServiceContracts extends CRMEntity {
 
 	/**
 	 * Apply security restriction (sharing privilege) query part for List view.
+	 * @return string
 	 */
 	function getListViewSecurityParameter($module) {
 		global $current_user;
@@ -225,6 +231,9 @@ class ServiceContracts extends CRMEntity {
 	 * @param - $secmodule secondary module name
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
+	/**
+	 * @return string
+	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false) {
 
 		$matrix = $queryPlanner->newDependencyMatrix();
@@ -267,6 +276,7 @@ class ServiceContracts extends CRMEntity {
 	}
 	/**
 	 * Create query to export the records.
+	 * @return string
 	 */
 	function create_export_query($where)
 	{
@@ -319,6 +329,7 @@ class ServiceContracts extends CRMEntity {
 
 	/**
 	 * Function which will give the basic query to find duplicates
+	 * @return string
 	 */
 	function getDuplicatesQuery($module,$table_cols,$field_values,$ui_type_arr,$select_cols='') {
 		$select_clause = "SELECT ". $this->table_name .".".$this->table_index ." AS recordid, vtiger_users_last_import.deleted,".$table_cols;
@@ -366,6 +377,7 @@ class ServiceContracts extends CRMEntity {
 	* Invoked when special actions are performed on the module.
 	* @param String $moduleName Module name
 	* @param String $eventType Event Type
+	* @return void
 	*/
 	function vtlib_handler($moduleName, $eventType) {
 
@@ -416,6 +428,7 @@ class ServiceContracts extends CRMEntity {
 	 * Handle saving related module information.
 	 * NOTE: This function has been added to CRMEntity (base class).
 	 * You can override the behavior by re-defining it here.
+	 * @return void
 	 */
 	function save_related_module($module, $crmid, $with_module, $with_crmids, $otherParams = array()) {
 
@@ -430,6 +443,9 @@ class ServiceContracts extends CRMEntity {
 	 }
 
 	 // Function to Update the parent_id of HelpDesk with sc_related_to of ServiceContracts if the parent_id is not set.
+	 /**
+	  * @return void
+	  */
 	 function updateHelpDeskRelatedTo($focusId, $entityIds) {
 
 		if(!is_array($entityIds)) $entityIds = array($entityIds);
@@ -457,6 +473,9 @@ class ServiceContracts extends CRMEntity {
 	}
 
 	// Function to Compute and Update the Used Units and Progress of the Service Contract based on all the related Trouble tickets.
+	/**
+	 * @return void
+	 */
 	function updateServiceContractState($focusId) {
 		$this->id = $focusId;
 		$this->retrieve_entity_info($focusId,'ServiceContracts');
@@ -513,6 +532,9 @@ class ServiceContracts extends CRMEntity {
 	}
 
 	// Function to Upate the Used Units of the Service Contract.
+	/**
+	 * @return void
+	 */
 	function updateUsedUnits($usedUnits) {
 		$this->column_fields['used_units'] = $usedUnits;
 		$updateQuery = "UPDATE vtiger_servicecontracts SET used_units = $usedUnits WHERE servicecontractsid = ?";
@@ -520,6 +542,9 @@ class ServiceContracts extends CRMEntity {
 	}
 
 	// Function to Calculate the End Date, Planned Duration, Actual Duration and Progress of a Service Contract
+	/**
+	 * @return void
+	 */
 	function calculateProgress() {
 		$updateCols = array();
 		$updateParams = array();
@@ -590,6 +615,7 @@ class ServiceContracts extends CRMEntity {
 	 * Handle deleting related module information.
 	 * NOTE: This function has been added to CRMEntity (base class).
 	 * You can override the behavior by re-defining it here.
+	 * @return void
 	 */
 	function delete_related_module($module, $crmid, $with_module, $with_crmid) {
 		parent::delete_related_module($module, $crmid, $with_module, $with_crmid);
@@ -605,7 +631,10 @@ class ServiceContracts extends CRMEntity {
 	 */
 	//function get_related_list($id, $cur_tab_id, $rel_tab_id, $actions=false) { }
 
-	/** Function to unlink an entity with given Id from another entity */
+	/**
+	 * Function to unlink an entity with given Id from another entity
+	 * @return void
+	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
 		global $log, $currentModule;
         $id = Vtiger_Util_Helper::validateStringForSql($id);
@@ -652,6 +681,7 @@ class ServiceContracts extends CRMEntity {
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;

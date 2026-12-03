@@ -14,6 +14,9 @@ class Settings_Vtiger_Basic_Action extends Settings_Vtiger_IndexAjax_View {
 		$this->exposeMethod('updateFieldPinnedStatus');
 	}
     
+    /**
+     * @return void
+     */
     function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -22,6 +25,9 @@ class Settings_Vtiger_Basic_Action extends Settings_Vtiger_IndexAjax_View {
 		}
 	}
     
+    /**
+     * @return void
+     */
     public function updateFieldPinnedStatus(Vtiger_Request $request) {
         $fieldId = $request->get('fieldid');
         $menuItemModel = Settings_Vtiger_MenuItem_Model::getInstanceById($fieldId);
@@ -38,6 +44,9 @@ class Settings_Vtiger_Basic_Action extends Settings_Vtiger_IndexAjax_View {
 	$response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

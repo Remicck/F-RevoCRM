@@ -21,6 +21,9 @@ include_once "includes/runtime/EntryPoint.php";
 
 class Users_ForgotPassword_Action {
 
+	/**
+	 * @return void
+	 */
 	public function changePassword($request){
 
 		$request = new Vtiger_Request($request);
@@ -58,6 +61,9 @@ class Users_ForgotPassword_Action {
 		$viewer->view('FPLogin.tpl', 'Users');
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function run($request){
 		$instance = new self();
 		$instance->changePassword($request);

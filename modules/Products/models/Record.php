@@ -18,6 +18,9 @@ class Products_Record_Model extends Vtiger_Record_Model {
 		return 'index.php?module=Inventory&action=GetTaxes&record='. $this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	function getPurchaseOrderTaxesURL() {
 		return 'index.php?module=PurchaseOrder&action=GetTaxes&record='. $this->getId();
 	}
@@ -516,6 +519,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	 * @param int $relatedRecordId - PriceBook Id
 	 * @param int $price - listprice
 	 * @param int $currencyId - currencyId
+	 * @return void
 	 */
 	function updateListPrice($relatedRecordId, $price, $currencyId) {
 		$db = PearDatabase::getInstance();
@@ -550,6 +554,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to update show bundles option
 	 * @param bool $value true/false
+	 * @return void
 	 */
 	public function updateShowBundlesOption($value) {
 		$db = PearDatabase::getInstance();
@@ -576,6 +581,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	 * Function to update subproduct quantity
 	 * @param int|float $subProductId
 	 * @param int|float $quantity
+	 * @return void
 	 */
 	public function updateSubProductQuantity($subProductId, $quantity) {
 		$db = PearDatabase::getInstance();

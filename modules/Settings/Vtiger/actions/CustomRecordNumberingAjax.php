@@ -27,6 +27,9 @@ class Settings_Vtiger_CustomRecordNumberingAjax_Action extends Settings_Vtiger_I
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -38,6 +41,7 @@ class Settings_Vtiger_CustomRecordNumberingAjax_Action extends Settings_Vtiger_I
 	/**
 	 * Function to get Module custom numbering data
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function getModuleCustomNumberingData(Vtiger_Request $request) {
 		$sourceModule = $request->get('sourceModule');
@@ -54,6 +58,7 @@ class Settings_Vtiger_CustomRecordNumberingAjax_Action extends Settings_Vtiger_I
 	/**
 	 * Function save module custom numbering data
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function saveModuleCustomNumberingData(Vtiger_Request $request) {
 		$qualifiedModuleName = $request->getModule(false);
@@ -78,6 +83,7 @@ class Settings_Vtiger_CustomRecordNumberingAjax_Action extends Settings_Vtiger_I
 	/**
 	 * Function to update record with sequence number
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function updateRecordsWithSequenceNumber(Vtiger_Request $request) {
 		$sourceModule = $request->get('sourceModule');
@@ -90,6 +96,9 @@ class Settings_Vtiger_CustomRecordNumberingAjax_Action extends Settings_Vtiger_I
 		$response->emit();
 	}
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

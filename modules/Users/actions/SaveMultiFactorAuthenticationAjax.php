@@ -1,5 +1,8 @@
 <?php
 class Users_SaveMultiFactorAuthenticationAjax_Action extends Vtiger_SaveAjax_Action {
+    /**
+     * @return bool
+     */
     function loginRequired() {
         return false;
     }
@@ -11,6 +14,9 @@ class Users_SaveMultiFactorAuthenticationAjax_Action extends Vtiger_SaveAjax_Act
     public function checkPermission(Vtiger_Request $request) {
     }
 
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
 
         if( isset($_SESSION['registration_userid']) )

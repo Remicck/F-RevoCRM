@@ -185,6 +185,7 @@ function addSignature($contents, $fromname, $fromEmail = '') {
   *	$attachment	-- whether we want to attach the currently selected file or all vtiger_files.
 				[values = current,all] - optional
   *	$emailid	-- id of the email object which will be used to get the vtiger_attachments - optional
+  * @return void
   */
 function setMailerProperties($mail,$subject,$contents,$from_email,$from_name,$to_email,$attachment='',$emailid='',$module='',$logo='')
 {
@@ -273,6 +274,7 @@ function setMailerProperties($mail,$subject,$contents,$from_email,$from_name,$to
 
 /**	Function to set the Mail Server Properties in the object passed
   *	$mail -- reference of the mailobject
+  * @return void
   */
 function setMailServerProperties($mail)
 {
@@ -344,6 +346,7 @@ function setMailServerProperties($mail)
   *	$mail -- reference of the mail object
   *	$filename -- filename which is going to added with the mail
   *	$record -- id of the record - optional
+  * @return void
   */
 function addAttachment($mail,$filename,$record)
 {
@@ -362,6 +365,7 @@ function addAttachment($mail,$filename,$record)
 /**     Function to add all the vtiger_files as attachment with the mail object
   *     $mail -- reference of the mail object
   *     $record -- email id ie., record id which is used to get the all vtiger_attachments from database
+  * @return void
   */
 function addAllAttachments($mail,$record)
 {
@@ -393,6 +397,7 @@ function addAllAttachments($mail,$record)
   *	$mail -- reference of the mail object
   *	$cc_mod -- mode to set the address ie., cc or bcc
   *	$cc_val -- addresss with comma seperated to set as CC or BCC in the mail
+  * @return void
   */
 function setCCAddress($mail,$cc_mod,$cc_val)
 {
@@ -482,6 +487,7 @@ function getParentMailId($parentmodule,$parentid)
   *	$mail_status -- status of the mail which is sent or not
   *	$to -- the email address to whom we sent the mail and failes
   *	return -- Mail error occured during the mail sending process
+  * @return bool|int|string
   */
 function getMailError($mail,$mail_status,$to)
 {
@@ -522,6 +528,7 @@ function getMailError($mail,$mail_status,$to)
 /**	Function to get the mail status string (string of sent mail status)
   *	$mail_status_str -- concatenated string with all the error messages with &&& seperation
   *	return - the error status as a encoded string
+  * @return string
   */
 function getMailErrorString($mail_status_str)
 {
@@ -552,6 +559,7 @@ function getMailErrorString($mail_status_str)
 /**	Function to parse the error string
   *	$mail_error_str -- base64 encoded string which contains the mail sending errors as concatenated with &&&
   *	return - Error message to display
+  * @return string
   */
 function parseEmailErrorString($mail_error_str)
 {
@@ -603,6 +611,9 @@ function parseEmailErrorString($mail_error_str)
 	return $errorstr;
 }
 
+/**
+ * @return bool
+ */
 function isUserInitiated() {
 	return (($_REQUEST['module'] == 'Emails' || $_REQUEST['module'] == 'Webmails') &&
 			($_REQUEST['action'] == 'mailsend' || $_REQUEST['action'] == 'webmailsend' || $_REQUEST['action'] == 'Save'));

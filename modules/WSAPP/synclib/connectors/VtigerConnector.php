@@ -36,11 +36,17 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		return $this->name;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setName($name) {
 		$this->name = $name;
 		return $this;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getSyncTrackerHandlerName() {
 		return 'vtigerSyncLib';
 	}
@@ -79,6 +85,9 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		return $this->getSyncStateModelFromTrackerRegisterDetails($registrationDetails);
 	}
 
+	/**
+	 * @return WSAPP_SyncStateModel
+	 */
 	private function getSyncStateModelFromTrackerRegisterDetails($registerDetails) {
 		$syncStateModel = new WSAPP_SyncStateModel();
 		$syncStateModel->setSyncTrackerId($registerDetails['key'])->setSyncToken(strtotime('10 years ago'))->setType($this->getSynchronizeController()->getSourceType());
@@ -111,6 +120,9 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isSyncStateExists() {
 		$result = null;
 		if($this->getSynchronizeController()->getSyncType() == "app"){
@@ -190,6 +202,9 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		return $pushResponseRecordList;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function postEvent($type, $synchronizedRecords, $syncStateModel) {
 		if ($type == WSAPP_SynchronizeController::WSAPP_SYNCHRONIZECONTROLLER_PULL_EVENT) {
 			$this->map($synchronizedRecords, $syncStateModel);
@@ -197,6 +212,9 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function map($synchronizedRecords, $syncStateModel) {
 		$mapFormatedRecords = array();
 		$mapFormatedRecords['create'] = array();

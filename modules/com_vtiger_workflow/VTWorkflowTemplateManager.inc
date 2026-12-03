@@ -21,6 +21,7 @@ class VTWorkflowTemplateManager{
 	 *
 	 * @param $title The title of the template
 	 * @param $workflow A workflow instance.
+	 * @return VTWorkflowTemplate
 	 */
 	public function newTemplate($title, $workflow){
 		$adb = $this->adb;
@@ -125,6 +126,7 @@ class VTWorkflowTemplateManager{
 	 * Delete a template
 	 *
 	 * $templateId The id of the template to delete.
+	 * @return void
 	 */
 	public function deleteTemplate($templateId){
 		$adb = $this->adb;
@@ -161,6 +163,7 @@ class VTWorkflowTemplateManager{
 	 * Load templates form a dumped string
 	 *
 	 * @param $str The string dump generated from dumpAllTemplates
+	 * @return void
 	 */
 	public function loadTemplates($str){
 			$arr = Zend_Json::decode($str);
@@ -175,6 +178,9 @@ class VTWorkflowTemplateManager{
 	}
 
 
+	/**
+	 * @return list<VTWorkflowTemplate>
+	 */
 	private function getTemplatesForResult($result){
 		$adb = $this->adb;
 		$it = new SqlResultIterator($adb, $result);

@@ -23,6 +23,9 @@ class Settings_Webforms_Detail_View extends Settings_Vtiger_Index_View {
         return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$qualifiedModuleName = $request->getModule(false);

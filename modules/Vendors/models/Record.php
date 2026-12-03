@@ -10,6 +10,9 @@
 
 class Vendors_Record_Model extends Vtiger_Record_Model {
 
+	/**
+	 * @return string
+	 */
 	function getCreatePurchaseOrderUrl() {
 		$purchaseOrderModuleModel = Vtiger_Module_Model::getInstance('PurchaseOrder');
 

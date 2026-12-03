@@ -21,10 +21,16 @@ class Reports_ListAjax_View extends Reports_List_View {
 		$this->exposeMethod('getPageCount');
 	}
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {

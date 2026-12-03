@@ -711,6 +711,7 @@ class PHPMailer
      * @see PHPMailer::$Debugoutput
      * @see PHPMailer::$SMTPDebug
      * @param string $str
+     * @return void
      */
     protected function edebug($str)
     {
@@ -3762,6 +3763,7 @@ class PHPMailer
      * @param string $key_filename
      * @param string $key_pass Password for private key
      * @param string $extracerts_filename Optional path to chain certificate
+     * @return void
      */
     public function sign($cert_filename, $key_filename, $key_pass, $extracerts_filename = '')
     {
@@ -4035,6 +4037,7 @@ class PHPMailer
      * @param string $subject
      * @param string $body
      * @param string $from
+     * @return void
      */
     protected function doCallback($isSent, $to, $cc, $bcc, $subject, $body, $from)
     {

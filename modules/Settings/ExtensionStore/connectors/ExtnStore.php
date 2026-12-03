@@ -420,6 +420,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	 * @param mixed $userName
 	 * @param mixed $password
 	 * @param mixed $persistLogin
+	 * @return void
 	 */
 	protected function persistLogin($userName, $password, $rememberPassword) {
 		$db = PearDatabase::getInstance();

@@ -28,14 +28,23 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 		return $this->get('istaxable');
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getCreateChargeUrl() {
 		return '?module=Vtiger&parent=Settings&view=TaxAjax&mode=editCharge';
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEditChargeUrl() {
 		return '?module=Vtiger&parent=Settings&view=TaxAjax&mode=editCharge&chargeId='.$this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getDeleteChargeUrl() {
 		return '?module=Vtiger&parent=Settings&action=TaxAjax&mode=deleteCharge&chargeId='.$this->getId();
 	}
@@ -48,6 +57,9 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 		return array();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getDisplayValue() {
 		$value = $this->getValue();
 		if ($this->get('format') === 'Flat') {

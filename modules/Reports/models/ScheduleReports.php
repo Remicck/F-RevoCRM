@@ -18,6 +18,9 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 	static $SCHEDULED_ANNUALLY = 4;
 	static $SCHEDULED_ON_SPECIFIC_DATE = 5;
 
+	/**
+	 * @return Reports_ScheduleReports_Model
+	 */
 	public static function getInstance(){
 		return new self();
 	}
@@ -49,6 +52,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to save the  Scheduled Reports data
+	 * @return void
 	 */
 	public function saveScheduleReport() {
 		$adb = PearDatabase::getInstance();
@@ -188,6 +192,9 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		return $recipientsEmails;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function sendEmail() {
 		require_once 'vtlib/Vtiger/Mailer.php';
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -292,6 +299,9 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		return $nextTime;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateNextTriggerTime() {
 		$adb = PearDatabase::getInstance();
 		$nextTriggerTime = $this->getNextTriggerTime();
@@ -347,6 +357,9 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		return $status;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getEmailContent($reportRecordModel){
 		$site_URL = vglobal('site_URL');
 		$currentModule = vglobal('currentModule');
@@ -420,6 +433,9 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 	return $body;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getNextTriggerTimeInUserFormat() {
 		$dateTime = new DateTimeField($this->get('next_trigger_time'));
 		$nextTriggerTime = $dateTime->getDisplayDateTimeValue();

@@ -59,6 +59,9 @@ class Products_ProductsPopup_View extends Vtiger_Popup_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		parent::initializeListViewContents($request, $viewer);
 		$sourceModule = $request->get('src_module');

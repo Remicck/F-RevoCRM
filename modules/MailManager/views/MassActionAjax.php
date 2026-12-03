@@ -103,6 +103,9 @@ class MailManager_MassActionAjax_View extends Vtiger_MassActionAjax_View {
 		return $emailFieldsInfo;
 	}
 
+	/**
+	 * @return void
+	 */
 	function showComposeEmailForm(Vtiger_Request $request) {
 		$moduleName = 'MailManager';
 		$sourceModule = $request->getModule();

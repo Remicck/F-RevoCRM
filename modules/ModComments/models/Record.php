@@ -25,6 +25,9 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 		return $this->get('modcommentsid');
 	}
 
+	/**
+	 * @return Vtiger_Base_Model
+	 */
 	public function setId($id) {
 		return $this->set('modcommentsid', $id);
 	}
@@ -38,6 +41,9 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 	}
 
 
+	/**
+	 * @return void
+	 */
 	public function addBlockQuotes(){
 		$content = $this->get('commentcontent');
 		$doc = new DOMDocument();
@@ -397,6 +403,9 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function uploadAndSaveFile($emailId,$attachmentId) {
 		$db = PearDatabase::getInstance();
 		$db->pquery('INSERT INTO vtiger_seattachmentsrel(crmid,attachmentsid) VALUES(?,?)',array($emailId,$attachmentId));
@@ -430,6 +439,9 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 		return $htmlParser->parseHtml();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function delete() {
 		global $adb;
 

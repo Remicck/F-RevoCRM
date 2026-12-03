@@ -111,13 +111,16 @@ class Invoice extends CRMEntity {
             $this->column_fields = getColumnFields('Invoice');
             $this->log->debug("Exiting Invoice method ...");
         }   
+	/**
+	 * @return void
+	 */
 	function Invoice() {
             self::__construct();
 	}
 
 
 	/** Function to handle the module specific save operations
-
+	* @return void
 	*/
 
 	function save_module($module) {
@@ -156,6 +159,7 @@ class Invoice extends CRMEntity {
 
 	/**
 	 * Customizing the restore procedure.
+	 * @return void
 	 */
 	function restore($module, $id) {
 		global $updateInventoryProductRel_deduct_stock;
@@ -168,6 +172,7 @@ class Invoice extends CRMEntity {
 
 	/**
 	 * Customizing the Delete procedure.
+	 * @return void
 	 */
 	function trash($module, $recordId) {
 		$status = getInvoiceStatus($recordId);
@@ -357,6 +362,9 @@ class Invoice extends CRMEntity {
 	 * @param - $secmodule secondary module name
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
+	/**
+	 * @return string
+	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
 
 		// Define the dependency matrix ahead
@@ -430,6 +438,9 @@ class Invoice extends CRMEntity {
 	 * @param - $secmodule secondary module name
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
+	/**
+	 * @return array<string, list<string>|string>
+	 */
 	function setRelationTables($secmodule){
 		$rel_tables = array (
 			"Calendar" =>array("vtiger_seactivityrel"=>array("crmid","activityid"),"vtiger_invoice"=>"invoiceid"),
@@ -441,6 +452,9 @@ class Invoice extends CRMEntity {
 	}
 
 	// Function to unlink an entity with given Id from another entity
+	/**
+	 * @return void
+	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
 		global $log;
 		if(empty($return_module) || empty($return_id)) return;
@@ -461,6 +475,9 @@ class Invoice extends CRMEntity {
 	/*
 	 * Function to get the relations of salesorder to invoice for recurring invoice procedure
 	 * @param - $salesorder_id Salesorder ID
+	 */
+	/**
+	 * @return void
 	 */
 	function createRecurringInvoiceFromSO(){
 		global $adb;
@@ -548,6 +565,9 @@ class Invoice extends CRMEntity {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function insertIntoEntityTable($table_name, $module, $fileid = '')  {
 		//Ignore relation table insertions while saving of the record
 		if($table_name == 'vtiger_inventoryproductrel') {
@@ -577,6 +597,9 @@ class Invoice extends CRMEntity {
 		return $statusCount;
 	}
 
+	/**
+	 * @return void
+	 */
 	function undoLastImport($obj, $user) {
 		$undoLastImport = undoLastImport($obj, $user);
 	}
@@ -584,6 +607,7 @@ class Invoice extends CRMEntity {
 	/** Function to export the lead records in CSV Format
 	* @param mixed $where reference variable - where condition is passed when the query is executed
 	* Returns Export Invoice Query.
+	* @return string
 	*/
 	function create_export_query($where)
 	{

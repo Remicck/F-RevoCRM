@@ -164,6 +164,9 @@ function vtws_convertPotentialTransferHandler($potentialIdComponents, $entityIds
 	return true;
 }
 
+/**
+ * @return void
+ */
 function vtws_updateConvertPotentialStatus($entityIds, $potentialId, $user) {
 	global $adb, $log;
 	$potentialIdComponents = vtws_getIdComponents($potentialId);

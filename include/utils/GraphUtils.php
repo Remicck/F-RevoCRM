@@ -31,6 +31,9 @@ DEFINE("FF_FONT1",'Vera');
 * Param $locale - language code
 * Return type string - font name
 */
+/**
+ * @return string
+ */
 function calculate_font_name($locale)
 
 {
@@ -70,6 +73,9 @@ function calculate_font_name($locale)
 * Return type array - array of n colors values
 */
 
+/**
+ * @return list<string>
+ */
 function color_generator($count = 1, $start = '33CCFF', $step = '221133')
 {
 	global $log;
@@ -100,6 +106,9 @@ function color_generator($count = 1, $start = '33CCFF', $step = '221133')
 * Return type array - array of 2 values major and minor spacing
 */
 
+/**
+ * @return int|list<float|int>
+ */
 function get_tickspacing($max = 10)
 {
 	global $log,$app_strings;

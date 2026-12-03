@@ -149,6 +149,9 @@ class Contacts extends CRMEntity {
             $this->db = PearDatabase::getInstance();
             $this->column_fields = getColumnFields('Contacts');
         }       
+	/**
+	 * @return void
+	 */
 	function Contacts() {
             self::__construct();
 	}
@@ -452,6 +455,7 @@ class Contacts extends CRMEntity {
 	* Function to get Contact related Task & Event which have activity type Held, Completed or Deferred.
 	* @param  integer   $id      - contactid
 	* returns related Task or Event record in array format
+	* @return string
 	*/
 	function get_history($id)
 	{
@@ -993,6 +997,7 @@ class Contacts extends CRMEntity {
 	/** Function to export the contact records in CSV Format
 	* @param mixed $where reference variable - where condition is passed when the query is executed
 	* Returns Export Contacts Query.
+	* @return string
 	*/
         function create_export_query($where)
         {
@@ -1116,6 +1121,7 @@ function get_searchbyemailid($username,$emailaddress)
 /** Function to get the Contacts associated with the particular User Name.
 *  @param varchar $user_name - User Name
 *  Returns query
+* @return string
 */
 
 function get_contactsforol($user_name)
@@ -1180,6 +1186,7 @@ function get_contactsforol($user_name)
 
 
 	/** Function to handle module specific operations when saving a entity
+	* @return void
 	*/
 	function save_module($module)
 	{
@@ -1191,6 +1198,7 @@ function get_contactsforol($user_name)
 	 *      This function is used to add the vtiger_attachments. This will call the function uploadAndSaveFile which will upload the attachment into the server and save that attachment information in the database.
 	 *      @param int $id  - entity id to which the vtiger_files to be uploaded
 	 *      @param string $module  - the current module name
+	* @return void
 	*/
 	function insertIntoAttachment($id,$module)
 	{
@@ -1240,6 +1248,7 @@ function get_contactsforol($user_name)
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;
@@ -1297,6 +1306,9 @@ function get_contactsforol($user_name)
 	 * @param - $module primary module name
 	 * @param - $secmodule secondary module name
 	 * returns the query string formed on fetching the related data for report for secondary module
+	 */
+	/**
+	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
 		$matrix = $queryPlanner->newDependencyMatrix();
@@ -1359,6 +1371,9 @@ function get_contactsforol($user_name)
 	 * @param - $secmodule secondary module name
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
+	/**
+	 * @return array<string, list<string>|string>
+	 */
 	function setRelationTables($secmodule){
 		$rel_tables = array (
 			"Calendar" => array("vtiger_cntactivityrel"=>array("contactid","activityid"),"vtiger_contactdetails"=>"contactid"),
@@ -1378,6 +1393,9 @@ function get_contactsforol($user_name)
 	}
 
 	// Function to unlink all the dependent entities of the given Entity by Id
+	/**
+	 * @return void
+	 */
 	function unlinkDependencies($module, $id) {
 		global $log;
 
@@ -1466,6 +1484,9 @@ function get_contactsforol($user_name)
 	}
 
 	// Function to unlink an entity with given Id from another entity
+	/**
+	 * @return void
+	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
 		global $log;
 		if(empty($return_module) || empty($return_id)) return;
@@ -1536,6 +1557,9 @@ function get_contactsforol($user_name)
 		return $contents;
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_related_module($module, $crmid, $with_module, $with_crmids, $otherParams = array()) {
 		$adb = PearDatabase::getInstance();
 

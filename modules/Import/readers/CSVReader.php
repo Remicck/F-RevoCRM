@@ -75,6 +75,9 @@ class Import_CSVReader_Reader extends Import_FileReader_Reader {
 		return $rowData;
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	public function read() {
 		global $default_charset;
 

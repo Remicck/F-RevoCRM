@@ -10,6 +10,9 @@
 
 class Settings_MailConverter_BodyAjax_View extends Settings_Vtiger_IndexAjax_View {
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
         $action = $request->get('action1');
         $delimiter = $request->get('delimiter');

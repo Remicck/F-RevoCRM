@@ -25,6 +25,7 @@
 		 * @param $entityId The id of the crm entity the task is assiciated with.
 		 * @param $when The time after which the task should be executed. This is 
 		 *        an optional value with a default value of 0.
+		 * @return bool
 		 */
 		public function queueTask($taskId, $entityId, $when=0, $taskContents = false, $relatedInfo = array()){
 			$adb = $this->adb;
@@ -59,6 +60,9 @@
 			return $arr;
 		}
 
+	/**
+	 * @return bool
+	 */
 	public function checkEntityExists($id) {
 		$idParts = explode('x', $id);
 		$recordId = $idParts[1];

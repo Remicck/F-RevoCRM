@@ -10,6 +10,9 @@
 
 class ModComments_DetailAjax_View extends Vtiger_IndexAjax_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$record = $request->get('record');
 		$moduleName = $request->getModule();

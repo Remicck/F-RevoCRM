@@ -14,6 +14,9 @@ class Mobile_API_Session {
 	function __construct() {
 	}
 
+	/**
+	 * @return void
+	 */
 	static function destroy($sessionid = false) {
 		HTTP_Session::destroy($sessionid);
 	}
@@ -36,6 +39,9 @@ class Mobile_API_Session {
 		return HTTP_Session::get($key, $defvalue);
 	}
 
+	/**
+	 * @return void
+	 */
 	static function set($key, $value) {
 		HTTP_Session::set($key, $value);
 	}

@@ -13,6 +13,9 @@
  */
 class Inventory_Record_Model extends Vtiger_Record_Model {
 
+	/**
+	 * @return string
+	 */
 	function getCurrencyInfo() {
 		$moduleName = $this->getModuleName();
 		$currencyInfo = getInventoryCurrencyInfo($moduleName, $this->getId());

@@ -14,6 +14,7 @@ class RecycleBin {
 	* Invoked when special actions are performed on the module.
 	* @param String $moduleName Module name
 	* @param String $eventType Event Type
+	* @return void
 	*/
  	function vtlib_handler($moduleName, $eventType) {
  					

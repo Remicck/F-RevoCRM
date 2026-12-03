@@ -10,6 +10,9 @@
 
 class Assets_Module_Model extends Vtiger_Module_Model {
 
+	/**
+	 * @return string|null
+	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		if ($sourceModule == 'HelpDesk') {
 			$condition = " vtiger_assets.assetsid NOT IN (SELECT relcrmid FROM vtiger_crmentityrel WHERE crmid = ? UNION SELECT crmid FROM vtiger_crmentityrel WHERE relcrmid = ?) ";
@@ -37,6 +40,9 @@ class Assets_Module_Model extends Vtiger_Module_Model {
 
 	/*
 	 * Function to get supported utility actions for a module
+	 */
+	/**
+	 * @return list<string>
 	 */
 	public function getUtilityActionsNames() {
 		return array('Import', 'Export', 'DuplicatesHandling');

@@ -44,6 +44,9 @@ $adb->pquery('ALTER TABLE `vtiger_mailscanner_actions`
 	}
 	
 	
+	/**
+	 * @return void
+	 */
 	function addEntityMethod($moduleName, $methodName, $functionPath, $functionName){
 		$adb = $this->adb;
 		$id = $adb->getUniqueId("vtiger_mailscanner_entitymethod");
@@ -52,6 +55,9 @@ $adb->pquery('ALTER TABLE `vtiger_mailscanner_actions`
 	
 	
 	
+	/**
+	 * @return void
+	 */
 	function executeMethod($moduleName, $methodName,$params){
 		$adb = $this->adb;
 		$moduleNameModel=Vtiger_Module_Model::getInstance($moduleName);
@@ -97,6 +103,7 @@ $adb->pquery('ALTER TABLE `vtiger_mailscanner_actions`
 	 * Function to remove mailscanner action entity method 
 	 * @param string $moduleName Module Name
 	 * @param string $methodName Entity Method Name.
+	 * @return void
 	 */
 	function removeEntityMethod($moduleName, $methodName){
 		$adb = $this->adb;

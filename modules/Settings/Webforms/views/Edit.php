@@ -22,6 +22,9 @@ Class Settings_Webforms_Edit_View extends Settings_Vtiger_Index_View {
         return true;
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$qualifiedModuleName = $request->getModule(false);
@@ -97,6 +100,9 @@ Class Settings_Webforms_Edit_View extends Settings_Vtiger_Index_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setModuleInfo($request, $moduleModel){
 		$record = $request->get('record');
 		if ($record) {

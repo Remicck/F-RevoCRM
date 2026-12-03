@@ -11,6 +11,9 @@
 
 class Settings_Currency_EditAjax_View extends Settings_Vtiger_IndexAjax_View{
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $record = $request->get('record');
         if(!empty($record)) {

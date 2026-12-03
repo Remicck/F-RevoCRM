@@ -16,6 +16,9 @@ class Settings_Vtiger_TermsAndConditionsAjax_Action extends Settings_Vtiger_Basi
 		$this->exposeMethod('getModuleTermsAndConditions');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode)) {
@@ -24,6 +27,9 @@ class Settings_Vtiger_TermsAndConditionsAjax_Action extends Settings_Vtiger_Basi
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function save(Vtiger_Request $request) {
 		$moduleName = $request->get('type');
 		$model = Settings_Vtiger_TermsAndConditions_Model::getInstance($moduleName);
@@ -34,6 +40,9 @@ class Settings_Vtiger_TermsAndConditionsAjax_Action extends Settings_Vtiger_Basi
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function getModuleTermsAndConditions(Vtiger_Request $request) {
 		$moduleName = $request->get('type');
 		$model = Settings_Vtiger_TermsAndConditions_Model::getInstance($moduleName);

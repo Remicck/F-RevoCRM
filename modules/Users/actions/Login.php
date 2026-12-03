@@ -10,6 +10,9 @@
 
 class Users_Login_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return bool
+	 */
 	function loginRequired() {
 		return false;
 	}
@@ -18,6 +21,9 @@ class Users_Login_Action extends Vtiger_Action_Controller {
 		return true;
 	} 
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$username = $request->get('username');
 		$password = $request->getRaw('password');

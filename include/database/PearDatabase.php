@@ -63,7 +63,10 @@ class PerformancePrefs {
 	static function getBoolean($key, $defvalue=false) {
 		return self::get($key, $defvalue);
 	}
-	/** Get Integer value */
+	/**
+	 * Get Integer value
+	 * @return int
+	 */
 	static function getInteger($key, $defvalue=false) {
 		return intval(self::get($key, $defvalue));
 	}
@@ -107,8 +110,17 @@ class PearDatabase{
 	}
 	// END
 
+    /**
+     * @return bool
+     */
     function isMySQL() { return (stripos($this->dbType ,'mysql') === 0);}
+    /**
+     * @return bool
+     */
     function isOracle() { return $this->dbType=='oci8'; }
+    /**
+     * @return bool
+     */
     function isPostgres() { return $this->dbType=='pgsql'; }
 
     function println($msg)
@@ -123,23 +135,50 @@ class PearDatabase{
 		return $msg;
     }
 
+    /**
+     * @return void
+     */
     function setDieOnError($value){	 $this->dieOnError = $value; }
+    /**
+     * @return void
+     */
     function setDatabaseType($type){ $this->dbType = $type; }
+    /**
+     * @return void
+     */
     function setUserName($name){ $this->userName = $name; }
 
+    /**
+     * @return void
+     */
     function setOption($name, $value){
 		if(isset($this->dbOptions)) $this->dbOptions[$name] = $value;
 		if(isset($this->database)) $this->database->setOption($name, $value);
     }
 
+    /**
+     * @return void
+     */
     function setUserPassword($pass){ $this->userPassword = $pass; }
+    /**
+     * @return void
+     */
     function setDatabaseName($db){ $this->dbName = $db;	}
+    /**
+     * @return void
+     */
     function setDatabaseHost($host){ $this->dbHostName = $host;	}
 
+    /**
+     * @return string
+     */
     function getDataSourceName(){
 		return 	$this->dbType. "://".$this->userName.":".$this->userPassword."@". $this->dbHostName . "/". $this->dbName;
     }
 
+	/**
+	 * @return void
+	 */
 	function startTransaction() {
 		/* Restore php_mysql based behavior */
 		if (true) { 
@@ -153,6 +192,9 @@ class PearDatabase{
 		$this->database->StartTrans();
     }
 
+	/**
+	 * @return void
+	 */
 	function completeTransaction() {
 		/* Restore php_mysql based behaviour */	
 		if (true) return;
@@ -167,6 +209,9 @@ class PearDatabase{
 
     function hasFailedTransaction(){ return $this->database->HasFailedTrans();   }
 
+    /**
+     * @return bool
+     */
     function checkError($msg='', $dieOnError=false) {
 		if($this->dieOnError || $dieOnError) {
 			$bt = debug_backtrace();
@@ -190,6 +235,9 @@ class PearDatabase{
     }
 
     var $req_flist;
+    /**
+     * @return void
+     */
     function checkConnection(){
 		global $log;
 
@@ -203,6 +251,9 @@ class PearDatabase{
 
 	/* SQLTime logging */
 	protected $logSqlTimingID = false;
+	/**
+	 * @return void
+	 */
 	function logSqlTiming($startat, $endat, $sql, $params=false) {
         if(!PerformancePrefs::getBoolean('SQL_LOG_INCLUDE_CALLER', false)) {
         	return;
@@ -253,6 +304,7 @@ class PearDatabase{
 
 	/**
 	 * Execute SET NAMES UTF-8 on the connection based on configuration.
+	 * @return void
 	 */
 	function executeSetNamesUTF8SQL($force = false) {
 		global $default_charset;
@@ -281,6 +333,7 @@ class PearDatabase{
 	 * INSERT INTO TABLE1 VALUES (c,d);
 	 *
 	 * like: INSERT INTO TABLE1 VALUES (a,b), (c,d)
+	 * @return void
 	 */
 	function query_batch($prefixsql, $valuearray) {
 		if(PerformancePrefs::getBoolean('ALLOW_SQL_QUERY_BATCH')) {
@@ -397,6 +450,9 @@ class PearDatabase{
 		return $output;
 	}
 
+    /**
+     * @return string|null
+     */
     function getEmptyBlob($is_string=true)
     {
 	//if(dbType=="oci8") return 'empty_blob()';
@@ -576,6 +632,9 @@ class PearDatabase{
 			return $this->quote($data);
     }
 
+    /**
+     * @return string
+     */
     function sql_insert_data($table, $data) {
 		if (!$table)
 			throw new Exception("missing table name");
@@ -593,6 +652,9 @@ class PearDatabase{
 		return 'INSERT INTO '.$table.' ('.$sql_fields.') VALUES ('.$sql_data.')';
     }
 
+    /**
+     * @return void
+     */
     function run_insert_data($table,$data) {
 	    $query = $this->sql_insert_data($table,$data);
 	    $res = $this->query($query);
@@ -627,6 +689,9 @@ class PearDatabase{
 	    	return array_shift($rowdata);
     }
 
+    /**
+     * @return void
+     */
     function run_query_list($query,$field){
 	    $records = $this->run_query_allrecords($query);
 	    foreach($records as $walk => $cur)
@@ -642,6 +707,9 @@ class PearDatabase{
     }
 
     // create an IN expression from an array/list
+    /**
+     * @return string
+     */
     function sql_expr_datalist($a) {
 	    if (!is_array($a))
 	    	throw new Exception("not an array");
@@ -654,6 +722,9 @@ class PearDatabase{
     }
 
     // create an IN expression from an record list, take $field within each record
+    /**
+     * @return string
+     */
     function sql_expr_datalist_from_records($a,$field) {
 	    if (!is_array($a))
 	    	throw new Exception("not an array");
@@ -668,6 +739,9 @@ class PearDatabase{
 	    return ' ( '.$l.' ) ';
     }
 
+    /**
+     * @return string
+     */
     function sql_concat($list) {
 	    switch ($this->dbType) {
 		    case 'mysql':
@@ -810,6 +884,9 @@ class PearDatabase{
 		return $this->query_time;
     }
 
+    /**
+     * @return void
+     */
     function connect($dieOnError = false) {
 		global $dbconfigoption,$dbconfig;
 		if(!isset($this->dbType)) {
@@ -873,6 +950,9 @@ class PearDatabase{
 
     }
 
+    /**
+     * @return void
+     */
     function resetSettings($dbtype,$host,$dbname,$username,$passwd){
 		global $dbconfig, $dbconfigoption;
 
@@ -904,6 +984,9 @@ class PearDatabase{
 		return $this->database->qstr($string);
     }
 
+    /**
+     * @return void
+     */
     function disconnect() {
 		$this->println("ADODB disconnect");
 		if(isset($this->database)){
@@ -919,6 +1002,9 @@ class PearDatabase{
 		}
     }
 
+    /**
+     * @return void
+     */
     function setDebug($value) {
 		$this->database->debug = $value;
     }
@@ -1080,6 +1166,9 @@ class PearDatabase{
 		return $dbName;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function check_db_utf8_support() {
 		global $db_type;
 		if($db_type == 'pgsql')

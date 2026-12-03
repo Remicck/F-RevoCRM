@@ -15,6 +15,9 @@ class MailManager_Folder_Action extends Vtiger_Action_Controller {
 		$this->exposeMethod('showMailContent');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode)) {
@@ -26,6 +29,7 @@ class MailManager_Folder_Action extends Vtiger_Action_Controller {
 	/**
 	 * Function to show body of all the mails in a folder
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function showMailContent(Vtiger_Request $request) {
 		$mailIds = $request->get("mailids");

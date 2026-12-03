@@ -116,6 +116,9 @@ class Settings_Webforms_Module_Model extends Settings_Vtiger_Module_Model {
 		 return $basicLinks;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isStarredEnabled(){
 		return false;
 	}

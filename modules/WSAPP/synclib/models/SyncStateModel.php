@@ -26,6 +26,9 @@ class WSAPP_SyncStateModel extends WSAPP_BaseModel{
 		return $this->set('more',$more);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasMoreRecords(){
 		return ($this->get('more')==1) ? true : false;
 	}
@@ -46,6 +49,9 @@ class WSAPP_SyncStateModel extends WSAPP_BaseModel{
 		return $this->set('synctoken',$syncToken);
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setType($type){
 		$this->type = $type;
 		return $this;

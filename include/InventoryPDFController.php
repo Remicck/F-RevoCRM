@@ -28,6 +28,9 @@ class Vtiger_InventoryPDFController {
 		$this->moduleName = $module;
 	}
 
+	/**
+	 * @return void
+	 */
 	function loadRecord($id) {
 		global $current_user;
 		$this->focus = $focus = CRMEntity::getInstance($this->moduleName);
@@ -37,10 +40,16 @@ class Vtiger_InventoryPDFController {
 		$this->associated_products = getAssociatedProducts($this->moduleName,$focus);
 	}
 
+	/**
+	 * @return Vtiger_PDF_Generator
+	 */
 	function getPDFGenerator() {
 		return new Vtiger_PDF_Generator();
 	}
 
+	/**
+	 * @return Vtiger_PDF_InventoryContentViewer|Vtiger_PDF_InventoryTaxGroupContentViewer
+	 */
 	function getContentViewer() {
 		if($this->focusColumnValue('hdnTaxType') == "individual") {
 			$contentViewer = new Vtiger_PDF_InventoryContentViewer();
@@ -54,12 +63,18 @@ class Vtiger_InventoryPDFController {
 		return $contentViewer;
 	}
 
+	/**
+	 * @return Vtiger_PDF_InventoryHeaderViewer
+	 */
 	function getHeaderViewer() {
 		$headerViewer = new Vtiger_PDF_InventoryHeaderViewer();
 		$headerViewer->setModel($this->buildHeaderModel());
 		return $headerViewer;
 	}
 
+	/**
+	 * @return Vtiger_PDF_InventoryFooterViewer
+	 */
 	function getFooterViewer() {
 		$footerViewer = new Vtiger_PDF_InventoryFooterViewer();
 		$footerViewer->setModel($this->buildFooterModel());
@@ -68,12 +83,18 @@ class Vtiger_InventoryPDFController {
 		return $footerViewer;
 	}
 
+	/**
+	 * @return Vtiger_PDF_PagerViewer
+	 */
 	function getPagerViewer() {
 		$pagerViewer = new Vtiger_PDF_PagerViewer();
 		$pagerViewer->setModel($this->buildPagermodel());
 		return $pagerViewer;
 	}
 
+	/**
+	 * @return void
+	 */
 	function Output($filename, $type) {
 		if(is_null($this->focus)) return;
 
@@ -90,6 +111,9 @@ class Vtiger_InventoryPDFController {
 
 	// Helper methods
 
+	/**
+	 * @return list<Vtiger_PDF_Model>
+	 */
 	function buildContentModels() {
 		$associated_products = $this->associated_products;
 		$contentModels = array();
@@ -157,6 +181,9 @@ class Vtiger_InventoryPDFController {
 		return $contentModels;
 	}
 
+	/**
+	 * @return Vtiger_PDF_Model
+	 */
 	function buildContentLabelModel() {
 		$labelModel = new Vtiger_PDF_Model();
 		$labelModel->set('Code',      getTranslatedString('Product Code',$this->moduleName));
@@ -170,6 +197,9 @@ class Vtiger_InventoryPDFController {
 		return $labelModel;
 	}
 
+	/**
+	 * @return Vtiger_PDF_Model
+	 */
 	function buildSummaryModel() {
 		$associated_products = $this->associated_products;
 		$final_details = $associated_products[1]['final_details'];
@@ -237,6 +267,9 @@ class Vtiger_InventoryPDFController {
 		return $summaryModel;
 	}
 
+	/**
+	 * @return Vtiger_PDF_Model
+	 */
 	function buildHeaderModel() {
 		$headerModel = new Vtiger_PDF_Model();
 		$headerModel->set('title', $this->buildHeaderModelTitle());
@@ -312,6 +345,9 @@ class Vtiger_InventoryPDFController {
 		return $modelColumnRight;
 	}
 
+	/**
+	 * @return Vtiger_PDF_Model
+	 */
 	function buildFooterModel() {
 		$footerModel = new Vtiger_PDF_Model();
 		$footerModel->set(Vtiger_PDF_InventoryFooterViewer::$DESCRIPTION_DATA_KEY, from_html($this->focusColumnValue('description')));
@@ -319,6 +355,9 @@ class Vtiger_InventoryPDFController {
 		return $footerModel;
 	}
 
+	/**
+	 * @return Vtiger_PDF_Model
+	 */
 	function buildFooterLabelModel() {
 		$labelModel = new Vtiger_PDF_Model();
 		$labelModel->set(Vtiger_PDF_InventoryFooterViewer::$DESCRIPTION_LABEL_KEY, getTranslatedString('Description',$this->moduleName));
@@ -326,22 +365,34 @@ class Vtiger_InventoryPDFController {
 		return $labelModel;
 	}
 
+	/**
+	 * @return Vtiger_PDF_Model
+	 */
 	function buildPagerModel() {
 		$footerModel = new Vtiger_PDF_Model();
 		$footerModel->set('format', '-%s-');
 		return $footerModel;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getWatermarkContent() {
 		return '';
 	}
 
+	/**
+	 * @return Vtiger_PDF_Model
+	 */
 	function buildWatermarkModel() {
 		$watermarkModel = new Vtiger_PDF_Model();
 		$watermarkModel->set('content', $this->getWatermarkContent());
 		return $watermarkModel;
 	}
 
+	/**
+	 * @return string
+	 */
 	function buildHeaderBillingAddress() {
 		$billPoBox	= $this->focusColumnValues(array('bill_pobox'));
 		$billStreet = $this->focusColumnValues(array('bill_street'));
@@ -354,6 +405,9 @@ class Vtiger_InventoryPDFController {
 		return $address;
 	}
 
+	/**
+	 * @return string
+	 */
 	function buildHeaderShippingAddress() {
 		$shipPoBox	= $this->focusColumnValues(array('ship_pobox'));
 		$shipStreet = $this->focusColumnValues(array('ship_street'));
@@ -409,6 +463,9 @@ class Vtiger_InventoryPDFController {
 		return decode_html($label[$id]);
 	}
 
+	/**
+	 * @return string
+	 */
 	function joinValues($values, $delimeter= "\n") {
 		$valueString = '';
 		foreach($values as $value) {
@@ -418,6 +475,9 @@ class Vtiger_InventoryPDFController {
 		return rtrim($valueString, $delimeter);
 	}
 
+	/**
+	 * @return string
+	 */
 	function formatNumber($value) {
 		return number_format($value);
 	}
@@ -452,6 +512,9 @@ class Vtiger_InventoryPDFController {
 	}
 
 	// 子モジュールの値反映
+	/**
+	 * @return string
+	 */
 	private static function getMergedChildDescription($template, $recordId, $startcount, $limitcount)
 	{
 		$childblocks = preg_split('/<tr((?:(?!<).)*)>((?:(?!<tr).)*)\$loop-child\$.*?<\/tr>/is', $template);
@@ -693,6 +756,9 @@ class Vtiger_InventoryPDFController {
 	}
 
 	// 製品サービスの値反映
+	/**
+	 * @return string
+	 */
 	private static function getMergedProductsDescription($template, $moduleName, $recordId)
 	{
 		$blocks = preg_split('/<tr((?:(?!<).)*)>((?:(?!<tr).)*)\$loop-products\$.*?<\/tr>/is', $template);
@@ -742,6 +808,9 @@ class Vtiger_InventoryPDFController {
 		return $returnstring;
 	}
 
+	/**
+	 * @return string
+	 */
 	private static function getMergeInventoryBlock($blocktemplate, $relatedProducts, $prefix) {
 		if(empty($relatedProducts)) {
 			return '';
@@ -833,6 +902,9 @@ class Vtiger_InventoryPDFController {
 	}
 
 	//内訳を作成するために追加した変数をPDFテンプレートで表示できるように設定
+	/**
+	 * @return string
+	 */
 	private static function getMergeTaxInfoBlock($blocktemplate, $relatedProducts, $prefix) {
 		$convertedArray = array();
 		$cnt = 1;
@@ -1050,6 +1122,9 @@ class Vtiger_InventoryPDFController {
 	}
 
 
+	/**
+	 * @return bool|string|null
+	 */
 	private static function customFunction_if($comparator, $operator, $comparisonDestination, $iftrue, $iffalse)
 	{
 
@@ -1174,11 +1249,17 @@ class Vtiger_InventoryPDFController {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	private static function customFunction_datefmt($comparator, $dateformatstring)
 	{
 		return date(strip_tags($dateformatstring), strtotime(strip_tags($comparator)));
 	}
 
+	/**
+	 * @return string|null
+	 */
 	private static function customFunction_strreplace($comparator, $pattern, $replacement){
 		return preg_replace('/'.strip_tags($pattern).'/', strip_tags($replacement), strip_tags($comparator));
 	}
@@ -1428,6 +1509,9 @@ class Vtiger_InventoryPDFController {
 		return $template;
 	}
 
+	/**
+	 * @return float|int
+	 */
 	public static function checkLoopPerPageCount($template, $recordId)
 	{
 		$childblocks = preg_split('/<tr((?:(?!<).)*)>((?:(?!<tr).)*)\$loop-child\$.*?<\/tr>/is', $template);

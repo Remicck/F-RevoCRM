@@ -21,6 +21,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
 		$this->exposeMethod('updateDuplicateHandling');
     }
 
+    /**
+     * @return void
+     */
     public function add(Vtiger_Request $request) {
         global $custom_field_limit;
         $type = $request->get('fieldType');
@@ -69,6 +72,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
         return $adb->query_result($result, 0, "cf_count");
     }
 
+    /**
+     * @return void
+     */
     public function save(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
         $fieldId = $request->get('fieldid');
@@ -152,6 +158,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
 		$response->emit();
 	}
 
+    /**
+     * @return void
+     */
     public function delete(Vtiger_Request $request) {
         $fieldId = $request->get('fieldid');
         $fieldInstance = Settings_LayoutEditor_Field_Model::getInstance($fieldId);
@@ -181,6 +190,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     private function _deleteField($fieldInstance) {
         $sourceModule = $fieldInstance->get('block')->module->name;
         $fieldLabel = $fieldInstance->get('label');
@@ -196,6 +208,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
         Settings_Workflows_Record_Model::deleteUpadateFieldWorkflow($moduleName, $fieldInstance->getFieldName());
     }
 
+    /**
+     * @return void
+     */
     public function move(Vtiger_Request $request) {
         $updatedFieldsList = $request->get('updatedFields');
         
@@ -211,6 +226,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
         $response->emit();
     }
 
+    /**
+     * @return void
+     */
     public function unHide(Vtiger_Request $request) {
         $response = new Vtiger_Response();
         try{
@@ -230,6 +248,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
 
     }
 
+	/**
+	 * @return void
+	 */
 	public function updateDuplicateHandling(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
 		try {
@@ -246,6 +267,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
 		$response->emit();
 	}
 
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

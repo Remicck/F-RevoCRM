@@ -37,6 +37,9 @@ class Inventory_GetTaxes_Action extends Vtiger_Action_Controller {
 		return $taxes;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$decimalPlace = getCurrencyDecimalPlaces();
 		$currencyId = $request->get('currency_id');

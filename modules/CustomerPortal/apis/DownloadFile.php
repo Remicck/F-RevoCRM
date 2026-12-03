@@ -10,6 +10,9 @@
 
 class CustomerPortal_DownloadFile extends CustomerPortal_API_Abstract {
 
+	/**
+	 * @return CustomerPortal_API_Response|null
+	 */
 	function process(CustomerPortal_API_Request $request) {
 		global $adb;
 		$current_user = $this->getActiveUser();
@@ -120,6 +123,7 @@ class CustomerPortal_DownloadFile extends CustomerPortal_API_Abstract {
 
 	/**
 	 * Function to update the download count of a file
+	 * @return bool
 	 */
 	function updateDownloadCount($id) {
 		global $adb, $log;

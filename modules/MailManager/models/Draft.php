@@ -17,10 +17,16 @@ class MailManager_Draft_Model {
 
 	static $totalDraftCount;
 
+	/**
+	 * @return MailManager_Draft_Model
+	 */
 	public static function getInstance() {
 		return new self();
 	}
 
+	/**
+	 * @return MailManager_DraftFolder_Model
+	 */
 	public function folderInstance() {
 		return new MailManager_DraftFolder_Model('Drafts');
 	}
@@ -36,6 +42,9 @@ class MailManager_Draft_Model {
 		return $draftMails;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function constructAllClause($query) {
 		$fields = array('bccmail','ccmail','subject','saved_toid','description');
 		for($i=0; $i<php7_count($fields); $i++) {
@@ -196,6 +205,9 @@ class MailManager_Draft_Model {
 		return $email->id;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function saveEmailParentRel($emailId, $parentIds) {
 		$db = PearDatabase::getInstance();
 
@@ -254,6 +266,9 @@ class MailManager_Draft_Model {
 		return $uploadResponse;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getParentFromEmails($to_string) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 
@@ -283,6 +298,9 @@ class MailManager_Draft_Model {
 		return $upload->handleUpload($filePath, false);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function saveEmailDocumentRel($emailId, $documentId) {
 		$db = PearDatabase::getInstance();
 		if(!empty($emailId) && !empty($documentId)) {
@@ -291,6 +309,9 @@ class MailManager_Draft_Model {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function saveAttachmentRel($crmid, $attachId) {
 		$db = PearDatabase::getInstance();
 		if(!empty($crmid) && !empty($attachId)) {
@@ -299,6 +320,9 @@ class MailManager_Draft_Model {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function deleteMail($ids) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$focus = CRMEntity::getInstance('Emails');
@@ -308,6 +332,9 @@ class MailManager_Draft_Model {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function deleteAttachment($request) {
 		$db = PearDatabase::getInstance();
 		$emailid = $request->get('emailid');

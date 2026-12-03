@@ -25,6 +25,9 @@ class Calendar_CalendarUserActions_Action extends Vtiger_Action_Controller{
 		return $permissions;
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode) && $this->isMethodExposed($mode)) {

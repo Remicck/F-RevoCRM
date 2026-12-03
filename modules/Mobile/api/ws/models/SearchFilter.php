@@ -18,14 +18,23 @@ class Mobile_WS_SearchFilterModel extends Mobile_WS_FilterModel {
 		$this->moduleName = $moduleName;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function query() {
 		return false;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function queryParameters() {
 		return false;
 	}
 	
+	/**
+	 * @return void
+	 */
 	function setCriterias($criterias) {
 		$this->criterias = $criterias;
 	}
@@ -50,6 +59,9 @@ class Mobile_WS_SearchFilterModel extends Mobile_WS_FilterModel {
 		return vtws_query($query, $this->getUser()); 
 	}
 	
+	/**
+	 * @return Mobile_WS_SearchFilterModel
+	 */
 	static function modelWithCriterias($moduleName, $criterias = false) {
 		$model = new Mobile_WS_SearchFilterModel($moduleName);
 		$model->setCriterias($criterias);

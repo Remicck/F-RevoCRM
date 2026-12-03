@@ -37,6 +37,7 @@ class CRMEntity {
 	/**
 	 * Detect if we are in bulk save mode, where some features can be turned-off
 	 * to improve performance.
+	 * @return bool
 	 */
 	static function isBulkSaveMode() {
 		global $VTIGER_BULK_SAVE_MODE;
@@ -46,6 +47,9 @@ class CRMEntity {
 		return false;
 	}
 
+	/**
+	 * @return object
+	 */
 	static function getInstance($module) {
 		$modName = $module;
 		if ($module == 'Calendar' || $module == 'Events') {
@@ -67,6 +71,7 @@ class CRMEntity {
 
 	/**
 	 * Function which indicates whether to chagne the modified time or not while saving
+	 * @return bool
 	 */
 	static function isTimeStampNoChangeMode(){
 		global $VTIGER_TIMESTAMP_NO_CHANGE_MODE;
@@ -78,6 +83,7 @@ class CRMEntity {
 
 	/**
 	 * Function which will used to initialize object properties 
+	 * @return void
 	 */
 	function initialize() {
 		$moduleName = $this->moduleName;
@@ -96,6 +102,9 @@ class CRMEntity {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function saveentity($module, $fileid = '') {
 		global $current_user, $adb; //$adb added by raju for mass mailing
 		$insertion_mode = $this->mode;
@@ -260,6 +269,7 @@ class CRMEntity {
 
 	/** Function to insert values in the vtiger_crmentity for the specified module
 	 * @param $module -- module:: Type varchar
+	 * @return void
 	 */
 	function insertIntoCrmEntity($module, $fileid = '') {
 		global $adb;
@@ -401,6 +411,7 @@ class CRMEntity {
 	/** Function to insert values in the specifed table for the specified module
 	 * @param $table_name -- table name:: Type varchar
 	 * @param $module -- module:: Type varchar
+	 * @return void
 	 */
 	function insertIntoEntityTable($table_name, $module, $fileid = '') {
 		global $log;
@@ -765,6 +776,9 @@ class CRMEntity {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function insertTags_atImportMode($module){
         $db = PearDatabase::getInstance();
         $currentUser = Users_Record_Model::getCurrentUserModel();
@@ -818,6 +832,7 @@ class CRMEntity {
 	/** Function to delete a record in the specifed table
 	 * @param $table_name -- table name:: Type varchar
 	 * The function will delete a record .The id is obtained from the class variable $this->id and the columnname got from $this->tab_name_index[$table_name]
+	 * @return void
 	 */
 	function deleteRelation($table_name) {
 		global $adb;
@@ -866,6 +881,7 @@ class CRMEntity {
 	 * Retrieve record information of the module
 	 * @param int $record - crmid of record
 	 * @param string $module - module name
+	 * @return void
 	 */
 	function retrieve_entity_info($record, $module, $allowDeleted = false) {
 		global $adb, $log, $app_strings, $current_user;
@@ -1035,6 +1051,7 @@ class CRMEntity {
 
 	/** Function to saves the values in all the tables mentioned in the class variable $tab_name for the specified module
 	 * @param $module -- module:: Type varchar
+	 * @return void
 	 */
 	function save($module_name, $fileid = '') {
 		global $log,$adb;
@@ -1125,6 +1142,9 @@ class CRMEntity {
 		return $response;
 	}
 
+	/**
+	 * @return list<static>|null
+	 */
 	function process_full_list_query($query) {
 		$this->log->debug("CRMEntity:process_full_list_query");
 		$result = & $this->db->query($query, false);
@@ -1165,6 +1185,7 @@ class CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @return void
 	 */
 	function mark_deleted($id) {
 		global $current_user;
@@ -1175,6 +1196,9 @@ class CRMEntity {
 		self::updateBasicInformation($this->moduleName, $id);
 	}
 
+	/**
+	 * @return $this|null
+	 */
 	function retrieve_by_string_fields($fields_array, $encode = true) {
 		$where_clause = $this->get_where($fields_array);
 
@@ -1201,6 +1225,9 @@ class CRMEntity {
 	// the value is the method name within that bean that will do extra
 	// processing for that vtiger_field. example: 'full_name'=>'get_names_from_full_name'
 
+	/**
+	 * @return void
+	 */
 	function process_special_fields() {
 		foreach ($this->special_functions as $func_name) {
 			if (method_exists($this, $func_name)) {
@@ -1212,6 +1239,7 @@ class CRMEntity {
 	/**
 	 * Function to check if the custom vtiger_field vtiger_table exists
 	 * return true or false
+	 * @return bool
 	 */
 	function checkIfCustomTableExists($tablename) {
 		global $adb;
@@ -1229,6 +1257,7 @@ class CRMEntity {
 	/**
 	 * function to construct the query to fetch the custom vtiger_fields
 	 * return the query to fetch the custom vtiger_fields
+	 * @return string
 	 */
 	function constructCustomQueryAddendum($tablename, $module) {
 		global $adb;
@@ -1271,6 +1300,7 @@ class CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @return void
 	 */
 	function track_view($user_id, $current_module, $id = '') {
 		$this->log->debug("About to call vtiger_tracker (user_id, module_name, item_id)($user_id, $current_module, $this->id)");
@@ -1307,6 +1337,7 @@ class CRMEntity {
 
 	/**
 	 * Function to make change to column fields, depending on the current user's accessibility for the fields
+	 * @return void
 	 */
 	function apply_field_security($moduleName = '') {
 		global $current_user, $currentModule;
@@ -1343,6 +1374,7 @@ class CRMEntity {
 
 	/**
 	 * Function to initialize the importable fields array, based on the User's accessibility to the fields
+	 * @return void
 	 */
 	function initImportableFields($module) {
 		global $current_user, $adb;
@@ -1377,7 +1409,10 @@ class CRMEntity {
 		}
 	}
 
-	/** Function to initialize the required fields array for that particular module */
+	/**
+	 * Function to initialize the required fields array for that particular module
+	 * @return void
+	 */
 	function initRequiredFields($module) {
 		global $adb;
 
@@ -1391,7 +1426,10 @@ class CRMEntity {
 		}
 	}
 
-	/** Function to delete an entity with given Id */
+	/**
+	 * Function to delete an entity with given Id
+	 * @return void
+	 */
 	function trash($module, $id) {
 		global $log, $current_user, $adb;
 
@@ -1421,7 +1459,10 @@ class CRMEntity {
 		}
 	}
 
-	/** Function to unlink all the dependent entities of the given Entity by Id */
+	/**
+	 * Function to unlink all the dependent entities of the given Entity by Id
+	 * @return void
+	 */
 	function unlinkDependencies($module, $id) {
 		global $log;
 
@@ -1455,7 +1496,10 @@ class CRMEntity {
 		}
 	}
 
-	/** Function to unlink an entity with given Id from another entity */
+	/**
+	 * Function to unlink an entity with given Id from another entity
+	 * @return void
+	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
 		global $log, $currentModule;
 		if($return_module == 'Documents') {
@@ -1486,6 +1530,7 @@ class CRMEntity {
 	/** Function to restore a deleted record of specified module with given crmid
 	 * @param $module -- module name:: Type varchar
 	 * @param $entity_ids -- list of crmids :: Array
+	 * @return void
 	 */
 	function restore($module, $id) {
 		global $current_user, $adb;
@@ -1522,7 +1567,10 @@ class CRMEntity {
 		$this->db->println("TRANS restore ends");
 	}
 
-	/** Function to restore all the related records of a given record by id */
+	/**
+	 * Function to restore all the related records of a given record by id
+	 * @return void
+	 */
 	function restoreRelatedRecords($module, $record) {
 
 		$result = $this->db->pquery('SELECT * FROM vtiger_relatedlists_rb WHERE entityid = ?', array($record));
@@ -1560,6 +1608,7 @@ class CRMEntity {
 
 	/**
 	 * Function to initialize the sortby fields array
+	 * @return void
 	 */
 	function initSortByField($module) {
 		global $adb, $log;
@@ -1641,6 +1690,9 @@ class CRMEntity {
 	// END
 
 	/* Function to check if module sequence numbering is configured for the given module or not */
+	/**
+	 * @return bool
+	 */
 	function isModuleSequenceConfigured($module) {
 		$adb = PearDatabase::getInstance();
 		$result = $adb->pquery('SELECT 1 FROM vtiger_modentity_num WHERE semodule = ? AND active = 1', array($module));
@@ -1663,6 +1715,9 @@ class CRMEntity {
 	// END
 
 	/* Function to check if the mod number already exits */
+	/**
+	 * @return bool
+	 */
 	function checkModuleSeqNumber($table, $column, $no) {
 		global $adb;
         $table = Vtiger_Util_Helper::validateStringForSql($table);
@@ -1740,6 +1795,9 @@ class CRMEntity {
 		return $returninfo;
 	}
     
+    /**
+     * @return string
+     */
     function getSequnceNumber($curid){
         $strip = strlen($curid) - strlen($curid + 1);
         if ($strip < 0)
@@ -1814,6 +1872,7 @@ class CRMEntity {
 
 	/**
 	 * For Record View Notification
+	 * @return bool
 	 */
 	function isViewed($crmid = false) {
 		if (!$crmid) {
@@ -1845,6 +1904,9 @@ class CRMEntity {
 		return false;
 	}
 
+	/**
+	 * @return int
+	 */
 	function __timediff($d1, $d2) {
 		list($t1_1, $t1_2) = explode(' ', $d1);
 		list($t1_y, $t1_m, $t1_d) = explode('-', $t1_1);
@@ -1863,6 +1925,9 @@ class CRMEntity {
 		return $t2 - $t1;
 	}
 
+	/**
+	 * @return void
+	 */
 	function markAsViewed($userid) {
 		global $adb;
 		$adb->pquery("UPDATE vtiger_crmentity set viewedtime=? WHERE crmid=? AND smownerid=?", Array(date('Y-m-d H:i:s', time()), $this->id, $userid));
@@ -1876,6 +1941,7 @@ class CRMEntity {
 	 * @param Integer $crmid This module record number
 	 * @param String $with_module Related module name
 	 * @param mixed $with_crmid Integer or Array of related module record number
+	 * @return void
 	 */
 	function save_related_module($module, $crmid, $with_module, $with_crmid) {
 		global $adb;
@@ -1908,6 +1974,7 @@ class CRMEntity {
 	 * @param Integer $crmid This module record number
 	 * @param String $with_module Related module name
 	 * @param mixed $with_crmid Integer or Array of related module record number
+	 * @return void
 	 */
 	function delete_related_module($module, $crmid, $with_module, $with_crmid) {
 		global $adb;
@@ -2184,6 +2251,7 @@ class CRMEntity {
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb, $log;
@@ -2243,6 +2311,9 @@ class CRMEntity {
 	 * returns the query string formed on fetching the related data for report for primary module
 	 */
 
+	/**
+	 * @return string
+	 */
 	function generateReportsQuery($module, $queryPlanner) {
 		global $adb;
 		$primary = CRMEntity::getInstance($module);
@@ -2357,6 +2428,9 @@ class CRMEntity {
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
 
+	/**
+	 * @return string
+	 */
 	function generateReportsSecQuery($module, $secmodule,$queryPlanner, $reportid = false) {
 		global $adb;
 		$secondary = CRMEntity::getInstance($secmodule);
@@ -2477,6 +2551,9 @@ class CRMEntity {
 		return $query;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getReportsUiType10Query($module, $queryPlanner){
 		$adb = PearDatabase::getInstance();
 		$relquery = '';
@@ -2577,6 +2654,9 @@ class CRMEntity {
 	 * returns the query string formed on fetching the related data for report for security of the module
 	 */
 
+	/**
+	 * @return string
+	 */
 	function getListViewSecurityParameter($module) {
 		$tabid = getTabid($module);
 		global $current_user;
@@ -2610,6 +2690,9 @@ class CRMEntity {
 	 * returns the query string formed on relating the primary module and secondary module
 	 */
 
+	/**
+	 * @return string
+	 */
 	function getRelationQuery($module, $secmodule, $table_name, $column_name, $queryPlanner, $reportid = false) {
 		global $adb;
 
@@ -2785,6 +2868,7 @@ class CRMEntity {
 	 * This function handles the import for uitype 10 fieldtype
 	 * @param string $module - the current module name
 	 * @param string $fieldname fieldname - the related to field name
+	 * @return bool
 	 */
 	function add_related_to($module, $fieldname) {
 		global $adb, $imported_ids, $current_user;
@@ -2861,6 +2945,7 @@ class CRMEntity {
 	 * Filter in-active fields based on type
 	 *
 	 * @param String $module
+	 * @return void
 	 */
 	function filterInactiveFields($module) {
 		if ($this->__inactive_fields_filtered) {
@@ -2901,7 +2986,10 @@ class CRMEntity {
 		$this->__inactive_fields_filtered = true;
 	}
 
-	/** END * */
+	/**
+	 * END *
+	 * @return string
+	 */
 	function buildSearchQueryForFieldTypes($uitypes, $value=false) {
 		global $adb;
 
@@ -3011,6 +3099,7 @@ class CRMEntity {
 	 * @param mixed $user
 	 * @param mixed $parentRole
 	 * @param mixed $userGroups
+	 * @return string
 	 */
 	function getNonAdminUserAccessQuery($user, $parentRole, $userGroups) {
 		$query = "(SELECT $user->id as id) UNION (SELECT vtiger_user2role.userid AS userid FROM " .
@@ -3026,6 +3115,7 @@ class CRMEntity {
 	/**
 	 *Function to get all the users under groups
 	 * @param mixed $userGroups
+	 * @return string
 	 */
 	function getNonAdminUserGroupAccessQuery($userGroups) {
 		$query .= " UNION (SELECT groupid FROM vtiger_groups WHERE groupid IN (".implode(",", $userGroups)."))";
@@ -3036,6 +3126,7 @@ class CRMEntity {
 	 *
 	 * @param mixed $module
 	 * @param mixed $user
+	 * @return string
 	 */
 	function getNonAdminModuleAccessQuery($module, $user) {
 		require('user_privileges/sharing_privileges_' . $user->id . '.php');
@@ -3060,6 +3151,7 @@ class CRMEntity {
 	 * @param mixed $user
 	 * @param mixed $parentRole
 	 * @param mixed $userGroups
+	 * @return bool
 	 */
 	protected function setupTemporaryTable($tableName, $tabId, $user, $parentRole, $userGroups) {
 		$module = null;
@@ -3144,6 +3236,7 @@ class CRMEntity {
 	/**
 	 * Function to clear the fields which needs to be saved only once during the Save of the record
 	 * For eg: Comments of HelpDesk should be saved only once during one save of a Trouble Ticket
+	 * @return void
 	 */
 	function clearSingletonSaveFields() {
 		return;
@@ -3151,6 +3244,7 @@ class CRMEntity {
 
 	/**
 	 * Function to track when a new record is linked to a given record
+	 * @return void
 	 */
 	function trackLinkedInfo($module, $crmid, $with_module, $with_crmid) {
 		global $current_user;
@@ -3224,6 +3318,7 @@ class CRMEntity {
 
 	/**
 	 * Function to track when a record is unlinked to a given record
+	 * @return void
 	 */
 	function trackUnLinkedInfo($module, $crmid, $with_module, $with_crmid) {
 		global $current_user;
@@ -3364,6 +3459,7 @@ class CRMEntity {
 	 * 基本情報をvtiger_crmentityから各テーブルのカラムにコピーする
 	 * @params $modulename モジュール名、未指定の場合は全モジュール
 	 * @params $id レコードID、未指定の場合は全レコード
+	 * @return void
 	 */
 	public static function updateBasicInformation($modulename = null, $id = null, $ignoreModules = array()) {
 		global $adb;
@@ -3474,21 +3570,33 @@ class TrackableObject implements ArrayAccess, IteratorAggregate {
 		return $this->changed;
 	}
 
+	/**
+	 * @return void
+	 */
 	function startTracking() {
 		if($this->tracking && $this->trackingEnabled) return;
 		$this->tracking = true;
 		$this->changed = array();
 	}
 
+	/**
+	 * @return void
+	 */
 	function restartTracking() {
 		$this->tracking = true;
 		$this->startTracking();
 	}
 
+	/**
+	 * @return void
+	 */
 	function pauseTracking() {
 		$this->tracking = false;
 	}
 
+	/**
+	 * @return void
+	 */
 	function resumeTracking() {
 		if($this->trackingEnabled)
 			$this->tracking = true;
@@ -3498,6 +3606,9 @@ class TrackableObject implements ArrayAccess, IteratorAggregate {
 		return $this->storage;
 	}
 
+	/**
+	 * @return list<int|string>
+	 */
 	function getColumnFieldNames(){
 		return array_keys($this->storage);
 	}

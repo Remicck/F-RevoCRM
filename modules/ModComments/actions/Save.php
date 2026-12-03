@@ -11,6 +11,9 @@
 
 class ModComments_Save_Action extends Vtiger_Save_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();

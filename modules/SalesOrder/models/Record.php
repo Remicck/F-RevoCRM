@@ -13,12 +13,18 @@
  */
 class SalesOrder_Record_Model extends Inventory_Record_Model {
 
+	/**
+	 * @return string
+	 */
 	function getCreateInvoiceUrl() {
 		$invoiceModuleModel = Vtiger_Module_Model::getInstance('Invoice');
 
 		return "index.php?module=".$invoiceModuleModel->getName()."&view=".$invoiceModuleModel->getEditViewName()."&salesorder_id=".$this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	function getCreatePurchaseOrderUrl() {
 		$purchaseOrderModuleModel = Vtiger_Module_Model::getInstance('PurchaseOrder');
 		return "index.php?module=".$purchaseOrderModuleModel->getName()."&view=".$purchaseOrderModuleModel->getEditViewName()."&salesorder_id=".$this->getId();

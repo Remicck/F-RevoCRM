@@ -43,6 +43,9 @@ abstract class EntityMeta{
 		
 		$this->user = $user;
     }
+	/**
+	 * @return void
+	 */
 	protected function EntityMeta($webserviceObject,$user){
 		// PHP4-style constructor.
         // This will NOT be invoked, unless a sub-class that extends `foo` calls it.
@@ -178,6 +181,9 @@ abstract class EntityMeta{
 		return $this->user;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function hasMandatoryFields($row){
 		
 		$mandatoryFields = $this->getMandatoryFields();
@@ -192,6 +198,9 @@ abstract class EntityMeta{
 		return $hasMandatory;
 		
 	}
+	/**
+	 * @return bool
+	 */
 	public function isUpdateMandatoryFields($element){
 		if(!is_array($element)){
 			throw new WebServiceException(WebServiceErrorCode::$MANDFIELDSMISSING,
@@ -261,11 +270,17 @@ abstract class EntityMeta{
 		return $this->tableList;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEntityAccessControlQuery(){
 		$accessControlQuery = '';
 		return $accessControlQuery;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEntityDeletedQuery(){
 		$baseTable = $this->getEntityBaseTable();
 		if($this->getEntityName() == 'Leads') {

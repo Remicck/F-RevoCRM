@@ -16,6 +16,7 @@ class WSAPP {
 	 * Invoked when special actions are performed on the module.
 	 * @param String $modulename Module name
 	 * @param String $event_type Event Type (module.postinstall, module.disabled, module.enabled, module.preuninstall)
+	 * @return void
 	 */
 	function vtlib_handler($modulename, $event_type) {
 		if($event_type == 'module.postinstall') {
@@ -41,6 +42,9 @@ class WSAPP {
 		}
 	}
 	
+	/**
+	 * @return void
+	 */
 	function initCustomWebserviceOperations() {
 		$operations = array();
 
@@ -72,6 +76,9 @@ class WSAPP {
 		$this->registerCustomWebservices( $operations );
 	}
 	
+	/**
+	 * @return void
+	 */
 	function registerCustomWebservices( $operations ) {
 		global $adb;
 
@@ -103,6 +110,9 @@ class WSAPP {
 		}
 	}
 
+    /**
+     * @return void
+     */
     function registerHandlers(){
         global $adb;
 
@@ -124,6 +134,9 @@ class WSAPP {
              $adb->pquery("INSERT INTO vtiger_wsapp_handlerdetails VALUES(?,?,?)",array($appHandlerDetails['type'],$appHandlerDetails['handlerclass'],$appHandlerDetails['handlerpath']));
     }
     
+    /**
+     * @return void
+     */
     function registerVtigerCRMApp(){
        $db = PearDatabase::getInstance();
         $appName = "vtigerCRM";
@@ -132,6 +145,9 @@ class WSAPP {
         $db->pquery("INSERT INTO vtiger_wsapp (name, appkey,type) VALUES(?,?,?)", array($appName, $uid,$type));
     }
 
+	/**
+	 * @return void
+	 */
 	function registerWsappWorkflowhandler(){
 		$db = PearDatabase::getInstance();
 		$em = new VTEventsManager($db);
@@ -140,6 +156,9 @@ class WSAPP {
 		$em->registerHandler('vtiger.entity.aftersave', 'modules/WSAPP/WorkFlowHandlers/WSAPPAssignToTracker.php', 'WSAPPAssignToTracker','',$dependentEventHandlersJson);
 	}
 
+	/**
+	 * @return void
+	 */
 	function registerSynclibEventHandler(){
 		$className='WSAPP_VtigerSyncEventHandler';
 		$path = 'modules/WSAPP/synclib/handlers/VtigerSyncEventHandler.php';

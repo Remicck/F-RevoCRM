@@ -10,6 +10,9 @@
 
 Class Settings_Profiles_Edit_View extends Settings_Vtiger_Index_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
         $this->initialize($request);
         $qualifiedModuleName = $request->getModule(false);
@@ -18,6 +21,9 @@ Class Settings_Profiles_Edit_View extends Settings_Vtiger_Index_View {
 		$viewer->view('EditView.tpl', $qualifiedModuleName);
 	}
     
+    /**
+     * @return void
+     */
     public function initialize(Vtiger_Request $request) {
         $viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();
@@ -73,6 +79,7 @@ Class Settings_Profiles_Edit_View extends Settings_Vtiger_Index_View {
      * Setting module related Information to $viewer (for Vtiger7)
      * @param mixed $request
      * @param mixed $moduleModel
+     * @return void
      */
     public function setModuleInfo($request, $moduleModel){
     }

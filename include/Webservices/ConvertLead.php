@@ -264,6 +264,9 @@ function vtws_populateConvertLeadEntities($entityvalue, $entity, $entityHandler,
 }
 
 //function to handle the transferring of related records for lead
+/**
+ * @return bool
+ */
 function vtws_convertLeadTransferHandler($leadIdComponents, $entityIds, $element) {
 
 	try {
@@ -276,6 +279,9 @@ function vtws_convertLeadTransferHandler($leadIdComponents, $entityIds, $element
 	return true;
 }
 
+/**
+ * @return void
+ */
 function vtws_updateConvertLeadStatus($entityIds, $leadId, $user) {
 	global $adb, $log;
 	$leadIdComponents = vtws_getIdComponents($leadId);

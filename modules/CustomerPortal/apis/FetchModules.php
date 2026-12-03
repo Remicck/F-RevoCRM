@@ -10,6 +10,9 @@
 
 class CustomerPortal_FetchModules extends CustomerPortal_API_Abstract {
 
+	/**
+	 * @return CustomerPortal_API_Response|null
+	 */
 	function process(CustomerPortal_API_Request $request) {
 		$current_user = $this->getActiveUser();
 		$response = new CustomerPortal_API_Response();

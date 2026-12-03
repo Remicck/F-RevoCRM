@@ -13,6 +13,9 @@ class Settings_CronTasks_LogAjax_View extends Settings_Vtiger_IndexAjax_View {
 	/** 一度に表示する行数。ログは追記され続けるため末尾だけを読む */
 	const DISPLAY_LINES = 300;
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();

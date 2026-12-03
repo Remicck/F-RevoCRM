@@ -10,6 +10,9 @@
 
 class CustomerPortal_Settings_Utils {
 
+	/**
+	 * @return string
+	 */
 	static function getDefaultMode($module) {
 		global $adb;
 		$sql = "SELECT vtiger_customerportal_fields.records_visible FROM vtiger_customerportal_fields

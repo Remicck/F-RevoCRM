@@ -57,6 +57,7 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     /**
      * Function to set Rss Object
      * @param object $rss - rss fetched object
+     * @return Vtiger_Base_Model
      */
     public function setRssObject($rss) {
         return $this->set('rss',$rss->items);
@@ -65,6 +66,7 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     /**
      * Function to set Rss values
      * @param object $rss - Rss fetched object
+     * @return void
      */
     public function setRssValues($rss) {
         $this->set('rsstitle', $rss->channel["title"]);
@@ -99,6 +101,7 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function to delete a record
+     * @return void
      */
     public function delete() {
         $db = PearDatabase::getInstance();
@@ -110,6 +113,7 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function to make a record default for an rss record
+     * @return void
      */
     public function makeDefault() {
         $db = PearDatabase::getInstance();
@@ -192,6 +196,7 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function to get the default rss
+     * @return void
      */
     public function getDefaultRss() {
         $db = PearDatabase::getInstance();

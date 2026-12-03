@@ -75,6 +75,9 @@ class Users_Field_Model extends Vtiger_Field_Model {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isJoditEditor() {
 		if($this->getName() == 'signature') {
 			return true;
@@ -191,6 +194,7 @@ class Users_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function which will check if empty piclist option should be given
+	 * @return bool
 	 */
 	public function isEmptyPicklistOptionAllowed() {
 		// cf関連のフィールドの場合は、空の値を許可する

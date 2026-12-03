@@ -12,6 +12,9 @@ require_once('modules/com_vtiger_workflow/tasks/VTEmailTask.inc');
 
 class VTSendNotificationTask extends VTEmailTask {
 
+	/**
+	 * @return void
+	 */
 	public function doTask($entity) {
 		global $adb, $current_user;
 		$util = new VTWorkflowUtils();

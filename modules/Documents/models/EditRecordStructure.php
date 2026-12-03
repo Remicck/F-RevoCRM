@@ -24,6 +24,7 @@ class Documents_EditRecordStructure_Model extends Vtiger_EditRecordStructure_Mod
 	 * 読み取り専用項目を構造に含めるかどうかを切り替える
 	 *
 	 * @param bool $include
+	 * @return void
 	 */
 	public static function setIncludeReadonlyFields($include) {
 		self::$includeReadonlyFields = (bool) $include;

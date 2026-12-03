@@ -22,15 +22,24 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 		array('name' => 'unicode', 'label' => 'Character Set', 'type' => 'picklist', 'picklistvalues' => array('1' => 'Unicode', '0' => 'GSM', 'auto' => 'Auto Detect'))
 	);
 
+	/**
+	 * @return string
+	 */
 	public function getName() {
 		return 'SolutionsInfini';
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setAuthParameters($username, $password) {
 		$this->username = $username;
 		$this->password = $password;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setParameter($key, $value) {
 		$this->parameters[$key] = $value;
 	}
@@ -46,6 +55,9 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 		return self::$REQUIRED_PARAMETERS;
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	public function getServiceURL($type = false) {
 		if ($type) {
 			switch (strtoupper($type)) {
@@ -112,6 +124,9 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 		return $results;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function checkstatus($status) {
 		if ($status == 'AWAITED-DLR') {
 			$result = self::MSG_STATUS_PROCESSING;
@@ -145,6 +160,9 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 		return $result;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getProviderEditFieldTemplateName() {
 		return 'BaseProviderEditFields.tpl';
 	}

@@ -47,6 +47,9 @@ class Products_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 	 * Function to add relation for specified source record id and related record id list
 	 * @param <array> $request
 	 */
+	/**
+	 * @return void
+	 */
 	function addRelation($request) {
 		$sourceModule = $request->getModule();
 		$sourceRecordId = $request->get('src_record');
@@ -81,6 +84,7 @@ class Products_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 	/**
 	 * Function adds Products/Services-PriceBooks Relation
 	 * @param mixed $request
+	 * @return void
 	 */
 	function addListPrice($request) {
 		$sourceModule = $request->getModule();
@@ -97,6 +101,9 @@ class Products_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateShowBundles(Vtiger_Request $request) {
 		$sourceModule = $request->getModule();
 		$recordId = $request->get('record');
@@ -112,6 +119,9 @@ class Products_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateQuantity(Vtiger_Request $request) {
 		$sourceModule = $request->getModule();
 		$sourceRecordId = $request->get('src_record');
@@ -127,6 +137,9 @@ class Products_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function changeBundleCost(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');

@@ -85,6 +85,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to save the role
+	 * @return void
 	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
@@ -143,6 +144,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to recalculate user priviliges files
 	 * @param array $oldUsersList
+	 * @return void
 	 */
 	public function recalculate($oldUsersList) {
 		set_time_limit(vglobal('php_max_execution_time'));
@@ -221,6 +223,9 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 		return $usersList;
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function transferOwnership($transferToGroup) {
 		$db = PearDatabase::getInstance();
 		$groupId = $this->getId();
@@ -254,6 +259,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to delete the group
 	 * @param Settings_Groups_Record_Model $transferToGroup
+	 * @return void
 	 */
 	public function delete($transferToGroup) {
 		$db = PearDatabase::getInstance();
@@ -367,6 +373,9 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 	/* Function to get the instance of the group by Name
     * @param mixed $name -- name of the group
     * @return null/group instance
+    */
+   /**
+    * @return Settings_Groups_Record_Model|null
     */
    public static function getInstanceByName($name, $excludedRecordId = array()) {
        $db = PearDatabase::getInstance();

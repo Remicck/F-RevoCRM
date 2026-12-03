@@ -10,10 +10,16 @@
 
 class Settings_Roles_IndexAjax_View extends Settings_Roles_Index_View {
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return;
 	}
 
+	/**
+	 * @return void
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return;
 	}

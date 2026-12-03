@@ -76,6 +76,9 @@ class SyncServer {
 		return $mapping;
 	}
 
+	/**
+	 * @return void
+	 */
 	function idmap_storeRecordsInQueue($syncServerId,$recordDetails,$flag,$appid){
 		if(!is_array($recordDetails))
 			$recordDetails = array($recordDetails);
@@ -88,6 +91,9 @@ class SyncServer {
 		$db->pquery("INSERT INTO vtiger_wsapp_queuerecords(syncserverid,details,flag,appid) VALUES(?,?,?,?)",array($params));
 	}
 
+	/**
+	 * @return bool
+	 */
 	function checkIdExistInQueue($syncServerId){
 		$db = PearDatabase::getInstance();
 		$checkQuery = "SELECT syncserverid FROM vtiger_wsapp_queuerecords WHERE syncserverid=?";
@@ -97,6 +103,9 @@ class SyncServer {
 		return false;
 	}
 
+	/**
+	 * @return void
+	 */
 	function markRecordAsDeleteForAllCleints($recordValues){
 		$recordWsId = $recordValues['id'];
 		$modifiedTime = $recordValues['modifiedtime'];
@@ -125,6 +134,9 @@ class SyncServer {
 		return $syncServerId;
 	}
 
+	/**
+	 * @return void
+	 */
 	function deleteQueueRecords($syncServerIdList){
 		$db= PearDatabase::getInstance();
 		$deleteQuery = "DELETE FROM vtiger_wsapp_queuerecords WHERE syncserverid IN (".generateQuestionMarks($syncServerIdList).")";
@@ -133,6 +145,7 @@ class SyncServer {
 
 	/**
 	 * Create serverid-clientid record map for the application
+	 * @return void
 	 */
 	function idmap_put($appid, $serverid, $clientid,$clientModifiedTime,$serverModifiedTime,$serverAppId,$mode="save") {
 		$db = PearDatabase::getInstance(); 
@@ -158,6 +171,7 @@ class SyncServer {
 	 * @param  $clientid
 	 * @param  $modifiedTime
 	 * create mapping for server and client id
+	 * @return void
 	 */
 	function idmap_create($appid, $serverid, $clientid,$clientModifiedTime,$serverModifiedTime,$serverAppId){
 		$db = PearDatabase::getInstance();
@@ -172,6 +186,7 @@ class SyncServer {
 	 * @param mixed $clientid
 	 * @param mixed $modifiedTime
 	 * update the mapping of server and client id
+	 * @return void
 	 */
 	function idmap_update($appid, $serverid, $clientid,$clientModifiedTime,$serverModifiedTime,$serverAppId){
 		$db = PearDatabase::getInstance();
@@ -185,6 +200,7 @@ class SyncServer {
 	 * @param mixed $serverid
 	 * @param mixed $clientid
 	 * delete the mapping for client and server id
+	 * @return void
 	 */
 	function idmap_delete($appid, $serverid, $clientid,$serverAppId){
 		$db = PearDatabase::getInstance();
@@ -193,6 +209,9 @@ class SyncServer {
 	}
 
 
+	/**
+	 * @return void
+	 */
 	function idmap_updateMapDetails($appid,$clientid,$clientModifiedTime,$serverModifiedTime){
 		$db = PearDatabase::getInstance();
 		$db->pquery("UPDATE vtiger_wsapp_recordmapping SET clientmodifiedtime=?,servermodifiedtime=? WHERE appid=? and clientid=?",
@@ -210,6 +229,7 @@ class SyncServer {
 
 	/**
 	 * Register the application
+	 * @return array<string, string>
 	 */
 	function register($name,$type) {
 		if (empty($name)) {
@@ -439,6 +459,7 @@ class SyncServer {
 
 	/**
 	 * Update the missing serverid-clientid map as requested from application
+	 * @return void
 	 */
 	function map($key, $element, $user) {
 		if (empty($element)) return;

@@ -13,6 +13,9 @@ include_once 'include/Webservices/Retrieve.php';
 
 class PurchaseOrderHandler extends VTEventHandler {
 
+    /**
+     * @return void
+     */
     function handleEvent($eventName, $entityData) {
 
         $moduleName = $entityData->getModuleName();

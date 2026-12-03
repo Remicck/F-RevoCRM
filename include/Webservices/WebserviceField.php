@@ -84,10 +84,16 @@ class WebserviceField{
 		}
 	}
 
+	/**
+	 * @return WebserviceField
+	 */
 	public static function fromQueryResult($adb,$result,$rowNumber){
 		 return new WebserviceField($adb,$adb->query_result_rowdata($result,$rowNumber));
 	}
 
+	/**
+	 * @return WebserviceField
+	 */
 	public static function fromArray($adb,$row){
 		return new WebserviceField($adb,$row);
 	}
@@ -176,25 +182,40 @@ class WebserviceField{
 		return $this->uitype;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isReadOnly() {
 		if($this->readOnly == 1) return true;
 		return false;
 	}
 
+	/**
+	 * @return void
+	 */
 	private function setNullable($nullable){
 		$this->nullable = $nullable;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setDefault($value){
 		$this->default = $value;
 		$this->explicitDefaultValue = true;
 		$this->defaultValuePresent = true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setFieldDataType($dataType){
 		$this->fieldDataType = $dataType;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setReferenceList($referenceList){
 		$this->referenceList = $referenceList;
 	}
@@ -213,6 +234,9 @@ class WebserviceField{
 		}
 		return $tableFields;
 	}
+	/**
+	 * @return void
+	 */
 	public function fillColumnMeta(){
 		$tableFields = $this->getTableFields();
 		foreach ($tableFields as $fieldName => $dbField) {
@@ -297,6 +321,9 @@ class WebserviceField{
 		return null;
 	}
 
+	/**
+	 * @return string
+	 */
 	private function getFieldTypeFromTypeOfData(){
 		switch($this->fieldType){
 			case 'T': return "time";

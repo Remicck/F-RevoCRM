@@ -28,6 +28,9 @@
 			}
 		}
 		
+		/**
+		 * @return VTEventConditionParserParser
+		 */
 		private function getParser($expr){
 			$ass = new ANTLRStringStream($expr);
 			$lex = new VTEventConditionParserLexer($ass);

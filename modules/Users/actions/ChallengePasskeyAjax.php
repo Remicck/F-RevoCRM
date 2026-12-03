@@ -10,6 +10,9 @@
 
 class Users_ChallengePasskeyAjax_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return bool
+	 */
 	function loginRequired() {
 		return false;
 	}
@@ -22,6 +25,9 @@ class Users_ChallengePasskeyAjax_Action extends Vtiger_Action_Controller {
 		return true;
 	} 
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
         // チャレンジトークンを生成
         $challenge = base64_encode(random_bytes(32));

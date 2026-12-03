@@ -33,6 +33,9 @@ class Campaigns_DetailAjax_Action extends Vtiger_BasicAjax_Action {
 	public function checkPermission(Vtiger_Request $request) {
 		return parent::checkPermission($request);
 	}
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {

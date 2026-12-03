@@ -15,10 +15,16 @@ class Settings_PBXManager_Gateway_Action extends Settings_Vtiger_IndexAjax_View{
         $this->exposeMethod('getSecretKey');
     }
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $this->getSecretKey($request);
     }
     
+    /**
+     * @return void
+     */
     public function getSecretKey(Vtiger_Request $request) {
         $serverModel = PBXManager_Server_Model::getInstance();
         $response = new Vtiger_Response();

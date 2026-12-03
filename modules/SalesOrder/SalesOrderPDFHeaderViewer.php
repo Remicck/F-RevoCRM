@@ -11,6 +11,9 @@
 
 	class SalesOrderPDFHeaderViewer extends Vtiger_PDF_InventoryHeaderViewer {
 
+		/**
+		 * @return void
+		 */
 		function display($parent) {
 			$pdf = $parent->getPDF();
 			$headerFrame = $parent->getHeaderFrame();

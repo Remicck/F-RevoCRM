@@ -20,6 +20,9 @@ class PBXManager_IncomingCallPoll_Action extends Vtiger_Action_Controller{
             $this->exposeMethod('checkPermissionForPolling');
    	}
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode) && $this->isMethodExposed($mode)) {
@@ -39,6 +42,9 @@ class PBXManager_IncomingCallPoll_Action extends Vtiger_Action_Controller{
 		}
 	}
     
+    /**
+     * @return void
+     */
     public function checkModuleViewPermission(Vtiger_Request $request){
         $response = new Vtiger_Response();
         $modules = array('Contacts','Leads');
@@ -55,6 +61,9 @@ class PBXManager_IncomingCallPoll_Action extends Vtiger_Action_Controller{
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function searchIncomingCalls(Vtiger_Request $request){
         $recordModel = PBXManager_Record_Model::getCleanInstance();
         $response = new Vtiger_Response();
@@ -97,6 +106,9 @@ class PBXManager_IncomingCallPoll_Action extends Vtiger_Action_Controller{
         $response->emit();
     }
     
+   /**
+    * @return void
+    */
    public function createRecord(Vtiger_Request $request){
             $user = Users_Record_Model::getCurrentUserModel();
             $moduleName = $request->get('modulename');
@@ -130,6 +142,9 @@ class PBXManager_IncomingCallPoll_Action extends Vtiger_Action_Controller{
             $response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function updateCustomerInPhoneCalls($customer, $request){
         $id = vtws_getIdComponents($customer['id']);
         $sourceuuid = $request->get('callid');
@@ -138,6 +153,9 @@ class PBXManager_IncomingCallPoll_Action extends Vtiger_Action_Controller{
         $recordModel->updateCallDetails(array('customer'=>$id[1], 'customertype'=>$module));
     }
     
+    /**
+     * @return void
+     */
     public function getCallStatus($request){
         $phonecallsid = $request->get('callid');
         $recordModel = PBXManager_Record_Model::getInstanceById($phonecallsid);
@@ -146,6 +164,9 @@ class PBXManager_IncomingCallPoll_Action extends Vtiger_Action_Controller{
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     function checkPermissionForPolling(Vtiger_Request $request) {
         Users_Privileges_Model::getCurrentUserPrivilegesModel();
         $callPermission = Users_Privileges_Model::isPermitted('PBXManager', 'ReceiveIncomingCalls');

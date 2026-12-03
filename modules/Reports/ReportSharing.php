@@ -141,6 +141,9 @@ function getVisibleCriteria($recordid='')
 	return $filter;
 }
 
+/**
+ * @return list<array<string, string>>
+ */
 function getShareInfo($recordid=''){
 	global $adb;
 	$member_query = $adb->pquery("SELECT vtiger_reportsharing.setype,vtiger_users.id,vtiger_users.user_name FROM vtiger_reportsharing INNER JOIN vtiger_users on vtiger_users.id = vtiger_reportsharing.shareid WHERE vtiger_reportsharing.setype='users' AND vtiger_reportsharing.reportid = ?",array($recordid));

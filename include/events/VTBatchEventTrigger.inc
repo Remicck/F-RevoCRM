@@ -10,6 +10,9 @@
 
 class VTBatchEventTrigger extends VTEventTrigger{
 
+	/**
+	 * @return void
+	 */
 	function trigger($data){
 		$adb = $this->adb;
 

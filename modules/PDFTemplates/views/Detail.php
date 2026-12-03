@@ -20,6 +20,9 @@ class PDFTemplates_Detail_View extends Vtiger_Index_View {
 		throw new AppException(vtranslate('LBL_PERMISSION_DENIED'));
     }
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);
 
@@ -55,10 +58,16 @@ class PDFTemplates_Detail_View extends Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	function preProcessTplName(Vtiger_Request $request) {
 		return 'DetailViewPreProcess.tpl';
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		global $is_headlesschrome;
 		$moduleName = $request->getModule();

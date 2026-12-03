@@ -10,6 +10,9 @@
 
 class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 
+	/**
+	 * @return list<string>
+	 */
 	public static function getNonVisibleModulesList() {
 		return array('ModTracker', 'Users', 'Mobile', 'Integration', 'WSAPP', 'ModComments', 'Dashboard', 'ConfigEditor', 'CronTasks',
 						'Import', 'Tooltip', 'CustomerPortal', 'Home', 'VtigerBackup', 'FieldFormulas', 'EmailTemplates', 'ExtensionStore');
@@ -31,6 +34,7 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url of Extension store
+	 * @return string
 	 */
 	public static function getExtensionStoreUrl() {
 		return 'index.php?module=ExtensionStore&parent=Settings&view=ExtensionImport&mode=index';
@@ -38,6 +42,7 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url of new module import 
+	 * @return string
 	 */
 	public static function getUserModuleFileImportUrl() {
 		return 'index.php?module=ModuleManager&parent=Settings&view=ModuleImport&mode=importUserModuleStep1'; 
@@ -46,6 +51,7 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to disable a module 
 	 * @param mixed $moduleName - name of the module
+	 * @return void
 	 */
 	public function disableModule($moduleName) {
 		//Handling events after disable module
@@ -55,6 +61,7 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to enable the module
 	 * @param mixed $moduleName -- name of the module
+	 * @return void
 	 */
 	public function enableModule($moduleName) {
 		//Handling events after enable module

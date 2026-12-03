@@ -12,6 +12,9 @@ class Settings_Workflows_EditTaskRecordStructure_Model extends Settings_Workflow
 
 	private $taskRecordModel = false;
 
+	/**
+	 * @return $this
+	 */
 	public function setTaskRecordModel($taskModel) {
 		$this->taskRecordModel = $taskModel;
 		return $this;

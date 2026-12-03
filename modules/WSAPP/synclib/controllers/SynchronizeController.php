@@ -52,10 +52,16 @@ abstract class WSAPP_SynchronizeController {
 		return $connector->setName('Vtiger_'.$targetName);
 	}
 
+	/**
+	 * @return WSAPP_TargetModel
+	 */
 	function getTargetRecordModel($data) {
 		return new WSAPP_TargetModel($data);
 	}
 
+	/**
+	 * @return WSAPP_VtigerModel
+	 */
 	function getSourceRecordModel($data) {
 		return new WSAPP_VtigerModel($data);
 	}

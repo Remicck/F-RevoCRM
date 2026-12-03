@@ -31,6 +31,9 @@ class Calendar_SaveFollowupAjax_Action extends Calendar_SaveAjax_Action {
         $this->exposeMethod('checkNotificationOthersEvents');
     }
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {  
 		$mode = $request->getMode();
 		if(!empty($mode) && $this->isMethodExposed($mode)) {
@@ -40,6 +43,9 @@ class Calendar_SaveFollowupAjax_Action extends Calendar_SaveAjax_Action {
 
 	}
 
+	/**
+	 * @return void
+	 */
 	public function createFollowupEvent(Vtiger_Request $request) {
         
         $recordId = $request->get('record');
@@ -88,6 +94,9 @@ class Calendar_SaveFollowupAjax_Action extends Calendar_SaveAjax_Action {
 		$response->emit();
 	}
     
+    /**
+     * @return void
+     */
     public function markAsHeldCompleted(Vtiger_Request $request) {
         $moduleName = $request->getModule();
         $recordId = $request->get('record');
@@ -142,6 +151,9 @@ class Calendar_SaveFollowupAjax_Action extends Calendar_SaveAjax_Action {
 		}
     }
 	
+	/**
+	 * @return void
+	 */
 	function setRecurrenceInfo($recordModel) {
 		$startDateTime = DateTimeField::convertToUserTimeZone($recordModel->get('date_start') . ' ' . $recordModel->get('time_start'));
 		$endDateTime = DateTimeField::convertToUserTimeZone($recordModel->get('due_date') . ' ' . $recordModel->get('time_end'));
@@ -177,6 +189,9 @@ class Calendar_SaveFollowupAjax_Action extends Calendar_SaveAjax_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function checkNotificationOthersEvents(Vtiger_Request $request){
 		global $adb, $current_user;
 		$response = new Vtiger_Response();

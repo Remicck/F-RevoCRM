@@ -15,6 +15,9 @@ class Settings_LayoutEditor_IndexAjax_View extends Settings_Vtiger_IndexAjax_Vie
 		$this->exposeMethod('getFieldUI');
 	}
     
+    /**
+     * @return void
+     */
     public function addBlock(Vtiger_Request $request) {
         $moduleName = $request->get('sourceModule');
         $moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -27,6 +30,9 @@ class Settings_LayoutEditor_IndexAjax_View extends Settings_Vtiger_IndexAjax_Vie
         echo $viewer->view('AddBlock.tpl', $qualifiedModuleName,true);
     } 
     
+    /**
+     * @return void
+     */
     public function getFieldUI (Vtiger_Request $request) {
         $fieldsList = $request->get('fieldIdList');
         $module = $request->get('sourceModule');

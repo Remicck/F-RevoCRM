@@ -18,6 +18,7 @@ class Google_Utils_Helper {
      * Updates the database with syncronization times
      * @param mixed $sourceModule module to which sync time should be stored
      * @param string $modifiedTime Max modified time of record that are sync 
+     * @return void
      */
     public static function updateSyncTime($sourceModule, $modifiedTime = false, $user = false) {
         $db = PearDatabase::getInstance();
@@ -38,6 +39,7 @@ class Google_Utils_Helper {
 
     /**
      *  Creates sync table if not exists
+     * @return void
      */
     private static function intialiseUpdateSchema() {
         if (!Vtiger_Utils::CheckTable('vtiger_google_sync')) {
@@ -117,6 +119,9 @@ class Google_Utils_Helper {
         return $users;
     }
 
+    /**
+     * @return bool
+     */
     static function hasSettingsForUser($userId,$source_module) {
         $db = PearDatabase::getInstance();
         $sql = 'SELECT 1 FROM ' . self::settings_table_name . ' WHERE user = ? AND module = ?';
@@ -127,6 +132,9 @@ class Google_Utils_Helper {
         return false;
     }
 
+    /**
+     * @return void
+     */
     static function saveSettings($request) {
         $db = PearDatabase::getInstance();
         $user = Users_Record_Model::getCurrentUserModel();
@@ -145,6 +153,9 @@ class Google_Utils_Helper {
         }
     }
     
+    /**
+     * @return void
+     */
     static function saveFieldMappings($sourceModule, $fieldMappings) {
         $db = PearDatabase::getInstance();
         $user = Users_Record_Model::getCurrentUserModel();
@@ -296,6 +307,9 @@ class Google_Utils_Helper {
         }
     }
 
+    /**
+     * @return void
+     */
     public static function errorLog() {
         $i = 0;
         $debug = debug_backtrace();
@@ -317,6 +331,9 @@ class Google_Utils_Helper {
         return $string;
     }
     
+    /**
+     * @return void
+     */
     static function saveSyncSettings($request) {
         $db = PearDatabase::getInstance();
         $user = Users_Record_Model::getCurrentUserModel();

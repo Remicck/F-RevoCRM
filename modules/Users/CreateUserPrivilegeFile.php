@@ -19,6 +19,7 @@ require_once('include/utils/GetGroupUsers.php');
 /** Creates a file with all the user, user-role,user-profile, user-groups informations 
   * @param $userid -- user id:: Type integer
   * @returns user_privileges_userid file under the user_privileges directory
+ * @return void
  */
 
 function createUserPrivilegesfile($userid)
@@ -109,6 +110,7 @@ function createUserPrivilegesfile($userid)
 /** Creates a file with all the organization default sharing permissions and custom sharing permissins specific for the specified user. In this file the information of the other users whose data is shared with the specified user is stored.   
   * @param $userid -- user id:: Type integer
   * @returns sharing_privileges_userid file under the user_privileges directory
+ * @return void
  */
 function createUserSharingPrivilegesfile($userid)
 {
@@ -1346,6 +1348,7 @@ function getRelatedModuleSharingArray($par_mod,$share_mod,$mod_sharingrule_membe
 
   * @param $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
+ * @return string|null
  */
 function constructArray($var)
 {
@@ -1365,6 +1368,7 @@ function constructArray($var)
 
   * @param $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
+ * @return string|null
  */
 function constructSingleStringValueArray($var)
 {
@@ -1395,6 +1399,7 @@ function constructSingleStringValueArray($var)
 
   * @param $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
+ * @return string|null
  */
 function constructSingleStringKeyAndValueArray($var)
 {
@@ -1427,6 +1432,7 @@ function constructSingleStringKeyAndValueArray($var)
 
   * @param $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
+ * @return string|null
  */
 function constructSingleStringKeyValueArray($var) {
 	global $adb;
@@ -1454,6 +1460,7 @@ function constructSingleStringKeyValueArray($var) {
 
   * @param $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
+ * @return string|null
  */
 function constructSingleArray($var)
 {
@@ -1473,6 +1480,7 @@ function constructSingleArray($var)
 
   * @param $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
+ * @return string|null
  */
 function constructSingleCharArray($var)
 {
@@ -1493,6 +1501,7 @@ function constructSingleCharArray($var)
 
   * @param $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
+ * @return string|null
  */
 function constructTwoDimensionalArray($var)
 {
@@ -1517,6 +1526,7 @@ function constructTwoDimensionalArray($var)
 
   * @param $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
+ * @return string|null
  */
 function constructTwoDimensionalValueArray($var)
 {
@@ -1541,6 +1551,7 @@ function constructTwoDimensionalValueArray($var)
 
   * @param $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
+ * @return string|null
  */
 function constructTwoDimensionalCharIntSingleArray($var)
 {
@@ -1565,6 +1576,7 @@ function constructTwoDimensionalCharIntSingleArray($var)
 
   * @param $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
+ * @return string|null
  */
 function constructTwoDimensionalCharIntSingleValueArray($var)
 {
@@ -1588,6 +1600,7 @@ function constructTwoDimensionalCharIntSingleValueArray($var)
 
 /** Function to populate the read/wirte Sharing permissions data of user/groups for the specified user into the database 
   * @param $userid -- user id:: Type integer
+ * @return void
  */
 
 function populateSharingtmptables($userid)
@@ -1643,6 +1656,7 @@ function populateSharingtmptables($userid)
   * @param $module -- module name:: Type varchar
   * @param $pertype -- can have the value of read or write:: Type varchar
   * @param $var_name_arr - Variable to use instead of including the sharing access again
+ * @return void
  */
 function populateSharingPrivileges($enttype,$userid,$module,$pertype, $var_name_arr=false)
 {
@@ -1744,6 +1758,7 @@ function populateSharingPrivileges($enttype,$userid,$module,$pertype, $var_name_
   * @param $relmodule -- related module name:: Type varchar
   * @param $pertype -- can have the value of read or write:: Type varchar
   * @param $var_name_arr - Variable to use instead of including the sharing access again
+ * @return void
  */
 
 function populateRelatedSharingPrivileges($enttype,$userid,$module,$relmodule,$pertype, $var_name_arr=false)

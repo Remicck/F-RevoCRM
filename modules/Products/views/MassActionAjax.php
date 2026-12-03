@@ -10,6 +10,9 @@
 
 class Products_MassActionAjax_View extends Vtiger_MassActionAjax_View {
 
+	/**
+	 * @return void
+	 */
 	public function initMassEditViewContents(Vtiger_Request $request) {
 		parent::initMassEditViewContents($request);
 

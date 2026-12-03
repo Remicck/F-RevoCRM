@@ -29,6 +29,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Name
+	 * @return string
 	 */
 	public function getName() {
 		return '';
@@ -124,6 +125,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to Delete this record
+	 * @return void
 	 */
 	public function delete() {
 		$rule = new Vtiger_MailScannerRule($this->getId());
@@ -252,6 +254,9 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 	public static function getDefaultActions() {
 		return array('CREATE_HelpDesk_FROM', 'UPDATE_HelpDesk_SUBJECT', 'LINK_Contacts_FROM', 'LINK_Contacts_TO', 'LINK_Leads_FROM', 'LINK_Leads_TO', 'LINK_Accounts_FROM', 'LINK_Accounts_TO');
 	}
+	/**
+	 * @return list<string>
+	 */
 	public static function getCustomActions()
     {
         $db = PearDatabase::getInstance();

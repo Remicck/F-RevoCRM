@@ -20,6 +20,9 @@ class Emails_BasicAjax_Action extends Vtiger_Action_Controller {
 		return parent::checkPermission($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->get('module');
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);

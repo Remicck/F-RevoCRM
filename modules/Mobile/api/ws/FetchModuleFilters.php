@@ -9,6 +9,9 @@
  ************************************************************************************/
 class Mobile_WS_FetchModuleFilters extends Mobile_WS_Controller {
 	
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		$module = $request->get('module');
 		$current_user = $this->getActiveUser();

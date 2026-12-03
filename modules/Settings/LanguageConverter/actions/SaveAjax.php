@@ -11,6 +11,9 @@
 
 class Settings_LanguageConverter_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         
         $record = $request->get('record');
@@ -42,6 +45,9 @@ class Settings_LanguageConverter_SaveAjax_Action extends Settings_Vtiger_Basic_A
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

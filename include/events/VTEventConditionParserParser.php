@@ -62,12 +62,21 @@ class VTEventConditionParserParser extends AntlrParser {
         
 
     public function getTokenNames() { return VTEventConditionParserParser::$tokenNames; }
+    /**
+     * @return string
+     */
     public function getGrammarFileName() { return "VTEventConditionParser.g"; }
 
      
+    	/**
+    	 * @return void
+    	 */
     	protected function mismatch($input, $ttype, $follow){ 
     		throw new MismatchedTokenException($ttype, $input); 
     	}
+    	/**
+    	 * @return void
+    	 */
     	public function recoverFromMismatchedSet($input, $e, $follow){ 
     		throw $e;
     	} 
@@ -299,6 +308,9 @@ class VTEventConditionParserParser extends AntlrParser {
 
     // $ANTLR start "value"
     ///* VTEventConditionParser.g:44:1: value returns [result] : val= STRING ; */
+    /**
+     * @return string|null
+     */
     public function value(){
         $result = null;
 

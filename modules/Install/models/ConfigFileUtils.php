@@ -52,16 +52,25 @@ class Install_ConfigFileUtils_Model {
 
             $this->cacheDir = 'cache/';
         }   
+	/**
+	 * @return void
+	 */
 	function Install_ConfigFileUtils_Model($configFileParameters) {
             self::__construct($configFileParameters);
 	}
 
+	/**
+	 * @return string|null
+	 */
 	static function getDbDefaultPort($dbType) {
 		if(Install_Utils_Model::isMySQL($dbType)) {
 			return "3306";
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	function createConfigFile() {
 		/* open template configuration file read only */
 		$templateFilename = 'config.template.php';
@@ -119,6 +128,9 @@ class Install_ConfigFileUtils_Model {
 	  	return false;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getConfigFileContents() {
 
 		$configFileContents = "<?php

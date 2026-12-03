@@ -11,6 +11,9 @@
 
 class Settings_Tags_ListView_Model extends Settings_Vtiger_ListView_Model {
     
+    /**
+     * @return string
+     */
     public function getBasicListQuery() {
         $currentUser = Users_Record_Model::getCurrentUserModel();
         

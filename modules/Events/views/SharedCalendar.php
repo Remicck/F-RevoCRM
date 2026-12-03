@@ -12,6 +12,9 @@
 // user continue working with Calendar when dropping from Event View.
 class Events_SharedCalendar_View extends Calendar_SharedCalendar_View { 
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		header("Location: index.php?module=Calendar&view=SharedCalendar");
 	}

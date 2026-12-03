@@ -18,6 +18,9 @@
 			$this->code = $errCode;
 			$this->message = $msg;
 		}
+		/**
+		 * @return void
+		 */
 		function WebServiceException($errCode,$msg){
 			// PHP4-style constructor.
 			// This will NOT be invoked, unless a sub-class that extends `foo` calls it.

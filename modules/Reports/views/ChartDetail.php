@@ -35,6 +35,9 @@ class Reports_ChartDetail_View extends Vtiger_Index_View {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -116,6 +119,9 @@ class Reports_ChartDetail_View extends Vtiger_Index_View {
 		$viewer->view('ChartReportHeader.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -125,6 +131,9 @@ class Reports_ChartDetail_View extends Vtiger_Index_View {
 		echo $this->getReport($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	function getReport(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();

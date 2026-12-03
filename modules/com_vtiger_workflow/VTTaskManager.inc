@@ -44,6 +44,9 @@
 			}
 		}
 
+		/**
+		 * @return void
+		 */
 		public function deleteTask($taskId){
 			$adb = $this->adb;
 			$adb->pquery("delete from com_vtiger_workflowtasks where task_id=?", array($taskId));
@@ -52,6 +55,7 @@
 
 		/**
 		 * Create a new class instance
+		 * @return object
 		 */
 		public function createTask($taskType, $workflowId) {
 			$taskTypeInstance = VTTaskType::getInstanceFromTaskType($taskType);
@@ -124,12 +128,18 @@
 			return $tasks;
 		}
 
+		/**
+		 * @return string
+		 */
 		private function taskName($serializedTask){
 			$matches = array();
 			preg_match ('/"([^"]+)"/', $serializedTask, $matches);
 			return $matches[1];
 		}
 
+		/**
+		 * @return void
+		 */
 		private function requireTask($taskType, $taskTypeInstance='') {
 			if(!empty($taskTypeInstance)) {
 				$taskClassPath = $taskTypeInstance->get('classpath');
@@ -165,10 +175,16 @@
 			return $this->contents;
 		}
 
+		/**
+		 * @return void
+		 */
 		public function setContents($contents) {
 			$this->contents = $contents;
 		}
 
+		/**
+		 * @return void
+		 */
 		public function setRelatedInfo($relatedInfo){
 			$this->relatedInfo = $relatedInfo;
 		}
@@ -177,6 +193,9 @@
 			return $this->relatedInfo;
 		}
 
+		/**
+		 * @return bool
+		 */
 		public function hasContents($entity) {
 			$taskContents = $this->getContents($entity);
 			if ($taskContents) {
@@ -185,6 +204,9 @@
 			return false;
 		}
 
+		/**
+		 * @return string
+		 */
 		public function formatTimeForTimePicker($time) {
 			list($h, $m, $s) = explode(':', $time);
 			$mn = str_pad($m - $m % 15, 2, 0, STR_PAD_LEFT);
@@ -192,6 +214,9 @@
 			return str_pad(($h%12), 2, 0, STR_PAD_LEFT).':'.$mn.$AM_PM[($h/12)%2];
 		}
 
+		/**
+		 * @return array<string, string>
+		 */
 		public function getMetaVariables() {
 			return array(
 				'Current Date' => '(general : (__VtigerMeta__) date) ($_DATE_FORMAT_)',
@@ -217,11 +242,17 @@ class VTTaskType {
 		return $this->data[$key];
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function set($key, $value) {
 		$this->data[$key] = $value;
 		return $this;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setData($valueMap) {
 		$this->data = $valueMap;
 		return $this;
@@ -232,6 +263,9 @@ class VTTaskType {
 		return $instance->setData($values);
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function registerTaskType($taskType) {
 		$adb = PearDatabase::getInstance();
 		if (!Vtiger_Utils::CheckTable('com_vtiger_workflow_tasktypes')) {

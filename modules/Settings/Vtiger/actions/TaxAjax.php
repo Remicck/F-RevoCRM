@@ -23,6 +23,9 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 		$this->exposeMethod('deleteCharge');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode)) {
@@ -32,6 +35,9 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 		$this->saveTax($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function saveTax(Vtiger_Request $request) {
 		$taxId = $request->get('taxid');
 		$type = $request->get('type');
@@ -101,6 +107,9 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateTaxStatus(Vtiger_Request $request) {
 		$taxId = $request->get('taxid');
 		$type = $request->get('type');
@@ -120,6 +129,9 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function saveTaxRegion(Vtiger_Request $request) {
 		$taxRegionId = $request->get('taxRegionId');
 		$taxRegionModel = Inventory_TaxRegion_Model::getRegionModel($taxRegionId);
@@ -140,6 +152,9 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function deleteTaxRegion(Vtiger_Request $request) {
 		$taxRegionId = $request->get('taxRegionId');
 		$response = new Vtiger_Response();
@@ -156,6 +171,9 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function saveCharge(Vtiger_Request $request) {
 		$qualifiedModuleName = $request->getModule(false);
 		$chargeId = $request->get('chargeid');
@@ -236,6 +254,9 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function deleteCharge(Vtiger_Request $request) {
 		$chargeId = $request->get('chargeId');
 		$response = new Vtiger_Response();
@@ -252,6 +273,9 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function checkDuplicateTaxName(Vtiger_Request $request) {
 		$exists = Inventory_TaxRecord_Model::checkDuplicate(trim($request->get('taxlabel')), $request->get('taxid'), $request->get('type'));
 		if (!$exists) {
@@ -265,6 +289,9 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function checkDuplicateInventoryCharge(Vtiger_Request $request) {
 		$exists = Inventory_Charges_Model::checkDuplicateInventoryCharge(trim($request->get('name')), $request->get('chargeid'));
 		if (!$exists) {
@@ -278,6 +305,9 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function checkDuplicateTaxRegion(Vtiger_Request $request) {
 		$exists = Inventory_TaxRegion_Model::checkDuplicateTaxRegion(trim($request->get('taxRegionName')), $request->get('taxRegionId'));
 		if (!$exists) {

@@ -35,14 +35,23 @@ class RecycleBin_RecycleBinAjax_Action extends Vtiger_Mass_Action {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	function preProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		
@@ -56,6 +65,7 @@ class RecycleBin_RecycleBinAjax_Action extends Vtiger_Mass_Action {
 	 * Function to restore the deleted records.
 	 * @param mixed $sourceModule
 	 * @param mixed $recordIds
+	 * @return void
 	 */
 	public function restoreRecords(Vtiger_Request $request){
 		$sourceModule = $request->get('sourceModule');
@@ -82,6 +92,7 @@ class RecycleBin_RecycleBinAjax_Action extends Vtiger_Mass_Action {
 	
 	/**
 	 * Function to delete the records permanently in vitger CRM database
+	 * @return void
 	 */
 	public function emptyRecycleBin(Vtiger_Request $request){
 		$recycleBinModule = new RecycleBin_Module_Model();
@@ -98,6 +109,7 @@ class RecycleBin_RecycleBinAjax_Action extends Vtiger_Mass_Action {
 	/**
 	 * Function to deleted the records permanently in CRM
 	 * @param mixed $reocrdIds
+	 * @return void
 	 */
 	public function deleteRecords(Vtiger_Request $request){
 		$recordIds = $this->getRecordsListFromRequest($request);

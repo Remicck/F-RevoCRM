@@ -14,6 +14,9 @@ class Reports_List_View extends Vtiger_Index_View {
 	protected $listViewEntries = false;
 	protected $listViewCount   = false;
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);
 
@@ -37,9 +40,15 @@ class Reports_List_View extends Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	function preProcessTplName(Vtiger_Request $request) {
 		return 'ListViewPreProcess.tpl';
 	}
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -48,6 +57,9 @@ class Reports_List_View extends Vtiger_Index_View {
 		$viewer->view('ListViewContents.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	function postProcess(Vtiger_Request $request) {
 		$viewer = $this->getViewer ($request);
 		$moduleName = $request->getModule();
@@ -97,6 +109,9 @@ class Reports_List_View extends Vtiger_Index_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function initializeListViewContents(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$viewer = $this->getViewer($request);
@@ -248,6 +263,7 @@ class Reports_List_View extends Vtiger_Index_View {
 	/**
 	 * Function returns the number of records for the current filter
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function getRecordsCount(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -268,6 +284,7 @@ class Reports_List_View extends Vtiger_Index_View {
 	/**
 	 * Function to get listView count
 	 * @param Vtiger_Request $request
+	 * @return int
 	 */
 	function getListViewCount(Vtiger_Request $request){
 		$folderId = $request->get('viewname');

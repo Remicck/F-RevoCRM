@@ -11,10 +11,16 @@ include_once dirname(__FILE__) . '/../../api/ws/LoginAndFetchModules.php';
 
 class Mobile_WS_FetchModules extends Mobile_WS_LoginAndFetchModules {
 
+	/**
+	 * @return bool
+	 */
 	function requireLogin() {
 		return true;
 	}
 	
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		$current_user = $this->getActiveUser();
 		

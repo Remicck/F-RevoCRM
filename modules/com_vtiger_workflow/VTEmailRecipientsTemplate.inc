@@ -22,6 +22,9 @@ class VTEmailRecipientsTemplate extends VTSimpleTemplate {
 		parent::__construct($templateString);
 	}
 
+	/**
+	 * @return bool
+	 */
 	protected function useValue($data, $fieldname) {
 		return $data['emailoptout'] == 0;
 	}

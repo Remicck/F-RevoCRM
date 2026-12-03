@@ -22,6 +22,9 @@ class Documents_QuickCreateAjax_View extends Vtiger_IndexAjax_View {
 		return parent::checkPermission($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
@@ -92,6 +95,9 @@ class Documents_QuickCreateAjax_View extends Vtiger_IndexAjax_View {
 		echo $viewer->view('QuickCreate.tpl',$moduleName,true);
 	}
 
+	/**
+	 * @return array<int, int|string>
+	 */
 	public function getFields($documentType){
 		$fields = array();
 		switch ($documentType) {

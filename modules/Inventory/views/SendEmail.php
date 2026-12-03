@@ -16,6 +16,7 @@ class Inventory_SendEmail_View extends Vtiger_ComposeEmail_View {
 	 * 親（Vtiger_ComposeEmail_View::composeMailData）が型なしのため、ここで型を付けると
 	 * PHP 8 ではシグネチャ不一致の致命的エラーになる。型は PHPDoc で示す。
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function composeMailData($request) {
 		parent::composeMailData($request);
@@ -43,6 +44,9 @@ class Inventory_SendEmail_View extends Vtiger_ComposeEmail_View {
 		echo $viewer->view('ComposeEmailForm.tpl', 'Emails', true);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function populateTo($request){
 		$viewer = $this->getViewer($request);
 

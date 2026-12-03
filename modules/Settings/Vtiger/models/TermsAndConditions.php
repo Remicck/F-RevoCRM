@@ -16,6 +16,9 @@ class Settings_Vtiger_TermsAndConditions_Model extends Vtiger_Base_Model{
         return $this->get('tandc');
     }
     
+    /**
+     * @return Vtiger_Base_Model
+     */
     public function setText($text){
         return $this->set('tandc',$text);
     }
@@ -24,10 +27,16 @@ class Settings_Vtiger_TermsAndConditions_Model extends Vtiger_Base_Model{
 		return $this->get('type');
     }
 
+	/**
+	 * @return Vtiger_Base_Model
+	 */
 	public function setType($type) {
         return $this->set('type', $type);
     }
 
+    /**
+     * @return void
+     */
     public function save() {
         $db = PearDatabase::getInstance();
 		$type = $this->getType();
@@ -44,6 +53,9 @@ class Settings_Vtiger_TermsAndConditions_Model extends Vtiger_Base_Model{
         $result = $db->pquery($query, $params);
     }
     
+    /**
+     * @return Settings_Vtiger_TermsAndConditions_Model
+     */
     public static function getInstance($moduleName) {
         $db = PearDatabase::getInstance();
 

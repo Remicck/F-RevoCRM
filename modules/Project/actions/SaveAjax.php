@@ -15,6 +15,9 @@ class Project_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 		$this->exposeMethod('saveColor');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode)) {
@@ -25,6 +28,9 @@ class Project_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function saveColor(Vtiger_Request $request) {
 		$db = PearDatabase::getInstance();
 		$color = $request->get('color');

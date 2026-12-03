@@ -13,6 +13,9 @@ class Mobile_API_Response {
 	private $error = NULL;
 	private $result = NULL;
 	
+	/**
+	 * @return void
+	 */
 	function setError($code, $message) {
 		$error = array('code' => $code, 'message' => $message);
 		$this->error = $error;
@@ -22,10 +25,16 @@ class Mobile_API_Response {
 		return $this->error;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function hasError() {
 		return !is_null($this->error);
 	}
 	
+	/**
+	 * @return void
+	 */
 	function setResult($result) {
 		$this->result = $result;
 	}
@@ -34,6 +43,9 @@ class Mobile_API_Response {
 		return $this->result;
 	}
 	
+	/**
+	 * @return void
+	 */
 	function addToResult($key, $value) {
 		$this->result[$key] = $value;
 	}
@@ -50,6 +62,9 @@ class Mobile_API_Response {
 		return $response;
 	}
 	
+	/**
+	 * @return string
+	 */
 	function emitJSON() {
 		return Zend_Json::encode($this->prepareResponse());
 	}

@@ -39,6 +39,9 @@ class Calendar_ActivityReminder_Action extends Vtiger_Action_Controller{
         return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode) && $this->isMethodExposed($mode)) {
@@ -48,6 +51,9 @@ class Calendar_ActivityReminder_Action extends Vtiger_Action_Controller{
 
 	}
 
+	/**
+	 * @return void
+	 */
 	function getReminders(Vtiger_Request $request) {
 		$recordModels = Calendar_Module_Model::getCalendarReminder();
 		foreach($recordModels as $record) {
@@ -60,6 +66,9 @@ class Calendar_ActivityReminder_Action extends Vtiger_Action_Controller{
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	function postpone(Vtiger_Request $request) {
 			$recordId = $request->get('record');
 			$module = $request->getModule();

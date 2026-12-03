@@ -148,6 +148,9 @@ class VTEntityData{
 		return $this->focus->column_fields[$fieldName];
 	}
 
+	/**
+	 * @return void
+	 */
 	function set($fieldName, $value){
 		$data = $this->focus->column_fields[$fieldName] = $value;
 	}
@@ -184,6 +187,9 @@ class VTEntityData{
 		return $db->query_result($result, 0, 'label');
 	}
 
+	/**
+	 * @return VTEntityData
+	 */
 	public static function getInstanceByDeletedEntityId($db, $entityId, $moduleName = '') {
 		$obj = new VTEntityData();
 		$obj->isNew = false;

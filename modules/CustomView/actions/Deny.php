@@ -10,6 +10,9 @@
 
 class CustomView_Deny_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$customViewModel = CustomView_Record_Model::getInstanceById($request->get('record'));
@@ -22,6 +25,9 @@ class CustomView_Deny_Action extends Vtiger_Action_Controller {
 		header("Location: $listViewUrl");
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateWriteAccess();
 	}

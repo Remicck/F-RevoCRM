@@ -31,6 +31,9 @@ Class Calendar_Edit_View extends Vtiger_Edit_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 
@@ -49,6 +52,9 @@ Class Calendar_Edit_View extends Vtiger_Edit_View {
 		$this->Calendar($request, 'Calendar');
 	}
 
+	/**
+	 * @return void
+	 */
 	function Events($request, $moduleName) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 
@@ -240,10 +246,16 @@ Class Calendar_Edit_View extends Vtiger_Edit_View {
 			$viewer->view('EditView.tpl', $moduleName);
 		}
 	}
+	/**
+	 * @return void
+	 */
 	public function getOverlayHeaderScripts(Vtiger_Request $request) {
 		parent::getOverlayHeaderScripts($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	function Calendar($request, $moduleName) {
 		parent::process($request);
 	}

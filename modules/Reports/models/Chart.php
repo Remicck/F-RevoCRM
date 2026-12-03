@@ -10,6 +10,9 @@
 
 class Reports_Chart_Model extends Vtiger_Base_Model {
 
+	/**
+	 * @return Reports_Chart_Model
+	 */
 	public static function getInstanceById($reportModel) {
 		$self = new self();
 		$db = PearDatabase::getInstance();
@@ -28,6 +31,9 @@ class Reports_Chart_Model extends Vtiger_Base_Model {
 		return $this->get('reportid');
 	}
 
+	/**
+	 * @return void
+	 */
 	function setId($id) {
 		$this->set('reportid', $id);
 	}
@@ -36,6 +42,9 @@ class Reports_Chart_Model extends Vtiger_Base_Model {
 		return $this->parent;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setParent($parent) {
 		$this->parent = $parent;
 	}
@@ -71,6 +80,9 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 		$this->setGroupByColumns($this->getParent()->getGroupByField());
 	}
 
+	/**
+	 * @return void
+	 */
 	function setParent($parent) {
 		$this->parent = $parent;
 	}
@@ -88,10 +100,16 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 		return $this->isRecordCount;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setRecordCount() {
 		$this->isRecordCount = true;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setReportRunObject() {
 		$chartModel = $this->getParent();
 		$reportModel = $chartModel->getParent();
@@ -124,6 +142,9 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 		return $this->fieldModels;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setQueryColumns($columns) {
 		if($columns && is_string($columns)) $columns = array($columns);
 
@@ -171,6 +192,9 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 		if($fieldModels) $this->fieldModels = $fieldModels;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setGroupByColumns($columns) {
 		if($columns && is_string($columns)) $columns = array($columns);
 
@@ -289,6 +313,9 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 
 	abstract function generateData();
 
+	/**
+	 * @return string
+	 */
 	function getQuery() {
 		$chartModel = $this->getParent();
 		$reportModel = $chartModel->getParent();

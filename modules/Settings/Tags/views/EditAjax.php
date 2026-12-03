@@ -14,6 +14,9 @@ class Settings_Tags_EditAjax_View extends Settings_Vtiger_IndexAjax_View {
             return true;
 	}
         
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$qualifiedName = $request->getModule(false);

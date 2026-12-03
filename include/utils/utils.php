@@ -66,6 +66,7 @@ define("RB_RECORD_UPDATED", 'update');
   * @param $last_column -- last column:: Type string
   * @returns $fullname -- fullname:: Type string
   *
+* @return string
 */
 function return_name(&$row, $first_column, $last_column)
 {
@@ -311,6 +312,7 @@ function get_themes() {
 
 /** Function to set default varibles on to the global variable
   * @param $defaults -- default values:: Type array
+       * @return void
        */
 function set_default_config(&$defaults)
 {
@@ -332,6 +334,7 @@ function set_default_config(&$defaults)
  * @global type $doconvert
  * @global type $inUTF8
  * @global type $default_charset
+ * @return void
  */
 function decide_to_html() {
 	global $doconvert, $inUTF8, $default_charset;
@@ -651,6 +654,7 @@ function getRecordOwnerId($record)
 
 /** Function to insert value to profile2field table
   * @param $profileid -- profileid :: Type integer
+       * @return void
        */
 
 
@@ -674,6 +678,7 @@ function insertProfile2field($profileid)
 }
 
 /** Function to insert into default org field
+       * @return void
        */
 
 function insert_def_org_field()
@@ -697,6 +702,7 @@ function insert_def_org_field()
 /** Function to update product quantity
   * @param $product_id -- product id :: Type integer
   * @param $upd_qty -- quantity :: Type integer
+  * @return void
   */
 
 function updateProductQty($product_id, $upd_qty)
@@ -714,6 +720,7 @@ function updateProductQty($product_id, $upd_qty)
   * The following is the input parameter for the function:
   *  $productId --> ProductId, Type:Integer
   *  $qty --> Quantity to be added, Type:Integer
+  * @return void
   */
 function addToProductStock($productId,$qty)
 {
@@ -731,6 +738,7 @@ function addToProductStock($productId,$qty)
 /**	This Function adds the specified product quantity to the Product Quantity in Demand in the Warehouse
   *	@param int $productId - ProductId
   *	@param int $qty - Quantity to be added
+  * @return void
   */
 function addToProductDemand($productId,$qty)
 {
@@ -748,6 +756,7 @@ function addToProductDemand($productId,$qty)
 /**	This Function subtract the specified product quantity to the Product Quantity in Stock in the Warehouse
   *	@param int $productId - ProductId
   *	@param int $qty - Quantity to be subtracted
+  * @return void
   */
 function deductFromProductStock($productId,$qty)
 {
@@ -765,6 +774,7 @@ function deductFromProductStock($productId,$qty)
 /**	This Function subtract the specified product quantity to the Product Quantity in Demand in the Warehouse
   *	@param int $productId - ProductId
   *	@param int $qty - Quantity to be subtract
+  * @return void
   */
 function deductFromProductDemand($productId,$qty)
 {
@@ -1101,6 +1111,9 @@ function html_to_utf8 ($data)
 	}, $data);
 	}
 
+/**
+ * @return string
+ */
 function _html_to_utf8 ($data)
 	{
 	if ($data > 127)
@@ -1123,12 +1136,16 @@ function _html_to_utf8 ($data)
 	}
 
 // Return Question mark
+/**
+ * @return string
+ */
 function _questionify($v){
 	return "?";
 }
 
 /**
 * Function to generate question marks for a given list of items
+  * @return string
   */
 function generateQuestionMarks($items_list) {
 	// array_map will call the function specified in the first parameter for every element of the list in second parameter
@@ -1141,6 +1158,7 @@ function generateQuestionMarks($items_list) {
 
 /**
 * Function to find the UI type of a field based on the uitype id
+  * @return bool
   */
 function is_uitype($uitype, $reqtype) {
 	$ui_type_arr = array(
@@ -1283,6 +1301,9 @@ function getAccessPickListValues($module)
 	return $fieldlists;
 	}
 
+/**
+ * @return int
+ */
 function get_config_status() {
 	global $default_charset;
 	if(strtolower($default_charset) == 'utf-8')
@@ -1292,6 +1313,9 @@ function get_config_status() {
 	return $config_status;
         }
 
+/**
+ * @return int
+ */
 function getMigrationCharsetFlag() {
 	global $adb;
 
@@ -1315,7 +1339,10 @@ function getMigrationCharsetFlag() {
 	return $db_migration_status;
 }
 
-/** Function to get on clause criteria for duplicate check queries */
+/**
+ * Function to get on clause criteria for duplicate check queries
+ * @return string
+ */
 function get_on_clause($field_list,$uitype_arr,$module)
 {
 	$field_array = explode(",",$field_list);
@@ -1337,6 +1364,9 @@ function get_on_clause($field_list,$uitype_arr,$module)
 }
 
 // Update all the data refering to currency $old_cur to $new_cur
+/**
+ * @return void
+ */
 function transferCurrency($old_cur, $new_cur) {
 
 	// Transfer User currency to new currency
@@ -1353,6 +1383,9 @@ function transferCurrency($old_cur, $new_cur) {
 }
 
 // Function to transfer the users with currency $old_cur to $new_cur as currency
+/**
+ * @return void
+ */
 function transferUserCurrency($old_cur, $new_cur) {
 	global $log, $adb, $current_user;
 	$log->debug("Entering function transferUserCurrency...");
@@ -1371,6 +1404,9 @@ function transferUserCurrency($old_cur, $new_cur) {
 }
 
 // Function to transfer the products with currency $old_cur to $new_cur as currency
+/**
+ * @return void
+ */
 function transferProductCurrency($old_cur, $new_cur) {
 	global $log, $adb;
 	$log->debug("Entering function updateProductCurrency...");
@@ -1396,6 +1432,9 @@ function transferProductCurrency($old_cur, $new_cur) {
 
 // Function to transfer the pricebooks with currency $old_cur to $new_cur as currency
 // and to update the associated products with list price in $new_cur currency
+/**
+ * @return void
+ */
 function transferPriceBookCurrency($old_cur, $new_cur) {
 	global $log, $adb;
 	$log->debug("Entering function updatePriceBookCurrency...");
@@ -1424,6 +1463,9 @@ function transferPriceBookCurrency($old_cur, $new_cur) {
 }
 
 //To transfer all services after deleting currency to transfered currency
+/**
+ * @return void
+ */
 function transferServicesCurrency($old_cur, $new_cur) {
     global $log, $adb;
     $log->debug("Entering function updateServicesCurrency...");
@@ -1481,6 +1523,7 @@ function getCallerInfo($number){
 /**
  * this function returns the value of use_asterisk from the database for the current user
  * @param string $id - the id of the current user
+ * @return bool|string
  */
 function get_use_asterisk($id){
 	global $adb;
@@ -1618,6 +1661,7 @@ function getRelationTables($module,$secmodule){
 /**
  * This function returns no value but handles the delete functionality of each entity.
  * Input Parameter are $module - module name, $return_module - return module name, $focus - module object, $record - entity id, $return_id - return entity id.
+  * @return void
   */
 function DeleteEntity($module,$return_module,$focus,$record,$return_id) {
 	global $log;
@@ -1634,6 +1678,7 @@ function DeleteEntity($module,$return_module,$focus,$record,$return_id) {
 
 /**
  * Function to related two records of different entity types
+  * @return void
   */
 function relateEntities($focus, $sourceModule, $sourceRecordId, $destinationModule, $destinationRecordIds) {
     $db = PearDatabase::getInstance();
@@ -1659,6 +1704,9 @@ $_installOrUpdateVtlibModule = array();
  * @param - $packagename - Name of the module
  * @param - $packagepath - Complete path to the zip file of the Module
   */
+/**
+ * @return void
+ */
 function installVtlibModule($packagename, $packagepath, $customized=false) {
 	global $log, $Vtiger_Utils_Log, $_installOrUpdateVtlibModule;
 	if(!file_exists($packagepath)) return;
@@ -1705,6 +1753,9 @@ function installVtlibModule($packagename, $packagepath, $customized=false) {
 	}
 }
 
+/**
+ * @return void
+ */
 function installVtlibModuleWithoutFiles($packagename, $packagepath, $customized=false) {
 	global $log, $Vtiger_Utils_Log, $_installOrUpdateVtlibModule;
 	if(!file_exists($packagepath)) return;
@@ -1750,6 +1801,9 @@ function installVtlibModuleWithoutFiles($packagename, $packagepath, $customized=
  * @param - $module - Name of the module
  * @param - $packagepath - Complete path to the zip file of the Module
  */
+/**
+ * @return void
+ */
 function updateVtlibModule($module, $packagepath) {
 	global $log, $_installOrUpdateVtlibModule;
 	if(!file_exists($packagepath)) return;
@@ -1782,6 +1836,9 @@ function updateVtlibModule($module, $packagepath) {
 	}
 }
 
+/**
+ * @return void
+ */
 function updateVtlibModuleWithoutFiles($module, $packagepath) {
 	global $log, $_installOrUpdateVtlibModule;
 	if(!file_exists($packagepath)) return;
@@ -1852,6 +1909,7 @@ function com_vtGetModules($adb) {
 /**
  * Function to check if a given record exists (not deleted)
  * @param integer $recordId - record id
+ * @return bool
  */
 function isRecordExists($recordId) {
 	global $adb;
@@ -1866,6 +1924,7 @@ function isRecordExists($recordId) {
 /** Function to set date values compatible to database (YY_MM_DD)
   * @param $value -- value :: Type string
   * @returns $insert_date -- insert_date :: Type string
+  * @return string
   */
 function getValidDBInsertDateValue($value) {
 	global $log;
@@ -1932,6 +1991,7 @@ function getValidDBInsertDateTimeValue($value) {
 
 /** Function to set the PHP memory limit to the specified value, if the memory limit set in the php.ini is less than the specified value
  * @param $newvalue -- Required Memory Limit
+ * @return void
  */
 function _phpset_memorylimit_MB($newvalue) {
     $current = @ini_get('memory_limit');
@@ -1975,6 +2035,7 @@ function sanitizeUploadFileName($fileName, $badFileExtensions) {
 /** Function to get the tab meta information for a given id
   * @param $tabId -- tab id :: Type integer
   * @returns $tabInfo -- array of preference name to preference value :: Type array
+  * @return void
   */
 function getTabInfo($tabId) {
 	global $adb;
@@ -2009,6 +2070,9 @@ function getBlockName($blockid) {
 	return $blockname;
 }
 
+/**
+ * @return bool
+ */
 function validateAlphaNumericInput($string){
     preg_match('/^[\w _\-]+$/', $string, $matches);
     if(php7_count($matches) == 0) {
@@ -2017,6 +2081,9 @@ function validateAlphaNumericInput($string){
     return true;
 }
 
+/**
+ * @return bool
+ */
 function validateServerName($string){
     preg_match('/^[\w\-\.\\/:]+$/', $string, $matches);
     if(php7_count($matches) == 0) {
@@ -2025,6 +2092,9 @@ function validateServerName($string){
     return true;
 	}
 
+/**
+ * @return bool
+ */
 function validateEmailId($string){
     preg_match('/^[a-zA-Z0-9]+([\_\-\.]*[a-zA-Z0-9]+[\_\-]?)*@[a-zA-Z0-9]+([\_\-]?[a-zA-Z0-9]+)*\.+([\-\_]?[a-zA-Z0-9])+(\.?[a-zA-Z0-9]+)*$/', $string, $matches);
     if(php7_count($matches) == 0) {
@@ -2035,6 +2105,7 @@ function validateEmailId($string){
 
 /**
 * Function to get the approximate difference between two date time values as string
+* @return string
 */
 function dateDiffAsString($d1, $d2) {
 	global $currentModule;
@@ -2090,6 +2161,9 @@ function getEmailRelatedModules() {
 }
 
 //Get the User selected NumberOfCurrencyDecimals
+/**
+ * @return int
+ */
 function getCurrencyDecimalPlaces($user = null) {
     global $current_user;
 
@@ -2102,6 +2176,9 @@ function getCurrencyDecimalPlaces($user = null) {
     return (int)$currency_decimal_places;
 }
 
+/**
+ * @return list<string>
+ */
 function getInventoryModules() {
 	$inventoryModules = array('Invoice','Quotes','PurchaseOrder','SalesOrder');
 	return $inventoryModules;
@@ -2110,6 +2187,9 @@ function getInventoryModules() {
 /* Function to only initialize the update of Vtlib Compliant modules
  * @param - $module - Name of the module
  * @param - $packagepath - Complete path to the zip file of the Module
+ */
+/**
+ * @return void
  */
 function initUpdateVtlibModule($module, $packagepath) {
 	global $log;
@@ -2160,6 +2240,9 @@ function getActivityRelatedContacts($activityId) {
 	return $contactsList;
 }
 
+/**
+ * @return bool
+ */
 function isLeadConverted($leadId) {
 	$adb = PearDatabase::getInstance();
 
@@ -2307,7 +2390,10 @@ function getCampaignLeadIds($id) {
 	return $result;
 }
 
-/** Function to get the difference between 2 datetime strings or millisecond values */
+/**
+ * Function to get the difference between 2 datetime strings or millisecond values
+ * @return array<string, float|int|string>
+ */
 function dateDiff($d1, $d2){
 	$d1 = (is_string($d1) ? strtotime($d1) : $d1);
 	$d2 = (is_string($d2) ? strtotime($d2) : $d2);
@@ -2330,6 +2416,9 @@ function dateDiff($d1, $d2){
 	);
 }
 
+/**
+ * @return string
+ */
 function getExportRecordIds($moduleName, $viewid, $input) {
 	global $adb, $current_user, $list_max_entries_per_page;
 
@@ -2405,12 +2494,21 @@ function getCompanyDetails() {
 	return $companyDetails;
 }
 
-/** call back function to change the array values in to lower case */
+/**
+ * call back function to change the array values in to lower case
+ * @return void
+ */
 function lower_array(&$string){
 	$string = strtolower(trim($string));
 }
 
+/**
+ * @return bool
+ */
 if (!function_exists('get_magic_quotes_runtime')) { function get_magic_quotes_runtime() { return false; } }
+/**
+ * @return void
+ */
 if (!function_exists('set_magic_quotes_runtime')) { function set_magic_quotes_runtime($flag) {} }
 
 /** 
@@ -2507,6 +2605,7 @@ function getRecordGroupId($record) {
 
 /**
  * Function to delete record from $_SESSION[$moduleName.'_DetailView_Navigation'.$cvId]
+ * @return void
  */
 function deleteRecordFromDetailViewNavigationRecords($recordId, $cvId, $moduleName) {
 	$recordNavigationInfo = Zend_Json::decode($_SESSION[$moduleName . '_DetailView_Navigation' . $cvId]);
@@ -2519,6 +2618,9 @@ function deleteRecordFromDetailViewNavigationRecords($recordId, $cvId, $moduleNa
 	}
 }
 
+/**
+ * @return void
+ */
 function sendMailToUserOnDuplicationPrevention($moduleName, $fieldData, $mailBody, $userModel = '') {
 	if (!$userModel) {
 		$userId = $_SESSION['authenticated_user_id'];
@@ -2583,6 +2685,9 @@ function sendMailToUserOnDuplicationPrevention($moduleName, $fieldData, $mailBod
 	$mailer->Send(false);
 }
 
+/**
+ * @return string
+ */
 function getDuplicatesPreventionMessage($moduleName, $duplicateRecordsList) {
 	$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 	$fieldModels = $moduleModel->getFields();

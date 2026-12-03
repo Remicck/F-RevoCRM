@@ -145,6 +145,7 @@ class Documents_DeadlineCalculator {
      *
      * @param string $name 設定名
      * @param string $value 値
+     * @return void
      */
     private static function putSetting($name, $value) {
         if (!self::settingsTableExists()) {
@@ -484,6 +485,7 @@ class Documents_DeadlineCalculator {
 
     /**
      * 期限状態の前回実行日を消す（次の cron 起動で必ず洗い替える）
+     * @return void
      */
     public static function clearStatusUpdatedOn() {
         if (!self::settingsTableExists()) {
@@ -508,6 +510,7 @@ class Documents_DeadlineCalculator {
 
     /**
      * 設定値のキャッシュを破棄する（設定を変更した後に呼ぶ）
+     * @return void
      */
     public static function clearCache() {
         self::$settings = null;

@@ -122,6 +122,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return $newElement;
 	}
 	
+	/**
+	 * @return bool
+	 */
 	public function __retrieve($id){
 		$query = "select * from {$this->entityTableName} where {$this->meta->getObectIndexColumn()}=?";
 		$transactionSuccessful = vtws_runQueryAsTransaction($query,array($id),$result);
@@ -227,6 +230,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return $transactionSuccessful;
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	public function delete($id){
 		$ids = vtws_getIdComponents($id);
 		$elemId = $ids[1];

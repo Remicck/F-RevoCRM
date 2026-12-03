@@ -12,10 +12,16 @@ class iCalendar_component {
     {
         $this->construct();
     }
+    /**
+     * @return void
+     */
     function iCalendar_component() {
         self::__construct();
     }
 
+    /**
+     * @return void
+     */
     function construct() {
         // Initialize the components array
         if(empty($this->components)) {
@@ -30,6 +36,9 @@ class iCalendar_component {
         return $this->name;
     }
 
+    /**
+     * @return bool
+     */
     function add_property($name, $value = NULL, $parameters = NULL) {
 
         // Uppercase first of all
@@ -113,6 +122,9 @@ class iCalendar_component {
 
     }
 
+    /**
+     * @return bool
+     */
     function add_component($component) {
 
         // With the detailed interface, you can add only components with this function
@@ -133,13 +145,22 @@ class iCalendar_component {
         return true;
     }
 
+    /**
+     * @return void
+     */
     function get_property_list($name) {
     }
 
+    /**
+     * @return bool
+     */
     function invariant_holds() {
         return true;
     }
 
+    /**
+     * @return bool
+     */
     function is_valid() {
         // If we have any child components, check that they are all valid
         if(!empty($this->components)) {
@@ -167,6 +188,9 @@ class iCalendar_component {
         return true;
     }
 
+    /**
+     * @return bool|string
+     */
     function serialize() {
         // Check for validity of the object
         if(!$this->is_valid()) {
@@ -206,6 +230,9 @@ class iCalendar_component {
         return $string;
     }
 
+    /**
+     * @return bool
+     */
     function assign_values($activity) {
     	foreach($this->mapping_arr as $key=>$components){
     		if(!is_array($components['component']) && empty($components['function'])){
@@ -337,6 +364,9 @@ class iCalendar_component {
 		return $activity;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	function strtodatetime($date){
 		$date = preg_replace('/[A-Za-z_]*/', '', $date);
 		$year = substr($date,0,4);
@@ -354,6 +384,9 @@ class iCalendar_component {
 class iCalendar extends iCalendar_component {
     var $name = 'VCALENDAR';
 
+    /**
+     * @return void
+     */
     function construct() {
         $this->valid_properties = array(
             'CALSCALE'    => RFC2445_OPTIONAL | RFC2445_ONCE,
@@ -397,6 +430,9 @@ class iCalendar_event extends iCalendar_component {
     	'priority'=>'taskpriority'
     );
 
+    /**
+     * @return void
+     */
     function construct() {
 
         $this->valid_components = array('VALARM');
@@ -445,6 +481,9 @@ class iCalendar_event extends iCalendar_component {
         parent::construct();
     }
 
+    /**
+     * @return bool
+     */
     function invariant_holds() {
         // DTEND and DURATION must not appear together
         if(isset($this->properties['DTEND']) && isset($this->properties['DURATION'])) {
@@ -469,12 +508,18 @@ class iCalendar_event extends iCalendar_component {
         return true;
     }
 
+    /**
+     * @return bool
+     */
     function iCalendar_event_dtstamp($activity){
     	$components = gmdate('Ymd', strtotime($activity['date_start']." ".$activity['time_start']))."T".gmdate('His', strtotime($activity['date_start']." ".$activity['time_start']))."Z";
 		$this->add_property("DTSTAMP",$components);
     	return true;
     }
 
+   /**
+    * @return bool
+    */
    function iCalendar_event_dtstart($activity){
    		$time = str_replace(':','',$activity['time_start']);
    		if(strlen($time)<6){
@@ -487,6 +532,9 @@ class iCalendar_event extends iCalendar_component {
     	return true;
     }
 
+   /**
+    * @return bool
+    */
    function iCalendar_event_dtend($activity){
    		$time = str_replace(':','',$activity['time_end']);
    		if(strlen($time)<6){
@@ -499,6 +547,9 @@ class iCalendar_event extends iCalendar_component {
     	return true;
     }
 
+	/**
+	 * @return bool
+	 */
 	function iCalendar_event_attendee($activity){
 		global $adb;
 		$users_res = $adb->pquery("SELECT inviteeid FROM vtiger_invitees WHERE activityid=?", array($activity['id']));
@@ -534,6 +585,9 @@ class iCalendar_todo extends iCalendar_component {
     	'priority'=>'taskpriority'
     );
 
+    /**
+     * @return void
+     */
     function construct() {
 
         $this->valid_components = array();
@@ -578,12 +632,18 @@ class iCalendar_todo extends iCalendar_component {
         // either 'due' or 'duration' may appear in  a 'eventprop', but 'due'
         // and 'duration' MUST NOT occur in the same 'eventprop'
     }
+    /**
+     * @return bool
+     */
     function iCalendar_event_dtstamp($activity){
     	$components = gmdate('Ymd', strtotime($activity['date_start']." ".$activity['time_start']))."T".gmdate('His', strtotime($activity['date_start']." ".$activity['time_start']))."Z";
 		$this->add_property("DTSTAMP",$components);
     	return true;
     }
 
+   /**
+    * @return bool
+    */
    function iCalendar_event_dtstart($activity){
    		$time = str_replace(':','',$activity['time_start']);
    		if(strlen($time)<6){
@@ -596,6 +656,9 @@ class iCalendar_todo extends iCalendar_component {
     	return true;
     }
 
+   /**
+    * @return bool
+    */
    function iCalendar_event_dtend($activity){
     	$components = str_replace('-', '', $activity['due_date']).'T000000Z';
 		$this->add_property("DUE",$components);
@@ -618,6 +681,9 @@ class iCalendar_alarm extends iCalendar_component {
     	'TRIGGER'	=>	array('component'=>'reminder_time', 'function'=>'iCalendar_event_trigger'),
     );
 
+    /**
+     * @return void
+     */
     function construct() {
 
         $this->valid_components = array();
@@ -632,6 +698,9 @@ class iCalendar_alarm extends iCalendar_component {
         parent::construct();
     }
 
+   /**
+    * @return bool
+    */
    function iCalendar_event_trigger($activity){
     	$reminder_time = $activity['reminder_time'];
     	if($reminder_time>60){
@@ -651,6 +720,9 @@ class iCalendar_timezone extends iCalendar_component {
     var $name       = 'VTIMEZONE';
     var $properties;
 
+    /**
+     * @return void
+     */
     function construct() {
         $this->valid_components = array();
         $this->valid_properties = array(

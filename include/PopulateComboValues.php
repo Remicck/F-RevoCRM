@@ -27,6 +27,7 @@ class PopulateComboValues
 	 * To populate the default combo values for the combo vtiger_tables
 	 * @param $values -- values:: Type string array
 	 * @param $tableName -- tablename:: Type string 
+	 * @return void
 	 */
 	function insertComboValues($values, $tableName,$picklistid)
 	{
@@ -73,6 +74,7 @@ class PopulateComboValues
 
 	/** 
 	 * To populate the combo vtiger_tables at startup time
+	 * @return void
 	 */
 
 	function create_tables () 
@@ -117,6 +119,9 @@ class PopulateComboValues
 	}
 
 
+	/**
+	 * @return void
+	 */
 	function create_nonpicklist_tables ()
 	{
 		global $log;
@@ -134,6 +139,9 @@ class PopulateComboValues
 		}
 		$log->debug("Exiting create_tables () method ...");
 	}
+	/**
+	 * @return void
+	 */
 	function insertNonPicklistValues($values, $tableName)
 	{
 		global $log;

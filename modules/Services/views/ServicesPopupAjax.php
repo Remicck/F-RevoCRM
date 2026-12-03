@@ -10,6 +10,9 @@
 
 class Services_ServicesPopupAjax_View extends Inventory_ServicesPopupAjax_View {
 
+	/**
+	 * @return void
+	 */
 	function process (Vtiger_Request $request) {
 		parent::process($request);
 	}

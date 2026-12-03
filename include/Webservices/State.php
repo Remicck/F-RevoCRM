@@ -20,6 +20,9 @@
 			$this->result = array();
 			$this->error = array();
 		}
+		/**
+		 * @return void
+		 */
 		function State(){
 			// PHP4-style constructor.
 			// This will NOT be invoked, unless a sub-class that extends `foo` calls it.

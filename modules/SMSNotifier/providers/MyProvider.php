@@ -36,6 +36,7 @@ class SMSNotifier_MyProvider_Provider implements SMSNotifier_ISMSProvider_Model 
 	/**
 	 * Function to get service URL to use for a given type
 	 * @param string $type like SEND, PING, QUERY
+	 * @return bool|string
 	 */
 	public function getServiceURL($type = false) {
 		if($type) {
@@ -52,6 +53,7 @@ class SMSNotifier_MyProvider_Provider implements SMSNotifier_ISMSProvider_Model 
 	 * Function to set authentication parameters
 	 * @param string $userName
 	 * @param string $password
+	 * @return void
 	 */
 	public function setAuthParameters($userName, $password) {
 		$this->userName = $userName;
@@ -62,6 +64,7 @@ class SMSNotifier_MyProvider_Provider implements SMSNotifier_ISMSProvider_Model 
 	 * Function to set non-auth parameter.
 	 * @param string $key
 	 * @param string $value
+	 * @return void
 	 */
 	public function setParameter($key, $value) {
 		$this->parameters[$key] = $value;
@@ -138,6 +141,7 @@ class SMSNotifier_MyProvider_Provider implements SMSNotifier_ISMSProvider_Model 
 	/**
 	 * Function to get query for status using messgae id
 	 * @param int|float $messageId
+	 * @return array<string, bool|int|string>
 	 */
 	public function query($messageId) {
 		$params = $this->prepareParameters();

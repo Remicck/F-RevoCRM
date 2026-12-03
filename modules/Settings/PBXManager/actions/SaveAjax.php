@@ -12,6 +12,9 @@
 class Settings_PBXManager_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 
     // To save Mapping of user from mapping popup
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $id = $request->get('id');
         $qualifiedModuleName = 'PBXManager';

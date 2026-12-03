@@ -25,6 +25,9 @@ include_once 'include/Webservices/AddRelated.php';
 
 class Webform_Capture {
 
+	/**
+	 * @return void
+	 */
 	function captureNow($request) {
 		$isURLEncodeEnabled = $request['urlencodeenable'];
 		$currentLanguage = Vtiger_Language_Handler::getLanguage();
@@ -136,6 +139,9 @@ class Webform_Capture {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function sendResponse($url, $success = false, $failure = false) {
 		if (empty($url)) {
 			if ($success)

@@ -13,6 +13,7 @@
  * To get the lists of vtiger_users id who shared their calendar with specified user
  * @param $sharedid -- The shared user id :: Type integer
  * @returns $shared_ids -- a comma seperated vtiger_users id  :: Type string
+ * @return string
  */
 function getSharedCalendarId($sharedid)
 {
@@ -142,11 +143,17 @@ function getActivityDetails($description,$user_id,$from='',$recordModel=false) {
     return $list;
 }
 
+/**
+ * @return string
+ */
 function twoDigit( $no ){
 	if($no < 10 && strlen(trim($no)) < 2) return "0".$no;
 	else return "".$no;
 }
 
+/**
+ * @return void
+ */
 function sendInvitation($inviteesid,$mode,$recordModel,$desc) {
 	global $current_user,$mod_strings;
 	require_once("vtlib/Vtiger/Mailer.php");
@@ -193,6 +200,9 @@ function calendarview_getSelectedUserId() {
 	return $only_for_user;
 }
 
+/**
+ * @return string
+ */
 function calendarview_getSelectedUserFilterQuerySuffix() {
 	global $current_user, $adb;
 	$only_for_user = calendarview_getSelectedUserId();
@@ -220,6 +230,9 @@ function calendarview_getSelectedUserFilterQuerySuffix() {
  * invitation when a user is invited for an event
  * @params $record Event record
  * @return filename as event name
+ */
+/**
+ * @return string
  */
 function generateIcsAttachment($record, $inviteeid) {
     $fileName = str_replace(' ', '_', decode_html($record['subject']));

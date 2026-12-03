@@ -11,6 +11,9 @@ include_once dirname(__FILE__) . '/Login.php';
 
 class Mobile_WS_LoginAndFetchModules extends Mobile_WS_Login {
 	
+	/**
+	 * @return void
+	 */
 	function postProcess(Mobile_API_Response $response) {
 		$current_user = $this->getActiveUser();
 		

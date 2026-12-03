@@ -19,6 +19,9 @@ class Settings_Roles_Popup_View extends Vtiger_Footer_View {
         return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process (Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();

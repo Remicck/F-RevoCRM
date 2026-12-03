@@ -59,6 +59,9 @@ class Documents_StarAPI_Api extends Vtiger_Api_Controller {
 		));
 	}
 
+	/**
+	 * @return void
+	 */
 	function validateRequest(Vtiger_Request $request) {
 		$request->validateWriteAccess();
 	}

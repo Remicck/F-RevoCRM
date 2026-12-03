@@ -46,6 +46,9 @@ class Settings_PBXManager_Module_Model extends Settings_Vtiger_Module_Model{
         return parent::getParentName();
     }
     
+    /**
+     * @return string
+     */
     public function getModule($raw=true) {
 		$moduleName = Settings_PBXManager_Module_Model::getModuleName();
 		if(!$raw) {
@@ -57,6 +60,9 @@ class Settings_PBXManager_Module_Model extends Settings_Vtiger_Module_Model{
 		return $moduleName;
 	}
     
+    /**
+     * @return Settings_Vtiger_MenuItem_Model
+     */
     public function getMenuItem() {
         $menuItem = Settings_Vtiger_MenuItem_Model::getInstance('LBL_PBXMANAGER');
         return $menuItem;
@@ -70,6 +76,9 @@ class Settings_PBXManager_Module_Model extends Settings_Vtiger_Module_Model{
             return 'index.php?module='.$this->getModuleName().'&parent=Settings&view='.$this->getDefaultViewName();
     }
 
+    /**
+     * @return string
+     */
     public function getDetailViewUrl() {
         $menuItem = $this->getMenuItem();
         return 'index.php?module='.$this->getModuleName().'&parent=Settings&view='.$this->getDefaultViewName().'&block='.$menuItem->get('blockid').'&fieldid='.$menuItem->get('fieldid');

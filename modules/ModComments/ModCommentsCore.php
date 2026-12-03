@@ -125,12 +125,16 @@ class ModCommentsCore extends CRMEntity {
 		return $orderby;
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_module($module) {
 	}
 
 	/**
 	 * Return query to use based on given modulename, fieldname
 	 * Useful to handle specific case handling for Popup
+	 * @return void
 	 */
 	function getQueryByModuleField($module, $fieldname, $srcrecord) {
 		// $srcrecord could be empty
@@ -138,6 +142,7 @@ class ModCommentsCore extends CRMEntity {
 
 	/**
 	 * Get list view query (send more WHERE clause condition if required)
+	 * @return string
 	 */
 	function getListQuery($module, $usewhere=false) {
 		$query = "SELECT vtiger_crmentity.*, $this->table_name.*";
@@ -196,6 +201,7 @@ class ModCommentsCore extends CRMEntity {
 
 	/**
 	 * Apply security restriction (sharing privilege) query part for List view.
+	 * @return string
 	 */
 	function getListViewSecurityParameter($module) {
 		global $current_user;
@@ -241,6 +247,7 @@ class ModCommentsCore extends CRMEntity {
 
 	/**
 	 * Create query to export the records.
+	 * @return string
 	 */
 	function create_export_query($where)
 	{
@@ -306,6 +313,7 @@ class ModCommentsCore extends CRMEntity {
 
 	/**
 	 * Function which will give the basic query to find duplicates
+	 * @return string
 	 */
 	function getDuplicatesQuery($module,$table_cols,$field_values,$ui_type_arr,$select_cols='') {
 		$select_clause = "SELECT ". $this->table_name .".".$this->table_index ." AS recordid, vtiger_users_last_import.deleted,".$table_cols;
@@ -356,6 +364,9 @@ class ModCommentsCore extends CRMEntity {
 	 * @param - $secmodule secondary module name
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
+	/**
+	 * @return string
+	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
 		$matrix = $queryPlanner->newDependencyMatrix();
 
@@ -394,6 +405,7 @@ class ModCommentsCore extends CRMEntity {
 	 * Invoked when special actions are performed on the module.
 	 * @param String $modulename Module name
 	 * @param String $event_type Event Type (module.postinstall, module.disabled, module.enabled, module.preuninstall)
+	 * @return void
 	 */
 	function vtlib_handler($modulename, $event_type) {
 		if($event_type == 'module.postinstall') {

@@ -32,6 +32,9 @@ class RelatedListViewSession {
 		$this->module = $currentModule;
 		$this->start =1;
     }
+	/**
+	 * @return void
+	 */
 	function RelatedListViewSession() {
 		// PHP4-style constructor.
         // This will NOT be invoked, unless a sub-class that extends `foo` calls it.
@@ -39,6 +42,9 @@ class RelatedListViewSession {
         self::__construct();
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function addRelatedModuleToSession($relationId, $header) {
 		global $currentModule;
 		$_SESSION['relatedlist'][$currentModule][$relationId] = $header;
@@ -46,6 +52,9 @@ class RelatedListViewSession {
 		RelatedListViewSession::saveRelatedModuleStartPage($relationId, $start);
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function removeRelatedModuleFromSession($relationId, $header) {
 		global $currentModule;
 
@@ -67,6 +76,9 @@ class RelatedListViewSession {
 		return $moduleList;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function saveRelatedModuleStartPage($relationId, $start) {
 		global $currentModule;
 
@@ -82,6 +94,9 @@ class RelatedListViewSession {
 		return 1;
 	}
 
+	/**
+	 * @return float
+	 */
 	public static function getRequestStartPage(){
 		$start = $_REQUEST['start'];
 		if(!is_numeric($start)){

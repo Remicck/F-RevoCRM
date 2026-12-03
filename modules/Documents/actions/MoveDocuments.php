@@ -29,6 +29,9 @@ class Documents_MoveDocuments_Action extends Vtiger_Mass_Action {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$documentIdsList = $this->getRecordsListFromRequest($request);

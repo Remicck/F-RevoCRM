@@ -11,6 +11,9 @@
 
 class Contacts_Save_Action extends Vtiger_Save_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		//To stop saveing the value of salutation as '--None--'
 		$salutationType = $request->get('salutationtype');

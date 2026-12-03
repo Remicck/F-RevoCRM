@@ -10,6 +10,9 @@
 
 class Invoice_MassSave_Action extends Inventory_MassSave_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
 		try {

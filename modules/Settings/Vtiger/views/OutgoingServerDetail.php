@@ -10,6 +10,9 @@
 
 class Settings_Vtiger_OutgoingServerDetail_View extends Settings_Vtiger_Index_View {
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $systemDetailsModel = Settings_Vtiger_Systems_Model::getInstanceFromServerType('email', 'OutgoingServer');
         $viewer = $this->getViewer($request);

@@ -85,6 +85,7 @@ class CurrencyField {
      * Initializes the User's Currency Details
      * @global Users $current_user
      * @param Users $user
+     * @return void
      */
     public function initialize($user=null) {
         global $current_user,$default_charset;
@@ -110,6 +111,9 @@ class CurrencyField {
 		$this->numberOfDecimal = getCurrencyDecimalPlaces($user);
     }
 
+	/**
+	 * @return string
+	 */
 	public function getCurrencySymbol() {
 		return $this->currencySymbol;
 	}
@@ -408,11 +412,17 @@ class CurrencyField {
 		return $currencyInfo;
 	}
     
+	/**
+	 * @return float|int
+	 */
 	public static function convertToDollar($amount, $conversionRate) {
 		if ($conversionRate == 0) return 0;
 		return (float)$amount / (float)$conversionRate;
 	}
 	
+	/**
+	 * @return float
+	 */
 	public static function convertFromDollar($amount, $conversionRate) {
 		$currencyField = new CurrencyField($amount);
 		return round( (float)$amount * (float)$conversionRate, $currencyField->maxNumberOfDecimals);
@@ -421,6 +431,7 @@ class CurrencyField {
 	/** This function returns the amount converted from master currency.
 	 * param $amount - amount to be converted.
 	 * param $crate - conversion rate.
+	 * @return float
 	 */
 	public static function convertFromMasterCurrency($amount, $conversionRate) {
 		return (float)$amount * (float)$conversionRate;

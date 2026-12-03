@@ -67,6 +67,9 @@ class WorkFlowScheduler {
 		return $recordsList;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function queueScheduledWorkflowTasks() {
 		global $default_timezone;
         $scheduleDates = array();
@@ -158,6 +161,9 @@ class WorkFlowScheduler {
 		$scheduledWorkflows = null;
 	}
 
+	/**
+	 * @return void
+	 */
 	function addWorkflowConditionsToQueryGenerator($queryGenerator, $conditions) {
 		$conditionMapping = array(
 			"equal to" => 'e',

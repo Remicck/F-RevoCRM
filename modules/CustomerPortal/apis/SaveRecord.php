@@ -13,6 +13,9 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 	protected $recordValues = false;
 	protected $mode = 'edit';
 
+	/**
+	 * @return bool|int
+	 */
 	protected function isNewRecordRequest(CustomerPortal_API_Request $request) {
 		$recordid = $request->get('recordId');
 		return (preg_match("/([0-9]+)x0/", $recordid));

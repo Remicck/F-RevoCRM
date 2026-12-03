@@ -15,6 +15,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 	private $cacheParent = array();
 	private $cacheModule = array();
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		if($request->get('mode') === 'batch') {
 			$feedsRequest = $request->get('feedsRequest',array());
@@ -56,6 +59,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		}
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	public function _process($request) {
 		try {
 			$start = $request['start'];
@@ -97,6 +103,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		return Vtiger_Util_Helper::validateStringForSql($value);
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function pullDetails($start, $end, &$result, $type, $fieldName, $color = null, $textColor = 'white', $conditions = '', $isOwn = '1') {
 		$moduleModel = Vtiger_Module_Model::getInstance($type);
 		$nameFields = $moduleModel->getNameFields();
@@ -239,6 +248,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	protected function generateCalendarViewConditionQuery($conditions) {
 		$conditionQuery = $operator = '';
 		switch ($conditions['operator']) {
@@ -277,6 +289,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		return vtws_query($query.';', $user);
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function pullEvents($start, $end, &$result, $userid = false, $color = null, $textColor = 'white', $isGroupId = false, $conditions = '') {
 		$dbStartDateOject = DateTimeField::convertToDBTimeZone($start);
 		$dbStartDate = $dbStartDateOject->format('Y-m-d');
@@ -457,6 +472,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function pullMultipleEvents($start, $end, &$result, $data) {
 
 		foreach ($data as $id=>$backgroundColorAndTextColor) {
@@ -467,6 +485,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function pullTasks($start, $end, &$result, $color = null,$textColor = 'white',$userid = null) {
 		$user = Users_Record_Model::getCurrentUserModel();
 		$db = PearDatabase::getInstance();

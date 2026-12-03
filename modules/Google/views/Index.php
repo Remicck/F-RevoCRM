@@ -44,6 +44,9 @@ class Google_Index_View extends Vtiger_ExtensionViews_View {
 		return $isSyncReady;
 	}
 
+	/**
+	 * @return void
+	 */
 	function Settings(Vtiger_Request $request) {
 		$user = Users_Record_Model::getCurrentUserModel();
 		$viewer = $this->getViewer($request);

@@ -10,6 +10,9 @@
 
 class Potentials_PipelinedAmountPerSalesPerson_Dashboard extends Vtiger_IndexAjax_View {
     
+    /**
+     * @return string
+     */
     function getSearchParams($assignedto,$stage) {
         $listSearchParams = array();
         $conditions = array(array('assigned_user_id','e',decode_html(urlencode(escapeSlashes($assignedto)))),array("sales_stage","e",decode_html(urlencode(escapeSlashes($stage)))));
@@ -17,6 +20,9 @@ class Potentials_PipelinedAmountPerSalesPerson_Dashboard extends Vtiger_IndexAja
         return '&search_params='. json_encode($listSearchParams);
     }
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$viewer = $this->getViewer($request);

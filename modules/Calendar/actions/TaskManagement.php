@@ -14,6 +14,9 @@ class Calendar_TaskManagement_Action extends Calendar_SaveAjax_Action {
 		$this->exposeMethod('addTask');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode) && $this->isMethodExposed($mode)) {
@@ -22,6 +25,9 @@ class Calendar_TaskManagement_Action extends Calendar_SaveAjax_Action {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function addTask(Vtiger_Request $request) {
 		$user = Users_Record_Model::getCurrentUserModel();
 		$moduleName = $request->getModule();

@@ -22,6 +22,9 @@ class ConfigReader {
 		$this->load($path, $name, $force);
 	}
 
+	/**
+	 * @return void
+	 */
 	function load($path, $name, $force = false) {
 		$this->name = $path;
 		if(!$force && self::$propertiesCache[$path]) {
@@ -33,6 +36,9 @@ class ConfigReader {
 		self::$propertiesCache[$path] = $this->properties;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setConfig($key, $value) {
 		if(empty($key)) return;
 		$this->properties[$key] = $value;

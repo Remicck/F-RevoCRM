@@ -14,10 +14,16 @@ class Settings_PBXManager_Index_View extends Settings_Vtiger_Index_View{
         $this->exposeMethod('gatewayInfo');
     }
 
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $this->gatewayInfo($request);
     }
     
+    /**
+     * @return void
+     */
     public function gatewayInfo(Vtiger_Request $request){
         $recordModel = Settings_PBXManager_Record_Model::getInstance();
         $moduleModel = Settings_PBXManager_Module_Model::getCleanInstance();

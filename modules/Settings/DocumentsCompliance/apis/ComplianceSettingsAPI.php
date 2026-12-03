@@ -20,6 +20,9 @@ class Settings_DocumentsCompliance_ComplianceSettingsAPI_Api extends Vtiger_Api_
     /** 言語ファイルの識別子 */
     const QUALIFIED_MODULE = 'Settings:DocumentsCompliance';
 
+    /**
+     * @return bool
+     */
     public function loginRequired() {
         return true;
     }

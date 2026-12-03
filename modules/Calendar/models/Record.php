@@ -28,6 +28,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 	 * @param string $reminderSent
 	 * @param int $recurId
 	 * @param string $reminderMode like edit/delete
+	 * @return void
 	 */
 	public function setActivityReminder($reminderSent = 0, $recurId = '', $reminderMode = '') {
 		$moduleInstance = CRMEntity::getInstance($this->getModuleName());
@@ -96,6 +97,9 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 		return $recurringData;
 	}
 
+	/**
+	 * @return void
+	 */
 	function save() {
 		//Time should changed to 24hrs format
 		$_REQUEST['time_start'] = Vtiger_Time_UIType::getTimeValueWithSeconds($_REQUEST['time_start']);
@@ -181,6 +185,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function updates the Calendar Reminder popup's status
+	 * @return void
 	 */
 	public function updateReminderStatus($status=1) {
 		$db = PearDatabase::getInstance();
@@ -217,6 +222,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * 繰り返し予定の send_mail を系列全体に同期する
+	 * @return void
 	 */
 	public function syncRecurringSendMail($sendMailValue) {
 		global $adb;
@@ -269,6 +275,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * Function to get recurring enabled for record
+	 * @return bool
 	 */
 	public function isRecurringEnabled() {
 		$recurringInfo = $this->getRecurringDetails();
@@ -344,6 +351,9 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 	}
 
 	// HTMLタグを除外してDescriptionのデータを取得する
+	/**
+	 * @return string
+	 */
 	public function getPlainTextDescription(){
 		$html = html_entity_decode($this->get('description'), ENT_QUOTES, 'UTF-8');
 		$plainText = trim(strip_tags(preg_replace('/<(head|title|style|script)[^>]*>.*?<\/\\1>/si', '', $html)));

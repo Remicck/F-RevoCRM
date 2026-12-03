@@ -14,6 +14,9 @@ class Settings_Vtiger_Announcement_Model extends Vtiger_Base_Model {
     const tableName  = 'vtiger_announcement';
     
     
+    /**
+     * @return void
+     */
     public function save() {
         $db = PearDatabase::getInstance();
         $currentUser = Users_Record_Model::getCurrentUserModel();
@@ -30,6 +33,9 @@ class Settings_Vtiger_Announcement_Model extends Vtiger_Base_Model {
         $db->pquery($query,$params);
     }
     
+    /**
+     * @return Settings_Vtiger_Announcement_Model
+     */
     public static function getInstanceByCreator(Users_Record_Model $user) {
         $db = PearDatabase::getInstance();
         $query = 'SELECT * FROM '.self::tableName.' WHERE creatorid=?';

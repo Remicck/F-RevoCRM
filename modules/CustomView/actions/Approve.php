@@ -10,6 +10,9 @@
 
 class CustomView_Approve_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		if($currentUser->isAdminUser()) {
@@ -21,6 +24,9 @@ class CustomView_Approve_Action extends Vtiger_Action_Controller {
 		header("Location: $listViewUrl");
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) { 
 		$request->validateWriteAccess(); 
 	}

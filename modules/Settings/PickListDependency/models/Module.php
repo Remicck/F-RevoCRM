@@ -31,6 +31,9 @@ class Settings_PickListDependency_Module_Model extends Settings_Vtiger_Module_Mo
 		return "javascript:Settings_PickListDependency_Js.triggerAdd(event)";
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isPagingSupported() {
 		return false;
 	}
@@ -39,6 +42,9 @@ class Settings_PickListDependency_Module_Model extends Settings_Vtiger_Module_Mo
 		return Vtiger_DependencyPicklist::getAvailablePicklists($module);
 	}
 
+	/**
+	 * @return list<Vtiger_Module_Model>
+	 */
 	public static function getPicklistSupportedModules() {
 		$adb = PearDatabase::getInstance();
 

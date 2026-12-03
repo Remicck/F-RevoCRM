@@ -23,6 +23,7 @@
 		 * @param $path The path to the php file containing the handler
 		 * @param $className The name of the VTEventHandler class.
 		 * @param $condition A condition which must evaluate true for the event to be accepted.
+		 * @return void
 		 */
 		function registerHandler($forEvent, $path, $className, $condition='', $depedentOn='[]'){
 			$adb = $this->adb;
@@ -43,6 +44,7 @@
 		 *
 		 * @param Object $for Optional String or Array of event_names for initializing.
 		 * @param Boolean $force Optional Force the initialization of cache?
+		 * @return void
 		 */
 		function initTriggerCache($for = false, $force = false) {
 			VTEventTrigger::initCache($for, $force);
@@ -52,6 +54,7 @@
 		 * Clear the Event Trigger Cache
 		 *
 		 * @param Object $forEvent
+		 * @return void
 		 */
 		function clearTriggerCache($forEvent = false) {
 			VTEventTrigger::clearCache($forEvent);
@@ -61,6 +64,7 @@
 		 * Set an event handler as inactive
 		 * @param mixed $handlerClass The handler class to set as inactive
 		 *
+		 * @return void
 		 */
 		function setHandlerInActive($handlerClass){
 			$adb = $this->adb;
@@ -73,6 +77,7 @@
 		 * Set an event handler as active
 		 *
 		 * @param mixed $handlerClass The handler class to set as active
+		 * @return void
 		 */
 		function setHandlerActive($handlerClass){
 			$adb = $this->adb;
@@ -86,6 +91,7 @@
 		 * Unregister a registered handler
 		 *
 		 * @param $className The name of teh VTEventHandler class to unregister
+		 * @return void
 		 */
 		function unregisterHandler($className){
 			$adb = $this->adb;
@@ -123,6 +129,7 @@
 		 *
 		 * @param moduleName $moduleName - The name of the module
 		 * @param mixed $handlerClass handlerClass - The name of the handler class
+		 * @return void
 		 */
 		function setModuleForHandler($moduleName, $handlerClass){
 			$adb = $this->adb;

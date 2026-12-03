@@ -41,6 +41,9 @@ class Vtiger_MailScannerAction {
 
 	/** DEBUG functionality */
 	var $debug		= false;
+	/**
+	 * @return void
+	 */
 	function log($message) {
 		global $log;
 		if($log && $this->debug) { $log->debug($message); }
@@ -56,6 +59,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Initialize this instance.
+	 * @return void
 	 */
 	function initialize($foractionid) {
 		global $adb;
@@ -73,6 +77,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Create/Update the information of Action into database.
+	 * @return void
 	 */
 	function update($ruleid, $actiontext) {
 		global $adb;
@@ -103,6 +108,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Delete the actions from tables.
+	 * @return void
 	 */
 	function delete() {
 		global $adb;
@@ -114,6 +120,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Get next sequence of Action to use.
+	 * @return float|int
 	 */
 	function __nextsequence() {
 		global $adb;
@@ -367,6 +374,7 @@ class Vtiger_MailScannerAction {
 	 * record if exists with same email id
 	 * @param mixed $mailscanner
 	 * @param mixed $mailrecord
+	 * @return void
 	 */
 	function linkMail($mailscanner, $mailrecord, $relatedTo) {
 		$fromemail = $mailrecord->_from[0];
@@ -469,6 +477,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Save attachments from the email and add it to the module record.
+	 * @return void
 	 */
 	function __SaveAttachements($mailrecord, $basemodule, $basefocus) {
 		global $adb;
@@ -527,6 +536,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Save the attachment to the file
+	 * @return bool
 	 */
 	function __SaveAttachmentFile($attachid, $filename, $filecontent) {
 		global $adb;
@@ -554,6 +564,9 @@ class Vtiger_MailScannerAction {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setDefaultValue($module, $moduleObj) { 
 		$moduleInstance = Vtiger_Module_Model::getInstance($module);
 

@@ -19,6 +19,9 @@ class Encryption
 		$enc_message = $this -> urlsafe_b64encode($enc_message);
 		return $enc_message;
 	}
+ 	/**
+ 	 * @return string
+ 	 */
  	function asc2bin($inputString, $byteLength=8)
 	{
 		$binaryOutput = '';
@@ -33,6 +36,9 @@ class Encryption
 		return $binaryOutput;
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	function bin2asc($binaryInput, $byteLength=8)
 	{
 		if (strlen($binaryInput) % $byteLength)
@@ -59,6 +65,9 @@ class Encryption
 		$dec_message = $this->bin2asc($dec_message);
 		return $dec_message;
 	}
+	 /**
+	  * @return string
+	  */
 	 function xor_string($string)
 	 {
 		 $buf = '';
@@ -67,6 +76,9 @@ class Encryption
 			 $buf .= chr(ord($string[$i]) ^ 255);
 		 return $buf;
 	 }
+	/**
+	 * @return string
+	 */
 	function urlsafe_b64encode($string)
 	{
 		$data = base64_encode($string);
@@ -74,6 +86,9 @@ class Encryption
 		return $data;
 	}
 
+	/**
+	 * @return string
+	 */
 	function urlsafe_b64decode($string) 
 	{
 		$data = str_replace(array('-','_'),array('+','/'),$string);

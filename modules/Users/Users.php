@@ -147,12 +147,16 @@ class Users extends CRMEntity {
             $this->column_fields['conv_rate'] = '';
             $this->log->debug("Exiting Users() method ...");
         }
+	/**
+	 * @return void
+	 */
 	function Users() {
             self::__construct();
 	}
 
 	/**
 	 * Function which will used to initialize object properties 
+	 * @return void
 	 */
 	function initialize() {
 		$this->column_fields['currency_name'] = '';
@@ -204,6 +208,7 @@ class Users extends CRMEntity {
 	 * @param $name -- name:: Type varchar
 	 * @param $value -- value:: Type varchar
 	 *
+	 * @return void
 	 */
 	function setPreference($name, $value) {
 		if(!isset($this->user_preferences)) {
@@ -226,6 +231,7 @@ class Users extends CRMEntity {
 
 	/** Function to save the user preferences to db
 	 *
+	 * @return void
 	 */
 
 	function savePreferecesToDB() {
@@ -238,6 +244,7 @@ class Users extends CRMEntity {
 
 	/** Function to load the user preferences from db
 	 *
+	 * @return void
 	 */
 	function loadPreferencesFromDB($value) {
 
@@ -298,6 +305,7 @@ class Users extends CRMEntity {
 
 	/** Function for validation check
 	 *
+	 * @return int
 	 */
 	function validation_check($validate, $md5, $alt='') {
 		$validate = base64_decode($validate);
@@ -316,6 +324,7 @@ class Users extends CRMEntity {
 
 	/** Function for authorization check
 	 *
+	 * @return int|null
 	 */
 	function authorization_check($validate, $authkey, $i) {
 		$validate = base64_decode($validate);
@@ -528,6 +537,9 @@ class Users extends CRMEntity {
 		return $encrypted_password;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function verifyPassword($password) {
 		$query = "SELECT user_name,user_password,crypt_type FROM {$this->table_name} WHERE id=?";
 		$result =$this->db->pquery($query, array($this->id));
@@ -604,6 +616,7 @@ class Users extends CRMEntity {
 
 	/** Function to return the column name array
 	 *
+	 * @return list<string>
 	 */
 
 	function getColumnNames_User() {
@@ -616,10 +629,16 @@ class Users extends CRMEntity {
 	}
 
 
+	/**
+	 * @return void
+	 */
 	function fill_in_additional_list_fields() {
 		$this->fill_in_additional_detail_fields();
 	}
 
+	/**
+	 * @return void
+	 */
 	function fill_in_additional_detail_fields() {
 		$query = "SELECT u1.last_name, u1.first_name, u1.userlabel from vtiger_users u1, vtiger_users u2 where u1.id = u2.reports_to_id AND u2.id = ? and u1.deleted=0";
 		$result =$this->db->pquery($query, array($this->id), true, "Error filling in additional detail vtiger_fields") ;
@@ -640,6 +659,7 @@ class Users extends CRMEntity {
 	 * @param $userid -- user id:: Type integer
 	 * @returns user info in $this->column_fields array:: Type array
 	 *
+	 * @return $this
 	 */
 
 	function retrieveCurrentUserInfoFromFile($userid) {
@@ -657,6 +677,7 @@ class Users extends CRMEntity {
 	/** Function to save the user information into the database
 	 * @param $module -- module name:: Type varchar
 	 *
+	 * @return void
 	 */
 	function saveentity($module, $fileid='') {
 		global $current_user;//$adb added by raju for mass mailing
@@ -747,6 +768,7 @@ class Users extends CRMEntity {
 	/** Function to insert values in the specifed table for the specified module
 	 * @param $table_name -- table name:: Type varchar
 	 * @param $module -- module:: Type varchar
+	 * @return void
 	 */
 	function insertIntoEntityTable($table_name, $module, $fileid='') {
 		global $log;
@@ -937,6 +959,7 @@ class Users extends CRMEntity {
 	/** Function to insert values into the attachment table
 	 * @param $id -- entity id:: Type integer
 	 * @param $module -- module:: Type varchar
+	 * @return void
 	 */
 	function insertIntoAttachment($id,$module) {
 		global $log;
@@ -955,6 +978,7 @@ class Users extends CRMEntity {
 	/** Function to retreive the user info of the specifed user id The user info will be available in $this->column_fields array
 	 * @param $record -- record id:: Type integer
 	 * @param $module -- module:: Type varchar
+	 * @return $this|null
 	 */
 	function retrieve_entity_info($record, $module, $allowDeleted = false) {
 		global $adb,$log;
@@ -1027,6 +1051,7 @@ class Users extends CRMEntity {
 	 * @param $id -- user id:: Type varchar
 	 * @param $module -- module name:: Type varchar
 	 * @param $file_details -- file details array:: Type array
+	 * @return void
 	 */
 	function uploadAndSaveFile($id,$module,$file_details,$attachmentType='Attachment') {
 		global $log;
@@ -1100,6 +1125,7 @@ class Users extends CRMEntity {
 	/** Function to save the user information into the database
 	 * @param $module -- module name:: Type varchar
 	 *
+	 * @return void
 	 */
 	function save($module_name, $fileid='') {
 		global $log, $adb;
@@ -1170,6 +1196,9 @@ class Users extends CRMEntity {
 		return $return_array;
 	}
 
+	/**
+	 * @return int
+	 */
 	function getDefaultHomeModuleVisibility($home_string,$inVal) {
 		$homeModComptVisibility= 1;
 		if($inVal == 'postinstall') {
@@ -1183,6 +1212,9 @@ class Users extends CRMEntity {
 
 	}
 
+	/**
+	 * @return void
+	 */
 	function insertUserdetails($inVal) {
 		global $adb;
 		$uid=$this->id;
@@ -1309,6 +1341,7 @@ class Users extends CRMEntity {
 
 	/** function to save the order in which the modules have to be displayed in the home page for the specified user id
 	 * @param $id -- user id:: Type integer
+	 * @return void
 	 */
 	 function saveHomeStuffOrder($id)
 	 {
@@ -1349,6 +1382,7 @@ class Users extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @return void
 	 */
 	function track_view($user_id, $current_module,$id='') {
 		$this->log->debug("About to call vtiger_tracker (user_id, module_name, item_id)($user_id, $current_module, $this->id)");
@@ -1376,6 +1410,7 @@ class Users extends CRMEntity {
 	/**
 	 * Function to reset the Reminder Interval setup and update the time for next reminder interval
 	 * @param $prev_reminder_interval -- Last Reminder Interval on which the reminder popup's were triggered.
+	 * @return void
 	 */
 	function resetReminderInterval($prev_reminder_interval) {
 		global $adb;
@@ -1388,14 +1423,23 @@ class Users extends CRMEntity {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function initSortByField($module) {
 		// Right now, we do not have any fields to be handled for Sorting in Users module. This is just a place holder as it is called from Popup.php
 	}
 
+	/**
+	 * @return void
+	 */
 	function filterInactiveFields($module) {
 		// TODO Nothing do right now
 	}
 
+	/**
+	 * @return void
+	 */
 	function deleteImage() {
 		$sql1 = 'SELECT attachmentsid FROM vtiger_salesmanattachmentsrel WHERE smid = ?';
 		$res1 = $this->db->pquery($sql1, array($this->id));
@@ -1416,13 +1460,19 @@ class Users extends CRMEntity {
 		}
 	}
 
-	/** Function to delete an entity with given Id */
+	/**
+	 * Function to delete an entity with given Id
+	 * @return void
+	 */
 	function trash($module, $id) {
 		global $log, $current_user;
 
 		$this->mark_deleted($id);
 	}
 
+	/**
+	 * @return void
+	 */
 	function transformOwnerShipAndDelete($userId,$transformToUserId){
 		$adb = PearDatabase::getInstance();
 
@@ -1452,6 +1502,7 @@ class Users extends CRMEntity {
 	/**
 	 * This function should be overridden in each module.  It marks an item as deleted.
 	 * @param mixed $id
+	 * @return void
 	 */
 	function mark_deleted($id) {
 		global $log, $current_user, $adb;
@@ -1497,6 +1548,7 @@ class Users extends CRMEntity {
 	/**
 	* Function to set the user time zone and language
 	* @param mixed $requestArray - $_REQUEST array
+	* @return void
 	*/
 	public function setUserPreferences($requestArray) {
 		global $adb;
@@ -1523,6 +1575,7 @@ class Users extends CRMEntity {
 	 * Function to set the Company Logo
 	 * @param mixed $requestArray - $_REQUEST array
 	 * @param mixed $fileArray - $_FILE array
+	 * @return void
 	 */
 	public function uploadOrgLogo($requestArray, $fileArray) {
 		global $adb;
@@ -1551,6 +1604,7 @@ class Users extends CRMEntity {
 	/**
 	* Function to update Base Currency of Product
 	* @param mixed $requestArray - $_REQUEST array
+	* @return void
 	*/
 	public function updateBaseCurrency($requestArray) {
 		global $adb;
@@ -1575,6 +1629,7 @@ class Users extends CRMEntity {
 	/**
 	* Function to update Config file
 	* @param mixed $requestArray - $_REQUEST array
+	* @return void
 	*/
 	public function updateConfigFile($requestArray) {
 	   if (isset ($requestArray['currency_name'])) {
@@ -1591,6 +1646,9 @@ class Users extends CRMEntity {
 	   }
    }
 
+   /**
+    * @return void
+    */
    public function triggerAfterSaveEventHandlers() {
 	   global $adb;
 		require_once("include/events/include.inc");
@@ -1610,6 +1668,9 @@ class Users extends CRMEntity {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function triggerBeforeSaveEventHandlers() {
 		global $adb;
 		require_once("include/events/include.inc");
@@ -1647,6 +1708,9 @@ class Users extends CRMEntity {
 		return $adb->query_result($adb->pquery($query, array(1)), 0, 'id');
    }
 
+   /**
+    * @return void
+    */
    public function transferAccountOwnerShipAndSave(){
 		global $current_user, $adb;
 		//update account owner
@@ -1659,6 +1723,9 @@ class Users extends CRMEntity {
    /*
 	* Function to transfer CRM owner
 	*/
+   /**
+    * @return bool
+    */
    function transferOwnership($recordId) {
 		if ($recordId) {
 		   $activeAdminId = $this->getActiveAdminId();
@@ -1692,6 +1759,9 @@ class Users extends CRMEntity {
 		return $importableFields;
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	function createRecords($obj) {
 		global $log, $default_language;
 		$adb = PearDatabase::getInstance();

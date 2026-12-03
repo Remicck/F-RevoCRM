@@ -43,6 +43,9 @@ class Documents_Folder_Action extends Vtiger_Action_Controller {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -50,6 +53,9 @@ class Documents_Folder_Action extends Vtiger_Action_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function save($request) {
 		$moduleName = $request->getModule();
 		$folderName = $request->get('foldername');
@@ -88,6 +94,9 @@ class Documents_Folder_Action extends Vtiger_Action_Controller {
 	}
 
 
+	/**
+	 * @return void
+	 */
 	public function delete($request) {
 		$moduleName = $request->getModule();
 		$folderId = $request->get('folderid');
@@ -108,6 +117,9 @@ class Documents_Folder_Action extends Vtiger_Action_Controller {
 		$response->emit();
 	}
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

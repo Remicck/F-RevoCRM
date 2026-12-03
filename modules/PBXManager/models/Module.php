@@ -21,6 +21,7 @@ class PBXManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Overided to make editview=false for this module
+	 * @return bool
 	 */
 	public function isPermitted($actionName) {
 		if($actionName == 'EditView')
@@ -77,11 +78,15 @@ class PBXManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Funxtion to identify if the module supports quick search or not
+	 * @return bool
 	 */
 	public function isQuickSearchEnabled() {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isListViewNameFieldNavigationEnabled() {
 		return false;
 	}
@@ -94,14 +99,23 @@ class PBXManager_Module_Model extends Vtiger_Module_Model {
 		return array('Import', 'Export', 'Merge');
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isWorkflowSupported() {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isStarredEnabled(){
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isTagsEnabled() {
 		return false;
 	}

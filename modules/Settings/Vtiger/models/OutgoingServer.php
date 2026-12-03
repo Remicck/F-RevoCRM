@@ -13,16 +13,25 @@ class Settings_Vtiger_OutgoingServer_Model extends Settings_Vtiger_Systems_Model
     private $defaultLoaded = false;
 
 
+    /**
+     * @return string
+     */
     public function getSubject() {
         return '[F-RevoCRM] Test mail about the mail server configuration.';
     }
     
+    /**
+     * @return string
+     */
     public function getBody() {
         $currentUser = Users_Record_Model::getCurrentUserModel();
         $test_body = vtranslate('LBL_TESTMAIL_SMTP_BODY');
         return $currentUser->get('user_name').$test_body;
     }
     
+	/**
+	 * @return void
+	 */
 	public function loadDefaultValues() {
         $defaultOutgoingServerDetails = VtigerConfig::getOD('DEFAULT_OUTGOING_SERVER_DETAILS');
         if (empty($defaultOutgoingServerDetails)) {
@@ -46,11 +55,17 @@ class Settings_Vtiger_OutgoingServer_Model extends Settings_Vtiger_Systems_Model
 		return $menuItem;
 	}
     
+	/**
+	 * @return string
+	 */
 	public function getEditViewUrl() {
 		$menuItem = $this->getMenuItem();
 		return '?module=Vtiger&parent=Settings&view=OutgoingServerEdit&block='.$menuItem->get('blockid').'&fieldid='.$menuItem->get('fieldid');
 	}
 	
+	/**
+	 * @return string
+	 */
 	public function getDetailViewUrl() {
 		$menuItem = $this->getMenuItem();
 		return '?module=Vtiger&parent=Settings&view=OutgoingServerDetail&block='.$menuItem->get('blockid').'&fieldid='.$menuItem->get('fieldid');

@@ -43,6 +43,9 @@ class Users_Calendar_View extends Vtiger_Detail_View {
 		return 'CalendarDetailViewPreProcess.tpl';
 	}
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display=true) {
 		if($this->checkPermission($request)) {
 			$qualifiedModuleName = $request->getModule(false);
@@ -165,11 +168,17 @@ class Users_Calendar_View extends Vtiger_Detail_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function preProcessDisplay(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$viewer->view($this->preProcessTplName($request), $request->getModule());
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if($mode == 'Edit'){
@@ -179,6 +188,9 @@ class Users_Calendar_View extends Vtiger_Detail_View {
 		}
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function initializeView($viewer,Vtiger_Request $request){
 		$recordId = $request->get('record');
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -212,6 +224,9 @@ class Users_Calendar_View extends Vtiger_Detail_View {
 	}
 	
 	
+	/**
+	 * @return void
+	 */
 	public function calendarSettingsEdit(Vtiger_Request $request){
 		$viewer = $this->getViewer($request);
 		$this->initializeView($viewer,$request);
@@ -220,6 +235,9 @@ class Users_Calendar_View extends Vtiger_Detail_View {
 	
 	
 	
+	/**
+	 * @return void
+	 */
 	public function calendarSettingsDetail(Vtiger_Request $request){
 		$viewer = $this->getViewer($request);
 		$this->initializeView($viewer,$request);
@@ -251,6 +269,9 @@ class Users_Calendar_View extends Vtiger_Detail_View {
 	 * HTTP REFERER check was removed in Parent class Vtiger_Detail_View, because of 
 	 * CRM Detail View URL option in Workflow Send Mail task.
 	 * But here http referer check is required.
+	 */
+	/**
+	 * @return void
 	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateReadAccess();

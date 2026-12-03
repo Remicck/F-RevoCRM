@@ -109,10 +109,16 @@ class Quotes extends CRMEntity {
             $this->db = PearDatabase::getInstance();
             $this->column_fields = getColumnFields('Quotes');
         }
+	/**
+	 * @return void
+	 */
 	function Quotes() {
             self::__construct();
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_module()
 	{
 		global $adb;
@@ -356,6 +362,9 @@ class Quotes extends CRMEntity {
 	 * @param - $secmodule secondary module name
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
+	/**
+	 * @return string
+	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
 		$matrix = $queryPlanner->newDependencyMatrix();
 		$matrix->setDependency('vtiger_crmentityQuotes', array('vtiger_usersQuotes', 'vtiger_groupsQuotes', 'vtiger_lastModifiedByQuotes'));
@@ -429,6 +438,9 @@ class Quotes extends CRMEntity {
 	 * @param - $secmodule secondary module name
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
+	/**
+	 * @return array<string, list<string>|string>
+	 */
 	function setRelationTables($secmodule){
 		$rel_tables = array (
 			"SalesOrder" =>array("vtiger_salesorder"=>array("quoteid","salesorderid"),"vtiger_quotes"=>"quoteid"),
@@ -442,6 +454,9 @@ class Quotes extends CRMEntity {
 	}
 
 	// Function to unlink an entity with given Id from another entity
+	/**
+	 * @return void
+	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
 		global $log;
 		if(empty($return_module) || empty($return_id)) return;
@@ -465,6 +480,9 @@ class Quotes extends CRMEntity {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function insertIntoEntityTable($table_name, $module, $fileid = '')  {
 		//Ignore relation table insertions while saving of the record
 		if($table_name == 'vtiger_inventoryproductrel') {
@@ -494,6 +512,9 @@ class Quotes extends CRMEntity {
 		return $statusCount;
 	}
 
+	/**
+	 * @return void
+	 */
 	function undoLastImport($obj, $user) {
 		$undoLastImport = undoLastImport($obj, $user);
 	}
@@ -501,6 +522,7 @@ class Quotes extends CRMEntity {
 	/** Function to export the lead records in CSV Format
 	* @param mixed $where reference variable - where condition is passed when the query is executed
 	* Returns Export Quotes Query.
+	* @return string
 	*/
 	function create_export_query($where)
 	{

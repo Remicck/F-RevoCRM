@@ -19,6 +19,9 @@ class Emails_Module_Model extends Vtiger_Module_Model{
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isWorkflowSupported() {
 		return false;
 	}

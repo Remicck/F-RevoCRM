@@ -9,10 +9,16 @@
  ************************************************************************************/
 class Mobile_WS_Login extends Mobile_WS_Controller {
 
+	/**
+	 * @return bool
+	 */
 	function requireLogin() {
 		return false;
 	}
 
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process(Mobile_API_Request $request) {
 		$response = new Mobile_API_Response();
 
@@ -61,6 +67,9 @@ class Mobile_WS_Login extends Mobile_WS_Controller {
 		return $response;
 	}
 
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function postProcess(Mobile_API_Response $response) {
 		return $response;
 	}

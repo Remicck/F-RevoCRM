@@ -26,6 +26,9 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 		$this->exposeMethod('oneClickInstall');
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function init() {
 		$modelInstance = $this->getModelInstance();
 		$this->registrationStatus = $modelInstance->checkRegistration();
@@ -71,6 +74,9 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 		return $this->modelInstance;
 	}
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		parent::preProcess($request, false);
 		$extensionStoreModuleModel = Settings_ExtensionStore_Module_Model::getInstance();
@@ -82,6 +88,9 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 		$this->preProcessDisplay($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$modelInstance = $this->getModelInstance();
 		$mode = $request->getMode();
@@ -136,6 +145,9 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function searchExtension(Vtiger_Request $request) {
 		$searchTerm = $request->get('searchTerm');
 		$searchType = $request->get('type');
@@ -151,6 +163,9 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 		$viewer->view('ExtensionModules.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function detail(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$qualifiedModuleName = $request->getModule(false);
@@ -196,6 +211,9 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function installationLog(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		global $Vtiger_Utils_Log;
@@ -268,6 +286,9 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 		$viewer->view('InstallationLog.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function oneClickInstall(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		global $Vtiger_Utils_Log;

@@ -10,6 +10,9 @@
 
 class Calendar_SharedCalendar_View extends Calendar_Calendar_View {
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();

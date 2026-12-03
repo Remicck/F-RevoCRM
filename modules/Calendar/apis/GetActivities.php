@@ -35,10 +35,16 @@
  */
 class Calendar_GetActivities_Api extends Vtiger_Api_Controller {
 
+    /**
+     * @return bool
+     */
     function loginRequired() {
         return true;
     }
 
+    /**
+     * @return list<array<string, string>>
+     */
     function requiresPermission(Vtiger_Request $request) {
         // DetailView permission on parent module and record
         return array(

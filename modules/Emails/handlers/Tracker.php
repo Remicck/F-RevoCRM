@@ -13,6 +13,9 @@ require_once 'include/events/include.inc';
 vimport('includes.runtime.LanguageHandler');
 class Emails_Tracker_Handler {
     
+    /**
+     * @return void
+     */
     public function process($data = array()) {
         global $current_user;
         $current_user = Users::getActiveAdminUser();
@@ -58,6 +61,9 @@ class Emails_Tracker_Handler {
         }
     }
     
+    /**
+     * @return void
+     */
     protected function openHandler($data = array()) {
         $recordId = $data['record'];
         $parentId = $data['parentId'];

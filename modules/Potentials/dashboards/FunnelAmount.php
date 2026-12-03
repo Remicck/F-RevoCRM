@@ -23,6 +23,9 @@ class Potentials_FunnelAmount_Dashboard extends Vtiger_IndexAjax_View {
 		return $headerCssScriptInstances;
 	}
     
+    /**
+     * @return string
+     */
     function getSearchParams($stage) {
         $listSearchParams = array();
         $conditions = array(array("sales_stage","e",decode_html(urlencode(escapeSlashes($stage)))));
@@ -30,6 +33,9 @@ class Potentials_FunnelAmount_Dashboard extends Vtiger_IndexAjax_View {
         return '&search_params='. json_encode($listSearchParams);
     }
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$viewer = $this->getViewer($request);

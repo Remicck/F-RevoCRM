@@ -51,6 +51,9 @@ class Tracker {
 		global $adb;
         $this->db = $adb;
     }
+    /**
+     * @return void
+     */
     function Tracker()
     {
 		
@@ -67,6 +70,7 @@ class Tracker {
  * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc.
  * All Rights Reserved.
  * Contributor(s): ______________________________________..
+     * @return void
      */
     function track_view($user_id, $current_module, $item_id, $item_summary)
     {
@@ -184,6 +188,7 @@ $log->info("in  track view method ".$current_module);
  * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc.
  * All Rights Reserved.
  * Contributor(s): ______________________________________..
+     * @return void
      */
     function delete_history( $user_id, $item_id)
     {
@@ -196,6 +201,7 @@ $log->info("in  track view method ".$current_module);
  * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc.
  * All Rights Reserved.
  * Contributor(s): ______________________________________..
+     * @return void
      */
     function delete_item_history($item_id)
     {
@@ -209,6 +215,7 @@ $log->info("in  track view method ".$current_module);
  * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc.
  * All Rights Reserved.
  * Contributor(s): ______________________________________..
+     * @return void
      */
     function prune_history($user_id)
     {

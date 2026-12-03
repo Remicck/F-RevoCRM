@@ -15,6 +15,9 @@ Class Settings_Roles_EditAjax_Action extends Settings_Vtiger_IndexAjax_View {
 		$this->exposeMethod('checkDuplicate');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {
@@ -23,6 +26,9 @@ Class Settings_Roles_EditAjax_Action extends Settings_Vtiger_IndexAjax_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function checkDuplicate(Vtiger_Request $request) {
 		$roleName = $request->get('rolename');
 		$recordId = $request->get('record');

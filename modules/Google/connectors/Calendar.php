@@ -42,6 +42,9 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
         $this->service = new Google_Service_Calendar($this->client);
     }
 
+    /**
+     * @return string
+     */
     public function getName() {
         return 'GoogleCalendar';
     }
@@ -208,6 +211,9 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
         return $googleRecords;
     }
 
+    /**
+     * @return void
+     */
     protected function putGoogleEventCalendarMap($event_ids, $calendar_id, $user) {
         if(is_array($event_ids) && count($event_ids)) {
             $db = PearDatabase::getInstance();

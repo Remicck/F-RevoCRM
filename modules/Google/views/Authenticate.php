@@ -25,12 +25,18 @@ class Google_Authenticate_View extends Vtiger_Index_View {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$oauth2Connector = new Google_Oauth2_Connector($moduleName);
 		$oauth2Connector->authorize();
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		/* Ignore check - as referer could be CRM or Google Accounts */
 	}

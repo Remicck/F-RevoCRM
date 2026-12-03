@@ -21,6 +21,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		// Override error reporting to production mode
 		$_e_strict = (PHP_VERSION_ID < 80400) ? E_STRICT : 0;
@@ -38,6 +41,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function step1(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$viewer = $this->getViewer($request);
@@ -46,6 +52,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		$viewer->view('MigrationStep1.tpl', $moduleName);
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function step2(Vtiger_Request $request){
 		$moduleName = $request->getModule();
 		$viewer = $this->getViewer($request);
@@ -55,6 +64,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	}
 
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 		$viewer = $this->getViewer($request);
 		$selectedModule = $request->getModule();
@@ -62,6 +74,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		parent::preProcess($request, false);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function postProcess(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -96,6 +111,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function applyDBChanges(){
 		$migrationModuleModel = Migration_Module_Model::getInstance();
 
@@ -184,6 +202,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		return $genQueryId;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function insertSelectColumns($queryid, $columnname) {
 		if ($queryid != "") {
 			for ($i = 0; $i < php7_count($columnname); $i++) {
@@ -193,6 +214,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function insertReports($queryid, $folderid, $reportname, $description, $reporttype) {
 		if ($queryid != "") {
 			$ireportsql = "insert into vtiger_report (REPORTID,FOLDERID,REPORTNAME,DESCRIPTION,REPORTTYPE,QUERYID,STATE) values (?,?,?,?,?,?,?)";
@@ -201,6 +225,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function insertReportModules($queryid, $primarymodule, $secondarymodule) {
 		if ($queryid != "") {
 			$ireportmodulesql = "insert into vtiger_reportmodules (REPORTMODULESID,PRIMARYMODULE,SECONDARYMODULES) values (?,?,?)";
@@ -208,6 +235,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function insertAdvFilter($queryid, $filters) {
 		if ($queryid != "") {
 			$columnIndexArray = array();
@@ -281,6 +311,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	/**
 	 * F-RevoCRMマイグレーションシステムを実行する
 	 * setup/migration/scripts/以下のマイグレーションファイルをすべて実行する
+	 * @return void
 	 */
 	protected function executeFRMigrations() {
 		// マイグレーションシステムのパスを設定

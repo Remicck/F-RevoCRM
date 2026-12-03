@@ -34,6 +34,9 @@ class ListViewSession {
 		$this->sortby = 'ASC';
 		$this->start =1;
     }
+	/**
+	 * @return void
+	 */
 	function ListViewSession()
 	{
 		// PHP4-style constructor.
@@ -49,6 +52,9 @@ class ListViewSession {
 		return 1;
 	}
 
+	/**
+	 * @return float
+	 */
 	public static function getRequestStartPage(){
 		$start = $_REQUEST['start'];
 		if(!is_numeric($start)){
@@ -212,6 +218,9 @@ class ListViewSession {
 		return $start;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function setSessionQuery($currentModule,$query,$viewid){
 		if(isset($_SESSION[$currentModule.'_listquery'])){
 			if($_SESSION[$currentModule.'_listquery'] != $query){
@@ -221,6 +230,9 @@ class ListViewSession {
 		$_SESSION[$currentModule.'_listquery'] = $query;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function hasViewChanged($currentModule) {
 		if(empty($_SESSION['lvs'][$currentModule]['viewname'])) return true;
 		if(empty($_REQUEST['viewname'])) return false;
@@ -232,6 +244,7 @@ class ListViewSession {
 	 * Function that sets the module filter in session
 	 * @param string $module - module name
 	 * @param int $viewId - filter id
+	 * @return void
 	 */
 	public static function setCurrentView($module, $viewId) {
 		$_SESSION['lvs'][$module]['viewname'] = $viewId;

@@ -23,6 +23,9 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
     /** 言語ファイル（languages/<lang>/Settings/Holidays.php）の識別子 */
     const QUALIFIED_MODULE = 'Settings:Holidays';
 
+    /**
+     * @return bool
+     */
     public function loginRequired() {
         return true;
     }
@@ -192,6 +195,7 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * 削除
+     * @return array<string, bool|int>
      */
     private function deleteRecord(Vtiger_Request $request) {
         $recordId = (int) $request->get('record');

@@ -64,6 +64,7 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 	 * Function that deletes PriceBooks related records information
 	 * @param int $sourceRecordId - Product/Service Id
 	 * @param int $relatedRecordId - Related Record Id
+	 * @return void
 	 */
 	public function deleteRelation($sourceRecordId, $relatedRecordId) {
 		$sourceModuleName = $this->getParentModuleModel()->get('name');
@@ -115,6 +116,9 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
     }
 	
 	
+	/**
+	 * @return bool|null
+	 */
 	public function isSubProduct($subProductId){
 		if(!empty($subProductId)){
 			$db = PearDatabase::getInstance();
@@ -130,6 +134,7 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 	 * @param int $sourceRecordId
 	 * @param int $destinationRecordId
 	 * @param int $listPrice
+	 * @return void
 	 */
 	public function addListPrice($sourceRecordId, $destinationRecordId, $listPrice) {
 		$sourceModuleName = $this->getParentModuleModel()->get('name');
@@ -140,6 +145,9 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 		$productModel->updateListPrice($destinationRecordId, $listPrice, $relationModuleModel->get('currency_id'));
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateShowBundlesOption($recordId, $value) {
 		$sourceModuleName = $this->getParentModuleModel()->get('name');
 
@@ -152,6 +160,7 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 	 * @param int $sourceRecordId
 	 * @param int $destinationRecordId
 	 * @param int $quantity
+	 * @return void
 	 */
 	public function updateQuantity($sourceRecordId, $destinationRecordId, $quantity) {
 		$sourceModuleName = $this->getParentModuleModel()->get('name');

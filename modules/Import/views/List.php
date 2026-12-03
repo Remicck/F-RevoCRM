@@ -17,6 +17,9 @@ class Import_List_View extends Vtiger_Popup_View{
 		$this->exposeMethod('getPageCount');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$mode = $request->get('mode');
@@ -51,6 +54,9 @@ class Import_List_View extends Vtiger_Popup_View{
 
 	/*
 	 * Function to initialize the required data in smarty to display the List View Contents
+	 */
+	/**
+	 * @return void
 	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		$moduleName = $request->get('for_module');
@@ -132,6 +138,9 @@ class Import_List_View extends Vtiger_Popup_View{
 		$viewer->assign('POPUP_CLASS_NAME', 'Import_Popup_Js');
 	}
 
+	/**
+	 * @return void
+	 */
 	public function getImportDetails(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();

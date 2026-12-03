@@ -80,6 +80,9 @@ class Mobile_WS_Utils {
 		return $modulewsids;
 	}
 	
+	/**
+	 * @return list<string>
+	 */
 	static function getEntityFieldnames($module) {
 		global $adb;
 		$result = $adb->pquery("SELECT fieldname FROM vtiger_entityname WHERE modulename=?", array($module));
@@ -198,6 +201,9 @@ class Mobile_WS_Utils {
 		return $options;
 	}
 	
+	/**
+	 * @return list<array<string, string>>
+	 */
 	static function visibilityValues() {
 		$options = array();
 		// Avoid translation for these picklist values.
@@ -221,6 +227,9 @@ class Mobile_WS_Utils {
 		return $uitype;
 	}
 	
+	/**
+	 * @return void
+	 */
 	static function fixDescribeFieldInfo($module, &$describeInfo) {
 		
 		if ($module == 'Leads' || $module == 'Contacts') {
@@ -281,6 +290,7 @@ class Mobile_WS_Utils {
 	
 	/**
 	 * Security restriction (sharing privilege) query part
+	 * @return string
 	 */
 	static function querySecurityFromSuffix($module, $current_user) {
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');

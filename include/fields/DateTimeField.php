@@ -61,10 +61,16 @@ class DateTimeField {
 				$this->getDBInsertTimeValue($user);
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getDisplayDateTimeValue ($user = null) {
 		return $this->getDisplayDate($user) . ' ' . $this->getDisplayTime($user);
 	}
 
+    /**
+     * @return string
+     */
     public function getFullcalenderDateTimevalue ($user = null) {
 		return $this->getDisplayDate($user) . ' ' . $this->getFullcalenderTime($user);
 	}

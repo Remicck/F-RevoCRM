@@ -10,6 +10,9 @@
 
 class Leads_LeadsBySource_Dashboard extends Vtiger_IndexAjax_View {
     
+    /**
+     * @return string
+     */
     function getSearchParams($value,$assignedto,$dates) {
         $listSearchParams = array();
         $conditions = array(array('leadsource','e',  decode_html(urlencode(escapeSlashes($value)))));
@@ -24,6 +27,9 @@ class Leads_LeadsBySource_Dashboard extends Vtiger_IndexAjax_View {
         return '&search_params='. json_encode($listSearchParams);
     }
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$viewer = $this->getViewer($request);

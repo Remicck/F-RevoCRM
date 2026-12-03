@@ -89,6 +89,9 @@ class vt_DateTime
                     $this->getDateTime();
             }
         }
+	/**
+	 * @return void
+	 */
 	function vt_DateTime(&$timearr,$check)
 	{
             self::__construct($timearr,$check);
@@ -101,6 +104,7 @@ class vt_DateTime
 	 * @param string        $month - month
 	 * @param string        $year  - year
 	 * return vt_DateTime obj  $datetimevalue
+	 * @return vt_DateTime
 	 */
 	function getTodayDatetimebyIndex($index,$day='', $month='', $year=''){
 		if($day === '')
@@ -128,6 +132,7 @@ class vt_DateTime
 	 * function to get days in week using index
 	 * @param integer       $index - number between 1 to 7
 	 * return vt_DateTime obj  $datetimevalue
+	 * @return vt_DateTime
 	 */
 	function getThisweekDaysbyIndex($index){
 		$week_array = array();
@@ -152,6 +157,7 @@ class vt_DateTime
 	 * @param string        $month - month
 	 * @param string        $year  - year
 	 * return vt_DateTime obj  $datetimevalue
+	 * @return vt_DateTime
 	 */
 
 	function getThismonthDaysbyIndex($index,$day='', $month='', $year='')
@@ -174,6 +180,7 @@ class vt_DateTime
 	 * function to get months in year using index
 	 * @param integer       $index - number between 0 to 11
 	 * return vt_DateTime obj  $datetimevalue
+	 * @return vt_DateTime
 	 */
 
 	function getThisyearMonthsbyIndex($index)
@@ -193,6 +200,7 @@ class vt_DateTime
 	/**
 	 * function to get hour end time
 	 * return vt_DateTime obj  $datetimevalue
+	 * @return vt_DateTime
 	 */
 
 	function getHourendtime()
@@ -211,6 +219,7 @@ class vt_DateTime
 	/**
 	 * function to get day end time
 	 * return vt_DateTime obj  $datetimevalue
+	 * @return vt_DateTime
 	 */
 	function getDayendtime()
 	{
@@ -228,6 +237,7 @@ class vt_DateTime
 	/**
 	 * function to get month end time
 	 * return vt_DateTime obj  $datetimevalue
+	 * @return vt_DateTime
 	 */
 	function getMonthendtime()
 	{
@@ -304,6 +314,7 @@ class vt_DateTime
 	/**
 	 * function to set values for vt_DateTime object
 	 * @param integer   $ts  - Time stamp
+	 * @return void
 	 */
 	function setDateTime($ts){
 		global $mod_strings;
@@ -331,6 +342,7 @@ class vt_DateTime
 
 	/**
 	 * function to get values from vt_DateTime object
+	 * @return void
 	 */
 	function getDateTime()
 	{
@@ -398,6 +410,7 @@ class vt_DateTime
 	/**
 	 * function to get mysql formatted time
 	 * return formatted time in string format
+	 * @return string
 	 */
 	function get_formatted_time(){
 		$hour = $this->z_hour;
@@ -411,6 +424,7 @@ class vt_DateTime
 	 * function to get date depends on mode value
 	 * @param string $mode  - 'increment' or 'decrement'
 	 * return vt_DateTime obj
+	 * @return vt_DateTime
 	 */
 	function get_changed_day($mode){
 		if($mode == 'increment')
@@ -428,6 +442,7 @@ class vt_DateTime
 	 * function to get changed week depends on mode value
 	 * @param string $mode  - 'increment' or 'decrement'
 	 * return vt_DateTime obj
+	 * @return vt_DateTime
 	 */
 	function get_first_day_of_changed_week($mode){
 		$first_day = $this->getThisweekDaysbyIndex(1);
@@ -446,6 +461,7 @@ class vt_DateTime
 	 * function to get month depends on mode value
 	 * @param string $mode  - 'increment' or 'decrement'
 	 * return vt_DateTime obj
+	 * @return vt_DateTime
 	 */
 	function get_first_day_of_changed_month($mode){
 		$tmpDate['day'] = $this->day;
@@ -483,6 +499,7 @@ class vt_DateTime
 	 * function to get year depends on mode value
 	 * @param string $mode  - 'increment' or 'decrement'
 	 * return vt_DateTime obj
+	 * @return vt_DateTime
 	 */
 	function get_first_day_of_changed_year($mode){
 		if($mode == 'increment'){
@@ -500,6 +517,7 @@ class vt_DateTime
 	/**
 	 * function to get date string
 	 * return date string
+	 * @return string
 	 */
 	function get_date_str(){
 		$array = Array();
@@ -533,6 +551,7 @@ class vt_DateTime
 	 * @param string        $month - month
 	 * @param string        $year  - year
 	 * return vt_DateTime obj  $datetimevalue
+	 * @return vt_DateTime
 	 */
 
 	function getThisMonthsDayByIndex($index){

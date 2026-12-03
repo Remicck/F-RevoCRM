@@ -11,6 +11,9 @@
 class Users_SaveCalendarSettings_Action extends Users_Save_Action {
 
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordModel = $this->getRecordModelFromRequest($request);
 		
@@ -32,6 +35,7 @@ class Users_SaveCalendarSettings_Action extends Users_Save_Action {
 	/**
 	 * Function to update Calendar Sharing information
 	 * @params - Vtiger_Request $request
+	 * @return void
 	 */
 	public function saveCalendarSharing(Vtiger_Request $request){
 		

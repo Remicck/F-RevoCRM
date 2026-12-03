@@ -16,14 +16,23 @@ class PDFTemplates_ListAjax_View extends PDFTemplates_List_View {
 		$this->exposeMethod('previewTemplate');
 	}
 
+	/**
+	 * @return bool
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function postProcess(Vtiger_Request $request) {
 		return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode)) {
@@ -32,6 +41,9 @@ class PDFTemplates_ListAjax_View extends PDFTemplates_List_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function previewTemplate(Vtiger_Request $request){
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();

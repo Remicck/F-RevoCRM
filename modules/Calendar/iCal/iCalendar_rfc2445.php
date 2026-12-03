@@ -66,6 +66,9 @@ function rfc2445_unfold($string) {
     return $string;
 }
 
+/**
+ * @return bool
+ */
 function rfc2445_is_xname($name) {
 
     // If it's less than 3 chars, it cannot be legal
@@ -82,6 +85,9 @@ function rfc2445_is_xname($name) {
     return substr($name, 0, 2) === 'X-';
 }
 
+/**
+ * @return bool|int
+ */
 function rfc2445_is_valid_value($value, $type) {
 
     // This branch should only be taken with xname values
@@ -770,6 +776,9 @@ function rfc2445_undo_value_formatting($value, $type) {
 
 // This is cheating: GUIDs have nothing to do with RFC 2445
 
+/**
+ * @return string
+ */
 function rfc2445_guid() {
     // Implemented as per the Network Working Group draft on UUIDs and GUIDs
 

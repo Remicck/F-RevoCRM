@@ -10,14 +10,23 @@
 
 Class Settings_Profiles_EditAjax_View extends Settings_Profiles_Edit_View {
 
+    /**
+     * @return bool
+     */
     public function preProcess(Vtiger_Request $request, $display=true) {
         return true;
     }
     
+    /**
+     * @return bool
+     */
     public function postProcess(Vtiger_Request $request) {
         return true;
     }
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         echo $this->getContents($request);
     }

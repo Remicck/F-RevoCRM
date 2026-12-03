@@ -93,6 +93,7 @@ function vtlib_prefetchModuleActiveInfo($force = true) {
 
 /**
  * Check if module is set active (or enabled)
+ * @return bool
  */
 function vtlib_isModuleActive($module) {
 	global $adb, $__cache_module_activeinfo;
@@ -119,6 +120,7 @@ function vtlib_isModuleActive($module) {
 
 /**
  * Recreate user privileges files.
+ * @return void
  */
 function vtlib_RecreateUserPrivilegeFiles() {
 	global $adb;
@@ -132,6 +134,7 @@ function vtlib_RecreateUserPrivilegeFiles() {
 
 /**
  * Get list module names which are always active (cannot be disabled)
+ * @return list<string>
  */
 function vtlib_moduleAlwaysActive() {
 	$modules = Array (
@@ -143,6 +146,7 @@ function vtlib_moduleAlwaysActive() {
 
 /**
  * Toggle the module (enable/disable)
+ * @return void
  */
 function vtlib_toggleModuleAccess($modules, $enable_disable) {
 	global $adb, $__cache_module_activeinfo;
@@ -234,6 +238,7 @@ function vtlib_getToggleLanguageInfo() {
 
 /**
  * Toggle the language (enable/disable)
+ * @return void
  */
 function vtlib_toggleLanguageAccess($langprefix, $enable_disable) {
 	global $adb;
@@ -272,6 +277,7 @@ function vtlib_getFieldHelpInfo($module) {
 
 /**
  * Setup mandatory (requried) module variable values in the module class.
+ * @return void
  */
 function vtlib_setup_modulevars($module, $focus) {
 	if($module == 'Events') $module='Calendar';
@@ -526,6 +532,7 @@ function vtlib_tosingular($text) {
 
 /**
  * Get picklist values that is accessible by all roles.
+ * @return list<int|string>
  */
 function vtlib_getPicklistValues_AccessibleToAll($field_columnname) {
 	global $adb;
@@ -596,6 +603,7 @@ function vtlib_getPicklistValues($field_columnname) {
 
 /**
  * Check for custom module by its name.
+ * @return bool
  */
 function vtlib_isCustomModule($moduleName) {
 	$moduleFile = "modules/$moduleName/$moduleName.php";
@@ -612,6 +620,7 @@ function vtlib_isCustomModule($moduleName) {
 
 /**
  * Get module specific smarty template path.
+ * @return string
  */
 function vtlib_getModuleTemplate($module, $templateName) {
 	return ("modules/$module/$templateName");
@@ -631,6 +640,7 @@ function vtlib_isWriteable($path) {
 /**
  * Check if given directory is writeable.
  * NOTE: The check is made by trying to create a random file in the directory.
+ * @return bool
  */
 function vtlib_isDirWriteable($dirpath) {
 	if(is_dir($dirpath)) {
@@ -867,6 +877,9 @@ function vtlib_process_widget($widgetLinkInfo, $context = false) {
 	return "";
 }
 
+/**
+ * @return string
+ */
 function vtlib_module_icon($modulename){
 	if($modulename == 'Events'){
 		return "modules/Calendar/Events.png";
@@ -944,6 +957,9 @@ if (!function_exists('split')) {
 
 }
 
+/**
+ * @return bool|int
+ */
 function php7_compat_ereg($pattern, $str, $ignore_case=false) {
 	$regex = '/'. preg_replace('/\//', '\\/', $pattern) .'/' . ($ignore_case ? 'i': '');
 	return preg_match($regex, $str);
@@ -956,11 +972,17 @@ if (!function_exists('eregi')) { function eregi($pattern, $str) { return php7_co
  * PHP8 support
  */
 if (!function_exists('get_magic_quotes_gpc')) {
+	/**
+	 * @return bool
+	 */
 	function get_magic_quotes_gpc() {
 		return false;
 	}
 }
 
+/**
+ * @return int
+ */
 function php7_count($value) {
 	// PHP 8.x does not like count(null) or count(string)
 	return is_null($value) || !is_array($value) ? 0 : count($value);

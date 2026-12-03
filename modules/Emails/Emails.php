@@ -75,10 +75,16 @@ class Emails extends CRMEntity {
             $this->column_fields = getColumnFields('Emails');
             $this->log->debug("Exiting Email method ...");
         }   
+	/**
+	 * @return void
+	 */
 	function Emails() {
             self::__construct();
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_module($module) {
 		global $adb;
 		//Inserting into seactivityrel
@@ -163,6 +169,9 @@ class Emails extends CRMEntity {
 		return $recordIds;
 	}
 
+	/**
+	 * @return void
+	 */
 	function insertIntoAttachment($id, $module) {
 		global $log, $adb;
 		$log->debug("Entering into insertIntoAttachment($id,$module) method.");
@@ -220,6 +229,9 @@ class Emails extends CRMEntity {
 		$log->debug("Exiting from insertIntoAttachment($id,$module) method.");
 	}
 
+	/**
+	 * @return bool
+	 */
 	function saveForwardAttachments($id, $module, $file_details) {
 		global $log;
 		$log->debug("Entering into saveForwardAttachments($id,$module,$file_details) method.");
@@ -438,6 +450,7 @@ class Emails extends CRMEntity {
 
 	/**
 	 * Returns a list of the Emails to be exported
+	 * @return string
 	 */
 	function create_export_query(&$order_by, &$where) {
 		global $log;
@@ -481,6 +494,7 @@ class Emails extends CRMEntity {
 
 	/**
 	 * Used to releate email and contacts -- Outlook Plugin
+	 * @return void
 	 */
 	function set_emails_contact_invitee_relationship($email_id, $contact_id) {
 		global $log;
@@ -492,6 +506,7 @@ class Emails extends CRMEntity {
 
 	/**
 	 * Used to releate email and salesentity -- Outlook Plugin
+	 * @return void
 	 */
 	function set_emails_se_invitee_relationship($email_id, $contact_id) {
 		global $log;
@@ -503,6 +518,7 @@ class Emails extends CRMEntity {
 
 	/**
 	 * Used to releate email and Users -- Outlook Plugin
+	 * @return void
 	 */
 	function set_emails_user_invitee_relationship($email_id, $user_id) {
 		global $log;
@@ -513,6 +529,9 @@ class Emails extends CRMEntity {
 	}
 
 	// Function to unlink an entity with given Id from another entity
+	/**
+	 * @return void
+	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
 		global $log;
 
@@ -548,6 +567,9 @@ class Emails extends CRMEntity {
 		return $query;
 	}
 
+	/**
+	 * @return bool
+	 */
 	protected function setupTemporaryTable($tableName, $tabId, $user, $parentRole, $userGroups) {
 		$module = null;
 		if (!empty($tabId)) {
@@ -568,6 +590,9 @@ class Emails extends CRMEntity {
 	* @param - $secmodule secondary module name
 	* returns the array with table names and fieldnames storing relations between module and this module
 	*/
+	/**
+	 * @return array<string, list<string>|string>
+	 */
 	function setRelationTables($secmodule) {
 		$rel_tables = array (
 				"Leads" => array("vtiger_seactivityrel" => array("activityid", "crmid"), "vtiger_activity" => "activityid"),
@@ -584,6 +609,9 @@ class Emails extends CRMEntity {
 	* @param - $secmodule secondary module name
 	* returns the query string formed on fetching the related data for report for secondary module
 	*/
+	/**
+	 * @return string
+	 */
 	function generateReportsSecQuery($module, $secmodule, $queryPlanner, $reportid = false){
 		$focus = CRMEntity::getInstance($module);
 		$matrix = $queryPlanner->newDependencyMatrix();
@@ -626,6 +654,9 @@ class Emails extends CRMEntity {
 	 * Function to store the email access count value of emails in 'vtiger_email_track' table
 	 * @param - $mailid
 	 */
+	/**
+	 * @return void
+	 */
 	function setEmailAccessCountValue($mailid) {
 		global $adb;
 		$successIds = array();
@@ -647,6 +678,9 @@ class Emails extends CRMEntity {
 }
 
 //added for attach the generated pdf with email
+/**
+ * @return bool
+ */
 function pdfAttach($obj, $module, $file_name, $id, $filePath = 'storage/') {
 	global $log;
 	$log->debug("Entering into pdfAttach() method.");

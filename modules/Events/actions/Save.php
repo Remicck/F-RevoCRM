@@ -10,6 +10,9 @@
 require_once('modules/Calendar/CalendarCommon.php');
 
 class Events_Save_Action extends Calendar_Save_Action {
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		try {
 			$recordModel = $this->saveRecord($request);

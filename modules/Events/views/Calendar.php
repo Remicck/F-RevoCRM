@@ -23,9 +23,18 @@ class Events_Calendar_View extends Vtiger_Index_View {
 		return parent::checkPermission($request);
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {}
+	/**
+	 * @return void
+	 */
 	public function postProcess(Vtiger_Request $request) {}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		header("Location: index.php?module=Calendar&view=Calendar");
 	}

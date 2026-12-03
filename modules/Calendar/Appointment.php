@@ -48,6 +48,9 @@ class Appointment
             $this->participant_state = Array();
             $this->description = "";
         }
+	/**
+	 * @return void
+	 */
 	function Appointment()
 	{
             self::__construct();
@@ -59,6 +62,7 @@ class Appointment
           * @param $to_datetime -- The end date Obj :: Type Array
           * @param $view -- The calendar view :: Type String
 	  * @returns $list :: Type Array
+	 * @return list<Appointment>
 	 */
 	
 	function readAppointment($userid, &$from_datetime, &$to_datetime, $view)
@@ -207,6 +211,7 @@ class Appointment
 	/** To read and set the events value in Appointment Obj
           * @param $act_array -- The vtiger_activity array :: Type Array
           * @param $view -- The calendar view :: Type String
+         * @return void
          */
 	function readResult($act_array, $view)
 	{
@@ -293,6 +298,7 @@ class Appointment
   * @param $a -- The vtiger_activity array :: Type Array
   * @param $b -- The vtiger_activity array :: Type Array
   * @returns value 0 or 1 or -1 depends on comparision result
+ * @return int
  */
 function compare($a,$b)
 {

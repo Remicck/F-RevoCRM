@@ -19,10 +19,16 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 	public function  __construct() {
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		return;
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function add($request, $user) {
 		$db = PearDatabase::getInstance();
 		$date_var = date("Y-m-d H:i:s");
@@ -72,6 +78,9 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 						null));
 	}
 	
+	/**
+	 * @return void
+	 */
 	public static function finish($user, $importId) {
 		// キューをcomplete
 		$db = PearDatabase::getInstance();
@@ -113,6 +122,9 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function remove($importId, $userid = null) {
 		$db = PearDatabase::getInstance();
 		if(Vtiger_Utils::CheckTable('vtiger_import_queue')) {
@@ -132,6 +144,9 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function removeForUser($user) {
 		$db = PearDatabase::getInstance();
 		if(Vtiger_Utils::CheckTable('vtiger_import_queue')) {
@@ -218,11 +233,17 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 		);
 	}
 
+	/**
+	 * @return void
+	 */
 	static function updateStatus($importId, $status) {
 		$db = PearDatabase::getInstance();
 		$db->pquery('UPDATE vtiger_import_queue SET status=? WHERE importid=?', array($status, $importId));
 	}
 
+	/**
+	 * @return void
+	 */
 	static function updateQueueInfo($importId, $request) {
 		$db = PearDatabase::getInstance();
 

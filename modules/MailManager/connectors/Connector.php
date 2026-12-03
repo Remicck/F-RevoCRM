@@ -53,6 +53,7 @@ class MailManager_Connector_Connector {
 	 * @param $model MailManager_Model_Mailbox Instance
 	 * $param $folder String optional - mail box folder name
 	 * @returns MailManager_Connector Object
+	 * @return MailManager_Connector_Connector
 	 */
 	public static function connectorWithModel($model, $folder='') {
 		$port = 143; // IMAP
@@ -105,6 +106,7 @@ class MailManager_Connector_Connector {
 
 	/**
 	 * Closes the imap connection
+	 * @return void
 	 */
 	public function close() {
 		if (!empty($this->mBox)) {
@@ -119,6 +121,7 @@ class MailManager_Connector_Connector {
 
 	/**
 	 * Checks for the connection
+	 * @return bool
 	 */
 	public function isConnected() {
 		return !empty($this->mBox);
@@ -142,6 +145,7 @@ class MailManager_Connector_Connector {
 
 	/**
 	 * Checks if the error exists
+	 * @return bool
 	 */
 	public function hasError() {
 		return !empty($this->mError);
@@ -180,6 +184,7 @@ class MailManager_Connector_Connector {
 	/**
 	 * Used to update the folders optionus
 	 * @param mixed $options imap_stats flag $options
+	 * @return void
 	 */
 	public function updateFolders($options=SA_UNSEEN) {
 		$this->folders(); // Initializes the folder Instance
@@ -193,6 +198,7 @@ class MailManager_Connector_Connector {
 	 * Updates the mail box's folder
 	 * @param MailManager_Model_Folder $folder - folder instance
 	 * @param $options imap_status flags like SA_UNSEEN, SA_MESSAGES etc
+	 * @return void
 	 */
 	public function updateFolder($folder, $options) {
 		$mailbox = $this->convertCharacterEncoding($folder->name($this->mBoxUrl), "UTF7-IMAP","ISO-8859-1"); //Encode folder name
@@ -207,6 +213,7 @@ class MailManager_Connector_Connector {
 	/**
 	 * Returns MailManager_Model_Folder Instance
 	 * @param String $name - folder name
+	 * @return MailManager_Folder_Model
 	 */
 	public function folderInstance($name) {
 		vimport('modules/MailManager/models/Folder.php');
@@ -219,6 +226,7 @@ class MailManager_Connector_Connector {
 	 * @param String $folder - MailManager_Model_Folder Instance
 	 * @param Integer $start  - Page number
 	 * @param Integer $maxLimit - Number of mails
+	 * @return void
 	 */
 	public function folderMails($folder, $start, $maxLimit) {
 		$folderCheck = @imap_check($this->mBox);
@@ -258,6 +266,7 @@ class MailManager_Connector_Connector {
 
 	/**
 	 * Return the cache interval
+	 * @return bool|int
 	 */
 	public function clearDBCacheInterval() {
 		// TODO Provide configuration option.
@@ -270,6 +279,7 @@ class MailManager_Connector_Connector {
 
 	/**
 	 * Clears the cache data
+	 * @return void
 	 */
 	public function clearDBCache() {
 		// Trigger purne any older mail saved in DB first
@@ -295,6 +305,7 @@ class MailManager_Connector_Connector {
 	/**
 	 * Function which deletes the mails
 	 * @param String $msgno - List of message number seperated by commas.
+	 * @return void
 	 */
 	public function deleteMail($msgno) {
 		$msgno = trim($msgno,',');
@@ -310,6 +321,7 @@ class MailManager_Connector_Connector {
 	 * Function which moves mail to another folder
 	 * @param String $msgno - List of message number separated by commas
 	 * @param String $folderName - folder name
+	 * @return void
 	 */
 	public function moveMail($msgno, $folderName) {
 		$msgno = trim($msgno,',');
@@ -336,6 +348,7 @@ class MailManager_Connector_Connector {
 	/**
 	 * Marks the mail as Unread
 	 * @param string $msgno - Message Number
+	 * @return void
 	 */
 	public function markMailUnread($msgno) {
 		imap_clearflag_full( $this->mBox, $msgno, '\\Seen');
@@ -346,6 +359,7 @@ class MailManager_Connector_Connector {
 	/**
 	 * Marks the mail as Read
 	 * @param String $msgno - Message Number
+	 * @return void
 	 */
 	public function markMailRead($msgno) {
 		imap_setflag_full($this->mBox, $msgno, '\\Seen');
@@ -359,6 +373,7 @@ class MailManager_Connector_Connector {
 	 * @param MailManager_Model_Folder $folder - folder instance
 	 * @param Integer $start - Page number
 	 * @param Integer $maxLimit - Number of mails
+	 * @return void
 	 */
 	public function searchMails($query, $folder, $start, $maxLimit) {
 		$nos = imap_search($this->mBox, $query);

@@ -11,6 +11,9 @@
 
 class Users_ChangePassword_View extends Vtiger_Basic_View {
     
+    /**
+     * @return void
+     */
     public function preProcess (Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);
         
@@ -39,8 +42,14 @@ class Users_ChangePassword_View extends Vtiger_Basic_View {
 	}
     
     
+    /**
+     * @return void
+     */
     protected function preProcessDisplay(Vtiger_Request $request) {}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$viewer->assign('UI5_URL', $this->getUI5EmbedURL($request));

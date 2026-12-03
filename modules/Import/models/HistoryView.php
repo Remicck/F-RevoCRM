@@ -90,6 +90,9 @@ class Import_HistoryView_Model extends Vtiger_Base_Model {
 		return $statusCount;
 	}	
 
+    /**
+     * @return string
+     */
     private static function getHistoryLink($importid, $userid){
 		return "index.php?module=Import&action=ExportHistory&importid={$importid}&userid={$userid}";			
 	}	

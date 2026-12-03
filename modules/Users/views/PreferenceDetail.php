@@ -42,6 +42,9 @@ class Users_PreferenceDetail_View extends Vtiger_Detail_View {
 		return $this->showModuleDetailView($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display=true) {
 		if($this->checkPermission($request)) {
 			$qualifiedModuleName = $request->getModule(false);
@@ -161,6 +164,9 @@ class Users_PreferenceDetail_View extends Vtiger_Detail_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	protected function preProcessDisplay(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$viewer->view($this->preProcessTplName($request), $request->getModule());

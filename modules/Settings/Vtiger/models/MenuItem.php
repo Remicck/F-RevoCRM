@@ -72,6 +72,7 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 	}
     /**
 	 *  Function to get the pin and unpin action url
+	 * @return string
 	 */
 	public function getPinUnpinActionUrl() {
 		return 'index.php?module=Vtiger&parent=Settings&action=Basic&mode=updateFieldPinnedStatus&fieldid='.$this->getId();
@@ -89,6 +90,7 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 	/**
      * Function which will update the pin status 
      * @param bool $pinned - true to enable , false to disable
+     * @return void
      */
     private function updatePinStatus($pinned=false){
         $db = PearDatabase::getInstance();
@@ -104,6 +106,7 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
     
     /**
      * Function which will enable the field as pinned
+     * @return void
      */
     public function markPinned() {
         $this->updatePinStatus(1);
@@ -111,6 +114,7 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
     
     /**
      * Function which will disable the field pinned status
+     * @return void
      */
     public function unMarkPinned() {
         $this->updatePinStatus();

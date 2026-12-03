@@ -106,6 +106,7 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to save the logoinfo
+	 * @return void
 	 */
 	public function saveLogo($logoName) {
 		$uploadDir = vglobal('root_directory'). '/' .$this->logoPath;
@@ -116,6 +117,7 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to save the Company details
+	 * @return void
 	 */
 	public function save() {
 		$db = PearDatabase::getInstance();

@@ -18,18 +18,30 @@ class Webforms_Field_Model {
 		$this->data = $data;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setId($id) {
 		$this->data["id"] = $id;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setWebformId($webformid) {
 		$this->data["webformid"] = $webformid;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setFieldName($fieldname) {
 		$this->data["fieldname"] = $fieldname;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setNeutralizedField($fieldname, $fieldlabel=false) {
 		$fieldlabel = str_replace(" ", "_", $fieldlabel);
 		if (Webforms_Model::isCustomField($fieldname)) {
@@ -39,10 +51,16 @@ class Webforms_Field_Model {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function setEnabled($enabled) {
 		$this->data["enabled"] = $enabled;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setDefaultValue($defaultvalue) {
 		if (is_array($defaultvalue)) {
 			$defaultvalue = implode(" |##| ", $defaultvalue);
@@ -50,6 +68,9 @@ class Webforms_Field_Model {
 		$this->data["defaultvalue"] = $defaultvalue;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setRequired($required) {
 		$this->data["required"] = $required;
 	}

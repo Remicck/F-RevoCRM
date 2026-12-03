@@ -15,6 +15,7 @@ class Documents_ListAPI_Api extends Vtiger_Api_Controller {
 	/**
 	 * ソートに使える項目とカラムの対応
 	 * ここに無い項目は既定にフォールバックする（SQL に値を連結しないため）
+	 * @return array<string, string>
 	 */
 	public static function getAllowedSortColumns() {
 		return array(

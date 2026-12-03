@@ -27,6 +27,9 @@ class EmailTemplates_List_View extends Vtiger_Index_View {
         return true;
     }
     
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		parent::preProcess($request, false);
 
@@ -47,10 +50,16 @@ class EmailTemplates_List_View extends Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	function preProcessTplName(Vtiger_Request $request) {
 		return 'ListViewPreProcess.tpl';
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -71,6 +80,9 @@ class EmailTemplates_List_View extends Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	function postProcess(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -81,6 +93,9 @@ class EmailTemplates_List_View extends Vtiger_Index_View {
 
 	/*
 	 * Function to initialize the required data in smarty to display the List View Contents
+	 */
+	/**
+	 * @return void
 	 */
 	public function initializeListViewContents(Vtiger_Request $request, Vtiger_Viewer $viewer) {
 		$moduleName = $request->getModule();
@@ -236,6 +251,7 @@ class EmailTemplates_List_View extends Vtiger_Index_View {
 	/**
 	 * Function returns the number of records for the current filter
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function getRecordsCount(Vtiger_Request $request) {
 		$moduleName = $request->getModule();

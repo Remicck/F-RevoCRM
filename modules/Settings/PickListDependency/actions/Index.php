@@ -16,6 +16,9 @@ class Settings_PickListDependency_Index_Action extends Settings_Vtiger_Basic_Act
         $this->exposeMethod('checkCyclicDependency');
     }
    
+    /**
+     * @return void
+     */
     public function checkCyclicDependency(Vtiger_Request $request) {
         $module = $request->get('sourceModule');
         $moduleModel = Vtiger_Module_Model::getInstance($module);

@@ -13,6 +13,9 @@
  * Contributor(s): ______________________________________.
  ********************************************************************************/
 class UserTimeZones{
+	/**
+	 * @return list<string>
+	 */
 	function userTimeZones(){
 		$arrayOfSupportedTimeZones = array(
 										'Pacific/Midway',

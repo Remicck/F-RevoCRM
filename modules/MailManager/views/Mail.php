@@ -14,6 +14,9 @@ include_once 'vtlib/Vtiger/Version.php';
 
 class MailManager_Mail_View extends MailManager_Abstract_View {
 
+	/**
+	 * @return MailManager_Response|null
+	 */
 	public function process(Vtiger_Request $request) {
 		$db = PearDatabase::getInstance();
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();

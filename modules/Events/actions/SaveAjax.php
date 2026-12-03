@@ -10,6 +10,9 @@
 
 class Events_SaveAjax_Action extends Events_Save_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
 		try {
@@ -112,6 +115,9 @@ class Events_SaveAjax_Action extends Events_Save_Action {
 		$response->emit();
 	}
 
+	/**
+	 * @return void
+	 */
 	function setRecurrenceInfo($recordModel) {
 		//Activity.php insertIntoRecurringTable api depends on $_REQUEST mode edit
 		$_REQUEST['mode'] = 'edit';

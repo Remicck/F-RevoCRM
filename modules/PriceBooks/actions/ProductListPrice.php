@@ -17,6 +17,9 @@ class PriceBooks_ProductListPrice_Action extends Vtiger_Action_Controller {
 		return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$moduleModel = $request->getModule();

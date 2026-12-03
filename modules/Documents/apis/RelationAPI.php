@@ -119,6 +119,7 @@ class Documents_RelationAPI_Api extends Vtiger_Api_Controller {
 	 * 判定に失敗しても関連付け自体は成功として扱う。
 	 *
 	 * @param int $recordId
+	 * @return void
 	 */
 	private function recheckCompliance($recordId) {
 		try {
@@ -211,6 +212,9 @@ class Documents_RelationAPI_Api extends Vtiger_Api_Controller {
 		return ($result !== false && $db->num_rows($result) > 0);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateWriteAccess();
 	}

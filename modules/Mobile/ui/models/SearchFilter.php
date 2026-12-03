@@ -11,6 +11,9 @@ include_once dirname(__FILE__) . '/../../api/ws/models/SearchFilter.php';
 
 class Mobile_UI_SearchFilterModel extends Mobile_WS_SearchFilterModel {
 	
+	/**
+	 * @return string
+	 */
 	function prepareWhereClause($fieldnames = false) {
 		$whereClause = '';
 		
@@ -66,6 +69,9 @@ class Mobile_UI_SearchFilterModel extends Mobile_WS_SearchFilterModel {
 		return vtws_query($query, $this->getUser()); 
 	}
 
+	/**
+	 * @return Mobile_UI_SearchFilterModel
+	 */
 	static function modelWithCriterias($moduleName, $criterias = false) {
 		$model = new Mobile_UI_SearchFilterModel($moduleName);
 		$model->setCriterias($criterias);

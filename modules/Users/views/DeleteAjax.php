@@ -17,6 +17,9 @@ class Users_DeleteAjax_View extends Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$userid = $request->get('record');

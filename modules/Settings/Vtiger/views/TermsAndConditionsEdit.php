@@ -10,6 +10,9 @@
 
 class Settings_Vtiger_TermsAndConditionsEdit_View extends Settings_Vtiger_Index_View {
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
 		$inventoryModules = getInventoryModules();
         $model = Settings_Vtiger_TermsAndConditions_Model::getInstance($inventoryModules[0]);

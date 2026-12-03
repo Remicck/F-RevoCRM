@@ -24,6 +24,9 @@ class Settings_Parameters_Module_Model extends Settings_Vtiger_Module_Model{
         return array();
     }
 
+    /**
+     * @return bool
+     */
     public function isPagingSupported() {
         return false;
     }

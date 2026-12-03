@@ -16,13 +16,22 @@ class Settings_PBXManager_Record_Model extends Settings_Vtiger_Record_Model {
         return $this->get('id');
     }
 
+    /**
+     * @return void
+     */
     public function getName() {
     }
     
+    /**
+     * @return Settings_PBXManager_Module_Model
+     */
     public function getModule(){
         return new Settings_PBXManager_Module_Model;
     }
     
+    /**
+     * @return Settings_PBXManager_Record_Model
+     */
     static function getCleanInstance(){
         return new self;
     }
@@ -47,6 +56,9 @@ class Settings_PBXManager_Record_Model extends Settings_Vtiger_Record_Model {
         return $serverModel;
     }
     
+    /**
+     * @return bool|Settings_PBXManager_Record_Model
+     */
     public static function getInstanceById($recordId, $qualifiedModuleName) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT * FROM '.self::tableName.' WHERE id = ?', array($recordId));
@@ -67,6 +79,9 @@ class Settings_PBXManager_Record_Model extends Settings_Vtiger_Record_Model {
 		return false;
 	}
     
+    /**
+     * @return void
+     */
     public function save() {
 		$db = PearDatabase::getInstance();
 		$parameters = '';

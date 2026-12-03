@@ -19,10 +19,16 @@ class VTEmailTask extends VTTask{
 	// Sending email takes more time, this should be handled via queue all the time.
 	public $executeImmediately = false;
 
+	/**
+	 * @return list<string>
+	 */
 	public function getFieldNames(){
 		return array("subject", "content", "recepient", 'emailcc', 'emailbcc', 'fromEmail', 'pdf', 'pdfTemplateId',
 			'signature','replyTo');
 	}
+	/**
+	 * @return void
+	 */
 	public function doTask($entity){
 		global $current_user;
 		$util = new VTWorkflowUtils();
@@ -355,6 +361,7 @@ class VTEmailTask extends VTTask{
 	 * Function to parse merge tags related to email template selected
 	 * while creating email task
 	 * @param object $entity
+	 * @return void
 	 */
 	public function parseEmailTemplate($entity) {
 		$moduleName = $entity->getModuleName();
@@ -416,6 +423,9 @@ class VTEmailTask extends VTTask{
 		return $defaultFromEmail;
 	}
 
+	/**
+	 * @return void
+	 */
 	function addCCAddress($mailerObj, $address, $isBCC = false) {
 		$method = (!empty($isBCC)) ? 'AddBCC' : 'AddCC';
 		if (!empty($address)) {

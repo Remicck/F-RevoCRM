@@ -10,6 +10,9 @@
 
 class Mobile_UI_Logout extends Mobile_WS_Controller {
 	
+	/**
+	 * @return void
+	 */
 	function process(Mobile_API_Request $request) {
 		HTTP_Session2::destroy(HTTP_Session2::detectId());
 		header('Location: index.php');

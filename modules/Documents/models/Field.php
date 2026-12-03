@@ -43,6 +43,9 @@ class Documents_Field_Model extends Vtiger_Field_Model {
 		return parent::getDisplayValue($value, $record, $recordInstance, $removeTags);
 	}
     
+    /**
+     * @return bool
+     */
     public function hasCustomLock() {
         $fieldsToLock = array('filename','notecontent','folderid','document_source','filelocationtype');
         if(in_array($this->getName(), $fieldsToLock)) {
@@ -51,6 +54,9 @@ class Documents_Field_Model extends Vtiger_Field_Model {
         return false;
     }
 
+    /**
+     * @return bool
+     */
     public function isJoditEditor() {
         if($this->getName() == 'notecontent') {
             return true;

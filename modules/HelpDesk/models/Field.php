@@ -23,6 +23,9 @@ class HelpDesk_Field_Model extends Vtiger_Field_Model {
 		}
 		return parent::getDisplayValue($value, $record, $recordInstance, $removeTags);
 	}
+	/**
+	 * @return bool
+	 */
 	public function isJoditEditor() {
 		if($this->getName() == 'description' || $this->getName() == 'solution') {
 			return true;

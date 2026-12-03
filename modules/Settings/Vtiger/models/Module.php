@@ -26,6 +26,9 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 		return $this->name;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getParentName() {
 		return 'Settings';
 	}
@@ -38,6 +41,9 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 		return $this->baseIndex;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setListFields($fieldNames) {
 		$this->listFields = $fieldNames;
 		return $this;
@@ -72,6 +78,9 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 		return new Vtiger_Base_Model(array('name' => $fieldName, 'label' => $fieldName));
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasCreatePermissions() {
 		return true;
 	}
@@ -96,6 +105,9 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 		return Settings_Vtiger_MenuItem_Model::getAll($menuModel);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isPagingSupported(){
 		return true;
 	}
@@ -198,6 +210,9 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 		return $finalResult;
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	public function getSettingsActiveBlock($viewName) {
 		$blocksList = array('OutgoingServerEdit' => array('block' => 'LBL_CONFIGURATION', 'menu' => 'LBL_MAIL_SERVER_SETTINGS'));
 		return $blocksList[$viewName];

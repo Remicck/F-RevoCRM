@@ -17,6 +17,9 @@ class Portal_EditAjax_View extends Vtiger_IndexAjax_View {
 		return $permissions;
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');

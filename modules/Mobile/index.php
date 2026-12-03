@@ -33,6 +33,9 @@ require_once 'includes/main/WebUI.php';
 
 class Mobile_Index_Controller {
 
+	/**
+	 * @return void
+	 */
 	static function process(Mobile_API_Request $request) {
 		$sessionid = HTTP_Session::detectId();
 		Mobile_API_Session::init($sessionid);

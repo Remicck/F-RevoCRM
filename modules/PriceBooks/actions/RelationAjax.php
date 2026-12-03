@@ -10,6 +10,9 @@
 
 class PriceBooks_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if(!empty($mode) && method_exists($this, "$mode")) {
@@ -37,6 +40,7 @@ class PriceBooks_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 	/**
 	 * Function adds PriceBooks-Products Relation
 	 * @param mixed $request
+	 * @return void
 	 */
 	function addListPrice($request) {
 		$sourceModule = $request->getModule();
@@ -56,6 +60,9 @@ class PriceBooks_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 	 * Function to add relation for specified source record id and related record id list
 	 * @param <array> $request
 	 */
+	/**
+	 * @return void
+	 */
 	function addRelation($request) {
 		$sourceModule = $request->getModule();
 		$sourceRecordId = $request->get('src_record');
@@ -74,6 +81,7 @@ class PriceBooks_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 	/**
 	 * Function to delete the relation for specified source record id and related record id list
 	 * @param array $request
+	 * @return void
 	 */
 	function deleteRelation($request) {
 		$sourceModule = $request->getModule();

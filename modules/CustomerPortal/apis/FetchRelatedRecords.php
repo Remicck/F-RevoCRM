@@ -10,6 +10,9 @@
 
 class CustomerPortal_FetchRelatedRecords extends CustomerPortal_API_Abstract {
 
+	/**
+	 * @return CustomerPortal_API_Response|null
+	 */
 	function process(CustomerPortal_API_Request $request) {
 		global $adb;
 		$response = new CustomerPortal_API_Response();

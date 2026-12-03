@@ -14,6 +14,7 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 	public static $BROWSER_MERGE_TAG = '$custom-viewinbrowser$';
 	/**
 	 * Function to get Alphabet Search Field 
+	 * @return string
 	 */
 	public function getAlphabetSearchField() {
 		return 'templatename';
@@ -64,6 +65,7 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to delete the email template
 	 * @param mixed $recordIds
+	 * @return void
 	 */
 	public function deleteRecord(Vtiger_Record_Model $recordModel) {
 		$recordId = $recordModel->getId();
@@ -74,6 +76,7 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to delete all the email templates
 	 * @param mixed $recordIds
+	 * @return void
 	 */
 	public function deleteAllRecords() {
 		$db = PearDatabase::getInstance();
@@ -311,11 +314,15 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Funxtion to identify if the module supports quick search or not
+	 * @return bool
 	 */
 	public function isQuickSearchEnabled() {
 		return false;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getPopupUrl() {
 		return 'module=EmailTemplates&view=Popup';
 	}
@@ -360,6 +367,9 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 		return $basicLinks;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function isFilterColumnEnabled() {
 		return false;
 	}

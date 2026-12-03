@@ -12,6 +12,9 @@ class PDFTemplates_Field_Model extends Vtiger_Field_Model {
 
 	public static $allFields = false;
 
+	/**
+	 * @return bool
+	 */
 	public function isViewable(){
 		return true;
 	}

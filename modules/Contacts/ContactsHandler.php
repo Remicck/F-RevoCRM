@@ -8,6 +8,9 @@
  * All Rights Reserved.
  *************************************************************************************/
 
+/**
+ * @return void
+ */
 function Contacts_sendCustomerPortalLoginDetails($entityData){
 	$adb = PearDatabase::getInstance();
 	$moduleName = $entityData->getModuleName();

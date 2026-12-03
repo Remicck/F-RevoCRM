@@ -22,6 +22,9 @@ class Documents_AddFolder_View extends Vtiger_IndexAjax_View {
 		return parent::checkPermission($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process (Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();

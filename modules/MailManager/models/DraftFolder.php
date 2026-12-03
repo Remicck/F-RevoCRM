@@ -10,14 +10,23 @@
 
 class MailManager_DraftFolder_Model extends MailManager_Folder_Model {
 
+	/**
+	 * @return bool
+	 */
 	public function hasPrevPage() {
 		return ($this->mPageStart <= $this->mCount  && ($this->mPageCurrent > 0));
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasNextPage() {
 		return ($this->mPageEnd < $this->mCount);
 	}
 
+	/**
+	 * @return string
+	 */
 	public function pageInfo() {
 		$s = max(1, $this->mPageCurrent * $this->mPageLimit+1);
 		$e = min($s+$this->mPageLimit-1, $this->mCount);

@@ -49,6 +49,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$this->inActiveTaxList = array();
 	}
 
+	/**
+	 * @return float|int
+	 */
 	protected function getNextId($elementType, $element) {
 		$sql = 'SELECT MAX('.$this->meta->getIdColumn().') as maxvalue_lineitem_id FROM '.$this->entityTableName;
 		$result = $this->pearDB->pquery($sql,array());
@@ -62,6 +65,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $id;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function recreate($lineItem,$parent){
 		$components = vtws_getIdComponents($lineItem['id']);
 		$this->newId = $components[1];
@@ -168,6 +174,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $element;
 	}
 
+	/**
+	 * @return void
+	 */
 	private function updateTaxes($createdElement){
 		if (php7_count($this->taxList) > 0 || (is_array($this->inActiveTaxList) && php7_count($this->inActiveTaxList) > 0)) {
 			$taxList = $this->taxList;
@@ -192,6 +201,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	private function initTax($element, $parent) {
 		$this->taxList = array();
 		$this->inActiveTaxList = array();
@@ -262,6 +274,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$this->taxList;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function cleanLineItemList($parentId){
 		$components = vtws_getIdComponents($parentId);
 		$pId = $components[1];
@@ -277,6 +292,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$this->resetInventoryStockById($parentId);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setLineItems($elementType, $lineItemList, $parent){
 		$currentValue = vglobal('updateInventoryProductRel_deduct_stock');
 		vglobal('updateInventoryProductRel_deduct_stock', false);
@@ -445,10 +463,16 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $result;
 	}
 
+	/**
+	 * @return void
+	 */
 	private function resetCacheForParent($parentId){
 		self::$lineItemCache[$parentId] = null;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function updateParent($createdElement,$parent){
 		$discount = 0;
 		$parentId = vtws_getIdComponents($parent['id']);
@@ -631,6 +655,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $this->taxList;
 	}
 
+	/**
+	 * @return void
+	 */
 	private function updateInventoryStock($element, $parent){
 		global $updateInventoryProductRel_update_product_array;
 		if(empty($updateInventoryProductRel_update_product_array)){
@@ -641,12 +668,18 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		updateInventoryProductRel($entityData);
 	}
 
+	/**
+	 * @return void
+	 */
 	private function resetInventoryStock($element,$parent){
 		if(!empty($parent['id'])){
 			$this->resetInventoryStockById($parent['id']);
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	private function resetInventoryStockById($parentId){
 		if(!empty($parentId)){
 			$entityCache = new VTEntityCache($this->user);
@@ -662,6 +695,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return json_decode(self::$parentCache[$parentId], true);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setParent($parentId, $parent) {
 		if (is_array($parent) || is_object($parent)) {
 			$parent = Vtiger_Functions::jsonEncode($parent);
@@ -669,6 +705,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		self::$parentCache[$parentId] = $parent;
 	}
 
+	/**
+	 * @return void
+	 */
 	function setCache($parentId, $updatedList) {
 		self::$lineItemCache[$parentId] = $updatedList;
 	}

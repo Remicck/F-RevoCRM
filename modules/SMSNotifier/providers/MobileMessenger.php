@@ -32,11 +32,17 @@ class SMSNotifier_MobileMessenger_Provider implements SMSNotifier_ISMSProvider_M
 		return 'MobileMessenger';
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setAuthParameters($username, $password) {
 		$this->_username = $username;
 		$this->_password = $password;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setParameter($key, $value) {
 		$this->_parameters[$key] = $value;
 	}
@@ -52,6 +58,9 @@ class SMSNotifier_MobileMessenger_Provider implements SMSNotifier_ISMSProvider_M
 		return self::$REQUIRED_PARAMETERS;
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	public function getServiceURL($type = false) {
 		if ($type) {
 			switch (strtoupper($type)) {
@@ -100,7 +109,9 @@ class SMSNotifier_MobileMessenger_Provider implements SMSNotifier_ISMSProvider_M
 	 * * name: sms
 	 * * description: SMSes the lead/message posted from the 'work_description' 
 	 * * field to the mobile number stored in user_info.phone_1
-	 * ************************************************************************* */
+	 * * *************************************************************************
+	 * @return bool
+	 */
 
 	public function sms(&$d, $mobile) {
 		$request = "USER_NAME=" . $this->_username;
@@ -143,6 +154,9 @@ class SMSNotifier_MobileMessenger_Provider implements SMSNotifier_ISMSProvider_M
 		return $sent;
 	}
 
+	/**
+	 * @return array<string, bool|int|string>
+	 */
 	public function query($messageid) {
 
 		$params = $this->prepareParameters();

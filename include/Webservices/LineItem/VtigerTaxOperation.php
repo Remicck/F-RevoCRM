@@ -69,6 +69,9 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 		return parent::update($element);
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	public function delete($id) {
 		$ids = vtws_getIdComponents($id);
 		$elemId = $ids[1];
@@ -83,6 +86,9 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 		return array("status"=>"successful");
 	}
 
+	/**
+	 * @return void
+	 */
 	private function dropRow($id) {
 		$sql = 'delete from vtiger_inventorytaxinfo where taxid = ?';
 		$params = array($id);
@@ -121,6 +127,9 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 		return $this->getCurrentTaxName();
 	}
 
+	/**
+	 * @return string
+	 */
 	private function getNewTaxName() {
 		$currentTaxName = $this->getCurrentTaxName();
 

@@ -13,6 +13,9 @@ include_once dirname(__FILE__) . '/ModuleRecord.php';
 class Mobile_UI_ModuleModel {
 	private $data;
 	
+	/**
+	 * @return void
+	 */
 	function initData($moduleData) {
 		$this->data = $moduleData;
 	}
@@ -29,6 +32,9 @@ class Mobile_UI_ModuleModel {
 		return $this->data['label'];
 	}
 	
+	/**
+	 * @return list<Mobile_UI_ModuleModel>
+	 */
 	static function buildModelsFromResponse($modules) {
 		$instances = array();
 		foreach($modules as $moduleData) {

@@ -15,6 +15,9 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 		return $this->defaultvalue;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function delete() {
 		$adb = PearDatabase::getInstance();
 		parent::delete();
@@ -77,6 +80,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 	 * Function to Move the field
 	 * @param array $fieldNewDetails
 	 * @param array $fieldOlderDetails
+	 * @return void
 	 */
 	public function move($fieldNewDetails, $fieldOlderDetails) {
 		$db = PearDatabase::getInstance();
@@ -117,6 +121,9 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function makeFieldActive($fieldIdsList=array(), $blockId, $moduleName = false) {
 		$db = PearDatabase::getInstance();
 		$maxSequenceQuery = "SELECT MAX(sequence) AS maxsequence FROM vtiger_field WHERE block = ? AND presence IN (0,2) ";
@@ -260,6 +267,9 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 		return false;
 	}	
 
+	/**
+	 * @return bool
+	 */
 	public function isHeaderFieldOptionDisabled() {
 		//uitypes for which mandatory switch is disabled
 		$headerFieldOptionUitypes = array('999');
@@ -429,6 +439,9 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 		return $fieldInfo;
 	}
 
+	/**
+	 * @return list<Settings_LayoutEditor_Field_Model>
+	 */
 	public static function getInstanceFromFieldId($fieldId, $moduleTabId) {
 		$db = PearDatabase::getInstance();
 
@@ -463,6 +476,9 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 		return ucfirst($fieldDataType);
 	}
 
+	/**
+	 * @return Settings_LayoutEditor_Field_Model
+	 */
 	public static function getCleanInstance() {
 		$fieldInstance = new self();
 		//We need to initialize these attributes since we use these for clean instance as well 
@@ -472,6 +488,9 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 		return $fieldInstance;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getDefaultFieldValueToViewInFieldsLayOut() {
 		$defaultValue = $this->getDefaultFieldValue();
 		$separator = ', ';
@@ -523,6 +542,9 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 		return $uiTypeInstance->getDisplayValue($value, $skipConversion);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isOptionsRestrictedField(){
 		$restrictedFields =  array('isconvertedfrompotential','isconvertedfromlead');
 		if(in_array($this->getName(), $restrictedFields)){

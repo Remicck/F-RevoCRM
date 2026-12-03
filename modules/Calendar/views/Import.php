@@ -27,6 +27,7 @@ class Calendar_Import_View extends Vtiger_Import_View {
 	/**
 	 * Function to show result of import
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function importResult(Vtiger_Request $request) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -146,6 +147,7 @@ class Calendar_Import_View extends Vtiger_Import_View {
 	/**
 	 * Function to show result of undo import
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function undoIcalImport(Vtiger_Request $request) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();

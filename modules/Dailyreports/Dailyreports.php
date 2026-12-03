@@ -132,6 +132,9 @@ class Dailyreports extends CRMEntity {
 		return $orderby;
 	}
 
+	/**
+	 * @return void
+	 */
 	function save_module($module) {
 		//Inserting into Dailyreports Comment Table
 	}
@@ -141,6 +144,7 @@ class Dailyreports extends CRMEntity {
 	 * Invoked when special actions are performed on the module.
 	 * @param String $modulename Module name
 	 * @param String $event_type Event Type (module.postinstall, module.disabled, module.enabled, module.preuninstall)
+	 * @return void
 	 */
 	function vtlib_handler($modulename, $event_type) {
 		global $adb;

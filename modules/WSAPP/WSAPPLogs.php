@@ -16,6 +16,7 @@ class WSAPP_Logs {
 	 * Function to add sync details
 	 * @global type $adb
 	 * @param mixed $syncRecords
+	 * @return void
 	 */
 	static function add($syncRecords) {
 		global $adb;
@@ -242,6 +243,7 @@ class WSAPP_Logs {
 	 * Function to purge all the log entries for an Entension every 6 months
 	 * @global type $adb
 	 * @param mixed $extensiontabid
+	 * @return void
 	 */
 	static function purge($extensiontabid) {
 		global $adb;

@@ -13,6 +13,9 @@ class EmailTemplates_ListView_Model extends Vtiger_ListView_Model {
 	private $querySelectColumns = array('templatename, foldername, subject', 'systemtemplate', 'module', 'description');
 	private $listViewColumns = array('templatename', 'subject', 'description', 'module');
 
+	/**
+	 * @return $this
+	 */
 	public function addColumnToSelectClause($columName) {
 		if (!is_array($columName))
 			$columNameList = array($columName);
@@ -182,6 +185,9 @@ class EmailTemplates_ListView_Model extends Vtiger_ListView_Model {
 		return $links;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getQuery() {
 		$listQuery = 'SELECT templateid,'.implode(',',$this->querySelectColumns).' FROM vtiger_emailtemplates
 						LEFT JOIN vtiger_tab ON vtiger_tab.name = vtiger_emailtemplates.module

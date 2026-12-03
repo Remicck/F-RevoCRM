@@ -117,6 +117,7 @@ class Settings_SMSNotifier_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to save the record
+	 * @return void
 	 */
 	public function save() {
 		$db = PearDatabase::getInstance();

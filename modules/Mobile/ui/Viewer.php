@@ -19,6 +19,9 @@ class Mobile_UI_Viewer extends Vtiger_Viewer{
 		$this->parameters[$key] = $value;
 	}
 
+	/**
+	 * @return Vtiger_Viewer
+	 */
 	function viewController() {
 		$smarty = new Vtiger_Viewer();
 
@@ -31,6 +34,9 @@ class Mobile_UI_Viewer extends Vtiger_Viewer{
 		return $smarty;
 	}
 
+	/**
+	 * @return Mobile_API_Response
+	 */
 	function process($templateName) {
 		$smarty = $this->viewController();
 		$response = new Mobile_API_Response();

@@ -592,6 +592,7 @@ function insertCustomView($viewname,$setdefault,$setmetrics,$cvmodule,$status,$u
 	/** to store the custom view columns of the customview in vtiger_cvcolumnlist table
 	  * @param $cvid :: Type Integer
 	  * @param $columnlist :: Type Array of columnlists
+	 * @return void
 	 */
 function insertCvColumns($CVid,$columnslist)
 {
@@ -614,6 +615,7 @@ function insertCvColumns($CVid,$columnslist)
 	  * @param $startdate :: Type String
 	  * @param $enddate :: Type String
 	  * returns nothing
+	 * @return void
 	 */
 function insertCvStdFilter($CVid,$filtercolumn,$filtercriteria,$startdate,$enddate)
 {
@@ -630,6 +632,7 @@ function insertCvStdFilter($CVid,$filtercolumn,$filtercriteria,$startdate,$endda
 	  * @param $cvid :: Type Integer
 	  * @param $filters :: Type Array('columnname'=>$tablename:$columnname:$fieldname:$fieldlabel,'comparator'=>$comparator,'value'=>$value)
 	  * returns nothing
+	 * @return void
 	 */
 
 function insertCvAdvFilter($CVid,$filters)

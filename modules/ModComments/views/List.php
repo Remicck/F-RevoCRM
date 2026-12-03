@@ -10,10 +10,16 @@
 
 class ModComments_List_View extends Vtiger_List_View {
 
+	/**
+	 * @return bool
+	 */
 	public function isEditable($moduleName) {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isDeletable($moduleName) {
 		return false;
 	}

@@ -10,6 +10,9 @@
 
 class Calendar_MassDelete_Action extends Vtiger_MassDelete_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$adb = PearDatabase::getInstance();
 		$moduleName = $request->getModule();

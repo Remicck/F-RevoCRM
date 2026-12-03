@@ -45,6 +45,9 @@ class VtigerTaxMeta extends VtigerCRMActorMeta {
 		return $tableFieldList;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEntityDeletedQuery() {
 		return 'vtiger_inventorytaxinfo.deleted=0';
 	}

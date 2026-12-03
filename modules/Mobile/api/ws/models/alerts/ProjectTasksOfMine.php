@@ -17,6 +17,9 @@ class Mobile_WS_AlertModel_ProjectTasksOfMine extends Mobile_WS_AlertModel {
 		$this->description='Project Task Assigned To Me';
 	}
 
+	/**
+	 * @return string
+	 */
 	function query() {
 		$sql = "SELECT crmid FROM vtiger_crmentity INNER JOIN vtiger_projecttask ON 
                     vtiger_projecttask.projecttaskid=vtiger_crmentity.crmid WHERE vtiger_crmentity.deleted=0 AND vtiger_crmentity.smownerid=? AND

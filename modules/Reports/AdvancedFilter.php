@@ -60,6 +60,7 @@ if(isset($_REQUEST["record"]) && $_REQUEST['record']!='')
  *  This function accepts The module as an argument
  *  This generate columns of the primary modules for the advanced filter 
  *  It returns a HTML string of combo values 
+ * @return string
  */
 
 function getPrimaryColumns_AdvFilterHTML($module,$selected="")
@@ -110,6 +111,7 @@ function getPrimaryColumns_AdvFilterHTML($module,$selected="")
  *  This function accepts The module as an argument
  *  This generate columns of the secondary module for the advanced filter 
  *  It returns a HTML string of combo values
+ * @return string
  */
 
 function getSecondaryColumns_AdvFilterHTML($module,$selected="")

@@ -28,6 +28,9 @@ require_once('modules/com_vtiger_workflow/VTEmailRecipientsTemplate.inc');
 class VTCreateEventTask extends VTTask{
 	public $executeImmediately = true;
 
+	/**
+	 * @return list<string>
+	 */
 	public function getFieldNames(){
 		return array('eventType', 'eventName', 'description', 'sendNotification',
 								 'startTime', 'startDays', 'startDirection', 'startDatefield',
@@ -38,6 +41,9 @@ class VTCreateEventTask extends VTTask{
 								 'repeatMonth','repeatMonth_date','repeatMonth_daytype','repeatMonth_day', 'assigned_user_id');
 	}
 
+	/**
+	 * @return Users
+	 */
 	function getAdmin(){
 		$user = Users::getActiveAdminUser();
 		global $current_user;
@@ -46,6 +52,9 @@ class VTCreateEventTask extends VTTask{
 		return $user;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function doTask($entityData){
 		if(!vtlib_isModuleActive('Calendar')) {
 			return;
@@ -254,6 +263,9 @@ class VTCreateEventTask extends VTTask{
 		$current_user = $this->originalUser;
 	}
 
+	/**
+	 * @return string
+	 */
 	private function calculateDate($entityData, $days, $direction, $datefield){
 		$baseDate = $entityData->get($datefield);
 		if($baseDate == '') {
@@ -282,6 +294,9 @@ class VTCreateEventTask extends VTTask{
 		return $dbInsertDateTime->format('H:i:s');
 	}
 
+	/**
+	 * @return string
+	 */
 	static function conv12to24hour($timeStr){
 		$arr = array();
 		preg_match('/(\d{1,2}):(\d{1,2})(am|pm)/', $timeStr, $arr);
@@ -293,6 +308,9 @@ class VTCreateEventTask extends VTTask{
 		return str_pad($hours, 2, '0', STR_PAD_LEFT).':'.str_pad($arr[2], 2, '0', STR_PAD_LEFT);
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public function getTimeFieldList() {
 		return array('startTime', 'endTime');
 	}

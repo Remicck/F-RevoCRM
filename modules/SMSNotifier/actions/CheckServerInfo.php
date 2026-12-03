@@ -20,6 +20,9 @@ class SMSNotifier_CheckServerInfo_Action extends Vtiger_Action_Controller {
 		}
 	}
 
+	/**
+	 * @return Vtiger_Response
+	 */
 	function process(Vtiger_Request $request) {
 		$db = PearDatabase::getInstance();
 		$response = new Vtiger_Response();

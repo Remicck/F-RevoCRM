@@ -277,6 +277,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to set event fields for export
+	 * @return void
 	 */
 	public function setEventFieldsForExport() {
 		$moduleFields = array_flip($this->getColumnFieldMapping());
@@ -300,6 +301,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to set todo fields for export
+	 * @return void
 	 */
 	public function setTodoFieldsForExport() {
 		$moduleFields = array_flip($this->getColumnFieldMapping());
@@ -667,6 +669,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 *  Function to delete calendar view
+	 * @return void
 	 */
 	public static function deleteCalendarView(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -774,6 +777,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to delete shared users
 	 * @param mixed $currentUserId
+	 * @return void
 	 */
 	public function deleteSharedUsers($currentUserId){
 		$db = PearDatabase::getInstance();
@@ -785,6 +789,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	 * Function to insert shared users
 	 * @param mixed $currentUserId
 	 * @param mixed $sharedIds
+	 * @return void
 	 */
 	public function insertSharedUsers($currentUserId, $sharedIds, $sharedType = FALSE){
 		$db = PearDatabase::getInstance();
@@ -814,6 +819,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Alphabet Search Field
+	 * @return string
 	 */
 	public function getAlphabetSearchField(){
 		return 'subject';
@@ -1038,6 +1044,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* Function is used to give links in the All menu bar
+	* @return list<Vtiger_Link_Model>
 	*/
 	public function getQuickMenuModels() {
 		if($this->isEntityModule()) {
@@ -1061,12 +1068,16 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	/*
 	 * Function to get supported utility actions for a module
 	 */
+	/**
+	 * @return list<string>
+	 */
 	function getUtilityActionsNames() {
 		return array('Import', 'Export');
 	}
 
 	 /**
 	 * Function which will be give you the actions that are allowed when this module is added as a tab 
+	 * @return list<string>
 	 */
 	public function getRelationShipActions() {
 		return array('ADD');

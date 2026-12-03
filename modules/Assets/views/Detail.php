@@ -10,6 +10,9 @@
 
 class Assets_Detail_View extends Vtiger_Detail_View {
 
+	/**
+	 * @return void
+	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		$viewer = $this->getViewer($request);
 		$viewer->assign('NO_SUMMARY', true);

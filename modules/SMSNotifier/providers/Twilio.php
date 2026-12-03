@@ -56,6 +56,7 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 	 * Function to set authentication parameters
 	 * @param string $userName
 	 * @param string $password
+	 * @return void
 	 */
 	public function setAuthParameters($userName, $password) {
 		$this->userName = $userName;
@@ -66,6 +67,7 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 	 * Function to set non-auth parameter.
 	 * @param string $key
 	 * @param string $value
+	 * @return void
 	 */
 	public function setParameter($key, $value) {
 		$this->parameters[$key] = $value;
@@ -146,6 +148,7 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 	/**
 	 * Function to get query for status using messgae id
 	 * @param int|float $messageId
+	 * @return array<string, bool|int|string>
 	 */
 	public function query($messageId) {
 		$params = $this->prepareParameters();
@@ -189,6 +192,9 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 		return $result;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getProviderEditFieldTemplateName() {
 		return 'Twilio.tpl';
 	}

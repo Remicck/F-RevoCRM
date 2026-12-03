@@ -48,6 +48,9 @@ class Settings_Tags_Record_Model extends Settings_Vtiger_Record_Model {
 		return $links;
 	}
     
+    /**
+     * @return string
+     */
     public function getDeleteActionUrl() {
         return 'index.php?module=Vtiger&action=TagCloud&mode=remove&tag_id='.$this->getId();
     }

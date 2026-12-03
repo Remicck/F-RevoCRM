@@ -23,6 +23,9 @@ Class Settings_Webforms_ShowForm_View extends Settings_Vtiger_IndexAjax_View {
         return true;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$qualifiedModuleName = $request->getModule(false);

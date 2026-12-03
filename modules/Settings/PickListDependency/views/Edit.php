@@ -10,6 +10,9 @@
 
 class Settings_PickListDependency_Edit_View extends Settings_Vtiger_Index_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$qualifiedModuleName = $request->getModule(false);
@@ -113,6 +116,9 @@ class Settings_PickListDependency_Edit_View extends Settings_Vtiger_Index_View {
 	}
 
 	// Added to override the parent
+	/**
+	 * @return void
+	 */
 	public function setModuleInfo($request, $moduleModel){
 
 	}

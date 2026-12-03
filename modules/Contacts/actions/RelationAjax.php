@@ -10,6 +10,9 @@
 
 class Contacts_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 
+	/**
+	 * @return void
+	 */
 	function getParentRecordInfo($request) {
 		$moduleName = $request->get('module');
 		$recordModel = Vtiger_Record_Model::getInstanceById($request->get('id'), $moduleName);

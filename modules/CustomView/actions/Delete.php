@@ -20,6 +20,9 @@ class CustomView_Delete_Action extends Vtiger_Action_Controller {
 		return parent::checkPermission($request);
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$customViewModel = CustomView_Record_Model::getInstanceById($request->get('record'));
 		$moduleModel = $customViewModel->getModule();
@@ -40,6 +43,9 @@ class CustomView_Delete_Action extends Vtiger_Action_Controller {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		$request->validateWriteAccess();
 	}

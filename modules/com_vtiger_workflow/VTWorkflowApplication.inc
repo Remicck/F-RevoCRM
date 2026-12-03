@@ -36,10 +36,16 @@ class VTWorkflowApplication{
 		return $this->returnUrl;
 	}
 	
+	/**
+	 * @return string
+	 */
 	function listViewUrl(){
 		return "index.php?module={$this->name}&action=workflowlist";
 	}
 	
+	/**
+	 * @return string
+	 */
 	function editWorkflowUrl($id=null){
 		if($id!=null){
 			$idPart="&workflow_id=$id";
@@ -47,11 +53,17 @@ class VTWorkflowApplication{
 		return "index.php?module={$this->name}&action=editworkflow$idPart&return_url=".urlencode($this->returnUrl());
 	}
 	
+	/**
+	 * @return string
+	 */
 	function deleteWorkflowUrl($id){
 		$idPart="&workflow_id=$id";
 		return "index.php?module={$this->name}&action=deleteworkflow$idPart&return_url=".urlencode($this->returnUrl());
 	}
 	
+	/**
+	 * @return string
+	 */
 	function editTaskUrl($id=null){
 		if($id!=null){
 			$idPart="&task_id=$id";
@@ -59,15 +71,24 @@ class VTWorkflowApplication{
 		return "index.php?module={$this->name}&action=edittask$idPart&return_url=".urlencode($this->returnUrl());
 	}
 	
+	/**
+	 * @return string
+	 */
 	function deleteTaskUrl($id){
 		$idPart="&task_id=$id";
 		return "index.php?module={$this->name}&action=deletetask$idPart&return_url=".urlencode($this->returnUrl());
 	}
 
+	/**
+	 * @return void
+	 */
 	function setReturnUrl($returnUrl){
 		$this->returnUrl = $returnUrl;
 	}
 
+	/**
+	 * @return string
+	 */
 	function errorPageUrl($message){
 		return "index.php?module={$this->name}&action=errormessage&message=".urlencode($message);
 	}

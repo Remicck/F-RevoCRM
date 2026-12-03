@@ -46,6 +46,7 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 	 * Function to set authentication parameters
 	 * @param string $userName
 	 * @param string $password
+	 * @return bool
 	 */
 	public function setAuthParameters($userName, $password) {
 		return false;
@@ -55,6 +56,7 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 	 * Function to set non-auth parameter.
 	 * @param string $key
 	 * @param string $value
+	 * @return void
 	 */
 	public function setParameter($key, $value) {
 		$this->parameters[$key] = $value;
@@ -151,6 +153,9 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 	}
 	
 	
+	/**
+	 * @return string
+	 */
 	function generateCallbackURL() {
 		global $site_URL;
 		$secret = md5(strtotime(date('Y-m-d H:i:s')));
@@ -168,10 +173,16 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 		}
 		return array();
 	}
+	/**
+	 * @return string
+	 */
 	function getProviderEditFieldTemplateName() {
 		return 'ClickATellNew.tpl';
 	}
     
+	/**
+	 * @return void
+	 */
 	function updateMessageStatus(Vtiger_Request $request) {
 		$messageId = $request->get('messageId');
 		$status = $request->get('status');
@@ -181,6 +192,9 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 		$db->pquery($query, array($status, $messageDescription, $messageId));
 	}
 	
+	/**
+	 * @return bool
+	 */
 	function validateRequest($request) {
 		$db = PearDatabase::getInstance();
 		$query = "SELECT id FROM vtiger_smsnotifier_servers WHERE parameters like ? AND providertype=? AND isactive=?";

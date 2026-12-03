@@ -76,6 +76,9 @@ class CustomerPortal_Utils {
 		return $activeModules;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public static function isModuleActive($module) {
 		$activeModules = self::getActiveModules();
 		$defaultAllowedModules = array("ModComments", "History", "Contacts", "Accounts");
@@ -189,6 +192,9 @@ class CustomerPortal_Utils {
 		return $str;
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	static function isViewable($fieldName, $module) {
 		global $db;
 		$db = PearDatabase::getInstance();
@@ -211,6 +217,9 @@ class CustomerPortal_Utils {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	static function isReferenceType($fieldName, $describe) {
 		$type = self::getFieldType($fieldName, $describe);
 
@@ -220,6 +229,9 @@ class CustomerPortal_Utils {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	static function isOwnerType($fieldName, $describe) {
 		$type = self::getFieldType($fieldName, $describe);
 

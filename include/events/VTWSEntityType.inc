@@ -33,6 +33,9 @@ class VTWSEntityType{
 		$this->description = $describeResult;
 	}
 	
+	/**
+	 * @return VTWSEntityType
+	 */
 	function usingGlobalCurrentUser($entityTypeName){
 		global $current_user;
 		return new VTWSEntityType($entityTypeName, $current_user);
@@ -40,6 +43,9 @@ class VTWSEntityType{
 		
 	}
 	
+	/**
+	 * @return VTWSEntityType
+	 */
 	function forUser($entityTypeName, $user){
 		return new VTWSEntityType($entityTypeName, $user);
 	}

@@ -19,6 +19,9 @@ Class Settings_SharingAccess_SaveAjax_Action extends Vtiger_SaveAjax_Action {
         }
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$modulePermissions = $request->get('permissions');
 

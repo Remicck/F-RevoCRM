@@ -15,6 +15,9 @@ include_once 'include/database/PearDatabase.php';
 
 class Emails_Mailer_Model extends Vtiger_Mailer {
 
+	/**
+	 * @return Emails_Mailer_Model
+	 */
 	public static function getInstance() {
 		return new self();
 	}
@@ -80,6 +83,7 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 	 * Function inserts new message for a crmid which was not present in 
 	 * below table
 	 * @param mixed $crmId
+	 * @return void
 	 */
 	public static function updateMessageIdByCrmId($messageId, $crmId) {
 		$db = PearDatabase::getInstance();
@@ -136,6 +140,9 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 		return $htmlContent;
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getProcessedContent($content) {
 		// remove script tags from whole html content
 		$processedContent = preg_replace('#<script(.*?)>(.*?)</script>#is', '', $content);

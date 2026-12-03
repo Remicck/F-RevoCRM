@@ -14,10 +14,16 @@ class Settings_ExtensionStore_Module_Model extends Vtiger_Module_Model {
 		return 'ExtensionStore';
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getDefaultUrl() {
 		return 'index.php?module='.$this->getName().'&parent=Settings&view='.$this->getDefaultViewName();
 	}
 
+	/**
+	 * @return Settings_ExtensionStore_Module_Model
+	 */
 	public static function getInstance($moduleName = 'ExtensionStore') {
 		$moduleModel = parent::getInstance($moduleName);
 		$objectProperties = get_object_vars($moduleModel);

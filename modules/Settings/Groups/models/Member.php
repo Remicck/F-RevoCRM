@@ -44,6 +44,9 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 		return $this->get('id');
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public function getIdComponents() {
 		return explode(':', $$this->getId());
 	}
@@ -80,10 +83,16 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 		return $this->getMemberType().' - '.$this->get('name');
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public static function getIdComponentsFromQualifiedId($id) {
 		return explode(':', $id);
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function getQualifiedId($type, $id) {
 		return $type.':'.$id;
 	}

@@ -21,6 +21,9 @@ class MailManager_Mailbox_Model {
 	protected $mServerName;
     protected $mFolder;
 
+	/**
+	 * @return bool
+	 */
 	public function exists() {
 		return !empty($this->mId);
 	}
@@ -41,6 +44,9 @@ class MailManager_Mailbox_Model {
 		return $this->mServer;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setServer($server) {
 		$this->mServer = trim($server);
 	}
@@ -53,6 +59,9 @@ class MailManager_Mailbox_Model {
 		return $this->mUsername;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setUsername($username) {
 		$this->mUsername = trim($username);
 	}
@@ -62,6 +71,9 @@ class MailManager_Mailbox_Model {
 		return $this->mPassword;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setPassword($password) {
 		$this->mPassword = $this->encrypt(trim($password));
 	}
@@ -70,6 +82,9 @@ class MailManager_Mailbox_Model {
 		return $this->mProtocol;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setProtocol($protocol) {
 		$this->mProtocol = trim($protocol);
 	}
@@ -81,6 +96,9 @@ class MailManager_Mailbox_Model {
 		return $this->mSSLType;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setSSLType($ssltype) {
 		$this->mSSLType = trim($ssltype);
 	}
@@ -89,10 +107,16 @@ class MailManager_Mailbox_Model {
 		return $this->mCertValidate;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setCertValidate($certvalidate) {
 		$this->mCertValidate = trim($certvalidate);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setRefreshTimeOut($value) {
 		$this->mRefreshTimeOut = $value;
 	}
@@ -101,6 +125,9 @@ class MailManager_Mailbox_Model {
 		return $this->mRefreshTimeOut;
 	}
 
+    /**
+     * @return void
+     */
     public function setFolder($value) {
 		$this->mFolder = $value;
 	}
@@ -109,12 +136,18 @@ class MailManager_Mailbox_Model {
 		return decode_html($this->mFolder);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function delete() {
 		$db = PearDatabase::getInstance();
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$db->pquery("DELETE FROM vtiger_mail_accounts WHERE user_id = ? AND account_id = ?", array($currentUserModel->getId(), $this->mId));
 	}
 
+	/**
+	 * @return void
+	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -145,6 +178,9 @@ class MailManager_Mailbox_Model {
 		}
 	}
 
+	/**
+	 * @return MailManager_Mailbox_Model
+	 */
 	public static function activeInstance($currentUserModel = false) {
 		$db = PearDatabase::getInstance();
         if(!$currentUserModel)
@@ -167,6 +203,9 @@ class MailManager_Mailbox_Model {
 		return $instance;
 	}
 
+	/**
+	 * @return string
+	 */
 	public static function setServerName($mServer) {
 		if($mServer == 'imap.gmail.com') {
 			$mServerName = 'gmail';

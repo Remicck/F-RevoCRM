@@ -10,6 +10,9 @@
 
 class Documents_EditAjax_View extends Vtiger_QuickCreateAjax_View {
 
+	/**
+	 * @return list<string>|null
+	 */
 	public function getFields($documentType){
 		switch($documentType){
 			case 'I' : case 'E' : return array('filename','assigned_user_id','folderid');
@@ -17,6 +20,9 @@ class Documents_EditAjax_View extends Vtiger_QuickCreateAjax_View {
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 

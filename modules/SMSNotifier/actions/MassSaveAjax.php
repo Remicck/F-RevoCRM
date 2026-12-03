@@ -13,6 +13,7 @@ class SMSNotifier_MassSaveAjax_Action extends Vtiger_Mass_Action {
 	/**
 	 * Function that saves SMS records
 	 * @param Vtiger_Request $request
+	 * @return Vtiger_Response
 	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();

@@ -20,6 +20,9 @@ Class PDFTemplates_Edit_View extends Vtiger_Index_View {
 		throw new AppException(vtranslate('LBL_PERMISSION_DENIED'));
     }
 
+    /**
+     * @return void
+     */
     public function preProcess(Vtiger_Request $request, $display = true) {
 		$record = $request->get('record');
 		if (!empty($record)) {
@@ -30,6 +33,9 @@ Class PDFTemplates_Edit_View extends Vtiger_Index_View {
 		parent::preProcess($request, $display);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function setModuleInfo($request, $moduleModel) {
 		$fieldsInfo = array();
 		$basicLinks = array();
@@ -76,6 +82,9 @@ Class PDFTemplates_Edit_View extends Vtiger_Index_View {
 		return str_replace('{$site_URL}', $site_URL, $content);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function initializeContents(Vtiger_Request $request, Vtiger_Viewer $viewer){
 		global $is_headlesschrome;
 		$moduleName = $request->getModule();
@@ -125,6 +134,7 @@ Class PDFTemplates_Edit_View extends Vtiger_Index_View {
 	/**
 	 * Funtioin to process the Edit view
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);

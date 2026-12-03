@@ -10,6 +10,9 @@
 
 class ModTracker_Relation_Model extends Vtiger_Record_Model {
 
+	/**
+	 * @return void
+	 */
 	function setParent($parent) {
 		$this->parent = $parent;
 	}
@@ -18,6 +21,9 @@ class ModTracker_Relation_Model extends Vtiger_Record_Model {
 		return $this->parent;
 	}
 
+	/**
+	 * @return bool|object
+	 */
 	function getLinkedRecord() {
         $db = PearDatabase::getInstance();
         

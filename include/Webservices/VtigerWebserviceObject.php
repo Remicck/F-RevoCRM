@@ -29,6 +29,9 @@ class VtigerWebserviceObject{
 		$this->handlerClass = $handler_class;
 	}
 	
+	/**
+	 * @return void
+	 */
 	private function VtigerWebserviceObject($entityId,$entityName,$handler_path,$handler_class){
 		// PHP4-style constructor.
 		// This will NOT be invoked, unless a sub-class that extends `foo` calls it.
@@ -39,6 +42,9 @@ class VtigerWebserviceObject{
 	// Cache variables to enable result re-use
 	private static $_fromNameCache = array();
 		
+	/**
+	 * @return VtigerWebserviceObject
+	 */
 	static function fromName($adb,$entityName){
 		$rowData = false;
 		
@@ -73,6 +79,9 @@ class VtigerWebserviceObject{
 	// Cache variables to enable result re-use
 	private static $_fromIdCache = array();	
 	
+	/**
+	 * @return VtigerWebserviceObject
+	 */
 	static function fromId($adb,$entityId){		
 		$rowData = false;
 		

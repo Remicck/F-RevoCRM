@@ -221,6 +221,7 @@ class Documents_ComplianceAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * 適合状態レポート
+     * @return array<string, int>
      */
     private function complianceReport(Vtiger_Request $request) {
         $db = PearDatabase::getInstance();

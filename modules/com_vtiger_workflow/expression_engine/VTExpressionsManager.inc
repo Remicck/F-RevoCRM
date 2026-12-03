@@ -15,6 +15,9 @@ class VTExpressionsManager{
 
 	/** Caching logic **/
 	private static $cache = array();
+	/**
+	 * @return void
+	 */
 	static function addToCache($key, $value) {
 		 self::$cache[$key] = $value;
 	}
@@ -22,6 +25,9 @@ class VTExpressionsManager{
 		if(isset(self::$cache[$key])) return self::$cache[$key];
 		return false;
 	}
+	/**
+	 * @return void
+	 */
 	static function clearCache() {
 		self::$cache = array();
 	}
@@ -38,6 +44,9 @@ class VTExpressionsManager{
 		return $arr;
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	function expressionFunctions() {
 		return array('concat' => 'concat(a,b)', 'time_diffdays(a,b)' => 'time_diffdays(a,b)', 'time_diffdays(a)' => 'time_diffdays(a)', 'time_diff(a,b)' => 'time_diff(a,b)','time_diff(a)' => 'time_diff(a)',
 			'add_days' => 'add_days(datefield, noofdays)', 'sub_days' => 'sub_days(datefield, noofdays)', 'add_time(timefield, minutes)' => 'add_time(timefield, minutes)', 'sub_time(timefield, minutes)' => 'sub_time(timefield, minutes)','age' => "get_age(date)",

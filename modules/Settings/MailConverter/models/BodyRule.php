@@ -19,6 +19,9 @@ class Settings_MailConverter_BodyRule_Model extends Settings_MailConverter_RuleR
 
 	}
 
+	/**
+	 * @return array<string, array<string, string>>
+	 */
 	public function getBodyRuleDelimiter() {
 		$delimiter = array(
 			'colon' => array('symbol' => ':', 'label' => 'LBL_COLON'),
@@ -73,6 +76,9 @@ class Settings_MailConverter_BodyRule_Model extends Settings_MailConverter_RuleR
 		return array_unique($bodyFields);
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	public static function getModuleNameByAction($action) {
 		if($action == 'CREATE_HelpDesk_FROM' || $action == 'CREATE_HelpDeskNoContact_FROM') {
 			$module = 'HelpDesk';
@@ -90,6 +96,9 @@ class Settings_MailConverter_BodyRule_Model extends Settings_MailConverter_RuleR
 		return $module;
 	}
 
+	/**
+	 * @return void
+	 */
 	function saveBodyRule() {
 		$scannerId = $this->get('scannerId');
 		$ruleId = $this->get('ruleId');
@@ -140,6 +149,9 @@ class Settings_MailConverter_BodyRule_Model extends Settings_MailConverter_RuleR
 		return $data;
 	}
 
+	/**
+	 * @return void
+	 */
 	public function deleteBodyRule($scannerId, $ruleId) {
 		$db = PearDatabase::getInstance();
 		$db->pquery("DELETE FROM $this->_bodyruleTable WHERE ruleid = ? AND scannerid = ?", array($ruleId, $scannerId));

@@ -15,6 +15,9 @@ class SMSNotifier_Record_Model extends Vtiger_Record_Model {
 		return SMSNotifier::sendsms($message, $toNumbers, $currentUserId, $recordIds, $moduleName);
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function checkStatus() {
 		$statusDetails = SMSNotifier::smsquery($this->get('id'));
 		$statusColor = $this->getColorForStatus($statusDetails[0]['status']);
@@ -24,10 +27,16 @@ class SMSNotifier_Record_Model extends Vtiger_Record_Model {
 		return $this;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getCheckStatusUrl() {
 		return "index.php?module=".$this->getModuleName()."&view=CheckStatus&record=".$this->getId();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getColorForStatus($smsStatus) {
 		if ($smsStatus == 'Processing') {
 			$statusColor = '#FFFCDF';

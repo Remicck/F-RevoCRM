@@ -15,6 +15,9 @@ Class Settings_ModuleManager_ModuleExport_Action extends Settings_Vtiger_IndexAj
 		$this->exposeMethod('exportModule');
 	}
     
+    /**
+     * @return void
+     */
     function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
@@ -23,6 +26,9 @@ Class Settings_ModuleManager_ModuleExport_Action extends Settings_Vtiger_IndexAj
 		}
 	}
     
+    /**
+     * @return void
+     */
     protected function exportModule(Vtiger_Request $request) {
         $moduleName = $request->get('forModule');
 		

@@ -23,6 +23,9 @@ class PDFTemplates_Delete_Action extends Vtiger_Delete_Action {
         return true;
     }
 
+	/**
+	 * @return Vtiger_Response
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');

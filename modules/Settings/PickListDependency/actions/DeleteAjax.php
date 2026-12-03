@@ -11,6 +11,9 @@
 
 class Settings_PickListDependency_DeleteAjax_Action extends Settings_Vtiger_Index_Action {
     
+    /**
+     * @return void
+     */
     public function process(Vtiger_Request $request) {
         $sourceModule = $request->get('sourceModule');
         $sourceField = $request->get('sourcefield');
@@ -27,6 +30,9 @@ class Settings_PickListDependency_DeleteAjax_Action extends Settings_Vtiger_Inde
         $response->emit();
     }
     
+    /**
+     * @return void
+     */
     public function validateRequest(Vtiger_Request $request) {
         $request->validateWriteAccess();
     }

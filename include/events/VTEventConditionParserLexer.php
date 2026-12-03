@@ -76,6 +76,9 @@ class VTEventConditionParserLexer_DFA9 extends DFA {
         $this->special = $DFA['special'];
         $this->transition = $DFA['transition'];
     }
+    /**
+     * @return string
+     */
     public function getDescription() {
         return "1:1: Tokens : ( T__13 | T__14 | T__15 | T__16 | IN | INTEGER | STRING | SYMBOL | DOT | ELEMENT_ID | WHITESPACE );";
     }
@@ -98,6 +101,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     static $ELEMENT_ID=11;
     static $STRING=6;
 
+        /**
+         * @return void
+         */
         public function reportError($e) {
             print_r($e);
             throw new Exception("The condition you provided is invalid");
@@ -113,9 +119,15 @@ class VTEventConditionParserLexer extends AntlrLexer {
         
             $this->dfa9 = new VTEventConditionParserLexer_DFA9($this);
     }
+    /**
+     * @return string
+     */
     function getGrammarFileName() { return "VTEventConditionParser.g"; }
 
     // $ANTLR start "T__13"
+    /**
+     * @return void
+     */
     function mT__13(){
         try {
             $_type = VTEventConditionParserLexer::$T__13;
@@ -136,6 +148,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     // $ANTLR end "T__13"
 
     // $ANTLR start "T__14"
+    /**
+     * @return void
+     */
     function mT__14(){
         try {
             $_type = VTEventConditionParserLexer::$T__14;
@@ -155,6 +170,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     // $ANTLR end "T__14"
 
     // $ANTLR start "T__15"
+    /**
+     * @return void
+     */
     function mT__15(){
         try {
             $_type = VTEventConditionParserLexer::$T__15;
@@ -174,6 +192,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     // $ANTLR end "T__15"
 
     // $ANTLR start "T__16"
+    /**
+     * @return void
+     */
     function mT__16(){
         try {
             $_type = VTEventConditionParserLexer::$T__16;
@@ -193,6 +214,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     // $ANTLR end "T__16"
 
     // $ANTLR start "IN"
+    /**
+     * @return void
+     */
     function mIN(){
         try {
             $_type = VTEventConditionParserLexer::$IN;
@@ -229,6 +253,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     // $ANTLR end "IN"
 
     // $ANTLR start "INTEGER"
+    /**
+     * @return void
+     */
     function mINTEGER(){
         try {
             $_type = VTEventConditionParserLexer::$INTEGER;
@@ -275,6 +302,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     // $ANTLR end "INTEGER"
 
     // $ANTLR start "STRING"
+    /**
+     * @return void
+     */
     function mSTRING(){
         try {
             $_type = VTEventConditionParserLexer::$STRING;
@@ -347,6 +377,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     // $ANTLR end "STRING"
 
     // $ANTLR start "SYMBOL"
+    /**
+     * @return void
+     */
     function mSYMBOL(){
         try {
             $_type = VTEventConditionParserLexer::$SYMBOL;
@@ -462,6 +495,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     // $ANTLR end "SYMBOL"
 
     // $ANTLR start "DOT"
+    /**
+     * @return void
+     */
     function mDOT(){
         try {
             $_type = VTEventConditionParserLexer::$DOT;
@@ -481,6 +517,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     // $ANTLR end "DOT"
 
     // $ANTLR start "ELEMENT_ID"
+    /**
+     * @return void
+     */
     function mELEMENT_ID(){
         try {
             $_type = VTEventConditionParserLexer::$ELEMENT_ID;
@@ -556,6 +595,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     // $ANTLR end "ELEMENT_ID"
 
     // $ANTLR start "LETTER"
+    /**
+     * @return void
+     */
     function mLETTER(){
         try {
             {
@@ -579,6 +621,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     // $ANTLR end "LETTER"
 
     // $ANTLR start "DIGIT"
+    /**
+     * @return void
+     */
     function mDIGIT(){
         try {
             {
@@ -594,6 +639,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     // $ANTLR end "DIGIT"
 
     // $ANTLR start "WHITESPACE"
+    /**
+     * @return void
+     */
     function mWHITESPACE(){
         try {
             $_type = VTEventConditionParserLexer::$WHITESPACE;
@@ -648,6 +696,9 @@ class VTEventConditionParserLexer extends AntlrLexer {
     }
     // $ANTLR end "WHITESPACE"
 
+    /**
+     * @return void
+     */
     function mTokens(){
         $alt9=11;
         $alt9 = $this->dfa9->predict($this->input);

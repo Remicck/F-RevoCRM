@@ -20,12 +20,16 @@ class Documents_List_View extends Vtiger_Index_View {
 		return parent::checkPermission($request);
 	}
 
+	/**
+	 * @return void
+	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 		parent::preProcess($request, $display);
 	}
 
 	/**
 	 * 新UIではReact側に登録ボタンがあるため、ヘッダーの旧登録ドロップダウンを非表示にする
+	 * @return void
 	 */
 	public function setModuleInfo($request, $moduleModel) {
 		parent::setModuleInfo($request, $moduleModel);
@@ -34,6 +38,9 @@ class Documents_List_View extends Vtiger_Index_View {
 		$viewer->assign('MODULE_SETTING_ACTIONS', array());
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
@@ -54,6 +61,9 @@ class Documents_List_View extends Vtiger_Index_View {
 		return parent::getHeaderScripts($request);
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function validateRequest(Vtiger_Request $request) {
 		return true;
 	}

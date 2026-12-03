@@ -16,6 +16,9 @@ class Products_SubProducts_Action extends Vtiger_Action_Controller {
 		return $permissions;
 	}
 
+	/**
+	 * @return void
+	 */
 	function process(Vtiger_Request $request) {
 		$productId = $request->get('record');
 		$productModel = Vtiger_Record_Model::getInstanceById($productId, 'Products');

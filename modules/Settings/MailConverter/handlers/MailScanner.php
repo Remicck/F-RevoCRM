@@ -27,6 +27,9 @@ class Vtiger_MailScanner {
 
 	/** DEBUG functionality. */
 	var $debug = false;
+	/**
+	 * @return void
+	 */
 	function log($message) {
 		global $log;
 		if($log && $this->debug) { $log->debug($message); }
@@ -173,6 +176,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Mark the email as scanned.
+	 * @return void
 	 */
 	function markMessageScanned($mailrecord, $crmid=false) {
 		global $adb;
@@ -184,6 +188,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Check if email was scanned.
+	 * @return bool
 	 */
 	function isMessageScanned($mailrecord, $lookAtFolder) {
 		global $adb;
@@ -230,6 +235,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Update last scan on the folder.
+	 * @return void
 	 */
 	function updateLastscan($folder) {
 		$this->_scannerinfo->updateLastscan($folder);
@@ -239,6 +245,7 @@ class Vtiger_MailScanner {
 	 * Convert string to integer value.
 	 * @param $strvalue
 	 * @returns false if given contain non-digits, else integer value
+	 * @return bool|int
 	 */
 	function __toInteger($strvalue) {
 		$ival = intval($strvalue);
@@ -509,6 +516,9 @@ class Vtiger_MailScanner {
 		return $accountId;
 	}
     
+    /**
+     * @return void
+     */
     function disableMailScanner(){
         global $adb;
         $scannerId = $this->_scannerinfo->scannerid;

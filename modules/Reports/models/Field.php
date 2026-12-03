@@ -69,6 +69,9 @@ class Reports_Field_Model extends Vtiger_Field_Model {
 		return $fieldInfo;
 	}
 
+	/**
+	 * @return string
+	 */
 	static function getListViewFieldsInfo() {
 		$fields = array('reporttype', 'reportname', 'foldername', 'description');
 		$fieldsInfo = array();
