@@ -11,6 +11,7 @@ class VTExpressionToken{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
 	/** @var string トークンの種類（SYMBOL・STRING・INTEGER・FLOAT・OPERATOR・EOF など） */
 	public $label;
+	/** @var VTExpressionSymbol|string|int|float|null 値（記号・演算子は VTExpressionSymbol、文字列・数値はその値。EOF は null） */
 	public $value;
 
 	/**

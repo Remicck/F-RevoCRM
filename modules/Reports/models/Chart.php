@@ -24,6 +24,7 @@ class Reports_Chart_Model extends Vtiger_Base_Model {
 		$result = $db->pquery('SELECT * FROM vtiger_reporttype WHERE reportid = ?', array($reportModel->getId()));
 		$data = $db->query_result($result, 0, 'data');
 		if(!empty($data)) {
+			/** @var array<string, mixed> $decodeData グラフの設定（type・groupbyfield・datafields など）の JSON */
 			$decodeData = Zend_Json::decode(decode_html($data));
 			$self->setData($decodeData);
 			$self->setParent($reportModel);
@@ -225,6 +226,10 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 				} else {
 
 					$fieldModel = $this->getFieldModelByReportColumnName($column);
+					if (!$fieldModel) {
+						// 項目が見つからないときは、下の $fieldModel->set() で致命的エラーになっていた
+						continue;
+					}
 					$columnInfo = explode(':', $column);
 
 					$referenceFieldReportColumnSQL = $this->getReportRunObject()->getEscapedColumns($columnInfo);
@@ -232,7 +237,7 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 					$aggregateFunction = $columnInfo[5];
 					if(empty($referenceFieldReportColumnSQL)) {
 						$reportColumnSQL = $this->getReportTotalColumnSQL($columnInfo);
-						$reportColumnSQLInfo = split(' AS ', $reportColumnSQL);
+						$reportColumnSQLInfo = explode(' AS ', $reportColumnSQL);
 
 						if($aggregateFunction == 'AVG') {	// added as mysql will ignore null values
 							$label = "`".$this->reportRun->replaceSpecialChar($reportColumnSQLInfo[1]).'_AVG'."`";
@@ -246,16 +251,14 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 						$fieldModel->set('reportlabel', $this->reportRun->replaceSpecialChar($label));
 					} else {
 						$reportColumn = $referenceFieldReportColumnSQL;
-						$groupColumnSQLInfo = split(' AS ', $referenceFieldReportColumnSQL);
+						$groupColumnSQLInfo = explode(' AS ', $referenceFieldReportColumnSQL);
 						$fieldModel->set('reportlabel', $this->reportRun->replaceSpecialChar($groupColumnSQLInfo[1]));
 						$fieldModel->set('reportcolumn', $this->reportRun->replaceSpecialChar($reportColumn));
 					}
 
 					$fieldModel->set('reportcolumninfo', $column);
 
-					if($fieldModel) {
-						$fieldModels[] = $fieldModel;
-					}
+					$fieldModels[] = $fieldModel;
 				}
 			}
 		}
@@ -283,13 +286,13 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 						$fieldModel->set('reportcolumn', $this->reportRun->replaceSpecialChar($reportColumnSQL));
 						// Added support for date and date time fields with Year and Month support
 						if($columnInfo[4] == 'D' || $columnInfo[4] == 'DT') {
-							$reportColumnSQLInfo = split(' AS ', $reportColumnSQL);
+							$reportColumnSQLInfo = explode(' AS ', $reportColumnSQL);
 							$fieldModel->set('reportlabel', trim($this->reportRun->replaceSpecialChar($reportColumnSQLInfo[1]), '\'')); // trim added as single quote on labels was not grouping properly
 						} else {
 							$fieldModel->set('reportlabel', $this->reportRun->replaceSpecialChar($columnInfo[2]));
 						}
 					} else {
-						$groupColumnSQLInfo = split(' AS ', $referenceFieldReportColumnSQL);
+						$groupColumnSQLInfo = explode(' AS ', $referenceFieldReportColumnSQL);
 						$fieldModel->set('reportlabel', trim($this->reportRun->replaceSpecialChar($groupColumnSQLInfo[1]), '\''));
 						$fieldModel->set('reportcolumn', $this->reportRun->replaceSpecialChar($referenceFieldReportColumnSQL));
 					}
@@ -350,6 +353,8 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 			case 'MIN' : return 'LBL_MIN_OF';
 			case 'MAX' : return 'LBL_MAX_OF';
 		}
+		// 上のどれにも当てはまらないときは何も返していなかった
+		return null;
 	}
 
 	/**
@@ -430,7 +435,7 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 			}
 		}
 
-		$sql = split(' from ', $this->reportRun->sGetSQLforReport($reportModel->getId(), $advFilterSql, 'PDF'), 2);
+		$sql = explode(' from ', $this->reportRun->sGetSQLforReport($reportModel->getId(), $advFilterSql, 'PDF'), 2);
 
 		$columnLabels = array();
 
@@ -440,14 +445,14 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 		}
 
 		// Add other columns
-		if($columns && is_array($columns)) {
+		if($columns) {
 			$columnLabels = array_merge($columnLabels, (array)$groupByColumns);
 			$chartSQL .= implode(',', $columns);
 		}
 
 		$chartSQL .= " FROM $sql[1] ";
 
-		if($groupByColumns && is_array($groupByColumns)) {
+		if($groupByColumns) {
 			$chartSQL .= " GROUP BY " . implode(',', $groupByColumns);
 		}
 		return $chartSQL;
@@ -471,13 +476,13 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 		$comparator = 'e';
 		$dataFieldInfo = @explode(':', $field);
 		if(($dataFieldInfo[4] == 'D' || $dataFieldInfo[4] == 'DT') && !empty($dataFieldInfo[5])) {
-			$dataValue = explode(' ',$value);
+			$dataValue = explode(' ', (string) $value);
 			if(php7_count($dataValue) > 1) {
 				$comparator = 'bw';
 				if($dataFieldInfo[4] == 'D') {
-					$value = date('Y-m-d', (int) strtotime($value)).','.date('Y-m-d', (int) strtotime('last day of'.$value));
+					$value = date('Y-m-d', (int) strtotime((string) $value)).','.date('Y-m-d', (int) strtotime('last day of'.$value));
 				} else {
-					$value = date('Y-m-d H:i:s' ,(int) strtotime($value)).','.date('Y-m-d' ,(int) strtotime('last day of'.$value)).' 23:59:59';
+					$value = date('Y-m-d H:i:s' ,(int) strtotime((string) $value)).','.date('Y-m-d' ,(int) strtotime('last day of'.$value)).' 23:59:59';
 				}
 			} else {
 				$comparator = 'bw';
@@ -518,26 +523,22 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 
 		//Step 2. Convert report field format to normal field names
 		foreach($filter as $index => $filterInfo) {
+			// 条件は必ず columnname などを持つ配列なので、空かどうかの判定は外した
 			foreach($filterInfo['columns'] as $i => $column) {
-				if($column) {
-					$fieldInfo = @explode(':', $column['columnname']);
-					$filter[$index]['columns'][$i]['columnname'] = $fieldInfo[3];
-				}
+				$fieldInfo = @explode(':', $column['columnname']);
+				$filter[$index]['columns'][$i]['columnname'] = $fieldInfo[3];
 			}
 		}
 
 		//Step 3. Convert advanced filter format to list view search format
 		$listSearchParams = array();
 		$i=0;
-		if($filter) {
-			foreach($filter as $index => $filterInfo) {
-				foreach($filterInfo['columns'] as $j => $column) {
-					if($column) {
-						$listSearchParams[$i][] = array($column['columnname'], $column['comparator'], urlencode(escapeSlashes($column['value'])));
-					}
-				}
-				$i++;
+		// Step 1 で条件を足しているので $filter は空にならない
+		foreach($filter as $index => $filterInfo) {
+			foreach($filterInfo['columns'] as $j => $column) {
+				$listSearchParams[$i][] = array($column['columnname'], $column['comparator'], urlencode(escapeSlashes($column['value'])));
 			}
+			$i++;
 		}
 		//Step 4. encode and create the link
 		$baseModuleListLink = $this->getBaseModuleListViewURL();
@@ -546,7 +547,7 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 
 	/**
 	 * Function generates graph label
-	 * @return string
+	 * @return string|null
 	 */
 	function getGraphLabel() {
 		return $this->getReportModel()->getName();
@@ -560,8 +561,8 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 		$selectedDataFields = $chartModel->get('datafields');
 		$dataTypes = array();
 		foreach ($selectedDataFields as $dataField) {
-			list($tableName, $columnName, $moduleField, $fieldName, $single) = split(':', $dataField);
-			list($relModuleName, $fieldLabel) = split('_', $moduleField);
+			list($tableName, $columnName, $moduleField, $fieldName, $single) = explode(':', $dataField);
+			list($relModuleName, $fieldLabel) = explode('_', $moduleField);
 			$relModuleModel = Vtiger_Module_Model::getInstance($relModuleName);
 			$fieldModel = Vtiger_Field_Model::getInstance($fieldName, $relModuleModel);
 			if ($fieldModel) {
@@ -624,6 +625,7 @@ class PieChart extends Base_Chart {
 
 		$sector = trim($sector, '`'); // remove backticks from sector
 		for($i = 0; $i < $rows; $i++) {
+			/** @var array<int|string, string|null> $row 行の範囲内なので false にはならない */
 			$row = $db->query_result_rowdata($result, $i);
 			$row[1]=  decode_html($row[1]);
 			//translate picklist and multiselect picklist values
@@ -732,6 +734,7 @@ class VerticalbarChart extends Base_Chart {
 		$links = array();
 		$j=-1;
 		for($i = 0; $i < $rows; $i++) {
+			/** @var array<int|string, string|null> $row 行の範囲内なので false にはならない */
 			$row = $db->query_result_rowdata($result, $i);
 			if ($groupByColumnsByFieldModel) {
 				foreach ($groupByColumnsByFieldModel as $gFieldModel) {
@@ -876,8 +879,6 @@ class VerticalbarChart extends Base_Chart {
 					$years['unknown'] = $indexes; 
 				} else {
 					die;
-					$indexes[] = $key;
-					$years['unknown'] = $indexes;
 				}
 			} else {
 				break;

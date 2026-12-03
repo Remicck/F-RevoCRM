@@ -33,6 +33,7 @@ class Reports_Detail_View extends Vtiger_Index_View {
 		$currentUserPriviligesModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
 
 		$owner = $reportModel->get('owner');
+		/** @var string|null $sharingType vtiger_report.sharingtype */
 		$sharingType = $reportModel->get('sharingtype');
 
 		$isRecordShared = true;
@@ -77,12 +78,9 @@ class Reports_Detail_View extends Vtiger_Index_View {
 		$secondaryModules = $reportModel->getSecondaryModules();
         $modulesList = array($primaryModule);
         if(!empty($secondaryModules)){
-            if(stripos($secondaryModules, ':') >= 0){
-                $secmodules = explode(':', $secondaryModules);
-                $modulesList = array_merge($modulesList, $secmodules);
-            }else{
-                array_push($modulesList, $secondaryModules);
-            }
+            // stripos() >= 0 は見つからない（false）ときも成り立つため、else には来なかった
+            $secmodules = explode(':', $secondaryModules);
+            $modulesList = array_merge($modulesList, $secmodules);
         }
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$userPrivilegesModel = Users_Privileges_Model::getInstanceById($currentUser->getId());
@@ -103,6 +101,7 @@ class Reports_Detail_View extends Vtiger_Index_View {
 		$viewer->assign('SELECTED_ADVANCED_FILTER_FIELDS', $reportModel->transformToNewAdvancedFilter());
 		$viewer->assign('PRIMARY_MODULE', $primaryModule);
 
+		/** @var Reports_RecordStructure_Model $recordStructureInstance Reports のレコードからは Reports_RecordStructure_Model が作られる */
 		$recordStructureInstance = Vtiger_RecordStructure_Model::getInstanceFromRecordModel($reportModel);
 		$primaryModuleRecordStructure = $recordStructureInstance->getPrimaryModuleRecordStructure();
 		$secondaryModuleRecordStructures = $recordStructureInstance->getSecondaryModuleRecordStructure();

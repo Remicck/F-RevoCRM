@@ -80,7 +80,7 @@ class VTCreateEntityTask extends VTTask {
 				$fieldType = '';
 				$fieldValueType = $fieldInfo['valuetype'];
 				$fieldValue = trim($fieldInfo['value']);
-				$moduleFieldInstance = $moduleFields[$fieldName];
+				$moduleFieldInstance = $moduleFields[$fieldName] ?? null;
 
 				//If field is invisible, then continue
 				if (!$moduleFieldInstance) {
@@ -92,12 +92,13 @@ class VTCreateEntityTask extends VTTask {
 					$module = $referenceModule;
 					if ($referenceModule == $entityType) {
 						$fieldValue = $newEntity->column_fields[$fieldValue];
-					} else if (php7_count($matches) > 0) {
+					} else if (count($matches) > 0) {
 						$referenceField = $matches[1];
 						$referencedModule = $matches[2];
 						$referencedFieldName = $matches[3];
 						$field = $referencedFieldName;
 						$module = $referenceModule;
+						/** @var string|null $referenceRecordId 参照項目の値（レコード ID） */
 						$referenceRecordId = $focus->column_fields[$referenceField];
 						if(empty($referenceRecordId) || isRecordExists($referenceRecordId) === false){
 							//if no value exists for the reference field then we dont have to update
@@ -241,7 +242,7 @@ class VTCreateEntityTask extends VTTask {
 	 */
 	public function getReferenceFieldFocus($referencedModule,$referenceField,$referenceRecordId){
 		global $current_user;
-		$referenceRecordFocus = $this->referenceFieldFocusList[$referenceField][$referencedModule][$referenceRecordId];
+		$referenceRecordFocus = $this->referenceFieldFocusList[$referenceField][$referencedModule][$referenceRecordId] ?? null;
 		if(empty($referenceRecordFocus)){
 			$referenceRecordFocus = CRMEntity::getInstance($referencedModule);
 			$referenceRecordFocus->id = $referenceRecordId;

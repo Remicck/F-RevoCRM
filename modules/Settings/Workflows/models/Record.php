@@ -23,17 +23,21 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	public $workflow_object;
 
 	/**
-	 * @return mixed
+	 * @return int|string|null ワークフロー ID（新規のときは null）
 	 */
 	public function getId() {
-		return $this->get('workflow_id');
+		/** @var int|string|null $workflowId */
+		$workflowId = $this->get('workflow_id');
+		return $workflowId;
 	}
 
 	/**
-	 * @return mixed
+	 * @return string|null
 	 */
 	public function getName() {
-		return $this->get('summary');
+		/** @var string|null $summary */
+		$summary = $this->get('summary');
+		return $summary;
 	}
 
 	/**
@@ -140,21 +144,48 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		$wm = new VTWorkflowManager($db);
 
 		$wf = $this->getWorkflowObject();
-		$wf->description = $this->get('summary');
+		// 値は getInstanceFromWorkflowObject() で Workflow から写したものか、Save アクションでリクエストから設定したもの
+		/** @var string|null $summary */
+		$summary = $this->get('summary');
+		/** @var string|null $moduleName */
+		$moduleName = $this->get('module_name');
+		/** @var int|string|null $executionCondition */
+		$executionCondition = $this->get('execution_condition');
+		/** @var int|string|null $filterSavedInNew */
+		$filterSavedInNew = $this->get('filtersavedinnew');
+		/** @var int|string|null $schtypeid */
+		$schtypeid = $this->get('schtypeid');
+		/** @var string|null $schtime */
+		$schtime = $this->get('schtime');
+		/** @var string|null $schdayofmonth JSON 文字列 */
+		$schdayofmonth = $this->get('schdayofmonth');
+		/** @var string|null $schdayofweek JSON 文字列 */
+		$schdayofweek = $this->get('schdayofweek');
+		/** @var string|null $schmonth */
+		$schmonth = $this->get('schmonth');
+		/** @var string|null $schannualdates JSON 文字列 */
+		$schannualdates = $this->get('schannualdates');
+		/** @var string|null $nexttriggerTime */
+		$nexttriggerTime = $this->get('nexttrigger_time');
+		/** @var int|string|null $status */
+		$status = $this->get('status');
+		/** @var string|null $name */
+		$name = $this->get('name');
+		$wf->description = $summary;
 		$wf->test = Zend_Json::encode($this->get('conditions'));
-		$wf->moduleName = $this->get('module_name');
-		$wf->executionCondition = $this->get('execution_condition');
-		$wf->filtersavedinnew = $this->get('filtersavedinnew');
-		$wf->schtypeid = $this->get('schtypeid');
-		$wf->schtime = $this->get('schtime');
-		$wf->schdayofmonth = $this->get('schdayofmonth');
-		$wf->schdayofweek = $this->get('schdayofweek');
-		$wf->schmonth = $this->get('schmonth');
-		$wf->schmonth = $this->get('schmonth');
-		$wf->schannualdates = $this->get('schannualdates');
-		$wf->nexttrigger_time = $this->get('nexttrigger_time');
-		$wf->status = $this->get('status');
-		$wf->name = $this->get('name');
+		$wf->moduleName = $moduleName;
+		$wf->executionCondition = $executionCondition;
+		$wf->filtersavedinnew = $filterSavedInNew;
+		$wf->schtypeid = $schtypeid;
+		$wf->schtime = $schtime;
+		$wf->schdayofmonth = $schdayofmonth;
+		$wf->schdayofweek = $schdayofweek;
+		$wf->schmonth = $schmonth;
+		$wf->schmonth = $schmonth;
+		$wf->schannualdates = $schannualdates;
+		$wf->nexttrigger_time = $nexttriggerTime;
+		$wf->status = $status;
+		$wf->name = $name;
 		$wm->save($wf);
 
 		$this->set('workflow_id', $wf->id);
@@ -171,12 +202,14 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Functions returns the Custom Entity Methods that are supported for a module
-	 * @return list<string>
+	 * @return list<string|null>
 	 */
 	public function getEntityMethods() {
 		$db = PearDatabase::getInstance();
 		$emm = new VTEntityMethodManager($db);
-		$methodNames = $emm->methodsForModule($this->get('module_name'));
+		/** @var string $moduleName */
+		$moduleName = $this->get('module_name');
+		$methodNames = $emm->methodsForModule($moduleName);
 		return $methodNames;
 	}
 
@@ -267,10 +300,11 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	 */
 	function executionConditionAsLabel($executionCondition=null){
 		if($executionCondition == null) {
+			/** @var int|string|null $executionCondition */
 			$executionCondition = $this->get('execution_condition');
 		}
 		$arr = array('ON_FIRST_SAVE', 'ONCE', 'ON_EVERY_SAVE', 'ON_MODIFY', '', 'ON_SCHEDULE', 'MANUAL');
-		return $arr[$executionCondition-1];
+		return $arr[(int) $executionCondition-1];
 	}
 
 	/**
@@ -280,6 +314,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	 */
 	function getV7executionConditionAsLabel($executionCondition, $module_name) {
 		if($executionCondition == null) {
+			/** @var int|string|null $executionCondition */
 			$executionCondition = $this->get('execution_condition');
 		}
 		$module = "Settings:Workflows";
@@ -290,7 +325,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 					 '', 
 					 vtranslate('LBL_TIME_INTERVAL', $module), 
 					 'MANUAL');
-		return $arr[$executionCondition-1];
+		return $arr[(int) $executionCondition-1];
 	}
 
 	/**
@@ -311,6 +346,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		/** @var array<int, array{fieldname: string, operation: string, value: string, valuetype: string, joincondition: string, groupid: string, groupjoin?: string}>|null $conditions ワークフローの条件（com_vtiger_workflows.test を JSON デコードしたもの） */
 		$conditions = $this->get('conditions');
 		$transformedConditions = array();
+		// 該当する条件が無いグループは未定義（null）のまま返していた
+		$firstGroup = null;
+		$secondGroup = null;
 
 		if(!empty($conditions)) {
 			foreach($conditions as $index => $info) {
@@ -322,7 +360,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 				for($i = 0; $i < php7_count($valueArray); $i++) {
 					if(Vtiger_Functions::isDateValue($valueArray[$i])) {
 						$isDateValue = true;
-						$valueArray[$i] = DateTimeField::convertToUserFormat($valueArray[$i]);
+						/** @var string $userDate 文字列の日付を渡したときは文字列が返る */
+						$userDate = DateTimeField::convertToUserFormat($valueArray[$i]);
+						$valueArray[$i] = $userDate;
 					}
 				}
 				if($isDateValue) {
@@ -378,7 +418,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 		if(!empty($conditions)) {
 			foreach($conditions as $index => $condition) {
-				$columns = $condition['columns'];
+				$columns = $condition['columns'] ?? null;
 				if($index == '1' && empty($columns)) {
 					$wfCondition[] = array('fieldname'=>'', 'operation'=>'', 'value'=>'', 'valuetype'=>'',
 						'joincondition'=>'', 'groupid'=>'0');
@@ -387,7 +427,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 					foreach($columns as $column) {
 						$wfCondition[] = array('fieldname'=>$column['columnname'], 'operation'=>$column['comparator'],
 							'value'=>$column['value'], 'valuetype'=>$column['valuetype'], 'joincondition'=>$column['column_condition'],
-							'groupjoin'=>$condition['condition'], 'groupid'=>$column['groupid']);
+							'groupjoin'=>$condition['condition'] ?? null, 'groupid'=>$column['groupid']);
 					}
 				}
 			}
@@ -485,7 +525,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	 * Function to get the update field task ids from modulename and fieldname
 	 * @param string $moduleName
 	 * @param string $fieldName
-	 * @return list<string>|false $ids
+	 * @return list<string|null>|false $ids
 	 */
 	public static function getUpdateFieldTaskIdsForModule($moduleName, $fieldName) {
 		$ids = array();
@@ -521,18 +561,20 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return array<string, list<string>>
 	 */
 	function getConditonDisplayValue() {
+		/** @var string|null $test 条件の JSON 文字列（com_vtiger_workflows.test） */
 		$test = $this->get('raw_test');
+		/** @var string $moduleName */
 		$moduleName = $this->get('raw_module_name');
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 		/** @var list<array{fieldname: string, operation: string, value: string, valuetype: string, joincondition: string, groupid: string, groupjoin?: string}>|null $wfCond */
-		$wfCond = json_decode($test,true);
+		$wfCond = json_decode((string) $test,true);
 		$conditionList = array();
 		if(is_array($wfCond)) {
 			for ($k=0; $k<(php7_count($wfCond)); ++$k){
 				$fieldName = $wfCond[$k]['fieldname'];
 				preg_match('/\((\w+) : \(([_\w]+)\) (\w+)\)/', $fieldName, $matches);
 
-				if(php7_count($matches)==0){
+				if(count($matches)==0){
 					$fieldModel = Vtiger_Field_Model::getInstance($fieldName, $moduleModel);
 					if($fieldModel) {
 						$fieldLabel = vtranslate($fieldModel->get('label'), $moduleName);
@@ -555,7 +597,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 				}
 				$value = $wfCond[$k]['value'];
 				$operation = $wfCond[$k]['operation'];
-				if($wfCond[$k]['groupjoin'] == 'and') {
+				if(($wfCond[$k]['groupjoin'] ?? null) == 'and') {
 					$conditionGroup = 'All';
 				} else {
 					$conditionGroup = 'Any';
@@ -619,6 +661,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		$actions = array();
 		$tasks = Settings_Workflows_TaskRecord_Model::getAllForWorkflow($this, true);
 		foreach($tasks as $task) {
+			/** @var string $taskName com_vtiger_workflow_tasktypes.tasktypename */
 			$taskName = $task->getTaskType()->get('tasktypename');
 			$actions[$taskName] = $actions[$taskName] + 1;
 		}

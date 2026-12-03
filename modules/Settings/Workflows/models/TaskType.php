@@ -16,31 +16,39 @@ require_once 'modules/com_vtiger_workflow/VTTaskManager.inc';
 class Settings_Workflows_TaskType_Model extends Vtiger_Base_Model {
 
 	/**
-	 * @return mixed
+	 * @return int|string|null com_vtiger_workflow_tasktypes.id
 	 */
 	public function getId() {
-		return $this->get('id');
+		/** @var int|string|null $id */
+		$id = $this->get('id');
+		return $id;
 	}
 
 	/**
-	 * @return mixed タスクの種類名（tasktypename）
+	 * @return string|null タスクの種類名（tasktypename）。getInstance() で作ったときはキーが name のため null
 	 */
 	public function getName() {
-		return $this->get('tasktypename');
+		/** @var string|null $name */
+		$name = $this->get('tasktypename');
+		return $name;
 	}
 	
 	/**
-	 * @return mixed
+	 * @return string|null
 	 */
 	public function getLabel() {
-		return $this->get('label');
+		/** @var string|null $label */
+		$label = $this->get('label');
+		return $label;
 	}
 
 	/**
-	 * @return mixed
+	 * @return string|null
 	 */
 	public function getTemplatePath() {
-		return $this->get('templatepath');
+		/** @var string|null $templatePath */
+		$templatePath = $this->get('templatepath');
+		return $templatePath;
 	}
 
 	/**
@@ -108,6 +116,7 @@ class Settings_Workflows_TaskType_Model extends Vtiger_Base_Model {
 			case 'VTCreateTodoTask' : return Vtiger_Module_Model::getInstance('Calendar');
 			case 'VTCreateEventTask' : return Vtiger_Module_Model::getInstance('Events');
 		}
+		return null;
 	}
 
 }

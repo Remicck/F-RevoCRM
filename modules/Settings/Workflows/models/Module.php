@@ -135,7 +135,7 @@ class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 	/**
 	 * Function to get the count of active workflows
 	 * @param bool $moduleCount
-	 * @return int count of active workflows
+	 * @return ($moduleCount is true ? array<int|string, int|numeric-string> : int) count of active workflows（$moduleCount が true のときはタブ ID => 件数と、合計の 'All'）
 	 */
 	public static function getActiveWorkflowCount($moduleCount = false){
 		$db = PearDatabase::getInstance();
@@ -153,8 +153,9 @@ class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 		$wfModulesCount = array();
 		$noOfRows = $db->num_rows($result);
 		for($i=0; $i<$noOfRows; ++$i) {
+			/** @var array{count: numeric-string, tabid: numeric-string, 0: numeric-string, 1: numeric-string} $row 行の数だけ回しているので false にはならない */
 			$row = $db->query_result_rowdata($result, $i);
-			$count = $count+$row['count'];
+			$count = $count+(int) $row['count']; // count(*) の値は整数の文字列
 			$wfModulesCount[$row['tabid']] = $row['count'];
 		}
 

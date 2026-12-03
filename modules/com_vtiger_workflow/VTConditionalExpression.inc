@@ -37,11 +37,15 @@
 		 */
 		private function evalGate($tree){
 			if(in_array($tree[0], array("and", "or"))){
+				/** @var array<int, mixed> $left and・or の子は部分木（parse() が組んだ配列） */
+				$left = $tree[1];
+				/** @var array<int, mixed> $right */
+				$right = $tree[2];
 				switch($tree[0]){
 					case "and":
-						return $this->evalGate($tree[1]) and $this->evalGate($tree[2]);
+						return $this->evalGate($left) and $this->evalGate($right);
 					case "or":
-						return $this->evalGate($tree[1]) or $this->evalGate($tree[2]);
+						return $this->evalGate($left) or $this->evalGate($right);
 				}
 				return null;
 			}else{
@@ -56,7 +60,15 @@
 		private function evalCondition($tree){
 			switch($tree[0]){
 				case "=":
-					return (int)$this->getVal($tree[1]) == (int)$this->getVal($tree[2]);
+					/** @var array{string, string} $leftNode = の両辺は葉のトークン [種類, 値] */
+					$leftNode = $tree[1];
+					/** @var array{string, string} $rightNode */
+					$rightNode = $tree[2];
+					/** @var string|int|float|null $leftValue 項目の値か数値の文字列 */
+					$leftValue = $this->getVal($leftNode);
+					/** @var string|int|float|null $rightValue */
+					$rightValue = $this->getVal($rightNode);
+					return (int)$leftValue == (int)$rightValue;
 			}
 			return null;
 		}

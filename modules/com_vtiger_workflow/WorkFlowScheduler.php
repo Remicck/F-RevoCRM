@@ -79,7 +79,9 @@ class WorkFlowScheduler {
 		$noOfRecords = $adb->num_rows($result);
 		$recordsList = array();
 		for ($i = 0; $i < $noOfRecords; ++$i) {
-			$recordsList[] = $adb->query_result($result, $i, 0);
+			/** @var string $recordId crmid（NOT NULL） */
+			$recordId = $adb->query_result($result, $i, 0);
+			$recordsList[] = $recordId;
 		}
 		$result = null;
 		return $recordsList;
@@ -232,6 +234,9 @@ class WorkFlowScheduler {
 			} else {
 				$queryGenerator->startGroup('');
 			}
+			// 参照項目の条件に一致しなかったときは代入されず、前の条件の値（最初の条件では未定義＝ null）のまま使っていた
+			$referenceField = null;
+			$referenceModule = null;
             foreach ($conditions as $index => $condition) {
 				$operation = $condition['operation'];
 
@@ -244,7 +249,7 @@ class WorkFlowScheduler {
                 
                 $fieldname = $condition['fieldname'];
 				preg_match('/(\w+) : \((\w+)\) (\w+)/', $condition['fieldname'], $matches);
-				if (php7_count($matches) != 0) {
+				if (count($matches) != 0) {
 					list($full, $referenceField, $referenceModule, $fieldname) = $matches;
 				}
 				if($referenceField) {
@@ -260,7 +265,7 @@ class WorkFlowScheduler {
 				}
 				$columnCondition = $condition['joincondition'];
 				$groupId = $condition['groupid'];
-				$groupJoin = $condition['groupjoin'];
+				$groupJoin = $condition['groupjoin'] ?? null;
 				$operator = $conditionMapping[$operation];
 				$fieldname = $condition['fieldname'];
 				$valueType = $condition['valuetype'];
@@ -286,7 +291,7 @@ class WorkFlowScheduler {
 				}
 				$value = html_entity_decode($value);
 				preg_match('/(\w+) : \((\w+)\) (\w+)/', $condition['fieldname'], $matches);
-				if (php7_count($matches) != 0) {
+				if (count($matches) != 0) {
 					list($full, $referenceField, $referenceModule, $fieldname) = $matches;
 				}
                 if($fieldname == 'assigned_user_id') {

@@ -29,17 +29,21 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 	const TASK_STATUS_ACTIVE = 1;
 
 	/**
-	 * @return mixed
+	 * @return int|string|null タスク ID（新規のときは null）
 	 */
 	public function getId() {
-		return $this->get('task_id');
+		/** @var int|string|null $taskId */
+		$taskId = $this->get('task_id');
+		return $taskId;
 	}
 
 	/**
-	 * @return mixed
+	 * @return string|null
 	 */
 	public function getName() {
-		return $this->get('summary');
+		/** @var string|null $summary */
+		$summary = $this->get('summary');
+		return $summary;
 	}
 
 	/**
@@ -159,6 +163,10 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 	 * @return Settings_Workflows_TaskRecord_Model 引数（func_get_args）にタスク ID と、任意でワークフローを渡す
 	 */
 	public static function getInstance() {
+                /**
+                 * @var int|string $taskId
+                 * @var Settings_Workflows_Record_Model|null $workflowModel
+                 */
                 list($taskId, $workflowModel) = func_get_args();
 		$db = PearDatabase::getInstance();
 		$tm = new VTTaskManager($db);

@@ -76,12 +76,15 @@ class VTCreateTodoTask extends VTTask{
 			return;
 		}
 		global $adb, $current_user;
+		/** @var string|null $userId 担当の Webservice ID */
 		$userId = $entityData->get('assigned_user_id');
 		if($userId===null){
 			$userId = vtws_getWebserviceEntityId('Users', 1);
 		}
 
+		/** @var string|null $baseDate 基準にする日時の項目の値 */
 		$baseDate = $entityData->get($this->datefield);
+		$baseTime = null; // 基準の項目が日付だけのときは未定義（null）のまま使っていた
 		$dateTime = explode(' ', $baseDate);
 		if($dateTime[1]){
 			$userFormatDate = DateTimeField::convertToUserTimeZone($baseDate);
@@ -115,6 +118,7 @@ class VTCreateTodoTask extends VTTask{
 				}
 				else{
 					if($this->assigned_user_id == 'copyParentOwner'){
+						/** @var string|null $userId */
 						$userId = $entityData->get('assigned_user_id');
 					}
 					if($this->assigned_user_id == 'loginUser' && isset($_SESSION['authenticated_user_id']) && $_SESSION['authenticated_user_id'] > 0){ 
@@ -167,6 +171,7 @@ class VTCreateTodoTask extends VTTask{
 		if($parentModuleName=='Contacts'){
 			$fields['contact_id'] = $id;
 		}else{
+			/** @var array{fields: list<array{name: string, type: array{name: string, refersTo?: list<string>}}>} $data vtws_describe() の結果（必要な部分だけ） */
 			$data = vtws_describe($moduleName, $adminUser);
 			$fieldInfo = $data['fields'];
 			foreach($fieldInfo as $field){
@@ -248,7 +253,7 @@ class VTCreateTodoTask extends VTTask{
 		}else{
 			$hours = ((int)$arr[1]) % 12 + 12;
 		}
-		return str_pad($hours, 2, '0', STR_PAD_LEFT).':'.str_pad($arr[2], 2, '0', STR_PAD_LEFT);
+		return str_pad((string) $hours, 2, '0', STR_PAD_LEFT).':'.str_pad($arr[2], 2, '0', STR_PAD_LEFT);
 	}
 
 	/**

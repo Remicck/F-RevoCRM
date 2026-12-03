@@ -15,20 +15,20 @@ require_once 'include/Zend/Json.php';
 class VTScheduledReport extends Reports {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
-	/** @var mixed */
+	/** @var string|null vtiger_scheduled_reports.next_trigger_time */
 	public $scheduledTime;
 
 	var $db;
 	/** @var Users */
 	var $user;
 
-	/** @var mixed */
+	/** @var bool */
 	var $isScheduled = false;
-	/** @var mixed */
+	/** @var array<string, string>|null vtiger_scheduled_reports.schedule を JSON から戻したもの（scheduletype・month・date・day・time） */
 	var $scheduledInterval = null;
-	/** @var mixed */
+	/** @var string|null vtiger_scheduled_reports.format（pdf・excel・both） */
 	var $scheduledFormat = null;
-	/** @var mixed */
+	/** @var array{users?: list<int|string>, roles?: list<string>, rs?: list<string>, groups?: list<int|string>}|null vtiger_scheduled_reports.recipients を JSON から戻したもの */
 	var $scheduledRecipients = null;
 
 	/** @var int */
@@ -69,6 +69,7 @@ class VTScheduledReport extends Reports {
 				$result = $adb->pquery('SELECT * FROM vtiger_scheduled_reports WHERE reportid=?', array($this->id));
 
 				if($adb->num_rows($result) > 0) {
+					/** @var array{reportid: string, recipients: string|null, schedule: string|null, format: string|null, next_trigger_time: string|null} $reportScheduleInfo 行があるので false にはならない */
 					$reportScheduleInfo = $adb->raw_query_result_rowdata($result, 0);
 
 					$scheduledInterval = (!empty($reportScheduleInfo['schedule']))?Zend_Json::decode($reportScheduleInfo['schedule']):array();
@@ -81,6 +82,7 @@ class VTScheduledReport extends Reports {
 				}
 			}
 			if($cachedInfo) {
+				/** @var array{isScheduled: bool, scheduledFormat: string|null, scheduledInterval: array<string, string>, scheduledRecipients: array{users?: list<int|string>, roles?: list<string>, rs?: list<string>, groups?: list<int|string>}, scheduledTime: string|null} $cachedInfo 上の updateReport_ScheduledInfo() で入れた値 */
 				$this->isScheduled			= $cachedInfo['isScheduled'];
 				$this->scheduledFormat		= $cachedInfo['scheduledFormat'];
 				$this->scheduledInterval	= $cachedInfo['scheduledInterval'];
@@ -205,6 +207,7 @@ class VTScheduledReport extends Reports {
 	 * @return string|null
 	 */
 	public function getNextTriggerTime() {
+		/** @var array<string, string> $scheduleInfo 呼び出し元はスケジュールを読み込んでから呼ぶ */
 		$scheduleInfo = $this->scheduledInterval;
 
 		$scheduleType		= $scheduleInfo['scheduletype'];
@@ -274,6 +277,8 @@ class VTScheduledReport extends Reports {
 				return date("Y-m-d H:i:s",(int) strtotime($scheduledDayOfMonth.' '.$monthInFullText.' '.$yearFullNumberic.' '.$scheduledTime));
 			}
 		}
+		// どの繰り返し種別にも当てはまらないときは何も返していなかった
+		return null;
 	}
 
 	/**
@@ -292,7 +297,7 @@ class VTScheduledReport extends Reports {
 	/**
 	 * @param string $type
 	 * @param int|string $value
-	 * @param string $name
+	 * @param string|null $name 空のときは $value から名前を引く
 	 * @return string
 	 */
 	public static function generateRecipientOption($type, $value, $name='') {
@@ -403,9 +408,12 @@ class VTScheduledReport extends Reports {
 		$scheduledReports = array();
 		$noOfScheduledReports = $adb->num_rows($result);
 		for($i=0; $i<$noOfScheduledReports; ++$i) {
+			/** @var array{reportid: string, recipients: string|null, schedule: string|null, format: string|null, next_trigger_time: string|null} $reportScheduleInfo 行の範囲内なので false にはならない */
 			$reportScheduleInfo = $adb->raw_query_result_rowdata($result, $i);
 
+			/** @var array<string, string> $scheduledInterval */
 			$scheduledInterval = (!empty($reportScheduleInfo['schedule']))?Zend_Json::decode($reportScheduleInfo['schedule']):array();
+			/** @var array{users?: list<int|string>, roles?: list<string>, rs?: list<string>, groups?: list<int|string>} $scheduledRecipients */
 			$scheduledRecipients = (!empty($reportScheduleInfo['recipients']))?Zend_Json::decode($reportScheduleInfo['recipients']):array();
 
 			$vtScheduledReport = new VTScheduledReport($adb, $user, $reportScheduleInfo['reportid']);

@@ -111,6 +111,7 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 			$viewer->assign('MODE', '');
 		}
 
+		/** @var Reports_Module_Model $reportModuleModel */
 		$reportModuleModel = $reportModel->getModule();
 		$reportFolderModels = $reportModuleModel->getFolders();
 
@@ -299,6 +300,7 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 		$viewer->assign('REPORT_MODEL', $reportModel);
 		$viewer->assign('PRIMARY_MODULE',$primaryModule);
 
+		/** @var Reports_RecordStructure_Model $recordStructureInstance Reports のレコードからは Reports_RecordStructure_Model が作られる */
 		$recordStructureInstance = Vtiger_RecordStructure_Model::getInstanceFromRecordModel($reportModel);
 		$primaryModuleRecordStructure = $recordStructureInstance->getPrimaryModuleRecordStructure();
 		/** With out checking whether secondary is removed from related module field we should not send  
@@ -355,8 +357,10 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 		$viewer->assign('ADVANCED_FILTER_OPTIONS_BY_TYPE', $advanceFilterOpsByFieldType);
 		$viewer->assign('MODULE', $moduleName);
 
+		/** @var string|null $calculationFields 設定している箇所は無く、常に null */
 		$calculationFields = $reportModel->get('calculation_fields');
 		if($calculationFields) {
+			/** @var list<string> $calculationFields */
 			$calculationFields = Zend_Json::decode($calculationFields);
 			$viewer->assign('LINEITEM_FIELD_IN_CALCULATION', $reportModel->showLineItemFieldsInFilter($calculationFields));
 		}

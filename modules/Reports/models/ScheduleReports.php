@@ -42,6 +42,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		if (!empty($recordId)) {
 			$scheduledReportResult = $db->pquery('SELECT * FROM vtiger_schedulereports WHERE reportid = ?', array($recordId));
 			if ($db->num_rows($scheduledReportResult) > 0) {
+				/** @var array<int|string, string|null> $reportScheduleInfo 行があるので false にはならない */
 				$reportScheduleInfo = $db->query_result_rowdata($scheduledReportResult, 0);
 				$reportScheduleInfo['schdate'] = decode_html($reportScheduleInfo['schdate']);
 				$reportScheduleInfo['schdayoftheweek'] = decode_html($reportScheduleInfo['schdayoftheweek']);
@@ -64,6 +65,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 
 		$reportid = $this->get('reportid');
 		$scheduleid = $this->get('scheduleid');
+		/** @var string $schtime 保存時に date('H:i') で作った値 */
 		$schtime = $this->get('schtime');
 		if(!preg_match('/^[0-2]\d(:[0-5]\d){1,2}$/', $schtime) or substr($schtime,0,2)>23) {  // invalid time format
 			$schtime='00:00';
@@ -73,6 +75,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		$schdate = null; $schdayoftheweek = null; $schdayofthemonth = null; $schannualdates = null;
 		$nextTriggerTime = null;
 		if ($scheduleid == self::$SCHEDULED_ON_SPECIFIC_DATE) {
+			/** @var string $date リクエストの schdate（ユーザーの日付形式） */
 			$date = $this->get('schdate');
 			$dateDBFormat = DateTimeField::convertToDBFormat($date);
 			$nextTriggerTime = $dateDBFormat.' '.$schtime;
@@ -131,13 +134,15 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 	}
 
 	/**
-	 * @return array<int|string, mixed>
+	 * @return array<int|string, string|null> 名前 => メールアドレス（直接入力したアドレスは数値のキー）
 	 */
 	public function getRecipientEmails() {
+		/** @var string $recipientsInfo vtiger_schedulereports.recipients（getInstanceById() で decode_html() 済みの JSON） */
 		$recipientsInfo = $this->get('recipients');
 
 		if (!empty($recipientsInfo)) {
 			$recipients = array();
+			/** @var list<string> $recipientsInfo 例: USER::1、GROUP::3、ROLE::H2 */
 			$recipientsInfo = Zend_Json::decode($recipientsInfo);
 			foreach ($recipientsInfo as $key => $recipient) {
 				if (strpos($recipient,'USER') !== false) {
@@ -193,10 +198,13 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 			}
 		}
 		//Added for specific email address.
-		$specificemails = explode(',', Zend_Json::decode($this->get('specificemails')));
-		if (!empty($specificemails)) {
-			$recipientsEmails = array_merge($recipientsEmails, $specificemails);
-		}
+		/** @var string $specificEmailsJson vtiger_schedulereports.specificemails（getInstanceById() で decode_html() 済みの JSON） */
+		$specificEmailsJson = $this->get('specificemails');
+		/** @var string|null $specificEmailsValue カンマ区切りのアドレス */
+		$specificEmailsValue = Zend_Json::decode($specificEmailsJson);
+		$specificemails = explode(',', (string) $specificEmailsValue);
+		// explode() は必ず 1 要素以上を返すため、空かどうかの判定は外した
+		$recipientsEmails = array_merge($recipientsEmails, $specificemails);
 
 		return $recipientsEmails;
 	}
@@ -216,15 +224,23 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 			$vtigerMailer->AddAddress($email, decode_html($name));
 		}
 		vimport('~modules/Report/models/Record.php');
-		$reportRecordModel = Reports_Record_Model::getInstanceById($this->get('reportid'));
+		/** @var int|string $reportId vtiger_schedulereports.reportid */
+		$reportId = $this->get('reportid');
+		$reportRecordModel = Reports_Record_Model::getInstanceById($reportId);
 		$currentTime = date('Y-m-d H:i:s');
 		Vtiger_Utils::ModuleLog('ScheduleReprots Send Mail Start ::', $currentTime);
 		$reportname = decode_html($reportRecordModel->getName());
 		$subject = $reportname;
 		Vtiger_Utils::ModuleLog('ScheduleReprot Name ::', $reportname);
 		if(empty($vtigerMailer->From)) {
-			$fromName = trim($currentUserModel->get('last_name').' '.$currentUserModel->get('first_name'));
-			$vtigerMailer->ConfigSenderInfo($currentUserModel->get('email1'), $fromName);
+			/** @var string|null $lastName */
+			$lastName = $currentUserModel->get('last_name');
+			/** @var string|null $firstName */
+			$firstName = $currentUserModel->get('first_name');
+			/** @var string $email */
+			$email = $currentUserModel->get('email1');
+			$fromName = trim($lastName.' '.$firstName);
+			$vtigerMailer->ConfigSenderInfo($email, $fromName);
 		}
 		$vtigerMailer->Subject = $subject;
 		$vtigerMailer->Body = $this->getEmailContent($reportRecordModel);
@@ -238,7 +254,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 
 		$baseFileName = $reportname . '_' . $currentTime;
 
-		$oReportRun = ReportRun::getInstance($this->get('reportid'));
+		$oReportRun = ReportRun::getInstance($reportId);
 		$reportFormat = $this->get('fileformat');
 		$attachments = array();
 		$reportType = $reportRecordModel->get('reporttype');
@@ -277,6 +293,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 	 */
 	function getNextTriggerTime() {
 		require_once 'modules/com_vtiger_workflow/VTWorkflowManager.inc';
+		/** @var string $default_timezone */
 		$default_timezone = vglobal('default_timezone');
 		$admin = Users::getActiveAdminUser();
 		$adminTimeZone = $admin->time_zone;
@@ -285,20 +302,29 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		$scheduleType = $this->get('scheduleid');
 		$nextTime = null;
 
+		/** @var string|null $schtime */
+		$schtime = $this->get('schtime');
+		/** @var string|null $schdayoftheweek JSON（例: ["1","3"]） */
+		$schdayoftheweek = $this->get('schdayoftheweek');
+		/** @var string|null $schdayofthemonth JSON */
+		$schdayofthemonth = $this->get('schdayofthemonth');
+		/** @var string|null $schannualdates JSON */
+		$schannualdates = $this->get('schannualdates');
+
 		$workflow = new Workflow();
 		if ($scheduleType == self::$SCHEDULED_DAILY) {
-			$nextTime = $workflow->getNextTriggerTimeForDaily($this->get('schtime'));
+			$nextTime = $workflow->getNextTriggerTimeForDaily($schtime);
 		}
 		if ($scheduleType == self::$SCHEDULED_WEEKLY) {
-			$nextTime = $workflow->getNextTriggerTimeForWeekly($this->get('schdayoftheweek'), $this->get('schtime'));
+			$nextTime = $workflow->getNextTriggerTimeForWeekly($schdayoftheweek, $schtime);
 		}
 
 		if ($scheduleType == self::$SCHEDULED_MONTHLY_BY_DATE) {
-			$nextTime = $workflow->getNextTriggerTimeForMonthlyByDate($this->get('schdayofthemonth'), $this->get('schtime'));
+			$nextTime = $workflow->getNextTriggerTimeForMonthlyByDate($schdayofthemonth, $schtime);
 		}
 
 		if ($scheduleType == self::$SCHEDULED_ANNUALLY) {
-			$nextTime = $workflow->getNextTriggerTimeForAnnualDates($this->get('schannualdates'), $this->get('schtime'));
+			$nextTime = $workflow->getNextTriggerTimeForAnnualDates($schannualdates, $schtime);
 		}
 		@date_default_timezone_set($default_timezone);
 		if($scheduleType != self::$SCHEDULED_ON_SPECIFIC_DATE) {
@@ -334,6 +360,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		$scheduledReports = array();
 		$noOfScheduledReports = $adb->num_rows($result);
 		for ($i = 0; $i < $noOfScheduledReports; ++$i) {
+			/** @var string $recordId 内部結合した vtiger_reportmodules の主キーと一致するので NULL にならない */
 			$recordId = $adb->query_result($result, $i, 'reportid');
 			$scheduledReports[$recordId] = self::getInstanceById($recordId);
 		}
@@ -378,7 +405,9 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 	 * @return string
 	 */
 	function getEmailContent($reportRecordModel){
+		/** @var string $site_URL */
 		$site_URL = vglobal('site_URL');
+		/** @var string $currentModule */
 		$currentModule = vglobal('currentModule');
 		$companydetails = getCompanyDetails();
 		$logo = $site_URL.'/logo/'.$companydetails['logoname'];

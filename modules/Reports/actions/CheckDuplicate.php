@@ -33,6 +33,7 @@ class Reports_CheckDuplicate_Action extends Vtiger_Action_Controller {
 			$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 		}
 
+		/** @var Reports_Record_Model $recordModel Reports モジュールの記録モデルは Reports_Record_Model */
 		$recordModel->set('reportname', $reportName);
 		$recordModel->set('reportid', $record);
 		$recordModel->set('isDuplicate', $request->get('isDuplicate'));

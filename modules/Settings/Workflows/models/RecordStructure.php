@@ -140,7 +140,7 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 
 	/**
 	 * Function returns all the email fields for the workflow record structure
-	 * @return mixed
+	 * @return array<string, Vtiger_Field_Model> 項目キー（getStructure() のキー）=> 項目
 	 */
 	public function getAllEmailFields() {
 		return $this->getFieldsByType('email');
@@ -148,7 +148,7 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 
 	/**
 	 * Function returns all the date time fields for the workflow record structure
-	 * @return mixed
+	 * @return array<string, Vtiger_Field_Model> 項目キー（getStructure() のキー）=> 項目
 	 */
 	public function getAllDateTimeFields() {
 		$fieldTypes = array('date','datetime');
@@ -158,7 +158,7 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 	/**
 	 * Function returns fields based on type
 	 * @param string|list<string> $fieldTypes
-	 * @return mixed
+	 * @return array<string, Vtiger_Field_Model> 項目キー（getStructure() のキー）=> 項目
 	 */
 	public function getFieldsByType($fieldTypes) {
 		$fieldTypesArray = array();

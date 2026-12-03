@@ -19,6 +19,7 @@ class Settings_Workflows_ListView_Model extends Settings_Vtiger_ListView_Model {
 	 * @return array<int|string, Settings_Workflows_Record_Model> - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel) {
+		/** @var int $listview_max_textlength config.inc.php の一覧の最大文字数 */
 		$listview_max_textlength = vglobal('listview_max_textlength');
 		$db = PearDatabase::getInstance();
 
@@ -31,6 +32,7 @@ class Settings_Workflows_ListView_Model extends Settings_Vtiger_ListView_Model {
 			$qualifiedModuleName = $parentModuleName.':'.$qualifiedModuleName;
 		}
 		$recordModelClass = Vtiger_Loader::getComponentClassName('Model', 'Record', $qualifiedModuleName);
+		/** @var string|null $search_value 一覧の検索語（リクエストの値） */
 		$search_value = $this->get('search_value');
 
 		$listFields = $module->listFields;
@@ -60,6 +62,7 @@ class Settings_Workflows_ListView_Model extends Settings_Vtiger_ListView_Model {
 		$startIndex = $pagingModel->getStartIndex();
 		$pageLimit = $pagingModel->getPageLimit();
 
+		/** @var string $orderBy */
 		$orderBy = $this->getForSql('orderby');
 		if (!empty($orderBy) && $orderBy === 'smownerid') { 
 			$fieldModel = Vtiger_Field_Model::getInstance('assigned_user_id', $moduleModel); 
@@ -68,7 +71,9 @@ class Settings_Workflows_ListView_Model extends Settings_Vtiger_ListView_Model {
 			} 
 		}
 		if(!empty($orderBy)) {
-			$listQuery .= ' ORDER BY '. $orderBy . ' ' .$this->getForSql('sortorder');
+			/** @var string $sortOrder */
+			$sortOrder = $this->getForSql('sortorder');
+			$listQuery .= ' ORDER BY '. $orderBy . ' ' .$sortOrder;
 		}
 		$nextListQuery = $listQuery.' LIMIT '.($startIndex+$pageLimit).',1';
 		$listQuery .= " LIMIT $startIndex,".($pageLimit+1);
@@ -78,10 +83,18 @@ class Settings_Workflows_ListView_Model extends Settings_Vtiger_ListView_Model {
 
 		$listViewRecordModels = array();
 		for($i=0; $i<$noOfRecords; ++$i) {
+			/** @var array<int|string, mixed> $row 行の数だけ回しているので false にはならない（値は DB の文字列。後で配列も入れる） */
 			$row = $db->query_result_rowdata($listResult, $i);
+			/** @var string $module_name */
+			$module_name = $row['module_name'];
+			/** @var string|null $summary */
+			$summary = $row['summary'];
+			/** @var string|null $test */
+			$test = $row['test'];
+			/** @var int|string|null $executionCondition */
+			$executionCondition = $row['execution_condition'];
 			/** @var Settings_Workflows_Record_Model $record */
 			$record = new $recordModelClass();
-			$module_name = $row['module_name'];
 			$row['raw_module_name'] = $module_name;
 
 			//To handle translation of calendar to To Do
@@ -92,15 +105,16 @@ class Settings_Workflows_ListView_Model extends Settings_Vtiger_ListView_Model {
 			}
 
 			$row['module_name'] = $module_name;
-			$row['v7_execution_condition'] = $record->getV7executionConditionAsLabel($row['execution_condition'], $module_name);
-			$row['execution_condition'] = vtranslate($record->executionConditionAsLabel($row['execution_condition']), 'Settings:Workflows');
-			if(mb_strlen(decode_html($row['summary']), 'UTF-8') > $listview_max_textlength) {
-				$row['summary'] = mb_substr(decode_html($row['summary']), 0, $listview_max_textlength, 'UTF-8')."...";
+			$row['v7_execution_condition'] = $record->getV7executionConditionAsLabel($executionCondition, $module_name);
+			$row['execution_condition'] = vtranslate($record->executionConditionAsLabel($executionCondition), 'Settings:Workflows');
+			if(mb_strlen(decode_html($summary), 'UTF-8') > $listview_max_textlength) {
+				$row['summary'] = mb_substr(decode_html($summary), 0, $listview_max_textlength, 'UTF-8')."...";
 			}
 
-			$test = decode_html($row['test']);
+			$test = decode_html($test);
 			$row['raw_test'] = $test;
 			if(!empty($test) && $test != ''){
+			   /** @var list<array{fieldname: string, operation: string, value: string}>|null $wfCond */
 			   $wfCond = json_decode($test,true);
 			   $conditionList = array();
 			   if(is_array($wfCond)) {
@@ -136,7 +150,7 @@ class Settings_Workflows_ListView_Model extends Settings_Vtiger_ListView_Model {
 	 */
 
 	/**
-	 * @return int|string number of records
+	 * @return string|null number of records（query_result の値）
 	 */
 	public function getListViewCount() {
 		$db = PearDatabase::getInstance();
@@ -153,6 +167,7 @@ class Settings_Workflows_ListView_Model extends Settings_Vtiger_ListView_Model {
 			$listQuery .= " WHERE module_name = ?";
             array_push($params, $sourceModule);
 		}
+		/** @var string|null $search_value 一覧の検索語（リクエストの値） */
 		$search_value = $this->get('search_value');
 		if(!empty($search_value)) {
 			$listQuery .= ' AND workflowname like ?';

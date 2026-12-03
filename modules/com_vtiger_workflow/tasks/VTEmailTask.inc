@@ -21,6 +21,7 @@ class VTEmailTask extends VTTask{
 	public $active;
 	/** @var string|null 本文（差し込みタグを含む HTML） */
 	public $content;
+	/** @var array<string, mixed>|string|false|null キューに積むときの内容（JSON 文字列。組み立て中は配列） */
 	public $contents;
 	/** @var string|null */
 	public $emailbcc;
@@ -65,9 +66,10 @@ class VTEmailTask extends VTTask{
 		global $current_user;
 		$util = new VTWorkflowUtils();
 		$admin = $util->adminUser();
-		$entityCache = false;
 		$module = $entity->getModuleName();
+		/** @var array{fromEmail: string, fromName: string|null, replyTo: string|null, toEmail: string|null, ccEmail: string|null, bccEmail: string|null, subject: string|null, content: string|null}|null $taskContents getContents() が false（宛先・送信元が無い）のときは null */
 		$taskContents = Zend_Json::decode($this->getContents($entity));
+		/** @var array{module: string, id: int|string}|null $relatedInfo コメントから実行されたときのコメントのモジュールと ID（ModCommentsHandler） */
 		$relatedInfo = Zend_Json::decode($this->getRelatedInfo());
 		$from_email	= $taskContents['fromEmail'];
 		$from_name	= $taskContents['fromName'];
@@ -80,9 +82,7 @@ class VTEmailTask extends VTTask{
 		$isPdfTemplateEnabled = $this->pdf;
 		$pdfTemplateId = $this->pdfTemplateId;
 
-		if (!$entityCache) {
-			$entityCache = new VTEntityCache($admin);
-		}
+		$entityCache = new VTEntityCache($admin);
 
 		$et = new VTEmailRecipientsTemplate($this->recepient);
 		$to_email = $et->render($entityCache, $entity->getId());
@@ -137,15 +137,9 @@ class VTEmailTask extends VTTask{
 			//set properties
 			$toEmail = trim($to_email,',');
 			if(!empty($toEmail)) {
-				if(is_array($toEmail)) {
-					foreach ($toEmail as $email) {
-						$mailerInstance->AddAddress($email);
-					}
-				}else{
-					$toEmails = explode(',', $toEmail);
-					foreach ($toEmails as $email) {
-						$mailerInstance->AddAddress($email);
-					}
+				$toEmails = explode(',', $toEmail);
+				foreach ($toEmails as $email) {
+					$mailerInstance->AddAddress($email);
 				}
 			}
 			//Retrieve MessageID from Mailroom table only if module is not users 
@@ -184,6 +178,7 @@ class VTEmailTask extends VTTask{
 			$plainBody = $emailRecord->convertUrlsToTrackUrls($plainBody,$entityId,'plain');
 			$mailerInstance->AltBody = $plainBody;
 			
+			$path = ''; // コメントの添付ファイルが無いときは未定義（空）のままだった
 			//Block to get file details if comment is having attachment
 			if(!empty($relatedInfo) && $relatedInfo['module'] == 'ModComments'){
 				$modcommentsRecordId = $relatedInfo['id'];
@@ -248,6 +243,7 @@ class VTEmailTask extends VTTask{
 			}
 
 			$fromUserId = Users::getActiveAdminId();
+			/** @var string|null $entityOwnerId 担当の Webservice ID */
 			$entityOwnerId = $entity->get('assigned_user_id');
 			if ($entityOwnerId) {
 				list ($moduleId, $fromUserId) = explode('x', $entityOwnerId);
@@ -315,7 +311,7 @@ class VTEmailTask extends VTTask{
 			if ($this->replyTo && !($ownerEntity->getModuleName() === 'Groups' && strpos($this->replyTo, 'assigned_user_id : (Users) ') !== false)) {
 				$et = new VTEmailRecipientsTemplate($this->replyTo);
 				$replyToEmailDetails = $et->render($entityCache, $entityId);
-				$replyToEmailDetails = trim($replyToEmailDetails,',');
+				$replyToEmailDetails = trim((string) $replyToEmailDetails,',');
 				//ReplyTo might be empty when record's email value is not set
 				if(filter_var($replyToEmailDetails,FILTER_VALIDATE_EMAIL)) {
 					$replyToEmail = $replyToEmailDetails;
@@ -329,6 +325,7 @@ class VTEmailTask extends VTTask{
 
 			if ($entity->getModuleName() === 'Events') {
 				$contactId = $entity->get('contact_id');
+				$contactIds = ''; // 関係する顧客担当者が無いときは未定義（空）のままだった
 				if ($contactId) {
 					$contactIds = '';
 					list($wsId, $recordId) = explode('x', $entityId);
@@ -353,7 +350,7 @@ class VTEmailTask extends VTTask{
 			$ebcct = new VTEmailRecipientsTemplate($this->emailbcc);
 			$bccEmail = $ebcct->render($entityCache, $entityId);
 
-			if(strlen(trim($toEmail, " \t\n,")) == 0 && strlen(trim($ccEmail, " \t\n,")) == 0 && strlen(trim($bccEmail, " \t\n,")) == 0) {
+			if(strlen(trim((string) $toEmail, " \t\n,")) == 0 && strlen(trim((string) $ccEmail, " \t\n,")) == 0 && strlen(trim((string) $bccEmail, " \t\n,")) == 0) {
 				$utils->revertUser();
 				return false;
 			}

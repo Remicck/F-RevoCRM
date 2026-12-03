@@ -46,7 +46,7 @@ class VTSimpleTemplate{
 		}
 		// If parent is empty then we can't do any thing here
 		if(!empty($this->parent)){
-			if(php7_count($matches)==0){
+			if(count($matches)==0){
 				$fieldname = $match[1];
 
 				//To handle comments for this module
@@ -58,7 +58,9 @@ class VTSimpleTemplate{
 
 				if(isset($data[$fieldname]) || $fieldname === '_DATE_FORMAT_') {
 					if($this->useValue($data, $fieldname)){
-						$result = $this->transformToUserFormat($this->parent->getModuleName(), $fieldname, $data[$fieldname]);
+						/** @var string|int|float|null $fieldValue 項目の値（vtws_retrieve() の値は DB の文字列。ワークフローの項目更新で数値が入ることもある） */
+						$fieldValue = $data[$fieldname];
+						$result = $this->transformToUserFormat($this->parent->getModuleName(), $fieldname, $fieldValue);
 					} else {
 						$result ='';
 					}
@@ -72,6 +74,7 @@ class VTSimpleTemplate{
 				} else if ('__VtigerCompany__' == $referenceModule) { 
 					$result = $this->getCompanySetting($fieldname); 
 				}else{
+					/** @var string|null $referenceId 参照項目の値（Webservice ID。contact_id はカンマ区切りの複数） */
 					$referenceId = $this->parent->get($referenceField);
 					if($referenceId==null){
 						$result="";
@@ -88,7 +91,9 @@ class VTSimpleTemplate{
 								$entity = $this->cache->forId($referenceId);
 								$data = $entity->getData();
 								if($this->useValue($data, $fieldname)) {
-									$parts[] = $this->transformToUserFormat($referenceModule, $fieldname, $data[$fieldname]);
+									/** @var string|int|float|null $fieldValue */
+									$fieldValue = $data[$fieldname];
+									$parts[] = $this->transformToUserFormat($referenceModule, $fieldname, $fieldValue);
 								}
 							}
 							return implode(',', $parts);
@@ -111,7 +116,9 @@ class VTSimpleTemplate{
 								$entity = $this->cache->forId($refId);
 								$data = $entity->getData();
 								if($this->useValue($data, $fieldname)){
-									$parts[] = $this->transformToUserFormat($referenceModule, $fieldname, $data[$fieldname]);
+									/** @var string|int|float|null $fieldValue */
+									$fieldValue = $data[$fieldname];
+									$parts[] = $this->transformToUserFormat($referenceModule, $fieldname, $fieldValue);
 								}
 							}
 							$result = implode(",", $parts);
@@ -123,6 +130,7 @@ class VTSimpleTemplate{
 								$meta = $handler->getMeta();
 								$referenceFieldList = $meta->getReferenceFieldDetails();
 								if(array_key_exists($fieldname,$referenceFieldList)) {
+									/** @var string $webserviceId 参照項目の値（Webservice ID） */
 									$webserviceId = $data[$fieldname];
 									$idComponents = vtws_getIdComponents($webserviceId);
 									if($fieldname == 'currency_id' && $referenceModule == 'Users') {
@@ -131,7 +139,9 @@ class VTSimpleTemplate{
 										$result = decode_html(Vtiger_Util_Helper::getRecordName($idComponents[1]));
 									}
 								}else{
-									$result = $this->transformToUserFormat($referenceModule, $fieldname, $data[$fieldname]);
+									/** @var string|int|float|null $fieldValue */
+									$fieldValue = $data[$fieldname];
+									$result = $this->transformToUserFormat($referenceModule, $fieldname, $fieldValue);
 								}
 							}else{
 								$result = '';
@@ -252,13 +262,14 @@ class VTSimpleTemplate{
 	 * Function to transform the field values into user format
 	 * @param string $moduleName
 	 * @param string $fieldName
-	 * @param string $fieldValue
-	 * @return string $fieldValue
+	 * @param string|int|float|null $fieldValue
+	 * @return string|null 項目の値を利用者の形式にした文字列。項目が無いときは null、_DATE_FORMAT_ のときは利用者の日付形式
 	 */
 	public function transformToUserFormat($moduleName, $fieldName, $fieldValue) {
 		global $adb, $log, $current_user;
 
 		//getting owner info
+		/** @var string|null $referenceId 担当の Webservice ID */
 		$referenceId = $this->parent->get('assigned_user_id');
 		if ($referenceId) {
 			$entity = $this->cache->forId($referenceId);
@@ -281,7 +292,9 @@ class VTSimpleTemplate{
 		$ownerObject->retrieveCurrentUserInfoFromFile($ownerId);
 
 		if ($ownerObject && $fieldName === '_DATE_FORMAT_') {
-			return $ownerObject->column_fields['date_format'];
+			/** @var string $dateFormat 利用者の日付形式（vtiger_users.date_format） */
+			$dateFormat = $ownerObject->column_fields['date_format'];
+			return $dateFormat;
 		}
 
 		//getting field instance info
@@ -291,21 +304,30 @@ class VTSimpleTemplate{
 
 		require_once $handlerPath;
 
+		/** @var WebserviceEntityOperation $entityHandler */
 		$entityHandler = new $handlerClass($entityObject, $current_user, $adb, $log);
 		$entityMeta = $entityHandler->getMeta();
 		$entityFields = $entityMeta->getModuleFields();
-		$fieldInstance = $entityFields[$fieldName];
+		$fieldInstance = $entityFields[$fieldName] ?? null;
 		if(!$fieldInstance){
-			return;
+			return null;
 		}
 		switch($fieldInstance->getFieldDataType()) {
 
 			case 'date'			:	if (($moduleName === 'Events' && in_array($fieldName, array('date_start', 'due_date'))) ||
 										($moduleName === 'Calendar' && $fieldName === 'date_start')) {
 										if ($fieldName === 'date_start') {
-											$dateTime = $this->parent->get('date_start') .' '. $this->parent->get('time_start');
+											/** @var string|null $datePart */
+											$datePart = $this->parent->get('date_start');
+											/** @var string|null $timePart */
+											$timePart = $this->parent->get('time_start');
+											$dateTime = $datePart .' '. $timePart;
 										} else {
-											$dateTime = $this->parent->get('due_date') .' '. $this->parent->get('time_end');
+											/** @var string|null $datePart */
+											$datePart = $this->parent->get('due_date');
+											/** @var string|null $timePart */
+											$timePart = $this->parent->get('time_end');
+											$dateTime = $datePart .' '. $timePart;
 										}
 
 										$fieldValue = Vtiger_Util_Helper::convertDateTimeIntoUsersDisplayFormat($dateTime, $ownerObject);
@@ -321,8 +343,11 @@ class VTSimpleTemplate{
 			case 'datetime'		:	$fieldValue = Vtiger_Util_Helper::convertDateTimeIntoUsersDisplayFormat($fieldValue, $ownerObject);
 									break;
 
-			case 'currency'		:	if ($fieldInstance->getUIType() === '72') {
-										$currencyId = vtws_getIdComponents($this->parent->get('currency_id'));
+			case 'currency'		:	$currencyId = null; // UI タイプが 71・72 以外のときは未定義（null）のままだった
+									if ($fieldInstance->getUIType() === '72') {
+										/** @var string $currencyWsId 通貨の Webservice ID */
+										$currencyWsId = $this->parent->get('currency_id');
+										$currencyId = vtws_getIdComponents($currencyWsId);
 										$currencyId = $currencyId[1];
 										$fieldValue = CurrencyField::convertToUserFormat($fieldValue, $ownerObject, true);
 									} else if($fieldInstance->getUIType() == '71') {
@@ -432,9 +457,11 @@ class VTSimpleTemplate{
 
 	/**
 	 * Function to get the record owner id of the current record
-	 * @return int $ownerId
+	 * @return int|string|null $ownerId 担当が無いときは null
 	 */
 	function getOwnerId() {
+		$ownerId = null; // 担当が無いときは未定義（null）のまま返していた
+		/** @var string|null $referenceId 担当の Webservice ID */
 		$referenceId = $this->parent->get('assigned_user_id');
 		if ($referenceId) {
 			$entity = $this->cache->forId($referenceId);

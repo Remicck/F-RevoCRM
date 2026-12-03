@@ -130,7 +130,7 @@ class Reports extends CRMEntity{
 
 	/** @var array<string, array<string, array<string, string>|null>>|null */
 	var $pri_module_columnslist;
-	/** @var array<string, array<string, array<string, string>|null>>|null */
+	/** @var array<string, array<string, array<string, string>|null>|null>|null モジュール名 => ブロック名 => [列の識別子 => 項目名]（getModuleFieldList() の結果） */
 	var $sec_module_columnslist;
 
 	/** @var array<int, array{columns: array<int, array<string, mixed>>, condition: string}>|null */
@@ -155,6 +155,7 @@ class Reports extends CRMEntity{
                 $subordinate_users = VTCacheUtils::lookupReport_SubordinateUsers($reportid);
 
                 $reportModel = Reports_Record_Model::getCleanInstance($reportid);
+                /** @var string|null $sharingType vtiger_report.sharingtype */
                 $sharingType = $reportModel->get('sharingtype');
 
                 if($cachedInfo === false) {
@@ -318,6 +319,7 @@ class Reports extends CRMEntity{
 				$prev_block_label = '';
 				if($adb->num_rows($reportblocks)) {
 					while($resultrow = $adb->fetch_array($reportblocks)) {
+						/** @var array{blockid: string, blocklabel: string|null, tabid: string} $resultrow vtiger_blocks の行（blockid・tabid は NULL にならない） */
 						$blockid = $resultrow['blockid'];
 						$blocklabel = $resultrow['blocklabel'];
 						$module = $this->module_id[$resultrow['tabid']];
@@ -466,7 +468,7 @@ class Reports extends CRMEntity{
 	 * Function returns the query object after joining necessary shared tables (users,groups,roles,rs) 
 	 * for a non admin user
 	 * @param stdClass $queryObj
-	 * @param int|string|false $rpt_fldr_id
+	 * @param int|string|false|null $rpt_fldr_id フォルダ ID か shared・Private・All。レポートの sharingtype（NULL 可）を渡す呼び出しもある
 	 * @return stdClass
 	 */
 	static function getReportSharingQuery($queryObj,$rpt_fldr_id = false){
@@ -490,6 +492,7 @@ class Reports extends CRMEntity{
                 array_push($parentRolelist, $par_rol_id);		
             }
             array_push($parentRolelist, $userRole);
+			/** @var string $userParentRoleSeq vtiger_role.parentrole（例: H1::H2） */
 			$userParentRoleSeq = $userPrivilegeModel->get('parent_role_seq');
 			$sql .= " OR ( vtiger_report.sharingtype='Public' OR $userId IN (
 								SELECT vtiger_user2role.userid FROM vtiger_user2role
@@ -562,7 +565,8 @@ class Reports extends CRMEntity{
 			$params[] = 'Private';
 			$params[] = $current_user->id;
 		}
-		$searchCondition = getReportSearchCondition($paramsList['searchParams'], $rpt_fldr_id);
+		// $paramsList が false（既定値）や searchParams の無い配列のときは null として読んでいた
+		$searchCondition = getReportSearchCondition($paramsList['searchParams'] ?? null, $rpt_fldr_id);
 		if($searchCondition) {
 			$sql .= $searchCondition;
 		}
@@ -731,6 +735,7 @@ class Reports extends CRMEntity{
 	function getPriModuleColumnsList($module)
 	{
 		//$this->updateModuleList($module);
+		/** @var array<int|string, array<string, string>> $allColumnsListByBlocks ブロックごとにまとめた結果（blockid => [列の識別子 => 項目名]） */
 		$allColumnsListByBlocks =& $this->getColumnsListbyBlock($module, array_keys($this->module_list[$module]), true);
 		$ret_module_list = array();
 		foreach($this->module_list[$module] as $key=>$value) {
@@ -822,6 +827,7 @@ class Reports extends CRMEntity{
 	 * @return array<string, array<string, string>|null>|null
 	 */
 	public function getModuleFieldList($module) {
+		/** @var array<int|string, array<string, string>> $allColumnsListByBlocks ブロックごとにまとめた結果（blockid => [列の識別子 => 項目名]） */
 		$allColumnsListByBlocks =& $this->getColumnsListbyBlock($module, array_keys($this->module_list[$module]), true);
 		$ret_module_list = array();
 		foreach($this->module_list[$module] as $key=>$value) {
@@ -949,7 +955,8 @@ class Reports extends CRMEntity{
 				$this->adv_rel_fields[$fieldtypeofdata][] = $adv_rel_field_tod_value;
 			}
 
-			if (is_string($block) || $group_res_by_block == false) {
+			// $block は先頭で配列にしているため、is_string($block) は常に false だった（判定から外した）
+			if ($group_res_by_block == false) {
 				$module_columnlist[$optionvalue] = $fieldlabel;
 			} else {
 				$module_columnlist[$blockid][$optionvalue] = $fieldlabel;
@@ -1554,7 +1561,7 @@ function getEscapedColumns($selectedfields)
 		$result = $adb->pquery($ssql, array($reportid));
 		$permitted_fields = Array();
 
-		$selected_mod = split(":",$this->secmodule);
+		$selected_mod = explode(":",$this->secmodule);
 		array_push($selected_mod,$this->primodule);
 
 		$inventoryModules = getInventoryModules();
@@ -1572,13 +1579,13 @@ function getEscapedColumns($selectedfields)
 				}
 			}
 			if($selmod_field_disabled==false){
-				list($tablename,$colname,$module_field,$fieldname,$single) = split(":",$fieldcolname);
+				list($tablename,$colname,$module_field,$fieldname,$single) = explode(":",$fieldcolname);
 				require('user_privileges/user_privileges_'.$current_user->id.'.php');
 				/**
 				 * @var bool $is_admin
 				 * @var array<int, int> $profileGlobalPermission
 				 */
-				list($module,$field) = split("_",$module_field);
+				list($module,$field) = explode("_",$module_field);
 				if(sizeof($permitted_fields) == 0 && $is_admin == false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1)
 				{
 					$permitted_fields = $this->getaccesfield($module);
@@ -1655,11 +1662,13 @@ function getEscapedColumns($selectedfields)
 				list($module, $fieldLabel) = explode('_', $moduleFieldLabel, 2);
 				$fieldInfo = getFieldByReportLabel($module, $fieldLabel);
 				$fieldType = null;
+				$field = null;
 				if(!empty($fieldInfo)) {
 					$field = WebserviceField::fromArray($adb, $fieldInfo);
 					$fieldType = $field->getFieldDataType();
 				}
-				if($fieldType == 'currency') {
+				// $fieldType が入るのは $field を作ったときだけ
+				if($fieldType == 'currency' && $field !== null) {
 					if($field->getUIType() == '71') {
 						$advfilterval = CurrencyField::convertToUserFormat($advfilterval,$current_user);
 					} else if($field->getUIType() == '72') {
@@ -2074,11 +2083,13 @@ function updateAdvancedCriteria($reportid, $advft_criteria, $advft_criteria_grou
 		list($module, $fieldLabel) = explode('_', $moduleFieldLabel, 2);
 		$fieldInfo = getFieldByReportLabel($module, $fieldLabel);
 		$fieldType = null;
+		$field = null;
 		if(!empty($fieldInfo)) {
 			$field = WebserviceField::fromArray($adb, $fieldInfo);
 			$fieldType = $field->getFieldDataType();
 		}
-		if($fieldType == 'currency') {
+		// $fieldType が入るのは $field を作ったときだけ
+		if($fieldType == 'currency' && $field !== null) {
 			// Some of the currency fields like Unit Price, Total, Sub-total etc of Inventory modules, do not need currency conversion
 			if($field->getUIType() == '72') {
 				$adv_filter_value = CurrencyField::convertToDBFormat($adv_filter_value, null, true);
@@ -2087,8 +2098,8 @@ function updateAdvancedCriteria($reportid, $advft_criteria, $advft_criteria_grou
 			}
 		}
 
-		$temp_val = explode(",",$adv_filter_value);
-		if(($column_info[4] == 'D' || ($column_info[4] == 'T' && $column_info[1] != 'time_start' && $column_info[1] != 'time_end') || ($column_info[4] == 'DT')) && ($column_info[4] != '' && $adv_filter_value != '' ))
+		$temp_val = explode(",", (string) $adv_filter_value);
+		if(($column_info[4] == 'D' || ($column_info[4] == 'T' && $column_info[1] != 'time_start' && $column_info[1] != 'time_end') || ($column_info[4] == 'DT')) && ($adv_filter_value != '' ))
 		{
 			$val = Array();
 			for($x=0;$x<php7_count($temp_val);$x++) {

@@ -106,6 +106,7 @@ class Reports_Module_Model extends Vtiger_Module_Model {
 
 		$recentRecords = array();
 		for($i=0; $i<$rows; ++$i) {
+			/** @var array<int|string, string|null> $row 行の範囲内なので false にはならない */
 			$row = $db->query_result_rowdata($result, $i);
 			$recentRecords[$row['reportid']] = $this->getRecordFromArray($row);
 		}

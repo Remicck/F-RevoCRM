@@ -63,8 +63,12 @@
 			$arr = array();
 			foreach($it as $row){
 				/** @var SqlResultIteratorRow $row */
-				if($this->checkEntityExists($row->get('entity_id'))) {
-					$arr[]=array($row->get('task_id'), $row->get('entity_id'), $row->get('task_contents'),$row->get('relatedinfo'));
+				/** @var string $taskId queueTask() が必ず入れる */
+				$taskId = $row->get('task_id');
+				/** @var string $entityId Webservice ID。queueTask() が必ず入れる */
+				$entityId = $row->get('entity_id');
+				if($this->checkEntityExists($entityId)) {
+					$arr[]=array($taskId, $entityId, $row->get('task_contents'),$row->get('relatedinfo'));
 				}
 			}
 			$adb->pquery("delete from com_vtiger_workflowtask_queue where do_after<?", array($time));

@@ -12,6 +12,7 @@ class Reports_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * @param string $fieldName
+	 * @return array<int|string, string|array<string>>|false 値 => 表示名（vtranslate() の結果）。選択肢の無い項目は false
 	 */
 	static function getPicklistValueByField($fieldName) {
 		$picklistValues = false;
@@ -41,6 +42,7 @@ class Reports_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * @param string $fieldName
+	 * @return array{mandatory: bool, presence: bool, quickcreate: bool, masseditable: bool, defaultvalue: bool, type?: string, name?: string, label?: string, picklistvalues?: array<int|string, string|array<string>>|false}|false
 	 */
 	static function getFieldInfoByField($fieldName) {
 		$fieldInfo = array(

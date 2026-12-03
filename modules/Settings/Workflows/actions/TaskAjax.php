@@ -118,6 +118,7 @@ class Settings_Workflows_TaskAjax_Action extends Settings_Vtiger_IndexAjax_View 
 
 			require_once 'modules/com_vtiger_workflow/expression_engine/include.inc';
 
+			/** @var array<int, array{fieldname: string, value: string, valuetype: string, modulename?: string}>|null $fieldMapping 項目への設定内容（画面から送られた JSON） */
 			$fieldMapping = Zend_Json::decode($taskObject->field_value_mapping);
 			if (is_array($fieldMapping)) {
 				foreach ($fieldMapping as $key => $mappingInfo) {
@@ -151,6 +152,7 @@ class Settings_Workflows_TaskAjax_Action extends Settings_Vtiger_IndexAjax_View 
 					$fieldValue = $request->get($fieldName);
 					if($fieldModel->get('uitype') == 33) {
 						if(is_array($fieldValue)) {
+							/** @var array<string> $fieldValue 複数選択の値 */
 							$field_list = implode(' |##| ', $fieldValue);
 						} else {
 							$field_list = $fieldValue;
@@ -166,6 +168,7 @@ class Settings_Workflows_TaskAjax_Action extends Settings_Vtiger_IndexAjax_View 
 				$relationModuleModel = Vtiger_Module_Model::getInstance($taskObject->entity_type);
 				$ownerFieldModels = $relationModuleModel->getFieldsByType('owner');
 
+				/** @var array<int, array{fieldname: string, value: string, valuetype: string, modulename?: string}>|null $fieldMapping 直前に JSON にしたもの（元が null のときは null） */
 				$fieldMapping = Zend_Json::decode($taskObject->field_value_mapping);
 				foreach ($fieldMapping as $key => $mappingInfo) {
 					if (array_key_exists($mappingInfo['fieldname'], $ownerFieldModels)) {

@@ -32,6 +32,7 @@ class Vtiger_Report_Model extends Reports {
 		$db = PearDatabase::getInstance();
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$userId = $currentUser->getId();
+		/** @var string $currentUserRoleId vtiger_user2role.roleid */
 		$currentUserRoleId = $currentUser->get('roleid');
 		$parentRoles = getParentRole($currentUserRoleId);
 		array_push($parentRoles, $currentUserRoleId);
@@ -96,6 +97,7 @@ class Vtiger_Report_Model extends Reports {
 				$result = $db->pquery($ssql, $params);
 
 				if($result && $db->num_rows($result)) {
+					/** @var array{primarymodule: string, secondarymodules: string|null, reporttype: string|null, reportname: string|null, description: string|null, folderid: string, owner: string|null, join_column: string|null} $reportModulesRow 行があるので false・null にはならない（primarymodule・folderid は NOT NULL） */
 					$reportModulesRow = $db->fetch_array($result);
 
 					// Update information in cache now

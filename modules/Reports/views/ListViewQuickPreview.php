@@ -24,6 +24,7 @@ class Reports_ListViewQuickPreview_View extends Vtiger_ListViewQuickPreview_View
 		$currentUserPriviligesModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
 		
 		$owner = $reportModel->get('owner');
+        /** @var string|null $sharingType vtiger_report.sharingtype */
         $sharingType = $reportModel->get('sharingtype');
 		
 		$isRecordShared = true;
@@ -33,6 +34,8 @@ class Reports_ListViewQuickPreview_View extends Vtiger_ListViewQuickPreview_View
 		if(!$isRecordShared || !$currentUserPriviligesModel->hasModulePermission($moduleModel->getId()) || $reportModel->isCustom()) {
             throw new AppException(vtranslate('LBL_PERMISSION_DENIED'));
         }
+		// 呼び出し元（WebUI）は戻り値を使わない。権限が無いときは上で例外を投げる
+		return true;
 	}
     
     /**

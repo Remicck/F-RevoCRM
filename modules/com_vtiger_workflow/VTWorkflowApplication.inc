@@ -28,7 +28,9 @@ class VTWorkflowApplication{
 		$this->name = "com_vtiger_workflow";
 		$this->label = "Workflow";
 		$this->action = $action;
-		$this->returnUrl = $_SERVER["REQUEST_URI"];
+		/** @var string $requestUri */
+		$requestUri = $_SERVER["REQUEST_URI"];
+		$this->returnUrl = $requestUri;
 	}
 	
 	/**
@@ -46,7 +48,9 @@ class VTWorkflowApplication{
 		// 		$url.="&task_id=".$req['task_id'];
 		// 	}
 		// }
-		return $_SERVER["REQUEST_URI"];			
+		/** @var string $requestUri */
+		$requestUri = $_SERVER["REQUEST_URI"];
+		return $requestUri;			
 	}
 	
 	/**
@@ -68,6 +72,7 @@ class VTWorkflowApplication{
 	 * @return string
 	 */
 	function editWorkflowUrl($id=null){
+		$idPart = ''; // ID が無いときは未定義（空）のまま埋め込んでいた
 		if($id!=null){
 			$idPart="&workflow_id=$id";
 		}
@@ -88,6 +93,7 @@ class VTWorkflowApplication{
 	 * @return string
 	 */
 	function editTaskUrl($id=null){
+		$idPart = ''; // ID が無いときは未定義（空）のまま埋め込んでいた
 		if($id!=null){
 			$idPart="&task_id=$id";
 		}

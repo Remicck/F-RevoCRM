@@ -466,6 +466,7 @@ function PopulateReportFolder($fldrname,$fldrdescription)
 
 /** Function to add an entry in selestquery vtiger_table
  *
+ * @return int|false 採番した queryid（PearDatabase::getUniqueID() は採番できないとき false）
  */
 
 function insertSelectQuery()

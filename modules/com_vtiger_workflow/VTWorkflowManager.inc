@@ -116,7 +116,7 @@ class VTWorkflowManager{
 
 	/**
 	 * Function to get the number of scheduled workflows
-	 * @return int
+	 * @return string|null 件数（query_result の値）
 	 */
 	function getScheduledWorkflowsCount() {
 		$adb=$this->adb;
@@ -161,7 +161,7 @@ class VTWorkflowManager{
 	}
 
 	/**
-	 * @param ADORecordSet|false $result
+	 * @param ADORecordSet|ADORecordSet_empty|false $result
 	 * @return array<int, Workflow>
 	 */
 	protected function getWorkflowsForResult($result){
@@ -186,6 +186,7 @@ class VTWorkflowManager{
 	 */
 	protected function getWorkflowInstance($type='basic') {
 		$configReader = new ConfigReader('modules/com_vtiger_workflow/config.inc', 'workflowConfig');
+		/** @var array{classpath: string, class: string} $workflowTypeConfig config.inc の設定 */
 		$workflowTypeConfig = $configReader->getConfig($type);
 		$workflowClassPath = $workflowTypeConfig['classpath'];
 		$workflowClass = $workflowTypeConfig['class'];
@@ -441,7 +442,7 @@ class Workflow{
 	}
 
 	/**
-	 * @param array<string, string|null> $row com_vtiger_workflows の 1 行
+	 * @param array<int|string, string|null> $row com_vtiger_workflows の 1 行（列名と列番号の両方のキーを持つ）
 	 * @return void
 	 */
 	function setup($row) {
@@ -758,7 +759,7 @@ class Workflow{
 		$nextTime = null;
 		$currentDayOfMonth = date('j', time());
 		if($scheduledDayOfMonth) {
-			/** @var array<int, int|string>|null $scheduledDaysOfMonth */
+			/** @var array<int, int|numeric-string>|null $scheduledDaysOfMonth 日（1〜31。画面の選択肢の値） */
 			$scheduledDaysOfMonth = Zend_Json::decode($scheduledDayOfMonth);
 			if(is_array($scheduledDaysOfMonth)) {
 				// algorithm :

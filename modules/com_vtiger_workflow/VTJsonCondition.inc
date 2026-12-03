@@ -29,7 +29,9 @@ class VTJsonCondition {
 			$entityData = $entityCache->forId($id);
 			$data = $entityData->getData();
 
+			/** @var array<int|string, array{logicaloperator: string, result?: bool|int}> $groupResults */
 			$groupResults = array();
+			/** @var array<int|string, array<int, array{result?: bool|int, logicaloperator?: string}>> $expressionResults 条件ごとの結果と、前の条件との結合（and / or） */
 			$expressionResults = array();
 			$i = 0;
 			foreach ($expr as $cond) {
@@ -38,19 +40,22 @@ class VTJsonCondition {
 					$conditionGroup = 0;
 				}
 				preg_match('/(\w+) : \((\w+)\) (\w+)/', $cond['fieldname'], $matches);
-				if (php7_count($matches) == 0) {
-					if ($cond['fieldname'] == '_VT_add_comment' && $cond['isEvaluated']) {
+				if (count($matches) == 0) {
+					if ($cond['fieldname'] == '_VT_add_comment' && !empty($cond['isEvaluated'])) {
 						$expressionResults[$conditionGroup][$i]['result'] = $cond['isEvaluated'];
 					} else {
 						$expressionResults[$conditionGroup][$i]['result'] = $this->checkCondition($entityData, $cond);
 					}
 				} else {
 					list($full, $referenceField, $referenceModule, $fieldname) = $matches;
+					/** @var string|null $referenceFieldId 参照項目の値（Webservice ID） */
 					$referenceFieldId = $data[$referenceField];
 					if (in_array($entityData->getModuleName(), getInventoryModules())) {
 						if(in_array($referenceModule, array('Products','Services'))) {
 							$referenceFieldId = array();
-							foreach ($data['LineItems'] as $key=>$value) {
+							/** @var list<array<string, string|null>> $lineItems 在庫系の明細行（vtws_retrieve() の LineItems） */
+							$lineItems = $data['LineItems'];
+							foreach ($lineItems as $key=>$value) {
 								$referenceFieldId[] = $value[$referenceField];
 							}
 						}
@@ -70,7 +75,7 @@ class VTJsonCondition {
 							}
 							$expressionResults[$conditionGroup][$i]['result'] = $checkResult;
 						} else {
-							$entity = $entityCache->forId($data[$referenceField]);
+							$entity = $entityCache->forId($referenceFieldId);
 							if ($entity->getModuleName() == $referenceModule) {
 								$cond['fieldname'] = $fieldname;
 								$expressionResults[$conditionGroup][$i]['result'] = $this->checkCondition($entity, $cond, $entityData);
@@ -92,8 +97,8 @@ class VTJsonCondition {
 			foreach ($expressionResults as $groupId => $groupExprResultSet) {
 				$groupResult = TRUE;
 				foreach ($groupExprResultSet as $exprResult) {
-					$result = $exprResult['result'];
-					$logicalOperator = $exprResult['logicaloperator'];
+					$result = $exprResult['result'] ?? null;
+					$logicalOperator = $exprResult['logicaloperator'] ?? null;
 					if (isset($result)) { // Condition to skip last condition
 						if (!empty($logicalOperator)) {
 							switch ($logicalOperator) {
@@ -111,8 +116,8 @@ class VTJsonCondition {
 			}
 
 			foreach ($groupResults as $groupId => $groupResult) {
-				$result = $groupResult['result'];
-				$logicalOperator = $groupResult['logicaloperator'];
+				$result = $groupResult['result'] ?? null;
+				$logicalOperator = $groupResult['logicaloperator'] ?? null;
 				if (isset($result)) { // Condition to skip last condition
 					if (!empty($logicalOperator)) {
 						switch ($logicalOperator) {
@@ -184,12 +189,18 @@ class VTJsonCondition {
 
 		$condition = $cond['operation'];
 		if(empty($condition)) return false;
+		// 日時の項目のときだけ値を入れる（それ以外の項目では未定義のまま null として比べていた）
+		$rawFieldValue = null;
 
 		if($cond['fieldname'] == 'date_start' || $cond['fieldname'] == 'due_date') {
 			$fieldName = $cond['fieldname'];
 			$dateTimePair = array('date_start' => 'time_start', 'due_date' => 'time_end');
 			if(array_key_exists($dateTimePair[$fieldName], $data)) {
-				$fieldValue = $data[$fieldName]." ".$data[$dateTimePair[$fieldName]];
+				/** @var string|null $datePart */
+				$datePart = $data[$fieldName];
+				/** @var string|null $timePart */
+				$timePart = $data[$dateTimePair[$fieldName]];
+				$fieldValue = $datePart." ".$timePart;
 			} else {
 				$fieldValue = $data[$fieldName];
 			}
@@ -197,6 +208,7 @@ class VTJsonCondition {
 		} else {
 			$fieldValue = $data[$cond['fieldname']];
 		}
+		/** @var string|int|float|null $fieldValue 項目の値（vtws_retrieve() の値は DB の文字列。ワークフローの項目更新で数値が入ることもある。値が無いときは null） */
 		$value = trim(html_entity_decode($cond['value']));
 		$expressionType = $cond['valuetype'];
 
@@ -206,6 +218,7 @@ class VTJsonCondition {
 			} else {
 				$referredData = $data;
 			}
+			/** @var string|int|float|null $value 比べる相手の項目の値 */
 			$value = $referredData[$value];
 		} elseif ($expressionType == 'expression') {
 			require_once 'modules/com_vtiger_workflow/expression_engine/include.inc';
@@ -227,7 +240,7 @@ class VTJsonCondition {
 		global $current_user;
 		$handler = vtws_getModuleHandlerFromName($entityData->getModuleName(), $current_user);
 		$moduleFields = $handler->getMeta()->getModuleFields();
-		$fieldInstance = $moduleFields[$cond['fieldname']];
+		$fieldInstance = $moduleFields[$cond['fieldname']] ?? null;
 
 		if($fieldInstance && $fieldInstance->getFieldDataType() == 'datetime') {
 			//Convert the DB Date Time Format to User Date Time Format

@@ -32,7 +32,8 @@ class Reports_DeleteAjax_Action extends Vtiger_DeleteAjax_Action {
 
 		if (!$recordModel->isDefault() && $recordModel->isEditable() && $recordModel->isEditableBySharing()) {
 			$recordModel->delete();
-			$response->setResult(array(vtranslate('LBL_REPORTS_DELETED_SUCCESSFULLY', $parentModule)));
+			// 未定義の $parentModule を渡していて、Reports の言語ファイルから訳を探していなかった
+			$response->setResult(array(vtranslate('LBL_REPORTS_DELETED_SUCCESSFULLY', $moduleName)));
 		} else {
 			$response->setError(vtranslate('LBL_REPORT_DELETE_DENIED', $moduleName));
 		}

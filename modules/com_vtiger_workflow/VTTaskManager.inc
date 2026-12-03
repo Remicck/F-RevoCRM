@@ -31,7 +31,7 @@
 		 *
 		 * @param VTTask $task The task instance to save.
 		 * Returns: The id of the task
-		 * @return int|string
+		 * @return int|string|false 新規のとき getUniqueID() の値（採番に失敗すると false）
 		 */
 		public function saveTask($task){
 			$adb = $this->adb;
@@ -69,6 +69,7 @@
 		 */
 		public function createTask($taskType, $workflowId) {
 			$taskTypeInstance = VTTaskType::getInstanceFromTaskType($taskType);
+			/** @var string $taskClass com_vtiger_workflow_tasktypes.classname */
 			$taskClass = $taskTypeInstance->get('classname');
 			$this->requireTask($taskClass, $taskTypeInstance);
 			/** @var VTTask $task */
@@ -118,7 +119,9 @@
 		 */
 		public function unserializeTask($str){
 			$this->requireTask(self::taskName($str));
-			return unserialize($str);
+			/** @var VTTask|false $task saveTask() で serialize() したタスク */
+			$task = unserialize($str);
+			return $task;
 
 		}
 		/**
@@ -131,7 +134,7 @@
 		}
 
 		/**
-		 * @param ADORecordSet|false $result
+		 * @param ADORecordSet|ADORecordSet_empty|false $result
 		 * @return list<VTTask>
 		 */
 		private function getTasksForResult($result){
@@ -140,10 +143,13 @@
 			$tasks = array();
 			foreach($it as $row){
 				/** @var SqlResultIteratorRow $row */
+				/** @var string $text saveTask() で serialize() したタスク（task 列は NOT NULL） */
 				$text = $row->get('task');
 
 				$this->requireTask(self::taskName($text));
-				$tasks[] = unserialize($text);
+				/** @var VTTask $task */
+				$task = unserialize($text);
+				$tasks[] = $task;
 			}
 			return $tasks;
 		}
@@ -180,10 +186,12 @@
 		 * @return string
 		 */
 		public function retrieveTemplatePath($moduleName, $taskTypeInstance) {
+			/** @var string|null $taskTemplatePath */
 			$taskTemplatePath = $taskTypeInstance->get('templatepath');
 			if(!empty($taskTemplatePath)) {
 				return $taskTemplatePath;
 			} else {
+				/** @var string|null $taskType */
 				$taskType = $taskTypeInstance->get('classname');
 				return $moduleName."/taskforms/".$taskType.".tpl";
 			}
@@ -204,6 +212,9 @@
 	 * @property bool $executeImmediately
 	 * @property string|false|null $field_value_mapping 項目への設定内容の JSON 文字列（VTUpdateFieldsTask・VTCreateEntityTask だけが持つ）
 	 * @property string|null $calendar_repeat_limit_date 繰り返しの終了日（VTCreateEventTask だけが持つ）
+	 * @property string|null $content メールの本文（VTEmailTask などメール送信のタスクだけが持つ）
+	 * @property string|null $fromEmail 送信元（VTEmailTask などメール送信のタスクだけが持つ）
+	 * @property string|null $entity_type 作成するレコードのモジュール名（VTCreateEntityTask だけが持つ）
 	 */
 	#[\AllowDynamicProperties]
 	abstract class VTTask{
@@ -308,7 +319,7 @@
 	}
 
 class VTTaskType {
-	/** @var array<string, mixed> com_vtiger_workflow_tasktypes の 1 行 */
+	/** @var array<int|string, mixed> com_vtiger_workflow_tasktypes の 1 行（raw_query_result_rowdata の結果は列番号のキーも持つ） */
 	var $data;
 
 	/**
@@ -330,7 +341,7 @@ class VTTaskType {
 	}
 
 	/**
-	 * @param array<string, mixed> $valueMap
+	 * @param array<int|string, mixed> $valueMap
 	 * @return $this
 	 */
 	public function setData($valueMap) {
@@ -339,7 +350,7 @@ class VTTaskType {
 	}
 
 	/**
-	 * @param array<string, mixed> $values
+	 * @param array<int|string, mixed> $values
 	 * @return VTTaskType
 	 */
 	public static function getInstance($values) {
@@ -393,6 +404,7 @@ class VTTaskType {
 		$result = $adb->pquery("SELECT * FROM com_vtiger_workflow_tasktypes",array());
 		$numrows = $adb->num_rows($result);
 		for ($i = 0; $i < $numrows; $i++) {
+			/** @var array<int|string, string|null> $rawData 行の数だけ回しているので false にはならない */
 			$rawData = $adb->raw_query_result_rowdata($result,$i);
 			$taskName = $rawData['tasktypename'];
 			$moduleslist = $rawData['modules'];

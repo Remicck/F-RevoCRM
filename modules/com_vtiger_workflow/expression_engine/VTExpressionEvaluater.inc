@@ -15,6 +15,10 @@ interface VTExpressionEnv{
 	function get($var);
 }
 
+/**
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @return mixed
+ */
 function __vt_add($arr){
 	if(sizeof($arr)==1){
 		return $arr[0];
@@ -30,6 +34,7 @@ function __vt_add($arr){
 
 /**
  * @return float|int|string
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_sub($arr){
 	if(sizeof($arr)==1){
@@ -46,6 +51,7 @@ function __vt_sub($arr){
 
 /**
  * @return float|int
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_mul($arr){
 	return $arr[0]*$arr[1];
@@ -53,6 +59,7 @@ function __vt_mul($arr){
 
 /**
  * @return float|int
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_div($arr){
 	if($arr[1] == 0 || empty($arr[1]))
@@ -62,6 +69,7 @@ function __vt_div($arr){
 
 /**
  * @return bool
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_equals($arr){
 	return $arr[0] == $arr[1];
@@ -69,6 +77,7 @@ function __vt_equals($arr){
 
 /**
  * @return bool
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_ltequals($arr) {
 	return $arr[0] <= $arr[1];
@@ -76,6 +85,7 @@ function __vt_ltequals($arr) {
 
 /**
  * @return bool
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_gtequals($arr) {
 	return $arr[0] >= $arr[1];
@@ -83,6 +93,7 @@ function __vt_gtequals($arr) {
 
 /**
  * @return bool
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_lt($arr) {
 	return $arr[0] < $arr[1];
@@ -90,6 +101,7 @@ function __vt_lt($arr) {
 
 /**
  * @return bool
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_gt($arr) {
 	return $arr[0] > $arr[1];
@@ -97,6 +109,7 @@ function __vt_gt($arr) {
 
 /**
  * @return string
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_concat($arr){
 	return implode($arr);
@@ -110,12 +123,14 @@ function __vt_concat($arr){
 
 /**
  * @return int|string
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_time_diff($arr) {
 	$storedTimeZone = date_default_timezone_get();
 	$defaultTimezone = vglobal('default_timezone');
 	date_default_timezone_set($defaultTimezone);
 	$time_operand1 = $time_operand2 = 0;
+	$time1 = $time2 = null; // 引数が 1 個のときは未定義（null）のまま使っていた
 	if(php7_count($arr) > 1) {
 			$time_operand1 = $time1 = $arr[0];
 			$time_operand2 = $time2 = $arr[1];
@@ -182,9 +197,10 @@ function __vt_time_diff($arr) {
 /**
  * Calculate the time difference (input times) or (current time and input time) and
  * convert it into number of days.
- * @param Array $a $a[0] - Input time1, $a[1] - Input time2
- * (if $a[1] is not available $a[0] = Current Time, $a[1] = Input time1)
- * @return int number of days
+ * $arr[0] - Input time1, $arr[1] - Input time2
+ * (if $arr[1] is not available $arr[0] = Current Time, $arr[1] = Input time1)
+ * @return float number of days（round() の結果）
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_time_diffdays($arr) {
 	//Two Input timediffdays
@@ -223,9 +239,11 @@ function __vt_time_diffdays($arr) {
 
 /**
  * @return string
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_add_days($arr) {
 
+	$baseDate = null; // 引数が 1 個のときは未定義（null）のまま今日の日付にしていた
 	if (php7_count($arr) > 1) {
 		$baseDate = $arr[0];
 		$noOfDays = $arr[1];
@@ -244,9 +262,11 @@ function __vt_add_days($arr) {
 
 /**
  * @return string
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_sub_days($arr) {
 
+	$baseDate = null; // 引数が 1 個のときは未定義（null）のまま今日の日付にしていた
 	if (php7_count($arr) > 1) {
 		$baseDate = $arr[0];
 		$noOfDays = $arr[1];
@@ -264,6 +284,7 @@ function __vt_sub_days($arr) {
 }
 /**
  * @return int
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_get_age($arr){
 	$time_current = date('Y/m/d');
@@ -275,23 +296,21 @@ function __vt_get_age($arr){
 
 /**
  * @return string
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_get_date($arr) {
 	$type = $arr[0];
 	switch ($type) {
 		case 'today': return date('Y-m-d');
-			break;
 		case 'tomorrow': return date('Y-m-d', (int) strtotime('+1 day'));
-			break;
 		case 'yesterday': return date('Y-m-d', (int) strtotime('-1 day'));
-			break;
 		default : return date('Y-m-d');
-			break;
 	}
 }
 
 /**
  * @return string
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_add_time($arr) {
 	if(php7_count($arr) > 1) {
@@ -307,6 +326,7 @@ function __vt_add_time($arr) {
 
 /**
  * @return string
+ * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_sub_time($arr) {
 	if(php7_count($arr) > 1) {
@@ -322,6 +342,7 @@ function __vt_sub_time($arr) {
 
 /**
  * @return float|int
+ * @param array<int, mixed> $elements 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_power($elements) {
 	if(!empty($elements[0])) {
@@ -334,7 +355,7 @@ function __vt_power($elements) {
 /** END * */
 class VTFieldExpressionEvaluater{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
-	/** @var VTWorkflowEntity|null 式の項目を読み出すレコード */
+	/** @var VTWorkflowEntity|VTEntityData|null 式の項目を読み出すレコード（作成するレコードの値を使うときは VTEntityData） */
 	public $env;
 	/** @var VTExpressionTreeNode|VTExpressionSymbol|string|int|float */
 	public $expr;
@@ -382,7 +403,7 @@ class VTFieldExpressionEvaluater{
 	}
 
 	/**
-	 * @param VTWorkflowEntity|null $env
+	 * @param VTWorkflowEntity|VTEntityData|null $env
 	 * @return mixed
 	 */
 	function evaluate($env){
@@ -428,11 +449,12 @@ class VTFieldExpressionEvaluater{
 			//if the field is reference fields field name 
 			// format (account_id : (Accounts) phone)
 			preg_match('/\((\w+) : \((\w+)\) (\w+)\)/',$fieldName,$matches);
-			if(php7_count($matches) > 0){
+			if(count($matches) > 0){
 				//reference field update
 				$referenceField = $matches[1];
 				$referencedModule = $matches[2];
 				$referencedFieldName = $matches[3];
+				/** @var string|null $referenceRecordId 参照項目の値（Webservice ID） */
 				$referenceRecordId = $this->env->get($referenceField);
 				if(empty($referenceRecordId)) return '';
 				else{
@@ -446,7 +468,7 @@ class VTFieldExpressionEvaluater{
 					$referenceModuleHandler = vtws_getModuleHandlerFromName($referencedModule, $current_user);
 					$referenceModuleMeta = $referenceModuleHandler->getMeta();
 					$referenceModuleFields = $referenceModuleMeta->getModuleFields();
-					$referenceFieldInstance = $referenceModuleFields[$referencedFieldName];
+					$referenceFieldInstance = $referenceModuleFields[$referencedFieldName] ?? null;
 					if(!empty($referenceFieldInstance) && ($referenceFieldInstance->getFieldDataType() == "reference")){
 						$referenceWsRecordId = $referenceRecordEntity->get($referencedFieldName);
 						$referenceRecordIdComponents = vtws_getIdComponents($referenceWsRecordId);
@@ -463,10 +485,13 @@ class VTFieldExpressionEvaluater{
 					}
 
 					if ($referenceFieldInstance && $referenceFieldInstance->getUIType() == '72') {
+						/** @var string|null $currencyConversionRate */
 						$currencyConversionRate = $referenceRecordEntity->get('conversion_rate');
 						if (!empty($currencyConversionRate)) {
 							if (!empty($this->fieldInstance) && $this->fieldInstance->getFieldDataType() == "currency" && $this->fieldInstance->getUIType() != 72) {
-								$rawBaseCurrencyValue = CurrencyField::convertToDollar($referenceRecordEntity->get($referencedFieldName), $currencyConversionRate);
+								/** @var string|null $currencyValue 通貨項目の値 */
+								$currencyValue = $referenceRecordEntity->get($referencedFieldName);
+								$rawBaseCurrencyValue = CurrencyField::convertToDollar($currencyValue, $currencyConversionRate);
 								return $rawBaseCurrencyValue;
 							}
 						}
@@ -480,7 +505,7 @@ class VTFieldExpressionEvaluater{
 			$moduleHandler = vtws_getModuleHandlerFromName($moduleName, $current_user);
 			$handlerMeta = $moduleHandler->getMeta();
 			$moduleFields = $handlerMeta->getModuleFields();
-			$fieldInstance = $moduleFields[$sym->value];
+			$fieldInstance = $moduleFields[$sym->value] ?? null;
 			if(!empty($fieldInstance)&& ($fieldInstance->getFieldDataType() == "reference")){
 				$referenceWsRecordId = $this->env->get($sym->value);
 				$referenceRecordIdComponents = vtws_getIdComponents($referenceWsRecordId);
@@ -497,10 +522,13 @@ class VTFieldExpressionEvaluater{
 			}
 
 			if (!empty($fieldInstance) && $fieldInstance->getUIType() == '72') {
+				/** @var string|null $currencyConversionRate */
 				$currencyConversionRate = $this->env->get('conversion_rate');
 				if (!empty($currencyConversionRate)) {
 					if (!empty($this->fieldInstance) && $this->fieldInstance->getFieldDataType() == "currency" && $this->fieldInstance->getUIType() != 72) {
-						$rawBaseCurrencyValue = CurrencyField::convertToDollar($this->env->get($sym->value), $currencyConversionRate);
+						/** @var string|null $currencyValue 通貨項目の値 */
+						$currencyValue = $this->env->get($sym->value);
+						$rawBaseCurrencyValue = CurrencyField::convertToDollar($currencyValue, $currencyConversionRate);
 						return $rawBaseCurrencyValue;
 					}
 				}

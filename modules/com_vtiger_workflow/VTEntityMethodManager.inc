@@ -47,6 +47,7 @@ class VTEntityMethodManager{
 		$moduleName = $entityData->getModuleName();
 		$result = $adb->pquery("select function_path, function_name from com_vtiger_workflowtasks_entitymethod where module_name=? and method_name=?", array($moduleName, $methodName));
 		if($adb->num_rows($result)!=0){
+			/** @var array{function_path: string, function_name: string} $data 1 行以上あるので false にならない。登録時に必ず入れている */
 			$data = $adb->raw_query_result_rowdata($result, 0);
 			$functionPath = $data['function_path'];
 			$functionName = $data['function_name'];
@@ -57,7 +58,7 @@ class VTEntityMethodManager{
 	
 	/**
 	 * @param string $moduleName
-	 * @return list<string>
+	 * @return list<string|null>
 	 */
 	function methodsForModule($moduleName){
 		$adb = $this->adb;

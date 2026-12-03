@@ -34,6 +34,7 @@ class Settings_Workflows_ValidateExpression_Action extends Settings_Vtiger_Basic
 		require_once 'modules/com_vtiger_workflow/expression_engine/include.inc';
 
 		$result = new Vtiger_Response();
+		/** @var array<int, array{fieldname: string, value: string, valuetype: string}>|null $fieldMapping 項目への設定内容（画面から送られた JSON） */
 		$fieldMapping = Zend_Json::decode($request->getRaw('field_value_mapping'));
 		if (empty($fieldMapping)) {
 			$fieldMapping = array();

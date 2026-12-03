@@ -13,10 +13,12 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the id of the folder
-	 * @return int|string
+	 * @return int|string|null vtiger_reportfolder.folderid（DB の値は文字列）か、一覧の絞り込みの All・shared。未保存のときは null
 	 */
 	function getId() {
-		return $this->get('folderid');
+		/** @var int|string|null $folderId */
+		$folderId = $this->get('folderid');
+		return $folderId;
 	}
 
 	/**
@@ -30,10 +32,12 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the name of the folder
-	 * @return string
+	 * @return string|null vtiger_reportfolder.foldername か、保存時にリクエストから設定した値。未設定のときは null
 	 */
 	function getName() {
-		return $this->get('foldername');
+		/** @var string|null $folderName */
+		$folderName = $this->get('foldername');
+		return $folderName;
 	}
 
 	/**
@@ -127,10 +131,12 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the description of the folder
-	 * @return string
+	 * @return string|null vtiger_reportfolder.description（NULL 可）
 	 */
 	function getDescription() {
-		return $this->get('description');
+		/** @var string|null $description */
+		$description = $this->get('description');
+		return $description;
 	}
 
 	/**
@@ -163,6 +169,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 			$result = $db->pquery("SELECT * FROM vtiger_reportfolder WHERE folderid = ?", array($folderId));
 
 			if ($db->num_rows($result) > 0) {
+				/** @var array<int|string, string|null> $values 行があるので false にはならない */
 				$values = $db->query_result_rowdata($result, 0);
 				$folderModel->setData($values);
 			}
@@ -185,6 +192,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 			if ($noOfFolders > 0) {
 				for ($i = 0; $i < $noOfFolders; $i++) {
 					$folderModel = Reports_Folder_Model::getInstance();
+					/** @var array<int|string, string|null> $values 行の範囲内なので false にはならない */
 					$values = $db->query_result_rowdata($result, $i);
 					$folders[$values['folderid']] = $folderModel->setData($values);
 					Vtiger_Cache::set('reportsFolder',$values['folderid'],$folderModel);
@@ -281,7 +289,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to calculate number of reports in this folder
-	 * @return int
+	 * @return string|null 件数（query_result の値）
 	 */
 	public function getReportsCount() {
 		$db = PearDatabase::getInstance();
@@ -292,6 +300,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 			$noOfRows = $db->num_rows($result);
 			$allowedReportIds = array();
 			for($i=0;$i<$noOfRows;$i++){
+				/** @var string $primaryModule vtiger_reportmodules.primarymodule は NOT NULL */
 				$primaryModule = $db->query_result($result,$i,'primarymodule');
 				$reportid = $db->query_result($result,$i,'reportmodulesid');
 				if(isPermitted($primaryModule,'index') == "yes"){
@@ -314,6 +323,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 			array_push($params,$fldrId);
 		}
 
+		/** @var array<int, array{0: string, 1: string, 2: string}>|null $searchParams 一覧の検索条件 */
 		$searchParams = $this->get('searchParams');
 		$searchCondition = getReportSearchCondition($searchParams, $fldrId);
 		if($searchCondition) {
@@ -325,10 +335,12 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 			$currentUserId = $currentUserModel->getId();
 			$groupQuery = '';
 
-			$groupId = implode(',',$currentUserModel->get('groups'));
+			/** @var array<int, int|string> $userGroups ユーザーが属するグループの ID */
+			$userGroups = $currentUserModel->get('groups');
+			$groupId = implode(',',$userGroups);
 			if ($groupId) {
-				$groupQuery = "(SELECT reportid from vtiger_reportsharing WHERE shareid IN (". generateQuestionMarks($currentUserModel->get('groups')).") AND setype = 'groups') OR ";
-                $params = array_merge($params, $currentUserModel->get('groups'));
+				$groupQuery = "(SELECT reportid from vtiger_reportsharing WHERE shareid IN (". generateQuestionMarks($userGroups).") AND setype = 'groups') OR ";
+                $params = array_merge($params, $userGroups);
 			}
 
 			$sql .= " AND (vtiger_report.reportid IN (SELECT reportid from vtiger_reportsharing WHERE $groupQuery shareid = ? AND setype = 'users')
@@ -339,7 +351,9 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 													INNER JOIN vtiger_role ON vtiger_role.roleid = vtiger_user2role.roleid
 													WHERE vtiger_role.parentrole LIKE ?))";
 
-			$parentRoleSeq = $currentUserModel->get('parent_role_seq').'::%';
+			/** @var string $userParentRoleSeq vtiger_role.parentrole */
+			$userParentRoleSeq = $currentUserModel->get('parent_role_seq');
+			$parentRoleSeq = $userParentRoleSeq.'::%';
 			array_push($params, $currentUserId, $currentUserId, $parentRoleSeq);
 		}
 		$result = $db->pquery($sql, $params);
@@ -367,26 +381,28 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	 /**
 	 * Function which provides the records for the current view
-	 * @param list<int|string>|false $skipRecords - List of the RecordIds to be skipped
+	 * @param list<int|string>|false|'' $skipRecords - List of the RecordIds to be skipped（リクエストの excluded_ids が無いときは ''。後ろに必須の引数があるため既定値 false は使われていなかったので外した）
 	 * @param string $module
 	 * @param array<int, array{0: string, 1: string, 2: string}>|null $searchParams
-	 * @return list<string|null> List of RecordsIds
+	 * @return list<string> List of RecordsIds
 	 */
-	public function getRecordIds($skipRecords=false, $module, $searchParams = array()) {
+	public function getRecordIds($skipRecords, $module, $searchParams = array()) {
 		$db = PearDatabase::getInstance();
 		$baseTableName = "vtiger_report";
 		$baseTableId = "reportid";
 		$folderId = $this->getId();
 		$listQuery = $this->getListViewQuery($folderId, $searchParams);
 
-		if($skipRecords && !empty($skipRecords) && is_array($skipRecords) && php7_count($skipRecords) > 0) {
+		if($skipRecords && php7_count($skipRecords) > 0) {
 			$listQuery .= ' AND '.$baseTableName.'.'.$baseTableId.' NOT IN ('. generateQuestionMarks($skipRecords) .')';
 		}
 		$result = $db->pquery($listQuery, $skipRecords);
 		$noOfRecords = $db->num_rows($result);
 		$recordIds = array();
 		for($i=0; $i<$noOfRecords; ++$i) {
-			$recordIds[] = $db->query_result($result, $i, $baseTableId);
+			/** @var string $recordId vtiger_report.reportid は主キーで NULL にならない */
+			$recordId = $db->query_result($result, $i, $baseTableId);
+			$recordIds[] = $recordId;
 		}
 		return $recordIds;
 	}

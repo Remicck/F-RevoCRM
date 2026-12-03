@@ -112,12 +112,9 @@ class Reports_ExportReport_View extends Vtiger_View_Controller {
 		$secondaryModules = $reportModel->getSecondaryModules();
         $modulesList = array($primaryModule);
         if($secondaryModules){
-            if(stripos($secondaryModules, ':') >= 0){
-                $secmodules = explode(':', $secondaryModules);
-                $modulesList = array_merge($modulesList, $secmodules);
-            }else{
-                array_push($modulesList, $secondaryModules);
-            }
+            // stripos() >= 0 は見つからない（false）ときも成り立つため、else には来なかった
+            $secmodules = explode(':', $secondaryModules);
+            $modulesList = array_merge($modulesList, $secmodules);
         }
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$userPrivilegesModel = Users_Privileges_Model::getInstanceById($currentUser->getId());

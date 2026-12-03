@@ -108,6 +108,19 @@ class VTUpdateFieldsTask extends VTTask {
 			$handler->handleEvent("vtiger.entity.aftersave.final", $entityData);
 			
 			$workflow_skip_field_array = array();
+			// 以下は項目の種類によっては代入されず、前の項目の値（最初の項目では未定義＝ null）のまま使っていた
+			$fieldInstance = null;
+			$referenceField = null;
+			$referencedModule = null;
+			$referencedFieldName = null;
+			$referenceRecordId = null;
+			$rightOperandFieldType = null;
+			$fieldValueRaw = null;
+			$sourceModuleName = null;
+			$sourceFieldName = null;
+			$referenceList = null;
+			$moduleFieldInstance = null;
+			$fieldValueDataType = null;
 			foreach ($fieldValueMapping as $fieldInfoKey => $fieldInfo) {
 				$fieldName = $fieldInfo['fieldname'];
 
@@ -121,10 +134,10 @@ class VTUpdateFieldsTask extends VTTask {
 				$fieldValueType = $fieldInfo['valuetype'];
 				$fieldValue = trim($fieldInfo['value']);
 				preg_match('/\((\w+) : \((\w+)\) (\w+) (\w+)\)/',$fieldName,$matches);
-				if (php7_count($matches) == 0) {
+				if (count($matches) == 0) {
 					preg_match('/\((\w+) : \((\w+)\) (\w+)/',$fieldName,$matches);
 				}
-				if(php7_count($matches) > 0){
+				if(count($matches) > 0){
 					//reference field update
 					$referenceField = $matches[1];
 					$referencedModule = $matches[2];
@@ -137,7 +150,9 @@ class VTUpdateFieldsTask extends VTTask {
 						// $recordId: 親モジュールのID
 						$referenceRecordIds = $this->getChildReferenceRecordId($moduleName, $referenceField, $referencedModule, $recordId);
 					}else{
-						$referenceRecordIds = array($focus->column_fields[$referenceField]);
+						/** @var string|null $referenceFieldValue 参照項目の値（レコード ID） */
+						$referenceFieldValue = $focus->column_fields[$referenceField];
+						$referenceRecordIds = array($referenceFieldValue);
 					}
 					$refModuleModel = Vtiger_Module_Model::getInstance($referencedModule);
 					if ($refModuleModel && in_array($referencedFieldName,$refModuleModel->getNameFields())) {
@@ -158,13 +173,13 @@ class VTUpdateFieldsTask extends VTTask {
 					$referenceModuleHandler = vtws_getModuleHandlerFromName($referencedModule, $current_user);
 					$referenceHandlerMeta = $referenceModuleHandler->getMeta();
 					$referenceModuleFields = $referenceHandlerMeta->getModuleFields();
-					$fieldInstance = $referenceModuleFields[$referencedFieldName];
+					$fieldInstance = $referenceModuleFields[$referencedFieldName] ?? null;
 					$referenceModuleUpdated[$referencedModule][][$referenceField] = $referenceRecordId;
 					$fieldName = $referencedFieldName;
 					}
 				}else{
 					$moduleFocus[] = $focus;
-					$fieldInstance = $moduleFields[$fieldName];
+					$fieldInstance = $moduleFields[$fieldName] ?? null;
 				}
 
 				if ($fieldValueType == 'fieldname') {
@@ -174,10 +189,10 @@ class VTUpdateFieldsTask extends VTTask {
 					$fieldDataType = $fieldInstance->getFieldDataType();
 
 					preg_match('/\((\w+) : \((\w+)\) (\w+) (\w+)\)/',$fieldValue,$matches1);
-                    if (php7_count($matches1) == 0) {
+                    if (count($matches1) == 0) {
                         preg_match('/\((\w+) : \((\w+)\) (\w+)/', $fieldValue, $matches1);
                     }
-					if(php7_count($matches1) > 0){
+					if(count($matches1) > 0){
 						$referenceField = $matches1[1];
 						$referencedModule = $matches1[2];
 						$referencedFieldName = $matches1[3];
@@ -189,7 +204,9 @@ class VTUpdateFieldsTask extends VTTask {
 							// $recordId: 親モジュールのID
 							$referenceRecordIds = $this->getChildReferenceRecordId($moduleName, $referenceField, $referencedModule, $recordId);
 						}else{
-							$referenceRecordIds = array($focus->column_fields[$referenceField]);
+							/** @var string|null $referenceFieldValue 参照項目の値（レコード ID） */
+							$referenceFieldValue = $focus->column_fields[$referenceField];
+							$referenceRecordIds = array($referenceFieldValue);
 						}
 						if(empty($referenceRecordIds)){
 							//if no value exists for the reference field then we dont have to update
@@ -210,14 +227,14 @@ class VTUpdateFieldsTask extends VTTask {
 								$rightOperandReferenceModuleHandler = vtws_getModuleHandlerFromName($referencedModule, $current_user);
 								$rightOperandReferenceHandlerMeta = $rightOperandReferenceModuleHandler->getMeta();
 								$rightOperandReferenceModuleFields = $rightOperandReferenceHandlerMeta->getModuleFields();
-								$rightOperandFieldInstance = $rightOperandReferenceModuleFields[$referencedFieldName];
+								$rightOperandFieldInstance = $rightOperandReferenceModuleFields[$referencedFieldName] ?? null;
 								if($rightOperandFieldInstance){
 									$rightOperandFieldType = $rightOperandFieldInstance->getFieldDataType();
 								}
 							}
 						}
 					}else{
-						$rightOperandFieldInstance = $moduleFields[$fieldValue];
+						$rightOperandFieldInstance = $moduleFields[$fieldValue] ?? null;
 						if($rightOperandFieldInstance) {
 							$rightOperandFieldType = $rightOperandFieldInstance->getFieldDataType();
 						}
@@ -261,7 +278,7 @@ class VTUpdateFieldsTask extends VTTask {
 						$dateTime = new DateTimeField($date->format('Y-m-d').' '. $fieldValue);
 						$fieldValue = $dateTime->getDisplayTime();
 					} else if ($fieldDataType == 'time' && !empty($fieldValue)) {
-						$fieldValueInstance = $moduleFields[trim($fieldInfo['value'])];
+						$fieldValueInstance = $moduleFields[trim($fieldInfo['value'])] ?? null;
 						if ($fieldValueInstance) {
 							$fieldValueDataType = $fieldValueInstance->getFieldDataType();
 						}
@@ -315,7 +332,7 @@ class VTUpdateFieldsTask extends VTTask {
 					$expression = $parser->expression();
 					$exprEvaluater = new VTFieldExpressionEvaluater($expression);
 					$exprEvaluater->fieldInstance = $fieldInstance;
-					$fieldValue = $exprEvaluater->evaluate($entity, $this->workflowId, $referenceField);
+					$fieldValue = $exprEvaluater->evaluate($entity);
 					if (is_array($fieldValue)) {
 						list($fieldValue, $fieldValueRaw, $sourceFieldName, $sourceModuleName) = $fieldValue;
 					}
@@ -412,7 +429,7 @@ class VTUpdateFieldsTask extends VTTask {
 						$sourceHandlerMeta = $sourceModuleHandler->getMeta();
 						$sourceModuleFields = $sourceHandlerMeta->getModuleFields();
 
-						$moduleFieldInstance = $sourceModuleFields[$sourceFieldName];
+						$moduleFieldInstance = $sourceModuleFields[$sourceFieldName] ?? null;
 						$referenceList = $moduleFieldInstance->getReferenceList();
 					}
 
@@ -615,7 +632,7 @@ class VTUpdateFieldsTask extends VTTask {
 	 */
 	public function getReferenceFieldFocus($referencedModule,$referenceField,$referenceRecordId){
 		global $current_user;
-		$referenceRecordFocus = $this->referenceFieldFocusList[$referenceField][$referenceRecordId];
+		$referenceRecordFocus = $this->referenceFieldFocusList[$referenceField][$referenceRecordId] ?? null;
         if (empty($referenceRecordFocus)) {
 		$referenceRecordFocus = CRMEntity::getInstance($referencedModule);
 		$referenceRecordFocus->id = $referenceRecordId;

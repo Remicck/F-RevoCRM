@@ -81,6 +81,9 @@ class Settings_Workflows_EditV7Task_View extends Settings_Vtiger_Index_View {
 
 				/** @var array<int, array{fieldname: string, value: string, valuetype: string, modulename: string}> $fieldMapping */
 				$fieldMapping = Zend_Json::decode($taskObject->field_value_mapping);
+				// 担当の値が空のときは代入されず、前の項目の値（最初の項目では未定義＝ null）のまま使っていた
+				$userRecordModel = null;
+				$ownerName = null;
 				foreach ($fieldMapping as $key => $mappingInfo) {
 					if (array_key_exists($mappingInfo['fieldname'], $ownerFieldModels)) {
 						if(!empty($mappingInfo['value'])){
@@ -221,6 +224,7 @@ class Settings_Workflows_EditV7Task_View extends Settings_Vtiger_Index_View {
 		$assignedToValues[vtranslate('LBL_GROUPS', 'Vtiger')] = $groupList;
 
 		if($taskType == 'VTEmailTask') {
+			/** @var string $worflowModuleName */
 			$worflowModuleName = $workflowModel->get('module_name');
 			$emailTemplates = EmailTemplates_Record_Model::getAllForEmailTask($worflowModuleName);
 			if(!empty($emailTemplates)) {

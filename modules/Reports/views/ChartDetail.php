@@ -30,6 +30,7 @@ class Reports_ChartDetail_View extends Vtiger_Index_View {
 		$currentUserPriviligesModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
 
 		$owner = $reportModel->get('owner');
+		/** @var string|null $sharingType vtiger_report.sharingtype */
 		$sharingType = $reportModel->get('sharingtype');
 
 		$isRecordShared = true;
@@ -79,6 +80,7 @@ class Reports_ChartDetail_View extends Vtiger_Index_View {
 		$viewer->assign('PRIMARY_MODULE', $primaryModule);
 		$viewer->assign('SECONDARY_MODULES', $reportModel->getSecondaryModules());
 
+		/** @var Reports_RecordStructure_Model $recordStructureInstance Reports のレコードからは Reports_RecordStructure_Model が作られる */
 		$recordStructureInstance = Vtiger_RecordStructure_Model::getInstanceFromRecordModel($reportModel);
 		$primaryModuleRecordStructure = $recordStructureInstance->getPrimaryModuleRecordStructure();
 		$secondaryModuleRecordStructures = $recordStructureInstance->getSecondaryModuleRecordStructure();
@@ -158,8 +160,8 @@ class Reports_ChartDetail_View extends Vtiger_Index_View {
 		$isPercentExist = false;
 		$selectedDataFields = $reportChartModel->get('datafields');
 		foreach ($selectedDataFields as $dataField) {
-			list($tableName, $columnName, $moduleField, $fieldName, $single) = split(':', $dataField);
-			list($relModuleName, $fieldLabel) = split('_', $moduleField);
+			list($tableName, $columnName, $moduleField, $fieldName, $single) = explode(':', $dataField);
+			list($relModuleName, $fieldLabel) = explode('_', $moduleField);
 			$relModuleModel = Vtiger_Module_Model::getInstance($relModuleName);
 			$fieldModel = Vtiger_Field_Model::getInstance($fieldName, $relModuleModel);
 			if ($fieldModel && $fieldModel->getFieldDataType() != 'currency') {

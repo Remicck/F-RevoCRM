@@ -124,7 +124,7 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list view entries count
-	 * @return int
+	 * @return string|null 件数（Reports_Folder_Model::getReportsCount() の値）
 	 */
 	public function getListViewCount() {
 		$reportFolderModel = Reports_Folder_Model::getInstance();

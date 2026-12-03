@@ -13,6 +13,7 @@
  * @param string $module
  * @param string $label
  * @param string $mode
+ * @return array<string, mixed>|null 項目の情報（vtiger_field の列）。見つからないときは null
  */
 function getFieldByReportLabel($module, $label, $mode = 'label') {
 	$cacheLabel = VTCacheUtils::getReportFieldByLabel($module, $label);
@@ -75,7 +76,7 @@ function isReferenceUIType($uitype) {
  * @return bool
  */
 function IsDateField($reportColDetails) {
-	list($tablename, $colname, $module_field, $fieldname, $typeOfData) = split(":", $reportColDetails);
+	list($tablename, $colname, $module_field, $fieldname, $typeOfData) = explode(":", $reportColDetails);
 	if ($typeOfData == "D") {
 		return true;
 	} else {
@@ -141,26 +142,26 @@ function getReportFieldValue ($report, $picklistArray, $dbField, $valueArray, $f
 				$fieldvalue = vtranslate($frequency, $module);
 			}
 		}
-	}else if ($fieldType == 'currency' && $value != '') {
+	// 以下の $fieldType で分ける分岐の $field !== null は、$fieldType が入るのは $field を作ったときだけなので常に成り立つ
+	}else if ($fieldType == 'currency' && $value != '' && $field !== null) {
 		// Some of the currency fields like Unit Price, Total, Sub-total etc of Inventory modules, do not need currency conversion
 		if ($field->getUIType() == '72') {
 			$curid_value = explode("::", $value);
 			$currency_id = $curid_value[0];
 			$currency_value = $curid_value[1];
 			$cur_sym_rate = getCurrencySymbolandCRate($currency_id);
-			if ($value != '') {
-				if (($dbField->name == 'Products_Unit_Price')) { // need to do this only for Products Unit Price
-					if ($currency_id != 1) {
-						$currency_value = (float) $cur_sym_rate['rate'] * (float) $currency_value;
-					}
+			// 外側の条件で $value != '' を確かめているため、同じ判定は外した
+			if (($dbField->name == 'Products_Unit_Price')) { // need to do this only for Products Unit Price
+				if ($currency_id != 1) {
+					$currency_value = (float) $cur_sym_rate['rate'] * (float) $currency_value;
 				}
+			}
 
-				if ($operation == 'ExcelExport') {
-					$fieldvalue = $currency_value;
-				} else {
-					$formattedCurrencyValue = CurrencyField::convertToUserFormat($currency_value, null, true);
-					$fieldvalue = CurrencyField::appendCurrencySymbol($formattedCurrencyValue, $cur_sym_rate['symbol']);
-				}
+			if ($operation == 'ExcelExport') {
+				$fieldvalue = $currency_value;
+			} else {
+				$formattedCurrencyValue = CurrencyField::convertToUserFormat($currency_value, null, true);
+				$fieldvalue = CurrencyField::appendCurrencySymbol($formattedCurrencyValue, $cur_sym_rate['symbol']);
 			}
 		} else {
 			if ($operation == 'ExcelExport') {
@@ -180,7 +181,7 @@ function getReportFieldValue ($report, $picklistArray, $dbField, $valueArray, $f
 	} elseif (in_array($dbField->name,$report->ui101_fields) && !empty($value)) {
 		$entityNames = getEntityName('Users', $value);
 		$fieldvalue = $entityNames[$value];
-	} elseif( $fieldType == 'date' && !empty($value)) {
+	} elseif( $fieldType == 'date' && !empty($value) && $field !== null) {
 		if($module == 'Calendar' && ($field->getFieldName() == 'due_date' || $field->getFieldName() == 'date_start')) {
             if($field->getFieldName() == 'due_date'){
                 $endTime = $valueArray['calendar_end_time'];
@@ -202,7 +203,7 @@ function getReportFieldValue ($report, $picklistArray, $dbField, $valueArray, $f
 	} elseif( $fieldType == "datetime" && !empty($value)) {
 		$date = new DateTimeField($value);
 		$fieldvalue = $date->getDisplayDateTimeValue();
-	} elseif( $fieldType == 'time' && !empty($value) && $field->getFieldName()
+	} elseif( $fieldType == 'time' && !empty($value) && $field !== null && $field->getFieldName()
 			!= 'duration_hours') {
 		if($field->getFieldName() == "time_start" || $field->getFieldName() == "time_end") {
 			$date = new DateTimeField($value);
@@ -278,8 +279,8 @@ function getReportFieldValue ($report, $picklistArray, $dbField, $valueArray, $f
 function transformAdvFilterListToDBFormat($advFilterList) {
     $db = PearDatabase::getInstance();
     foreach($advFilterList as $k => $columnConditions) {
+        // 条件は必ず columnname などを持つ配列なので、空かどうかの判定は外した
         foreach($columnConditions['columns'] as $j => $columnCondition) {
-            if(empty($columnCondition)) continue;
 
             $advFilterColumn = $columnCondition["columnname"];
             $advFilterComparator = $columnCondition["comparator"];
@@ -291,12 +292,14 @@ function transformAdvFilterListToDBFormat($advFilterList) {
             list($module, $fieldLabel) = explode('_', $moduleFieldLabel, 2);
             $fieldInfo = getFieldByReportLabel($module, $fieldLabel);
             $fieldType = null;
+            $field = null;
             if(!empty($fieldInfo)) {
                 $field = WebserviceField::fromArray($db, $fieldInfo);
                 $fieldType = $field->getFieldDataType();
             }
 
-            if($fieldType == 'currency') {
+            // $fieldType が入るのは $field を作ったときだけ
+            if($fieldType == 'currency' && $field !== null) {
                 if($field->getUIType() == '72') {
                     $advFilterValue = Vtiger_Currency_UIType::convertToDBFormat($advFilterValue, null, true);
                 } else {
@@ -305,9 +308,9 @@ function transformAdvFilterListToDBFormat($advFilterList) {
             }
 
             $specialDateConditions = Vtiger_Functions::getSpecialDateTimeCondtions();
-            $tempVal = explode(",",$advFilterValue);
+            $tempVal = explode(",", (string) $advFilterValue);
             if(($columnInfo[4] == 'D' || ($columnInfo[4] == 'T' && $columnInfo[1] != 'time_start' && $columnInfo[1] != 'time_end') ||
-                            ($columnInfo[4] == 'DT')) && ($columnInfo[4] != '' && $advFilterValue != '' ) && !in_array($advFilterComparator, $specialDateConditions)) {
+                            ($columnInfo[4] == 'DT')) && ($advFilterValue != '' ) && !in_array($advFilterComparator, $specialDateConditions)) {
                 $val = Array();
                 for($i=0; $i<php7_count($tempVal); $i++) {
                     if(trim($tempVal[$i]) != '') {
@@ -337,7 +340,7 @@ function transformAdvFilterListToDBFormat($advFilterList) {
 /**
  * @param array<int, array{0: string, 1: string, 2: string}>|null $searchParams
  * @param int|string|false $filterId
- * @return string|false
+ * @return string|false|null 検索条件が無いときは false。PearDatabase::convert2Sql() の戻り値は null のこともある
  */
 function getReportSearchCondition($searchParams, $filterId) {
 	if (!empty($searchParams)) {

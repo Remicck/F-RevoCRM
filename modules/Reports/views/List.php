@@ -11,14 +11,14 @@
 class Reports_List_View extends Vtiger_Index_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
-	/** @var Vtiger_Paging_Model */
+	/** @var Vtiger_Paging_Model|null 初回の表示までは null */
 	public $pagingModel;
 
 	/** @var array<string, mixed>|false */
 	protected $listViewHeaders = false;
 	/** @var array<int|string, mixed>|false */
 	protected $listViewEntries = false;
-	/** @var int|string|false */
+	/** @var int|string|false|null 件数（query_result の値）。未取得のときは false */
 	protected $listViewCount   = false;
 
 	/**
@@ -292,7 +292,7 @@ class Reports_List_View extends Vtiger_Index_View {
 	/**
 	 * Function to get listView count
 	 * @param Vtiger_Request $request
-	 * @return int
+	 * @return string|null 件数（query_result の値）
 	 */
 	function getListViewCount(Vtiger_Request $request){
 		$folderId = $request->get('viewname');

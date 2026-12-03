@@ -13,6 +13,7 @@ require_once('modules/com_vtiger_workflow/tasks/VTEmailTask.inc');
 class VTSendNotificationTask extends VTEmailTask {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, mixed>|string|false|null キューに積むときの内容（JSON 文字列。組み立て中は配列） */
 	public $contents;
 
 	/**
@@ -25,6 +26,7 @@ class VTSendNotificationTask extends VTEmailTask {
 		$admin = $util->adminUser();
 		$module = $entity->getModuleName();
 
+		/** @var array{fromEmail: string, fromName: string|null, replyTo: string|null, toEmail: string, ccEmail: string, bccEmail: string, subject: string, content: string}|null $taskContents getContents() が false（宛先・送信元が無い）のときは null */
 		$taskContents = Zend_Json::decode($this->getContents($entity));
 		$fromEmail	= $taskContents['fromEmail'];
 		$fromName	= $taskContents['fromName'];
@@ -64,6 +66,7 @@ class VTSendNotificationTask extends VTEmailTask {
 		$trackURL = Vtiger_Functions::generateTrackingURL(['record'=>$entityId,'mailid'=>$emailId, 'method'=>'open']);
 		$content = "<img src='$trackURL' alt='' width='1' height='1'>$content";
 
+		$logo = ''; // 本文にロゴが無いときは未定義（null）のまま渡していた（send_mail は $logo == 1 だけを見るので既定値の '' と同じ）
 		if (stripos($content, '<img src="cid:logo" />')) {
 			$logo = 1;
 		}
@@ -93,6 +96,7 @@ class VTSendNotificationTask extends VTEmailTask {
 			$admin = $util->adminUser();
 			$entityCache = new VTEntityCache($admin);
 
+			/** @var string $entityOwnerId 担当の Webservice ID */
 			$entityOwnerId = $entity->get('assigned_user_id');
 			$entityId = $entity->getId();
 			$entity = $entityCache->forId($entityId);
@@ -117,11 +121,19 @@ class VTSendNotificationTask extends VTEmailTask {
 				$ownerFocus = CRMEntity::getInstance('Users');
 				$ownerFocus->retrieve_entity_info($ownerId, 'Users');
 
-				$dateTime = new DateTimeField($entity->get('date_start') .' '. $entity->get('time_start'));
+				/** @var string|null $dateStart */
+				$dateStart = $entity->get('date_start');
+				/** @var string|null $timeStart */
+				$timeStart = $entity->get('time_start');
+				$dateTime = new DateTimeField($dateStart .' '. $timeStart);
 				$entity->set('date_start', $dateTime->getDisplayDate($ownerFocus));
 				$entity->set('time_start', $dateTime->getDisplayTime($ownerFocus));
 
-				$dateTime = new DateTimeField($entity->get('due_date') .' '. $entity->get('time_end'));
+				/** @var string|null $dueDate */
+				$dueDate = $entity->get('due_date');
+				/** @var string|null $timeEnd */
+				$timeEnd = $entity->get('time_end');
+				$dateTime = new DateTimeField($dueDate .' '. $timeEnd);
 				$entity->set('due_date', $dateTime->getDisplayDate($ownerFocus));
 				$entity->set('time_end', $dateTime->getDisplayTime($ownerFocus));
 			}

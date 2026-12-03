@@ -17,6 +17,7 @@ class Settings_Workflows_Save_Action extends Settings_Vtiger_Basic_Action {
 		$recordId = $request->get('record');
 		$summary = $request->get('summary');
 		$moduleName = $request->get('module_name');
+		/** @var array<int|string, array{columns?: list<array{columnname: string, comparator: string, value: string, valuetype: string, column_condition: string, groupid: string}>|string, condition?: string}>|string|null $conditions 詳細検索の条件（グループ番号 => 条件）。条件の無いグループの columns は空文字 */
 		$conditions = $request->get('conditions');
 		$filterSavedInNew = $request->get('filtersavedinnew');
 		$executionCondition = $request->get('execution_condition');
@@ -54,6 +55,7 @@ class Settings_Workflows_Save_Action extends Settings_Vtiger_Basic_Action {
 		$workflowModel->set('execution_condition', $executionCondition);
 		$workflowModel->set('status', 1);
 
+		$workflowScheduleType = null; // スケジュール実行以外は未定義（null）のまま比べていた
 		if($executionCondition == '6') {
 			$schtime = $request->get("schtime");
 			if(!preg_match('/^[0-2]\d(:[0-5]\d){1,2}$/', $schtime) or substr($schtime,0,2)>23) {  // invalid time format

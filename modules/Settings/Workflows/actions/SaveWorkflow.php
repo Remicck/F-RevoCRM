@@ -74,6 +74,7 @@ class Settings_Workflows_SaveWorkflow_Action extends Vtiger_Action_Controller {
 		$workflowModel->set('execution_condition', $executionCondition);
 		$workflowModel->set('status', $status);
 		$workflowModel->set('name', $name);
+		$workflowScheduleType = null; // 定期実行（6）以外では使わない
 		if ($executionCondition == '6') {
 			$schtime = $request->get("schtime");
 			if (!preg_match('/^[0-2]\d(:[0-5]\d){1,2}$/', $schtime) or substr($schtime, 0, 2) > 23) {  // invalid time format

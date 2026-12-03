@@ -53,6 +53,7 @@ class VTExpressionsManager{
 
 	function fields($moduleName){
 		global $current_user;
+		/** @var array{fields: list<array{name: string, label: string}>} $result vtws_describe() の結果（必要な部分だけ） */
 		$result = vtws_describe($moduleName, $current_user);
 		$fields = $result['fields'];
 		$arr = array();

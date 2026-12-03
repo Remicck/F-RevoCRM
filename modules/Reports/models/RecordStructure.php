@@ -16,7 +16,8 @@ class Reports_RecordStructure_Model extends Vtiger_RecordStructure_Model {
 
 	/**
 	 * Function to get the values in stuctured format
-	 * @return array - values in structure array('block'=>array(fieldinfo));
+	 * 引数にモジュール名を 1 つ受け取る（func_get_args() で読む）
+	 * @return array<string, array<string, Vtiger_Field_Model>> - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
             list($moduleName) = func_get_args();
@@ -87,22 +88,26 @@ class Reports_RecordStructure_Model extends Vtiger_RecordStructure_Model {
 
 	/**
 	 * Function returns the Primary Module Record Structure
-	 * @return Vtiger_RecordStructure_Model
+	 * @return array<string, array<string, Vtiger_Field_Model>> ブロック名 => [項目名 => 項目]
 	 */
 	function getPrimaryModuleRecordStructure() {
-		$primaryModule = $this->getRecord()->getPrimaryModule();
+		/** @var Reports_Record_Model $reportModel Reports の記録モデルから作られる */
+		$reportModel = $this->getRecord();
+		$primaryModule = $reportModel->getPrimaryModule();
 		$primaryModuleRecordStructure = $this->getStructure($primaryModule);
 		return $primaryModuleRecordStructure;
 	}
 
 	/**
 	 * Function returns the Secondary Modules Record Structure
-	 * @return array of Vtiger_RecordSructure_Models>
+	 * @return array<string, array<string, array<string, Vtiger_Field_Model>>> モジュール名 => ブロック名 => [項目名 => 項目]
 	 */
 	function getSecondaryModuleRecordStructure() {
 		$recordStructureInstances = array();
 
-		$secondaryModule = $this->getRecord()->getSecondaryModules();
+		/** @var Reports_Record_Model $reportModel Reports の記録モデルから作られる */
+		$reportModel = $this->getRecord();
+		$secondaryModule = $reportModel->getSecondaryModules();
 		if (!empty($secondaryModule)) {
 			$moduleList = explode(':', $secondaryModule);
 

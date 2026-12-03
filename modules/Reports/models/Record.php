@@ -23,16 +23,18 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the id of the Report
-	 * @return int|string - Report Id
+	 * @return int|string|null - Report Id（DB から読んだ値は文字列、保存時に採番した値は int、未保存のときは null）
 	 */
 	public function getId() {
-		return $this->get('reportid');
+		/** @var int|string|null $reportId */
+		$reportId = $this->get('reportid');
+		return $reportId;
 	}
 
 	/**
 	 * Function to set the id of the Report
-	 * @param mixed $value - id value
-	 * @return object - current instance
+	 * @param int|string|false|null $value - id value（getUniqueID() の結果は採番できないとき false）
+	 * @return $this - current instance
 	 */
 	public function setId($value) {
 		return $this->set('reportid', $value);
@@ -40,10 +42,12 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Fuction to get the Name of the Report
-	 * @return string
+	 * @return string|null vtiger_report.reportname（NULL 可の列）か、保存時にリクエストから設定した値
 	 */
 	function getName() {
-		return $this->get('reportname');
+		/** @var string|null $reportName */
+		$reportName = $this->get('reportname');
+		return $reportName;
 	}
 
 	/**
@@ -145,6 +149,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		$self = new self();
 		$reportResult = $db->pquery('SELECT * FROM vtiger_report WHERE reportid = ?', array($recordId));
 		if($db->num_rows($reportResult)) {
+			/** @var array<int|string, string|null> $values 行があるので false にはならない */
 			$values = $db->query_result_rowdata($reportResult, 0);
 			$module = Vtiger_Module_Model::getInstance('Reports');
 			$self->setData($values)->setId($values['reportid'])->setModuleFromInstance($module);
@@ -236,6 +241,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	 * @return string
 	 */
 	function getReportType() {
+		/** @var string|null $reportType vtiger_report.reporttype（NULL 可）か、保存時にリクエストから設定した値 */
 		$reportType = $this->get('reporttype');
 		if(!empty($reportType)) {
 			return $reportType;
@@ -245,10 +251,12 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Returns the Reports Owner
-	 * @return int|string
+	 * @return int|string|null vtiger_report.owner（DB の値は文字列、NULL 可）
 	 */
 	function getOwner() {
-		return $this->get('owner');
+		/** @var int|string|null $owner */
+		$owner = $this->get('owner');
+		return $owner;
 	}
 
 	/**
@@ -261,7 +269,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Report enabled Modules
-	 * @return mixed
+	 * @return array<string, array<int, string>> 主モジュール => 関連モジュールの一覧
 	 */
 	function getReportRelatedModules() {
 		$report = $this->report;
@@ -288,7 +296,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Secondary Module fields
-	 * @return array<string, array<string, array<string, string>|null>>|null
+	 * @return array<string, array<string, array<string, string>|null>|null>|null
 	 */
 	function getSecondaryModuleFields() {
 		$report = $this->report;
@@ -300,7 +308,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function checks whether a non admin user is having permission to access record
 	 * and also function returns the list of shared records for a user, it parameter is true
-	 * @param string $reportType
+	 * @param string|null $reportType vtiger_report.sharingtype
 	 * @return bool
 	 */
 	function isRecordHasViewAccess($reportType){
@@ -363,7 +371,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		$primaryModule = $this->report->primodule;
 		for($i=0; $i<$db->num_rows($result); $i++) {
 			$column = $db->query_result($result, $i, 'columnname');
-			list($tableName, $columnName, $moduleFieldLabel, $fieldName, $type) = split(':', $column);
+			list($tableName, $columnName, $moduleFieldLabel, $fieldName, $type) = explode(":", (string) $column);
 			$fieldLabel  = explode('_', $moduleFieldLabel);
 			$module = $fieldLabel[0];
 			$dbFieldLabel = trim(str_replace(array($module, '_'), " ", $moduleFieldLabel));
@@ -387,7 +395,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Report Calculation Fields
-	 * @return mixed
+	 * @return list<string>
 	 */
 	function getSelectedCalculationFields() {
 		$db = PearDatabase::getInstance();
@@ -398,14 +406,16 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 		$columns = array();
 		for($i=0; $i<$db->num_rows($result); $i++) {
-			$columns[] = $db->query_result($result, $i, 'columnname');
+			/** @var string $column vtiger_reportsummary.columnname は主キーの一部で NULL にならない */
+			$column = $db->query_result($result, $i, 'columnname');
+			$columns[] = $column;
 		}
 		return $columns;
 	}
 
 	/**
 	 * Function returns Report Sort Fields
-	 * @return mixed
+	 * @return array<string, string|null> 列 => 並び順（vtiger_reportsortcol.sortorder）
 	 */
 	function getSelectedSortFields() {
 		$db = PearDatabase::getInstance();
@@ -426,7 +436,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Reports Standard Filters
-	 * @return array<string, string>
+	 * @return array<string, string|null>
 	 */
 	function getSelectedStandardFilter() {
 		$db = PearDatabase::getInstance();
@@ -462,12 +472,14 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Reports Advanced Filters
-	 * @return array<int, array{columns: array<int, array<string, mixed>>, condition: string}>|null
+	 * @return array<int, array{columns: array<int, array<string, mixed>>, condition: string}>
 	 */
 	function getSelectedAdvancedFilter() {
 		$report = $this->report;
 		$report->getAdvancedFilterList($this->getId());
-		return $report->advft_criteria;
+		/** @var array<int, array{columns: array<int, array<string, mixed>>, condition: string}> $advancedFilter getAdvancedFilterList() は必ず配列を入れる */
+		$advancedFilter = $report->advft_criteria;
+		return $advancedFilter;
 	}
 
 	/**
@@ -483,6 +495,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		//Newly created records are always as Private, only shared users can see report
 		$sharingType = 'Private';
 		
+		/** @var array<int, string>|string $members リクエストの members（共有先の qualified id。例: All::Users）。送られないときは '' */
 		$members = $this->get('members');
 		
 		if($members && php7_count($members) == 1){
@@ -534,8 +547,10 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 			$db->pquery('UPDATE vtiger_reportmodules SET primarymodule = ?,secondarymodules = ?, join_column = ? WHERE reportmodulesid = ?',
 					array($this->getPrimaryModule(), $this->getSecondaryModules(), $this->getJoinColumn(), $reportId));
 
+			/** @var string|null $description リクエストの reports_description */
+			$description = $this->get('description');
 			$db->pquery('UPDATE vtiger_report SET reportname = ?, description = ?, reporttype = ?, folderid = ?,sharingtype = ? WHERE
-				reportid = ?', array(decode_html($this->get('reportname')), decode_html($this->get('description')),
+				reportid = ?', array(decode_html($this->getName()), decode_html($description),
 					$this->get('reporttype'), $this->get('folderid'),$sharingType, $reportId));
 
 
@@ -571,8 +586,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 				$sortFields = $decoded;
 			}
 		}
+		/** @var array<int, array<int, string>>|string $sortFields リクエストの selected_sort_fields（[列, 並び順, 日付のまとめ方] の配列）。送られないときは '' */
 
-		if(!empty($sortFields)){
+		if(!empty($sortFields) && is_array($sortFields)){
 			$i = 0;
 			foreach($sortFields as $fieldInfo) {
 				$db->pquery('INSERT INTO vtiger_reportsortcol(sortcolid, reportid, columnname, sortorder) VALUES (?,?,?,?)',
@@ -605,6 +621,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 				$calculationFields = $decoded;
 			}
 		}
+		/** @var array<int, string>|string $calculationFields リクエストの selected_calculation_fields（列の配列）。送られないときは '' */
 
 		for ($i=0; $i<php7_count($calculationFields); $i++) {
 			$db->pquery('INSERT INTO vtiger_reportsummary (reportsummaryid, summarytype, columnname) VALUES (?,?,?)',
@@ -619,6 +636,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	function saveStandardFilter() {
 		$db = PearDatabase::getInstance();
 
+		/** @var array{field: string, type: string, start: string, end: string}|'' $standardFilter リクエストの standard_fiter（現在の画面は送っておらず ''） */
 		$standardFilter = $this->get('standardFilter');
 		if(!empty($standardFilter)) {
 			$db->pquery('INSERT INTO vtiger_reportdatefilter (datefilterid, datecolumnname, datefilter, startdate, enddate)
@@ -635,6 +653,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		$db = PearDatabase::getInstance();
 
 		$reportId = $this->getId();
+		/** @var array<int, array{id: int|string, type: string}>|null $sharingInfo 設定している箇所は無く、常に null */
 		$sharingInfo = $this->get('sharingInfo');
 		for($i=0; $i<php7_count($sharingInfo); $i++) {
 			$db->pquery('INSERT INTO vtiger_reportsharing(reportid, shareid, setype) VALUES (?,?,?)',
@@ -648,8 +667,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
         $db->pquery('DELETE FROM vtiger_report_sharerole WHERE reportid=?',array($reportId));
         $db->pquery('DELETE FROM vtiger_report_sharers WHERE reportid=?',array($reportId));
 		
+		/** @var array<int, string>|string $members リクエストの members（共有先の qualified id。例: Users:1）。送られないときは '' */
 		$members = $this->get('members');
-		if(!empty($members)) {
+		if(!empty($members) && is_array($members)) {
 			$noOfMembers = php7_count($members);
 			for ($i = 0; $i < $noOfMembers; ++$i) {
 				$id = $members[$i];
@@ -691,6 +711,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 				$selectedFields = $decoded;
 			}
 		}
+		/** @var array<int, string>|string $selectedFields リクエストの selected_fields（列の配列）。送られないときは '' */
 
 		if(!empty($selectedFields)){
 		   for($i=0 ;$i<php7_count($selectedFields);$i++) {
@@ -710,20 +731,20 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		$db = PearDatabase::getInstance();
 
 		$reportId = $this->getId();
+		/** @var array<int|string, array{columns: array<int|string, array{columnname: string, comparator: string, value: string|null, column_condition: string}>, condition?: string, conditionexpression?: string}>|string $advancedFilter リクエストの advanced_filter。送られないときは '' */
 		$advancedFilter = $this->get('advancedFilter');
-		if(!empty($advancedFilter)) {
+		if(!empty($advancedFilter) && is_array($advancedFilter)) {
 
 			$db->pquery('DELETE FROM vtiger_relcriteria WHERE queryid = ?', array($reportId));
 			$db->pquery('DELETE FROM vtiger_relcriteria_grouping WHERE queryid = ?', array($reportId));
 
+			// グループ・条件は画面（AdvanceFilter.js の getValues()）が必ずキーを持つ連想配列で送るため、空のときに飛ばす判定は外した
 			foreach($advancedFilter as $groupIndex => $groupInfo) {
-				if(empty($groupInfo)) continue;
-
 				$groupColumns = $groupInfo['columns'];
-				$groupCondition = $groupInfo['condition'];
+				// 最後のグループには condition が無い（未定義のキーは null として読んでいた）
+				$groupCondition = $groupInfo['condition'] ?? null;
 
 				foreach($groupColumns as $columnIndex => $columnCondition) {
-					if(empty($columnCondition)) continue;
 
 					$advFilterColumn = $columnCondition["columnname"];
 					$advFilterComparator = $columnCondition["comparator"];
@@ -736,12 +757,14 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 					list($module, $fieldLabel) = explode('_', $moduleFieldLabel, 2);
 					$fieldInfo = getFieldByReportLabel($module, $fieldLabel);
 					$fieldType = null;
+					$field = null;
 					if(!empty($fieldInfo)) {
 						$field = WebserviceField::fromArray($db, $fieldInfo);
 						$fieldType = $field->getFieldDataType();
 					}
 
-					if($fieldType == 'currency') {
+					// $fieldType が入るのは $field を作ったときだけ
+					if($fieldType == 'currency' && $field !== null) {
 						if($field->getUIType() == '72') {
 							// Some of the currency fields like Unit Price, Totoal , Sub-total - doesn't need currency conversion during save
 							$advFilterValue = Vtiger_Currency_UIType::convertToDBFormat($advFilterValue, null, true);
@@ -751,9 +774,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 					}
 
 					$specialDateConditions = Vtiger_Functions::getSpecialDateTimeCondtions();
-					$tempVal = explode(",",$advFilterValue);
+					$tempVal = explode(",", (string) $advFilterValue);
 					if(($columnInfo[4] == 'D' || ($columnInfo[4] == 'T' && $columnInfo[1] != 'time_start' && $columnInfo[1] != 'time_end') ||
-									($columnInfo[4] == 'DT')) && ($columnInfo[4] != '' && $advFilterValue != '' ) && !in_array($advFilterComparator, $specialDateConditions)) {
+									($columnInfo[4] == 'DT')) && ($advFilterValue != '' ) && !in_array($advFilterComparator, $specialDateConditions)) {
 						$val = Array();
 						for($i=0; $i<php7_count($tempVal); $i++) {
 							if(trim($tempVal[$i]) != '') {
@@ -793,7 +816,8 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 					$advancedFilter[$groupIndex]["conditionexpression"] = $groupConditionExpression;
 				}
 
-				$groupConditionExpression = $advancedFilter[$groupIndex]["conditionexpression"];
+				// 条件の無いグループには conditionexpression が無い（未定義のキーは null として読んでいた）
+				$groupConditionExpression = $advancedFilter[$groupIndex]["conditionexpression"] ?? null;
 				if(empty($groupConditionExpression)) continue; // Case when the group doesn't have any column criteria
 
 				$db->pquery("INSERT INTO vtiger_relcriteria_grouping(groupid, queryid, group_condition, condition_expression) VALUES (?,?,?,?)",
@@ -844,31 +868,36 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	 * @return string $query (by removing all columns)
 	 */
 	function generateCountQuery($query){
+        /** @var list<string> $from 正規表現は固定で、preg_split() は失敗しない */
         $from = preg_split("/ from /i", $query, 2);
 		//If we select the same field in select and grouping/soring then it will include order by and query failure will happen
+        /** @var list<string> $fromAndWhereQuery */
         $fromAndWhereQuery = preg_split('/ order by /i', $from[1]);
 		$sql = "SELECT count(*) AS count FROM ".$fromAndWhereQuery[0];
 		return $sql;
 	}
 	/**
 	 * Function returns report's data
-	 * @param Vtiger_Paging_Model $pagingModel
-	 * @param string|bool $filterQuery
+	 * @param Vtiger_Paging_Model $pagingModel 呼び出し元は必ず渡す（渡さないと getStartIndex() の呼び出しで致命的エラーになっていたため、既定値 false を外した）
+	 * @param string|bool $filterQuery generateData() は条件が無いとき true を渡す（SQL に " and 1" が付く）
 	 * @return array<string, mixed>
 	 */
-	function getReportData($pagingModel = false, $filterQuery = false) {
+	function getReportData($pagingModel, $filterQuery = false) {
 		$reportRun = ReportRun::getInstance($this->getId());
+		/** @var array<string, mixed> $data PDF 形式は data（行の配列）と count（件数）の配列を返す */
 		$data = $reportRun->GenerateReport('PDF', $filterQuery, true, $pagingModel->getStartIndex(), $pagingModel->getPageLimit());
 		return $data;
 	}
 
 	/**
 	 * @param string|null $query
-	 * @return int|string
+	 * @return int|string|null 件数（query_result の値）
 	 */
 	function getReportsCount($query = null){
-		if($query == null)
+		if($query == null) {
+			/** @var string $query generateCountQuery() で作った件数の SQL */
 			$query = $this->get('recordCountQuery');
+		}
 		global $adb;
 		$count = 0;
 		$result = $adb->pquery($query, array());
@@ -895,14 +924,16 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	function getReportXLS($type = false) {
 		$reportRun = ReportRun::getInstance($this->getId());
 		$advanceFilterSql = $this->getAdvancedFilterSQL();
+		/** @var string $rootDirectory */
 		$rootDirectory = vglobal('root_directory');
+		/** @var string $tmpDir */
 		$tmpDir = vglobal('tmp_dir');
 
-		$tempFileName = tempnam($rootDirectory.$tmpDir, 'xlsx');
+		$tempFileName = (string) tempnam($rootDirectory.$tmpDir, 'xlsx');
 		$fileName = decode_html($this->getName()).'.xlsx';
 		$reportRun->writeReportToExcelFile($tempFileName, $advanceFilterSql);
 
-		if(isset($_SERVER['HTTP_USER_AGENT']) && strpos($_SERVER['HTTP_USER_AGENT'], 'MSIE')) {
+		if(isset($_SERVER['HTTP_USER_AGENT']) && is_string($_SERVER['HTTP_USER_AGENT']) && strpos($_SERVER['HTTP_USER_AGENT'], 'MSIE')) {
 			header('Pragma: public');
 			header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
 		}
@@ -912,8 +943,11 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		header('Content-Disposition: attachment; filename="'.$fileName.'"');
 
 		$fp = fopen($tempFileName, 'rb');
-		fpassthru($fp);
-		fclose($fp);
+		// 開けないときは fpassthru(false) が TypeError で止まっていた
+		if ($fp !== false) {
+			fpassthru($fp);
+			fclose($fp);
+		}
 		@unlink($tempFileName);
 	}
 
@@ -925,14 +959,16 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	function getReportCSV($type = false) {
 		$reportRun = ReportRun::getInstance($this->getId());
 		$advanceFilterSql = $this->getAdvancedFilterSQL();
+		/** @var string $rootDirectory */
 		$rootDirectory = vglobal('root_directory');
+		/** @var string $tmpDir */
 		$tmpDir = vglobal('tmp_dir');
 
-		$tempFileName = tempnam($rootDirectory.$tmpDir, 'csv');
+		$tempFileName = (string) tempnam($rootDirectory.$tmpDir, 'csv');
 		$reportRun->writeReportToCSVFile($tempFileName, $advanceFilterSql);
 		$fileName = decode_html($this->getName());
 
-		if(isset($_SERVER['HTTP_USER_AGENT']) && strpos($_SERVER['HTTP_USER_AGENT'],'MSIE')) {
+		if(isset($_SERVER['HTTP_USER_AGENT']) && is_string($_SERVER['HTTP_USER_AGENT']) && strpos($_SERVER['HTTP_USER_AGENT'],'MSIE')) {
 			header('Pragma: public');
 			header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
 		}
@@ -949,21 +985,28 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 //		echo "\xEF\xBB\xBF";
 
 		$fp = fopen($tempFileName, 'rb');
-		fpassthru($fp);
-		fclose($fp);
+		// 開けないときは fpassthru(false) が TypeError で止まっていた
+		if ($fp !== false) {
+			fpassthru($fp);
+			fclose($fp);
+		}
 		@unlink($tempFileName);
 	}
 
 	/**
 	 * Function returns data in printable format
-	 * @return array{data: mixed, total: mixed}
+	 * @return array{data: array{0: string, 1: int|null}, total: string|null}
 	 */
 	function getReportPrint() {
 		$reportRun = ReportRun::getInstance($this->getId());
 		$advanceFilterSql = $this->getAdvancedFilterSQL();
 		$data = array();
-		$data['data'] = $reportRun->GenerateReport('PRINT', $advanceFilterSql);
-		$data['total'] = $reportRun->GenerateReport('PRINT_TOTAL', $advanceFilterSql);
+		/** @var array{0: string, 1: int|null} $printData PRINT 形式は [行の HTML, 件数] を返す */
+		$printData = $reportRun->GenerateReport('PRINT', $advanceFilterSql);
+		$data['data'] = $printData;
+		/** @var string|null $printTotal PRINT_TOTAL 形式は合計の HTML を返す（集計列が無いときは null） */
+		$printTotal = $reportRun->GenerateReport('PRINT_TOTAL', $advanceFilterSql);
+		$data['total'] = $printTotal;
 		return $data;
 	}
 
@@ -1099,7 +1142,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 						++$or;
 					}
 				}
-				if($and == php7_count($columns)-1 && php7_count($columns) != 1) {
+				if($and == php7_count($columns)-1) {
 					$allGroupColumns = array_merge($allGroupColumns, $group['columns']);
 				} else {
 					$anyGroupColumns = array_merge($anyGroupColumns, $group['columns']);
@@ -1122,7 +1165,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 *  Function used to tranform the standard filter as like as advanced filter format
-	 *	@return list<array<string, string>>|false array of tranformed standard filter
+	 *	@return list<array<string, string|null>>|false array of tranformed standard filter
 	 */
 	public function transformStandardFilter(){
 		$standardFilter = $this->getSelectedStandardFilter();
@@ -1130,7 +1173,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 			$tranformedStandardFilter = array();
 			$tranformedStandardFilter['comparator'] = 'bw';
 
-			$fields = explode(':',$standardFilter['columnname']);
+			$fields = explode(':', (string) $standardFilter['columnname']);
             $standardReports = array('Last Month Activities', 'This Month Activities');
 			if($fields[1] == 'createdtime' || $fields[1] == 'modifiedtime' ||($fields[0] == 'vtiger_activity' && $fields[1] == 'date_start')){
                 if(in_array($this->get('reportname'), $standardReports)){
@@ -1157,6 +1200,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	 * @return string
 	 */
 	function getAdvancedFilterSQL() {
+		/** @var array<int|string, array{columns: array<int|string, array{columnname: string, comparator: string, value: string|null, column_condition: string}>, condition?: string, conditionexpression?: string}>|string $advancedFilter リクエストの advanced_filter。送られないときは '' */
 		$advancedFilter = $this->get('advancedFilter');
 
 		$advancedFilterCriteria = array();
@@ -1164,7 +1208,8 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		if(is_array($advancedFilter)) {
 			foreach($advancedFilter as $groupIndex => $groupInfo) {
 				$groupColumns = $groupInfo['columns'];
-				$groupCondition = $groupInfo['condition'];
+				// 最後のグループには condition が無い（未定義のキーは null として読んでいた）
+				$groupCondition = $groupInfo['condition'] ?? null;
 
 				if (empty ($groupColumns)) {
 					unset($advancedFilter[1]['condition']);
@@ -1190,10 +1235,10 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to generate data for advanced filter conditions
-	 * @param Vtiger_Paging_Model $pagingModel
+	 * @param Vtiger_Paging_Model $pagingModel 呼び出し元は必ず渡す（getReportData() と同じ理由で既定値 false を外した）
 	 * @return array<string, mixed>
 	 */
-	public function generateData($pagingModel = false) {
+	public function generateData($pagingModel) {
 		$filterQuery = $this->getAdvancedFilterSQL();
 		if (!$filterQuery) {
 			$filterQuery = true;
@@ -1263,27 +1308,28 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
-	 * @return mixed
+	 * @return array<int, int|string> 選択したレポートの ID
 	 */
 	public static function getRecordsListFromRequest(Vtiger_Request $request) {
 		$folderId = $request->get('viewname');
+		/** @var string $module */
 		$module = $request->get('module');
+		/** @var array<int, int|string>|'all'|'' $selectedIds リクエストの selected_ids（ID の配列か all。送られないときは ''） */
 		$selectedIds = $request->get('selected_ids');
+		/** @var list<int|string>|'' $excludedIds リクエストの excluded_ids（ID の配列。送られないときは ''） */
 		$excludedIds = $request->get('excluded_ids');
 		$searchParams = $request->get('search_params');
 		$searchParams = $searchParams[0];
 
 		if(!empty($selectedIds) && $selectedIds != 'all') {
-			if(!empty($selectedIds) && php7_count($selectedIds) > 0) {
+			if(php7_count($selectedIds) > 0) {
 				return $selectedIds;
 			}
 		}
 
 		$reportFolderModel = Reports_Folder_Model::getInstance();
 		$reportFolderModel->set('folderid', $folderId);
-		if($reportFolderModel) {
-			return $reportFolderModel->getRecordIds($excludedIds,$module, $searchParams);
-		}
+		return $reportFolderModel->getRecordIds($excludedIds,$module, $searchParams);
 	}
 
 	/**
@@ -1334,7 +1380,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
-	 * @return string
+	 * @return string|null vtiger_reporttype.data（NULL 可の列）。行が無いときは ''
 	 */
 	function getReportTypeInfo() {
 		$db = PearDatabase::getInstance();
