@@ -29,6 +29,8 @@ parameters:
         - include
         - includes
         - vtlib
+        - data
+        - cron
         - tests
     # 同梱の外部ライブラリは解析しない（直す対象ではないため）。クラスの探索には scanDirectories で使う。
     excludePaths:
@@ -51,6 +53,7 @@ parameters:
         - include
         - includes
         - vtlib
+        - data
         - libraries
     ignoreErrors:
         # '/(?<=' . preg_quote('$loop-limit-', '/') . ')...' のように preg_quote() で組み立てた後読みを、

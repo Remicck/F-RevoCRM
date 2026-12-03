@@ -2,6 +2,3540 @@
 
 $ignoreErrors = [];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "&" between string\\|false and 1 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function array_key_exists\\(\\) with 1 and array\\{0\\: string, 1\\: string, 2\\: string, 3\\: string, 4\\: string, 5\\?\\: non\\-empty\\-string\\} will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function array_key_exists\\(\\) with 2 and array\\{0\\: string, 1\\: string, 2\\: string, 3\\: string, 4\\: string, 5\\?\\: non\\-empty\\-string\\} will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function array_key_exists\\(\\) with 2 and array\\{list\\<string\\>, list\\<non\\-falsy\\-string\\>, list\\<string\\>\\} will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function array_key_exists\\(\\) with 3 and array\\{0\\: string, 1\\: string, 2\\: string, 3\\: string, 4\\: string, 5\\?\\: non\\-empty\\-string\\} will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_a\\(\\) with SMTP and \'SMTP\' will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_null\\(\\) with SMTP will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
+	'count' => 2,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_null\\(\\) with int will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_null\\(\\) with string will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_object\\(\\) with SMTP will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function set_magic_quotes_runtime\\(\\) on a separate line has no effect\\.$#',
+	'identifier' => 'function.resultUnused',
+	'count' => 2,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'bits\' on array\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot cast array\\|string to string\\.$#',
+	'identifier' => 'cast.string',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
+	'identifier' => 'arguments.count',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^If condition is always true\\.$#',
+	'identifier' => 'if.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:addOrEnqueueAnAddress\\(\\) should return bool but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:addrAppend\\(\\) has parameter \\$addr with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:addrFormat\\(\\) has parameter \\$addr with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:doCallback\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:doCallback\\(\\) has parameter \\$bcc with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:doCallback\\(\\) has parameter \\$cc with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:doCallback\\(\\) has parameter \\$to with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:edebug\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:encodeQP\\(\\) should return string but returns string\\|null\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:getAllRecipientAddresses\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:getAttachments\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:getBccAddresses\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:getCcAddresses\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:getCustomHeaders\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:getReplyToAddresses\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:getToAddresses\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:getTranslations\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:mb_pathinfo\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:normalizeBreaks\\(\\) should return string but returns string\\|null\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:parseAddresses\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:sign\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method PHPMailer\\:\\:smtpConnect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'extension\' might not exist on array\\|string\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 2 might not exist on array\\{0\\: non\\-falsy\\-string, 1\\: non\\-falsy\\-string, 2\\?\\: \';base64\'\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$domain of function idn_to_ascii expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$haystack of function stristr expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$html of method PHPMailer\\:\\:html2text\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$key of function openssl_pkey_free expects OpenSSLAsymmetricKey, OpenSSLAsymmetricKey\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$key of function openssl_pkey_get_details expects OpenSSLAsymmetricKey, OpenSSLAsymmetricKey\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$prefix of function uniqid expects string, int\\<1, max\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$private_key of function openssl_pkey_get_private expects array\\|OpenSSLAsymmetricKey\\|OpenSSLCertificate\\|string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$separator of function explode expects non\\-empty\\-string, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of method PHPMailer\\:\\:encodeString\\(\\) expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function htmlentities expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of method PHPMailer\\:\\:normalizeBreaks\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$length of function chunk_split expects int\\<1, max\\>, int\\<min, 71\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$offset of function substr expects int, int\\<0, max\\>\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$start of function mb_substr expects int, float\\|int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$value of method PHPMailer\\:\\:headerLine\\(\\) expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$length of function mb_substr expects int\\|null, float given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$private_key of function openssl_private_encrypt expects array\\|OpenSSLAsymmetricKey\\|OpenSSLCertificate\\|string, OpenSSLAsymmetricKey\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$private_key of function openssl_sign expects array\\|OpenSSLAsymmetricKey\\|OpenSSLCertificate\\|string, OpenSSLAsymmetricKey\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#5 \\$params of method PHPMailer\\:\\:mailPassthru\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$CustomHeader type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$RecipientsQueue type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$ReplyTo type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$ReplyToQueue type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$SMTPOptions type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$Sendmail \\(string\\) does not accept string\\|false\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 2,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$SingleToArray type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$all_recipients type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$attachment type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$bcc type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$boundary type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$cc type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$language type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$to type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Undefined variable\\: \\$$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$_SERVER in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.variable',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.phpmailer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method OAuth\\:\\:getOauth64\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method NTLMResponse\\(\\) on an unknown class ntlm_sasl_client_class\\.$#',
+	'identifier' => 'class.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method initialize\\(\\) on an unknown class ntlm_sasl_client_class\\.$#',
+	'identifier' => 'class.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method typeMsg1\\(\\) on an unknown class ntlm_sasl_client_class\\.$#',
+	'identifier' => 'class.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method typeMsg3\\(\\) on an unknown class ntlm_sasl_client_class\\.$#',
+	'identifier' => 'class.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Instantiated class ntlm_sasl_client_class not found\\.$#',
+	'identifier' => 'class.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMTP\\:\\:connect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMTP\\:\\:errorHandler\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMTP\\:\\:getDebugOutput\\(\\) should return string but returns \\(callable\\)\\|string\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMTP\\:\\:getError\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMTP\\:\\:getServerExtList\\(\\) return type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMTP\\:\\:parseHelloFields\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMTP\\:\\:sendCommand\\(\\) has parameter \\$expect with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMTP\\:\\:setDebugLevel\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMTP\\:\\:setDebugOutput\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMTP\\:\\:setError\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMTP\\:\\:setTimeout\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMTP\\:\\:setVerp\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMTP\\:\\:startTLS\\(\\) should return bool but returns bool\\|int\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'AUTH\' might not exist on array\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 3,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 2 might not exist on array\\{0\\: non\\-falsy\\-string, 1\\: non\\-falsy\\-string&numeric\\-string, 2\\?\\: non\\-falsy\\-string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 3 on string in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.offset',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function htmlentities expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$detail of method SMTP\\:\\:setError\\(\\) expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$detail of method SMTP\\:\\:setError\\(\\) expects string, int\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$detail of method SMTP\\:\\:setError\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$length of function substr expects int\\|null, int\\<0, max\\>\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$smtp_code of method SMTP\\:\\:setError\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#4 \\$smtp_code_ex of method SMTP\\:\\:setError\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Path in require_once\\(\\) "extras/ntlm_sasl_client\\.php" is not a file or it does not exist\\.$#',
+	'identifier' => 'requireOnce.fileNotFound',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property SMTP\\:\\:\\$error type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property SMTP\\:\\:\\$last_smtp_transaction_id \\(string\\) does not accept false\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property SMTP\\:\\:\\$last_smtp_transaction_id \\(string\\) does not accept null\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property SMTP\\:\\:\\$server_caps type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property SMTP\\:\\:\\$smtp_conn \\(resource\\) does not accept null\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property SMTP\\:\\:\\$smtp_conn \\(resource\\) does not accept resource\\|false\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 2,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property SMTP\\:\\:\\$smtp_transaction_id_patterns type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$fields in empty\\(\\) always exists and is not falsy\\.$#',
+	'identifier' => 'empty.variable',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/class.smtp.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$assigned_user might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/intimateTaskStatus.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function sendmail\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/send_mail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function sendmail\\(\\) has parameter \\$contents with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/send_mail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function sendmail\\(\\) has parameter \\$filename with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/send_mail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function sendmail\\(\\) has parameter \\$from with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/send_mail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function sendmail\\(\\) has parameter \\$mail_server with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/send_mail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function sendmail\\(\\) has parameter \\$mail_server_password with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/send_mail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function sendmail\\(\\) has parameter \\$mail_server_username with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/send_mail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function sendmail\\(\\) has parameter \\$smtp_auth with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/send_mail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function sendmail\\(\\) has parameter \\$subject with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/send_mail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function sendmail\\(\\) has parameter \\$to with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/cron/send_mail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property \\$this\\(CRMEntity\\)\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 7,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property \\$this\\(CRMEntity\\)\\:\\:\\$tab_name_index\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property \\$this\\(CRMEntity\\)\\:\\:\\$table_index\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$checkFlagArr\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$column_fields\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 25,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$customFieldTable\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$db\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 65,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$default_order_by\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$default_sort_order\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 20,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$importable_fields\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$isWorkFlowFieldUpdate\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$list_fields\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$list_fields_names\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$log\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 7,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$moduleName\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 10,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$module_name\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$object_name\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 5,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$required_fields\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$sortby_fields\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$special_functions\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$tab_name\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 4,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$tab_name_index\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 11,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$table_index\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 16,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$table_name\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 19,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property TrackableObject\\:\\:\\$changed\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property object\\:\\:\\$moduleName\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to property \\$assigned_user_id on an unknown class UsersLastImport\\.$#',
+	'identifier' => 'class.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to property \\$bean_id on an unknown class UsersLastImport\\.$#',
+	'identifier' => 'class.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to property \\$bean_type on an unknown class UsersLastImport\\.$#',
+	'identifier' => 'class.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \'_hidden\' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:create_list_query\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:get_where\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:save_module\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method object\\:\\:getColumnFieldNames\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method save\\(\\) on an unknown class UsersLastImport\\.$#',
+	'identifier' => 'class.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'error\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 4,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 4,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'original_name\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 4,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'size\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset 0 on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset mixed on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Class TrackableObject implements generic interface ArrayAccess but does not specify its types\\: TKey, TValue$#',
+	'identifier' => 'missingType.generics',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Class TrackableObject implements generic interface IteratorAggregate but does not specify its types\\: TKey, TValue$#',
+	'identifier' => 'missingType.generics',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Instantiated class UsersLastImport not found\\.$#',
+	'identifier' => 'class.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Loose comparison using \\=\\= between string and \'delete\' will always evaluate to false\\.$#',
+	'identifier' => 'equal.alwaysFalse',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Loose comparison using \\=\\= between string and \'update\' will always evaluate to false\\.$#',
+	'identifier' => 'equal.alwaysFalse',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:__timediff\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:__timediff\\(\\) has parameter \\$d1 with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:__timediff\\(\\) has parameter \\$d2 with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:add_related_to\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:add_related_to\\(\\) has parameter \\$fieldname with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:apply_field_security\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:apply_field_security\\(\\) has parameter \\$moduleName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:buildSearchQueryForFieldTypes\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:buildSearchQueryForFieldTypes\\(\\) has parameter \\$uitypes with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:buildSearchQueryForFieldTypes\\(\\) has parameter \\$value with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:checkIfCustomTableExists\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:checkIfCustomTableExists\\(\\) has parameter \\$tablename with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:checkModuleSeqNumber\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:checkModuleSeqNumber\\(\\) has parameter \\$column with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:checkModuleSeqNumber\\(\\) has parameter \\$no with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:checkModuleSeqNumber\\(\\) has parameter \\$table with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:clearSingletonSaveFields\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:constructCustomQueryAddendum\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:constructCustomQueryAddendum\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:constructCustomQueryAddendum\\(\\) has parameter \\$tablename with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:createColumnAliasForField\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:createColumnAliasForField\\(\\) has parameter \\$fieldinfo with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:deleteRelation\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:deleteRelation\\(\\) has parameter \\$table_name with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:delete_related_module\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:delete_related_module\\(\\) has parameter \\$crmid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:delete_related_module\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:delete_related_module\\(\\) has parameter \\$with_crmid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:delete_related_module\\(\\) has parameter \\$with_module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:filterInactiveFields\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:generateReportsQuery\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:generateReportsQuery\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:generateReportsQuery\\(\\) has parameter \\$queryPlanner with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:generateReportsSecQuery\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:generateReportsSecQuery\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:generateReportsSecQuery\\(\\) has parameter \\$queryPlanner with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:generateReportsSecQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:generateReportsSecQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getInstance\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getInstance\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getListButtons\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getListButtons\\(\\) has parameter \\$app_strings with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getListViewSecurityParameter\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getListViewSecurityParameter\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getModuleSeqInfo\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getModuleSeqInfo\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminAccessControlQuery\\(\\) has parameter \\$scope with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminAccessQuery\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminAccessQuery\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminAccessQuery\\(\\) has parameter \\$parentRole with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminAccessQuery\\(\\) has parameter \\$user with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminAccessQuery\\(\\) has parameter \\$userGroups with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminModuleAccessQuery\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminModuleAccessQuery\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminModuleAccessQuery\\(\\) has parameter \\$user with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminUserAccessQuery\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminUserAccessQuery\\(\\) has parameter \\$parentRole with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminUserAccessQuery\\(\\) has parameter \\$user with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminUserAccessQuery\\(\\) has parameter \\$userGroups with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminUserGroupAccessQuery\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getNonAdminUserGroupAccessQuery\\(\\) has parameter \\$userGroups with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getOldFileName\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getOldFileName\\(\\) has parameter \\$notesid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getOrderBy\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getQueryForDuplicates\\(\\) has parameter \\$ignoreEmpty with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getQueryForDuplicates\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getQueryForDuplicates\\(\\) has parameter \\$requiredTables with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getQueryForDuplicates\\(\\) has parameter \\$selectedColumns with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getQueryForDuplicates\\(\\) has parameter \\$tableColumns with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getRelationQuery\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getRelationQuery\\(\\) has parameter \\$column_name with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getRelationQuery\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getRelationQuery\\(\\) has parameter \\$queryPlanner with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getRelationQuery\\(\\) has parameter \\$reportid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getRelationQuery\\(\\) has parameter \\$secmodule with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getRelationQuery\\(\\) has parameter \\$table_name with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getReportsUiType10Query\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getReportsUiType10Query\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getReportsUiType10Query\\(\\) has parameter \\$queryPlanner with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getSequnceNumber\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getSequnceNumber\\(\\) has parameter \\$curid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:getSortOrder\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_activities\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_activities\\(\\) has parameter \\$actions with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_activities\\(\\) has parameter \\$cur_tab_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_activities\\(\\) has parameter \\$id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_activities\\(\\) has parameter \\$rel_tab_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_attachments\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_attachments\\(\\) has parameter \\$actions with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_attachments\\(\\) has parameter \\$cur_tab_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_attachments\\(\\) has parameter \\$id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_attachments\\(\\) has parameter \\$rel_tab_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_column_value\\(\\) has invalid return type Column\\.$#',
+	'identifier' => 'class.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_column_value\\(\\) has parameter \\$columnname with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_column_value\\(\\) has parameter \\$datatype with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_column_value\\(\\) has parameter \\$fieldname with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_column_value\\(\\) has parameter \\$fldvalue with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_column_value\\(\\) has parameter \\$uitype with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_column_value\\(\\) should return Column but returns int\\.$#',
+	'identifier' => 'return.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_column_value\\(\\) should return Column but returns null\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_comments\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_comments\\(\\) has parameter \\$relatedRecordId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_dependents_list\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_dependents_list\\(\\) has parameter \\$cur_tab_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_dependents_list\\(\\) has parameter \\$id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_dependents_list\\(\\) has parameter \\$rel_tab_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_dependents_list\\(\\) has parameter \\$relationId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_fieldrelated_list\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_fieldrelated_list\\(\\) has parameter \\$actions with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_fieldrelated_list\\(\\) has parameter \\$cur_tab_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_fieldrelated_list\\(\\) has parameter \\$id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_fieldrelated_list\\(\\) has parameter \\$rel_tab_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_full_list\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_full_list\\(\\) has parameter \\$order_by with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_full_list\\(\\) has parameter \\$where with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_related_list\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_related_list\\(\\) has parameter \\$actions with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_related_list\\(\\) has parameter \\$cur_tab_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_related_list\\(\\) has parameter \\$id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:get_related_list\\(\\) has parameter \\$rel_tab_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:initImportableFields\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:initImportableFields\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:initRequiredFields\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:initRequiredFields\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:initSortByField\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:initSortByField\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:initialize\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:insertIntoCrmEntity\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:insertIntoCrmEntity\\(\\) has parameter \\$fileid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:insertIntoCrmEntity\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:insertIntoEntityTable\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:insertIntoEntityTable\\(\\) has parameter \\$fileid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:insertIntoEntityTable\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:insertIntoEntityTable\\(\\) has parameter \\$table_name with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:insertTags_atImportMode\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:insertTags_atImportMode\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:isBulkSaveMode\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:isModuleSequenceConfigured\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:isModuleSequenceConfigured\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:isTimeStampNoChangeMode\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:isViewed\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:isViewed\\(\\) has parameter \\$crmid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:listQueryNonAdminChange\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:listQueryNonAdminChange\\(\\) has parameter \\$query with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:listQueryNonAdminChange\\(\\) has parameter \\$scope with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:markAsViewed\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:markAsViewed\\(\\) has parameter \\$userid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:mark_deleted\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:mark_deleted\\(\\) has parameter \\$id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:process_full_list_query\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:process_full_list_query\\(\\) has parameter \\$query with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:process_list_query\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:process_list_query\\(\\) has parameter \\$limit with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:process_list_query\\(\\) has parameter \\$max_per_page with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:process_list_query\\(\\) has parameter \\$query with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:process_list_query\\(\\) has parameter \\$row_offset with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:process_special_fields\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:resolve_query_result_value\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:resolve_query_result_value\\(\\) has parameter \\$columnname with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:resolve_query_result_value\\(\\) has parameter \\$index with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:resolve_query_result_value\\(\\) has parameter \\$result with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:restore\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:restore\\(\\) has parameter \\$id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:restore\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:restoreRelatedRecords\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:restoreRelatedRecords\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:restoreRelatedRecords\\(\\) has parameter \\$record with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:retrieve_by_string_fields\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:retrieve_by_string_fields\\(\\) has parameter \\$encode with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:retrieve_by_string_fields\\(\\) has parameter \\$fields_array with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:retrieve_entity_info\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:retrieve_entity_info\\(\\) has parameter \\$allowDeleted with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:retrieve_entity_info\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:retrieve_entity_info\\(\\) has parameter \\$record with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:save\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:save\\(\\) has parameter \\$fileid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:save\\(\\) has parameter \\$module_name with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:save_related_module\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:save_related_module\\(\\) has parameter \\$crmid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:save_related_module\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:save_related_module\\(\\) has parameter \\$with_crmid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:save_related_module\\(\\) has parameter \\$with_module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:saveentity\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:saveentity\\(\\) has parameter \\$fileid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:saveentity\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:setModuleSeqNumber\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:setModuleSeqNumber\\(\\) has parameter \\$mode with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:setModuleSeqNumber\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:setModuleSeqNumber\\(\\) has parameter \\$req_no with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:setModuleSeqNumber\\(\\) has parameter \\$req_str with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:setRelationTables\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:setRelationTables\\(\\) has parameter \\$secmodule with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:setupTemporaryTable\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:setupTemporaryTable\\(\\) has parameter \\$parentRole with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:setupTemporaryTable\\(\\) has parameter \\$tabId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:setupTemporaryTable\\(\\) has parameter \\$tableName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:setupTemporaryTable\\(\\) has parameter \\$user with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:setupTemporaryTable\\(\\) has parameter \\$userGroups with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:trackLinkedInfo\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:trackLinkedInfo\\(\\) has parameter \\$crmid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:trackLinkedInfo\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:trackLinkedInfo\\(\\) has parameter \\$with_crmid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:trackLinkedInfo\\(\\) has parameter \\$with_module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:trackUnLinkedInfo\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:trackUnLinkedInfo\\(\\) has parameter \\$crmid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:trackUnLinkedInfo\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:trackUnLinkedInfo\\(\\) has parameter \\$with_crmid with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:trackUnLinkedInfo\\(\\) has parameter \\$with_module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:track_view\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:track_view\\(\\) has parameter \\$current_module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:track_view\\(\\) has parameter \\$id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:track_view\\(\\) has parameter \\$user_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:transferRelatedRecords\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:transferRelatedRecords\\(\\) has parameter \\$entityId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:transferRelatedRecords\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:transferRelatedRecords\\(\\) has parameter \\$transferEntityIds with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:transform_export_value\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:transform_export_value\\(\\) has parameter \\$key with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:transform_export_value\\(\\) has parameter \\$value with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:trash\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:trash\\(\\) has parameter \\$id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:trash\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:unlinkDependencies\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:unlinkDependencies\\(\\) has parameter \\$id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:unlinkDependencies\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:unlinkRelationship\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:unlinkRelationship\\(\\) has parameter \\$id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:unlinkRelationship\\(\\) has parameter \\$return_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:unlinkRelationship\\(\\) has parameter \\$return_module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:updateBasicInformation\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:updateBasicInformation\\(\\) has parameter \\$id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:updateBasicInformation\\(\\) has parameter \\$ignoreModules with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:updateBasicInformation\\(\\) has parameter \\$modulename with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:updateMissingSeqNumber\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:updateMissingSeqNumber\\(\\) has parameter \\$module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:uploadAndSaveFile\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:uploadAndSaveFile\\(\\) has parameter \\$attachmentType with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method CRMEntity\\:\\:uploadAndSaveFile\\(\\) has parameter \\$file_details with no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method TrackableObject\\:\\:__construct\\(\\) has parameter \\$value with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method TrackableObject\\:\\:getChanged\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method TrackableObject\\:\\:getColumnFieldNames\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method TrackableObject\\:\\:getColumnFields\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method TrackableObject\\:\\:pauseTracking\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method TrackableObject\\:\\:restartTracking\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method TrackableObject\\:\\:resumeTracking\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method TrackableObject\\:\\:startTracking\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'fieldname\' does not exist on string\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<Array\\> \\$fieldinfo \\- field information\\)\\: Unexpected token "\\<", expected type at offset 65 on line 3$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<Array\\> \\$requiredTables\\)\\: Unexpected token "\\<", expected type at offset 212 on line 7$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<Boolean\\> \\$ignoreEmpty\\)\\: Unexpected token "\\<", expected type at offset 178 on line 6$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<Integer\\> \\$record \\- crmid of record\\)\\: Unexpected token "\\<", expected type at offset 61 on line 3$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<String\\> \\$module \\- module name\\)\\: Unexpected token "\\<", expected type at offset 108 on line 4$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<String\\> \\$module\\)\\: Unexpected token "\\<", expected type at offset 79 on line 3$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<String\\> \\$selectedColumns\\)\\: Unexpected token "\\<", expected type at offset 141 on line 5$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<String\\> \\$tableColumns\\)\\: Unexpected token "\\<", expected type at offset 107 on line 4$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<type\\> \\$module\\)\\: Unexpected token "\\<", expected type at offset 19 on line 3$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<type\\> \\$parentRole\\)\\: Unexpected token "\\<", expected type at offset 43 on line 4$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<type\\> \\$parentRole\\)\\: Unexpected token "\\<", expected type at offset 69 on line 5$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<type\\> \\$user\\)\\: Unexpected token "\\<", expected type at offset 19 on line 3$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<type\\> \\$user\\)\\: Unexpected token "\\<", expected type at offset 45 on line 4$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<type\\> \\$userGroups\\)\\: Unexpected token "\\<", expected type at offset 61 on line 3$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<type\\> \\$userGroups\\)\\: Unexpected token "\\<", expected type at offset 73 on line 5$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(\\<type\\> \\$userGroups\\)\\: Unexpected token "\\<", expected type at offset 99 on line 6$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(Array List of Entity Id\'s from which related records need to be transfered\\)\\: Unexpected token "List", expected variable at offset 136 on line 4$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(Integer Id of the the Record to which the related records are to be moved\\)\\: Unexpected token "Id", expected variable at offset 224 on line 5$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(Integer This module record number\\)\\: Unexpected token "This", expected variable at offset 143 on line 4$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(Integer This module record number\\)\\: Unexpected token "This", expected variable at offset 173 on line 4$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(String Related module name\\)\\: Unexpected token "Related", expected variable at offset 187 on line 5$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(String Related module name\\)\\: Unexpected token "Related", expected variable at offset 217 on line 5$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(String This module name\\)\\: Unexpected token "This", expected variable at offset 102 on line 3$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(String This module name\\)\\: Unexpected token "This", expected variable at offset 107 on line 3$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(String This module name\\)\\: Unexpected token "This", expected variable at offset 137 on line 3$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(mixed Integer or Array of related module record number\\)\\: Unexpected token "Integer", expected variable at offset 224 on line 6$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(mixed Integer or Array of related module record number\\)\\: Unexpected token "Integer", expected variable at offset 254 on line 6$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @param has invalid value \\(string fieldname \\- the related to field name\\)\\: Unexpected token "fieldname", expected variable at offset 135 on line 4$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^PHPDoc tag @return has invalid value \\(\\<String\\> field value\\)\\: Unexpected token "\\<", expected type at offset 116 on line 4$#',
+	'identifier' => 'phpDoc.parseError',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$file_details of function validateImageFile expects string, array given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$hour of function mktime expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$key of function vglobal expects type, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function stripslashes expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, \\(float\\|int\\) given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$tableName of static method Vtiger_Functions\\:\\:isUserSpecificFieldTable\\(\\) expects type, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<string\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, list\\<mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$arrays of function array_diff_assoc expects an array of values castable to string, array\\<array\\<string, mixed\\>\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$minute of function mktime expects int\\|null, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$file_details of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects array, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$second of function mktime expects int\\|null, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#4 \\$month of function mktime expects int\\|null, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#5 \\$day of function mktime expects int\\|null, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#6 \\$year of function mktime expects int\\|null, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Part \\$file_details \\(array\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$__inactive_fields_filtered \\(array\\) does not accept default value of type false\\.$#',
+	'identifier' => 'property.defaultValue',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$__inactive_fields_filtered \\(array\\) does not accept true\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$__inactive_fields_filtered type has no value type specified in iterable type array\\.$#',
+	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$mode has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$ownedby has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$recordSource has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property TrackableObject\\:\\:\\$storage has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property TrackableObject\\:\\:\\$tracking has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property TrackableObject\\:\\:\\$trackingEnabled has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Undefined variable\\: \\$currentModule$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Undefined variable\\: \\$current_user_groups$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Undefined variable\\: \\$current_user_parent_role_seq$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Undefined variable\\: \\$defaultOrgSharingPermission$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Undefined variable\\: \\$fileindex$#',
+	'identifier' => 'variable.undefined',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Undefined variable\\: \\$insertion_mode$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Undefined variable\\: \\$is_admin$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Undefined variable\\: \\$profileGlobalPermission$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Undefined variable\\: \\$query$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$attachmentid might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$column might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$current_user_groups might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$defaultOrgSharingPermission might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$duplicateCheckClause might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$em might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$entityData might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$fields might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 5,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$filename might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$fldvalue might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$joinKey might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$rel_mod might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$rel_tab_name might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$tableColumnsString might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 4,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$tables might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$update might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$updateColumnNames might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$updateFieldNameColumnNameMap might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$update_params might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$value might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:Tracker\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:delete_history\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:delete_history\\(\\) has parameter \\$item_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:delete_history\\(\\) has parameter \\$user_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:delete_item_history\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:delete_item_history\\(\\) has parameter \\$item_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:get_recently_viewed\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:get_recently_viewed\\(\\) has parameter \\$module_name with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:get_recently_viewed\\(\\) has parameter \\$user_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:prune_history\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:prune_history\\(\\) has parameter \\$user_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:track_view\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:track_view\\(\\) has parameter \\$current_module with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:track_view\\(\\) has parameter \\$item_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:track_view\\(\\) has parameter \\$item_summary with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Tracker\\:\\:track_view\\(\\) has parameter \\$user_id with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Tracker\\:\\:\\$column_fields has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Tracker\\:\\:\\$db has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Tracker\\:\\:\\$log has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Tracker\\:\\:\\$table_name has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$per might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/data/Tracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to method set\\(\\) on an unknown class The\\.$#',
+	'identifier' => 'class.notFound',
+	'count' => 4,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:computeDelta\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:computeDelta\\(\\) has parameter \\$moduleName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:computeDelta\\(\\) has parameter \\$recordId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:fetchEntity\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:fetchEntity\\(\\) has parameter \\$moduleName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:fetchEntity\\(\\) has parameter \\$recordId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getCurrentValue\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getCurrentValue\\(\\) has parameter \\$fieldName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getCurrentValue\\(\\) has parameter \\$moduleName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getCurrentValue\\(\\) has parameter \\$recordId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getEntityDelta\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getEntityDelta\\(\\) has parameter \\$forceFetch with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getEntityDelta\\(\\) has parameter \\$moduleName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getEntityDelta\\(\\) has parameter \\$recordId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getNewEntity\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getNewEntity\\(\\) has parameter \\$moduleName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getNewEntity\\(\\) has parameter \\$recordId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getOldEntity\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getOldEntity\\(\\) has parameter \\$moduleName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getOldEntity\\(\\) has parameter \\$recordId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getOldValue\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getOldValue\\(\\) has parameter \\$fieldName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getOldValue\\(\\) has parameter \\$moduleName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:getOldValue\\(\\) has parameter \\$recordId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:handleEvent\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:handleEvent\\(\\) has parameter \\$entityData with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:handleEvent\\(\\) has parameter \\$eventName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:hasChanged\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:hasChanged\\(\\) has parameter \\$fieldName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:hasChanged\\(\\) has parameter \\$fieldValue with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:hasChanged\\(\\) has parameter \\$isCheckOrg with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:hasChanged\\(\\) has parameter \\$moduleName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:hasChanged\\(\\) has parameter \\$recordId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:hasChangedWithPostTranslatedWording\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:hasChangedWithPostTranslatedWording\\(\\) has parameter \\$fieldName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:hasChangedWithPostTranslatedWording\\(\\) has parameter \\$fieldValue with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:hasChangedWithPostTranslatedWording\\(\\) has parameter \\$isCheckOrg with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:hasChangedWithPostTranslatedWording\\(\\) has parameter \\$moduleName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:hasChangedWithPostTranslatedWording\\(\\) has parameter \\$recordId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:setEntityDelta\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:setEntityDelta\\(\\) has parameter \\$entityDelta with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:setEntityDelta\\(\\) has parameter \\$moduleName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:setEntityDelta\\(\\) has parameter \\$recordId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:setNewEntity\\(\\) has no return type specified\\.$#',
+	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:setNewEntity\\(\\) has parameter \\$moduleName with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:setNewEntity\\(\\) has parameter \\$newEntity with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method VTEntityDelta\\:\\:setNewEntity\\(\\) has parameter \\$recordId with no type specified\\.$#',
+	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property VTEntityDelta\\:\\:\\$entityDelta has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property VTEntityDelta\\:\\:\\$newEntity has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property VTEntityDelta\\:\\:\\$oldEntity has no type specified\\.$#',
+	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/VTEntityDelta.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$list_link_field\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -19276,18 +22810,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method getOldValue\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method hasChanged\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method importRecord\\(\\) on class\\-string\\|object\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -19771,12 +23293,6 @@ $ignoreErrors[] = [
 	'message' => '#^Function updateStk\\(\\) has parameter \\$qty with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class VTEntityDelta not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
@@ -31192,12 +34708,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method getEntityDelta\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access an offset on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
@@ -31230,12 +34740,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class VTEntityDelta not found\\.$#',
-	'identifier' => 'class.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
@@ -33502,21 +37006,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method getEntityDelta\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'sendnotification\' on Vtiger_Record_Model\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class VTEntityDelta not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
@@ -41303,12 +44795,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method hasChanged\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/ContactsHandler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function Contacts_sendCustomerPortalLoginDetails\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -41323,12 +44809,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/ContactsHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class VTEntityDelta not found\\.$#',
-	'identifier' => 'class.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Contacts/ContactsHandler.php',
 ];
@@ -59661,24 +63141,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method getCurrentValue\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDeskHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getOldValue\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDeskHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method hasChanged\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 7,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDeskHandler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function HelpDesk_nofifyOnPortalTicketCreation\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -59724,12 +63186,6 @@ $ignoreErrors[] = [
 	'message' => '#^Function HelpDesk_notifyParentOnTicketChange\\(\\) has parameter \\$entityData with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDeskHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class VTEntityDelta not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDeskHandler.php',
 ];
 $ignoreErrors[] = [
@@ -66243,24 +69699,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getCurrentValue\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/InvoiceHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getOldValue\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Invoice/InvoiceHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class VTEntityDelta not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/InvoiceHandler.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method InvoiceHandler\\:\\:handleEvent\\(\\) has no return type specified\\.$#',
@@ -77953,18 +81391,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModTracker/ModTrackerHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method getEntityDelta\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModTracker/ModTrackerHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getNewEntity\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModTracker/ModTrackerHandler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'currentValue\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -77973,12 +81399,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'oldValue\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModTracker/ModTrackerHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class VTEntityDelta not found\\.$#',
-	'identifier' => 'class.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModTracker/ModTrackerHandler.php',
 ];
@@ -90320,24 +93740,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getCurrentValue\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrderHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getOldValue\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrderHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class VTEntityDelta not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrderHandler.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method PurchaseOrderHandler\\:\\:handleEvent\\(\\) has no return type specified\\.$#',
@@ -128282,12 +131684,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property DefaultDataPopulator\\:\\:\\$db\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1689,
-	'path' => __DIR__ . '/modules/Users/DefaultDataPopulator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property DefaultDataPopulator\\:\\:\\$log\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -136676,24 +140072,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Vtiger/handlers/FieldEventHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getEntityDelta\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vtiger/handlers/FollowRecordHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getNewEntity\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vtiger/handlers/FollowRecordHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class VTEntityDelta not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vtiger/handlers/FollowRecordHandler.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Left side of && is always true\\.$#',
@@ -154577,27 +157955,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/WSAPPLogs.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method getNewEntity\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WorkFlowHandlers/WSAPPAssignToTracker.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to method getOwnerFields\\(\\) on an unknown class Intance\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WorkFlowHandlers/WSAPPAssignToTracker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method hasChanged\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WorkFlowHandlers/WSAPPAssignToTracker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class VTEntityDelta not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/WSAPP/WorkFlowHandlers/WSAPPAssignToTracker.php',
 ];
 $ignoreErrors[] = [
@@ -156839,20 +160199,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityCache.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method getOldEntity\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityCache.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
 	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityCache.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class VTEntityDelta not found\\.$#',
-	'identifier' => 'class.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityCache.inc',
 ];
@@ -157151,18 +160499,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTJsonCondition.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method getOldValue\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTJsonCondition.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method hasChanged\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTJsonCondition.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'fieldname\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 4,
@@ -157196,12 +160532,6 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'operation\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTJsonCondition.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class VTEntityDelta not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTJsonCondition.inc',
 ];
 $ignoreErrors[] = [
@@ -161921,12 +165251,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method getEntityDelta\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to method getId\\(\\) on an unknown class The\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 4,
@@ -161936,30 +165260,6 @@ $ignoreErrors[] = [
 	'message' => '#^Call to method getModuleFields\\(\\) on an unknown class Intance\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 4,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getOldEntity\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method handleEvent\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method setEntityDelta\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method setNewEntity\\(\\) on an unknown class VTEntityDelta\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
@@ -162002,12 +165302,6 @@ $ignoreErrors[] = [
 	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 3,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class VTEntityDelta not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 4,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
