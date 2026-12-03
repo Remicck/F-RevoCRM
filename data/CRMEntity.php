@@ -30,6 +30,41 @@ require_once 'include/RelatedListView.php';
 
 class CRMEntity {
 
+	// 以下は各モジュールのクラス（Accounts など）が値を設定し、このクラスの処理から参照するプロパティ。
+	// これまでは宣言されておらず動的プロパティになっていた（PHP 8.2 以降は非推奨）。
+	/** @var PearDatabase */
+	public $db;
+	/** @var Logger */
+	public $log;
+	/** @var int|string|null レコード ID */
+	public $id;
+	/** @var array<string, mixed> 項目名 => 値 */
+	public $column_fields;
+	/** @var string */
+	public $moduleName;
+	/** @var string 主テーブル名 */
+	public $table_name;
+	/** @var string 主テーブルの ID 列名 */
+	public $table_index;
+	/** @var list<string> */
+	public $tab_name;
+	/** @var array<string, string> テーブル名 => ID 列名 */
+	public $tab_name_index;
+	/** @var string */
+	public $object_name;
+	/** @var list<string> */
+	public $sortby_fields;
+	/** @var array<int, string> [テーブル名, ID 列名] */
+	public $customFieldTable;
+	/** @var array<string, array<string, string>> */
+	public $list_fields;
+	/** @var array<string, string> */
+	public $list_fields_name;
+	/** @var string */
+	public $default_order_by;
+	/** @var string */
+	public $default_sort_order;
+
 	var $ownedby;
 	var $recordSource = 'CRM';
 	var $mode;
@@ -48,7 +83,8 @@ class CRMEntity {
 	}
 
 	/**
-	 * @return object
+	 * @param string $module モジュール名
+	 * @return CRMEntity
 	 */
 	static function getInstance($module) {
 		$modName = $module;

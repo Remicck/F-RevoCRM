@@ -62,63 +62,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/cron/send_mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property \\$this\\(CRMEntity\\)\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 7,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property \\$this\\(CRMEntity\\)\\:\\:\\$tab_name_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property \\$this\\(CRMEntity\\)\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$checkFlagArr\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 25,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$customFieldTable\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$db\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 65,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$default_order_by\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$default_sort_order\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 20,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -134,27 +80,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$list_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$list_fields_names\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$log\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$list_link_field\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 7,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$moduleName\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 10,
+	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -164,51 +98,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$object_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$required_fields\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$sortby_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$special_functions\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$tab_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$tab_name_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 11,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 16,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 19,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -220,24 +118,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$customFieldTable\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$list_link_field\\.$#',
-	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
@@ -245,24 +125,6 @@ $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$moduleName\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$tab_name_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 16,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 23,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -296,6 +158,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between mixed and \'_hidden\' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
@@ -326,19 +194,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getColumnFieldNames\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with string will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_object\\(\\) with array\\<string, mixed\\> will always evaluate to false\\.$#',
 	'identifier' => 'function.impossibleType',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -392,6 +254,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot call method getChanged\\(\\) on array\\<string, mixed\\>\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method restartTracking\\(\\) on array\\<string, mixed\\>\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method startTracking\\(\\) on array\\<string, mixed\\>\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Class TrackableObject implements generic interface ArrayAccess but does not specify its types\\: TKey, TValue$#',
 	'identifier' => 'missingType.generics',
 	'count' => 1,
@@ -400,6 +280,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Class TrackableObject implements generic interface IteratorAggregate but does not specify its types\\: TKey, TValue$#',
 	'identifier' => 'missingType.generics',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^If condition is always true\\.$#',
+	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
@@ -536,8 +422,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:getInstance\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Method CRMEntity\\:\\:getInstance\\(\\) should return CRMEntity but returns object\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
@@ -1382,9 +1268,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$array of function array_diff_assoc expects an array of values castable to string, array\\<string, array\\<string, string\\>\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$file_details of function validateImageFile expects string, array given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -1394,9 +1292,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$moduleName of static method Vtiger_Functions\\:\\:getUserSpecificTableName\\(\\) expects type, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function rtrim expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -1414,13 +1330,19 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$tableName of static method Vtiger_Functions\\:\\:isUserSpecificFieldTable\\(\\) expects type, string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<string\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of static method CurrencyField\\:\\:convertToDBFormat\\(\\) expects float\\|int, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -1456,7 +1378,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$moduleName of static method Vtiger_Functions\\:\\:isUserSpecificFieldTable\\(\\) expects type, string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -1469,6 +1397,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$second of function mktime expects int\\|null, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -1526,6 +1460,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property CRMEntity\\:\\:\\$mode has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -1540,6 +1492,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property CRMEntity\\:\\:\\$recordSource has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$tab_name \\(list\\<string\\>\\) does not accept non\\-empty\\-list\\<string\\|type\\>\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
@@ -1672,7 +1630,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$fields might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 5,
+	'count' => 4,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -1697,6 +1655,12 @@ $ignoreErrors[] = [
 	'message' => '#^Variable \\$joinKey might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$modulecftable in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.variable',
+	'count' => 3,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -2576,12 +2540,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 4,
@@ -2614,18 +2572,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \' ORDER BY \' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:apply_field_security\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
@@ -3908,12 +3854,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 3,
@@ -3932,19 +3872,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getNonAdminAccessControlQuery\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getOrderByForFolder\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getOrderByForFolder\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getSortOrderForFolder\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getSortOrderForFolder\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
@@ -4364,7 +4298,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
@@ -4526,13 +4460,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
@@ -6914,18 +6842,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/FileRetrieve.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to method getEntityDefaultTableList\\(\\) on an unknown class Intance\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
@@ -7190,18 +7106,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 2,
@@ -7241,12 +7145,6 @@ $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method WebserviceEntityOperation\\:\\:updateParent\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 3,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:updateMissingSeqNumber\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
@@ -7372,7 +7270,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
+	'count' => 2,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset string on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
@@ -7685,24 +7589,6 @@ $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property VtigerLineItemOperation\\:\\:\\$providedTaxList\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$tab_name_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
@@ -10076,12 +9962,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_getModuleInstance\\(\\) should return CRMEntity but returns object\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function vtws_getModuleNameList\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -12114,24 +11994,6 @@ $ignoreErrors[] = [
 	'identifier' => 'isset.variable',
 	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$tab_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$tab_name_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property VtigerCRMObjectMeta\\:\\:\\$allowDuplicates\\.$#',
@@ -15632,18 +15494,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/events/VTEntityData.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/include/events/VTEntityData.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/include/events/VTEntityData.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\!\\= between \\*NEVER\\* and \'\' will always evaluate to true\\.$#',
 	'identifier' => 'notEqual.alwaysTrue',
 	'count' => 1,
@@ -18946,7 +18796,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 9,
+	'count' => 8,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
@@ -18958,24 +18808,18 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 3,
+	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 3,
+	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to static property \\$IMPORT_RECORD_CREATED on an unknown class Import_Data_Controller\\.$#',
 	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:trash\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
@@ -19742,13 +19586,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getListQuery\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:listQueryNonAdminChange\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getListQuery\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
@@ -20304,18 +20142,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getListViewSecurityParameter\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getNonAdminAccessControlQuery\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'Groups\' on 0\\|0\\.0\\|\'\'\\|\'0\'\\|array\\{\\}\\|false\\|null\\.$#',
@@ -21950,18 +21776,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:getWidget\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -22358,6 +22172,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$existingModules might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -22496,37 +22316,37 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$table_index on int\\|object\\.$#',
+	'message' => '#^Cannot access property \\$table_index on CRMEntity\\|int\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$table_name on int\\|object\\.$#',
+	'message' => '#^Cannot access property \\$table_name on CRMEntity\\|int\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method create_export_query\\(\\) on int\\|object\\.$#',
+	'message' => '#^Cannot call method create_export_query\\(\\) on CRMEntity\\|int\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getOrderBy\\(\\) on int\\|object\\.$#',
+	'message' => '#^Cannot call method getOrderBy\\(\\) on CRMEntity\\|int\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getSortOrder\\(\\) on int\\|object\\.$#',
+	'message' => '#^Cannot call method getSortOrder\\(\\) on CRMEntity\\|int\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method transform_export_value\\(\\) on int\\|object\\.$#',
+	'message' => '#^Cannot call method transform_export_value\\(\\) on CRMEntity\\|int\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
@@ -22652,30 +22472,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property PriceBooks\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$tab_name_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 9,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
@@ -22742,12 +22538,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildSearchQueryForFieldTypes\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:getUniqueID\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -22775,6 +22565,12 @@ $ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-list\\<string\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 2,
+	'path' => __DIR__ . '/include/utils/utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function method_exists\\(\\) with CRMEntity and \'setRelationTables\' will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
@@ -24158,24 +23954,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Accounts\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 9,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Array has 2 duplicate keys with value \'vtiger_seactivityrel\' \\("vtiger_seactivityrel", "vtiger_seactivityrel"\\)\\.$#',
 	'identifier' => 'array.duplicateKey',
 	'count' => 2,
@@ -24800,37 +24578,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Accounts\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Accounts\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Accounts\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Accounts\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Accounts\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Accounts\\:\\:\\$default_sort_order has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
@@ -24848,25 +24596,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Accounts\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Accounts\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Accounts\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Accounts\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
@@ -24897,36 +24627,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Accounts\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Accounts\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Accounts\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Accounts\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Accounts\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Accounts\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
@@ -25076,31 +24776,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Accounts/models/MassEditRecordStructure.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Accounts/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getRelatedContactsIds\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getRelatedContactsIds\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Accounts/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getRelatedPotentialIds\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getRelatedPotentialIds\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/models/Module.php',
@@ -25160,7 +24854,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Accounts/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getAccountHierarchy\\(\\)\\.$#',
+	'message' => '#^Property CRMEntity\\:\\:\\$id \\(int\\|string\\|null\\) does not accept mixed\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Accounts/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getAccountHierarchy\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/models/Record.php',
@@ -25230,18 +24930,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Assets\\:\\:create_export_query\\(\\) has parameter \\$where with no type specified\\.$#',
@@ -25370,21 +25058,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Assets/Assets.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Assets\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Assets\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Assets\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Property Assets\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Assets/Assets.php',
 ];
 $ignoreErrors[] = [
@@ -25394,37 +25070,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Assets/Assets.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Assets\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Assets\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Assets\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Assets\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Assets\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Assets\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Assets/Assets.php',
@@ -25460,37 +25106,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Assets/Assets.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Assets\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Assets\\:\\:\\$special_functions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Assets\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Assets\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Assets\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Assets\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Assets/Assets.php',
@@ -25598,18 +25214,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Assets/views/Detail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Activity\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 24,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Activity\\:\\:\\$object_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Activity\\:\\:\\$workflow_skip_field_array\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -25691,6 +25295,24 @@ $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'rem_minutes is \' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \' \\+1days\' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
@@ -26168,9 +25790,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$activity_id of method Activity\\:\\:activity_reminder\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$datetime of function strtotime expects string, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
+	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function trim expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
@@ -26222,36 +25856,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Activity\\:\\:\\$invitee_array has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -26276,25 +25880,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property Activity\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, array\\<int\\|string, string\\>\\>\\.$#',
+	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Activity\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
@@ -26319,36 +25911,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Activity\\:\\:\\$reminder_table has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
@@ -26996,13 +26558,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$time_zone\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$time_zone\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
@@ -27020,13 +26576,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'ORGANIZER;CN\\=\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'test/upload/\' and array\\<string\\>\\|string\\|null results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
@@ -27200,7 +26768,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of static method DateTimeField\\:\\:convertToUserTimeZone\\(\\) expects Users\\|null, object given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of static method DateTimeField\\:\\:convertToUserTimeZone\\(\\) expects Users\\|null, CRMEntity given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
@@ -27536,43 +27104,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/RenderRelatedListUI.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$invitee_parentid\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$invitee_parentid\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$is_allday\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$is_allday\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$is_not_invitees_update\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$is_not_invitees_update\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRecurringRecordsList\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
@@ -27724,6 +27274,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, bool\\|int given\\.$#',
 	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
@@ -30290,37 +29846,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/iCalExport.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$required_fields\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$required_fields\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:activity_reminder\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:initRequiredFields\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:activity_reminder\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
@@ -30578,18 +30110,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/FilterRecordStructure.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getCreateEventRecordUrl\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -30770,18 +30290,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$invitee_array\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -30807,18 +30315,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Record_Model\\:\\:\\$rawData\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$list_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$list_fields_name\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
@@ -31280,13 +30776,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/QuickCreateRecordStructure.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:deleteInviteeRecord\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:activity_reminder\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:activity_reminder\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:deleteInviteeRecord\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
@@ -31784,12 +31280,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Campaigns\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$list_fields\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 3,
@@ -32024,61 +31514,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Campaigns\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Campaigns\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Campaigns\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Campaigns\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Campaigns\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Campaigns\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Campaigns\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Campaigns\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Campaigns\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Campaigns\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
@@ -32097,36 +31539,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Campaigns\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Campaigns\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Campaigns\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Campaigns\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Campaigns\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Campaigns\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
@@ -32298,12 +31710,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Campaigns/views/RelatedList.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Contacts\\:\\:\\$object_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Array has 2 duplicate keys with value \'Potentials\' \\("Potentials", "Potentials"\\)\\.$#',
@@ -32948,37 +32354,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Contacts\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Contacts\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Contacts\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Contacts\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Contacts\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Contacts\\:\\:\\$default_sort_order has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
@@ -32990,25 +32366,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Contacts\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Contacts\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Contacts\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Contacts\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
@@ -33045,36 +32403,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Contacts\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Contacts\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Contacts\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Contacts\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Contacts\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Contacts\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
@@ -33188,7 +32516,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Contacts/models/Module.php',
@@ -33915,18 +33243,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property CustomView\\:\\:\\$escapemodule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$list_fields_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
@@ -35048,25 +34364,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$username\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$username\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:relatedIds\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method object\\:\\:relatedIds\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
@@ -35828,13 +35138,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/Response.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:insertintonotesrel\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:uploadAndSaveFile\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:insertintonotesrel\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
@@ -35864,7 +35168,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$crmid of method Contacts\\:\\:save_related_module\\(\\) expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$file_details of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
@@ -36452,24 +35768,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Dailyreports\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -36482,37 +35780,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property Dailyreports\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, list\\<string\\>\\>\\.$#',
+	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Dailyreports\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
@@ -36548,37 +35822,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Dailyreports\\:\\:\\$special_functions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
@@ -36774,24 +36018,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Dailyreports/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Documents\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 19,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'Entering create…\' and mixed results in an error\\.$#',
@@ -37070,6 +36296,42 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method Documents\\:\\:insertIntoAttachment\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$notesId of static method Documents_AuditLogger\\:\\:logCreate\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$notesId of static method Documents_AuditLogger\\:\\:logFileReplace\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$notesId of static method Documents_FileHasher\\:\\:computeAndSave\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of static method Documents_TextExtractor\\:\\:indexRecord\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function trim expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$fileHash of static method Documents_AuditLogger\\:\\:logCreate\\(\\) expects string\\|null, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -37094,6 +36356,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Part \\$filename \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Part \\$where \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
@@ -37106,61 +36374,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Documents\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Documents\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Documents\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Documents\\:\\:\\$default_note_name_dom has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Documents\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Documents\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Documents\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Documents\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Documents\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Documents\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
@@ -37185,36 +36405,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Documents\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Documents\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Documents\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Documents\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Documents\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Documents\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
@@ -37958,26 +37148,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/apis/RelationAPI.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Documents/apis/StarAPI.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/StarAPI.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$mode\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/StarAPI.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:insertIntoEntityTable\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Cannot call method startTracking\\(\\) on array\\<string, mixed\\>\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/apis/StarAPI.php',
 ];
@@ -40238,24 +39410,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/EmailTemplates/views/PopupAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Emails\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to property \\$att_details on an unknown class Webmails\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 2,
@@ -40622,49 +39776,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Emails\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Emails\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Emails\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Emails\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Emails\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Emails\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Emails\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Emails\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
@@ -40695,36 +39807,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Emails\\:\\:\\$rel_users_table has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Emails\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Emails\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Emails\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Emails\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Emails\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
@@ -42164,24 +41246,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/models/Mailer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Emails/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Emails/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Emails/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with Value will always evaluate to false\\.$#',
 	'identifier' => 'function.impossibleType',
 	'count' => 1,
@@ -42920,13 +41984,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/views/MassSaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$is_allday\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$is_allday\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Events/actions/Save.php',
@@ -42976,6 +42034,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
 	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Events/actions/Save.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/actions/Save.php',
 ];
@@ -43292,37 +42356,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Faq/Faq.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Faq\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/Faq.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Faq\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/Faq.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Faq\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/Faq.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Faq\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/Faq.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Faq\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/Faq.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Faq\\:\\:\\$default_sort_order has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Faq/Faq.php',
@@ -43334,25 +42368,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Faq/Faq.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Faq\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/Faq.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Faq\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/Faq.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Faq\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/Faq.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Faq\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Faq/Faq.php',
@@ -43371,36 +42387,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Faq\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/Faq.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Faq\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/Faq.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Faq\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/Faq.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Faq\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/Faq.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Faq\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/Faq.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Faq\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Faq/Faq.php',
@@ -45602,37 +44588,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/views/Sync.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property HelpDesk\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property HelpDesk\\:\\:\\$object_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'Entering create…\' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save_related_module\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:updateHelpDeskRelatedTo\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:updateHelpDeskRelatedTo\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:updateServiceContractState\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:updateServiceContractState\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
@@ -45878,6 +44846,30 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method HelpDesk\\:\\:insertIntoAttachment\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of method CRMEntity\\:\\:save_related_module\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$file_details of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -45896,37 +44888,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property HelpDesk\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property HelpDesk\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property HelpDesk\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property HelpDesk\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property HelpDesk\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property HelpDesk\\:\\:\\$default_sort_order has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
@@ -45938,25 +44900,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property HelpDesk\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property HelpDesk\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property HelpDesk\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, array\\<int\\|string, string\\>\\>\\.$#',
+	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property HelpDesk\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property HelpDesk\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
@@ -45987,36 +44937,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property HelpDesk\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property HelpDesk\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property HelpDesk\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property HelpDesk\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property HelpDesk\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property HelpDesk\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
@@ -46244,7 +45164,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/models/Module.php',
@@ -46370,6 +45290,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/views/Detail.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Home/models/Module.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Base_Model\\:\\:setParent\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -46377,12 +45303,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getParsedContent\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Home/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Home/models/Module.php',
@@ -46448,33 +45368,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Home/views/DashBoard.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Import_Data_Action\\:\\:\\$entityData\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:importRecord\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:importRecord\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:updateMissingSeqNumber\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
@@ -48548,21 +47450,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$content\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 4,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
 ];
 $ignoreErrors[] = [
@@ -48591,12 +47481,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:execute\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
@@ -49316,7 +48200,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/models/Module.php',
@@ -50234,18 +49118,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/views/SubProductsPopupAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Invoice\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Invoice\\:\\:\\$moduleName\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Invoice\\:\\:\\$name\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -50534,37 +49406,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Invoice\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Invoice\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Invoice\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Invoice\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Invoice\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Invoice\\:\\:\\$default_sort_order has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
@@ -50582,25 +49424,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Invoice\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Invoice\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Invoice\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Invoice\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
@@ -50625,36 +49449,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Invoice\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Invoice\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Invoice\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Invoice\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Invoice\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Invoice\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
@@ -51056,37 +49850,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Leads\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Leads\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Leads\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Property Leads\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Leads\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Leads\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Leads\\:\\:\\$default_sort_order has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
@@ -51104,25 +49874,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Leads\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Leads\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Leads\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Leads\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
@@ -51147,36 +49899,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Leads\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Leads\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Leads\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Leads\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Leads\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Leads\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
@@ -51362,7 +50084,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Leads/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Leads/models/Module.php',
@@ -51776,12 +50498,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/actions/Folder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'/cid\\:\' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
@@ -51790,12 +50506,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between mixed and non\\-falsy\\-string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
 ];
@@ -51872,7 +50582,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$linkfocus of method MailManager_Relate_Action\\:\\:__CreateNewEmail\\(\\) expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#2 \\$record of static method MailManager_Relate_Action\\:\\:buildDetailViewLink\\(\\) expects int, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
@@ -51882,12 +50592,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Documents\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'tmp_name\' on mixed\\.$#',
@@ -52308,36 +51012,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Config.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$mode\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:trash\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to method hasReadAccess\\(\\) on an unknown class Intance\\.$#',
@@ -53780,24 +52454,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$mode\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'/cid\\:\' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 2,
@@ -53819,12 +52475,6 @@ $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between string and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
@@ -54458,19 +53108,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Settings.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/actions/Extract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:doLogin\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:doLogin\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/actions/Extract.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_user_id\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieve_user_id\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/actions/Extract.php',
@@ -54560,12 +53204,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$content\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
@@ -54573,18 +53211,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$field_value_mapping\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$list_fields_name\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
@@ -54611,12 +53237,6 @@ $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$summary\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 6,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
 ];
 $ignoreErrors[] = [
@@ -54653,12 +53273,6 @@ $ignoreErrors[] = [
 	'message' => '#^Access to property \\$test on an unknown class A\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 7,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
 ];
 $ignoreErrors[] = [
@@ -54818,12 +53432,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildSearchQueryForFieldTypes\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'fieldname\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 3,
@@ -54968,18 +53576,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/650_to_660.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$tab_name_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to property \\$description on an unknown class A\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
@@ -55016,8 +53612,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildSearchQueryForFieldTypes\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Call to function is_array\\(\\) with array\\<string, string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
@@ -55082,12 +53678,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Part \\$index \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$emailFieldIds might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -55116,24 +53706,6 @@ $ignoreErrors[] = [
 	'identifier' => 'arguments.count',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/700_to_701.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$customFieldTable\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
@@ -56294,7 +54866,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/AlertDetailsWithMessage.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
@@ -56870,49 +55442,37 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$currency_code\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$currency_code\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$date_format\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$date_format\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$time_zone\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$time_zone\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:doLogin\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:doLogin\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_user_id\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieve_user_id\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
@@ -56984,7 +55544,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{object, mixed\\} given\\.$#',
+	'message' => '#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{CRMEntity, mixed\\} given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
@@ -57086,7 +55646,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/TaxByType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:create_list_query\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:create_list_query\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
@@ -58052,37 +56612,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:doLogin\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ical.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ical.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:doLogin\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieve_user_id\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ical.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:format\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_user_id\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ical.php',
@@ -58574,12 +57122,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ModComments\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModComments.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function is_string\\(\\) with unknown_type will always evaluate to false\\.$#',
 	'identifier' => 'function.impossibleType',
 	'count' => 2,
@@ -58718,24 +57260,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModComments.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ModCommentsCore\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ModCommentsCore\\:\\:create_export_query\\(\\) has parameter \\$where with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -58868,15 +57392,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ModCommentsCore\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ModCommentsCore\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Property ModCommentsCore\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
 ];
 $ignoreErrors[] = [
@@ -58892,37 +57410,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ModCommentsCore\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ModCommentsCore\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ModCommentsCore\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ModCommentsCore\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property ModCommentsCore\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, list\\<string\\>\\>\\.$#',
+	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property ModCommentsCore\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ModCommentsCore\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
@@ -58958,37 +57452,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ModCommentsCore\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property ModCommentsCore\\:\\:\\$special_functions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ModCommentsCore\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ModCommentsCore\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ModCommentsCore\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ModCommentsCore\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
@@ -59048,27 +57512,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 7,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:trackLinkedInfo\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Binary operation "\\." between mixed and \' \\[ \' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
 ];
 $ignoreErrors[] = [
@@ -59114,6 +57566,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$contactName might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -59144,7 +57602,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getWidget\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getWidget\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsWidgetHandler.php',
@@ -59375,12 +57833,6 @@ $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'index\\.php\\?module…\' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:get_comments\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/ModComments/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -60314,24 +58766,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property PBXManager\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PBXManager\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PBXManager\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property PBXManager\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -60339,18 +58773,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property PBXManager\\:\\:\\$def_detailview_recname has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PBXManager\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PBXManager\\:\\:\\$default_sort_order has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
@@ -60374,14 +58796,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property PBXManager\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PBXManager\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property PBXManager\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, array\\<int, string\\>\\>\\.$#',
+	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
 ];
@@ -60411,30 +58827,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property PBXManager\\:\\:\\$tabId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PBXManager\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PBXManager\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PBXManager\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PBXManager\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
@@ -60596,13 +58988,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PBXManager/callbacks/PBXManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:saveRecordWithArrray\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getActiveAdminUser\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PBXManager/connectors/PBXManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getActiveAdminUser\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:saveRecordWithArrray\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PBXManager/connectors/PBXManager.php',
@@ -62703,6 +61095,12 @@ Returns Export Potentials Query\\.\\)\\: Unexpected token "reference", expected 
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Part \\$accountid \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Part \\$order_by \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
@@ -62727,61 +61125,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Potentials\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Potentials\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Potentials\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Potentials\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Potentials\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Potentials\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Potentials\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Potentials\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property Potentials\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, array\\<int\\|string, string\\>\\>\\.$#',
+	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Potentials\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Potentials\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
@@ -62823,36 +61179,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Potentials\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Potentials\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Potentials\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Potentials\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Potentials\\:\\:\\$table_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$entries_list might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -62865,20 +61191,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/actions/Save.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:trackLinkedInfo\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/actions/Save.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Potentials_SaveAjax_Action\\:\\:\\$savedRecordId\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:trackLinkedInfo\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/actions/SaveAjax.php',
 ];
@@ -63027,7 +61341,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
@@ -63327,18 +61641,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property PriceBooks\\:\\:\\$entityData\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -63348,12 +61650,6 @@ $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property PriceBooks\\:\\:\\$entitydata\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property PriceBooks\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
@@ -63585,61 +61881,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property PriceBooks\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PriceBooks\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PriceBooks\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property PriceBooks\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property PriceBooks\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PriceBooks\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PriceBooks\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PriceBooks\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property PriceBooks\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PriceBooks\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
@@ -63663,38 +61911,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property PriceBooks\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PriceBooks\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PriceBooks\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PriceBooks\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PriceBooks\\:\\:\\$table_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$label might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$modulecftable in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
@@ -64023,8 +62247,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/models/Relation.php',
 ];
@@ -64036,12 +62260,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:updateListPrice\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/models/Relation.php',
@@ -64321,12 +62539,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/views/ProductPriceBookPopup.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Products\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 13,
-	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Products\\:\\:\\$isWorkFlowFieldUpdate\\.$#',
@@ -64773,6 +62985,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$productid of function getBaseConversionRateForProduct expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/Products.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function stripslashes expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -64809,61 +63027,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Products\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Products\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Products\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Products\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Products\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Products\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Products\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Products\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Products\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Products\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/Products.php',
@@ -64888,36 +63058,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Products\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Products\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Products\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Products\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Products\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Products\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/Products.php',
@@ -65451,12 +63591,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:trackLinkedInfo\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with array\\<non\\-empty\\-list\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
@@ -65679,12 +63813,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Relation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:deleteListPrice\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -65704,12 +63832,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:updateSubProductQuantity\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:trackUnLinkedInfo\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/Relation.php',
@@ -65769,7 +63891,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/RelationListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/RelationListView.php',
@@ -66087,43 +64209,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/views/SubProductQuantityUpdate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$mode\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getRelatedContactsIds\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getRelatedContactsIds\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Project/Project.php',
@@ -66381,6 +64467,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Project/Project.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$height of function imagecreate expects int\\<1, max\\>, float\\|int\\<0, max\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -66417,21 +64509,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Property Project\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
@@ -66447,37 +64527,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property Project\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, list\\<string\\>\\>\\.$#',
+	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Project\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Project/Project.php',
@@ -66513,37 +64569,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Project\\:\\:\\$special_functions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Project/Project.php',
@@ -66789,12 +64815,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:delete_related_module\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/models/Relation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Project_RelationListView_Model\\:\\:getCreateViewUrl\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -66957,18 +64977,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/views/RecipientPreferences.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method ProjectMilestone\\:\\:create_export_query\\(\\) has parameter \\$where with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -67095,21 +65103,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Property ProjectMilestone\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
 ];
 $ignoreErrors[] = [
@@ -67125,37 +65121,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property ProjectMilestone\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, array\\<int, string\\>\\>\\.$#',
+	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property ProjectMilestone\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
@@ -67191,37 +65163,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property ProjectMilestone\\:\\:\\$special_functions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
@@ -67297,18 +65239,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectMilestone/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ProjectTask\\:\\:create_export_query\\(\\) has parameter \\$where with no type specified\\.$#',
@@ -67485,21 +65415,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Property ProjectTask\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
 $ignoreErrors[] = [
@@ -67515,37 +65433,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property ProjectTask\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, list\\<string\\>\\>\\.$#',
+	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property ProjectTask\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
@@ -67581,37 +65475,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property ProjectTask\\:\\:\\$special_functions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
@@ -67813,18 +65677,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/ProjectTask/views/RecipientPreferences.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property PurchaseOrder\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property PurchaseOrder\\:\\:\\$moduleName\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\+" between mixed and mixed results in an error\\.$#',
@@ -68091,37 +65943,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property PurchaseOrder\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PurchaseOrder\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PurchaseOrder\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property PurchaseOrder\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PurchaseOrder\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PurchaseOrder\\:\\:\\$default_sort_order has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
@@ -68139,25 +65961,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property PurchaseOrder\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PurchaseOrder\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property PurchaseOrder\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PurchaseOrder\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
@@ -68182,36 +65986,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property PurchaseOrder\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PurchaseOrder\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PurchaseOrder\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PurchaseOrder\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PurchaseOrder\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PurchaseOrder\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
@@ -68329,18 +66103,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/QuotePDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Quotes\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Quotes\\:\\:\\$moduleName\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'Entering create…\' and mixed results in an error\\.$#',
@@ -68595,37 +66357,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Quotes\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$default_sort_order has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
@@ -68643,25 +66375,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Quotes\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
@@ -68674,12 +66388,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Quotes\\:\\:\\$new_schema has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$object_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
@@ -68698,36 +66406,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Quotes\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Quotes\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
@@ -68919,12 +66597,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/RecycleBin/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:restore\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/RecycleBin/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to method hasModulePermission\\(\\) on an unknown class Users_Privilege_Model\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
@@ -69034,6 +66706,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$callback of function call_user_func expects callable\\(\\)\\: mixed, array\\{class\\-string, \'getNonDeletableReco…\'\\} given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/RecycleBin/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/RecycleBin/models/Module.php',
@@ -69441,24 +67119,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$customFieldTable\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 10,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 4,
@@ -69495,39 +67155,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\.\\=" between mixed and string results in an error\\.$#',
 	'identifier' => 'assignOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:generateReportsQuery\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:generateReportsSecQuery\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getReportsNonAdminAccessControlQuery\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getReportsNonAdminAccessControlQuery\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getReportsUiType10Query\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 14,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -69862,12 +67510,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method ReportRun\\:\\:getGroupingList\\(\\) has parameter \\$reportid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getInstance\\(\\) has parameter \\$reportid with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
@@ -71619,12 +69261,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Reports\\:\\:\\$columnssummary has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -71638,12 +69274,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Reports\\:\\:\\$folderid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$id has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
@@ -71919,13 +69549,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getReportPDF\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getReportPDF\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:writeReportToExcelFile\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:writeReportToExcelFile\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
@@ -71997,6 +69627,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 11,
@@ -72034,12 +69670,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property VTScheduledReport\\:\\:\\$SCHEDULED_WEEKLY has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTScheduledReport\\:\\:\\$db has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
@@ -72231,15 +69861,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Reports_Chart_Model\\:\\:\\$parent\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$queryPlanner\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 2,
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$queryPlanner\\.$#',
+	'message' => '#^Access to an undefined property Reports_Chart_Model\\:\\:\\$parent\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 3,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
@@ -72267,13 +69897,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:generateData\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:sGetSQLforReport\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:sGetSQLforReport\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method object\\:\\:generateData\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
@@ -73089,30 +70719,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$tab_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$tab_name_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to offset \'end\' on an unknown class Value\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
@@ -73191,37 +70797,37 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Base_Model\\:\\:setId\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:GenerateReport\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:GenerateReport\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:RunTimeAdvFilter\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:RunTimeAdvFilter\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:sGetSQLforReport\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:sGetSQLforReport\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:writeReportToCSVFile\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:writeReportToCSVFile\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:writeReportToExcelFile\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:writeReportToExcelFile\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Vtiger_Base_Model\\:\\:setId\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
@@ -73248,6 +70854,12 @@ $ignoreErrors[] = [
 	'message' => '#^Call to function is_string\\(\\) with Value will always evaluate to false\\.$#',
 	'identifier' => 'function.impossibleType',
 	'count' => 3,
+	'path' => __DIR__ . '/modules/Reports/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function method_exists\\(\\) with CRMEntity and \'setRelationTables\' will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -73623,6 +71235,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$reportId of static method Vtiger_Report_Model\\:\\:getInstance\\(\\) expects string, float\\|int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects string, float\\|int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 7,
+	'path' => __DIR__ . '/modules/Reports/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$stream of function fclose expects resource, resource\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -73809,12 +71433,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Report.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Report_Model\\:\\:getInstance\\(\\) has parameter \\$reportId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Report.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_Report_Model\\:\\:getModulesList\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -73875,13 +71493,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:writeReportToCSVFile\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:writeReportToCSVFile\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:writeReportToExcelFile\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:writeReportToExcelFile\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
@@ -73942,6 +71560,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$recordId of static method Reports_Record_Model\\:\\:getInstanceById\\(\\) expects float\\|int, Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects string, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
@@ -74187,7 +71811,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/views/ChartSaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$_groupinglist\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$_groupinglist\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
@@ -74691,43 +72315,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Rss/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property SMSNotifier\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property SMSNotifier\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:processFireSendSMSResponse\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:processFireSendSMSResponse\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
@@ -74913,12 +72507,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property SMSNotifierBase\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
@@ -75063,15 +72651,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Property SMSNotifierBase\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
 ];
 $ignoreErrors[] = [
@@ -75087,37 +72669,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property SMSNotifierBase\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, list\\<string\\>\\>\\.$#',
+	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property SMSNotifierBase\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
@@ -75153,37 +72711,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property SMSNotifierBase\\:\\:\\$special_functions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
@@ -76749,18 +74277,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SalesOrder/RecurringInvoiceHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property SalesOrder\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property SalesOrder\\:\\:\\$moduleName\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type string supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 2,
@@ -77001,37 +74517,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Property SalesOrder\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property SalesOrder\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$default_sort_order has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
@@ -77049,25 +74541,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property SalesOrder\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, array\\<int\\|string, string\\>\\>\\.$#',
+	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property SalesOrder\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
@@ -77080,12 +74560,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property SalesOrder\\:\\:\\$new_schema has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$object_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
@@ -77104,36 +74578,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property SalesOrder\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
@@ -77259,49 +74703,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SalesOrder/models/MassEditRecordStructure.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ServiceContracts\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 7,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getRelatedContactsIds\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save_related_module\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getRelatedContactsIds\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
@@ -77487,6 +74889,30 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of method CRMEntity\\:\\:save_related_module\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Part \\$transferEntityIds \\(array\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
@@ -77499,21 +74925,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Property ServiceContracts\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
 $ignoreErrors[] = [
@@ -77529,37 +74943,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property ServiceContracts\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, list\\<string\\>\\>\\.$#',
+	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property ServiceContracts\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
@@ -77595,37 +74985,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property ServiceContracts\\:\\:\\$special_functions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
@@ -77685,43 +75045,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContractsHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContractsHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:calculateProgress\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:calculateProgress\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContractsHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:computeUsedUnits\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:computeUsedUnits\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContractsHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContractsHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:updateServiceContractState\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:updateServiceContractState\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContractsHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:updateUsedUnits\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:updateUsedUnits\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContractsHandler.php',
@@ -77755,12 +75097,6 @@ $ignoreErrors[] = [
 	'identifier' => 'return.missing',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Services\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 10,
-	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Services\\:\\:\\$isWorkFlowFieldUpdate\\.$#',
@@ -77799,13 +75135,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Services\\:\\:ismember_check\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getRelatedContactsIds\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getRelatedContactsIds\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Services\\:\\:ismember_check\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Services/Services.php',
@@ -78159,6 +75495,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$productid of function getBaseConversionRateForProduct expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of static method CurrencyField\\:\\:convertToDBFormat\\(\\) expects float\\|int, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -78177,21 +75519,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Property Services\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
@@ -78207,37 +75537,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$default_sort_order has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Services\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Services/Services.php',
@@ -78268,36 +75568,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Services\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Services/Services.php',
@@ -81297,12 +78567,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$customFieldTable\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with array will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
@@ -81557,6 +78821,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'identifier' => 'isset.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
 ];
@@ -82635,15 +79905,33 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 7,
+	'message' => '#^Binary operation "\\." between \'Caching Account \\[\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
+	'message' => '#^Binary operation "\\." between \'Caching Contact \\[\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'Caching Lead \\[\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'Caching Ticket \\[\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
 ];
 $ignoreErrors[] = [
@@ -82656,12 +79944,6 @@ $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:hasBodyRule\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 4,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
 ];
 $ignoreErrors[] = [
@@ -82999,48 +80281,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Accounts\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Contacts\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Documents\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Emails\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property HelpDesk\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Leads\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ModComments\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerAction.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_MailScannerAction\\:\\:\\$sequence\\.$#',
@@ -91317,12 +88557,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Workflows/views/TasksList.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Authenticate.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Users\\:\\:\\$user_name\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
@@ -91343,6 +88577,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Instantiated class LoginHistory not found\\.$#',
 	'identifier' => 'class.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Authenticate.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$record of method Users\\:\\:retrieve_entity_info\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Authenticate.php',
 ];
@@ -91393,12 +88633,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Authenticate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
@@ -91785,18 +89019,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property DefaultDataPopulator\\:\\:\\$log\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/DefaultDataPopulator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setModuleSeqNumber\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/DefaultDataPopulator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method DefaultDataPopulator\\:\\:addInventoryRows\\(\\) has parameter \\$paramArray with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -91825,12 +89047,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/ForgotPassword.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 20,
-	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Users\\:\\:\\$conv_rate\\.$#',
@@ -91905,9 +89121,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'SECURITY\\: \' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'public/logo/\' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
@@ -92505,6 +89739,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function stripslashes expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function substr expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$user_password of method Users\\:\\:encrypt_password\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -92553,6 +89805,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Part \\$usr_name \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 4,
@@ -92572,18 +89830,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Users\\:\\:\\$authenticated has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Users\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Users\\:\\:\\$default_sort_order has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
@@ -92625,25 +89871,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Users\\:\\:\\$id has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Users\\:\\:\\$is_admin has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Users\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Users\\:\\:\\$list_fields_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
@@ -92661,12 +89889,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Users\\:\\:\\$log has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Users\\:\\:\\$module_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -92674,12 +89896,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Users\\:\\:\\$new_schema has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Users\\:\\:\\$object_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
@@ -92710,36 +89926,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Users\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Users\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Users\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Users\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Users\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Users\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
@@ -92973,8 +90159,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/actions/ListAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:doLogin\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/actions/Login.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieve_user_id\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Users/actions/Login.php',
 ];
@@ -93021,18 +90213,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/actions/Login.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:doLogin\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/actions/Login.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_user_id\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Users/actions/Login.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'deniedExts\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -93069,13 +90249,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getHomePageComponents\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:transferOwnership\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:transferOwnership\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getHomePageComponents\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/actions/SaveAjax.php',
@@ -93627,37 +90807,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Users/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Users/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$mode\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'\\$currency_name \\= \\\\\'\' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getImportableFields\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getImportableFields\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/models/Module.php',
@@ -94035,9 +91191,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:change_password\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method CRMEntity\\:\\:getHomeStuffOrder\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -94059,21 +91227,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:change_password\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:get\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 4,
-	'path' => __DIR__ . '/modules/Users/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -95433,37 +92589,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Vendors\\:\\:\\$column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vendors\\:\\:\\$customFieldTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vendors\\:\\:\\$db has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Vendors\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vendors\\:\\:\\$default_order_by has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vendors\\:\\:\\$default_sort_order has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
@@ -95475,25 +92601,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Vendors\\:\\:\\$list_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vendors\\:\\:\\$list_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Vendors\\:\\:\\$list_link_field has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vendors\\:\\:\\$log has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
@@ -95518,36 +92626,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Vendors\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vendors\\:\\:\\$sortby_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vendors\\:\\:\\$tab_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vendors\\:\\:\\$tab_name_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vendors\\:\\:\\$table_index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vendors\\:\\:\\$table_name has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
@@ -98325,25 +95403,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type string supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getActiveAdminId\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:getActiveAdminId\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
@@ -99417,12 +96483,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property VTSimpleTemplate\\:\\:\\$cache\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 3,
@@ -99441,19 +96501,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
@@ -99579,6 +96627,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method VTSimpleTemplate\\:\\:transformToUserFormat\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method VTSimpleTemplate\\:\\:useValue\\(\\) has parameter \\$data with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -99616,6 +96670,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$currencyValue of static method CurrencyField\\:\\:appendCurrencySymbol\\(\\) expects float\\|int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
@@ -102141,6 +99201,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTTokenizer.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$_from_workflow\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property VTCreateEntityTask\\:\\:\\$entity_type\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -102159,30 +99225,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$_from_workflow\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 9,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$mode\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to property \\$workflowname on an unknown class A\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
@@ -102191,30 +99233,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:clearSingletonSaveFields\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:saveentity\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
@@ -102315,7 +99333,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int, float\\|int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
@@ -102324,6 +99354,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function trim expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
@@ -102460,18 +99496,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property VTCreateEventTask\\:\\:\\$workflowId\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
@@ -102741,6 +99765,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTDummyTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$email1\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$signature\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$userlabel\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Users\\:\\:\\$email1\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
@@ -102819,38 +99861,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$email1\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$signature\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$userlabel\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between mixed and string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:setEmailAccessCountValue\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
 ];
@@ -102879,37 +99903,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:set\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setEmailAccessCountValue\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:trash\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
@@ -103089,6 +100083,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$record of static method ModComments_Record_Model\\:\\:getInstanceById\\(\\) expects int, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -103179,14 +100179,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:setEmailAccessCountValue\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
 ];
@@ -103198,30 +100192,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:getId\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setEmailAccessCountValue\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:trash\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
@@ -103305,6 +100275,30 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$isLineItemUpdate\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$isWorkFlowFieldUpdate\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$workflow_skip_field_array\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$workflow_task_id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property VTFieldExpressionEvaluater\\:\\:\\$fieldInstance\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -103323,60 +100317,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$isLineItemUpdate\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$isWorkFlowFieldUpdate\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$mode\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$workflow_skip_field_array\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$workflow_task_id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to property \\$isNew on an unknown class The\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 2,
@@ -103386,24 +100326,6 @@ $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:clearSingletonSaveFields\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:saveentity\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
@@ -103440,6 +100362,12 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'valuetype\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method pauseTracking\\(\\) on array\\<string, mixed\\>\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
@@ -103599,9 +100527,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function trim expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 6,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
@@ -103767,100 +100707,34 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Integration/Migration/Utf8mb4ConversionTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Integration/Modules/Users/Views/ImportUndoTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Integration/Modules/Users/Views/ImportUndoTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Modules/Users/Views/ImportUndoTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Modules/Users/Views/ImportUndoTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entity of method Vtiger_Record_Model\\:\\:setEntity\\(\\) expects CRMEntity, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Modules/Users/Views/ImportUndoTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Modules/Vtiger/Views/ImportUndoTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Modules/Vtiger/Views/ImportUndoTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Modules/Vtiger/Views/ImportUndoTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entity of method Vtiger_Record_Model\\:\\:setEntity\\(\\) expects CRMEntity, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Modules/Vtiger/Views/ImportUndoTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportRun of method Tests\\\\Support\\\\ReportsTestCase\\:\\:buildReportSql\\(\\) expects ReportRun, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$reportRun of method Tests\\\\Support\\\\ReportsTestCase\\:\\:buildReportSql\\(\\) expects ReportRun, CRMEntity given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 5,
 	'path' => __DIR__ . '/tests/Integration/Reports/SecondaryModuleBaseInfoColumnTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:RunTimeAdvFilter\\(\\)\\.$#',
+	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/tests/Integration/Reports/SecondaryModuleBaseInfoColumnTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method CRMEntity\\:\\:RunTimeAdvFilter\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Integration/Reports/SecondaryModuleCustomFieldFilterTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportRun of method Tests\\\\Support\\\\ReportsTestCase\\:\\:buildReportSql\\(\\) expects ReportRun, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$reportRun of method Tests\\\\Support\\\\ReportsTestCase\\:\\:buildReportSql\\(\\) expects ReportRun, CRMEntity given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
 	'path' => __DIR__ . '/tests/Integration/Reports/SecondaryModuleCustomFieldFilterTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Support/DocumentsTestCase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Support/DocumentsTestCase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Support/DocumentsTestCase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entity of method Vtiger_Record_Model\\:\\:setEntity\\(\\) expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects string, int given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Support/DocumentsTestCase.php',
+	'count' => 3,
+	'path' => __DIR__ . '/tests/Integration/Reports/SecondaryModuleCustomFieldFilterTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Tests\\\\Support\\\\DocumentsTestCase\\:\\:\\$savedSettings type has no value type specified in iterable type array\\.$#',
@@ -103873,18 +100747,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Support/DocumentsTestCase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Support/ReportsTestCase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve_entity_info\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Support/ReportsTestCase.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset 1 on mixed\\.$#',
