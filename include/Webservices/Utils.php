@@ -584,7 +584,7 @@ function vtws_addWebserviceOperationParam($operationId,$paramName,$paramType,$se
  * @global PearDatabase $adb
  * @global <type> $log
  * @param string $name
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @return WebserviceEntityOperation
  */
 function vtws_getModuleHandlerFromName($name,$user){
@@ -602,7 +602,7 @@ function vtws_getModuleHandlerFromName($name,$user){
 
 /**
  * @param int|string $id
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @return WebserviceEntityOperation
  */
 function vtws_getModuleHandlerFromId($id,$user){

@@ -29,7 +29,7 @@ require_once 'include/ListView/ListViewController.php';
 require_once 'includes/runtime/Cache.php';
 
 /**
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @return bool
  */
 function is_admin($user) {

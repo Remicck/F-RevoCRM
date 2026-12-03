@@ -10,7 +10,7 @@
 	
 	/**
 	 * @param null|list<string> $fieldTypeList
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @return array{types: list<string>, information: array<string, array{isEntity: bool, label: string, singular: string}>}
 	 */
 	function vtws_listtypes($fieldTypeList, $user){

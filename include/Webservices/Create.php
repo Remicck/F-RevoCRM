@@ -11,7 +11,7 @@
 /**
  * @param string $elementType
  * @param array<string, mixed> $element
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @return array<string, mixed>
  */
 function vtws_create($elementType, $element, $user) {

@@ -13,6 +13,27 @@ use Webauthn\Denormalizer\WebauthnSerializerFactory;
 use Webauthn\AttestationStatement\AttestationStatementSupportManager;
 use Webauthn\AttestationStatement\NoneAttestationStatementSupport;
 
+/**
+ * getInstanceFromUserObject() が Users のプロパティ（get_object_vars の結果）をすべてこのモデルに
+ * 動的プロパティとして写すため、Users と同じ名前のプロパティを持つ（getInstanceById などで作ったときは無い）。
+ * 呼び出し側は Users と同じように ->id などを読んでいるので、型を書いておく。
+ *
+ * @property int|string|null $id
+ * @property string $is_admin 'on' / 'off'
+ * @property array<string, mixed> $column_fields
+ * @property string $user_name
+ * @property string $first_name
+ * @property string $last_name
+ * @property string $email1
+ * @property string $language
+ * @property string $time_zone
+ * @property string $date_format
+ * @property string $roleid
+ * @property int|string $currency_id
+ *
+ * 動的プロパティを前提にしていることを明示する（PHP 8.2 以降の非推奨警告も出なくなる。PHPStan はこれが無いと @property を読まない）
+ */
+#[\AllowDynamicProperties]
 class Users_Record_Model extends Vtiger_Record_Model {
 	
 	/**

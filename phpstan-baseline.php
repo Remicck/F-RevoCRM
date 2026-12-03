@@ -308,7 +308,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -395,12 +395,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, int\\|string\\>\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -1154,6 +1148,30 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordCountWithConditions\\(\\) never returns null so it can be removed from the return type\\.$#',
+	'identifier' => 'return.unusedType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForAggrFunction\\(\\) should return array\\<int, string\\|null\\> but returns array\\<int, int\\|string\\|null\\>\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForPDF\\(\\) should return array\\<int, string\\|null\\> but returns array\\<int, int\\|string\\|null\\>\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdWithConditions\\(\\) should return array\\<int, string\\|null\\> but returns array\\<int, int\\|string\\|null\\>\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_PDF_Model\\:\\:set\\(\\) invoked with 3 parameters, 2 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
@@ -1196,15 +1214,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 6,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
@@ -1461,12 +1473,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$roleid of function getRoleName expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
@@ -1908,12 +1914,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 2,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type array\\<int, array\\<string, mixed\\>\\>\\|null supplied for foreach, only iterables are supported\\.$#',
@@ -2714,6 +2714,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of class QueryGenerator constructor expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$user of function getSelectClauseFields expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
@@ -2751,12 +2763,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$modulename of static method ModTracker\\:\\:isTrackingEnabledForModule\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/History.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/History.php',
@@ -2918,7 +2924,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
@@ -3596,6 +3602,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_relatedtypes expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
@@ -4250,7 +4262,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
@@ -4539,12 +4551,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$result of method PearDatabase\\:\\:query_result_rowdata\\(\\) expects \'\'\\|ADORecordSet\\|ADORecordSet_empty\\|false\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
@@ -5462,12 +5468,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/BusinessDay.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/BusinessDay.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
@@ -5738,12 +5738,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
@@ -5948,12 +5942,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -6101,12 +6089,6 @@ $ignoreErrors[] = [
 	'message' => '#^Function getEntityIdByColumns\\(\\) should return int but returns string\\|null\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
 $ignoreErrors[] = [
@@ -6323,6 +6305,12 @@ $ignoreErrors[] = [
 	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\>\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 4,
+	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$action of function getActionid expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
@@ -6788,12 +6776,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userId of static method Users_Record_Model\\:\\:getInstanceFromPreferenceFile\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -7160,12 +7142,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 24,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 8,
@@ -7370,12 +7346,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Accounts/models/MassEditRecordStructure.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
@@ -7460,7 +7430,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Accounts/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/models/Module.php',
@@ -7778,12 +7748,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$recordId of method VTEntityDelta\\:\\:getEntityDelta\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -7904,12 +7868,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method vt_DateTime\\:\\:get_formatted_date\\(\\) should return string but returns mixed\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
@@ -8006,12 +7964,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Calendar_Feed_Action\\:\\:queryForRecords\\(\\) should return list\\<array\\<string, mixed\\>\\> but returns list\\<array\\<string, mixed\\>\\>\\|string\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
@@ -8036,12 +7988,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$user of method DateTimeField\\:\\:getDisplayDateTimeValue\\(\\) expects Users\\|null, Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -8054,22 +8000,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$group in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchAgendaEvents.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$user of method DateTimeField\\:\\:getDisplayDateTimeValue\\(\\) expects Users\\|null, Users_Record_Model given\\.$#',
@@ -8198,12 +8132,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Save.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'index\\.php\\?module…\' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 2,
@@ -8217,6 +8145,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$id of static method Calendar_Module_Model\\:\\:getCaledarSharedUsers\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/actions/Save.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/Save.php',
@@ -8282,7 +8216,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/apis/GetActivities.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Calendar/apis/GetActivities.php',
@@ -8384,12 +8318,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property WebserviceField\\:\\:\\$parentReferenceField\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -8456,12 +8384,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Record_Model\\:\\:\\$rawData\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
@@ -8522,7 +8444,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
@@ -8618,15 +8540,33 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/uitypes/Time.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
+	'message' => '#^Parameter \\#1 \\$id of static method Calendar_Module_Model\\:\\:getCalendarViewTypes\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/views/ActivityTypeViews.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
+	'message' => '#^Parameter \\#1 \\$userId of static method Calendar_Module_Model\\:\\:getCalendarViewTypesToAdd\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/views/ActivityTypeViews.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of static method Calendar_Module_Model\\:\\:getVisibleCalendarViewTypes\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/views/ActivityTypeViews.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$currentUserId of static method Calendar_Module_Model\\:\\:getSharedType\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/views/Calendar.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of static method Calendar_Module_Model\\:\\:getCaledarSharedUsers\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/views/Calendar.php',
 ];
 $ignoreErrors[] = [
@@ -8678,15 +8618,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 6,
+	'message' => '#^Parameter \\#1 \\$id of static method Calendar_Module_Model\\:\\:getSharedCalendarGroupsList\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/views/UserCalendarViews.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 5,
+	'message' => '#^Parameter \\#1 \\$id of static method Calendar_Module_Model\\:\\:getCalendarViewTypes\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/views/ViewTypes.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of static method Calendar_Module_Model\\:\\:getSharedCalendarGroupsList\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/views/ViewTypes.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of static method Calendar_Module_Model\\:\\:getCalendarViewTypesToAdd\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/views/ViewTypes.php',
 ];
 $ignoreErrors[] = [
@@ -8813,12 +8765,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$viewid of method CustomView\\:\\:getCustomViewCombo\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 9,
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
@@ -9338,12 +9284,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 18,
@@ -9359,12 +9299,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 11,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 20,
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
@@ -9530,12 +9464,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/ContactsHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/actions/RelationAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$ids_list of function getEntityName expects array\\<int\\|string\\>\\|int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -9686,7 +9614,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Contacts/models/Module.php',
@@ -9932,12 +9860,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-array\\<int\\|string\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
@@ -10028,7 +9950,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, float\\|int\\|string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, float\\|int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
@@ -10040,7 +9962,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
@@ -10196,7 +10118,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
@@ -10376,7 +10298,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
@@ -10682,13 +10604,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
@@ -10712,7 +10634,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
@@ -10832,7 +10754,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
@@ -10898,7 +10820,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecord.php',
@@ -11108,7 +11030,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
@@ -11372,7 +11294,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$user of function vtws_query_related expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#4 \\$user of function vtws_query_related expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
@@ -11780,12 +11702,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
@@ -11894,7 +11810,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Dailyreports/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Dailyreports/models/Module.php',
@@ -12104,46 +12020,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/actions/DownloadVersion.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$encoding of function html_entity_decode expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/actions/DownloadVersion.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_BulkAction_Api\\:\\:processApi\\(\\) should return Vtiger_Response but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/BulkAction.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_ChunkUpload_Api\\:\\:processApi\\(\\) should return Vtiger_Response but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/ChunkUpload.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_ComplianceAPI_Api\\:\\:processApi\\(\\) should return Vtiger_Response but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/ComplianceAPI.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 10,
-	'path' => __DIR__ . '/modules/Documents/apis/DetailAPI.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Documents/apis/DuplicateCheck.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot cast mixed to string\\.$#',
@@ -12152,34 +12032,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/apis/FolderAPI.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Documents/apis/FolderAPI.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Documents/apis/ListAPI.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Documents_RelationAPI_Api\\:\\:processApi\\(\\) should return Vtiger_Response but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/RelationAPI.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, array\\|float\\|int\\|string\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/models/EditRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/models/Folder.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'start\' on mixed\\.$#',
@@ -12206,7 +12062,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/models/Record.php',
@@ -12230,12 +12086,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/schema/reindex_documents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Documents/utils/AuditLogger.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot cast mixed to string\\.$#',
 	'identifier' => 'cast.string',
 	'count' => 1,
@@ -12243,12 +12093,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$callback of function array_map expects \\(callable\\(mixed\\)\\: mixed\\)\\|null, \'strval\' given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/ComplianceChecker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/utils/ComplianceChecker.php',
@@ -12272,27 +12116,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/EmailTemplates/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/EmailTemplates/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getTemplateData\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/EmailTemplates/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/EmailTemplates/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -12350,12 +12176,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$message_num of function imap_fetchbody expects int, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -12408,12 +12228,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/actions/DownloadFile.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$stream of function fread expects resource, resource\\|false given\\.$#',
@@ -12494,18 +12308,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/models/Mailer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Emails/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_listtypes expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$fieldValues of function getEntityFieldNameDisplay expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -12515,12 +12317,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$imap of function imap_append expects IMAP\\\\Connection, IMAP\\\\Connection\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
 	'path' => __DIR__ . '/modules/Emails/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -12542,12 +12338,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/views/MassSaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/actions/Save.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'index\\.php\\?module…\' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 2,
@@ -12561,6 +12351,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$id of static method Calendar_Module_Model\\:\\:getCaledarSharedUsers\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Events/actions/Save.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/actions/Save.php',
@@ -12746,12 +12542,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Faq/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$accessToken of method Google_Client\\:\\:setAccessToken\\(\\) expects string, bool\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
@@ -12774,12 +12564,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$entry on SimpleXMLElement\\|false\\.$#',
@@ -12860,24 +12644,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/connectors/Oauth2.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/controllers/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/controllers/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to private property \\$assignToChangedRecords of parent class vtigerCRMHandler\\.$#',
 	'identifier' => 'property.private',
 	'count' => 1,
@@ -12886,36 +12652,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Google_Vtiger_Handler\\:\\:getGroupIds\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_delete expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromId expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_revise expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
 ];
@@ -12932,12 +12668,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$stream of function fclose expects resource, resource\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -12948,12 +12678,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/Google/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Module.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Google_Oauth2_Connector\\:\\:getHttpClient\\(\\)\\.$#',
@@ -13178,12 +12902,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function strtoupper expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -13203,12 +12921,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userid of function getUserFullName expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
@@ -13640,12 +13352,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$dateFilterSql might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -13796,7 +13502,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Home/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/Home/models/Module.php',
@@ -13818,30 +13524,6 @@ $ignoreErrors[] = [
 	'identifier' => 'class.nameCase',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Home/views/DashBoard.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$column_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$email1\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$is_admin\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
@@ -14132,30 +13814,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_retrieve expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_revise expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_update expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$user of static method CurrencyField\\:\\:convertToUserFormat\\(\\) expects Users\\|null, Users\\|Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -14169,12 +13827,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, html given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, Users\\|Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
@@ -14216,18 +13868,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/ExportHistory.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/actions/Lock.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\-" between string and float\\|int\\<min, \\-1\\>\\|int\\<1, max\\>\\|\\(non\\-falsy\\-string&numeric\\-string\\) results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
@@ -14262,12 +13902,6 @@ $ignoreErrors[] = [
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'error\' on mixed\\.$#',
@@ -14342,20 +13976,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Import_HistoryView_Model\\:\\:getImportStatusCount\\(\\) should return array\\<string, int\\> but returns array\\<string, int\\|null\\>\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$user of function is_admin expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
 ];
@@ -14456,12 +14078,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/Map.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of method PearDatabase\\:\\:sql_escape_string\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -14478,12 +14094,6 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with array\\<string, string\\|null\\> will always evaluate to true\\.$#',
@@ -14628,12 +14238,6 @@ $ignoreErrors[] = [
 	'identifier' => 'method.childReturnType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined static method Import_Map_Model\\:\\:updateMap\\(\\)\\.$#',
@@ -15782,7 +15386,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/TaxRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/models/TaxRecord.php',
@@ -15936,12 +15540,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Invoice/CreatePDF.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$_REQUEST in isset\\(\\) always exists and is not nullable\\.$#',
@@ -16115,12 +15713,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 5,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 8,
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
 ];
 $ignoreErrors[] = [
@@ -16344,12 +15936,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Leads/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Module.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and 0\\|0\\.0\\|array\\{\\}\\|string\\|false\\|null results in an error\\.$#',
@@ -16700,24 +16286,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$user of function is_admin expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$mailuid$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -16767,12 +16335,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$sourceModule of function relateEntities expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
@@ -16853,18 +16415,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function implode expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
 $ignoreErrors[] = [
@@ -16976,7 +16526,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
@@ -17216,12 +16766,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Part \\$minutes \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
@@ -17423,12 +16967,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
 ];
 $ignoreErrors[] = [
@@ -17774,12 +17312,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/610_to_620.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/610_to_620.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method addPickListValues\\(\\) on bool\\|Vtiger_Module_Model\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 2,
@@ -17955,12 +17487,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
@@ -18542,7 +18068,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
@@ -18554,7 +18080,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleFilters.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleFilters.php',
@@ -18644,7 +18170,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
@@ -18668,7 +18194,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_retrieve expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_retrieve expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
@@ -18764,7 +18290,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
@@ -18830,7 +18356,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
@@ -18878,7 +18404,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
@@ -18890,13 +18416,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
@@ -19052,13 +18578,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/QueryWithGrouping.php',
@@ -19172,19 +18698,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_retrieve expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_retrieve expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_update expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_update expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
@@ -19274,13 +18800,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
@@ -19460,7 +18986,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/SearchFilter.php',
@@ -19581,12 +19107,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$date of method Mobile_ICAL\\:\\:formatDateTime\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Mobile/ical.php',
@@ -19826,13 +19346,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, Users\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
@@ -19888,12 +19408,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method ModComments\\:\\:removeWidgetFrom\\(\\) has parameter \\$widgetType with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModComments.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModComments/ModComments.php',
 ];
@@ -20348,12 +19862,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/ModComments/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method getId\\(\\) on mixed\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -20564,12 +20072,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/ModComments/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function mb_convert_encoding expects array\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -20588,7 +20090,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 5,
 	'path' => __DIR__ . '/modules/ModComments/models/Record.php',
@@ -21038,19 +20540,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModTracker/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$callback of function array_map expects \\(callable\\(string\\|null\\)\\: mixed\\)\\|null, \'decode_html\' given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModTracker/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$id of method ModTracker_Record_Model\\:\\:setParent\\(\\) expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModTracker/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/ModTracker/models/Record.php',
@@ -21254,12 +20750,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PBXManager/PBXManagerHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/PBXManager/actions/IncomingCallPoll.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$phone_crm_extension\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -21280,12 +20770,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method PBXManager_IncomingCallPoll_Action\\:\\:updateCustomerInPhoneCalls\\(\\) has parameter \\$customer with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/actions/IncomingCallPoll.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PBXManager/actions/IncomingCallPoll.php',
 ];
@@ -21710,7 +21194,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PBXManager/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/PBXManager/models/Record.php',
@@ -21759,12 +21243,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$prefix of function uniqid expects string, int\\<0, max\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/models/Server.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PBXManager/models/Server.php',
@@ -21848,7 +21326,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PDFTemplates/actions/Save.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PDFTemplates/actions/ShowTemplateContent.php',
@@ -22244,7 +21722,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 5,
 	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
@@ -22256,7 +21734,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users\\|Users_Record_Model, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
@@ -22382,7 +21860,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PDFTemplates/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/PDFTemplates/models/Record.php',
@@ -23139,12 +22617,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 9,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
@@ -23559,15 +23031,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, float\\|int\\|string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, float\\|int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
-	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
 	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
 ];
 $ignoreErrors[] = [
@@ -23799,12 +23265,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$element of function vtws_create expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -23817,19 +23277,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$productList of method PriceBooks\\:\\:importRecord\\(\\) expects list\\<array\\{relatedto\\: string\\|null, listprice\\: string\\|null\\}\\>, array\\<int\\<0, max\\>, array\\{relatedto\\: mixed, listprice\\: mixed\\}\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, Users\\|Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
@@ -24141,12 +23589,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 22,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -24190,12 +23632,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$keys of function array_fill_keys expects array, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/actions/ExportData.php',
@@ -24387,18 +23823,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$record of static method Users_Privileges_Model\\:\\:isPermitted\\(\\) expects int\\|string\\|false, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -24555,15 +23979,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -24586,12 +24004,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$type of function getTaxPercentage expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
@@ -24915,12 +24327,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$fileid of method CRMEntity\\:\\:save\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -25200,12 +24606,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$field_val of function textlength_check expects string, int\\<min, \\-1\\>\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Project/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -25599,12 +24999,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -25875,12 +25269,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$arrays of function array_diff expects an array of values castable to string, array\\<mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -25941,7 +25329,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/actions/CompanyDetails.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/PurchaseOrder/actions/CompanyDetails.php',
@@ -25993,12 +25381,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/CreatePDF.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$entries_list might not be defined\\.$#',
@@ -26289,12 +25671,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/RecycleBin/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/RecycleBin/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$id of method CRMEntity\\:\\:restore\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -26521,12 +25897,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_PDF_TCPDF\\:\\:\\$columnlength\\.$#',
@@ -26847,12 +26217,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportSharing.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportSharing.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$current_language might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -26967,7 +26331,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, array\\<string\\>\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, array\\<string\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
@@ -27120,12 +26484,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$roleId of function getParentRole expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
@@ -27417,12 +26775,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$type of static method VTScheduledReport\\:\\:generateRecipientOption\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -27567,12 +26919,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/dashboards/ChartReportWidget.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$currency_id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<Vtiger_Field_Model\\>\\|null supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
@@ -27705,19 +27051,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
@@ -27831,7 +27171,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
@@ -27883,12 +27223,6 @@ $ignoreErrors[] = [
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type array\\<int, array\\<string, array\\<int, array\\<string, mixed\\>\\>\\|string\\>\\>\\|null supplied for foreach, only iterables are supported\\.$#',
@@ -28197,15 +27531,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -28227,7 +27555,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
@@ -28342,12 +27670,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$roleId of function getParentRole expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Report.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Report.php',
@@ -28473,15 +27795,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
 $ignoreErrors[] = [
@@ -28510,12 +27826,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userid of function getUserFullName expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
@@ -28959,13 +28269,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Rss/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Rss/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Rss/models/Record.php',
@@ -29149,12 +28459,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
@@ -29453,12 +28757,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
 ];
@@ -29913,12 +29211,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 11,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$mode of function getBaseConversionRateForProduct expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -30165,7 +29457,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Record.php',
@@ -30453,7 +29745,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Currency/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Settings/Currency/models/Record.php',
@@ -30600,12 +29892,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$modulename of function isFieldActive expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CustomerPortal/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/Settings/CustomerPortal/models/Module.php',
 ];
 $ignoreErrors[] = [
@@ -30957,7 +30243,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/EmailTemplates/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/EmailTemplates/models/Module.php',
@@ -31749,7 +31035,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/ExtensionStore/models/Extension.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/ExtensionStore/models/Extension.php',
@@ -32193,7 +31479,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
@@ -32445,12 +31731,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Holidays/apis/HolidayAPI.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Holidays/apis/HolidayAPI.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$currentUser in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
 	'count' => 1,
@@ -32519,12 +31799,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Holidays_Module_Model\\:\\:importOfficialHolidays\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Holidays/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Holidays/models/Module.php',
 ];
@@ -33669,7 +32943,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
@@ -33723,7 +32997,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
@@ -34083,19 +33357,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/PBXManager/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/PBXManager/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/PBXManager/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/PBXManager/models/Record.php',
@@ -34599,12 +33867,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Picklist/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 11,
@@ -34749,12 +34011,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function array_key_exists expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -34839,12 +34095,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function implode expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
@@ -34867,12 +34117,6 @@ $ignoreErrors[] = [
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$roleid\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'columnname\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
@@ -35094,12 +34338,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$result of method PearDatabase\\:\\:query_result\\(\\) is passed by reference, so it expects variables only\\.$#',
 	'identifier' => 'argument.byRef',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 5,
 	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
 ];
 $ignoreErrors[] = [
@@ -35631,7 +34869,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
@@ -35949,7 +35187,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
@@ -36081,7 +35319,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
@@ -36171,7 +35409,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Action.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Action.php',
@@ -36387,7 +35625,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
@@ -36771,12 +36009,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/TaxAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/TaxAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
@@ -36861,7 +36093,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/UpdateCompanyLogo.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Announcement.php',
@@ -36915,13 +36147,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
@@ -37479,7 +36711,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
@@ -37507,12 +36739,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getActiveBlockName\\(\\) has no return type specified\\.$#',
@@ -37863,7 +37089,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
@@ -38681,12 +37907,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Workflows_ListView_Model\\:\\:getListViewCount\\(\\) should return int\\|string but returns string\\|null\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Workflows/models/ListView.php',
 ];
@@ -39525,7 +38745,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$user of function is_admin expects Users, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$user of function is_admin expects Users\\|Users_Record_Model, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
@@ -39753,12 +38973,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/actions/SaveCalendarSettings.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -39849,19 +39063,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/Users/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/models/Module.php',
@@ -39975,13 +39183,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|TrackableObject given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<string, mixed\\>\\|TrackableObject given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
@@ -40065,14 +39267,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/views/PreferenceEdit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
+	'message' => '#^Parameter \\#1 \\$id of static method Users_CRMSetup\\:\\:insertEntryIntoCRMSetup\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/views/SystemSetup.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
+	'message' => '#^Parameter \\#1 \\$userId of method Users_Record_Model\\:\\:isFirstTimeLogin\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/views/SystemSetup.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of method Users_Record_Model\\:\\:isFirstTimeLogin\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/views/UserSetup.php',
 ];
@@ -40125,22 +39333,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Utilities/UtilitiesAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 7,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$date_format\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset \'values\' might not exist on array\\{mode\\: \'create\', clientid\\: int\\|string, values\\?\\: array\\{serverid\\: mixed, modifiedtime\\: mixed, _modifiedtime\\: mixed\\}\\}\\.$#',
@@ -40159,12 +39355,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to private property \\$assignToChangedRecords of parent class vtigerCRMHandler\\.$#',
@@ -40191,46 +39381,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_delete expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromId expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_revise expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$recordIds might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method vtigerCRMHandler\\:\\:getGroupIds\\(\\)\\.$#',
@@ -40269,55 +39423,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function trim expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_delete expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromId expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_retrieve expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_revise expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$user of function vtws_sync expects Users, Users\\|Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
@@ -40351,18 +39463,6 @@ $ignoreErrors[] = [
 	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/SyncServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Utils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Path in require_once\\(\\) "include/Ajax/CommonAjax\\.php" is not a file or it does not exist\\.$#',
@@ -40401,12 +39501,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/api/ws/Get.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'_id\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -40429,12 +39523,6 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/WSAPP/synclib/connectors/VtigerConnector.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/synclib/controllers/SynchronizeController.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'_syncidentificationkey\' on mixed\\.$#',
@@ -40461,7 +39549,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
@@ -40881,7 +39969,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTJsonCondition.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTJsonCondition.inc',
@@ -41094,12 +40182,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
 ];
 $ignoreErrors[] = [
@@ -41542,12 +40624,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of class EnhancedQueryGenerator constructor expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkFlowScheduler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkFlowScheduler.php',
@@ -42159,13 +41235,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
@@ -42282,12 +41352,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$fieldName of method VTWorkflowEntity\\:\\:get\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
 ];
 $ignoreErrors[] = [
@@ -42414,12 +41478,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$fieldName of method VTWorkflowEntity\\:\\:get\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
 ];
 $ignoreErrors[] = [
@@ -42633,7 +41691,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',

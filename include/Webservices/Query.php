@@ -12,7 +12,7 @@
 	
 	/**
 	 * @param string $query
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @return list<array<string, mixed>>|string
 	 */
 	function vtws_query($query,$user){

@@ -10,7 +10,7 @@
 	
 	/**
 	 * @param array{id: string, ...<string, mixed>} $element
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @return array<string, mixed>
 	 */
 	function vtws_update($element,$user){

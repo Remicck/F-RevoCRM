@@ -38,7 +38,9 @@ class Vtiger_Base_Model {
 	public function set($key, $value) {}
 
 	/**
-	 * @param array<string, mixed> $values
+	 * DB の行（query_result_rowdata の結果。列名のキーと数値のキーの両方を持つ）を渡す呼び出しが多い。
+	 *
+	 * @param array<int|string, mixed> $values
 	 * @return $this
 	 */
 	public function setData($values) {}
@@ -55,13 +57,6 @@ class Vtiger_Base_Model {
 	public function has($key) {}
 }
 
-/**
- * 組み込みの html_entity_decode()。
- * modules/MailManager/third-party/XML/HTMLSax3/Decorators.php が PHP 4.3 未満向けに
- * 同名の関数（引数 2 個）を定義しており、PHPStan がそちらを本物として扱って
- * 3 引数の呼び出しを誤って指摘していたため、本物の宣言で上書きする。
- */
-function html_entity_decode(string $string, int $flags = ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, ?string $encoding = null): string {}
 
 class Vtiger_Functions {
 	/**
@@ -88,6 +83,30 @@ class Vtiger_Functions {
 	 * @return string
 	 */
 	static function realEscapeString($value) {}
+
+	/**
+	 * @param string $moduleName
+	 * @param string $referenceField
+	 * @param string $related_module
+	 * @param int|string $parentRecordId
+	 * @param string $childModuleQuery
+	 * @param string $sortorderby
+	 * @param int|string $looplimit
+	 * @param int|false $startcount
+	 * @param int|false $limitcount
+	 * @return array<int, int|string|null> 子レコードの crmid（query_result の値）
+	 */
+	static function getChildReferenceRecordId($moduleName, $referenceField, $related_module, $parentRecordId, $childModuleQuery = "", $sortorderby = "", $looplimit = "", $startcount = false, $limitcount = false) {}
+
+	/**
+	 * @param string $moduleName
+	 * @param string $referenceField
+	 * @param string $related_module
+	 * @param int|string $parentRecordId
+	 * @param string $childModuleQuery
+	 * @return int 子レコードの件数（num_rows）
+	 */
+	static function getChildReferenceRecordCount($moduleName, $referenceField, $related_module, $parentRecordId, $childModuleQuery = "") {}
 
 	/**
 	 * @param int|string $crmid
@@ -129,3 +148,15 @@ class Vtiger_Time_UIType {
 	 */
 	public function getEditViewDisplayValue($value) {}
 }
+
+abstract class Vtiger_Api_Controller {
+	/**
+	 * 本体の PHPDoc に戻り値が無いが、常に ApiException を投げて戻らない。
+	 *
+	 * @param string $message
+	 * @param int $httpStatusCode
+	 * @return never
+	 */
+	protected function sendError($message, $httpStatusCode = 500) {}
+}
+

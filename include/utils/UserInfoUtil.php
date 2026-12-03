@@ -263,7 +263,7 @@ function getRoleName($roleid)
 
 /** Function to check if the currently logged in user is permitted to perform the specified action
   * @param string $module -- Module Name:: Type varchar
-  * @param string $actionname -- Action Name:: Type varchar
+  * @param int|string $actionname -- Action Name:: Type varchar（アクション ID の数値も渡される）
   * @returns yes or no. If Yes means this action is allowed for the currently logged in user. If no means this action is not allowed for the currently logged in user
   *
  * @param int|string $record_id

@@ -17,7 +17,7 @@ require_once 'include/Webservices/DescribeObject.php';
 	 * @param string $syncType
 	 * @param string $elementType
 	 * @param string $modifiedTime
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @return array<string, mixed>
 	 */
 	function vtws_sync($modifiedTime,$elementType,$syncType,$user){

@@ -10,7 +10,7 @@
 	
 	/**
 	 * @param string $id
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @return array<string, string>
 	 */
 	function vtws_delete($id,$user){

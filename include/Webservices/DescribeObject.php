@@ -10,7 +10,7 @@
 	
 	/**
 	 * @param string $elementType
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @return array<string, mixed>
 	 */
 	function vtws_describe($elementType,$user){

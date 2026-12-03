@@ -710,10 +710,12 @@ function decode_emptyspace_html($str){
 }
 
 /**
- * @param string $str
+ * @param string|null $str DB の列の値（NULL の列は null）も渡される
  * @return string
  */
 function decode_html($str) {
+	// null は以前も html_entity_decode() が '' に変換していた（非推奨警告あり）
+	$str = (string) $str;
 	global $default_charset;
 	// Direct Popup action or Ajax Popup action should be treated the same.
 	if ((isset($_REQUEST['action']) && $_REQUEST['action'] == 'Popup') || (isset($_REQUEST['file']) && $_REQUEST['file'] == 'Popup'))

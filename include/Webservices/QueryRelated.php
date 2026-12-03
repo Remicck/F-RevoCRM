@@ -16,7 +16,7 @@ include_once 'include/Webservices/RelatedTypes.php';
  * @param string $query
  * @param int|string $id
  * @param string $relatedLabel
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @return list<array<string, mixed>>|string
  */
 function vtws_query_related($query, $id, $relatedLabel, $user, $filterClause = null) {
