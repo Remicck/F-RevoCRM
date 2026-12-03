@@ -11,6 +11,9 @@
 class PriceBooks_ListPriceUpdate_View extends Vtiger_View_Controller {
 
 	
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -21,6 +24,7 @@ class PriceBooks_ListPriceUpdate_View extends Vtiger_View_Controller {
 	
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 	}

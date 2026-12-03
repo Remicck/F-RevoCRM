@@ -19,6 +19,7 @@ class PriceBooks_PopupAjax_View extends PriceBooks_Popup_View {
 
 	/**
 	 * @return bool
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return true;

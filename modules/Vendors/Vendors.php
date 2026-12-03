@@ -22,6 +22,7 @@ class Vendors extends CRMEntity {
 	var $column_fields = Array();
 
         //Pavani: Assign value to entity_table
+        /** @var string */
         var $entity_table = "vtiger_crmentity";
         var $sortby_fields = Array('vendorname','category');
 
@@ -40,10 +41,12 @@ class Vendors extends CRMEntity {
                                      );
         var $list_link_field= 'vendorname';
 
+	/** @var array<string, array<string, string>> */
 	var $search_fields = Array(
                                 'Vendor Name'=>Array('vendor'=>'vendorname'),
                                 'Phone'=>Array('vendor'=>'phone')
                                 );
+        /** @var array<string, string> */
         var $search_fields_name = Array(
                                         'Vendor Name'=>'vendorname',
                                         'Phone'=>'phone'
@@ -53,6 +56,7 @@ class Vendors extends CRMEntity {
 
 	// Used when enabling/disabling the mandatory fields for the module.
 	// Refers to vtiger_field.fieldname values.
+	/** @var list<string> */
 	var $mandatory_fields = Array('createdtime', 'modifiedtime', 'vendorname', 'assigned_user_id');
 
 	//Added these variables which are used as default order by and sortorder in ListView
@@ -60,6 +64,7 @@ class Vendors extends CRMEntity {
 	var $default_sort_order = 'ASC';
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'vendorname';
 
 	/**	Constructor which will set the column_fields in this object
@@ -90,16 +95,18 @@ class Vendors extends CRMEntity {
 	 *	@param int $id - vendor id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 *	@return array - array which will be returned from the function GetRelatedList
+	 * @param string|list<string>|false $actions
+	 *	@return array<string, mixed> - array which will be returned from the function GetRelatedList
 	 */
 	function get_products($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_products(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		checkFileAccessForInclusion("modules/$related_module/$related_module.php");
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -151,16 +158,18 @@ class Vendors extends CRMEntity {
 	 *	@param int $id - vendor id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 *	@return array - array which will be returned from the function GetRelatedList
+	 * @param string|list<string>|false $actions
+	 *	@return array<string, mixed> - array which will be returned from the function GetRelatedList
 	 */
 	function get_purchase_orders($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_purchase_orders(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		checkFileAccessForInclusion("modules/$related_module/$related_module.php");
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -199,7 +208,7 @@ class Vendors extends CRMEntity {
 	}
 	//Pavani: Function to create, export query for vendors module
         /** Function to export the vendors in CSV Format
-        * @param mixed $where reference variable - where condition is passed when the query is executed
+        * @param string $where reference variable - where condition is passed when the query is executed
         * Returns Export Vendors Query.
         * @return string
         */
@@ -242,16 +251,18 @@ class Vendors extends CRMEntity {
 	 *	@param int $id - vendor id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 *	@return array - array which will be returned from the function GetRelatedList
+	 * @param string|list<string>|false $actions
+	 *	@return array<string, mixed> - array which will be returned from the function GetRelatedList
 	 */
 	function get_contacts($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_contacts(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		checkFileAccessForInclusion("modules/$related_module/$related_module.php");
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -302,13 +313,13 @@ class Vendors extends CRMEntity {
 	/**
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
-	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
+	 * @param list<int|string> $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;
-		$log->debug("Entering function transferRelatedRecords ($module, $transferEntityIds, $entityId)");
+		$log->debug("Entering function transferRelatedRecords ($module, ".implode(',', $transferEntityIds).", $entityId)");
 
 		$rel_table_arr = Array("Products"=>"vtiger_products","PurchaseOrder"=>"vtiger_purchaseorder","Contacts"=>"vtiger_vendorcontactrel","Emails"=>"vtiger_seactivityrel");
 
@@ -344,6 +355,7 @@ class Vendors extends CRMEntity {
 	* @param int|string $id
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
+	* @param string|list<string>|false $actions
 	* @return array<string, string>
 	*/
 	function get_emails($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -351,9 +363,10 @@ class Vendors extends CRMEntity {
 		$log->debug("Entering get_emails(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		checkFileAccessForInclusion("modules/$related_module/$related_module.php");
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -559,6 +572,11 @@ class Vendors extends CRMEntity {
 
 	/**
 	 * @return void
+	 * @param string $module
+	 * @param int|string $crmid
+	 * @param string $with_module
+	 * @param int|string|list<int|string> $with_crmids
+	 * @param array<string, mixed> $otherParams 未使用（Products::save_related_module() と引数をそろえている）
 	 */
 	function save_related_module($module, $crmid, $with_module, $with_crmids, $otherParams = array()) {
 		$adb = PearDatabase::getInstance();

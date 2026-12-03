@@ -11,6 +11,7 @@
 class Products_Module_Model extends Vtiger_Module_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, Vtiger_Field_Model>|null getAdditionalImportFields() で作った税の項目（項目名 => 項目モデル） */
 	public $importableFields;
 
 	/**
@@ -19,7 +20,7 @@ class Products_Module_Model extends Vtiger_Module_Model {
 	 * @param string $field parent fieldname
 	 * @param int $record parent id
 	 * @param string $listQuery
-	 * @return string Listview Query
+	 * @return string|null Listview Query（対象外の参照元モジュールなら null）
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		$supportedModulesList = array($this->getName(), 'Vendors', 'Leads', 'Accounts', 'Contacts', 'Potentials');
@@ -53,6 +54,7 @@ class Products_Module_Model extends Vtiger_Module_Model {
 			}
 			return $overRideQuery;
 		}
+		return null;
 	}
 
 	/**
@@ -70,9 +72,10 @@ class Products_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get prices for specified products with specific currency
-	 * @param int $currenctId
-	 * @param array $productIdsList
-	 * @return array
+	 * @param array<int|string> $productIdsList
+	 * @return array<int|string, float|string> 製品 ID => 価格
+	 * @param int|string $currencyId
+	 * @param bool $skipActualPrice
 	 */
 	public function getPricesForProducts($currencyId, $productIdsList, $skipActualPrice = false) {
 		return getPricesForProducts($currencyId, $productIdsList, $this->getName(), $skipActualPrice);
@@ -90,10 +93,10 @@ class Products_Module_Model extends Vtiger_Module_Model {
 	 * Function searches the records in the module, if parentId & parentModule
 	 * is given then searches only those records related to them.
 	 * @param string $searchValue - Search value
-	 * @param int $parentId - parent recordId
-	 * @param string $parentModule - parent module name
+	 * @param int|false $parentId - parent recordId
+	 * @param string|false $parentModule - parent module name
 	 * @param string|bool $relatedModule
-	 * @return array of Vtiger_Record_Model>
+	 * @return array<string, array<int|string, Vtiger_Record_Model>> of Vtiger_Record_Model>
 	 */
 	public function searchRecord($searchValue, $parentId=false, $parentModule=false, $relatedModule=false) {
 		if(!empty($searchValue) && empty($parentId) && empty($parentModule) && (in_array($relatedModule, getInventoryModules()))) {
@@ -129,9 +132,9 @@ class Products_Module_Model extends Vtiger_Module_Model {
     
     /**
 	 * Function returns export query which included currency_id field
-	 * @param string $where
 	 * @param CRMEntity $focus
 	 * @return string export query
+	 * @param string $query
 	 */
 	public function getExportQuery($focus, $query) {
 		$baseTableName = $focus->table_name;
@@ -151,7 +154,7 @@ class Products_Module_Model extends Vtiger_Module_Model {
 	 * Function to search records based on sequence number
 	 * @param string $searchValue
 	 * @param string $relatedModule
-	 * @return array $matchedRecordModels
+	 * @return array<int|string, Vtiger_Record_Model>|null $matchedRecordModels（在庫モジュールから呼ばれたときだけ配列）
 	 */
 	public function searchRecordsOnSequenceNumber($searchValue, $relatedModule) {
 		if (in_array($relatedModule, getInventoryModules())) {
@@ -177,12 +180,14 @@ class Products_Module_Model extends Vtiger_Module_Model {
 				if(Users_Privileges_Model::isPermitted($row['setype'], 'DetailView', $row['crmid'])) {
 					$row['id'] = $row['crmid'];
 					$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'Record', $moduleName);
+					/** @var Vtiger_Record_Model $recordInstance */
 					$recordInstance = new $modelClassName();
 					$matchingRecords[$row['id']] = $recordInstance->setData($row)->setModuleFromInstance($this);
 				}
 			}
 			return $matchingRecords;
 		}
+		return null;
 	}
 
 	/*
@@ -197,8 +202,8 @@ class Products_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check the passed products are child products or not
-	 * @param array $productIdsList
-	 * @return array
+	 * @param int|string|list<int|string> $productIdsList
+	 * @return array<int|string, bool>|null 製品 ID => 子製品か（製品が指定されなければ null）
 	 */
 	public function areChildProducts($productIdsList = array()) {
 		if ($productIdsList) {
@@ -230,8 +235,12 @@ class Products_Module_Model extends Vtiger_Module_Model {
 
 			return $childProductsResult;
 		}
+		return null;
 	}
 
+	/**
+	 * @return array<string, Vtiger_Field_Model>
+	 */
 	public function getAdditionalImportFields() {
 		if (!$this->importableFields) {
 			$taxModels = Inventory_TaxRecord_Model::getProductTaxes();
@@ -277,6 +286,7 @@ class Products_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get popup view fields
+	 * @return list<string>
 	 */
 	public function getPopupViewFieldsList(){
 		$summaryFieldsList = parent::getPopupViewFieldsList();

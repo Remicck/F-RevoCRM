@@ -16,6 +16,7 @@ class PriceBooks_Save_Action extends Vtiger_Save_Action {
 	 * @return mixed - record Model of saved record
 	 */
 	public function saveRecord($request) {
+		/** @var PriceBooks_Record_Model $recordModel */
 		$recordModel = $this->getRecordModelFromRequest($request);
 		$recordModel->save();
 		if($request->get('relationOperation')) {

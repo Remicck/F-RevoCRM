@@ -16,7 +16,7 @@ class Services_Module_Model extends Products_Module_Model {
 	 * @param string $field parent fieldname
 	 * @param int $record parent id
 	 * @param string $listQuery
-	 * @return string Listview Query
+	 * @return string|null Listview Query（対象外の参照元モジュールなら null）
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		$supportedModulesList = array('Leads', 'Accounts', 'HelpDesk', 'Potentials');
@@ -46,6 +46,7 @@ class Services_Module_Model extends Products_Module_Model {
 			}
 			return $overRideQuery;
 		}
+		return null;
 	}
 	
 	/**

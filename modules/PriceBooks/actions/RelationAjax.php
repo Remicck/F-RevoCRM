@@ -21,6 +21,9 @@ class PriceBooks_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 		}
 	}
 	
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$mode = $request->getMode();
@@ -39,7 +42,7 @@ class PriceBooks_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 
 	/**
 	 * Function adds PriceBooks-Products Relation
-	 * @param mixed $request
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	function addListPrice($request) {
@@ -81,7 +84,7 @@ class PriceBooks_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 
 	/**
 	 * Function to delete the relation for specified source record id and related record id list
-	 * @param array $request
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	function deleteRelation($request) {

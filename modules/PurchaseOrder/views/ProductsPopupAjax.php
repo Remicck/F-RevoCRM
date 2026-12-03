@@ -19,6 +19,7 @@ class PurchaseOrder_ProductsPopupAjax_View extends PurchaseOrder_ProductsPopup_V
 
 	/**
 	 * @return bool
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return true;

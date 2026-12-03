@@ -11,6 +11,9 @@
 
 class Products_MoreCurrenciesList_View extends Vtiger_IndexAjax_View {
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$record = $request->get('record');
@@ -29,9 +32,11 @@ class Products_MoreCurrenciesList_View extends Vtiger_IndexAjax_View {
 		$currencyName = $request->get('currency');
 
 		if (!empty($recordId)) {
+			/** @var Products_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 			$priceDetails = $recordModel->getPriceDetails();
 		} else {
+			/** @var Products_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 			$priceDetails = $recordModel->getPriceDetails();
 

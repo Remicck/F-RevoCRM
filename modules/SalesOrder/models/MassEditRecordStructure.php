@@ -13,6 +13,9 @@
  */
 class SalesOrder_MassEditRecordStructure_Model extends Inventory_MassEditRecordStructure_Model {
 
+	/**
+	 * @return array<string, array<string, Vtiger_Field_Model>> ブロックのラベル => 項目名 => 項目モデル
+	 */
 	public function getStructure() {
 		if(!empty($this->structuredValues)) {
 			return $this->structuredValues;

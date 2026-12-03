@@ -11,6 +11,7 @@
 class PriceBooks_Popup_View extends Vtiger_Popup_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int|string|null 一覧の件数（キャッシュ） */
 	public $listViewCount;
 
 	/*
@@ -109,6 +110,7 @@ class PriceBooks_Popup_View extends Vtiger_Popup_View {
 		if(empty($searchParams) || !is_array($searchParams)){
 			$searchParams = array();
 		}
+		/** @var array<int|string, array<int, array<int, mixed>>> $searchParams リクエストの search_params（[[項目名, 比較演算子, 値], ...] のグループの配列） */
 	   //To make smarty to get the details easily accesible
 		foreach($searchParams as $fieldListGroup){
 			foreach($fieldListGroup as $fieldSearchInfo){

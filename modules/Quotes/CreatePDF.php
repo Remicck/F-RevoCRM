@@ -9,6 +9,7 @@
  *
  ********************************************************************************/
 include_once 'modules/Quotes/QuotePDFController.php';
+/** @var string $currentModule index.php が設定する現在のモジュール名 */
 $controller = new Vtiger_QuotePDFController($currentModule);
 $controller->loadRecord(vtlib_purify($_REQUEST['record']));
 $quote_no = getModuleSequenceNumber($currentModule,vtlib_purify($_REQUEST['record']));

@@ -38,6 +38,7 @@ class PriceBooks_Detail_View extends Vtiger_Detail_View {
                 $whereCondition = array();
                 $relatedModuleModel = Vtiger_Module_Model::getInstance($relatedModuleName);
 		$moduleFields = $relatedModuleModel->getFields();
+                /** @var array<int|string, array<int, array<int, mixed>>> $searchParams リクエストの search_params（[[項目名, 比較演算子, 値], ...] のグループの配列） */
                 foreach($searchParams as $fieldListGroup){
                     foreach($fieldListGroup as $fieldSearchInfo){
                         $fieldModel = $moduleFields[$fieldSearchInfo[0]];
@@ -77,9 +78,13 @@ class PriceBooks_Detail_View extends Vtiger_Detail_View {
 		$header = $relationListView->getHeaders();
 		$noOfEntries = php7_count($models);
 
+		/** @var int|string|null $parentRecordCurrencyId */
 		$parentRecordCurrencyId = $parentRecordModel->get('currency_id');
+		$parentRecordCurrencyDetails = null;
 		if ($parentRecordCurrencyId) {
+			/** @var Products_Module_Model $relatedModuleModel */
 			$relatedModuleModel = Vtiger_Module_Model::getInstance($relatedModuleName);
+			$productIdsList = array();
 
 			foreach ($models as $recordId => $recorModel) {
 				$productIdsList[$recordId] = $recordId;

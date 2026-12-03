@@ -12,8 +12,12 @@ class Inventory_ProductsPopup_View extends Vtiger_Popup_View {
 
 	
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int|string|null 一覧の件数（キャッシュ） */
 	public $listViewCount;
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		
@@ -89,6 +93,7 @@ class Inventory_ProductsPopup_View extends Vtiger_Popup_View {
 		$pagingModel->set('page', $pageNumber);
 
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
+		/** @var Products_ListView_Model $listViewModel */
 		$listViewModel = Vtiger_ListView_Model::getInstanceForPopup($moduleName);
 		$recordStructureInstance = Vtiger_RecordStructure_Model::getInstanceForModule($moduleModel);
 
@@ -146,6 +151,7 @@ class Inventory_ProductsPopup_View extends Vtiger_Popup_View {
 		if(empty($searchParams) || !is_array($searchParams)){
 			$searchParams = array();
 		}
+		/** @var array<int|string, array<int, array<int, mixed>>> $searchParams リクエストの search_params（[[項目名, 比較演算子, 値], ...] のグループの配列） */
 		//To make smarty to get the details easily accesible
 		foreach($searchParams as $fieldListGroup){
 			foreach($fieldListGroup as $fieldSearchInfo){
@@ -216,7 +222,7 @@ class Inventory_ProductsPopup_View extends Vtiger_Popup_View {
 	 /**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -235,6 +241,8 @@ class Inventory_ProductsPopup_View extends Vtiger_Popup_View {
 
 	/**
 	 * @param Vtiger_Module_Model $moduleModel
+	 * @param array<int|string, array<int, array<int, mixed>>> $listSearchParams 一覧の検索条件（[[項目名, 比較演算子, 値], ...] のグループの配列）
+	 * @return array<int, mixed>
 	 */
 	public function transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel) {
 		return Vtiger_Util_Helper::transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel);

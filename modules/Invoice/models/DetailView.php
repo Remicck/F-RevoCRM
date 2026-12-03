@@ -10,6 +10,10 @@
 
 class Invoice_DetailView_Model extends Vtiger_DetailView_Model {
 
+	/**
+	 * @return array<string, list<Vtiger_Link_Model>>
+	 * @param array<string, mixed> $linkParams
+	 */
 	public function getDetailViewLinks($linkParams) {
 		$currentUserModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
 

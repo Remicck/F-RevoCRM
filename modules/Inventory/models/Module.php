@@ -29,14 +29,23 @@ class Inventory_Module_Model extends Vtiger_Module_Model {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isCommentEnabled() {
 		return true;
 	}
 
+	/**
+	 * @return array<int, array<string, string|null>>
+	 */
 	static function getAllCurrencies() {
 		return getAllCurrencies();
 	}
 
+	/**
+	 * @return array<int|string, array<string, mixed>> 税 ID => 税の情報（compoundon・regions は JSON を配列に戻したもの）
+	 */
 	static function getAllProductTaxes() {
 		$taxes = array();
 		$availbleTaxes = getAllTaxes('available');
@@ -44,20 +53,24 @@ class Inventory_Module_Model extends Vtiger_Module_Model {
 			if ($taxInfo['method'] === 'Deducted') {
 				continue;
 			}
+			$taxId = $taxInfo['taxid'];
 			$taxInfo['compoundon'] = Zend_Json::decode(html_entity_decode($taxInfo['compoundon']));
 			$taxInfo['regions'] = Zend_Json::decode(html_entity_decode($taxInfo['regions']));
-			$taxes[$taxInfo['taxid']] = $taxInfo;
+			$taxes[$taxId] = $taxInfo;
 		}
 		return $taxes;
 	}
 
+	/**
+	 * @return array<int|string, array<int|string, array<string, mixed>>>
+	 */
 	static function getAllShippingTaxes() {
 		return Inventory_Charges_Model::getChargeTaxesList();
 	}
 
 	/**
 	 * Function to get relation query for particular module with function name
-	 * @param mixed $recordId
+	 * @param int|string $recordId
 	 * @param string $functionName
 	 * @param Vtiger_Module_Model $relatedModule
 	 * @param int|string $relationId
@@ -87,6 +100,7 @@ class Inventory_Module_Model extends Vtiger_Module_Model {
 				$query = appendFromClauseToQuery($query, $nonAdminQuery);
 
 				if(trim($nonAdminQuery)) {
+					/** @var Activity $relModuleFocus get_activities の関連先は Calendar（Activity クラス） */
 					$relModuleFocus = CRMEntity::getInstance($relatedModuleName);
 					$condition = $relModuleFocus->buildWhereClauseConditionForCalendar();
 					if($condition) {
@@ -103,9 +117,9 @@ class Inventory_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Function returns export query
-	 * @param string $where
 	 * @param CRMEntity $focus
 	 * @return string export query
+	 * @param string $query
 	 */
 	public function getExportQuery($focus, $query) {
 		$baseTableName = $focus->table_name;

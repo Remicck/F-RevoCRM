@@ -10,6 +10,9 @@
 
 class Inventory_GetTaxes_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'sourceModule', 'action' => 'DetailView');
@@ -24,9 +27,9 @@ class Inventory_GetTaxes_Action extends Vtiger_Action_Controller {
 	 * 渡す前に現在の言語へ変換する。管理画面から追加した任意の税名は翻訳キーを
 	 * 持たないためそのまま返る。
 	 *
-	 * @param array $taxes       Products_Record_Model::getTaxes() 由来の税情報
+	 * @param array<int|string, array<int|string, mixed>> $taxes       Products_Record_Model::getTaxes() 由来の税情報
 	 * @param string $moduleName 翻訳を引くモジュール名
-	 * @return array taxlabel を翻訳した税情報 (他の属性は変更しない)
+	 * @return array<int|string, array<int|string, mixed>> taxlabel を翻訳した税情報 (他の属性は変更しない)
 	 */
 	public static function translateTaxLabels(array $taxes, string $moduleName) {
 		foreach ($taxes as $key => $taxInfo) {
@@ -59,6 +62,7 @@ class Inventory_GetTaxes_Action extends Vtiger_Action_Controller {
 		$descriptionsList = $quantitiesList = $imageSourcesList = $productIdsList = $baseCurrencyIdsList = array();
 
 		foreach($idList as $id) {
+			/** @var Products_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($id);
 			$taxes = $recordModel->getTaxes();
 			foreach ($taxes as $key => $taxInfo) {
@@ -69,7 +73,9 @@ class Inventory_GetTaxes_Action extends Vtiger_Action_Controller {
 			$taxesList[$id]				= self::translateTaxLabels($taxes, $sourceModule);
 			$namesList[$id]				= decode_html($recordModel->getName());
 			$quantitiesList[$id]		= $recordModel->get('qtyinstock');
-			$descriptionsList[$id]		= decode_html($recordModel->get('description'));
+			/** @var string $description */
+			$description = $recordModel->get('description');
+			$descriptionsList[$id]		= decode_html($description);
 			$listPriceValuesList[$id]	= $recordModel->getListPriceValues($recordModel->getId());
 			$reducedtaxrateList[$id] = $recordModel->get('reducedtaxrate');
 
@@ -79,7 +85,9 @@ class Inventory_GetTaxes_Action extends Vtiger_Action_Controller {
 					$conversionRate = $currencyDetails['conversionrate'];
 				}
 			}
-			$listPricesList[$id] = (float)$recordModel->get('unit_price') * (float)$conversionRate;
+			/** @var float|int|string|null $unitPrice */
+			$unitPrice = $recordModel->get('unit_price');
+			$listPricesList[$id] = (float)$unitPrice * (float)$conversionRate;
 
 			foreach ($currencies as $currencyInfo) {
 				if ($currencyId == $currencyInfo['curid']) {
@@ -87,7 +95,9 @@ class Inventory_GetTaxes_Action extends Vtiger_Action_Controller {
 					break;
 				}
 			}
-			$purchaseCostsList[$id] = round((float)$recordModel->get('purchase_cost') * (float)$conversionRateForPurchaseCost, $decimalPlace);
+			/** @var float|int|string|null $purchaseCost */
+			$purchaseCost = $recordModel->get('purchase_cost');
+			$purchaseCostsList[$id] = round((float)$purchaseCost * (float)$conversionRateForPurchaseCost, $decimalPlace);
 			$baseCurrencyIdsList[$id] = getProductBaseCurrency($id, $recordModel->getModuleName());
 
 			if ($recordModel->getModuleName() == 'Products') {

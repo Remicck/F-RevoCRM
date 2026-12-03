@@ -19,6 +19,7 @@ class Inventory_ServicesPopupAjax_View extends Inventory_ServicesPopup_View {
 
 	/**
 	 * @return bool
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return true;

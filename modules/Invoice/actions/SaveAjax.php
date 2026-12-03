@@ -10,6 +10,9 @@
 
 class Invoice_SaveAjax_Action extends Inventory_SaveAjax_Action {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 
@@ -19,6 +22,6 @@ class Invoice_SaveAjax_Action extends Inventory_SaveAjax_Action {
 			$_REQUEST['action'] = 'InvoiceAjax';
 		}
 
-		return parent::process($request);
+		parent::process($request);
 	}
 }

@@ -13,6 +13,9 @@ class PriceBooks_ListView_Model extends Vtiger_ListView_Model {
 	 * Function to give advance links of a module
 	 *	@RETURN array of advanced links
 	*/
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function getAdvancedLinks() {
 		$moduleModel = $this->getModule();
 		$advancedLinks = array();
@@ -43,7 +46,7 @@ class PriceBooks_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array<int|string, Vtiger_Record_Model> - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel) {
 		$db = PearDatabase::getInstance();
@@ -52,7 +55,9 @@ class PriceBooks_ListView_Model extends Vtiger_ListView_Model {
 		$moduleFocus = CRMEntity::getInstance($moduleName);
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 
+		/** @var QueryGenerator $queryGenerator */
 		$queryGenerator = $this->get('query_generator');
+		/** @var ListViewController $listViewContoller */
 		$listViewContoller = $this->get('listview_controller');
 
          $searchParams = $this->get('search_params');
@@ -138,12 +143,12 @@ class PriceBooks_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list view entries
-	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return string|null 件数
 	 */
 	public function getListViewCount() {
 		$db = PearDatabase::getInstance();
 
+		/** @var QueryGenerator $queryGenerator */
 		$queryGenerator = $this->get('query_generator');
 
 		$moduleName = $this->getModule()->get('name');

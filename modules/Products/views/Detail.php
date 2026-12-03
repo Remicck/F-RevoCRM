@@ -15,6 +15,9 @@ class Products_Detail_View extends Vtiger_Detail_View {
 		$this->exposeMethod('showBundleTotalCostView');
 	}
 	
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$mode = $request->getMode();
@@ -31,11 +34,13 @@ class Products_Detail_View extends Vtiger_Detail_View {
 	
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();
 
+		/** @var Products_Record_Model $recordModel */
 		$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 		$baseCurrenctDetails = $recordModel->getBaseCurrencyDetails();
 		
@@ -45,10 +50,14 @@ class Products_Detail_View extends Vtiger_Detail_View {
 		parent::preProcess($request, $display);
 	}
 
+	/**
+	 * @return string|null テンプレートの出力
+	 */
 	public function showModuleDetailView(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();
 
+		/** @var Products_Record_Model $recordModel */
 		$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 		$baseCurrenctDetails = $recordModel->getBaseCurrencyDetails();
 		
@@ -60,10 +69,16 @@ class Products_Detail_View extends Vtiger_Detail_View {
 		return parent::showModuleDetailView($request);
 	}
 
+	/**
+	 * @return string|null テンプレートの出力
+	 */
 	public function showModuleBasicView(Vtiger_Request $request) {
 		return $this->showModuleDetailView($request);
 	}
 	
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
+	 */
 	public function getOverlayHeaderScripts(Vtiger_Request $request){
 		$moduleName = $request->getModule();
 		$moduleDetailFile = 'modules.'.$moduleName.'.resources.Detail';
@@ -76,6 +91,9 @@ class Products_Detail_View extends Vtiger_Detail_View {
 		return $jsScriptInstances;	
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$moduleName = $request->getModule();
@@ -99,6 +117,9 @@ class Products_Detail_View extends Vtiger_Detail_View {
 		return $headerScriptInstances;
 	}
 	
+	/**
+	 * @return string|null テンプレートの出力（製品の子製品タブ以外は null）
+	 */
 	public function showBundleTotalCostView(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$relatedModuleName = $request->get('relatedModule');
@@ -106,6 +127,7 @@ class Products_Detail_View extends Vtiger_Detail_View {
 		$tabLabel = $request->get('tabLabel');
 
 		if ($moduleName === $relatedModuleName && $tabLabel === 'Product Bundles') {//Products && Child Products
+			/** @var Products_Record_Model $parentRecordModel */
 			$parentRecordModel = Vtiger_Record_Model::getInstanceById($parentRecordId, $moduleName);
 			$parentModuleModel = $parentRecordModel->getModule();
 			$parentRecordModel->set('currency_id', getProductBaseCurrency($parentRecordId, $parentModuleModel->getName()));
@@ -124,5 +146,6 @@ class Products_Detail_View extends Vtiger_Detail_View {
 
 			return $viewer->view('BundleCostView.tpl', $moduleName, 'true');
 		}
+		return null;
 	}
 }

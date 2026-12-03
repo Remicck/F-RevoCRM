@@ -10,13 +10,17 @@
 
 class Products_ProductsPopup_View extends Vtiger_Popup_View {
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 		$qtyPerUnitField = $moduleModel->getField('qty_per_unit');
 
-		if (!$qtyPerUnitField || ($qtyPerUnitField && !$qtyPerUnitField->isEditable())) {
-			return parent::process($request);
+		if (!$qtyPerUnitField || !$qtyPerUnitField->isEditable()) {
+			parent::process($request);
+			return;
 		}
 
 		$viewer = $this->getViewer($request);
@@ -34,13 +38,16 @@ class Products_ProductsPopup_View extends Vtiger_Popup_View {
 		$viewer->view('ProductsPopup.tpl', $moduleName);
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$moduleName = $request->getModule();
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 		$qtyPerUnitField = $moduleModel->getField('qty_per_unit');
 
-		if (!$qtyPerUnitField || ($qtyPerUnitField && !$qtyPerUnitField->isEditable())) {
+		if (!$qtyPerUnitField || !$qtyPerUnitField->isEditable()) {
 			$_REQUEST['multi_select'] = true;
 			$request->set('multi_select', true);
 			return $headerScriptInstances;

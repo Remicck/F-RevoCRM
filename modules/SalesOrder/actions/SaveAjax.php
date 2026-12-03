@@ -18,6 +18,7 @@ class SalesOrder_SaveAjax_Action extends Inventory_SaveAjax_Action {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');
 
+		$enableRecurrence = false;
 		if($request->get('field') == 'enable_recurring'){
 			$enableRecurrence = true;
 		}

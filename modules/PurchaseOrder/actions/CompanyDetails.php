@@ -16,6 +16,9 @@ class PurchaseOrder_CompanyDetails_Action extends Vtiger_Action_Controller {
         $this->exposeMethod('getAddressDetails');
     }
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$mode = $request->getMode();
@@ -35,13 +38,13 @@ class PurchaseOrder_CompanyDetails_Action extends Vtiger_Action_Controller {
 	}
      
 	/**
-	 * @return bool|null
+	 * @return false|null モード指定時は出力して null、無ければ false
 	 */
 	function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
 			echo $this->invokeExposedMethod($mode, $request);
-			return;
+			return null;
 		}
 		return false;
 	}

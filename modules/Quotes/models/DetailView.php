@@ -13,8 +13,9 @@ class Quotes_DetailView_Model extends Vtiger_DetailView_Model {
 	/**
 	 * Function to get the detail view links (links and widgets)
 	 * @param array $linkParams - parameters which will be used to calicaulate the params
-	 * @return array - array of link models in the format as below
+	 * @return array<string, list<Vtiger_Link_Model>>
 	 *                   array('linktype'=>list of link models);
+	 * @param array<string, mixed> $linkParams
 	 */
 	public function getDetailViewLinks($linkParams) {
 		$currentUserModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();

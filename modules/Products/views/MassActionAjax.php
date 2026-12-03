@@ -31,6 +31,7 @@ class Products_MassActionAjax_View extends Vtiger_MassActionAjax_View {
 			$fieldInfo[$fieldName] = $fieldModel->getFieldInfo();
 		}
 
+		/** @var Products_Record_Model $recordModel */
 		$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 		$taxDetails = $recordModel->getTaxClassDetails();
 		foreach ($taxDetails as $taxkey => $taxInfo) {

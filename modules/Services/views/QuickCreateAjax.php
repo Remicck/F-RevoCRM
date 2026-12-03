@@ -10,6 +10,9 @@
 
 class Services_QuickCreateAjax_View extends Products_QuickCreateAjax_View {
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 

@@ -28,8 +28,8 @@ class PriceBooks_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * Function returns the List Price for PriceBook-Product/Service relation
-	 * @param int $relatedRecordId - Product/Service Id
-	 * @return int
+	 * @param int|string $relatedRecordId - Product/Service Id
+	 * @return string|null|false 定価（関連が無ければ false）
 	 */
 	function getProductsListPrice($relatedRecordId) {
 		$db = PearDatabase::getInstance();

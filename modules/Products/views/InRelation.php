@@ -10,6 +10,9 @@
 
 class Products_InRelation_View extends Vtiger_RelatedList_View {
 
+	/**
+	 * @return string|null テンプレートの出力
+	 */
 	function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$relatedModuleName = $request->get('relatedModule');
@@ -31,6 +34,7 @@ class Products_InRelation_View extends Vtiger_RelatedList_View {
 
 		$whereCondition = array();
 
+		/** @var array<int|string, array<int, array<int, mixed>>> $searchParams リクエストの search_params（[[項目名, 比較演算子, 値], ...] のグループの配列） */
 		foreach ($searchParams as $fieldListGroup) {
 			foreach ($fieldListGroup as $fieldSearchInfo) {
 				$fieldModel = $moduleFields[$fieldSearchInfo[0]];
@@ -49,6 +53,7 @@ class Products_InRelation_View extends Vtiger_RelatedList_View {
 		$pagingModel = new Vtiger_Paging_Model();
 		$pagingModel->set('page', $requestedPage);
 
+		/** @var Products_Record_Model $parentRecordModel */
 		$parentRecordModel = Vtiger_Record_Model::getInstanceById($parentId, $moduleName);
 		$relationListView = Vtiger_RelationListView_Model::getInstance($parentRecordModel, $relatedModuleName, $label);
 

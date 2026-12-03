@@ -22,6 +22,7 @@ class Inventory_SendEmail_View extends Vtiger_ComposeEmail_View {
 		parent::composeMailData($request);
 		$viewer = $this->getViewer($request);
 		$inventoryRecordId = $request->get('record');
+        /** @var Inventory_Record_Model $recordModel */
         $recordModel = Vtiger_Record_Model::getInstanceById($inventoryRecordId, $request->getModule());
         $pdfFileName = $recordModel->getPDFFileName();
 

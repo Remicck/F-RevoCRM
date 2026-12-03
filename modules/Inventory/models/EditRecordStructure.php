@@ -15,7 +15,7 @@ class Inventory_EditRecordStructure_Model extends Vtiger_EditRecordStructure_Mod
 
 	/**
 	 * Function to get the values in stuctured format
-	 * @return array - values in structure array('block'=>array(fieldinfo));
+	 * @return array<string, array<string, Vtiger_Field_Model>> ブロックのラベル => 項目名 => 項目モデル
 	 */
 	public function getStructure() {
 		if(!empty($this->structuredValues)) {

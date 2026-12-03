@@ -32,6 +32,7 @@ class PurchaseOrder_GetTaxes_Action extends Inventory_GetTaxes_Action {
 		$descriptionsList = $quantitiesList = $imageSourcesList = $productIdsList = $baseCurrencyIdsList = array();
 
 		foreach($idList as $id) {
+			/** @var Products_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($id);
 			$taxes = $recordModel->getTaxes();
 			foreach ($taxes as $key => $taxInfo) {
@@ -42,7 +43,9 @@ class PurchaseOrder_GetTaxes_Action extends Inventory_GetTaxes_Action {
 			$taxesList[$id]				= self::translateTaxLabels($taxes, $sourceModule);
 			$namesList[$id]				= decode_html($recordModel->getName());
 			$quantitiesList[$id]		= $recordModel->get('qtyinstock');
-			$descriptionsList[$id]		= decode_html($recordModel->get('description'));
+			/** @var string $description */
+			$description = $recordModel->get('description');
+			$descriptionsList[$id]		= decode_html($description);
 
 			$priceDetails = $recordModel->getPriceDetails();
 			foreach ($priceDetails as $currencyDetails) {
@@ -50,12 +53,16 @@ class PurchaseOrder_GetTaxes_Action extends Inventory_GetTaxes_Action {
 					$conversionRate = $currencyDetails['conversionrate'];
 				}
 			}
-			$listPricesList[$id] = (float)$recordModel->get('unit_price') * (float)$conversionRate;
-			$purchaseCostsList[$id] = round((float)$recordModel->get('purchase_cost') * (float)$conversionRate, $decimalPlace);
+			/** @var float|int|string|null $unitPrice */
+			$unitPrice = $recordModel->get('unit_price');
+			/** @var float|int|string|null $purchaseCost */
+			$purchaseCost = $recordModel->get('purchase_cost');
+			$listPricesList[$id] = (float)$unitPrice * (float)$conversionRate;
+			$purchaseCostsList[$id] = round((float)$purchaseCost * (float)$conversionRate, $decimalPlace);
 			$baseCurrencyIdsList[$id] = getProductBaseCurrency($id, $recordModel->getModuleName());
 
 			foreach($currencies as $currency) {
-				$listPriceValuesList[$id][$currency['currency_id']] = $currency['conversionrate'] * (float)$recordModel->get('purchase_cost');
+				$listPriceValuesList[$id][$currency['currency_id']] = $currency['conversionrate'] * (float)$purchaseCost;
 			}
 
 			if ($recordModel->getModuleName() == 'Products') {

@@ -11,8 +11,12 @@
 class Inventory_SubProductsPopup_View extends Vtiger_Popup_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int|string|null 一覧の件数（キャッシュ） */
 	public $listViewCount;
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		
@@ -144,6 +148,7 @@ class Inventory_SubProductsPopup_View extends Vtiger_Popup_View {
 		if(empty($searchParams) || !is_array($searchParams)){
 			$searchParams = array();
 		}
+		/** @var array<int|string, array<int, array<int, mixed>>> $searchParams リクエストの search_params（[[項目名, 比較演算子, 値], ...] のグループの配列） */
 				//To make smarty to get the details easily accesible
 		foreach($searchParams as $fieldListGroup){
 			foreach($fieldListGroup as $fieldSearchInfo){
@@ -206,6 +211,7 @@ class Inventory_SubProductsPopup_View extends Vtiger_Popup_View {
 	/**
 	 * Function to get listView count
 	 * @param Vtiger_Request $request
+	 * @return int|string|null
 	 */
 	function getListViewCount(Vtiger_Request $request){
 		$moduleName = $this->getModule($request);
@@ -251,6 +257,7 @@ class Inventory_SubProductsPopup_View extends Vtiger_Popup_View {
 	/**
 	 * Function to get the page count for list
 	 * Returns: total number of pages
+	 * @return void
 	 */
 	function getPageCount(Vtiger_Request $request){
 		$listViewCount = $this->getListViewCount($request);
@@ -270,6 +277,8 @@ class Inventory_SubProductsPopup_View extends Vtiger_Popup_View {
 	}
 	/**
 	 * @param Vtiger_Module_Model $moduleModel
+	 * @param array<int|string, array<int, array<int, mixed>>> $listSearchParams 一覧の検索条件（[[項目名, 比較演算子, 値], ...] のグループの配列）
+	 * @return array<int, mixed>
 	 */
 	public function transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel) {
 		return Vtiger_Util_Helper::transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel);

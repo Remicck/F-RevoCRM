@@ -11,24 +11,45 @@
 class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<int|string, Inventory_TaxRecord_Model>|null getSelectedTaxes() で読み込んだ税（税 ID => 税モデル） */
 	public $taxes;
 
 	const CHARGES_TABLE_NAME = 'vtiger_inventorycharges';
 
+	/**
+	 * @return int|string|null
+	 */
 	public function getId() {
-		return $this->get('chargeid');
+		/** @var int|string|null $chargeId */
+		$chargeId = $this->get('chargeid');
+		return $chargeId;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getName() {
-		return $this->get('name');
+		/** @var string|null $name */
+		$name = $this->get('name');
+		return $name;
 	}
 
+	/**
+	 * @return int|float|string|null
+	 */
 	public function getValue() {
-		return $this->get('value');
+		/** @var int|float|string|null $value */
+		$value = $this->get('value');
+		return $value;
 	}
 
+	/**
+	 * @return int|string|null
+	 */
 	public function isTaxable() {
-		return $this->get('istaxable');
+		/** @var int|string|null $isTaxable */
+		$isTaxable = $this->get('istaxable');
+		return $isTaxable;
 	}
 
 	/**
@@ -52,16 +73,22 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 		return '?module=Vtiger&parent=Settings&action=TaxAjax&mode=deleteCharge&chargeId='.$this->getId();
 	}
 
+	/**
+	 * @return list<array{list: list<int|string>, value: int|float|string}>
+	 */
 	public function getSelectedRegions() {
+		/** @var string|null $regions regions 列の JSON 文字列 */
 		$regions = $this->get('regions');
 		if ($regions) {
-			return Zend_Json::decode(html_entity_decode($regions));
+			/** @var list<array{list: list<int|string>, value: int|float|string}> $selectedRegions 地域 ID の一覧 => その地域の値 */
+			$selectedRegions = Zend_Json::decode(html_entity_decode($regions));
+			return $selectedRegions;
 		}
 		return array();
 	}
 
 	/**
-	 * @return string
+	 * @return float|int|string|null
 	 */
 	public function getDisplayValue() {
 		$value = $this->getValue();
@@ -76,16 +103,18 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get selected taxes
 	 * @param bool $deleted
-	 * @return array list of Inventory_TaxRecord_Model
+	 * @return array<int|string, Inventory_TaxRecord_Model> 税 ID => 税モデル
 	 */
 	public function getSelectedTaxes($deleted = true) {
 		if (!$this->taxes) {
 			$taxModelsList = array();
 			$isTaxable = $this->isTaxable();
 			if ($isTaxable) {
+				/** @var list<int|string>|string $taxes 税 ID の一覧（DB から読んだときは JSON 文字列） */
 				$taxes = $this->get('taxes');
 				if (!is_array($taxes)) {
-					$taxes = Zend_Json::decode(html_entity_decode($this->get('taxes')));
+					/** @var list<int|string> $taxes */
+					$taxes = Zend_Json::decode(html_entity_decode($taxes));
 				}
 
 				$db = PearDatabase::getInstance();
@@ -106,7 +135,7 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to save the charge details
-	 * @return int|float charge id
+	 * @return int|string|null charge id
 	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
@@ -132,7 +161,7 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get list of charges
-	 * @return array list of Inventory_Charges_Models
+	 * @return array<int|string, Inventory_Charges_Model> list of Inventory_Charges_Models
 	 */
 	public static function getInventoryCharges() {
 		$db = PearDatabase::getInstance();
@@ -147,7 +176,7 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get charge model
-	 * @param int|float $chargeId
+	 * @param int|string|false $chargeId
 	 * @return Inventory_Charges_Model
 	 */
 	public static function getChargeModel($chargeId = false) {
@@ -165,7 +194,7 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to delete selected charges
-	 * @param array $chargeIdsList
+	 * @param int|string|list<int|string> $chargeIdsList
 	 * @return bool True/False
 	 */
 	public static function deleteCharges($chargeIdsList = array()) {
@@ -181,8 +210,8 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get Inventory_Charges_Model model by using region id
-	 * @param int|float $regionId
-	 * @return array list of Inventory_Charges_Models
+	 * @param int|string $regionId
+	 * @return array<int|string, Inventory_Charges_Model> list of Inventory_Charges_Models
 	 */
 	public static function getInstancesByRegionId($regionId) {
 		$db = PearDatabase::getInstance();
@@ -197,9 +226,9 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get charge models list
-	 * @param array $idsList
+	 * @param list<int|string> $idsList
 	 * @param string $type
-	 * @return array list of Inventory_Charges_Models
+	 * @return array<int|string, Inventory_Charges_Model> list of Inventory_Charges_Models
 	 */
 	public static function getChargeModelsList($idsList = array(), $type = 'all') {
 		$chargeModelsList = array();
@@ -220,7 +249,7 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get charges taxes list
-	 * @return array list of Inventory_TaxRecord_Models
+	 * @return array<int|string, array<int|string, array<string, mixed>>> 諸費用 ID => 税 ID => 税の情報
 	 */
 	public static function getChargeTaxesList() {
 		$chargeTaxesList = array();
@@ -235,7 +264,7 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to check duplicate charge name
 	 * @param string $chargeName
-	 * @param int|float $excludedId
+	 * @param int|string|false $excludedId
 	 * @return bool True/False
 	 */
 	public static function checkDuplicateInventoryCharge($chargeName, $excludedId = false) {

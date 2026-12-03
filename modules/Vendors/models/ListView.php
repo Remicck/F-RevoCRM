@@ -13,7 +13,8 @@ class Vendors_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Function to get the list of Mass actions for the module
 	 * @param array $linkParams
-	 * @return array - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
+	 * @return array<string, list<Vtiger_Link_Model>>
+	 * @param array<string, mixed> $linkParams
 	 */
 	public function getListViewMassActions($linkParams) {
 		$massActionLinks = parent::getListViewMassActions($linkParams);

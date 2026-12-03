@@ -10,6 +10,9 @@
 
 class PriceBooks_ProductListPrice_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -23,6 +26,7 @@ class PriceBooks_ProductListPrice_Action extends Vtiger_Action_Controller {
 	function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$moduleModel = $request->getModule();
+		/** @var PriceBooks_Record_Model $priceBookModel */
 		$priceBookModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleModel);
 		$listPrice = $priceBookModel->getProductsListPrice($request->get('itemId'));
 		if (empty($listPrice)) $listPrice = 0; /* Selected product not in pricebook */

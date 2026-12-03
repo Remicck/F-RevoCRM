@@ -16,6 +16,7 @@ class Products_QuickCreateAjax_View extends Vtiger_QuickCreateAjax_View {
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 
+		/** @var Products_Record_Model $recordModel */
 		$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 		$baseCurrenctDetails = $recordModel->getBaseCurrencyDetails();
 

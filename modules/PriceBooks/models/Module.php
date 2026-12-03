@@ -11,6 +11,7 @@
 class PriceBooks_Module_Model extends Vtiger_Module_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, Vtiger_Field_Model>|null getAdditionalImportFields() で作った項目（項目名 => 項目モデル） */
 	public $importableFields;
 
 	/**
@@ -64,7 +65,8 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 	 * @param string $field parent fieldname
 	 * @param int $record parent id
 	 * @param string $listQuery
-	 * @return string Listview Query
+	 * @return string|null Listview Query（対象外の参照元モジュールなら null）
+	 * @param int|string|false $currencyId
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery, $currencyId = false) {
 		$relatedModulesList = array('Products', 'Services');
@@ -87,6 +89,7 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 			}
 			return $overRideQuery;
 		}
+		return null;
 	}
 	
 	/**
@@ -99,7 +102,7 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Funtion that returns fields that will be showed in the record selection popup
-	 * @return array of fields>
+	 * @return list<int|string>
 	 */
 	public function getPopupViewFieldsList() {
 		$popupFileds = $this->getSummaryViewFieldsList();
@@ -148,9 +151,9 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns export query - deprecated
-	 * @param string $where
 	 * @param CRMEntity $focus
 	 * @return string export query
+	 * @param string $query
 	 */
 	public function getExportQuery($focus, $query) {
 		$baseTableName = $focus->table_name;
@@ -170,6 +173,9 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 		return $query;
 	}
 
+	/**
+	 * @return array<string, Vtiger_Field_Model>
+	 */
 	public function getAdditionalImportFields() {
 		if (!$this->importableFields) {
 			$fieldHeaders = array(

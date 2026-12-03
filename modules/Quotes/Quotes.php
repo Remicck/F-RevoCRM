@@ -32,12 +32,15 @@ class Quotes extends CRMEntity {
 	 * Mandatory table for supporting custom fields.
 	 */
 	var $customFieldTable = Array('vtiger_quotescf', 'quoteid');
+	/** @var string */
 	var $entity_table = "vtiger_crmentity";
 
+	/** @var string */
 	var $billadr_table = "vtiger_quotesbillads";
 
 	var $object_name = "Quote";
 
+	/** @var bool */
 	var $new_schema = true;
 
 	var $column_fields = Array();
@@ -45,6 +48,7 @@ class Quotes extends CRMEntity {
 	var $sortby_fields = Array('subject','crmid','smownerid','accountname','lastname');
 
 	// This is used to retrieve related vtiger_fields from form posts.
+	/** @var list<string> */
 	var $additional_column_fields = Array('assigned_user_name', 'smownerid', 'opportunity_id', 'case_id', 'contact_id', 'task_id', 'note_id', 'meeting_id', 'call_id', 'email_id', 'parent_name', 'member_id' );
 
 	// This is the list of vtiger_fields that are in the lists.
@@ -72,6 +76,7 @@ class Quotes extends CRMEntity {
 				      );
 	var $list_link_field= 'subject';
 
+	/** @var array<string, array<string, string>> */
 	var $search_fields = Array(
 				'Quote No'=>Array('quotes'=>'quote_no'),
 				'Subject'=>Array('quotes'=>'subject'),
@@ -79,6 +84,7 @@ class Quotes extends CRMEntity {
 				'Quote Stage'=>Array('quotes'=>'quotestage'),
 				);
 
+	/** @var array<string, string> */
 	var $search_fields_name = Array(
 					'Quote No'=>'quote_no',
 				        'Subject'=>'subject',
@@ -94,9 +100,11 @@ class Quotes extends CRMEntity {
 	var $default_sort_order = 'ASC';
 	//var $groupTable = Array('vtiger_quotegrouprelation','quoteid');
 
+	/** @var list<string> */
 	var $mandatory_fields = Array('subject','createdtime' ,'modifiedtime', 'assigned_user_id', 'quantity', 'listprice', 'productid');
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'subject';
 
 	// For workflows update field tasks is deleted all the lineitems.
@@ -148,7 +156,7 @@ class Quotes extends CRMEntity {
 
 	/**	function used to get the list of sales orders which are related to the Quotes
 	 *	@param int $id - quote id
-	 *	@return array - return an array which will be returned from the function GetRelatedList
+	 *	@return array<string, mixed> - return an array which will be returned from the function GetRelatedList
 	 */
 	function get_salesorder($id)
 	{
@@ -187,14 +195,15 @@ class Quotes extends CRMEntity {
 	 *	@param int $id - quote id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 *	@return array - return an array which will be returned from the function GetRelatedList
+	 * @param string|list<string>|false $actions
+	 *	@return array<string, mixed> - return an array which will be returned from the function GetRelatedList
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_activities(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/Activity.php");
 		$other = new Activity();
         vtlib_setup_modulevars($related_module, $other);
@@ -256,7 +265,7 @@ class Quotes extends CRMEntity {
 
 	/**	function used to get the the activity history related to the quote
 	 *	@param int $id - quote id
-	 *	@return array - return an array which will be returned from the function GetHistory
+	 *	@return array<string, string>|null - return an array which will be returned from the function GetHistory
 	 */
 	function get_history($id)
 	{
@@ -510,6 +519,7 @@ class Quotes extends CRMEntity {
 	**This function called while importing records to this module*/
 	/**
 	 * @return bool|null
+	 * @param Import_Data_Action $obj
 	 */
 	function createRecords($obj) {
 		$createRecords = createRecords($obj);
@@ -518,6 +528,13 @@ class Quotes extends CRMEntity {
 
 	/*Function returns the record information which means whether the record is imported or not
 	**This function called while importing records to this module*/
+	/**
+	 * @param Import_Data_Action $obj
+	 * @param array<string, mixed> $inventoryFieldData
+	 * @param list<array<string, mixed>> $lineItemDetails
+	 * @param array<string, mixed> $cache
+	 * @return array<string, mixed>|null
+	 */
 	function importRecord($obj, $inventoryFieldData, $lineItemDetails, $cache) {
 		$entityInfo = importRecord($obj, $inventoryFieldData, $lineItemDetails, $cache);
 		return $entityInfo;
@@ -525,6 +542,10 @@ class Quotes extends CRMEntity {
 
 	/*Function to return the status count of imported records in current module.
 	**This function called while importing records to this module*/
+	/**
+	 * @param Import_Data_Action $obj
+	 * @return array<string, int>
+	 */
 	function getImportStatusCount($obj) {
 		$statusCount = getImportStatusCount($obj);
 		return $statusCount;
@@ -532,13 +553,15 @@ class Quotes extends CRMEntity {
 
 	/**
 	 * @return void
+	 * @param Vtiger_Request $obj
+	 * @param Users $user
 	 */
 	function undoLastImport($obj, $user) {
-		$undoLastImport = undoLastImport($obj, $user);
+		undoLastImport($obj, $user);
 	}
 
 	/** Function to export the lead records in CSV Format
-	* @param mixed $where reference variable - where condition is passed when the query is executed
+	* @param string $where reference variable - where condition is passed when the query is executed
 	* Returns Export Quotes Query.
 	* @return string
 	*/
@@ -589,6 +612,7 @@ class Quotes extends CRMEntity {
 	 * Function to get importable mandatory fields
 	 * By default some fields like Quantity, List Price is not mandaroty for Invertory modules but
 	 * import fails if those fields are not mapped during import.
+	 * @return array<string, string>
 	 */
 	function getMandatoryImportableFields() {
 		return getInventoryImportableMandatoryFeilds($this->moduleName);

@@ -13,6 +13,7 @@
 
 		/**
 		 * @return void
+		 * @param Vtiger_PDF_Generator $parent
 		 */
 		function display($parent) {
 			$pdf = $parent->getPDF();

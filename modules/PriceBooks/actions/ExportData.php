@@ -10,12 +10,15 @@
 
 class PriceBooks_ExportData_Action extends Vtiger_ExportData_Action {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<int, string>|null getHeaders() で作った見出し（キャッシュ） */
 	public $headers;
 
 	/**
 	 * this function takes in an array of values for an user and sanitizes it for export
 	 * @param array $arr - the array of values
-	 * @param string $format
+	 * @param string|null $format
+	 * @param array<string, mixed> $arr エクスポートする 1 行（列名 => 値）
+	 * @return array<string, mixed>
 	 */
 	function sanitizeValues($arr, $format) {
 		$db = PearDatabase::getInstance();
@@ -75,6 +78,7 @@ class PriceBooks_ExportData_Action extends Vtiger_ExportData_Action {
 
 	/**
 	 * @param string|null $format
+	 * @return array<int, string>
 	 */
 	public function getHeaders($format=null) {
 		if (!$this->headers) {

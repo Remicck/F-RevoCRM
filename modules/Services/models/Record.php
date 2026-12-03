@@ -40,8 +40,10 @@ class Services_Record_Model extends Products_Record_Model {
 	
 	/**
 	 * Function to get acive status of record
+	 * @return int|string|null
 	 */
 	public function getActiveStatusOfRecord(){
+		/** @var int|string|null $activeStatus */
 		$activeStatus = $this->get('discontinued');
 		if($activeStatus){
 			return $activeStatus;

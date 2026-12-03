@@ -30,13 +30,16 @@ Class Inventory_Edit_View extends Vtiger_Edit_View {
 		$viewer->assign('IS_DUPLICATE', false);
 		if ($request->has('totalProductCount')) {
 			if($record) {
+				/** @var Inventory_Record_Model $recordModel */
 				$recordModel = Vtiger_Record_Model::getInstanceById($record);
 			} else {
+				/** @var Inventory_Record_Model $recordModel */
 				$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 			}
 			$relatedProducts = $recordModel->convertRequestToProducts($request);
 			$taxes = $relatedProducts[1]['final_details']['taxes'];
 		} else if(!empty($record)  && $request->get('isDuplicate') == true) {
+			/** @var Inventory_Record_Model $recordModel */
 			$recordModel = Inventory_Record_Model::getInstanceById($record, $moduleName);
 			$currencyInfo = $recordModel->getCurrencyInfo();
 			$taxes = $recordModel->getProductTaxes();
@@ -54,6 +57,7 @@ Class Inventory_Edit_View extends Vtiger_Edit_View {
 			}
 			$viewer->assign('IS_DUPLICATE', true);
 		} elseif (!empty($record)) {
+			/** @var Inventory_Record_Model $recordModel */
 			$recordModel = Inventory_Record_Model::getInstanceById($record, $moduleName);
 			$currencyInfo = $recordModel->getCurrencyInfo();
 			$taxes = $recordModel->getProductTaxes();
@@ -69,12 +73,14 @@ Class Inventory_Edit_View extends Vtiger_Edit_View {
 				$referenceId = $request->get('quote_id');
 			}
 
+			/** @var Inventory_Record_Model $parentRecordModel */
 			$parentRecordModel = Inventory_Record_Model::getInstanceById($referenceId);
 			$currencyInfo = $parentRecordModel->getCurrencyInfo();
 
 			$relatedProducts = $parentRecordModel->getProductsForPurchaseOrder();
 			$taxes = $parentRecordModel->getProductTaxes();
 
+			/** @var Inventory_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 			$recordModel->setRecordFieldValues($parentRecordModel);
 		} elseif ($request->get('salesorder_id') || $request->get('quote_id')) {
@@ -84,30 +90,38 @@ Class Inventory_Edit_View extends Vtiger_Edit_View {
 				$referenceId = $request->get('quote_id');
 			}
 
+			/** @var Inventory_Record_Model $parentRecordModel */
 			$parentRecordModel = Inventory_Record_Model::getInstanceById($referenceId);
 			$currencyInfo = $parentRecordModel->getCurrencyInfo();
 			$taxes = $parentRecordModel->getProductTaxes();
 			$relatedProducts = $parentRecordModel->getProducts();
+			/** @var Inventory_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 			$recordModel->setRecordFieldValues($parentRecordModel);
 		} else {
 			$taxes = Inventory_Module_Model::getAllProductTaxes();
+			/** @var Inventory_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 
 			//The creation of Inventory record from action and Related list of product/service detailview the product/service details will calculated by following code
 			if ($request->get('product_id') || $sourceModule === 'Products' || $request->get('productid')) {
 				if($sourceRecord) {
+					/** @var Products_Record_Model $productRecordModel */
 					$productRecordModel = Products_Record_Model::getInstanceById($sourceRecord);
 				} else if($request->get('product_id')) {
+					/** @var Products_Record_Model $productRecordModel */
 					$productRecordModel = Products_Record_Model::getInstanceById($request->get('product_id'));
 				} else if($request->get('productid')) {
+					/** @var Products_Record_Model $productRecordModel */
 					$productRecordModel = Products_Record_Model::getInstanceById($request->get('productid'));
 				}
 				$relatedProducts = $productRecordModel->getDetailsForInventoryModule($recordModel);
 			} elseif ($request->get('service_id') || $sourceModule === 'Services') {
 				if($sourceRecord) {
+					/** @var Services_Record_Model $serviceRecordModel */
 					$serviceRecordModel = Services_Record_Model::getInstanceById($sourceRecord);
 				} else {
+					/** @var Services_Record_Model $serviceRecordModel */
 					$serviceRecordModel = Services_Record_Model::getInstanceById($request->get('service_id'));
 				}
 				$relatedProducts = $serviceRecordModel->getDetailsForInventoryModule($recordModel);
@@ -134,6 +148,7 @@ Class Inventory_Edit_View extends Vtiger_Edit_View {
 		$requestFieldList = array_intersect_key($request->getAllPurified(), $fieldList);
 
 		//get the inventory terms and conditions
+		/** @var Inventory_Record_Model $inventoryRecordModel */
 		$inventoryRecordModel = Inventory_Record_Model::getCleanInstance($moduleName);
 		$termsAndConditions = $inventoryRecordModel->getInventoryTermsAndConditions();
 
@@ -210,7 +225,7 @@ Class Inventory_Edit_View extends Vtiger_Edit_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -233,6 +248,9 @@ Class Inventory_Edit_View extends Vtiger_Edit_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
+	 */
 	public function getOverlayHeaderScripts(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$modulePopUpFile = 'modules.'.$moduleName.'.resources.Popup';

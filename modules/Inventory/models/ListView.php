@@ -17,6 +17,9 @@ class Inventory_ListView_Model extends Vtiger_ListView_Model {
 	 * Function to give advance links of a module
 	 *	@RETURN array of advanced links
 	 */
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function getAdvancedLinks(){
 		return parent::getAdvancedLinks();
 	}
@@ -24,7 +27,8 @@ class Inventory_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Function to get the list of listview links for the module
 	 * @param array $linkParams
-	 * @return array - Associate array of Link Type to List of Vtiger_Link_Model instances
+	 * @return array<string, list<Vtiger_Link_Model>> - Associate array of Link Type to List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
 	 */
 	public function getListViewLinks($linkParams) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();

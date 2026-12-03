@@ -24,7 +24,7 @@ class Products_MassSave_Action extends Vtiger_MassSave_Action {
 	/**
 	 * Function to get the record model based on the request parameters
 	 * @param Vtiger_Request $request
-	 * @return Vtiger_Record_Model or Module specific Record Model instance
+	 * @return array<int|string, Vtiger_Record_Model> レコード ID => レコードモデル
 	 */
 	function getRecordModelsFromRequest(Vtiger_Request $request) {
 		$moduleName = $request->getModule();

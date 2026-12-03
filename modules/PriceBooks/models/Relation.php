@@ -55,6 +55,7 @@ class PriceBooks_Relation_Model extends Vtiger_Relation_Model{
 			if (trim($nonAdminQuery)) {
 				$query = appendFromClauseToQuery($query, $nonAdminQuery);
 
+				/** @var Activity $moduleFocus */
 				$moduleFocus = CRMEntity::getInstance('Calendar');
 				$condition = $moduleFocus->buildWhereClauseConditionForCalendar();
 				if($condition) {
@@ -75,6 +76,7 @@ class PriceBooks_Relation_Model extends Vtiger_Relation_Model{
 	public function addListPrice($sourceRecordId, $destinationRecordId, $listPrice) {
 		$sourceModuleName = $this->getParentModuleModel()->get('name');
 
+		/** @var PriceBooks_Record_Model $priceBookModel */
 		$priceBookModel = Vtiger_Record_Model::getInstanceById($sourceRecordId, $sourceModuleName);
 		$priceBookModel->updateListPrice($destinationRecordId, $listPrice);
 	}
@@ -89,6 +91,7 @@ class PriceBooks_Relation_Model extends Vtiger_Relation_Model{
 		$sourceModuleName = $this->getParentModuleModel()->get('name');
 		$destinationModuleName = $this->getRelationModuleModel()->get('name');
 		if($sourceModuleName == 'PriceBooks' && ($destinationModuleName == 'Products' || $destinationModuleName == 'Services')) {
+			/** @var PriceBooks_Record_Model $priceBookModel */
 			$priceBookModel = Vtiger_Record_Model::getInstanceById($sourceRecordId, $sourceModuleName);
 			$priceBookModel->deleteListPrice($relatedRecordId);
 		} else {

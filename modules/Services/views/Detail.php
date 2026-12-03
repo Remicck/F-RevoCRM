@@ -11,6 +11,9 @@
 
 class Services_Detail_View extends Products_Detail_View {
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		parent::getHeaderScripts($request);
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -36,6 +39,9 @@ class Services_Detail_View extends Products_Detail_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
+	 */
 	public function getOverlayHeaderScripts(Vtiger_Request $request){
 		$moduleName = $request->getModule();
 		$jsFileNames = array(

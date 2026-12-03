@@ -18,6 +18,9 @@ class Products_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 		$this->exposeMethod('changeBundleCost');
 	}
 	
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$mode = $request->getMode();
@@ -69,6 +72,7 @@ class Products_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 		foreach($relatedRecordIdList as $relatedRecordId) {
 			$relationModel->addRelation($sourceRecordId, $relatedRecordId, array('quantities' => $qtysList));
 			if($relatedModule == 'PriceBooks'){
+				/** @var PriceBooks_Record_Model $recordModel */
 				$recordModel = Vtiger_Record_Model::getInstanceById($relatedRecordId);
 				if ($sourceRecordId && ($sourceModule === 'Products' || $sourceModule === 'Services')) {
 					$parentRecordModel = Vtiger_Record_Model::getInstanceById($sourceRecordId, $sourceModule);
@@ -84,7 +88,7 @@ class Products_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 	
 	/**
 	 * Function adds Products/Services-PriceBooks Relation
-	 * @param mixed $request
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	function addListPrice($request) {

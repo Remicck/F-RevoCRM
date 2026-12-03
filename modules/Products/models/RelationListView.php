@@ -11,11 +11,12 @@
 class Products_RelationListView_Model extends Vtiger_RelationListView_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var mixed 関連タブのラベル（リクエストの tab_label。'Product Bundles' と比べるだけ） */
 	public $tab_label;
 
 	/**
 	 * Function to get the links for related list
-	 * @return array List of action models <Vtiger_Link_Model>
+	 * @return array<string, list<Vtiger_Link_Model>>|null 子製品の関連リストなら null
 	 */
 	public function getLinks() {
 		$relationModel = $this->getRelationModel();
@@ -29,8 +30,12 @@ class Products_RelationListView_Model extends Vtiger_RelationListView_Model {
 		if(!$isSubProduct){
 			return parent::getLinks();
 		}
+		return null;
 	}
 	
+	/**
+	 * @return array<string, Vtiger_Field_Model>
+	 */
 	public function getHeaders() {
 		$headerFields = parent::getHeaders();
 		if($this->getRelationModel()->getRelationModuleModel()->getName() == 'PriceBooks') {
@@ -54,6 +59,9 @@ class Products_RelationListView_Model extends Vtiger_RelationListView_Model {
 		return $headerFields;
 	}
 	
+	/**
+	 * @return string
+	 */
 	public function getRelationQuery() {
 		$query = parent::getRelationQuery();
 
@@ -78,6 +86,7 @@ class Products_RelationListView_Model extends Vtiger_RelationListView_Model {
 			if($relatedModuleName == 'Calendar') {
 				$query = appendFromClauseToQuery($query, $nonAdminQuery);
 
+				/** @var Activity $moduleFocus */
 				$moduleFocus = CRMEntity::getInstance('Calendar');
 				$condition = $moduleFocus->buildWhereClauseConditionForCalendar();
 				if($condition) {

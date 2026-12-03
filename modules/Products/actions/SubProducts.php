@@ -10,6 +10,9 @@
 
 class Products_SubProducts_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -21,6 +24,7 @@ class Products_SubProducts_Action extends Vtiger_Action_Controller {
 	 */
 	function process(Vtiger_Request $request) {
 		$productId = $request->get('record');
+		/** @var Products_Record_Model $productModel */
 		$productModel = Vtiger_Record_Model::getInstanceById($productId, 'Products');
 		$subProducts = $productModel->getSubProducts($active = true);
 		$values = array();

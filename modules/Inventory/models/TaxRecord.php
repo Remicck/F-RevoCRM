@@ -15,26 +15,52 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 	const PRODUCT_AND_SERVICE_TAX = 0;
 	const SHIPPING_AND_HANDLING_TAX = 1;
 
+	/** @var int|string|null 税の種類（PRODUCT_AND_SERVICE_TAX / SHIPPING_AND_HANDLING_TAX。設定画面からはリクエストの文字列 '0' / '1' が入る） */
 	private $type;
 
+	/**
+	 * @return int|string|null
+	 */
 	public function getId() {
-		return $this->get('taxid');
+		/** @var int|string|null $taxId */
+		$taxId = $this->get('taxid');
+		return $taxId;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getName() {
-		return $this->get('taxlabel');
+		/** @var string|null $taxLabel */
+		$taxLabel = $this->get('taxlabel');
+		return $taxLabel;
 	}	
 
+	/**
+	 * @return int|float|string|null
+	 */
 	public function getTax() {
-		return $this->get('percentage');
+		/** @var int|float|string|null $percentage */
+		$percentage = $this->get('percentage');
+		return $percentage;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getTaxType() {
-		return $this->get('type');
+		/** @var string|null $taxType */
+		$taxType = $this->get('type');
+		return $taxType;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getTaxMethod() {
-		return $this->get('method');
+		/** @var string|null $taxMethod */
+		$taxMethod = $this->get('method');
+		return $taxMethod;
 	}
 
 	/**
@@ -60,12 +86,16 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 
 	/**
 	 * @return $this
+	 * @param int|string|null $type
 	 */
 	public function setType($type) {
 		$this->type = $type;
 		return $this;
 	}
 
+	/**
+	 * @return int|string|null
+	 */
 	public function getType() {
 		return $this->type;
 	}
@@ -98,18 +128,30 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		return '?module=Vtiger&parent=Settings&view=TaxAjax&mode=editTax&type='.$this->getType().'&taxid='.$this->getId();
 	}
 
+	/**
+	 * @return list<array{list: list<int|string>, value: int|float|string}>
+	 */
 	public function getRegionTaxes() {
+		/** @var string|null $regions regions 列の JSON 文字列 */
 		$regions = $this->get('regions');
 		if ($regions) {
-			return Zend_Json::decode(html_entity_decode($regions));
+			/** @var list<array{list: list<int|string>, value: int|float|string}> $regionTaxes 地域 ID の一覧 => その地域の税率 */
+			$regionTaxes = Zend_Json::decode(html_entity_decode($regions));
+			return $regionTaxes;
 		}
 		return array();
 	}
 
+	/**
+	 * @return list<int|string>
+	 */
 	public function getTaxesOnCompound() {
+		/** @var string|null $compoundOn compoundon 列の JSON 文字列 */
 		$compoundOn = $this->get('compoundon');
 		if ($compoundOn) {
-			return Zend_Json::decode(html_entity_decode($compoundOn));
+			/** @var list<int|string> $compoundTaxIds 複合税の計算対象にする税 ID */
+			$compoundTaxIds = Zend_Json::decode(html_entity_decode($compoundOn));
+			return $compoundTaxIds;
 		}
 		return array();
 	}
@@ -126,6 +168,9 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		return $tablename;
 	}
 
+	/**
+	 * @return int|string|false 税 ID（追加に失敗したら false）
+	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
 
@@ -149,10 +194,7 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 	}
 
 	/**	Function used to add the tax type which will do database alterations
-	 * @param string $taxlabel - tax label name to be added
-	 * @param string $taxvalue - tax value to be added
-	 * @param string $sh - sh or empty , if sh passed then the tax will be added in shipping and handling related table
-	 * @return void
+	 * @return int|false 追加した税の ID（getUniqueID が失敗したら false）
 	*/
 	public function addTax() {
 		$adb = PearDatabase::getInstance();
@@ -217,6 +259,9 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		throw new Error('Error occurred while adding tax');
 	}
 
+	/**
+	 * @return int|string|null
+	 */
 	public function updateTaxStatus() {
 		$db = PearDatabase::getInstance();
 		$taxId = $this->getId();
@@ -224,6 +269,9 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		return $taxId;
 	}
 
+	/**
+	 * @return string|null|false
+	 */
 	public static function getSelectedDefaultTaxMode() {
 		$db = PearDatabase::getInstance();
 		
@@ -235,6 +283,9 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		return false;
 	}
 
+	/**
+	 * @return array<int|string, Inventory_TaxRecord_Model>
+	 */
 	public static function getProductTaxes() {
 		vimport('~~/include/utils/InventoryUtils.php');
 		$taxes = getAllTaxes();
@@ -247,6 +298,9 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		return $recordList;
 	}
 
+	/**
+	 * @return array<int|string, Inventory_TaxRecord_Model>
+	 */
 	public static function getChargeTaxes() {
 		vimport('~~/include/utils/InventoryUtils.php');
 		$taxes = getAllTaxes('all','sh');
@@ -262,6 +316,7 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 	/**
 	 * @param int|string $id
 	 * @return Inventory_TaxRecord_Model
+	 * @param int|string|null $type
 	 */
 	public static function getInstanceById($id, $type = self::PRODUCT_AND_SERVICE_TAX) {
 		$db = PearDatabase::getInstance();
@@ -284,6 +339,8 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 	/**
 	 * @param string $label
 	 * @return bool
+	 * @param int|string|false $excludedId
+	 * @param int|string|null $type
 	 */
 	public static function checkDuplicate($label, $excludedId = false, $type = self::PRODUCT_AND_SERVICE_TAX) {
 		$db = PearDatabase::getInstance();
@@ -303,6 +360,11 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		return ($db->num_rows($result) > 0) ? true : false;
 	}
 
+	/**
+	 * @param int|string|null $taxId
+	 * @param int|string|null $type
+	 * @return array<int|string, Inventory_TaxRecord_Model>
+	 */
 	public static function getSimpleTaxesList($taxId, $type = self::PRODUCT_AND_SERVICE_TAX) {
 		$db = PearDatabase::getInstance();
 		$tableName = self::INVENTORY_TAXES_TABLE_NAME;
@@ -330,7 +392,9 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 	}
 
 	/**
-	 * @param int $type
+	 * @param int|string|null $type
+	 * @param int|string $regionId
+	 * @return array<int|string, Inventory_TaxRecord_Model>
 	 */
 	public static function getInstancesByRegionId($regionId, $type = self::PRODUCT_AND_SERVICE_TAX) {
 		$db = PearDatabase::getInstance();
@@ -349,6 +413,10 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		return $recordModelsList;
 	}
 
+	/**
+	 * @param bool $active
+	 * @return array<int|string, array<int|string, string|null>> 税 ID => vtiger_inventorytaxinfo の行
+	 */
 	public static function getDeductTaxesList($active = true) {
 		$db = PearDatabase::getInstance();
 		$tableName = Inventory_TaxRecord_Model::INVENTORY_TAXES_TABLE_NAME;

@@ -14,10 +14,11 @@
 class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<int|string, array<string, mixed>>|null getCharges() で読み込んだ諸費用（諸費用 ID => value・percent・taxes） */
 	public $chargesAndItsTaxes;
 
 	/**
-	 * @return string
+	 * @return array<string, string|null>
 	 */
 	function getCurrencyInfo() {
 		$moduleName = $this->getModuleName();
@@ -25,7 +26,11 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		return $currencyInfo;
 	}
 
+	/**
+	 * @return array<int|string, array<int|string, mixed>> 税 ID => 税の情報
+	 */
 	function getProductTaxes() {
+		/** @var array<int|string, array<string, mixed>>|null $taxDetails この関数で前回求めた値 */
 		$taxDetails = $this->get('taxDetails');
 		if ($taxDetails) {
 			return $taxDetails;
@@ -34,6 +39,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		$record = $this->getId();
 		if ($record) {
 			$relatedProducts = getAssociatedProducts($this->getModuleName(), $this->getEntity());
+			/** @var array<int|string, array<string, mixed>> $taxDetails getAssociatedProducts() が final_details に入れた税 */
 			$taxDetails = $relatedProducts[1]['final_details']['taxes'];
 		} else {
 			$taxDetailsFromDB = getAllTaxes('available', '', $this->getEntity()->mode, $this->getId());
@@ -55,7 +61,11 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		return $taxDetails;
 	}
 
+	/**
+	 * @return array<int|string, array<string, mixed>>
+	 */
 	function getShippingTaxes() {
+		/** @var array<int|string, array<string, mixed>>|null $shippingTaxDetails この関数で前回求めた値 */
 		$shippingTaxDetails = $this->get('shippingTaxDetails');
 		if ($shippingTaxDetails) {
 			return $shippingTaxDetails;
@@ -64,6 +74,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		$record = $this->getId();
 		if ($record) {
 			$relatedProducts = getAssociatedProducts($this->getModuleName(), $this->getEntity());
+			/** @var array<int|string, array<string, mixed>> $shippingTaxDetails getAssociatedProducts() が final_details に入れた諸費用の税 */
 			$shippingTaxDetails = $relatedProducts[1]['final_details']['sh_taxes'];
 		} else {
 			$shippingTaxDetails = getAllTaxes('available', 'sh', 'edit', $this->getId());
@@ -73,6 +84,9 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		return $shippingTaxDetails;
 	}
 
+	/**
+	 * @return array<int, array<string, mixed>> 行番号（1 始まり）=> 明細行。1 行目の final_details に合計欄の値が入る
+	 */
 	function getProducts() {
 		$numOfCurrencyDecimalPlaces = getCurrencyDecimalPlaces();
 		$relatedProducts = getAssociatedProducts($this->getModuleName(), $this->getEntity());
@@ -225,8 +239,8 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to set record module field values
-	 * @param mixed $parentRecordModel parent record model
-	 * @return mixed returns Vtiger_Record_Model
+	 * @param Vtiger_Record_Model $parentRecordModel parent record model
+	 * @return $this
 	 */
 	function setRecordFieldValues($parentRecordModel) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -248,7 +262,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get inventoy terms and conditions
-	 * @return string
+	 * @return string|null
 	 */
 	function getInventoryTermsAndConditions() {
 		return getTermsAndConditions($this->getModuleName());
@@ -256,7 +270,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to set data of parent record model to this record
-	 * @param Vtiger_Record_Model $parentRecordModel
+	 * @param Accounts_Record_Model|Contacts_Record_Model|Potentials_Record_Model|Vendors_Record_Model $parentRecordModel getInventoryMappingFields() を持つモジュールのレコード
 	 * @return Inventory_Record_Model
 	 */
 	public function setParentRecordData(Vtiger_Record_Model $parentRecordModel) {
@@ -282,7 +296,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get related line items of parent record
 	 * @param Vtiger_Record_Model $parentRecordModel
-	 * @return array
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function getParentRecordRelatedLineItems($parentRecordModel) {
 		$userCurrencyInfo = Vtiger_Util_Helper::getUserCurrencyInfo();
@@ -338,7 +352,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get charges
-	 * @return array
+	 * @return array<int|string, array<string, mixed>> 諸費用 ID => value・percent・taxes
 	 */
 	public function getCharges() {
 		if (!$this->chargesAndItsTaxes) {
@@ -348,7 +362,9 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 				$db = PearDatabase::getInstance();
 				$result = $db->pquery('SELECT * FROM vtiger_inventorychargesrel WHERE recordid = ?', array($recordId));
 				while ($rowData = $db->fetch_array($result)) {
-					$this->chargesAndItsTaxes = Zend_Json::decode(html_entity_decode($rowData['charges']));
+					/** @var array<int|string, array<string, mixed>> $charges vtiger_inventorychargesrel.charges に保存した JSON */
+					$charges = Zend_Json::decode(html_entity_decode($rowData['charges']));
+					$this->chargesAndItsTaxes = $charges;
 				}
 			}
 		}
@@ -357,9 +373,10 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get deduct taxes
-	 * @return array
+	 * @return array<int|string, array<int|string, mixed>> 税 ID => 税の情報
 	 */
 	public function getDeductTaxes() {
+		/** @var array<int|string, array<string, mixed>>|null $deductTaxes この関数で前回求めた値 */
 		$deductTaxes = $this->get('deductTaxes');
 		if ($deductTaxes) {
 			return $deductTaxes;
@@ -388,6 +405,9 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		return $deductTaxes;
 	}
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function getProductsForPurchaseOrder() {
 		$relatedProducts = $this->getProducts();
 
@@ -407,7 +427,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get regions list
-	 * @return array
+	 * @return array<int|string, array<string, mixed>> 地域 ID（0 は既定）=> 税・諸費用の値
 	 */
 	public function getRegionsList() {
 		$recordId = $this->getId();
@@ -623,8 +643,8 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get charge tax models list
-	 * @param int $chargeId
-	 * @return Array
+	 * @param int|string $chargeId
+	 * @return array<int|string, Inventory_TaxRecord_Model>
 	 */
 	public function getChargeTaxModelsList($chargeId) {
 		if ($chargeId) {
@@ -648,6 +668,9 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		return array();
 	}
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function convertRequestToProducts(Vtiger_Request $request) {
 		$requestData = $request->getAll();
 		$noOfDecimalPlaces = getCurrencyDecimalPlaces();
@@ -658,6 +681,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		for ($i=1; $i<=$totalProductsCount; $i++) {
 			$productId = $requestData["hdnProductId$i"];
 			$productIdsList[] = $productId;
+			/** @var Products_Record_Model $itemRecordModel 製品またはサービス（Services_Record_Model は Products_Record_Model の子） */
 			$itemRecordModel = Vtiger_Record_Model::getInstanceById($productId);
 
 			$productData = array();
@@ -673,9 +697,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 			$productData["productDescription$i"]= $requestData["productDescription$i"];
 
 			$margin = (float)$requestData["margin$i"];
-			if (is_numeric($margin)) {
-				$productData["margin$i"] = number_format($margin, $noOfDecimalPlaces, '.', '');
-			}
+			$productData["margin$i"] = number_format($margin, $noOfDecimalPlaces, '.', '');
 
 			$productTotal = $requestData["qty$i"] * $requestData["listPrice$i"];
 			$productData["productTotal$i"]	= number_format($productTotal, $noOfDecimalPlaces, '.', '');
@@ -774,7 +796,6 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 				$taxTotal = $taxTotal + $taxAmount;
 
 				$taxDetails[$taxId]['amount'] = $taxAmount;
-				$relatedProducts[$i]['taxTotal'.$i]	= number_format($taxTotal, $numOfCurrencyDecimalPlaces, '.', '');
 			}
 
 			$productData["taxTotal$i"]			= number_format($taxTotal, $noOfDecimalPlaces, '.', '');

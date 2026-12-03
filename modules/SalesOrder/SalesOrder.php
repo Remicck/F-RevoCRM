@@ -32,14 +32,18 @@ class SalesOrder extends CRMEntity {
 	 * Mandatory table for supporting custom fields.
 	 */
 	var $customFieldTable = Array('vtiger_salesordercf', 'salesorderid');
+	/** @var string */
 	var $entity_table = "vtiger_crmentity";
 
+	/** @var string */
 	var $billadr_table = "vtiger_sobillads";
 
 	var $object_name = "SalesOrder";
 
+	/** @var bool */
 	var $new_schema = true;
 
+	/** @var array<mixed> 未使用（どこからも参照されない） */
 	var $update_product_array = Array();
 
 	var $column_fields = Array();
@@ -47,13 +51,14 @@ class SalesOrder extends CRMEntity {
 	var $sortby_fields = Array('subject','smownerid','accountname','lastname');
 
 	// This is used to retrieve related vtiger_fields from form posts.
+	/** @var list<string> */
 	var $additional_column_fields = Array('assigned_user_name', 'smownerid', 'opportunity_id', 'case_id', 'contact_id', 'task_id', 'note_id', 'meeting_id', 'call_id', 'email_id', 'parent_name', 'member_id' );
 
 	// This is the list of vtiger_fields that are in the lists.
 	var $list_fields = Array(
 				// Module Sequence Numbering
 				//'Order No'=>Array('crmentity'=>'crmid'),
-				'Order No'=>Array('salesorder','salesorder_no'),
+				'Order No'=>Array('salesorder'=>'salesorder_no'),
 				// END
 				'Subject'=>Array('salesorder'=>'subject'),
 				'Account Name'=>Array('account'=>'accountid'),
@@ -72,6 +77,7 @@ class SalesOrder extends CRMEntity {
 				      );
 	var $list_link_field= 'subject';
 
+	/** @var array<string, array<string, string>> */
 	var $search_fields = Array(
 				'Order No'=>Array('salesorder'=>'salesorder_no'),
 				'Subject'=>Array('salesorder'=>'subject'),
@@ -79,6 +85,7 @@ class SalesOrder extends CRMEntity {
 				'Quote Name'=>Array('salesorder'=>'quoteid')
 				);
 
+	/** @var array<string, string> */
 	var $search_fields_name = Array(
 					'Order No'=>'salesorder_no',
 				        'Subject'=>'subject',
@@ -94,9 +101,11 @@ class SalesOrder extends CRMEntity {
 	var $default_sort_order = 'ASC';
 	//var $groupTable = Array('vtiger_sogrouprelation','salesorderid');
 
+	/** @var list<string> */
 	var $mandatory_fields = Array('subject','createdtime' ,'modifiedtime', 'assigned_user_id','quantity', 'listprice', 'productid');
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'subject';
 
 	// For workflows update field tasks is deleted all the lineitems.
@@ -154,6 +163,7 @@ class SalesOrder extends CRMEntity {
 	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
+	 * @param string|list<string>|false $actions
 	 * @return array<string, string>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -161,7 +171,7 @@ class SalesOrder extends CRMEntity {
 		$log->debug("Entering get_activities(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/Activity.php");
 		$other = new Activity();
         vtlib_setup_modulevars($related_module, $other);
@@ -205,7 +215,7 @@ class SalesOrder extends CRMEntity {
 	 *  This function accepts the id as arguments and execute the MySQL query using the id
 	 *  and sends the query and the id as arguments to renderRelatedHistory() method
 	 * @param int|string $id
-	 * @return string
+	 * @return array<string, string>|null - return an array which will be returned from the function GetHistory
 	 */
 	function get_history($id)
 	{
@@ -495,6 +505,7 @@ class SalesOrder extends CRMEntity {
 	**This function called while importing records to this module*/
 	/**
 	 * @return bool|null
+	 * @param Import_Data_Action $obj
 	 */
 	function createRecords($obj) {
 		$createRecords = createRecords($obj);
@@ -503,6 +514,13 @@ class SalesOrder extends CRMEntity {
 
 	/*Function returns the record information which means whether the record is imported or not
 	**This function called while importing records to this module*/
+	/**
+	 * @param Import_Data_Action $obj
+	 * @param array<string, mixed> $inventoryFieldData
+	 * @param list<array<string, mixed>> $lineItemDetails
+	 * @param array<string, mixed> $cache
+	 * @return array<string, mixed>|null
+	 */
 	function importRecord($obj, $inventoryFieldData, $lineItemDetails, $cache) {
 		$entityInfo = importRecord($obj, $inventoryFieldData, $lineItemDetails, $cache);
 		return $entityInfo;
@@ -510,6 +528,10 @@ class SalesOrder extends CRMEntity {
 
 	/*Function to return the status count of imported records in current module.
 	**This function called while importing records to this module*/
+	/**
+	 * @param Import_Data_Action $obj
+	 * @return array<string, int>
+	 */
 	function getImportStatusCount($obj) {
 		$statusCount = getImportStatusCount($obj);
 		return $statusCount;
@@ -517,13 +539,15 @@ class SalesOrder extends CRMEntity {
 
 	/**
 	 * @return void
+	 * @param Vtiger_Request $obj
+	 * @param Users $user
 	 */
 	function undoLastImport($obj, $user) {
-		$undoLastImport = undoLastImport($obj, $user);
+		undoLastImport($obj, $user);
 	}
 
 	/** Function to export the lead records in CSV Format
-	* @param mixed $where reference variable - where condition is passed when the query is executed
+	* @param string $where reference variable - where condition is passed when the query is executed
 	* Returns Export SalesOrder Query.
 	* @return string
 	*/
@@ -574,10 +598,10 @@ class SalesOrder extends CRMEntity {
     /**
 	 * Function which will give the basic query to find duplicates
 	 * @param string $module
-	 * @param string $tableColumns
+	 * @param list<string> $tableColumns 重複を調べる列（テーブル名.列名）
 	 * @param string $selectedColumns
 	 * @param bool $ignoreEmpty
-     * @param array $requiredTables 
+     * @param list<string> $requiredTables 
 	 * @return string
 	 */
 	// Note : remove getDuplicatesQuery API once vtiger5 code is removed
@@ -620,19 +644,18 @@ class SalesOrder extends CRMEntity {
 			}
 		}
 
-        if (isset($selectedColumns) && trim($selectedColumns) != '') {
+        if (trim($selectedColumns) != '') {
             $sub_query = "SELECT $selectedColumns FROM $this->table_name AS t " .
                     " INNER JOIN vtiger_crmentity AS crm ON crm.crmid = t." . $this->table_index;
             // Consider custom table join as well.
-            if (isset($this->customFieldTable)) {
-                $sub_query .= " LEFT JOIN " . $this->customFieldTable[0] . " tcf ON tcf." . $this->customFieldTable[1] . " = t.$this->table_index";
-            }
+            $sub_query .= " LEFT JOIN " . $this->customFieldTable[0] . " tcf ON tcf." . $this->customFieldTable[1] . " = t.$this->table_index";
             $sub_query .= " WHERE crm.deleted=0 GROUP BY $selectedColumns HAVING COUNT(*)>1";
         } else {
             $sub_query = "SELECT $tableColumnsString $fromClause $whereClause GROUP BY $tableColumnsString HAVING COUNT(*)>1";
         }
 
 		$i = 1;
+		$duplicateCheckClause = '';
 		foreach($tableColumns as $tableColumn){
 			$tableInfo = explode('.', $tableColumn);
 			$duplicateCheckClause .= " ifnull($tableColumn,'null') = ifnull(temp.$tableInfo[1],'null')";
@@ -651,6 +674,7 @@ class SalesOrder extends CRMEntity {
 	 * Function to get importable mandatory fields
 	 * By default some fields like Quantity, List Price is not mandaroty for Invertory modules but
 	 * import fails if those fields are not mapped during import.
+	 * @return array<string, string>
 	 */
 	function getMandatoryImportableFields() {
 		return getInventoryImportableMandatoryFeilds($this->moduleName);

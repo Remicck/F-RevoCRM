@@ -65,6 +65,7 @@ class Services extends CRMEntity {
 	var $list_link_field= 'servicename';
 
 	// For Popup listview and UI type support
+	/** @var array<string, array<string, string>> */
 	var $search_fields = Array(
 		/* Format: Field Label => Array(tablename, columnname) */
 		// tablename should not have prefix 'vtiger_'
@@ -72,6 +73,7 @@ class Services extends CRMEntity {
 		'Service Name'=>Array('service'=>'servicename'),
 		'Price'=>Array('service'=>'unit_price')
 	);
+	/** @var array<string, string> */
 	var $search_fields_name = Array(
 		/* Format: Field Label => fieldname */
 		'Service No'=>'service_no',
@@ -86,9 +88,11 @@ class Services extends CRMEntity {
 	var $sortby_fields = Array();
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'servicename';
 
 	// Column value to use on detail view record text display
+	/** @var string */
 	var $def_detailview_recname = 'servicename';
 
 	// Required Information for enabling Import feature
@@ -96,11 +100,13 @@ class Services extends CRMEntity {
 
 	// Used when enabling/disabling the mandatory fields for the module.
 	// Refers to vtiger_field.fieldname values.
+	/** @var list<string> */
 	var $mandatory_fields = Array('servicename', 'assigned_user_id');
 
 	var $default_order_by = 'servicename';
 	var $default_sort_order='ASC';
 
+	/** @var null 未使用（どこからも設定・参照されない） */
 	var $unit_price;
 
 	/**	Constructor which will set the column_fields in this object
@@ -330,6 +336,14 @@ class Services extends CRMEntity {
 		global $current_user;
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+		/**
+		 * user_privileges_*.php / sharing_privileges_*.php で定義される（CreateUserPrivilegeFile.php が書き出す）
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 * @var array<int, int> $defaultOrgSharingPermission
+		 * @var string $current_user_parent_role_seq
+		 * @var array<int, int> $current_user_groups
+		 */
 
 		$sec_query = '';
 		$tabid = getTabid($module);
@@ -414,6 +428,10 @@ class Services extends CRMEntity {
 	 * Function which will give the basic query to find duplicates
 	 * @param string $module
 	 * @return string
+	 * @param string $table_cols
+	 * @param string $field_values
+	 * @param array<string, int|string> $ui_type_arr
+	 * @param string $select_cols
 	 */
 	function getDuplicatesQuery($module,$table_cols,$field_values,$ui_type_arr,$select_cols='') {
 		$select_clause = "SELECT ". $this->table_name .".".$this->table_index ." AS recordid, vtiger_users_last_import.deleted,".$table_cols;
@@ -426,22 +444,18 @@ class Services extends CRMEntity {
 		$from_clause .= "	INNER JOIN vtiger_crmentity ON vtiger_crmentity.crmid = $this->table_name.$this->table_index";
 
 		// Consider custom table join as well.
-		if(isset($this->customFieldTable)) {
-			$from_clause .= " INNER JOIN ".$this->customFieldTable[0]." ON ".$this->customFieldTable[0].'.'.$this->customFieldTable[1] .
-					  " = $this->table_name.$this->table_index";
-		}
+		$from_clause .= " INNER JOIN ".$this->customFieldTable[0]." ON ".$this->customFieldTable[0].'.'.$this->customFieldTable[1] .
+				  " = $this->table_name.$this->table_index";
 		$from_clause .=	" LEFT JOIN vtiger_groups ON vtiger_groups.groupid = vtiger_crmentity.smownerid
 							LEFT JOIN vtiger_users ON vtiger_users.id = vtiger_crmentity.smownerid";
 		$where_clause = "	WHERE vtiger_crmentity.deleted = 0";
 		$where_clause .= $this->getListViewSecurityParameter($module);
 
-		if (isset($select_cols) && trim($select_cols) != '') {
+		if (trim($select_cols) != '') {
 			$sub_query = "SELECT $select_cols FROM  $this->table_name AS t " .
 				" INNER JOIN vtiger_crmentity AS crm ON crm.crmid = t.".$this->table_index;
 			// Consider custom table join as well.
-			if(isset($this->customFieldTable)) {
-				$sub_query .= " INNER JOIN ".$this->customFieldTable[0]." tcf ON tcf.".$this->customFieldTable[1]." = t.$this->table_index";
-			}
+			$sub_query .= " INNER JOIN ".$this->customFieldTable[0]." tcf ON tcf.".$this->customFieldTable[1]." = t.$this->table_index";
 			$sub_query .= " WHERE crm.deleted=0 GROUP BY $select_cols HAVING COUNT(*)>1";
 		} else {
 			$sub_query = "SELECT $table_cols $from_clause $where_clause GROUP BY $table_cols HAVING COUNT(*)>1";
@@ -481,15 +495,17 @@ class Services extends CRMEntity {
 	 *	@param int $id - service id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 *	@return array - array which will be returned from the function GetRelatedList
+	 * @param string|list<string>|false $actions
+	 *	@return array<string, mixed> - array which will be returned from the function GetRelatedList
 	 */
 	function get_quotes($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_quotes(".$id.") method ...");
 		$this_module = $currentModule;
 
-		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		$related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
 		vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -558,15 +574,17 @@ class Services extends CRMEntity {
 	 *	@param int $id - service id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 *	@return array - array which will be returned from the function GetRelatedList
+	 * @param string|list<string>|false $actions
+	 *	@return array<string, mixed> - array which will be returned from the function GetRelatedList
 	 */
 	function get_purchase_orders($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_purchase_orders(".$id.") method ...");
 		$this_module = $currentModule;
 
-		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		$related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
 		vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -632,15 +650,17 @@ class Services extends CRMEntity {
 	 *	@param int $id - service id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 *	@return array - array which will be returned from the function GetRelatedList
+	 * @param string|list<string>|false $actions
+	 *	@return array<string, mixed> - array which will be returned from the function GetRelatedList
 	 */
 	function get_salesorder($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_salesorder(".$id.") method ...");
 		$this_module = $currentModule;
 
-		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		$related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
 		vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -710,15 +730,17 @@ class Services extends CRMEntity {
 	 *	@param int $id - service id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 *	@return array - array which will be returned from the function GetRelatedList
+	 * @param string|list<string>|false $actions
+	 *	@return array<string, mixed> - array which will be returned from the function GetRelatedList
 	 */
 	function get_invoices($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_invoices(".$id.") method ...");
 		$this_module = $currentModule;
 
-		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		$related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
 		vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -784,15 +806,17 @@ class Services extends CRMEntity {
 	 *	@param int $id - service id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 *	@return array - array which will be returned from the function GetRelatedList
+	 * @param string|list<string>|false $actions
+	 *	@return array<string, mixed> - array which will be returned from the function GetRelatedList
 	 */
 	function get_service_pricebooks($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $currentModule,$log,$singlepane_view,$mod_strings;
 		$log->debug("Entering get_service_pricebooks(".$id.") method ...");
 
-		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		$related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		checkFileAccessForInclusion("modules/$related_module/$related_module.php");
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $focus */
 		$focus = new $related_module();
 		$singular_modname = vtlib_toSingular($related_module);
 
@@ -836,10 +860,11 @@ class Services extends CRMEntity {
 
 
 	/**	Function to display the Services which are related to the PriceBook
-	 *	@param string $query - query to get the list of products which are related to the current PriceBook
-	 *	@param object $focus - PriceBook object which contains all the information of the current PriceBook
-	 *	@param string $returnset - return_module, return_action and return_id which are sequenced with & to pass to the URL which is optional
+	 *	@param string $query
+	 *	@param PriceBooks $focus
+	 *	@param string $returnset
 	 *	return array $return_data which will be formed like array('header'=>$header,'entries'=>$entries_list) where as $header contains all the header columns and $entries_list will contain all the Service entries
+	 * @return array<string, mixed>
 	 */
 	function getPriceBookRelatedServices($query,$focus,$returnset='')
 	{
@@ -948,13 +973,13 @@ class Services extends CRMEntity {
 	/**
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
-	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
+	 * @param list<int|string> $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;
-		$log->debug("Entering function transferRelatedRecords ($module, $transferEntityIds, $entityId)");
+		$log->debug("Entering function transferRelatedRecords ($module, ".implode(',', $transferEntityIds).", $entityId)");
 
 		$rel_table_arr = Array("Quotes"=>"vtiger_inventoryproductrel","PurchaseOrder"=>"vtiger_inventoryproductrel","SalesOrder"=>"vtiger_inventoryproductrel",
 				"Invoice"=>"vtiger_inventoryproductrel","PriceBooks"=>"vtiger_pricebookproductrel","Documents"=>"vtiger_senotesrel");
@@ -1209,6 +1234,7 @@ class Services extends CRMEntity {
 		$log->fatal('return_module:--'.$return_module);
 		$log->fatal('return_id:---'.$return_id);
 		if($return_module == 'Accounts') {
+			/** @var Accounts $focus */
 			$focus = CRMEntity::getInstance($return_module);
 			$entityIds = $focus->getRelatedContactsIds($return_id);
 			array_push($entityIds, $return_id);
@@ -1234,6 +1260,7 @@ class Services extends CRMEntity {
 	* returns related Products record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
+	* @param string|list<string>|false $actions
 	* @return array<string, string>
 	*/
 	function get_services($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -1241,8 +1268,9 @@ class Services extends CRMEntity {
 		$log->debug("Entering get_products(".$id.") method ...");
 		$this_module = $currentModule;
 
-		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		$related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
 		vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);

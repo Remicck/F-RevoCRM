@@ -11,7 +11,9 @@
 
 class PriceBooks extends CRMEntity {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var list<VTEntityData> インポートで作ったレコード（保存後のイベント用） */
 	public $entityData;
+	/** @var list<VTEntityData> インポートで更新したレコード（保存後のイベント用） */
 	public $entitydata;
 
 	var $log;
@@ -40,9 +42,11 @@ class PriceBooks extends CRMEntity {
                                      );
 	var $list_link_field= 'bookname';
 
+	/** @var array<string, array<string, string>> */
 	var $search_fields = Array(
                                 'Price Book Name'=>Array('pricebook'=>'bookname')
                                 );
+	/** @var array<string, string> */
 	var $search_fields_name = Array(
                                         'Price Book Name'=>'bookname'
                                      );
@@ -51,9 +55,11 @@ class PriceBooks extends CRMEntity {
 	var $default_order_by = 'bookname';
 	var $default_sort_order = 'ASC';
 
+	/** @var list<string> */
 	var $mandatory_fields = Array('bookname','currency_id','pricebook_no','createdtime' ,'modifiedtime');
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'bookname';
 
 	/**	Constructor which will set the column_fields in this object
@@ -117,15 +123,17 @@ class PriceBooks extends CRMEntity {
 	 *	@param int $id - pricebook id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-         *      @return array - return an array which will be returned from the function getPriceBookRelatedProducts
+         * @param string|list<string>|false $actions
+         *      @return array<string, mixed> - return an array which will be returned from the function getPriceBookRelatedProducts
         **/
 	function get_pricebook_products($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_pricebook_products(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -172,15 +180,17 @@ class PriceBooks extends CRMEntity {
 	 *	@param int $id - pricebook id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-         *      @return array - return an array which will be returned from the function getPriceBookRelatedServices
+         * @param string|list<string>|false $actions
+         *      @return array<string, mixed> - return an array which will be returned from the function getPriceBookRelatedServices
         **/
 	function get_pricebook_services($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_pricebook_services(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var Services $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -225,7 +235,7 @@ class PriceBooks extends CRMEntity {
 
 	/**	function used to get whether the pricebook has related with a product or not
 	 *	@param int $id - product id
-	 *	@return true or false - if there are no pricebooks available or associated pricebooks for the product is equal to total number of pricebooks then return false, else return true
+	 *	@return bool|null - if there are no pricebooks available or associated pricebooks for the product is equal to total number of pricebooks then return false, else return true
 	 */
 	function get_pricebook_noproduct($id)
 	{
@@ -260,6 +270,7 @@ class PriceBooks extends CRMEntity {
 			$log->debug("Exiting get_pricebook_noproduct method ...");
 			return false;
 		}
+		return null;
 	}
 
 	/*
@@ -377,6 +388,7 @@ class PriceBooks extends CRMEntity {
 
 	/**
 	 * @return bool|null
+	 * @param Import_Data_Action $obj
 	 */
 	function createRecords($obj){
 		global $adb;
@@ -401,7 +413,7 @@ class PriceBooks extends CRMEntity {
 		$numberOfRecords = $adb->num_rows($result);
 
 		if ($numberOfRecords <= 0) {
-			return;
+			return null;
 		}
 
 		// 関連項目のキャッシュを作成
@@ -491,6 +503,13 @@ class PriceBooks extends CRMEntity {
 		return true;
 	}
 
+	/**
+	 * @param Import_Data_Action $obj
+	 * @param array<string, mixed> $fieldData
+	 * @param list<array{relatedto: string|null, listprice: string|null}> $productList
+	 * @param array<string, list<array<string, string|null>>>|null $cache createCacheForReference() が作ったキャッシュ
+	 * @return array<string, mixed>
+	 */
 	function importRecord($obj, $fieldData, $productList, $cache) {
 		$moduleName = 'PriceBooks';
 		$moduleHandler = vtws_getModuleHandlerFromName($moduleName, $obj->user);
@@ -516,6 +535,9 @@ class PriceBooks extends CRMEntity {
 
 	/**
 	 * @return void
+	 * @param array<string, mixed> $entityinfo vtws_create() の戻り値
+	 * @param list<array{relatedto: string|null, listprice: string|null}> $productList
+	 * @param array<string, list<array<string, string|null>>>|null $cache createCacheForReference() が作ったキャッシュ
 	 */
 	function relatePriceBookWithProduct($entityinfo, $productList, $cache) {
 		if(php7_count($productList) > 0){
@@ -542,6 +564,7 @@ class PriceBooks extends CRMEntity {
                     $productInstance = Vtiger_Record_Model::getInstanceById($productId);
                     $pricebookId = vtws_getIdComponents($entityinfo['id']);
                     if($productInstance){
+                        /** @var PriceBooks_Record_Model $recordModel */
                         $recordModel = Vtiger_Record_Model::getInstanceById($pricebookId[1]);
                         $recordModel->updateListPrice($productId, $product['listprice']);
                     }
@@ -552,6 +575,8 @@ class PriceBooks extends CRMEntity {
 
 	/**
 	 * @return bool
+	 * @param list<array{relatedto: string|null, listprice: string|null}> $productList
+	 * @param array<string, list<array<string, string|null>>>|null $cache createCacheForReference() が作ったキャッシュ
 	 */
 	function isProductsExistInDB($productList, $cache) {
 		$isProductsExist = false;

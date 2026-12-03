@@ -31,7 +31,7 @@ class PriceBooks_ProductPriceBookPopup_View extends Vtiger_Popup_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -88,6 +88,7 @@ class PriceBooks_ProductPriceBookPopup_View extends Vtiger_Popup_View {
 			$listViewModel->set('sortorder', $sortOrder);
 		}
 		
+		$sourceRecordModel = null;
 		if(!empty($sourceModule)) {
 			$listViewModel->set('src_module', $sourceModule);
 			$listViewModel->set('src_field', $sourceField);
@@ -143,6 +144,7 @@ class PriceBooks_ProductPriceBookPopup_View extends Vtiger_Popup_View {
 		if(empty($searchParams) || !is_array($searchParams)){
 			$searchParams = array();
 		}
+		/** @var array<int|string, array<int, array<int, mixed>>> $searchParams リクエストの search_params（[[項目名, 比較演算子, 値], ...] のグループの配列） */
 		//To make smarty to get the details easily accesible
 		foreach($searchParams as $fieldListGroup){
 			foreach($fieldListGroup as $fieldSearchInfo){
@@ -194,6 +196,8 @@ class PriceBooks_ProductPriceBookPopup_View extends Vtiger_Popup_View {
 	}
 	/**
 	 * @param Vtiger_Module_Model $moduleModel
+	 * @param array<int|string, array<int, array<int, mixed>>> $listSearchParams 一覧の検索条件（[[項目名, 比較演算子, 値], ...] のグループの配列）
+	 * @return array<int, mixed>
 	 */
 	public function transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel) {
 		return Vtiger_Util_Helper::transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel);

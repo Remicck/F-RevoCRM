@@ -11,12 +11,19 @@
 class Products_ExportData_Action extends Vtiger_ExportData_Action {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<int, string>|null getHeaders() で作った見出し（キャッシュ） */
 	public $headers;
 
+	/** @var array<int|string, Inventory_TaxRecord_Model> */
 	var $allTaxes = array();
+	/** @var array<int|string, Inventory_TaxRegion_Model> */
 	var $allRegions = array();
+	/** @var list<string> 税（地域別を含む）の見出し */
 	var $taxHeaders = array();
 
+	/**
+	 * @return array<int|string, Inventory_TaxRecord_Model>
+	 */
 	public function getAllTaxes() {
 		if (!$this->allTaxes) {
 			$this->allTaxes = Inventory_TaxRecord_Model::getProductTaxes();
@@ -24,6 +31,9 @@ class Products_ExportData_Action extends Vtiger_ExportData_Action {
 		return $this->allTaxes;
 	}
 
+	/**
+	 * @return array<int|string, Inventory_TaxRegion_Model>
+	 */
 	public function getAllRegions() {
 		if (!$this->allRegions) {
 			$this->allRegions = Inventory_TaxRegion_Model::getAllTaxRegions();
@@ -33,6 +43,7 @@ class Products_ExportData_Action extends Vtiger_ExportData_Action {
 
 	/**
 	 * @param string|null $format
+	 * @return array<int, string>
 	 */
 	public function getHeaders($format=null) {
 		if (!$this->headers) {
@@ -63,7 +74,9 @@ class Products_ExportData_Action extends Vtiger_ExportData_Action {
 	}
 
 	/**
-	 * @param string $format
+	 * @param string|null $format
+	 * @param array<string, mixed> $arr エクスポートする 1 行（列名 => 値）
+	 * @return array<string, mixed>
 	 */
 	public function sanitizeValues($arr, $format) {
 		$recordId = $arr['crmid'];

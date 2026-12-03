@@ -26,7 +26,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * Function to get available taxes for this record
-	 * @return array List of available taxes
+	 * @return array<int|string, array<int|string, mixed>> 税名 => 税の情報（regions・compoundOn は JSON を配列に戻したもの、regionsList は JSON 文字列）
 	 */
 	function getTaxes() {
 		$db = PearDatabase::getInstance();
@@ -37,9 +37,10 @@ class Products_Record_Model extends Vtiger_Record_Model {
 								WHERE vtiger_producttaxrel.productid = ? AND vtiger_inventorytaxinfo.deleted = 0', array($this->getId()));
 		$taxes = array();
 		while ($rowData = $db->fetch_array($result)) {
+			$taxName					= $rowData['taxname'];
 			$rowData['regions']			= Zend_Json::decode(html_entity_decode($rowData['regions']));
 			$rowData['compoundOn']		= Zend_Json::decode(html_entity_decode($rowData['compoundon']));
-			$taxes[$rowData['taxname']]	= $rowData;
+			$taxes[$taxName]			= $rowData;
 		}
 
 		$regionsList = array();
@@ -60,7 +61,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get values of more currencies listprice
 	 * @param int|string $id
-	 * @return array of listprice values
+	 * @return array<int|string, string|null> 通貨 ID => 価格
 	 */
 	static function getListPriceValues($id) {
 		$db = PearDatabase::getInstance();
@@ -74,7 +75,8 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get subproducts for this record
-	 * @return array of subproducts
+	 * @return array<int|string, Vtiger_Record_Model> 子製品 ID => 子製品（quantityInBundle に数量を入れたもの）
+	 * @param bool $active
 	 */
 	function getSubProducts($active = false) {
 		$db = PearDatabase::getInstance();
@@ -129,9 +131,11 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	 */
 	function getCreatePurchaseOrderUrl() {
 		$purchaseOrderModuleModel = Vtiger_Module_Model::getInstance('PurchaseOrder');
+		/** @var int|string|null $vendorId vendor_id 項目（仕入先のレコード ID） */
+		$vendorId = $this->get('vendor_id');
 
 		return "index.php?module=".$purchaseOrderModuleModel->getName()."&view=".$purchaseOrderModuleModel->getEditViewName()."&product_id=".$this->getId().
-				"&sourceModule=".$this->getModuleName()."&sourceRecord=".$this->getId()."&relationOperation=true&vendor_id=".$this->get('vendor_id');
+				"&sourceModule=".$this->getModuleName()."&sourceRecord=".$this->getId()."&relationOperation=true&vendor_id=".$vendorId;
 	}
 
 	/**
@@ -148,8 +152,8 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function get details of taxes for this record
 	 * Function calls from Edit/Create view of Inventory Records
-	 * @param object $focus
-	 * @return array List of individual taxes
+	 * @param Vtiger_Record_Model $focus
+	 * @return array<int, array<string, mixed>> List of individual taxes
 	 */
 	function getDetailsForInventoryModule($focus) {
 		$productId = $this->getId();
@@ -158,7 +162,9 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 		//updating list price details
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
-		$convertedPriceDetails = $this->getModule()->getPricesForProducts($currentUserModel->get('currency_id'), array($productId));
+		/** @var Products_Module_Model $moduleModel Products / Services */
+		$moduleModel = $this->getModule();
+		$convertedPriceDetails = $moduleModel->getPricesForProducts($currentUserModel->get('currency_id'), array($productId));
 		$productDetails[1]['listPrice1'] = number_format((int)$convertedPriceDetails[$productId], $currentUserModel->get('no_of_currency_decimals'),'.','');
 
 		//updating total after discount details
@@ -183,45 +189,42 @@ class Products_Record_Model extends Vtiger_Record_Model {
 		}
 
 		$productTaxes = $productDetails[1]['taxes'];
-		if (!empty ($productDetails)) {
-			$taxCount = php7_count($productTaxes);
-			$taxTotal = 0;
+		$taxCount = php7_count($productTaxes);
+		$taxTotal = 0;
 
-			for($i=0; $i<$taxCount; $i++) {
-				$taxValue = $productTaxes[$i]['percentage'];
+		for($i=0; $i<$taxCount; $i++) {
+			$taxValue = $productTaxes[$i]['percentage'];
 
-				$taxAmount = $totalAfterDiscount * $taxValue / 100;
-				$taxTotal = $taxTotal + $taxAmount;
+			$taxAmount = $totalAfterDiscount * $taxValue / 100;
+			$taxTotal = $taxTotal + $taxAmount;
 
-				$productDetails[1]['taxes'][$i]['amount'] = $taxAmount;
-				$productDetails[1]['taxTotal1'] = $taxTotal;
-			}
-			$netPrice = $totalAfterDiscount + $taxTotal;
-			$productDetails[1]['netPrice1'] = $netPrice;
-			$productDetails[1]['final_details']['hdnSubTotal'] = $netPrice;
-			$productDetails[1]['final_details']['grandTotal'] = $netPrice;
+			$productDetails[1]['taxes'][$i]['amount'] = $taxAmount;
+			$productDetails[1]['taxTotal1'] = $taxTotal;
 		}
+		$netPrice = $totalAfterDiscount + $taxTotal;
+		$productDetails[1]['netPrice1'] = $netPrice;
+		$productDetails[1]['final_details']['hdnSubTotal'] = $netPrice;
+		$productDetails[1]['final_details']['grandTotal'] = $netPrice;
 
 		for ($i=1; $i<=php7_count($productDetails); $i++) {
 			$productId = $productDetails[$i]['hdnProductId'.$i];
-			$productPrices = $this->getModule()->getPricesForProducts($currentUser->get('currency_id'), array($productId), $this->getModuleName());
+			$productPrices = $moduleModel->getPricesForProducts($currentUser->get('currency_id'), array($productId), $this->getModuleName());
 			$productDetails[$i]['listPrice'.$i] = number_format($productPrices[$productId], $currentUser->get('no_of_currency_decimals'),'.','');
 		}
 		
-		if($focus && method_exists($focus, 'getModuleName')) {
-			$moduleName = $focus->getModuleName();
-			if($moduleName == 'PurchaseOrder') {
-				$productDetails[1]['listPrice1'] = number_format((float)$purchaseCost, $currentUserModel->get('no_of_currency_decimals'),'.','');
-			}
+		$moduleName = $focus->getModuleName();
+		if($moduleName == 'PurchaseOrder') {
+			$productDetails[1]['listPrice1'] = number_format((float)$purchaseCost, $currentUserModel->get('no_of_currency_decimals'),'.','');
 		}
 		return $productDetails;
 	}
 
 	/**
 	 * Function to get Tax Class Details for this record(Product)
-	 * @return array List of Taxes
+	 * @return array<int, array<string, mixed>> List of Taxes
 	 */
 	public function getTaxClassDetails() {
+		/** @var array<int, array<string, mixed>>|null $taxClassDetails この関数で前回求めた値 */
 		$taxClassDetails = $this->get('taxClassDetails');
 		if (!empty($taxClassDetails)) {
 			return $taxClassDetails;
@@ -281,9 +284,10 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get all taxes
-	 * @return array List of taxes
+	 * @return array<int, array<string, mixed>> List of taxes
 	 */
 	public function getAllTaxes() {
+		/** @var array<int, array<string, mixed>>|null $allTaxesList この関数で前回求めた値 */
 		$allTaxesList = $this->get('alltaxes');
 		if (!empty($allTaxesList)) {
 			return $allTaxesList;
@@ -303,23 +307,27 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get price details
-	 * @return array List of prices
+	 * @return array<int, array<string, mixed>> List of prices
 	 */
 	public function getPriceDetails() {
+		/** @var array<int, array<string, mixed>>|null $priceDetails この関数で前回求めた値 */
 		$priceDetails = $this->get('priceDetails');
 		if (!empty($priceDetails)) {
 			return $priceDetails;
 		}
-		$priceDetails = getPriceDetailsForProduct($this->getId(), $this->get('unit_price'), 'available', $this->getModuleName());
+		/** @var float|string|null $unitPrice unit_price 項目 */
+		$unitPrice = $this->get('unit_price');
+		$priceDetails = getPriceDetailsForProduct($this->getId(), $unitPrice, 'available', $this->getModuleName());
 		$this->set('priceDetails', $priceDetails);
 		return $priceDetails;
 	}
 
 	/**
 	 * Function to get base currency details
-	 * @return array
+	 * @return array<string, mixed>
 	 */
 	public function getBaseCurrencyDetails() {
+		/** @var array<string, mixed>|null $baseCurrencyDetails この関数で前回求めた値 */
 		$baseCurrencyDetails = $this->get('baseCurrencyDetails');
 		if (!empty($baseCurrencyDetails)) {
 			return $baseCurrencyDetails;
@@ -343,7 +351,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Image Details
-	 * @return array Image Details List
+	 * @return list<array{id: string|null, orgname: string, path: string, name: string|null, url: string}> Image Details List
 	 */
 	public function getImageDetails() {
         global $site_URL;
@@ -352,6 +360,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 		$recordId = $this->getId();
 
 		if ($recordId) {
+			$imageIdsList = $imagePathList = $imageOriginalNamesList = $imageNamesList = $imageUrlsList = array();
 			$sql = "SELECT vtiger_attachments.*, vtiger_crmentity.setype FROM vtiger_attachments
 						INNER JOIN vtiger_seattachmentsrel ON vtiger_seattachmentsrel.attachmentsid = vtiger_attachments.attachmentsid
 						INNER JOIN vtiger_crmentity ON vtiger_crmentity.crmid = vtiger_attachments.attachmentsid
@@ -375,17 +384,15 @@ class Products_Record_Model extends Vtiger_Record_Model {
                 $imageUrlsList[] = $url;
 			}
 
-			if(is_array($imageOriginalNamesList)) {
-				$countOfImages = php7_count($imageOriginalNamesList);
-				for($j=0; $j<$countOfImages; $j++) {
-					$imageDetails[] = array(
-							'id' => $imageIdsList[$j],
-							'orgname' => $imageOriginalNamesList[$j],
-							'path' => $imagePathList[$j].$imageIdsList[$j],
-							'name' => $imageNamesList[$j],
+			$countOfImages = php7_count($imageOriginalNamesList);
+			for($j=0; $j<$countOfImages; $j++) {
+				$imageDetails[] = array(
+						'id' => $imageIdsList[$j],
+						'orgname' => $imageOriginalNamesList[$j],
+						'path' => $imagePathList[$j].$imageIdsList[$j],
+						'name' => $imageNamesList[$j],
                             'url' => $imageUrlsList[$j]
-					);
-				}
+				);
 			}
 		}
 		return $imageDetails;
@@ -393,8 +400,8 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get images lists of given product records
-	 * @param array $recordIdsList
-	 * @return array List of images of given products
+	 * @param list<int|string>|false $recordIdsList
+	 * @return array<int|string, list<array{id: string|null, orgname: string, path: string, name: string|null}>> List of images of given products
 	 */
 	public static function getProductsImageDetails($recordIdsList = false) {
 		$db = PearDatabase::getInstance();
@@ -423,17 +430,15 @@ class Products_Record_Model extends Vtiger_Record_Model {
 				$imageNamesList[$productId][] = $imageName;
 			}
 
-			if(is_array($imageOriginalNamesList)) {
-				foreach ($imageOriginalNamesList as $productId => $originalNamesList) {
-					$countOfImages = php7_count($originalNamesList);
-					for($j=0; $j<$countOfImages; $j++) {
-						$imageDetails[$productId][] = array(
-														'id'		=> $imageIdsList[$productId][$j],
-														'orgname'	=> $imageOriginalNamesList[$productId][$j],
-														'path'		=> $imagePathList[$productId][$j].$imageIdsList[$productId][$j],
-														'name'		=> $imageNamesList[$productId][$j]
-													);
-					}
+			foreach ($imageOriginalNamesList as $productId => $originalNamesList) {
+				$countOfImages = php7_count($originalNamesList);
+				for($j=0; $j<$countOfImages; $j++) {
+					$imageDetails[$productId][] = array(
+													'id'		=> $imageIdsList[$productId][$j],
+													'orgname'	=> $imageOriginalNamesList[$productId][$j],
+													'path'		=> $imagePathList[$productId][$j].$imageIdsList[$productId][$j],
+													'name'		=> $imageNamesList[$productId][$j]
+												);
 				}
 			}
 		}
@@ -444,7 +449,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	 * Static Function to get the list of records matching the search key
 	 * @param string $searchKey
 	 * @param string|bool $module
-	 * @return array - List of Vtiger_Record_Model or Module Specific Record Model instances
+	 * @return array<string, array<int|string, Vtiger_Record_Model>> - List of Vtiger_Record_Model or Module Specific Record Model instances
 	 */
 	public static function getSearchResult($searchKey, $module=false) {
 		$db = PearDatabase::getInstance();
@@ -493,6 +498,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 				}
 				$moduleModel = $moduleModels[$moduleName];
 				$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'Record', $moduleName);
+				/** @var Vtiger_Record_Model $recordInstance */
 				$recordInstance = new $modelClassName();
 				$matchingRecords[$moduleName][$row['id']] = $recordInstance->setData($row)->setModuleFromInstance($moduleModel);
 				$recordsCount++;
@@ -503,8 +509,10 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get acive status of record
+	 * @return int|string|null
 	 */
 	public function getActiveStatusOfRecord(){
+		/** @var int|string|null $activeStatus discontinued 列の値 */
 		$activeStatus = $this->get('discontinued');
 		if($activeStatus){
 			return $activeStatus;
@@ -555,7 +563,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to update show bundles option
-	 * @param bool $value true/false
+	 * @param bool|int|string $value 子製品を表示するか（リクエストの value。1 / 0）
 	 * @return void
 	 */
 	public function updateShowBundlesOption($value) {
@@ -567,7 +575,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to check whether bundle is viewable or not
-	 * @return bool
+	 * @return string|false|null is_subproducts_viewable 列の値（'1' / '0'）。レコードが無ければ false
 	 */
 	public function isBundleViewable() {
 		$db = PearDatabase::getInstance();
@@ -597,7 +605,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get subproducts costs and total cost in user currency
-	 * @return array
+	 * @return array{subProductsTotalCost: float|int|string|null, subProductsCosts: array<int|string, array<string, mixed>>}
 	 */
 	public function getSubProductsCostsAndTotalCostInUserCurrency() {
 		$subProductsTotalCost = 0;
@@ -607,9 +615,12 @@ class Products_Record_Model extends Vtiger_Record_Model {
 			$currencyId = $currentUserModel->get('currency_id');
 
 			$subProducts = $this->getSubProducts();
-			$pricesForProducts = $this->getModule()->getPricesForProducts($currencyId, array_keys($subProducts), $skipActualPrice = true);
+			/** @var Products_Module_Model $moduleModel Products / Services */
+			$moduleModel = $this->getModule();
+			$pricesForProducts = $moduleModel->getPricesForProducts($currencyId, array_keys($subProducts), $skipActualPrice = true);
 
 			foreach ($subProducts as $subProductId => $subProductModel) {
+				/** @var string|null $quantityInBundle getSubProducts() で入れた vtiger_seproductsrel.quantity */
 				$quantityInBundle = $subProductModel->get('quantityInBundle');
 				$subProductCost	= (int)$quantityInBundle * (float)$pricesForProducts[$subProductId];
 

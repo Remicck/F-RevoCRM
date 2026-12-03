@@ -28,6 +28,7 @@ class Inventory_SubProductsPopupAjax_View extends Inventory_SubProductsPopup_Vie
 	
 	/**
 	 * @return bool
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return true;

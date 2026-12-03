@@ -12,7 +12,7 @@ class Inventory_FilterRecordStructure_Model extends Vtiger_FilterRecordStructure
 
 	/**
 	 * Function to get the fields & reference fields in stuctured format
-	 * @return array - values in structure array('block'=>array(fieldinfo));
+	 * @return array<string, array<string, Vtiger_Field_Model>> - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
 		if(!empty($this->structuredValues)) {
@@ -29,6 +29,7 @@ class Inventory_FilterRecordStructure_Model extends Vtiger_FilterRecordStructure
 			$fieldModelList = $blockModel->getFields();
 			if (!empty ($fieldModelList)) {
 				$values[vtranslate($blockLabel, $baseModuleName)] = array();
+				/** @var Vtiger_Field_Model $fieldModel */
 				foreach($fieldModelList as $fieldName=>$fieldModel) {
 					if($fieldModel->isViewableInFilterView() && $fieldModel->getDisplayType() != '5') {
 						$newFieldModel = clone $fieldModel;
@@ -63,6 +64,7 @@ class Inventory_FilterRecordStructure_Model extends Vtiger_FilterRecordStructure
 							}
 							$values[$newblockLabel] = array();
 							$fieldModel = $fieldName = null;
+							/** @var Vtiger_Field_Model $fieldModel */
 							foreach($fieldModelList as $fieldName=>$fieldModel) {
 								if($fieldModel->isViewableInFilterView() && $fieldModel->getDisplayType() != '5') {
 									$newFieldModel = clone $fieldModel;

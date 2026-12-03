@@ -13,6 +13,7 @@ require_once('include/utils/utils.php');
 
 class RecurringInvoiceHandler extends VTEventHandler {
 	
+	/** @var VTEntityData */
 	private $entityData;
 	
 	/**
@@ -67,9 +68,14 @@ class RecurringInvoiceHandler extends VTEventHandler {
 		return DateTimeField::convertToDBFormat($data['start_period']);
 	}
 	
+	/**
+	 * @return string|null 前回の請求日（Y-m-d）
+	 */
 	private function getNextInvoiceDate() {
 		$data = $this->entityData->getData();
-		return $data['last_recurring_date'];
+		/** @var string|null $lastRecurringDate 前回の請求日（Y-m-d） */
+		$lastRecurringDate = $data['last_recurring_date'];
+		return $lastRecurringDate;
 	}
 	
 	/**

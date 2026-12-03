@@ -11,6 +11,7 @@
 class Inventory_Detail_View extends Vtiger_Detail_View {
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		$viewer = $this->getViewer($request);
@@ -21,6 +22,7 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 	/**
 	 * Function returns Inventory details
 	 * @param Vtiger_Request $request
+	 * @return string|null テンプレートの出力
 	 */
 	function showModuleDetailView(Vtiger_Request $request) {
 		$this->showLineItemDetails($request);
@@ -42,6 +44,7 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 
 	/**
 	 * @param Vtiger_Request $request
+	 * @return string|null テンプレートの出力（requestMode が full 以外のときは出力済みで null）
 	 */
 	function showModuleBasicView($request) {
 		$requestMode = $request->get('requestMode');
@@ -49,10 +52,12 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 			return $this->showModuleDetailView($request);
 		}
 		echo parent::showModuleBasicView($request);
+		return null;
 	}
 
 	/**
 	 * @param Vtiger_Request $request
+	 * @return string|null テンプレートの出力
 	 */
 	function showModuleSummaryView($request) {
 		$recordId = $request->get('record');
@@ -87,15 +92,18 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 		$record = $request->get('record');
 		$moduleName = $request->getModule();
 
+		/** @var Inventory_Record_Model $recordModel */
 		$recordModel = Inventory_Record_Model::getInstanceById($record);
 		$relatedProducts = $recordModel->getProducts();
 
 		//##Final details convertion started
+		/** @var array<string, mixed> $finalDetails */
 		$finalDetails = $relatedProducts[1]['final_details'];
 
 		//Final tax details convertion started
 		$taxtype = $finalDetails['taxtype'];
 		if ($taxtype == 'group') {
+			/** @var array<int|string, array<string, mixed>> $taxDetails */
 			$taxDetails = $finalDetails['taxes'];
 			$taxCount = php7_count($taxDetails);
 			foreach ($taxDetails as $key => $taxInfo) {
@@ -106,6 +114,7 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 		//Final tax details convertion ended
 
 		//Deducted tax details convertion started
+		/** @var array<int|string, array<string, mixed>> $deductTaxes */
 		$deductTaxes = $finalDetails['deductTaxes'];
 		foreach ($deductTaxes as $taxId => $taxInfo) {
 			$deductTaxes[$taxId]['taxAmount'] = Vtiger_Currency_UIType::transformDisplayValue($deductTaxes[$taxId]['taxAmount'], null, true);
@@ -129,6 +138,7 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 
 			//Product tax details convertion started
 			if ($taxtype == 'individual') {
+				/** @var list<array<string, mixed>> $taxDetails */
 				$taxDetails = $product['taxes'];
 				$taxCount = php7_count($taxDetails);
 				for($j=0; $j<$taxCount; $j++) {
@@ -148,6 +158,7 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 		}
 		//##Product details convertion ended
 
+		/** @var array<int|string, array<string, mixed>>|null $selectedChargesAndItsTaxes 諸費用 ID => value・percent・taxes */
 		$selectedChargesAndItsTaxes = $relatedProducts[1]['final_details']['chargesAndItsTaxes'];
 		if (!$selectedChargesAndItsTaxes) {
 			$selectedChargesAndItsTaxes = array();
@@ -207,6 +218,9 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 //		$viewer->view('LineItemsDetail.tpl', 'Inventory');
 	}
 
+	/**
+	 * @return string|null テンプレートの出力（Calendar の権限が無ければ null）
+	 */
 	public function getActivities(Vtiger_Request $request) {
 		$moduleName = 'Calendar';
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -241,12 +255,13 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 
 			return $viewer->view('RelatedActivities.tpl', $moduleName, true);
 		}
+		return null;
 	}
 
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getOverlayHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getOverlayHeaderScripts($request);
@@ -261,6 +276,9 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
+	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 
