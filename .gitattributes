@@ -4,3 +4,6 @@ parent_tabdata.php export-ignore
 .DS_Store export-ignore
 .gitignore export-ignore
 .gitattributes export-ignore
+
+# PHPStan の baseline は自動生成ファイル（GitHub の差分表示で折りたたむ）
+phpstan-baseline.php linguist-generated=true
