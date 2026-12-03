@@ -61,7 +61,7 @@ define("RB_RECORD_INSERTED", 'insert');
 define("RB_RECORD_UPDATED", 'update');
 
 /** Function to return a full name
-  * @param $row -- row:: Type integer
+  * @param array<string, string|null> $row -- row:: Type integer
   * @param string $first_column -- first column:: Type string
   * @param string $last_column -- last column:: Type string
   * @returns $fullname -- fullname:: Type string
@@ -71,7 +71,7 @@ define("RB_RECORD_UPDATED", 'update');
 function return_name(&$row, $first_column, $last_column)
 {
 	global $log;
-	$log->debug("Entering return_name(".$row.",".$first_column.",".$last_column.") method ...");
+	$log->debug("Entering return_name(".print_r($row, true).",".$first_column.",".$last_column.") method ...");
 	$first_name = "";
 	$last_name = "";
 	$full_name = "";
@@ -108,11 +108,12 @@ function return_name(&$row, $first_column, $last_column)
 /** Function returns the user key in user array
   * @param bool $add_blank -- boolean:: Type boolean
   * @param string $status -- user status:: Type string
-  * @param $assigned_user -- user id:: Type string
+  * @param int|string $assigned_user -- user id:: Type string
   * @param string $private -- sharing type:: Type string
   * @returns $user_array -- user array:: Type array
   *
 * @param bool|string $module
+* @return array<int|string, string>
 */
 
 //used in module file
@@ -190,8 +191,10 @@ function get_user_array($add_blank=true, $status="Active", $assigned_user="",$pr
 /**
  * @param bool $add_blank
  * @param string $status
+ * @param int|string $assigned_user
  * @param string $private
  * @param bool|string $module
+ * @return array<int|string, string>
  */
 function get_group_array($add_blank=true, $status="Active", $assigned_user="",$private="",$module = false)
 {
@@ -270,6 +273,7 @@ function get_group_array($add_blank=true, $status="Active", $assigned_user="",$p
  * Contributor(s): ______________________________________..
  * * If you are using the current language, do not call this function unless you are loading it for the first time
  * @param string $language
+ * @return array<string, string>|null
  */
 
 function return_app_list_strings_language($language) {
@@ -279,6 +283,7 @@ function return_app_list_strings_language($language) {
 /**
  * Retrieve the app_currency_strings for the required language.
  * @param string $language
+ * @return array<string, string>|null
  */
 function return_app_currency_strings_language($language) {
 	return Vtiger_Deprecated::return_app_list_strings_language($language);
@@ -290,6 +295,7 @@ function return_app_currency_strings_language($language) {
  * Contributor(s): ______________________________________..
  * * If you are using the current language, do not call this function unless you are loading it for the first time
  * @param string $language
+ * @return array<string, string>|null
  */
 function return_application_language($language) {
 	return Vtiger_Deprecated::return_app_list_strings_language($language);
@@ -302,6 +308,7 @@ function return_application_language($language) {
  * * If you are in the current module, do not call this function unless you are loading it for the first time
  * @param string $language
  * @param string $module
+ * @return array<string, string>|null
  */
 function return_module_language($language, $module) {
 	return Vtiger_Deprecated::getModuleTranslationStrings($language, $module);
@@ -313,6 +320,7 @@ function return_module_language($language, $module) {
 /**
  * @param string $language
  * @param string $module
+ * @return array<string, string>|null
  */
 function return_specified_module_language($language, $module) {
 	return Vtiger_Deprecated::return_app_list_strings_language($language, $module);
@@ -323,6 +331,7 @@ function return_specified_module_language($language, $module) {
  * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc.
  * All Rights Reserved.
  * Contributor(s): ______________________________________..
+ * @return array<string, string>
  */
 function get_themes() {
 	return Vtiger_Theme::getAllSkins();
@@ -330,13 +339,13 @@ function get_themes() {
 
 
 /** Function to set default varibles on to the global variable
-  * @param $defaults -- default values:: Type array
+  * @param array<string, mixed> $defaults -- default values:: Type array
        * @return void
        */
 function set_default_config(&$defaults)
 {
 	global $log;
-	$log->debug("Entering set_default_config(".$defaults.") method ...");
+	$log->debug("Entering set_default_config(".print_r($defaults, true).") method ...");
 
 	foreach ($defaults as $name=>$value)
 	{
@@ -369,9 +378,11 @@ function decide_to_html() {
 decide_to_html();
 
 /** Function to convert the given string to html
-  * @param $string -- string:: Type string
+  * @template T
+  * @param T $string -- string:: Type string
   * @param bool $encode -- boolean:: Type boolean
     * @returns $string -- string:: Type string
+  * @return (T is string ? string : T)
        */
 function to_html($string, $encode=true) {
 	// For optimization - default_charset can be either upper / lower case.
@@ -397,6 +408,7 @@ function to_html($string, $encode=true) {
 /** Function to get the tablabel for a given id
   * @param int|string $tabid -- tab id:: Type integer
   * @returns $string -- string:: Type string
+  * @return string|null
 */
 
 function getTabname($tabid)
@@ -423,7 +435,7 @@ function getTabname($tabid)
 /** Function to get the tab module name for a given id
   * @param int|string $tabid -- tab id:: Type integer
     * @returns $string -- string:: Type string
-      *
+      * @return string|null
        */
 
 function getTabModuleName($tabid)
@@ -434,7 +446,7 @@ function getTabModuleName($tabid)
 /** Function to get column fields for a given module
   * @param string $module -- module:: Type string
     * @returns $column_fld -- column field :: Type array
-      *
+      * @return TrackableObject|array{}
        */
 
 function getColumnFields($module)
@@ -509,7 +521,7 @@ function getColumnFields($module)
 /** Function to get a users's mail id
   * @param int|string $userid -- userid :: Type integer
     * @returns $email -- email :: Type string
-      *
+      * @return string|null
        */
 
 function getUserEmail($userid)
@@ -519,6 +531,7 @@ function getUserEmail($userid)
 	$log->info("in getUserEmail ".$userid);
 
         global $adb;
+        $email = null;
         if($userid != '')
         {
                 $sql = "select email1 from vtiger_users where id=?";
@@ -532,6 +545,7 @@ function getUserEmail($userid)
 /** Function to get a userid for outlook
   * @param string $username -- username :: Type string
     * @returns $user_id -- user id :: Type integer
+    * @return int|string
        */
 
 //outlook security
@@ -564,8 +578,9 @@ function getUserId_Ol($username)
 
 
 /** Function to get a action id for a given action name
-  * @param $action -- action name :: Type string
+  * @param string $action -- action name :: Type string
     * @returns $actionid -- action id :: Type integer
+    * @return int|string
        */
 
 //outlook security
@@ -580,6 +595,7 @@ function getActionid($action)
 	if(file_exists('tabdata.php') && (filesize('tabdata.php') != 0))
 	{
 		include('tabdata.php');
+		/** @var array<string, int> $action_id_array */
 		$actionid= isset($action_id_array[$action])? $action_id_array[$action] : 0;
 	}
 	else
@@ -595,8 +611,9 @@ function getActionid($action)
 }
 
 /** Function to get a action for a given action id
-  * @param $action id -- action id :: Type integer
+  * @param int|string $actionid -- action id :: Type integer
     * @returns $actionname-- action name :: Type string
+    * @return string|null
        */
 
 
@@ -611,6 +628,7 @@ function getActionname($actionid)
 	if (file_exists('tabdata.php') && (filesize('tabdata.php') != 0))
 	{
 		include('tabdata.php');
+		/** @var array<int, string> $action_name_array */
 		$actionname= $action_name_array[$actionid];
 	}
 	else
@@ -627,6 +645,7 @@ function getActionname($actionid)
 /** Function to get a user id or group id for a given entity
   * @param int|string $record -- entity id :: Type integer
     * @returns $ownerArr -- owner id :: Type array
+    * @return array<string, int|string>
        */
 
 function getRecordOwnerId($record)
@@ -719,8 +738,8 @@ function insert_def_org_field()
 }
 
 /** Function to update product quantity
-  * @param $product_id -- product id :: Type integer
-  * @param $upd_qty -- quantity :: Type integer
+  * @param int|string $product_id -- product id :: Type integer
+  * @param float|int|string $upd_qty -- quantity :: Type integer
   * @return void
   */
 
@@ -739,6 +758,8 @@ function updateProductQty($product_id, $upd_qty)
   * The following is the input parameter for the function:
   *  $productId --> ProductId, Type:Integer
   *  $qty --> Quantity to be added, Type:Integer
+  * @param int|string $productId
+  * @param float|int|numeric-string $qty
   * @return void
   */
 function addToProductStock($productId,$qty)
@@ -812,6 +833,8 @@ function deductFromProductDemand($productId,$qty)
 /** This Function returns the current product quantity in stock.
   * The following is the input parameter for the function:
   *  $product_id --> ProductId, Type:Integer
+  * @param int|string $product_id
+  * @return numeric-string|null
   */
 function getProductQtyInStock($product_id)
 {
@@ -844,9 +867,9 @@ function getProductQtyInDemand($product_id)
 }
 
 /**     Function to get the vtiger_table name from 'field' vtiger_table for the input vtiger_field based on the module
- *      @param  mixed $module : string $module - current module value
- *      @param  mixed $fieldname : string $fieldname - vtiger_fieldname to which we want the vtiger_tablename
- *      @return mixed : string $tablename - vtiger_tablename in which $fieldname is a column, which is retrieved from 'field' vtiger_table per $module basis
+ *      @param  string $module : string $module - current module value
+ *      @param  string $fieldname : string $fieldname - vtiger_fieldname to which we want the vtiger_tablename
+ *      @return string|null : string $tablename - vtiger_tablename in which $fieldname is a column, which is retrieved from 'field' vtiger_table per $module basis
   */
 function getTableNameForField($module,$fieldname)
 {
@@ -873,9 +896,10 @@ function getTableNameForField($module,$fieldname)
 
 /** Function to get parent record owner
   * @param int|string $tabid -- tabid :: Type integer
-  * @param $parModId -- parent module id :: Type integer
+  * @param int|string $parModId -- parent module id :: Type integer
   * @param int|string $record_id -- record id :: Type integer
   * @returns $parentRecOwner -- parentRecOwner:: Type integer
+  * @return array<string, int|string>
   */
 
 function getParentRecordOwner($tabid,$parModId,$record_id)
@@ -898,6 +922,7 @@ function getParentRecordOwner($tabid,$parModId,$record_id)
 /** Function to get potential related accounts
   * @param int|string $record_id -- record id :: Type integer
   * @returns $accountid -- accountid:: Type integer
+  * @return string|null
   */
 
 function getPotentialsRelatedAccounts($record_id)
@@ -915,6 +940,7 @@ function getPotentialsRelatedAccounts($record_id)
 /** Function to get email related accounts
   * @param int|string $record_id -- record id :: Type integer
   * @returns $accountid -- accountid:: Type integer
+  * @return string|null
   */
 function getEmailsRelatedAccounts($record_id)
 {
@@ -930,6 +956,7 @@ function getEmailsRelatedAccounts($record_id)
 /** Function to get email related Leads
   * @param int|string $record_id -- record id :: Type integer
   * @returns $leadid -- leadid:: Type integer
+  * @return string|null
   */
 
 function getEmailsRelatedLeads($record_id)
@@ -947,6 +974,7 @@ function getEmailsRelatedLeads($record_id)
 /** Function to get HelpDesk related Accounts
   * @param int|string $record_id -- record id :: Type integer
   * @returns $accountid -- accountid:: Type integer
+  * @return string|null
   */
 
 function getHelpDeskRelatedAccounts($record_id)
@@ -964,6 +992,7 @@ function getHelpDeskRelatedAccounts($record_id)
 /** Function to get Quotes related Accounts
   * @param int|string $record_id -- record id :: Type integer
   * @returns $accountid -- accountid:: Type integer
+  * @return string|null
   */
 
 function getQuotesRelatedAccounts($record_id)
@@ -981,6 +1010,7 @@ function getQuotesRelatedAccounts($record_id)
 /** Function to get Quotes related Potentials
   * @param int|string $record_id -- record id :: Type integer
   * @returns $potid -- potid:: Type integer
+  * @return string|null
   */
 
 function getQuotesRelatedPotentials($record_id)
@@ -998,6 +1028,7 @@ function getQuotesRelatedPotentials($record_id)
 /** Function to get Quotes related Potentials
   * @param int|string $record_id -- record id :: Type integer
   * @returns $accountid -- accountid:: Type integer
+  * @return string|null
   */
 
 function getSalesOrderRelatedAccounts($record_id)
@@ -1015,6 +1046,7 @@ function getSalesOrderRelatedAccounts($record_id)
 /** Function to get SalesOrder related Potentials
   * @param int|string $record_id -- record id :: Type integer
   * @returns $potid -- potid:: Type integer
+  * @return string|null
   */
 
 function getSalesOrderRelatedPotentials($record_id)
@@ -1031,6 +1063,7 @@ function getSalesOrderRelatedPotentials($record_id)
 /** Function to get SalesOrder related Quotes
   * @param int|string $record_id -- record id :: Type integer
   * @returns $qtid -- qtid:: Type integer
+  * @return string|null
   */
 
 function getSalesOrderRelatedQuotes($record_id)
@@ -1048,6 +1081,7 @@ function getSalesOrderRelatedQuotes($record_id)
 /** Function to get Invoice related Accounts
   * @param int|string $record_id -- record id :: Type integer
   * @returns $accountid -- accountid:: Type integer
+  * @return string|null
   */
 
 function getInvoiceRelatedAccounts($record_id)
@@ -1064,6 +1098,7 @@ function getInvoiceRelatedAccounts($record_id)
 /** Function to get Invoice related SalesOrder
   * @param int|string $record_id -- record id :: Type integer
   * @returns $soid -- soid:: Type integer
+  * @return string|null
   */
 
 function getInvoiceRelatedSalesOrder($record_id)
@@ -1081,6 +1116,7 @@ function getInvoiceRelatedSalesOrder($record_id)
 /**
 * the function is like unescape in javascript
 * added by dingjianting on 2006-10-1 for picklist editor
+* @param string $source
 * @return string|null
 */
 function utf8RawUrlDecode ($source) {
@@ -1105,7 +1141,7 @@ function utf8RawUrlDecode ($source) {
             else {
                 // we have an escaped ascii character
                 $hexVal = substr ($source, $pos, 2);
-                $decodedStr .= chr (hexdec ($hexVal));
+                $decodedStr .= chr ((int) hexdec ($hexVal));
                 $pos += 2;
  }
 	} else {
@@ -1134,11 +1170,12 @@ function html_to_utf8 ($data)
 	}
 
 /**
- * @param string $data
+ * @param numeric-string $data
  * @return string
  */
 function _html_to_utf8 ($data)
 	{
+	$ret = '';
 	if ($data > 127)
 		{
 		$i = 5;
@@ -1146,9 +1183,9 @@ function _html_to_utf8 ($data)
 		{
 			if ($data != ($a = $data % ($p = pow(64, $i))))
 	{
-				$ret = chr(base_convert(str_pad(str_repeat(1, $i + 1), 8, "0"), 2, 10) + (($data - $a) / $p));
+				$ret = chr((int) ((int) base_convert(str_pad(str_repeat('1', $i + 1), 8, "0"), 2, 10) + (($data - $a) / $p)));
 				for ($i; $i > 0; $i--)
-					$ret .= chr(128 + ((($data % pow(64, $i)) - ($data % ($p = pow(64, $i - 1)))) / $p));
+					$ret .= chr((int) (128 + ((($data % pow(64, $i)) - ($data % ($p = pow(64, $i - 1)))) / $p)));
 				break;
 	}
 }
@@ -1160,6 +1197,7 @@ function _html_to_utf8 ($data)
 
 // Return Question mark
 /**
+ * @param mixed $v
  * @return string
  */
 function _questionify($v){
@@ -1168,6 +1206,7 @@ function _questionify($v){
 
 /**
 * Function to generate question marks for a given list of items
+  * @param array<mixed>|string $items_list
   * @return string
   */
 function generateQuestionMarks($items_list) {
@@ -1181,6 +1220,7 @@ function generateQuestionMarks($items_list) {
 
 /**
 * Function to find the UI type of a field based on the uitype id
+  * @param int|string $uitype
   * @param string $reqtype
   * @return bool
   */
@@ -1200,8 +1240,9 @@ function is_uitype($uitype, $reqtype) {
 	}
 /**
  * Function to escape quotes
- * @param $value - String in which single quotes have to be replaced.
+ * @param string|null $value - String in which single quotes have to be replaced.
  * Returns: Input string with single quotes escaped.
+ * @return string|null
   */
 function escape_single_quotes($value) {
 	if (isset($value)) $value = str_replace("'", "\'", $value);
@@ -1210,7 +1251,7 @@ function escape_single_quotes($value) {
 
 /**
  * Function to format the input value for SQL like clause.
- * @param $str - Input string value to be formatted.
+ * @param string|null $str - Input string value to be formatted.
  * @param int $flag - By default set to 0 (Will look for cases %string%).
  *                If set to 1 - Will look for cases %string.
  *                If set to 2 - Will look for cases string%.
@@ -1249,7 +1290,7 @@ function formatForSqlLike($str, $flag=0,$is_field=false) {
 
 /**	Function used to get all the picklists and their values for a module
 	@param string $module - Module name to which the list of picklists and their values needed
-	@return array $fieldlists - Array of picklists and their values
+	@return array<int|string, array<int|string, mixed>> $fieldlists - Array of picklists and their values
 **/
 function getAccessPickListValues($module)
 {
@@ -1366,6 +1407,8 @@ function getMigrationCharsetFlag() {
 
 /**
  * Function to get on clause criteria for duplicate check queries
+ * @param string $field_list
+ * @param mixed $uitype_arr
  * @param string $module
  * @return string
  */
@@ -1391,6 +1434,8 @@ function get_on_clause($field_list,$uitype_arr,$module)
 
 // Update all the data refering to currency $old_cur to $new_cur
 /**
+ * @param int|string $old_cur
+ * @param int|string $new_cur
  * @return void
  */
 function transferCurrency($old_cur, $new_cur) {
@@ -1410,6 +1455,8 @@ function transferCurrency($old_cur, $new_cur) {
 
 // Function to transfer the users with currency $old_cur to $new_cur as currency
 /**
+ * @param int|string $old_cur
+ * @param int|string $new_cur
  * @return void
  */
 function transferUserCurrency($old_cur, $new_cur) {
@@ -1431,6 +1478,8 @@ function transferUserCurrency($old_cur, $new_cur) {
 
 // Function to transfer the products with currency $old_cur to $new_cur as currency
 /**
+ * @param int|string $old_cur
+ * @param int|string $new_cur
  * @return void
  */
 function transferProductCurrency($old_cur, $new_cur) {
@@ -1459,6 +1508,8 @@ function transferProductCurrency($old_cur, $new_cur) {
 // Function to transfer the pricebooks with currency $old_cur to $new_cur as currency
 // and to update the associated products with list price in $new_cur currency
 /**
+ * @param int|string $old_cur
+ * @param int|string $new_cur
  * @return void
  */
 function transferPriceBookCurrency($old_cur, $new_cur) {
@@ -1490,6 +1541,8 @@ function transferPriceBookCurrency($old_cur, $new_cur) {
 
 //To transfer all services after deleting currency to transfered currency
 /**
+ * @param int|string $old_cur
+ * @param int|string $new_cur
  * @return void
  */
 function transferServicesCurrency($old_cur, $new_cur) {
@@ -1518,8 +1571,8 @@ function transferServicesCurrency($old_cur, $new_cur) {
  * this function searches for a given number in vtiger and returns the callerInfo in an array format
  * currently the search is made across only leads, accounts and contacts modules
  *
- * @param $number - the number whose information you want
- * @return array in format array(name=>callername, module=>module, id=>id);
+ * @param string $number - the number whose information you want
+ * @return array{name: string|null, module: string, id: string|null}|false|null in format array(name=>callername, module=>module, id=>id);
   */
 function getCallerInfo($number){
 	global $adb, $log;
@@ -1533,7 +1586,7 @@ function getCallerInfo($number){
 	foreach ($name as $module) {
 		$focus = CRMEntity::getInstance($module);
 		$query = $focus->buildSearchQueryForFieldTypes(11, $number);
-		if(empty($query)) return;
+		if(empty($query)) return null;
 
 		$result = $adb->pquery($query, array());
 		if($adb->num_rows($result) > 0 ){
@@ -1578,7 +1631,9 @@ function get_use_asterisk($id){
  * @param string $callfrom - the caller number
  * @param string $callto - the called number
  * @param string $status - the status of the call (outgoing/incoming/missed)
- * @param object $adb - the peardatabase object
+ * @param PearDatabase $adb - the peardatabase object
+ * @param array{name: string|null, module: string, id: string|null}|false|null $useCallerInfo
+ * @return int|null
   */
 function addToCallHistory($userExtension, $callfrom, $callto, $status, $adb, $useCallerInfo){
 	$sql = "select * from vtiger_asteriskextensions where asterisk_extension=?";
@@ -1586,7 +1641,7 @@ function addToCallHistory($userExtension, $callfrom, $callto, $status, $adb, $us
 	$userID = $adb->query_result($result, 0, "userid");
 	if(empty($userID)) {
 		// we have observed call to extension not configured in Vtiger will returns NULL
-		return;
+		return null;
 	}
 	if(empty($callfrom)){
 		$callfrom = "Unknown";
@@ -1648,6 +1703,7 @@ function addToCallHistory($userExtension, $callfrom, $callto, $status, $adb, $us
 /**
  * @param string $secmodule
  * @param string $module
+ * @return array<string, mixed>
  */
 function getRelationTables($module,$secmodule){
 	global $adb;
@@ -1674,13 +1730,9 @@ function getRelationTables($module,$secmodule){
 				}
 			}
 	}else {
-		if(method_exists($primary_obj,'setRelationTables')){
-			$reltables = $primary_obj->setRelationTables($secmodule);
-		} else {
-			$reltables = '';
-		}
+		$reltables = $primary_obj->setRelationTables($secmodule);
 	}
-	if(is_array($reltables) && !empty($reltables)){
+	if(!empty($reltables)){
 		$rel_array = $reltables;
 	} else {
 		$rel_array = array("vtiger_crmentityrel"=>array("crmid","relcrmid"),"".$primary_obj->table_name."" => "".$primary_obj->table_index."");
@@ -1715,6 +1767,9 @@ function DeleteEntity($module,$return_module,$focus,$record,$return_id) {
  * Function to related two records of different entity types
   * @param CRMEntity $focus
   * @param string $sourceModule
+  * @param int|string $sourceRecordId
+  * @param string $destinationModule
+  * @param int|string|array<int|string> $destinationRecordIds
   * @return void
   */
 function relateEntities($focus, $sourceModule, $sourceRecordId, $destinationModule, $destinationRecordIds) {
@@ -1742,6 +1797,7 @@ $_installOrUpdateVtlibModule = array();
  * @param - $packagepath - Complete path to the zip file of the Module
   */
 /**
+ * @param string $packagename
  * @param string $packagepath
  * @param bool $customized
  * @return void
@@ -1938,6 +1994,7 @@ function columnExists($columnName, $tableName){
 /* To get modules list for which work flow and field formulas is permitted*/
 /**
  * @param PearDatabase $adb
+ * @return array<string, string>
  */
 function com_vtGetModules($adb) {
 	$sql="select distinct vtiger_field.tabid, name
@@ -1971,7 +2028,7 @@ function isRecordExists($recordId) {
 }
 
 /** Function to set date values compatible to database (YY_MM_DD)
-  * @param $value -- value :: Type string
+  * @param string $value -- value :: Type string
   * @returns $insert_date -- insert_date :: Type string
   * @return string
   */
@@ -2014,13 +2071,14 @@ function getValidDBInsertDateValue($value) {
 		}
 
 /**
+ * @param string $value
  * @return string|null
  */
 function getValidDBInsertDateTimeValue($value) {
 	$value = trim($value);
 	$valueList = explode(' ',$value);
     //checking array count = 3 if datatime format is 12hr.
-	if(is_array($valueList) && (php7_count($valueList) == 2 || php7_count($valueList) == 3)) {
+	if(php7_count($valueList) == 2 || php7_count($valueList) == 3) {
 		$dbDateValue = getValidDBInsertDateValue($valueList[0]);
 		$dbTimeValue = $valueList[1];
 		if(!empty($dbTimeValue) && strpos($dbTimeValue, ':') === false) {
@@ -2036,13 +2094,14 @@ function getValidDBInsertDateTimeValue($value) {
 		} catch (Exception $ex) {
 			return '';
 		}
-	} elseif(is_array($valueList) && php7_count($valueList) == 1) {
+	} elseif(php7_count($valueList) == 1) {
 		return getValidDBInsertDateValue($value);
 	}
+	return null;
 }
 
 /** Function to set the PHP memory limit to the specified value, if the memory limit set in the php.ini is less than the specified value
- * @param $newvalue -- Required Memory Limit
+ * @param int $newvalue -- Required Memory Limit
  * @return void
  */
 function _phpset_memorylimit_MB($newvalue) {
@@ -2057,12 +2116,13 @@ function _phpset_memorylimit_MB($newvalue) {
 
 /** Function to sanitize the upload file name when the file name is detected to have bad extensions
  * @param String $fileName -- $fileName - File name to be sanitized
+ * @param array<string> $badFileExtensions
  * @return String - Sanitized file name
  */
 function sanitizeUploadFileName($fileName, $badFileExtensions) {
 
 	$fileName = preg_replace('/\s+/', '_', $fileName);//replace space with _ in filename
-	$fileName = rtrim($fileName, '\\/<>?*:"<>|');
+	$fileName = rtrim((string) $fileName, '\\/<>?*:"<>|');
 
 	$fileNameParts = explode(".", $fileName);
 	$countOfFileNameParts = php7_count($fileNameParts);
@@ -2135,6 +2195,7 @@ function validateAlphaNumericInput($string){
 }
 
 /**
+ * @param string $string
  * @return bool
  */
 function validateServerName($string){
@@ -2146,6 +2207,7 @@ function validateServerName($string){
 	}
 
 /**
+ * @param string $string
  * @return bool
  */
 function validateEmailId($string){
@@ -2158,6 +2220,8 @@ function validateEmailId($string){
 
 /**
 * Function to get the approximate difference between two date time values as string
+* @param int|string $d1
+* @param int|string $d2
 * @return string
 */
 function dateDiffAsString($d1, $d2) {
@@ -2188,6 +2252,9 @@ function dateDiffAsString($d1, $d2) {
 	return $diffString;
 			}
 
+/**
+ * @return int
+ */
 function getMinimumCronFrequency() {
 	global $MINIMUM_CRON_FREQUENCY;
 
@@ -2198,6 +2265,9 @@ function getMinimumCronFrequency() {
 }
 
 //Function returns Email related Modules
+/**
+ * @return array<int, string>
+ */
 function getEmailRelatedModules() {
 	global $current_user;
 	$handler = vtws_getModuleHandlerFromName('Emails',$current_user);
@@ -2215,6 +2285,7 @@ function getEmailRelatedModules() {
 
 //Get the User selected NumberOfCurrencyDecimals
 /**
+ * @param Users|null $user
  * @return int
  */
 function getCurrencyDecimalPlaces($user = null) {
@@ -2243,6 +2314,7 @@ function getInventoryModules() {
  */
 /**
  * @param string $module
+ * @param string $packagepath
  * @return void
  */
 function initUpdateVtlibModule($module, $packagepath) {
@@ -2269,7 +2341,7 @@ function initUpdateVtlibModule($module, $packagepath) {
 /**
  * Function to get the list of Contacts related to an activity
  * @param int $activityId
- * @return Array $contactsList - List of Contact ids, mapped to Contact Names
+ * @return array<int|string, string|null>
  */
 function getActivityRelatedContacts($activityId) {
 	$adb = PearDatabase::getInstance();
@@ -2313,8 +2385,11 @@ function isLeadConverted($leadId) {
 }
 
 /**
- * @param string $excludedRecords
+ * @param array<string, mixed> $input
  * @param string $module
+ * @param string $idstring
+ * @param string $excludedRecords
+ * @return array<int, string|null>
  */
 function getSelectedRecords($input,$module,$idstring,$excludedRecords) {
 	global $current_user, $adb;
@@ -2382,7 +2457,9 @@ function getSelectedRecords($input,$module,$idstring,$excludedRecords) {
 }
 
 /**
+ * @param array<string, mixed> $input
  * @param string $module
+ * @return ADORecordSet|false
  */
 function getSelectAllQuery($input,$module) {
 	global $adb,$current_user;
@@ -2423,7 +2500,8 @@ function getSelectAllQuery($input,$module) {
 }
 
 /**
- * @param string $id
+ * @param int|string $id
+ * @return ADORecordSet|false
  */
 function getCampaignAccountIds($id) {
 	global $adb;
@@ -2436,7 +2514,8 @@ function getCampaignAccountIds($id) {
 }
 
 /**
- * @param string $id
+ * @param int|string $id
+ * @return ADORecordSet|false
  */
 function getCampaignContactIds($id) {
 	global $adb;
@@ -2449,7 +2528,8 @@ function getCampaignContactIds($id) {
 }
 
 /**
- * @param string $id
+ * @param int|string $id
+ * @return ADORecordSet|false
  */
 function getCampaignLeadIds($id) {
 	global $adb;
@@ -2463,15 +2543,17 @@ function getCampaignLeadIds($id) {
 
 /**
  * Function to get the difference between 2 datetime strings or millisecond values
+ * @param int|string $d1
+ * @param int|string $d2
  * @return array<string, float|int|string>
  */
 function dateDiff($d1, $d2){
-	$d1 = (is_string($d1) ? strtotime($d1) : $d1);
-	$d2 = (is_string($d2) ? strtotime($d2) : $d2);
+	$d1 = (is_string($d1) ? (int) strtotime($d1) : $d1);
+	$d2 = (is_string($d2) ? (int) strtotime($d2) : $d2);
 
 	$diffSecs = abs($d1 - $d2);
 	$baseYear = min(date("Y", $d1), date("Y", $d2));
-	$diff = mktime(0, 0, $diffSecs, 1, 1, $baseYear);
+	$diff = (int) mktime(0, 0, $diffSecs, 1, 1, (int) $baseYear);
 	return array(
 		"years" => date("Y", $diff) - $baseYear,
 		"months_total" => (date("Y", $diff) - $baseYear) * 12 + date("n", $diff) - 1,
@@ -2490,6 +2572,7 @@ function dateDiff($d1, $d2){
 /**
  * @param string $moduleName
  * @param int|string $viewid
+ * @param array<string, mixed> $input
  * @return string
  */
 function getExportRecordIds($moduleName, $viewid, $input) {
@@ -2527,11 +2610,12 @@ function getExportRecordIds($moduleName, $viewid, $input) {
 
 /**
  * Function to get combinations of string from Array
- * @param array $array
+ * @param list<string> $array
  * @param string $tempString
- * @return array
+ * @return list<string>|null
  */
 function getCombinations($array, $tempString = '') {
+	$result = null;
 	for ($i=0; $i<php7_count($array); $i++) {
 		$splicedArray = $array;
 		$element = array_splice($splicedArray, $i, 1);// removes and returns the i'th element
@@ -2539,7 +2623,7 @@ function getCombinations($array, $tempString = '') {
 			 if(!is_array($result)) {
 				 $result = array();
 			 }
-			 $result = array_merge($result, getCombinations($splicedArray, $tempString. ' |##| ' .$element[0]));
+			 $result = array_merge($result, getCombinations($splicedArray, $tempString. ' |##| ' .$element[0]) ?? array());
 		} else {
 			return array($tempString. ' |##| ' . $element[0]);
 		}
@@ -2547,6 +2631,9 @@ function getCombinations($array, $tempString = '') {
 	return $result;
 }
 
+/**
+ * @return array<string, string|null>
+ */
 function getCompanyDetails() {
 	global $adb;
 
@@ -2569,56 +2656,24 @@ function getCompanyDetails() {
 
 /**
  * call back function to change the array values in to lower case
+ * @param string $string
  * @return void
  */
 function lower_array(&$string){
 	$string = strtolower(trim($string));
 }
 
+if (!function_exists('get_magic_quotes_runtime')) {
 /**
  * @return bool
  */
+function get_magic_quotes_runtime() { return false; } }
+if (!function_exists('set_magic_quotes_runtime')) {
 /**
- * @return bool
- */
-/**
- * @return bool
- */
-/**
- * @return bool
- */
-/**
- * @return bool
- */
-/**
- * @return bool
- */
-/**
- * @return bool
- */
-if (!function_exists('get_magic_quotes_runtime')) { function get_magic_quotes_runtime() { return false; } }
-/**
+ * @param mixed $flag
  * @return void
  */
-/**
- * @return void
- */
-/**
- * @return void
- */
-/**
- * @return void
- */
-/**
- * @return void
- */
-/**
- * @return void
- */
-/**
- * @return void
- */
-if (!function_exists('set_magic_quotes_runtime')) { function set_magic_quotes_runtime($flag) {} }
+function set_magic_quotes_runtime($flag) {} }
 
 /** 
  * Function to escape backslash (\ to \\) in a string
@@ -2632,6 +2687,7 @@ function escapeSlashes($value) {
 /** Function to get a user id or group id for a given entity
  *  @param int|string $record -- entity id :: Type integer
  *  @returns reports to id <int>
+ *  @return string|false|null
  */
 function getRecordOwnerReportsToId($record) {
     global $adb;
@@ -2649,17 +2705,17 @@ function getRecordOwnerReportsToId($record) {
 
 /**
  * Function to get last week range of give date
- * @param mixed $date
- * @return array($timestamps)
+ * @param string $date
+ * @return array{start: int, end: int} timestamps
  */
 function getLastWeekRange($date) {
-	$given_time = strtotime($date);
+	$given_time = (int) strtotime($date);
 	$day = gmdate('D', $given_time);
 
 	if ($day == 'Sun') {
-		$thissunday = strtotime("this sunday", $given_time);
+		$thissunday = (int) strtotime("this sunday", $given_time);
 	} else {
-		$thissunday = strtotime("-1 week sunday", $given_time);
+		$thissunday = (int) strtotime("-1 week sunday", $given_time);
 	}
 
 	$lastSunday = $thissunday - (7 * 24 * 60 * 60); // 7 days; 24 hours; 60 mins; 60secs
@@ -2671,17 +2727,17 @@ function getLastWeekRange($date) {
 
 /**
  * Function to get current week range of given date
- * @param mixed $date
- * @return array($timestamps)
+ * @param string $date
+ * @return array{start: int, end: int} timestamps
  */
 function getCurrentWeekRange($date) {
-	$given_time = strtotime($date);
+	$given_time = (int) strtotime($date);
 	$day = gmdate('D', $given_time);
 
 	if ($day == 'Sun') {
 		$thissunday = $given_time;
 	} else {
-		$thissunday = strtotime("-1 week sunday", $given_time);
+		$thissunday = (int) strtotime("-1 week sunday", $given_time);
 	}
 	$thisSaturday = $thissunday + (6 * 24 * 60 * 60);
 
@@ -2693,6 +2749,7 @@ function getCurrentWeekRange($date) {
  * Function to get a group id for a given entity
  * @param int|string $record -- entity id :: Type integer
  * @returns group id <int>
+ * @return int|string|false|null
  */
 function getRecordGroupId($record) {
 	global $adb;
@@ -2715,6 +2772,7 @@ function getRecordGroupId($record) {
 /**
  * Function to delete record from $_SESSION[$moduleName.'_DetailView_Navigation'.$cvId]
  * @param int|string $recordId
+ * @param int|string $cvId
  * @param string $moduleName
  * @return void
  */
@@ -2732,6 +2790,8 @@ function deleteRecordFromDetailViewNavigationRecords($recordId, $cvId, $moduleNa
 /**
  * @param Users_Record_Model|string $userModel
  * @param string $moduleName
+ * @param array<string, mixed> $fieldData
+ * @param string $mailBody
  * @return void
  */
 function sendMailToUserOnDuplicationPrevention($moduleName, $fieldData, $mailBody, $userModel = '') {
@@ -2800,6 +2860,7 @@ function sendMailToUserOnDuplicationPrevention($moduleName, $fieldData, $mailBod
 
 /**
  * @param string $moduleName
+ * @param array<int|string> $duplicateRecordsList
  * @return string
  */
 function getDuplicatesPreventionMessage($moduleName, $duplicateRecordsList) {

@@ -32,7 +32,9 @@ require_once 'modules/PickList/DependentPickListUtils.php';
 * Return type is an object array
 * @param CRMEntity $focus
 * @return CRMEntity
-*/
+ * @param CRMEntity $so_focus
+ * @param int|string $soid
+ */
 
 function getConvertSoToInvoice($focus,$so_focus,$soid)
 {
@@ -86,7 +88,10 @@ function getConvertSoToInvoice($focus,$so_focus,$soid)
 * Return type is an object array
 * @param CRMEntity|object $focus
 * @param string $module
-*/
+ * @param int|string $seid
+ * @param string|false $refModuleName
+ * @return array<int, array<string, mixed>>
+ */
 function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = false)
 {
 	global $log;
@@ -101,6 +106,7 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 	$product_Detail = Array();
 
 	$inventoryModules = getInventoryModules();
+	$taxtype = null;
 	if (in_array($module, $inventoryModules)) {
 		$taxtype = getInventoryTaxType($module, $focus->id);
 	}
@@ -617,12 +623,13 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 * Param $validationData - array of vtiger_fieldnames with datatype
 * Return type array
 * @return array<string, string>
-*/
+ * @param array<string, array<string, string>> $validationData
+ */
 
 function split_validationdataArray($validationData)
 {
 	global $log;
-	$log->debug("Entering split_validationdataArray(".$validationData.") method ...");
+	$log->debug("Entering split_validationdataArray(".print_r($validationData, true).") method ...");
 	$fieldName = '';
 	$fieldLabel = '';
 	$fldDataType = '';

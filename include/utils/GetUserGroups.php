@@ -17,6 +17,7 @@ require_once('include/utils/GetParentGroups.php');
 
 class GetUserGroups { 
 
+	/** @var list<string|null> */
 	var $user_groups=Array();
 	//var $userRole='';
 

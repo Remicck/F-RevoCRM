@@ -72,7 +72,7 @@ class FR_CronDispatcher {
 	 *
 	 * ここに挙げたタスクは「同時に 1 つまで」に制限される。指定外のタスクとは並列に走るため、
 	 * 重いタスクが他タスクの実行を止めることはない。
-	 * @return array
+	 * @return array<mixed>
 	 */
 	public static function getSerialTaskNames() {
 		global $cron_serial_tasks;
@@ -166,7 +166,7 @@ class FR_CronDispatcher {
 		if (!empty($root_directory)) {
 			return rtrim($root_directory, '/\\');
 		}
-		return rtrim(realpath(dirname(__FILE__) . '/../..'), '/\\');
+		return rtrim((string) realpath(dirname(__FILE__) . '/../..'), '/\\');
 	}
 
 	/**
@@ -262,7 +262,7 @@ class FR_CronDispatcher {
 					echo $chunk;
 				}
 				$status = @pclose($handle);
-				return ($status === false || $status === -1) ? null : intval($status);
+				return ($status === -1) ? null : intval($status);
 			}
 		}
 
@@ -461,7 +461,7 @@ class FR_CronDispatcher {
 	 * 実行中の本数は共有されているデータベースの状態から数える。振り分けは名前付きロックで
 	 * 直列化されているので、この件数を基準にすれば同時実行数の上限が全サーバー合計で効く。
 	 *
-	 * @param array $names 対象を特定のタスク名に絞る場合に指定する
+	 * @param array<mixed>|null $names 対象を特定のタスク名に絞る場合に指定する
 	 * @return int
 	 */
 	public static function countRunning($names = null) {
@@ -496,8 +496,8 @@ class FR_CronDispatcher {
 	 * 周期と実際の予定が対応しないため、遅れを正しく測れない。next_run_at が未設定の
 	 * 移行直後のタスクだけ、従来どおり前回実行時刻と周期から求める。
 	 *
-	 * @param array $cronTasks Vtiger_Cron の配列
-	 * @return array 並べ替えた Vtiger_Cron の配列
+	 * @param array<Vtiger_Cron> $cronTasks Vtiger_Cron の配列
+	 * @return list<Vtiger_Cron> 並べ替えた Vtiger_Cron の配列
 	 */
 	public static function sortByUrgency($cronTasks) {
 		$now = Vtiger_Cron::currentTime();
@@ -586,7 +586,7 @@ class FR_CronDispatcher {
 	 *
 	 * @param Vtiger_Cron $cronTask
 	 * @param int $limit 返す最大件数
-	 * @return array ファイルパスの配列（新しい順）
+	 * @return list<string> ファイルパスの配列（新しい順）
 	 */
 	public static function findLogFiles($cronTask, $limit = 10) {
 		$pattern = self::getLogDirectory() . DIRECTORY_SEPARATOR . self::getLogFileName($cronTask, '*');
@@ -654,8 +654,8 @@ class FR_CronDispatcher {
 	 * ログの命名（<タスク名>_<日付>.log）に合わないファイルには手を出さない。
 	 * また、対応するタスクが見つからないログ（削除されたタスクの残骸）は既定値で扱う。
 	 *
-	 * @param array $cronTasks 対象タスク。省略時は登録済みのすべてのタスク。
-	 * @return array 削除したファイル名の配列
+	 * @param array<Vtiger_Cron>|null $cronTasks 対象タスク。省略時は登録済みのすべてのタスク。
+	 * @return list<string> 削除したファイル名の配列
 	 */
 	public static function pruneLogFiles($cronTasks = null) {
 		$directory = self::getLogDirectory();
@@ -716,8 +716,8 @@ class FR_CronDispatcher {
 	 *
 	 * 振り分けは毎分動くため、その度にディレクトリを走査しないよう 1 日 1 回に抑える。
 	 *
-	 * @param array $cronTasks 対象タスク。省略時は登録済みのすべてのタスク。
-	 * @return array 削除したファイル名の配列
+	 * @param array<Vtiger_Cron>|null $cronTasks 対象タスク。省略時は登録済みのすべてのタスク。
+	 * @return list<string> 削除したファイル名の配列
 	 */
 	public static function pruneLogFilesOncePerDay($cronTasks = null) {
 		$directory = self::getLogDirectory();
@@ -745,7 +745,7 @@ class FR_CronDispatcher {
 	 * @param string|null $file 読み出すログファイル。未指定・存在しない場合は空を返す
 	 * @param int $lines 取り出す行数
 	 * @param int $maxBytes 末尾から読むバイト数の上限
-	 * @return array truncated / content / size / modified をキーに持つ配列
+	 * @return array{truncated: bool, content: string, size: int, modified: int} truncated / content / size / modified をキーに持つ配列
 	 */
 	public static function tailLogFile($file, $lines = 200, $maxBytes = 262144) {
 		$result = array('truncated' => false, 'content' => '', 'size' => 0, 'modified' => 0);
@@ -772,6 +772,9 @@ class FR_CronDispatcher {
 		fclose($handle);
 
 		$rows = preg_split('/\r\n|\r|\n/', rtrim((string) $content, "\r\n"));
+		if ($rows === false) {
+			$rows = array();
+		}
 		if (count($rows) > $lines) {
 			$rows = array_slice($rows, -$lines);
 			$result['truncated'] = true;
@@ -945,8 +948,8 @@ class FR_CronDispatcher {
 	 *                $cron_kill_timed_out が true なら強制終了して解放する。
 	 *   heartbeat  : 正常に実行中。ハートビートを更新し、他サーバーに引き継がれないようにする。
 	 *
-	 * @param array $cronTasks Vtiger_Cron の配列
-	 * @return array dead / notstarted / hung / killed / remote / stale をキーに持つ配列
+	 * @param array<Vtiger_Cron> $cronTasks Vtiger_Cron の配列
+	 * @return array<string, array<string, mixed>> dead / notstarted / hung / killed / remote / stale をキーに持つ配列
 	 */
 	public static function reap($cronTasks) {
 		$findings = array(
@@ -1077,8 +1080,8 @@ class FR_CronDispatcher {
 	/**
 	 * 実行対象のタスクを子プロセスへ振り分ける。親プロセスは完了を待たずに戻る。
 	 *
-	 * @param array $cronTasks Vtiger_Cron の配列
-	 * @return array 振り分け結果。キーは locked / dispatched / skipped / failed
+	 * @param array<Vtiger_Cron> $cronTasks Vtiger_Cron の配列
+	 * @return array<string, mixed> 振り分け結果。キーは locked / dispatched / skipped / failed
 	 */
 	public function dispatch($cronTasks) {
 		$summary = array(
@@ -1193,8 +1196,8 @@ class FR_CronDispatcher {
 	 *   NOSTART : 猶予を過ぎても子プロセスが PID を記録していない（起動できていない）
 	 *   UNKNOWN : PID を確認できず生死を判定できない
 	 *
-	 * @param array $cronTasks Vtiger_Cron の配列
-	 * @return array 表示用の連想配列の配列
+	 * @param array<Vtiger_Cron> $cronTasks Vtiger_Cron の配列
+	 * @return list<array<string, mixed>> 表示用の連想配列の配列
 	 */
 	public static function describe($cronTasks) {
 		$now = Vtiger_Cron::currentTime();

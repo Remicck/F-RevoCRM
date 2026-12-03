@@ -16,15 +16,19 @@ global $app_strings;
 class RecurringType {
 
 	var $recur_type;
+	/** @var vt_DateTime */
 	var $startdate;
+	/** @var vt_DateTime */
 	var $enddate;
 	var $recur_freq;
 	var $dayofweek_to_rpt = array();
 	var $repeat_monthby;
 	var $rptmonth_datevalue;
 	var $rptmonth_daytype;
+	/** @var list<string> */
 	var $recurringdates = array();
 	var $reminder;
+	/** @var vt_DateTime */
 	var $recurringenddate; 
 
 	/**
@@ -134,7 +138,7 @@ class RecurringType {
 					$selectedDayOfWeek = $dayOfWeek[$i];
 					$currentDayOfWeek = $userStartDateTime->format('w');
 					$newDate = $userStartDateTime->format('d') + ($selectedDayOfWeek - $currentDayOfWeek);
-					$userStartDateTime->setDate($userStartDateTime->format('Y'), $userStartDateTime->format('m'), $newDate);
+					$userStartDateTime->setDate((int) $userStartDateTime->format('Y'), (int) $userStartDateTime->format('m'), $newDate);
 					$dbDaysOfWeek[] = $userStartDateTime->format('w');
 				}
 				$requestArray['dayofweek_to_repeat'] = $dbDaysOfWeek;
@@ -143,13 +147,13 @@ class RecurringType {
 			$userStartDateTime = DateTimeField::convertToUserTimeZone($startDate . ' ' . $startTime);
 			if ($requestArray['repeatmonth_type'] == 'date') {
 				$dayOfMonth = $requestArray['repeatmonth_date'];
-				$userStartDateTime->setDate($userStartDateTime->format('Y'), $userStartDateTime->format('m'), $dayOfMonth);
+				$userStartDateTime->setDate((int) $userStartDateTime->format('Y'), (int) $userStartDateTime->format('m'), $dayOfMonth);
 				$userStartDateTime->setTimezone(new DateTimeZone(DateTimeField::getDBTimeZone()));
 				$requestArray['repeatmonth_date'] = $userStartDateTime->format('d');
 			} else {
 				$dayOfWeek = $requestArray['dayofweek_to_repeat'][0];
 				if ($requestArray['repeatmonth_daytype'] == 'first') {
-					$userStartDateTime->setDate($userStartDateTime->format('Y'), $userStartDateTime->format('m'), 1);
+					$userStartDateTime->setDate((int) $userStartDateTime->format('Y'), (int) $userStartDateTime->format('m'), 1);
 					$dayOfWeekForFirstDay = $userStartDateTime->format('N');
 					if ($dayOfWeekForFirstDay < $dayOfWeek) {
 						$date = $dayOfWeek - $dayOfWeekForFirstDay + 1;
@@ -157,8 +161,8 @@ class RecurringType {
 						$date = (7 - $dayOfWeekForFirstDay) + $dayOfWeek + 1;
 					}
 				} elseif ($requestArray['repeatmonth_daytype'] == 'last') {
-					$daysInMonth = $userStartDateTime->format('t');
-					$userStartDateTime->setDate($userStartDateTime->format('Y'), $userStartDateTime->format('m'), $daysInMonth);
+					$daysInMonth = (int) $userStartDateTime->format('t');
+					$userStartDateTime->setDate((int) $userStartDateTime->format('Y'), (int) $userStartDateTime->format('m'), $daysInMonth);
 					$dayOfWeekForLastDay = $userStartDateTime->format('N');
 					if ($dayOfWeekForLastDay < $dayOfWeek) {
 						$date = $daysInMonth - 7 + ($dayOfWeek - $dayOfWeekForLastDay);
@@ -166,7 +170,7 @@ class RecurringType {
 						$date = $daysInMonth - ($dayOfWeekForLastDay - $dayOfWeek);
 					}
 				}
-				$userStartDateTime->setDate($userStartDateTime->format('Y'), $userStartDateTime->format('m'), $date);
+				$userStartDateTime->setDate((int) $userStartDateTime->format('Y'), (int) $userStartDateTime->format('m'), $date);
 				$userStartDateTime->setTimezone(new DateTimeZone(DateTimeField::getDBTimeZone()));
 				$requestArray['dayofweek_to_repeat'][0] = (int)$userStartDateTime->format('N')%7;
 			}
@@ -225,10 +229,16 @@ class RecurringType {
 	function getRecurringFrequency() {
 		return $this->recur_freq;
 	}
+	/**
+	 * @return vt_DateTime
+	 */
 	function getRecurringEndDate() { 
 		return $this->recurringenddate; 
 	} 
 
+	/**
+	 * @return string
+	 */
 	function getDBRecurringInfoString() {
 		$recurringType = $this->getRecurringType();
 		$recurringInfo = '';
@@ -265,14 +275,14 @@ class RecurringType {
 			$recurringInfo['repeatmonth_type'] = $this->repeat_monthby;
 			if ($this->repeat_monthby == 'date') {
 				$dayOfMonth = $this->rptmonth_datevalue;
-				$dbStartDateTime->setDate($dbStartDateTime->format('Y'), $dbStartDateTime->format('m'), $dayOfMonth);
+				$dbStartDateTime->setDate((int) $dbStartDateTime->format('Y'), (int) $dbStartDateTime->format('m'), $dayOfMonth);
 				$userStartDateTime = DateTimeField::convertToUserTimeZone($dbStartDateTime->format('Y-m-d') . ' ' . $dbStartDateTime->format('H:i'));
 				$recurringInfo['repeatmonth_date'] = $userStartDateTime->format('d');
 			} else {
 				$dayOfWeek = $this->dayofweek_to_rpt[0];
 				$recurringInfo['repeatmonth_daytype'] = $this->rptmonth_daytype;
 				if ($this->rptmonth_daytype == 'first') {
-					$dbStartDateTime->setDate($dbStartDateTime->format('Y'), $dbStartDateTime->format('m'), 1);
+					$dbStartDateTime->setDate((int) $dbStartDateTime->format('Y'), (int) $dbStartDateTime->format('m'), 1);
 					$dayOfWeekForFirstDay = $dbStartDateTime->format('N');
 					if ($dayOfWeekForFirstDay < $dayOfWeek) {
 						$date = $dayOfWeek - $dayOfWeekForFirstDay + 1;
@@ -280,8 +290,8 @@ class RecurringType {
 						$date = (7 - $dayOfWeekForFirstDay) + $dayOfWeek + 1;
 					}
 				} elseif ($this->rptmonth_daytype == 'last') {
-					$daysInMonth = $dbStartDateTime->format('t');
-					$dbStartDateTime->setDate($dbStartDateTime->format('Y'), $dbStartDateTime->format('m'), $daysInMonth);
+					$daysInMonth = (int) $dbStartDateTime->format('t');
+					$dbStartDateTime->setDate((int) $dbStartDateTime->format('Y'), (int) $dbStartDateTime->format('m'), $daysInMonth);
 					$dayOfWeekForLastDay = $dbStartDateTime->format('N');
 					if ($dayOfWeekForLastDay < $dayOfWeek) {
 						$date = $daysInMonth - 7 + ($dayOfWeek - $dayOfWeekForLastDay);
@@ -289,7 +299,7 @@ class RecurringType {
 						$date = $daysInMonth - ($dayOfWeekForLastDay - $dayOfWeek);
 					}
 				}
-				$dbStartDateTime->setDate($dbStartDateTime->format('Y'), $dbStartDateTime->format('m'), $date);
+				$dbStartDateTime->setDate((int) $dbStartDateTime->format('Y'), (int) $dbStartDateTime->format('m'), $date);
 				$userStartDateTime = DateTimeField::convertToUserTimeZone($dbStartDateTime->format('Y-m-d') . ' ' . $dbStartDateTime->format('H:i'));
 				$recurringInfo['dayofweek_to_repeat'][0] = (int)$userStartDateTime->format('N')%7;
 			}
@@ -342,8 +352,10 @@ class RecurringType {
 	 *  Function to get recurring dates depending on the recurring type
 	 *  return  array   $recurringDates     -  Recurring Dates in format
 	 * 	Recurring date will be returned in DB Time Zone, as well as DB format
+	 * @return list<string>
 	 */
 	function _getRecurringDates() {
+		global $app_strings;
 		$startdateObj = $this->startdate;
 		$startdate = $startdateObj->get_DB_formatted_date();
 		$recurringDates[] = $startdate;
@@ -354,6 +366,7 @@ class RecurringType {
 		$dbDateTime = strtotime($startdate);
 		$userDateTime = strtotime($startdateObj->get_userTimezone_formatted_date());
 		$dateDiff = $dbDateTime - $userDateTime;
+		$dayDiff = null;
 		if ($dateDiff < 0) {
 			$dayDiff = $dateDiff/3600/24;
 		} elseif ($dateDiff > 0) {
@@ -364,6 +377,7 @@ class RecurringType {
 		// 基準日単独で判定するとenddateと同週の未処理曜日を取りこぼすため、週次のみ6日分許容。
 		// 実際の採否は内側の $repeatDate <= $enddate で担保。
 		$loopEnddate = $enddate;
+		$isSunday = false;
 		if ($this->recur_type == 'Weekly') {
 			$loopEnddate = date('Y-m-d', (int) strtotime($enddate . ' +6 days'));
 		}
@@ -398,10 +412,10 @@ class RecurringType {
 					$repeatDay = $tempdateObj->getThisweekDaysbyIndex($repeat);
 					$repeatDate = $repeatDay->get_DB_formatted_date();
 					if ($dayDiff) {
-						$repeatDate = date('Y-m-d', (int) strtotime($dayDiff.' day', strtotime($repeatDate)));
+						$repeatDate = date('Y-m-d', (int) strtotime($dayDiff.' day', (int) strtotime($repeatDate)));
 					}
 					if ($isSunday) {
-						$repeatDate = date('Y-m-d', (int) strtotime('-1 day', strtotime($repeatDate)));
+						$repeatDate = date('Y-m-d', (int) strtotime('-1 day', (int) strtotime($repeatDate)));
 						$isSunday = false;
 					}
 					if ($repeatDate > $startdate && $repeatDate <= $enddate) {
@@ -520,9 +534,10 @@ class RecurringType {
 	}
 
 	/** Function to get first day of the month(like first Monday or Friday and etc.)
-	 *  @param $dayofweek   -- day of the week to repeat the event :: Type string
-	 *  @param $dateObj     -- date object  :: Type vt_DateTime Object
+	 *  @param int|string $dayofweek   -- day of the week to repeat the event :: Type string
+	 *  @param vt_DateTime $dateObj     -- date object  :: Type vt_DateTime Object
 	 *  return $dateObj -- the date object on which the event repeats :: Type vt_DateTime Object
+	 *  @return vt_DateTime
 	 */
 	function getFistdayofmonth($dayofweek, & $dateObj) {
 		if ($dayofweek < $dateObj->dayofweek) {
@@ -542,9 +557,10 @@ class RecurringType {
 	}
 
 	/** Function to get last day of the month(like last Monday or Friday and etc.)
-	 *  @param $dayofweek   -- day of the week to repeat the event :: Type string
-	 *  @param $dateObj     -- date object  :: Type vt_DateTime Object
+	 *  @param int|string $dayofweek   -- day of the week to repeat the event :: Type string
+	 *  @param vt_DateTime $dateObj     -- date object  :: Type vt_DateTime Object
 	 *  return $dateObj -- the date object on which the event repeats :: Type vt_DateTime Object
+	 *  @return vt_DateTime
 	 */
 	function getLastdayofmonth($dayofweek, & $dateObj) {
 		if ($dayofweek == $dateObj->dayofweek) {

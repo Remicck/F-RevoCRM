@@ -16,6 +16,10 @@
  * Param $ext_prod_arr - existing vtiger_products
  * Param $module - module name
  * return type void
+ * @param int|string $product_id
+ * @param float|int|string $qty
+ * @param string|null $mode
+ * @param array<mixed> $ext_prod_arr
  * @param string $module
  * @return void
  */
@@ -23,7 +27,7 @@
 function updateStk($product_id,$qty,$mode,$ext_prod_arr,$module)
 {
 	global $log;
-	$log->debug("Entering updateStk(".$product_id.",".$qty.",".$mode.",".$ext_prod_arr.",".$module.") method ...");
+	$log->debug("Entering updateStk(".$product_id.",".$qty.",".$mode.",".print_r($ext_prod_arr, true).",".$module.") method ...");
 	global $adb;
 	global $current_user;
 
@@ -49,7 +53,11 @@ function updateStk($product_id,$qty,$mode,$ext_prod_arr,$module)
  * Param $qty - quantity
  * Param $module - module name
  * return type void
+ * @param int|string $product_id
  * @param float|int $upd_qty
+ * @param string|null $prod_name
+ * @param numeric-string|null $qtyinstk
+ * @param float|int|string $qty
  * @param string $module
  * @return bool|null
  */
@@ -80,7 +88,7 @@ function sendPrdStckMail($product_id,$upd_qty,$prod_name,$qtyinstk,$qty,$module)
 			$to_address = implode(',', getDefaultAssigneeEmailIds($handler));
 		}
 		if (!$to_address) {
-			return;
+			return null;
 		}
 		//Get the email details from database;
 		if($module == 'SalesOrder')
@@ -125,11 +133,14 @@ function sendPrdStckMail($product_id,$upd_qty,$prod_name,$qtyinstk,$qty,$module)
 		$mail_status = send_mail($module,$to_address,$current_user->user_name,$current_user->email1,decode_html($subject),nl2br(to_html($body)));
 	}
 	$log->debug("Exiting sendPrdStckMail method ...");
+	return null;
 }
 
-/**This function is used to get the reorder level of a product
+/** This function is used to get the reorder level of a product
 *Param $product_id - product id
 *Returns type numeric
+* @param int|string $product_id
+* @return numeric-string|null
 */
 
 function getPrdReOrderLevel($product_id)
@@ -147,6 +158,7 @@ function getPrdReOrderLevel($product_id)
 /**	function to get the taxid
  *	@param string $type - tax type (VAT or Sales or Service)
  *	return int   $taxid - taxid corresponding to the Tax type from vtiger_inventorytaxinfo vtiger_table
+ *	@return string|null
  */
 function getTaxId($type)
 {
@@ -163,6 +175,7 @@ function getTaxId($type)
 /**	function to get the taxpercentage
  *	@param string $type       - tax type (VAT or Sales or Service)
  *	return int $taxpercentage - taxpercentage corresponding to the Tax type from vtiger_inventorytaxinfo vtiger_table
+ *	@return string|null
  */
 function getTaxPercentage($type)
 {
@@ -180,9 +193,10 @@ function getTaxPercentage($type)
 
 /**	function to get the product's taxpercentage
  *	@param string $type       - tax type (VAT or Sales or Service)
- *	@param $productid id - productid to which we want the tax percentage
- *	@param $default id - if 'default' then first look for product's tax percentage and product's tax is empty then it will return the default configured tax percentage, else it will return the product's tax (not look for default value)
+ *	@param int|string $productid id - productid to which we want the tax percentage
+ *	@param string $default id - if 'default' then first look for product's tax percentage and product's tax is empty then it will return the default configured tax percentage, else it will return the product's tax (not look for default value)
  *	return int $taxpercentage - taxpercentage corresponding to the Tax type from vtiger_inventorytaxinfo vtiger_table
+ *	@return array{percentage: mixed, regions: mixed}
  */
 function getProductTaxPercentage($type,$productid,$default='')
 {
@@ -205,7 +219,7 @@ function getProductTaxPercentage($type,$productid,$default='')
 	if($current_user->truncate_trailing_zeros == true) {
 		$taxpercentage = decimalFormat($taxpercentage);
 	}
-	return array('percentage' => $taxpercentage, 'regions' => Zend_Json::decode(html_entity_decode($adb->query_result($res, $i, 'regions'))));
+	return array('percentage' => $taxpercentage, 'regions' => Zend_Json::decode(html_entity_decode($adb->query_result($res, 0, 'regions'))));
 }
 
 /**	Function used to add the history entry in the relevant tables for PO, SO, Quotes and Invoice modules
@@ -219,7 +233,7 @@ function getProductTaxPercentage($type,$productid,$default='')
 function addInventoryHistory($module, $id, $relatedname, $total, $history_fldval)
 {
 	global $log, $adb;
-	$log->debug("Entering into function addInventoryHistory($module, $id, $relatedname, $total, $history_fieldvalue)");
+	$log->debug("Entering into function addInventoryHistory($module, $id, $relatedname, $total, $history_fldval)");
 
 	$history_table_array = Array(
 					"PurchaseOrder"=>"vtiger_postatushistory",
@@ -243,6 +257,7 @@ function addInventoryHistory($module, $id, $relatedname, $total, $history_fldval
  *      @param string $mode - edit or empty, if mode is edit, then it will return taxes including desabled.
  *      @param string $id - crmid or empty, getting crmid to get tax values..
  *	return array $taxtypes - return all the tax types as a array
+ *	@return array<int, array<string, string|null>>
  */
 function getAllTaxes($available='all', $sh='',$mode='',$id='')
 {
@@ -343,9 +358,9 @@ function getAllTaxes($available='all', $sh='',$mode='',$id='')
 
 
 /**	Function used to get all the tax details which are associated to the given product
- *	@param int $productid - product id to which we want to get all the associated taxes
+ *	@param int|string $productid - product id to which we want to get all the associated taxes
  *	@param string $available - available or empty or available_associated where as default is all, if available then the taxes which are available now will be returned, if all then all taxes will be returned otherwise if the value is available_associated then all the associated taxes even they are not available and all the available taxes will be retruned
- *	@return array $tax_details - tax details as a array with productid, taxid, taxname, percentage and deleted
+ *	@return array<int, array{productid: string|null, taxid: string|null, taxname: string|null, taxlabel: string|null, percentage: string|null, deleted: string|null, method: string|null, type: string|null, regions: mixed, compoundon: mixed, productregions: mixed}> $tax_details - tax details as a array with productid, taxid, taxname, percentage and deleted
  */
 function getTaxDetailsForProduct($productid, $available='all')
 {
@@ -400,10 +415,8 @@ function getTaxDetailsForProduct($productid, $available='all')
 }
 
 /**	Function used to delete the Inventory product details for the passed entity
- *	@param int $objectid - entity id to which we want to delete the product details from REQUEST values where as the entity will be Purchase Order, Sales Order, Quotes or Invoice
- *	@param string $return_old_values - string which contains the string return_old_values or may be empty, if the string is return_old_values then before delete old values will be retrieved
- * @param object|CRMEntity $focus
- *	@return array $ext_prod_arr - if the second input parameter is 'return_old_values' then the array which contains the productid and quantity which will be retrieved before delete the product details will be returned otherwise return empty
+ * @param CRMEntity $focus - entity whose product details are deleted (Purchase Order, Sales Order, Quotes or Invoice)
+ *	@return void
  */
 function deleteInventoryProductDetails($focus)
 {
@@ -439,6 +452,7 @@ function deleteInventoryProductDetails($focus)
 }
 
 /**
+ * @param VTEntityData $entity
  * @return void
  */
 function updateInventoryProductRel($entity) {
@@ -612,9 +626,10 @@ function updateInventoryProductRel($entity) {
 }
 
 /**	Function used to save the Inventory product details for the passed entity
- *	@param object $focus reference $focus - object reference to which we want to save the product details from REQUEST values where as the entity will be Purchase Order, Sales Order, Quotes or Invoice
+ *	@param CRMEntity $focus reference $focus - object reference to which we want to save the product details from REQUEST values where as the entity will be Purchase Order, Sales Order, Quotes or Invoice
  *	@param string $module - module name
- *	@param $update_prod_stock - true or false (default), if true we have to update the stock for PO only
+ *	@param string $update_prod_stock - true or false (default), if true we have to update the stock for PO only
+ *	@param string $updateDemand
  *	@return void
  */
 function saveInventoryProductDetails(&$focus, $module, $update_prod_stock='false', $updateDemand='')
@@ -916,7 +931,7 @@ function getInventoryTaxType($module, $id)
 /**	function used to get the price type for the entity (PO, SO, Quotes or Invoice)
  *	@param string $module - module name
  *	@param int $id - id of the PO or SO or Quotes or Invoice
- *	@return string $pricetype - pricetype for the given entity which will be unitprice or secondprice
+ *	@return array<string, string|null> currency info of the given entity
  */
 function getInventoryCurrencyInfo($module, $id)
 {
@@ -945,10 +960,11 @@ function getInventoryCurrencyInfo($module, $id)
 }
 
 /**	function used to get the taxvalue which is associated with a product for PO/SO/Quotes or Invoice
- *	@param int $id - id of PO/SO/Quotes or Invoice
- *	@param int $productid - product id
- *	@param string $taxname - taxname to which we want the value
- *	@return float $taxvalue - tax value
+ *	@param int|string $id - id of PO/SO/Quotes or Invoice
+ *	@param int|string $productId - product id
+ *	@param string $taxName - taxname to which we want the value
+ *	@param int|string $lineItemId
+ *	@return string|int $taxvalue - tax value
  */
 function getInventoryProductTaxValue($id, $productId, $taxName, $lineItemId = 0)
 {
@@ -1000,6 +1016,7 @@ function getInventorySHTaxPercent($id, $taxname)
 /**	Function used to get the list of all Currencies as a array
  *  @param string $available available - if 'all' returns all the currencies, default value 'available' returns only the currencies which are available for use.
  *	return array $currency_details - return details of all the currencies as a array
+ *	@return array<int, array<string, string|null>>
  */
 function getAllCurrencies($available='available') {
 	global $adb, $log;
@@ -1012,6 +1029,7 @@ function getAllCurrencies($available='available') {
 	$res=$adb->pquery($sql, array());
 	$noofrows = $adb->num_rows($res);
 
+	$currency_details = array();
 	for($i=0;$i<$noofrows;$i++)
 	{
 		$currency_details[$i]['currencylabel'] = $adb->query_result($res,$i,'currency_name');
@@ -1030,15 +1048,17 @@ function getAllCurrencies($available='available') {
 }
 
 /**	Function used to get all the price details for different currencies which are associated to the given product
- *	@param int $productid - product id to which we want to get all the associated prices
- *  @param $unit_price decimal - Unit price of the product
+ *	@param int|string $productid - product id to which we want to get all the associated prices
+ *  @param float|string|null $unit_price decimal - Unit price of the product
  *  @param string $available - available or available_associated where as default is available, if available then the prices in the currencies which are available now will be returned, otherwise if the value is available_associated then prices of all the associated currencies will be retruned
- *	@return array $price_details - price details as a array with productid, curid, curname
+ *  @param string $itemtype
+ *	@return array<int, array<string, mixed>> $price_details - price details as a array with productid, curid, curname
  */
 function getPriceDetailsForProduct($productid, $unit_price, $available='available', $itemtype='Products')
 {
 	global $log, $adb;
 	$log->debug("Entering into function getPriceDetailsForProduct($productid)");
+	$price_details = array();
 	if($productid != '')
 	{
 		$product_currency_id = getProductBaseCurrency($productid, $itemtype);
@@ -1149,7 +1169,7 @@ function getPriceDetailsForProduct($productid, $unit_price, $available='availabl
 }
 
 /**	Function used to get the base currency used for the given Product
- *	@param int $productid - product id for which we want to get the id of the base currency
+ *	@param int|string $productid - product id for which we want to get the id of the base currency
  * @param string $module
  *  @return int $currencyid - id of the base currency for the given product
  */
@@ -1167,7 +1187,7 @@ function getProductBaseCurrency($productid,$module='Products') {
 }
 
 /**	Function used to get the conversion rate for the product base currency with respect to the CRM base currency
- *	@param int $productid - product id for which we want to get the conversion rate of the base currency
+ *	@param int|string $productid - product id for which we want to get the conversion rate of the base currency
  *  @param string $mode - Mode in which the function is called
  * @param string $module
  *  @return int|float $conversion_rate - conversion rate of the base currency for the given product based on the CRM base currency
@@ -1196,10 +1216,11 @@ function getBaseConversionRateForProduct($productid, $mode='edit', $module='Prod
 }
 
 /**	Function used to get the prices for the given list of products based in the specified currency
- *	@param int $currencyid - currency id based on which the prices have to be provided
- *	@param array $product_ids - List of product id's for which we want to get the price based on given currency
+ *	@param int|string $currencyid - currency id based on which the prices have to be provided
+ *	@param array<int|string> $product_ids - List of product id's for which we want to get the price based on given currency
  * @param string $module
- *  @return array $prices_list - List of prices for the given list of products based on the given currency in the form of 'product id' mapped to 'price value'
+ * @param bool $skipActualPrice
+ *  @return array<int|string, float|string> $prices_list - List of prices for the given list of products based on the given currency in the form of 'product id' mapped to 'price value'
  */
 function getPricesForProducts($currencyid, $product_ids, $module='Products', $skipActualPrice = false) {
 	global $adb,$log,$current_user;
@@ -1330,6 +1351,7 @@ function getImportBatchLimit() {
 }
 
 /**
+ * @param Import_Data_Action $obj
  * @return bool|null
  */
 function createRecords($obj) {
@@ -1358,7 +1380,7 @@ function createRecords($obj) {
 	$numberOfRecords = $adb->num_rows($result);
 
 	if ($numberOfRecords <= 0) {
-		return;
+		return null;
 	}
 		
 	// 関連項目のキャッシュを作成
@@ -1452,6 +1474,10 @@ function createRecords($obj) {
 	return true;
 }
 /**
+ * @param array<string, mixed> $fieldData
+ * @param EntityMeta $moduleMeta
+ * @param Users $user
+ * @param array<string, mixed> $cache
  * @return bool
  */
 function isRecordExistInDB($fieldData, $moduleMeta, $user, $cache) {
@@ -1489,6 +1515,13 @@ function isRecordExistInDB($fieldData, $moduleMeta, $user, $cache) {
 	return $isRecordExist;
 }
 
+/**
+ * @param Import_Data_Action $obj
+ * @param array<string, mixed> $inventoryFieldData
+ * @param list<array<string, mixed>> $lineItemDetails
+ * @param array<string, mixed> $cache
+ * @return array<string, mixed>|null
+ */
 function importRecord($obj, $inventoryFieldData, $lineItemDetails, $cache) {
 	global $adb, $log;
 	$moduleName = $obj->module;
@@ -1548,6 +1581,10 @@ function importRecord($obj, $inventoryFieldData, $lineItemDetails, $cache) {
 	return $entityInfo;
 }
 
+/**
+ * @param Import_Data_Action $obj
+ * @return array<string, int>
+ */
 function getImportStatusCount($obj) {
 	global $adb;
 	$tableName = Import_Utils_Helper::getDbTableName($obj->user);
@@ -1586,6 +1623,8 @@ function getImportStatusCount($obj) {
 }
 
 /**
+ * @param Vtiger_Request $obj
+ * @param Users $user
  * @return void
  */
 function undoLastImport($obj, $user) {
@@ -1603,7 +1642,7 @@ function undoLastImport($obj, $user) {
 		$viewer->view('OperationNotPermitted.tpl', 'Vtiger');
 		exit;
 	}
-	$result = $adb->pquery("SELECT recordid FROM $dbTableName WHERE status = ? AND recordid IS NOT NULL GROUP BY subject", array(Import_Data_Controller::$IMPORT_RECORD_CREATED));
+	$result = $adb->pquery("SELECT recordid FROM $dbTableName WHERE status = ? AND recordid IS NOT NULL GROUP BY subject", array(Import_Data_Action::$IMPORT_RECORD_CREATED));
 	$noOfRecords = $adb->num_rows($result);
 	$noOfRecordsDeleted = 0;
 	for($i=0; $i<$noOfRecords; ++$i) {
@@ -1637,6 +1676,10 @@ function getInventoryFieldsForExport($tableName) {
 	return $sql;
 }
 
+/**
+ * @param string $fieldValue
+ * @return int|string
+ */
 function getCurrencyId($fieldValue) {
 	global $adb;
 
@@ -1651,8 +1694,7 @@ function getCurrencyId($fieldValue) {
 
 /**
  * Function used to get the lineitems fields
- * @global type $adb
- * @return mixed <array> - list of lineitem fields
+ * @return list<string> list of lineitem fields
  */
 function getLineItemFields(){
 	global $adb;
@@ -1672,6 +1714,7 @@ function getLineItemFields(){
  * By default some fields like Quantity, List Price is not mandaroty for Invertory modules but
  * import fails if those fields are not mapped during import.
  * @param string $module
+ * @return array<string, string>
  */
 function getInventoryImportableMandatoryFeilds($module) {
 	$moduleModel = Vtiger_Module_Model::getInstance($module);
@@ -1698,7 +1741,7 @@ function getInventoryImportableMandatoryFeilds($module) {
 
 /**
  * Function to get all charges
- * @return array
+ * @return array<int|string, array<string, mixed>>
  */
 function getAllCharges() {
 	$db = PearDatabase::getInstance();
@@ -1725,7 +1768,7 @@ function getAllCharges() {
 
 /**
  * Function to get all regions
- * @return array
+ * @return array<int|string, array{id: mixed, name: mixed}>
  */
 function getAllRegions() {
 	$db = PearDatabase::getInstance();
@@ -1740,9 +1783,9 @@ function getAllRegions() {
 
 /**
  * Function to get existing compound taxes for an inventory record
- * @param int|float $recordId
+ * @param int|string|null $recordId
  * @param string $moduleName
- * @return array
+ * @return array<int|string, mixed>
  */
 function getCompoundTaxesInfoForInventoryRecord($recordId, $moduleName) {
 	$compoundTaxesInfo = array();

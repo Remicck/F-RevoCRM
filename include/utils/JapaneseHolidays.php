@@ -22,6 +22,7 @@ class FR_JapaneseHolidays {
     /**
      * 特例で移動・追加された祝日
      * 年 => array(月日 => 名称)。ここに定義した年は該当祝日を上書きする。
+     * @var array<int, array<string, string>>
      */
     private static $exceptions = array(
         // 東京オリンピック・パラリンピックに伴う移動
@@ -37,7 +38,10 @@ class FR_JapaneseHolidays {
         ),
     );
 
-    /** 特例年に通常日付を無効化する祝日 */
+    /**
+     * 特例年に通常日付を無効化する祝日
+     * @var array<int, list<string>>
+     */
     private static $exceptionRemovals = array(
         2020 => array('海の日', 'スポーツの日', '山の日'),
         2021 => array('海の日', 'スポーツの日', '山の日'),
@@ -57,7 +61,7 @@ class FR_JapaneseHolidays {
      * 前後の祝日から振替休日／国民の休日を判別して名称を補う。
      *
      * @param string $content CSVの内容
-     * @return array 'Y-m-d' => 名称（日付の昇順）
+     * @return array<string, string> 'Y-m-d' => 名称（日付の昇順）
      * @throws Exception 解析できない場合
      */
     public static function parseOfficialCsv($content) {
@@ -67,12 +71,12 @@ class FR_JapaneseHolidays {
         // Shift_JIS で公開されているため UTF-8 に変換する（既に UTF-8 の場合はそのまま）
         $encoding = mb_detect_encoding($content, array('UTF-8', 'SJIS-win', 'CP932', 'EUC-JP'), true);
         if ($encoding !== false && $encoding !== 'UTF-8') {
-            $content = mb_convert_encoding($content, 'UTF-8', $encoding);
+            $content = (string) mb_convert_encoding($content, 'UTF-8', $encoding);
         }
-        $content = preg_replace('/^\xEF\xBB\xBF/', '', $content);
+        $content = (string) preg_replace('/^\xEF\xBB\xBF/', '', $content);
 
         $holidays = array();
-        foreach (preg_split('/\r\n|\r|\n/', $content) as $line) {
+        foreach (preg_split('/\r\n|\r|\n/', $content) ?: array() as $line) {
             $line = trim($line);
             if ($line === '') {
                 continue;
@@ -81,8 +85,8 @@ class FR_JapaneseHolidays {
             if (count($columns) < 2) {
                 continue;
             }
-            $rawDate = trim($columns[0]);
-            $name = trim($columns[1]);
+            $rawDate = trim((string) $columns[0]);
+            $name = trim((string) $columns[1]);
             if ($name === '' || !preg_match('#^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$#', $rawDate, $m)) {
                 // ヘッダー行や空行
                 continue;
@@ -104,8 +108,8 @@ class FR_JapaneseHolidays {
      * 前日が祝日なら振替休日、前後が祝日なら国民の休日として扱う。
      * 判別できない場合は公表データの名称のままにする。
      *
-     * @param array $holidays 'Y-m-d' => 名称
-     * @return array
+     * @param array<string, string> $holidays 'Y-m-d' => 名称
+     * @return array<string, string>
      */
     private static function resolveSubstituteNames($holidays) {
         $resolved = array();
@@ -133,7 +137,7 @@ class FR_JapaneseHolidays {
      * 指定年の祝日を返す
      *
      * @param int $year 西暦
-     * @return array 'Y-m-d' => 名称（日付の昇順）
+     * @return array<string, string> 'Y-m-d' => 名称（日付の昇順）
      */
     public static function forYear($year) {
         $year = (int) $year;
@@ -166,7 +170,7 @@ class FR_JapaneseHolidays {
      * 固定日の祝日とハッピーマンデー、春分・秋分を返す
      *
      * @param int $year
-     * @return array
+     * @return array<string, string>
      */
     private static function getFixedAndHappyMondayHolidays($year) {
         $holidays = array();
@@ -207,8 +211,8 @@ class FR_JapaneseHolidays {
     /**
      * 振替休日（祝日が日曜と重なった場合の直後の平日）
      *
-     * @param array $holidays 'Y-m-d' => 名称
-     * @return array
+     * @param array<string, string> $holidays 'Y-m-d' => 名称
+     * @return array<string, string>
      */
     private static function getSubstituteHolidays($holidays) {
         $substitutes = array();
@@ -229,9 +233,9 @@ class FR_JapaneseHolidays {
     /**
      * 国民の休日（前日と翌日が祝日である平日）
      *
-     * @param array $holidays
+     * @param array<string, string> $holidays
      * @param int $year
-     * @return array
+     * @return array<string, string>
      */
     private static function getNationalHolidays($holidays, $year) {
         $result = array();

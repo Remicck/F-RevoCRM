@@ -14,6 +14,7 @@
  */
 class GetParentGroups { 
 
+	/** @var list<string|null> */
 	var $parent_groups=Array();
 
 	/** to get all the parent vtiger_groups of the specified group

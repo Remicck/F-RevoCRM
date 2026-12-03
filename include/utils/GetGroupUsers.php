@@ -18,8 +18,11 @@ require_once('include/utils/GetParentGroups.php');
 
 class GetGroupUsers {
 
+	/** @var list<int|string|null> */
 	var $group_users = array();
+	/** @var array<int|string, list<int|string|null>> */
 	var $group_subgroups = array();
+	/** @var array<int|string, int|string> */
 	static $groupIdsList = array();
 
 	/** to get all the vtiger_users and vtiger_groups of the specified group

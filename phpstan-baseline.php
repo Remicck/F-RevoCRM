@@ -86,9 +86,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type array\\<mixed\\>\\|false supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
-	'count' => 2,
+	'count' => 3,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -104,6 +110,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \'\\.\' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between mixed and \'_hidden\' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
@@ -111,6 +123,24 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between mixed and \'_share_read…\' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \'tmp\' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and non\\-falsy\\-string results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -177,6 +207,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset 0 on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset 1 on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -608,15 +644,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$file_details of function validateImageFile expects string, array given\\.$#',
+	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 5,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$haystack of function strripos expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 3,
+	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -644,9 +680,39 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function getEntityField expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 7,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 7,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -656,9 +722,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module_name of method CRMEntity\\:\\:save\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 6,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -686,9 +764,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strtoupper expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$tableName of static method Vtiger_Functions\\:\\:isUserSpecificFieldTable\\(\\) expects type, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -698,9 +794,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function getValidDBInsertDateTimeValue expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of static method CurrencyField\\:\\:convertToDBFormat\\(\\) expects float\\|int, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, int\\|string\\>\\>\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 6,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -722,9 +836,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$arrays of function array_diff_assoc expects an array of values castable to string, array\\<array\\<string, mixed\\>\\> given\\.$#',
+	'message' => '#^Parameter \\#2 \\$arrays of function array_diff_assoc expects an array of values castable to string, array\\<string, array\\<string, string\\>\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$keyColumns of method ReportRunQueryPlanner\\:\\:registerTempTable\\(\\) expects list\\<string\\>\\|string, array\\{string, mixed, mixed\\} given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -734,9 +854,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$moduleName of static method Vtiger_Functions\\:\\:isUserSpecificFieldTable\\(\\) expects type, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 5,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$needle of function strpos expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$sourceModule of function relateEntities expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -749,6 +887,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, int\\|string\\>\\>\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -770,6 +914,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$sourceRecordId of function relateEntities expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function str_ireplace expects array\\<string\\>\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -778,7 +928,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 3,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -812,8 +962,50 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Part \\$prifieldname \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 9,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Part \\$pritablename \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 7,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Part \\$rel_tab_index \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Part \\$rel_tab_name \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Part \\$secfieldname \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 5,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Part \\$sectablename \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 6,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Part \\$transferEntityIds \\(array\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
@@ -1520,6 +1712,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ChartUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot use array destructuring on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonArray',
+	'count' => 1,
+	'path' => __DIR__ . '/include/ChartUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Constant IMAGE_GRAPH_AXIS_X not found\\.$#',
 	'identifier' => 'constant.notFound',
 	'count' => 1,
@@ -1797,30 +1995,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\-" between non\\-falsy\\-string and int results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \' AND \' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 3,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \' AND \\(\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 3,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \' OR \' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 3,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \' ORDER BY \' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -2276,7 +2450,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function getEntityName expects string, string\\|true\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -2332,7 +2518,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
@@ -2486,12 +2672,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'currency_symbol\' does not exist on string\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset 0 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 3,
@@ -2609,12 +2789,6 @@ $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 3,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \'\\.\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
 ];
 $ignoreErrors[] = [
@@ -3104,6 +3278,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$moduleName of static method Vtiger_Functions\\:\\:isUserSpecificFieldTable\\(\\) expects type, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property EnhancedQueryGenerator\\:\\:\\$moduleFields has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -3132,6 +3312,12 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<string\\>\\|null supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
@@ -3286,6 +3472,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method QueryGenerator\\:\\:getCustomViewQueryById\\(\\) has parameter \\$viewId with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method QueryGenerator\\:\\:getDashBoardConditionList\\(\\) should return array\\<string, list\\<array\\<string, string\\>\\>\\> but returns array\\{conditions\\: array\\{\\}\\|array\\{array\\{fieldname\\: \'assigned_user_id\', value\\: mixed, operator\\: \'e\'\\}\\}\\|list\\{0\\: array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'h\'\\}, 1\\: array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'m\'\\}, 2\\: array\\{fieldname\\: \'sales_stage\', value\\: \'Closed Won\', operator\\: \'n\'\\}, 3\\: array\\{fieldname\\: \'sales_stage\', value\\: \'Closed Lost\', operator\\: \'n\'\\}, 4\\?\\: array\\{fieldname\\: \'assigned_user_id\'\\|\'leadsource\', value\\: mixed, operator\\: \'e\'\\}\\|array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'h\'\\}, 5\\?\\: array\\{fieldname\\: \'assigned_user_id\', value\\: mixed, operator\\: \'e\'\\}\\|array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'h\'\\}, 6\\?\\: array\\{fieldname\\: \'assigned_user_id\', value\\: mixed, operator\\: \'e\'\\}\\}\\|list\\{0\\: array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'h\'\\}, 1\\?\\: array\\{fieldname\\: \'assigned_user_id\', value\\: mixed, operator\\: \'e\'\\}\\|array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'m\'\\}, 2\\?\\: array\\{fieldname\\: \'assigned_user_id\'\\|\'leadsource\'\\|\'sales_stage\', value\\: mixed, operator\\: \'e\'\\}\\|array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'h\'\\}, 3\\?\\: array\\{fieldname\\: \'assigned_user_id\'\\|\'leadsource\', value\\: mixed, operator\\: \'e\'\\}\\|array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'h\'\\}, 4\\?\\: array\\{fieldname\\: \'assigned_user_id\', value\\: mixed, operator\\: \'e\'\\}\\|array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'h\'\\}, 5\\?\\: array\\{fieldname\\: \'assigned_user_id\', value\\: mixed, operator\\: \'e\'\\}\\}\\|list\\{0\\: array\\{fieldname\\: \'leadsource\', value\\: mixed, operator\\: \'e\'\\}, 1\\?\\: array\\{fieldname\\: \'assigned_user_id\', value\\: mixed, operator\\: \'e\'\\}\\|array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'h\'\\}, 2\\?\\: array\\{fieldname\\: \'assigned_user_id\', value\\: mixed, operator\\: \'e\'\\}\\}\\|list\\{0\\: array\\{fieldname\\: \'sales_stage\', value\\: \'Closed Won\', operator\\: \'n\'\\}, 1\\: array\\{fieldname\\: \'sales_stage\', value\\: \'Closed Lost\', operator\\: \'n\'\\}, 2\\?\\: array\\{fieldname\\: \'assigned_user_id\'\\|\'leadsource\', value\\: mixed, operator\\: \'e\'\\}\\|array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'h\'\\}, 3\\?\\: array\\{fieldname\\: \'assigned_user_id\', value\\: mixed, operator\\: \'e\'\\}\\|array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'h\'\\}, 4\\?\\: array\\{fieldname\\: \'assigned_user_id\', value\\: mixed, operator\\: \'e\'\\}\\}\\|list\\{0\\: array\\{fieldname\\: \'sales_stage\', value\\: mixed, operator\\: \'e\'\\}, 1\\?\\: array\\{fieldname\\: \'assigned_user_id\'\\|\'leadsource\', value\\: mixed, operator\\: \'e\'\\}\\|array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'h\'\\}, 2\\?\\: array\\{fieldname\\: \'assigned_user_id\', value\\: mixed, operator\\: \'e\'\\}\\|array\\{fieldname\\: \'closingdate\', value\\: mixed, operator\\: \'h\'\\}, 3\\?\\: array\\{fieldname\\: \'assigned_user_id\', value\\: mixed, operator\\: \'e\'\\}\\}, relatedConditions\\: array\\{\\}\\|array\\{0\\: array\\{relatedModule\\: \'Invoice\', conditionModule\\: \'Invoice\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}, 1\\?\\: array\\{relatedModule\\: \'PurchaseOrder\', conditionModule\\: \'PurchaseOrder\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}\\}\\|array\\{array\\{relatedModule\\: \'PurchaseOrder\', conditionModule\\: \'PurchaseOrder\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}\\}\\|list\\{0\\: array\\{relatedModule\\: \'Campaigns\', conditionModule\\: \'Campaigns\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}, 1\\?\\: array\\{relatedModule\\: \'Invoice\', conditionModule\\: \'Invoice\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}\\|array\\{relatedModule\\: \'PurchaseOrder\', conditionModule\\: \'PurchaseOrder\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}\\|array\\{relatedModule\\: \'Quotes\', conditionModule\\: \'Quotes\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}, 2\\?\\: array\\{relatedModule\\: \'Invoice\', conditionModule\\: \'Invoice\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}\\|array\\{relatedModule\\: \'PurchaseOrder\', conditionModule\\: \'PurchaseOrder\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}, 3\\?\\: array\\{relatedModule\\: \'PurchaseOrder\', conditionModule\\: \'PurchaseOrder\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}\\}\\|list\\{0\\: array\\{relatedModule\\: \'Quotes\', conditionModule\\: \'Quotes\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}, 1\\?\\: array\\{relatedModule\\: \'Invoice\', conditionModule\\: \'Invoice\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}\\|array\\{relatedModule\\: \'PurchaseOrder\', conditionModule\\: \'PurchaseOrder\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}, 2\\?\\: array\\{relatedModule\\: \'PurchaseOrder\', conditionModule\\: \'PurchaseOrder\', finalValue\\: mixed, SQLOperator\\: \'\\=\'\\}\\}\\}\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
@@ -3506,6 +3698,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$fieldname of method QueryGenerator\\:\\:addCondition\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -3524,6 +3722,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function getValidDBInsertDateTimeValue expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of static method CurrencyField\\:\\:convertToDBFormat\\(\\) expects float\\|int, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -3533,6 +3737,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of static method CurrencyField\\:\\:convertToDBFormat\\(\\) expects float\\|int, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$moduleName of static method Vtiger_Functions\\:\\:isUserSpecificFieldTable\\(\\) expects type, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -3764,6 +3974,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/RelatedListView.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/include/RelatedListView.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'PriceBooks\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 4,
@@ -3776,7 +3992,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/RelatedListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset string on mixed\\.$#',
+	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/include/RelatedListView.php',
@@ -3881,6 +4097,18 @@ $ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\!\\= between non\\-falsy\\-string and \'\' will always evaluate to true\\.$#',
 	'identifier' => 'notEqual.alwaysTrue',
 	'count' => 2,
+	'path' => __DIR__ . '/include/RelatedListView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$lv_array of function setSessionVar expects array\\<string, mixed\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/RelatedListView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#5 \\$related of function setSessionVar expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/include/RelatedListView.php',
 ];
 $ignoreErrors[] = [
@@ -4238,6 +4466,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/History.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/History.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -4252,11 +4486,23 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
-	'count' => 2,
+	'count' => 4,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\-" between float and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \'%%\' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
@@ -4268,7 +4514,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array will always evaluate to true\\.$#',
+	'message' => '#^Call to function is_array\\(\\) with array\\<int\\|string, mixed\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
@@ -4304,21 +4550,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \\(int\\|string\\) on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 7,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset 1 on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 4,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot access offset int\\|string on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 3,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset string on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 4,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
@@ -4352,12 +4604,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of function getCompoundTaxesInfoForInventoryRecord expects float\\|int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -4370,9 +4616,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$moduleName of function getCompoundTaxesInfoForInventoryRecord expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
@@ -4382,9 +4634,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Part \\$taxId \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
+	'count' => 5,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
@@ -4414,7 +4672,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
-	'count' => 4,
+	'count' => 5,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
@@ -4532,6 +4790,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$parentId of method VtigerLineItemOperation\\:\\:cleanLineItemList\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -4562,9 +4826,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$qty of function updateStk expects float\\|int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 4,
+	'count' => 5,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
@@ -4634,6 +4904,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset int\\|string might not exist on array\\<string, array\\<string, string\\|null\\>\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -4655,6 +4931,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
 ];
 $ignoreErrors[] = [
@@ -4892,6 +5174,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_object\\(\\) with ADORecordSet will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
@@ -4916,7 +5204,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$groupid of method GetGroupUsers\\:\\:getAllUsersInGroup\\(\\) expects int\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function get_current_user_access_groups expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function addslashes expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of function getUserFullName expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
@@ -5294,7 +5600,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getNameFields\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$id of function vtws_getUsersInTheSameGroup expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function getEntityFieldNames expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
@@ -5313,6 +5631,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$assigned_user of function get_user_array expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
@@ -5354,19 +5678,37 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$productid of function getPriceDetailsForProduct expects int, string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$productid of function getTaxDetailsForProduct expects int, string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$value of static method CurrencyField\\:\\:convertToDBFormat\\(\\) expects float\\|int, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$elemId of function vtws_getId expects int\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
@@ -5375,6 +5717,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$entityName of method VtigerProductOperation\\:\\:retrieveTaxesAndCurrency\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
+	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Part \\$currencyId \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
 ];
 $ignoreErrors[] = [
@@ -5429,6 +5777,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
@@ -7892,6 +8246,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/fields/CurrencyField.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$separator of function explode expects non\\-empty\\-string, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/fields/CurrencyField.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$separator of function implode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
@@ -7936,6 +8296,18 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property CurrencyField\\:\\:\\$CURRENCY_PATTERN_THOUSAND_GROUPING has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/include/fields/CurrencyField.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CurrencyField\\:\\:\\$conversionRate \\(float\\|int\\) does not accept mixed\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/fields/CurrencyField.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CurrencyField\\:\\:\\$currencySymbol \\(string\\) does not accept mixed\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/include/fields/CurrencyField.php',
 ];
@@ -8098,846 +8470,36 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot cast mixed to string\\.$#',
 	'identifier' => 'cast.string',
+	'count' => 3,
+	'path' => __DIR__ . '/include/utils/BusinessDay.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method FR_BusinessDay\\:\\:getRegisteredType\\(\\) should return string\\|null but returns mixed\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/BusinessDay.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method FR_BusinessDay\\:\\:getRegisteredDays\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/BusinessDay.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_BusinessDay\\:\\:getWeeklyHolidays\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/BusinessDay.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_BusinessDay\\:\\:normalizeWeekdays\\(\\) has parameter \\$weekdays with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/BusinessDay.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_BusinessDay\\:\\:normalizeWeekdays\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/BusinessDay.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_BusinessDay\\:\\:setWeeklyHolidays\\(\\) has parameter \\$weekdays with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/BusinessDay.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_BusinessDay\\:\\:setWeeklyHolidays\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/BusinessDay.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$date of static method FR_BusinessDay\\:\\:isWeeklyHoliday\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/BusinessDay.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property FR_BusinessDay\\:\\:\\$cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Function getValidDisplayDate\\(\\) should return string but returns Date\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/utils/BusinessDay.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property FR_BusinessDay\\:\\:\\$loadedYears has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/BusinessDay.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property FR_BusinessDay\\:\\:\\$weeklyHolidays has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/BusinessDay.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between non\\-empty\\-string and null will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/BusinessDay.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function ChangeTypeOfData_Filter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function ChangeTypeOfData_Filter\\(\\) has parameter \\$table_name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function ChangeTypeOfData_Filter\\(\\) has parameter \\$type_of_data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function SaveTagCloudView\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function SaveTagCloudView\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function br2nl\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function checkFileAccessForInclusion\\(\\) has parameter \\$filepath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function clear_smarty_cache\\(\\) has parameter \\$path with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function create_parenttab_data_file\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function create_tab_data_file\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function decideFilePath\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function decimalFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function decimalFormat\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function fck_from_html\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function fck_from_html\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function fetchCurrency\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function from_html\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function from_html\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAccountName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAccountName\\(\\) has parameter \\$account_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getActivityType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getBlockId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCampaignName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCampaignName\\(\\) has parameter \\$campaign_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getContactName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getContactName\\(\\) has parameter \\$contact_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCurrencyName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCurrencyName\\(\\) has parameter \\$currencyid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCurrencyName\\(\\) has parameter \\$show_symbol with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCurrencySymbolandCRate\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCvIdOfAll\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEntityFieldNameDisplay\\(\\) has parameter \\$fieldValues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEntityFieldNameDisplay\\(\\) has parameter \\$fieldsName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEntityFieldNames\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEntityName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEntityName\\(\\) has parameter \\$ids_list with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getFieldid\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getFullNameFromArray\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getFullNameFromArray\\(\\) has parameter \\$fieldValues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getFullNameFromQResult\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getFullNameFromQResult\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getGroupName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getInvoiceStatus\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getInvoiceStatus\\(\\) has parameter \\$invoiceId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getMergedDescription\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getModuleSequenceNumber\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getNewDisplayDate\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getOwnerName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getOwnerNameList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getOwnerNameList\\(\\) has parameter \\$idList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getParentName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getParentTab\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getParentTabFromModule\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPickListValues\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPotentialName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPotentialName\\(\\) has parameter \\$potential_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPriceBookName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPriceBookName\\(\\) has parameter \\$pricebookid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getProductName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getProductName\\(\\) has parameter \\$product_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getQuoteName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getQuoteName\\(\\) has parameter \\$quote_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSalesEntityType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSingleFieldValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSoName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSoName\\(\\) has parameter \\$so_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSqlForNameInDisplayFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSqlForNameInDisplayFormat\\(\\) has parameter \\$glue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTabOwnedBy\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTabid\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTagCloudView\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTagCloudView\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTemplateDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTermsAndConditions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTicketComments\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTicketComments\\(\\) has parameter \\$ticketid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTranslatedString\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getUserFullName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getUserName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getValidDisplayDate\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getValidDisplayDate\\(\\) has parameter \\$cur_date_val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getVendorName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getVendorName\\(\\) has parameter \\$vendor_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_announcements\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_group_options\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_smarty_compiled_file\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_smarty_compiled_file\\(\\) has parameter \\$path with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_smarty_compiled_file\\(\\) has parameter \\$template_file with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getrecurringObjValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function is_admin\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function is_admin\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function makeRandomPassword\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function parse_calendardate\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function popup_from_html\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function setObjectValuesFromRequest\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateRecordLabel\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function validateImageFile\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vt_suppressHTMLTags\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
 	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$tid$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CommonUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ConfigReader\\:\\:__construct\\(\\) has parameter \\$force with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ConfigReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ConfigReader\\:\\:getConfig\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ConfigReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ConfigReader\\:\\:getConfig\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ConfigReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ConfigReader\\:\\:load\\(\\) has parameter \\$force with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ConfigReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ConfigReader\\:\\:setConfig\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ConfigReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ConfigReader\\:\\:setConfig\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ConfigReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ConfigReader\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ConfigReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ConfigReader\\:\\:\\$properties has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ConfigReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ConfigReader\\:\\:\\$propertiesCache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ConfigReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:countRunning\\(\\) has parameter \\$names with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:describe\\(\\) has parameter \\$cronTasks with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:describe\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:dispatch\\(\\) has parameter \\$cronTasks with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:dispatch\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:findLogFiles\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:getSerialTaskNames\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:pruneLogFiles\\(\\) has parameter \\$cronTasks with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:pruneLogFiles\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:pruneLogFilesOncePerDay\\(\\) has parameter \\$cronTasks with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:pruneLogFilesOncePerDay\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:reap\\(\\) has parameter \\$cronTasks with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:reap\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:sortByUrgency\\(\\) has parameter \\$cronTasks with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:sortByUrgency\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_CronDispatcher\\:\\:tailLogFile\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_slice expects array, list\\<string\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function rtrim expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<string\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Strict comparison using \\!\\=\\= between non\\-falsy\\-string and \'\' will always evaluate to true\\.$#',
 	'identifier' => 'notIdentical.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between int and false will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
 ];
@@ -8966,38 +8528,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getAssociatedProducts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getAssociatedProducts\\(\\) has parameter \\$refModuleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Binary operation "\\*" between \\(float\\|int\\) and non\\-falsy\\-string results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getAssociatedProducts\\(\\) has parameter \\$seid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Binary operation "\\-" between \\(float\\|int\\) and float\\|int\\|non\\-falsy\\-string results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getConvertSoToInvoice\\(\\) has parameter \\$so_focus with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot access offset \'list\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getConvertSoToInvoice\\(\\) has parameter \\$soid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function split_validationdataArray\\(\\) has parameter \\$validationData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot access offset \'value\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
 ];
@@ -9014,7 +8570,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$num of function number_format expects float, float\\|int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$taxname of function getInventorySHTaxPercent expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$taxName of function getInventoryProductTaxValue expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
@@ -9038,10 +8612,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$taxtype might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 5,
-	'path' => __DIR__ . '/include/utils/EditViewUtils.php',
+	'message' => '#^Access to an undefined property Users\\:\\:\\$currency_id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
@@ -9050,61 +8624,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method EmailTemplate\\:\\:__construct\\(\\) has parameter \\$description with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Offset string might not exist on array\\<string, string\\|null\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 4,
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method EmailTemplate\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EmailTemplate\\:\\:getProcessedDescription\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EmailTemplate\\:\\:getTemplateVariableListForModule\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EmailTemplate\\:\\:isActive\\(\\) has parameter \\$field with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EmailTemplate\\:\\:isActive\\(\\) has parameter \\$mod with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EmailTemplate\\:\\:isProcessingReferenceField\\(\\) has parameter \\$params with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EmailTemplate\\:\\:process\\(\\) has parameter \\$params with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EmailTemplate\\:\\:setDescription\\(\\) has parameter \\$description with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Offset string\\|false might not exist on array\\<string, string\\|null\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
@@ -9116,75 +8654,33 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property EmailTemplate\\:\\:\\$module has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, list\\<mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property EmailTemplate\\:\\:\\$multiRefIds has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$currencySymbol of static method CurrencyField\\:\\:appendCurrencySymbol\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property EmailTemplate\\:\\:\\$multiRefValues has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property EmailTemplate\\:\\:\\$processed has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$subject of function preg_match_all expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property EmailTemplate\\:\\:\\$processedDescription has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EmailTemplate\\:\\:\\$processedmodules has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EmailTemplate\\:\\:\\$rawDescription has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EmailTemplate\\:\\:\\$recordId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EmailTemplate\\:\\:\\$referencedFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EmailTemplate\\:\\:\\$removeTags has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EmailTemplate\\:\\:\\$templateFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EmailTemplate\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
 ];
 $ignoreErrors[] = [
@@ -9197,18 +8693,6 @@ $ignoreErrors[] = [
 	'message' => '#^Variable \\$currencyId might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$parentFieldColumnMapping might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$referenceColumn might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 5,
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
 ];
 $ignoreErrors[] = [
@@ -9236,465 +8720,51 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/ExportRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$fields might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 21,
-	'path' => __DIR__ . '/include/utils/ExportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ExportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/ExportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property GetGroupUsers\\:\\:\\$groupIdsList has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/GetGroupUsers.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property GetGroupUsers\\:\\:\\$group_subgroups has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/GetGroupUsers.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property GetGroupUsers\\:\\:\\$group_users has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/GetGroupUsers.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property GetParentGroups\\:\\:\\$parent_groups has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/GetParentGroups.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property GetUserGroups\\:\\:\\$user_groups has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$groupid of method GetParentGroups\\:\\:getAllParentGroups\\(\\) expects int\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/GetUserGroups.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function calculate_font_name\\(\\) has parameter \\$locale with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/GraphUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$num of function dechex expects int, float\\|int given\\.$#',
+	'message' => '#^Parameter \\#1 \\$roleId of function getParentRole expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/include/utils/GraphUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
 	'count' => 1,
-	'path' => __DIR__ . '/include/utils/GraphUtils.php',
+	'path' => __DIR__ . '/include/utils/GetUserGroups.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 17,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$mode\\.$#',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$update_product_array\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_index\\.$#',
-	'identifier' => 'property.notFound',
+	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$table_name\\.$#',
-	'identifier' => 'property.notFound',
+	'message' => '#^Binary operation "\\-" between numeric\\-string\\|null and float\\|int\\|string results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$update_product_array\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to static property \\$IMPORT_RECORD_CREATED on an unknown class Import_Data_Controller\\.$#',
-	'identifier' => 'class.notFound',
+	'message' => '#^Binary operation "\\." between mixed and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function createRecords\\(\\) has parameter \\$obj with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Binary operation "/" between 1 and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function createRecords\\(\\) never returns null so it can be removed from the return type\\.$#',
-	'identifier' => 'return.unusedType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function createRecords\\(\\) should return bool\\|null but empty return statement found\\.$#',
-	'identifier' => 'return.empty',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function deleteInventoryProductDetails\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function deleteInventoryProductDetails\\(\\) should return array but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAllCharges\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAllCurrencies\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAllRegions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAllTaxes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCompoundTaxesInfoForInventoryRecord\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCompoundTaxesInfoForInventoryRecord\\(\\) should return array but returns mixed\\.$#',
+	'message' => '#^Function getCompoundTaxesInfoForInventoryRecord\\(\\) should return array\\<int\\|string, mixed\\> but returns mixed\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCurrencyId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCurrencyId\\(\\) has parameter \\$fieldValue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getImportStatusCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getImportStatusCount\\(\\) has parameter \\$obj with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getInventoryCurrencyInfo\\(\\) should return string but returns array\\<string, mixed\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getInventoryImportableMandatoryFeilds\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getInventoryProductTaxValue\\(\\) has parameter \\$lineItemId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getInventoryProductTaxValue\\(\\) has parameter \\$productId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getInventoryProductTaxValue\\(\\) has parameter \\$taxName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getLineItemFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPrdReOrderLevel\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPrdReOrderLevel\\(\\) has parameter \\$product_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPriceDetailsForProduct\\(\\) has parameter \\$itemtype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPriceDetailsForProduct\\(\\) has parameter \\$unit_price with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPriceDetailsForProduct\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPricesForProducts\\(\\) has parameter \\$product_ids with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPricesForProducts\\(\\) has parameter \\$skipActualPrice with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPricesForProducts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getProductTaxPercentage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getProductTaxPercentage\\(\\) has parameter \\$default with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getProductTaxPercentage\\(\\) has parameter \\$productid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTaxDetailsForProduct\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTaxId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTaxPercentage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function importRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function importRecord\\(\\) has parameter \\$cache with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function importRecord\\(\\) has parameter \\$inventoryFieldData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function importRecord\\(\\) has parameter \\$lineItemDetails with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function importRecord\\(\\) has parameter \\$obj with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function isRecordExistInDB\\(\\) has parameter \\$cache with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function isRecordExistInDB\\(\\) has parameter \\$fieldData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function isRecordExistInDB\\(\\) has parameter \\$moduleMeta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function isRecordExistInDB\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function saveInventoryProductDetails\\(\\) has parameter \\$updateDemand with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function saveInventoryProductDetails\\(\\) has parameter \\$update_prod_stock with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendPrdStckMail\\(\\) has parameter \\$prod_name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendPrdStckMail\\(\\) has parameter \\$product_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendPrdStckMail\\(\\) has parameter \\$qty with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendPrdStckMail\\(\\) has parameter \\$qtyinstk with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendPrdStckMail\\(\\) should return bool\\|null but empty return statement found\\.$#',
-	'identifier' => 'return.empty',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendPrdStckMail\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function undoLastImport\\(\\) has parameter \\$obj with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function undoLastImport\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateInventoryProductRel\\(\\) has parameter \\$entity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateStk\\(\\) has parameter \\$ext_prod_arr with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateStk\\(\\) has parameter \\$mode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateStk\\(\\) has parameter \\$product_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateStk\\(\\) has parameter \\$qty with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\!\\= between int and \'\' will always evaluate to true\\.$#',
-	'identifier' => 'notEqual.alwaysTrue',
-	'count' => 2,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
@@ -9704,37 +8774,37 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$objectid$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$productid$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$return_old_values$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$taxname$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return contains unresolvable type\\.$#',
-	'identifier' => 'return.unresolvableType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$array of function array_unique expects an array of values castable to string, array\\<mixed, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$groupId of function getDefaultAssigneeEmailIds expects int\\|string, array\\|int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of function getCurrencySymbolandCRate expects int\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of function getOwnerName expects int\\|string, array\\|int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$moduleName of method VTEntityDelta\\:\\:getOldValue\\(\\) expects string, bool\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$moduleName of method VTEntityDelta\\:\\:hasChanged\\(\\) expects string, bool\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
@@ -9746,31 +8816,73 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$productId of function addToProductDemand expects int, string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$productId of function addToProductDemand expects int, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$productId of function deductFromProductDemand expects int, string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$productId of function deductFromProductDemand expects int, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$productid of function getTaxDetailsForProduct expects int, string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$product_id of function updateStk expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$qty of function addToProductDemand expects int, string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$productid of function getTaxDetailsForProduct expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$qty of function deductFromProductDemand expects int, string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$string of function nl2br expects string, array\\<string\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function rtrim expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of function getUserEmail expects int\\|string, array\\|int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of static method Import_Reference_Model\\:\\:parse\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$fieldInstance of static method Import_Reference_Model\\:\\:resolve\\(\\) expects Vtiger_Field_Model, WebserviceField given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$qty of function addToProductDemand expects int, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$qty of function deductFromProductDemand expects int, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$qty of function updateStk expects float\\|int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
@@ -9782,26 +8894,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$replace of function str_replace expects array\\<string\\>\\|string, float\\|int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unary operation "\\-" on 0\\|string results in an error\\.$#',
+	'message' => '#^Parameter \\#2 \\$replace of function str_replace expects array\\<string\\>\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#4 \\$id of function getAllTaxes expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Unary operation "\\-" on mixed results in an error\\.$#',
 	'identifier' => 'unaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$history_fieldvalue$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$i$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
@@ -9813,12 +8931,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$count might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$currency_details might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
@@ -9848,12 +8960,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$price_details might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$quan_name might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -9862,13 +8968,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$statusFieldName might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 3,
+	'count' => 4,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$statusFieldValue might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 1,
+	'count' => 3,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
@@ -9878,98 +8984,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function is_string\\(\\) with string will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:forYear\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:getFixedAndHappyMondayHolidays\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:getNationalHolidays\\(\\) has parameter \\$holidays with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:getNationalHolidays\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:getSubstituteHolidays\\(\\) has parameter \\$holidays with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:getSubstituteHolidays\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:parseOfficialCsv\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:resolveSubstituteNames\\(\\) has parameter \\$holidays with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method FR_JapaneseHolidays\\:\\:resolveSubstituteNames\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_split expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property FR_JapaneseHolidays\\:\\:\\$exceptionRemovals has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property FR_JapaneseHolidays\\:\\:\\$exceptions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
 ];
@@ -9986,27 +9002,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \\(array\\|float\\|int\\) on non\\-empty\\-list\\<array\\{non\\-empty\\-string, int\\<0, max\\>\\}\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \\(float\\|int\\) on non\\-empty\\-list\\<array\\{non\\-empty\\-string, int\\<0, max\\>\\}\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on non\\-empty\\-list\\<array\\{non\\-empty\\-string, int\\<0, max\\>\\}\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
 $ignoreErrors[] = [
@@ -10022,170 +9020,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function VT_getSimpleNavigationValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function VT_getSimpleNavigationValues\\(\\) has parameter \\$size with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function VT_getSimpleNavigationValues\\(\\) has parameter \\$start with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function VT_getSimpleNavigationValues\\(\\) has parameter \\$total with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function decode_emptyspace_html\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function decode_emptyspace_html\\(\\) has parameter \\$str with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function decode_html\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEntityIdByColumns\\(\\) has parameter \\$cache with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEntityIdByColumns\\(\\) has parameter \\$referenceValueList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getListQuery\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRecordRangeMessage\\(\\) has parameter \\$listResult with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRecordRangeMessage\\(\\) has parameter \\$totalRows with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRelatedTableHeaderNavigation\\(\\) has parameter \\$navigation_array with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRelatedTableHeaderNavigation\\(\\) never returns null so it can be removed from the return type\\.$#',
-	'identifier' => 'return.unusedType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRelatedTableHeaderNavigation\\(\\) should return string\\|null but empty return statement found\\.$#',
-	'identifier' => 'return.empty',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_substr\\(\\) has parameter \\$length with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function html_substr\\(\\) has parameter \\$start with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function listQueryNonAdminChange\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function listQueryNonAdminChange\\(\\) has parameter \\$scope with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function popup_decode_html\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function setSessionVar\\(\\) has parameter \\$lv_array with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function setSessionVar\\(\\) has parameter \\$max_ent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function setSessionVar\\(\\) has parameter \\$noofrows with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function textlength_check\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function textlength_check\\(\\) has parameter \\$field_val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, array\\<string\\>\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$string of function mb_substr expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$action_val$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#1 \\$string of function substr expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
@@ -10196,19 +9050,49 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$viewid$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$data might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\+" between 0\\|0\\.0\\|string\\|false\\|null and 1 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/RecurringType.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\+" between int\\|string\\|null and \\(float\\|int\\) results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/RecurringType.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\+" between int\\|string\\|null and 1 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 5,
+	'path' => __DIR__ . '/include/utils/RecurringType.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\-" between 7 and string results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/RecurringType.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\-" between int\\|string and string\\|null results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/include/utils/RecurringType.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\-" between int\\|string\\|null and 7 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/RecurringType.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\-" between string\\|null and 1 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/RecurringType.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\-" between string\\|null and int\\|string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
@@ -10226,12 +9110,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method RecurringType\\:\\:_getRecurringDates\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method RecurringType\\:\\:fromDBRequest\\(\\) has parameter \\$resultRow with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -10244,55 +9122,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method RecurringType\\:\\:getDBRecurringInfoString\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method RecurringType\\:\\:getDisplayRecurringInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method RecurringType\\:\\:getFistdayofmonth\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method RecurringType\\:\\:getFistdayofmonth\\(\\) has parameter \\$dateObj with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method RecurringType\\:\\:getFistdayofmonth\\(\\) has parameter \\$dayofweek with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method RecurringType\\:\\:getLastdayofmonth\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method RecurringType\\:\\:getLastdayofmonth\\(\\) has parameter \\$dateObj with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method RecurringType\\:\\:getLastdayofmonth\\(\\) has parameter \\$dayofweek with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method RecurringType\\:\\:getRecurringEndDate\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
@@ -10316,31 +9146,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$year of method DateTime\\:\\:setDate\\(\\) expects int, string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$index of method vt_DateTime\\:\\:getThismonthDaysbyIndex\\(\\) expects int, float\\|int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 9,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$month of method DateTime\\:\\:setDate\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 9,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$day of method DateTime\\:\\:setDate\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property RecurringType\\:\\:\\$dayofweek_to_rpt has no type specified\\.$#',
-	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property RecurringType\\:\\:\\$enddate has no type specified\\.$#',
+	'message' => '#^Property RecurringType\\:\\:\\$dayofweek_to_rpt has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
@@ -10353,18 +9165,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property RecurringType\\:\\:\\$recur_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property RecurringType\\:\\:\\$recurringdates has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property RecurringType\\:\\:\\$recurringenddate has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
@@ -10394,459 +9194,69 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property RecurringType\\:\\:\\$startdate has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$app_strings$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$date might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$dayDiff might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$isSunday might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access an offset on list\\<string\\>\\|true\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'Groups\' on 0\\|0\\.0\\|\'\'\\|\'0\'\\|array\\{\\}\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Comparison operation "\\<" between int\\<1, max\\> and 1 is always false\\.$#',
+	'identifier' => 'smaller.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function appendFromClauseToQuery\\(\\) has parameter \\$fromClause with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function appendFromClauseToQuery\\(\\) has parameter \\$query with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function constructList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function constructList\\(\\) has parameter \\$array with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function deleteSharingRule\\(\\) has parameter \\$shareid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function fetchUserRole\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAllDefaultSharingAction\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAllGroupName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAllRoleDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAllUserName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getColumnVisibilityPermission\\(\\) has parameter \\$accessmode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCombinedUserActionPermissions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCombinedUserGlobalPermissions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCombinedUserTabsPermissions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCurrentUserGroupList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCurrentUserGroupList\\(\\) has parameter \\$userid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCurrentUserProfileList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getDSTableNameForType\\(\\) has parameter \\$typeString with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getDefaultSharingAction\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getDefaultSharingEditAction\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getFieldVisibilityPermission\\(\\) has parameter \\$accessmode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getFieldVisibilityPermission\\(\\) has parameter \\$fld_module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getGrpId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getGrpId\\(\\) has parameter \\$groupname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getMailServerInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getMailServerInfo\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPermittedModuleIdList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPermittedModuleNames\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getProfileActionPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getProfileAllActionPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getProfileGlobalPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getProfileTabsPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRoleAndSubordinateUsers\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRoleAndSubordinatesInformation\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRoleAndSubordinatesRoleIds\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRoleInformation\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRoleName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRoleSubordinates\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRoleUserIds\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRoleUsers\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSharingModuleList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSubordinateRoleAndUsers\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTabsUtilityActionPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getUserProfile\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getWriteSharingGroupsList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_current_user_access_groups\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function isPermitted\\(\\) has parameter \\$actionname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function isPermitted\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function isReadPermittedBySharing\\(\\) has parameter \\$actionid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function isReadWritePermittedBySharing\\(\\) has parameter \\$actionid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\!\\= between int\\|non\\-empty\\-string and \'\' will always evaluate to true\\.$#',
+	'message' => '#^Loose comparison using \\!\\= between int\\<min, \\-1\\>\\|int\\<1, max\\> and \'\' will always evaluate to true\\.$#',
 	'identifier' => 'notEqual.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function end is passed by reference, so it expects variables only\\.$#',
-	'identifier' => 'argument.byRef',
+	'message' => '#^Loose comparison using \\=\\= between int and \'\' will always evaluate to false\\.$#',
+	'identifier' => 'equal.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getTabname expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, list\\<string\\>\\|true given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$offset of function substr expects int, int\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$ownerId of function vtws_getOwnerType expects int\\|string, int\\|string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$length of function substr expects int\\|null, int\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$current_user_groups$#',
-	'identifier' => 'variable.undefined',
-	'count' => 24,
+	'message' => '#^Parameter \\#1 \\$userId of static method Users_Record_Model\\:\\:getInstanceFromPreferenceFile\\(\\) expects int\\|string, int\\|string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$current_user_parent_role_seq$#',
-	'identifier' => 'variable.undefined',
-	'count' => 12,
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$sec_query$#',
-	'identifier' => 'variable.undefined',
-	'count' => 13,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$copy might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
+	'message' => '#^Result of && is always false\\.$#',
+	'identifier' => 'booleanAnd.alwaysFalse',
+	'count' => 1,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$current_user_groups might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 5,
+	'count' => 14,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_profiles might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$defaultOrgSharingPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 5,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileActionPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 11,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileTabsPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 5,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$related_module_share might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
+	'count' => 13,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
@@ -10856,530 +9266,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$sec_query might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$subordinate_roles_users might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$tab_seq_array might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access an offset on list\\<array\\<string, mixed\\>\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:getOutgoingMailFromEmailAddress\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:getReportFieldByLabel\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:getUserFullName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:getUserFullName\\(\\) has parameter \\$userName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:getUserSignature\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:getUserSignature\\(\\) has parameter \\$userName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupAllTabsInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupBlockLabelWithId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupCurrencyInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupCurrencyInfo\\(\\) has parameter \\$currencyid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupEntityNameInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupFieldInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupFieldInfoByColumn\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupFieldInfo_Module\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupModuleColumnFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupModulename\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupOwnerType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupProfile2FieldPermissionList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupRecordGroup\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupRecordOwner\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupReport_Info\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupReport_ListofModuleInfos\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupReport_ScheduledInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupReport_SubordinateUsers\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupRoleSubordinates\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupTabid\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupUserCurrenyId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:lookupUserProfileId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:setReportFieldByLabel\\(\\) has parameter \\$fieldInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:setUserFullName\\(\\) has parameter \\$fullName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:setUserFullName\\(\\) has parameter \\$userName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:setUserSignature\\(\\) has parameter \\$signature with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:setUserSignature\\(\\) has parameter \\$userName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateAllTabsInfo\\(\\) has parameter \\$tabrows with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateCurrencyInfo\\(\\) has parameter \\$code with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateCurrencyInfo\\(\\) has parameter \\$currencyid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateCurrencyInfo\\(\\) has parameter \\$rate with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateCurrencyInfo\\(\\) has parameter \\$symbol with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateEntityNameInfo\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateFieldInfo\\(\\) has parameter \\$presence with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateFieldInfo\\(\\) has parameter \\$typeofdata with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateFieldInfo\\(\\) has parameter \\$uitype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateModuleColumnFields\\(\\) has parameter \\$column_fields with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateOwnerType\\(\\) has parameter \\$count with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateProfile2FieldPermissionList\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_Info\\(\\) has parameter \\$description with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_Info\\(\\) has parameter \\$joinColumn with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_Info\\(\\) has parameter \\$owner with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_Info\\(\\) has parameter \\$reportname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_Info\\(\\) has parameter \\$reporttype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_Info\\(\\) has parameter \\$secondarymodules with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_ListofModuleInfos\\(\\) has parameter \\$module_list with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_ListofModuleInfos\\(\\) has parameter \\$related_modules with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_ScheduledInfo\\(\\) has parameter \\$scheduledFormat with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_ScheduledInfo\\(\\) has parameter \\$scheduledInterval with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_ScheduledInfo\\(\\) has parameter \\$scheduledRecipients with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_ScheduledInfo\\(\\) has parameter \\$scheduledTime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateReport_SubordinateUsers\\(\\) has parameter \\$userids with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateRoleSubordinates\\(\\) has parameter \\$roles with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTCacheUtils\\:\\:updateUserCurrencyId\\(\\) has parameter \\$currencyid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_alltabrows_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_blocklabel_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_currencyinfo_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_fieldinfo_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_module_columnfields_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_module_entityname_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_outgoingMailFromEmailAddress has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_profile2fieldpermissionlist_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_record_groupid_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_record_ownerid_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_record_ownertype_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_report_field_bylabel has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_report_listofmodules_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_reportmodule_infoperuser_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_reportmodule_scheduledinfoperuser_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_reportmodule_subordinateuserid_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_subroles_roleid_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_tabidinfo_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_userFullName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_userSignature has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_usercurrencyid_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$_userprofileid_cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTCacheUtils\\:\\:\\$lookupModuleFieldInfo has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fldcache might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VTCacheUtils.php',
 ];
@@ -11390,277 +9278,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#3 \\$blockName \\(false\\) of function vtlib_addSettingsLink\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function __vtlib_get_modulevar_value\\(\\) should return array\\<int\\|string, list\\<string\\>\\|string\\>\\|bool\\|string\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function ereg\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function ereg\\(\\) has parameter \\$pattern with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function ereg\\(\\) has parameter \\$str with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function eregi\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function eregi\\(\\) has parameter \\$pattern with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function eregi\\(\\) has parameter \\$str with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function php7_compat_ereg\\(\\) has parameter \\$pattern with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function php7_count\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function purifyJavascriptAlert\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function purifyJavascriptAlert\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function purifyScript\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function purifyScript\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function split\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function split\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtiger_imageurl\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtiger_imageurl\\(\\) has parameter \\$themename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_getFieldHelpInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_getModuleNameById\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_getModuleNameForSharing\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_getPicklistValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_getPicklistValues_AccessibleToAll\\(\\) has parameter \\$field_columnname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_getToggleLanguageInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_getToggleModuleInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_isDirWriteable\\(\\) has parameter \\$dirpath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_isWriteable\\(\\) has parameter \\$path with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_mime_content_type\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_mime_content_type\\(\\) has parameter \\$filename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_prefetchModuleActiveInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_process_widget\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_purify\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_purify\\(\\) should return string but returns array\\<mixed\\>\\|float\\|int\\|string\\|false\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_purifyForSql\\(\\) should return string but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_setup_modulevars\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_toggleLanguageAccess\\(\\) has parameter \\$enable_disable with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_toggleLanguageAccess\\(\\) has parameter \\$langprefix with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_toggleModuleAccess\\(\\) has parameter \\$modules with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_tosingular\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtlib_tosingular\\(\\) has parameter \\$text with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$value$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return has invalid value \\(\\)\\: Unexpected token "\\\\n ", expected type at offset 144 on line 5$#',
-	'identifier' => 'phpDoc.parseError',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$replace of function str_replace expects array\\<string\\>\\|string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$moduleName of static method Vtiger_Cache\\:\\:flushModuleCache\\(\\) expects type, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$limit of function preg_split expects int, int\\|null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$data of function hash expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
@@ -11682,96 +9318,6 @@ $ignoreErrors[] = [
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between false and false will always evaluate to true\\.$#',
-	'identifier' => 'identical.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$existingModules might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$originalValue might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$tab_info_array might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$tab_seq_array might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Encryption\\:\\:asc2bin\\(\\) has parameter \\$byteLength with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/encryption.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Encryption\\:\\:bin2asc\\(\\) has parameter \\$byteLength with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/encryption.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Encryption\\:\\:x_Decrypt\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/encryption.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Encryption\\:\\:x_Decrypt\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/encryption.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Encryption\\:\\:x_Decrypt\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/encryption.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Encryption\\:\\:x_Encrypt\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/encryption.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Encryption\\:\\:x_Encrypt\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/encryption.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Encryption\\:\\:x_Encrypt\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/encryption.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$codepoint of function chr expects int, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/encryption.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \'\\.\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$table_index on CRMEntity\\|int\\.$#',
@@ -11810,14 +9356,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function br2nl_vt\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/export.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function br2nl_vt\\(\\) has parameter \\$str with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot use array destructuring on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonArray',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
@@ -11828,44 +9368,50 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ExportUtils\\:\\:ExportUtils\\(\\) has parameter \\$fields_array with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/export.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ExportUtils\\:\\:__construct\\(\\) has parameter \\$fields_array with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/export.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ExportUtils\\:\\:__init\\(\\) has parameter \\$fields_array with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/export.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ExportUtils\\:\\:getInformationArray\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/export.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ExportUtils\\:\\:sanitizeValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/export.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ExportUtils\\:\\:sanitizeValues\\(\\) has parameter \\$arr with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/export.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Users\\:\\:retrieveCurrentUserInfoFromFile\\(\\) invoked with 2 parameters, 1 required\\.$#',
 	'identifier' => 'arguments.count',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/export.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function getEntityName expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/export.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/export.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/export.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/export.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/include/utils/export.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$tableName of function getAssignedPicklistValues expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/export.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$type of function export expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
@@ -11876,26 +9422,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ExportUtils\\:\\:\\$fieldsArr has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$value of function decimalFormat expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ExportUtils\\:\\:\\$picklistValues has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\(mixed\\) of echo cannot be converted to string\\.$#',
+	'identifier' => 'echo.nonString',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$advfiltersql in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$stdfiltersql in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
+	'message' => '#^Parameter \\#2 \\$roleid of function getAssignedPicklistValues expects int, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/export.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#4 \\$excludedRecords of function getSelectedRecords expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
@@ -11912,61 +9464,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "%%" between string and int\\<1, 16777216\\> results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "%%" between string and int\\<1, 262144\\> results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "%%" between string and int\\<64, 16777216\\> results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between string and \\(float\\|int\\) results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'%%\' and array\\<string\\>\\|string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'%%\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'%%\' and non\\-empty\\-array\\<string\\>\\|non\\-falsy\\-string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'\' and \'\'\\|\'0\'\\|array\\{\\} results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'Entering…\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between array\\<string\\>\\|string and \'%%\' results in an error\\.$#',
+	'message' => '#^Binary operation "\\." between mixed and \'\\#@@\\#\' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -11990,42 +9488,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getUniqueID\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:num_rows\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:pquery\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:query_result\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-list\\<string\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function method_exists\\(\\) with CRMEntity and \'setRelationTables\' will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -12038,428 +9500,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function _phpset_memorylimit_MB\\(\\) has parameter \\$newvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function _questionify\\(\\) has parameter \\$v with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function addToCallHistory\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function addToCallHistory\\(\\) has parameter \\$useCallerInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function addToProductStock\\(\\) has parameter \\$productId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function addToProductStock\\(\\) has parameter \\$qty with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function com_vtGetModules\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function dateDiff\\(\\) has parameter \\$d1 with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function dateDiff\\(\\) has parameter \\$d2 with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function dateDiffAsString\\(\\) has parameter \\$d1 with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function dateDiffAsString\\(\\) has parameter \\$d2 with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function deleteRecordFromDetailViewNavigationRecords\\(\\) has parameter \\$cvId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function escape_single_quotes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function escape_single_quotes\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function formatForSqlLike\\(\\) has parameter \\$str with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function generateQuestionMarks\\(\\) has parameter \\$items_list with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAccessPickListValues\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getActionid\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getActionid\\(\\) has parameter \\$action with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getActionname\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getActionname\\(\\) has parameter \\$actionid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getActivityRelatedContacts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCallerInfo\\(\\) has parameter \\$number with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCallerInfo\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCallerInfo\\(\\) should return array but empty return statement found\\.$#',
-	'identifier' => 'return.empty',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCallerInfo\\(\\) should return array but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCampaignAccountIds\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCampaignContactIds\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCampaignLeadIds\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getColumnFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCombinations\\(\\) has parameter \\$array with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCombinations\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCompanyDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCurrencyDecimalPlaces\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCurrentWeekRange\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getDuplicatesPreventionMessage\\(\\) has parameter \\$duplicateRecordsList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEmailRelatedModules\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEmailsRelatedAccounts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEmailsRelatedLeads\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getExportRecordIds\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getHelpDeskRelatedAccounts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getInvoiceRelatedAccounts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getInvoiceRelatedSalesOrder\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getLastWeekRange\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getMinimumCronFrequency\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getParentRecordOwner\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getParentRecordOwner\\(\\) has parameter \\$parModId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPotentialsRelatedAccounts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getProductQtyInStock\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getProductQtyInStock\\(\\) has parameter \\$product_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getQuotesRelatedAccounts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getQuotesRelatedPotentials\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRecordGroupId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRecordOwnerId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRecordOwnerReportsToId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRelationTables\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSalesOrderRelatedAccounts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSalesOrderRelatedPotentials\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSalesOrderRelatedQuotes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSelectAllQuery\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSelectAllQuery\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSelectedRecords\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSelectedRecords\\(\\) has parameter \\$idstring with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSelectedRecords\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTabModuleName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getTabname\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getUserEmail\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getUserId_Ol\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getValidDBInsertDateTimeValue\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getValidDBInsertDateTimeValue\\(\\) should return string\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getValidDBInsertDateValue\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot use array destructuring on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonArray',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
@@ -12470,303 +9512,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function get_group_array\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_group_array\\(\\) has parameter \\$assigned_user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_magic_quotes_runtime\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_on_clause\\(\\) has parameter \\$field_list with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_on_clause\\(\\) has parameter \\$uitype_arr with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_themes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_user_array\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_user_array\\(\\) has parameter \\$assigned_user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function initUpdateVtlibModule\\(\\) has parameter \\$packagepath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function installVtlibModule\\(\\) has parameter \\$packagename with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function is_uitype\\(\\) has parameter \\$uitype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function lower_array\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function relateEntities\\(\\) has parameter \\$destinationModule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function relateEntities\\(\\) has parameter \\$destinationRecordIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function relateEntities\\(\\) has parameter \\$sourceRecordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function return_app_currency_strings_language\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function return_app_list_strings_language\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function return_application_language\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function return_module_language\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function return_name\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function return_specified_module_language\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sanitizeUploadFileName\\(\\) has parameter \\$badFileExtensions with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendMailToUserOnDuplicationPrevention\\(\\) has parameter \\$fieldData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendMailToUserOnDuplicationPrevention\\(\\) has parameter \\$mailBody with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function set_default_config\\(\\) has parameter \\$defaults with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function set_magic_quotes_runtime\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function set_magic_quotes_runtime\\(\\) has parameter \\$flag with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function to_html\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function to_html\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function transferCurrency\\(\\) has parameter \\$new_cur with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function transferCurrency\\(\\) has parameter \\$old_cur with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function transferPriceBookCurrency\\(\\) has parameter \\$new_cur with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function transferPriceBookCurrency\\(\\) has parameter \\$old_cur with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function transferProductCurrency\\(\\) has parameter \\$new_cur with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function transferProductCurrency\\(\\) has parameter \\$old_cur with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function transferServicesCurrency\\(\\) has parameter \\$new_cur with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function transferServicesCurrency\\(\\) has parameter \\$old_cur with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function transferUserCurrency\\(\\) has parameter \\$new_cur with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function transferUserCurrency\\(\\) has parameter \\$old_cur with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateProductQty\\(\\) has parameter \\$product_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateProductQty\\(\\) has parameter \\$upd_qty with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function utf8RawUrlDecode\\(\\) has parameter \\$source with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function validateEmailId\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function validateServerName\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always false\\.$#',
-	'identifier' => 'booleanNot.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return has invalid value \\(array\\(\\$timestamps\\)\\)\\: Unexpected token "\\(", expected TOKEN_HORIZONTAL_WS at offset 93 on line 4$#',
-	'identifier' => 'phpDoc.parseError',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return has invalid value \\(array\\(\\$timestamps\\)\\)\\: Unexpected token "\\(", expected TOKEN_HORIZONTAL_WS at offset 97 on line 4$#',
-	'identifier' => 'phpDoc.parseError',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$array of function array_diff expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$codepoint of function chr expects int, float\\|int given\\.$#',
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$datetime of function strtotime expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
@@ -12776,19 +9530,31 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function rtrim expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$id of function getCampaignAccountIds expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function str_repeat expects string, int given\\.$#',
+	'message' => '#^Parameter \\#1 \\$id of function getCampaignContactIds expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of function getCampaignLeadIds expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/include/utils/utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -12800,15 +9566,33 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$viewid of method CustomView\\:\\:getModifiedCvListQuery\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/utils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:trackUnLinkedInfo\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, int\\|string\\>\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 8,
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
@@ -12818,8 +9602,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#6 \\$year of function mktime expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
+	'message' => '#^Part \\$fieldValue \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
@@ -12836,21 +9620,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$action_name_array might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$callerName might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$contact_name might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
@@ -12863,12 +9635,6 @@ $ignoreErrors[] = [
 	'message' => '#^Variable \\$db_status might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$email might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
@@ -12898,12 +9664,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$result might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 4,
+	'count' => 2,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$ret might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Variable \\$where in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
@@ -13136,15 +9902,51 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$fld_module of function getFieldVisibilityPermission expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 10,
+	'count' => 7,
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 10,
+	'count' => 24,
+	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 14,
+	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 22,
+	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 12,
+	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 24,
+	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 8,
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
 ];
 $ignoreErrors[] = [
@@ -13156,6 +9958,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Part \\$where \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Accounts\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
 ];
@@ -13264,6 +10072,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Accounts_TransferOwnership_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Accounts/actions/TransferOwnership.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$moduleName of static method Users_Privileges_Model\\:\\:isPermitted\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/actions/TransferOwnership.php',
 ];
@@ -13526,6 +10340,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Assets/Assets.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Property Assets\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Assets/Assets.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property Assets\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
 	'identifier' => 'isset.property',
 	'count' => 3,
@@ -13676,8 +10496,44 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$recordId of method VTEntityDelta\\:\\:getEntityDelta\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Activity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
@@ -13726,6 +10582,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property Activity\\:\\:\\$workflow_task_id has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property RecurringType\\:\\:\\$recurringenddate \\(vt_DateTime\\) in empty\\(\\) is not falsy\\.$#',
+	'identifier' => 'empty.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
@@ -13808,18 +10670,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'test/upload/\' and array\\<string\\>\\|string\\|null results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getActivityDetails\\(\\) should return string but returns array\\<string\\>\\|string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method vt_DateTime\\:\\:get_formatted_date\\(\\) should return string but returns mixed\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
@@ -13864,13 +10714,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$recurringdates on RecurringType\\|null\\.$#',
 	'identifier' => 'property.nonObject',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$recurObj of static method Calendar_RepeatEvents\\:\\:createRecurringEvents\\(\\) expects RecurringType, RecurringType\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
@@ -14084,6 +10934,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/apis/GetRecord.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$fieldname of function getFieldVisibilityPermission expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Calendar/iCalExport.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/Calendar/iCalExport.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method CRMEntity\\:\\:activity_reminder\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -14290,7 +11152,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$selectUsers in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
 $ignoreErrors[] = [
@@ -14331,6 +11193,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$recurringEditMode in empty\\(\\) always exists and is not falsy\\.$#',
+	'identifier' => 'empty.variable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$recurringEndDate in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
@@ -14426,24 +11294,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$list_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$list_fields_name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$sortby_fields\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with string will always evaluate to false\\.$#',
 	'identifier' => 'function.impossibleType',
 	'count' => 1,
@@ -14522,13 +11372,55 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$fld_module of function getFieldVisibilityPermission expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 4,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$module of class CustomView constructor expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 9,
+	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of method CustomView\\:\\:getViewId\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 8,
+	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 9,
+	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
@@ -14536,6 +11428,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property Campaigns\\:\\:\\$campaignrelstatus has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Campaigns\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
@@ -14996,9 +11894,39 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$fld_module of function getFieldVisibilityPermission expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 10,
+	'count' => 6,
+	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 20,
+	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 11,
+	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 18,
+	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 11,
+	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 20,
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
@@ -15008,15 +11936,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$file_details of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects array, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#3 \\$file_details of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 10,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
@@ -15028,6 +11956,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Part \\$where \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Contacts\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
@@ -15156,6 +12090,18 @@ $ignoreErrors[] = [
 	'identifier' => 'booleanAnd.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Contacts/ContactsHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Contacts/actions/RelationAjax.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$ids_list of function getEntityName expects array\\<int\\|string\\>\\|int\\|string, Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Contacts/actions/RelationAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Contacts_ListView_Model\\:\\:getListViewLinks\\(\\) has parameter \\$linkParams with no value type specified in iterable type array\\.$#',
@@ -15542,6 +12488,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset \'LBL_STATUS_PUBLIC_APPROVE\' might not exist on array\\<string, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'LBL_STATUS_PUBLIC_DENY\' might not exist on array\\<string, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Offset \'column_condition\' does not exist on array\\{columnname\\: mixed, comparator\\: mixed\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -15572,6 +12530,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset mixed might not exist on array\\<string, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Offset string on string in isset\\(\\) does not exist\\.$#',
 	'identifier' => 'isset.offset',
 	'count' => 2,
@@ -15584,7 +12548,31 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$roleId of function getParentRole expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function trim expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$viewname of method CustomView\\:\\:getViewIdByName\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$action of method CustomView\\:\\:isPermittedCustomView\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
@@ -16304,6 +13292,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method CustomView_Record_Model\\:\\:getOwnerName\\(\\) should return string but returns string\\|null\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method CustomView_Record_Model\\:\\:getRecordIds\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -16424,6 +13418,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$roleId of function getParentRole expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -16436,8 +13436,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$ids_list of function getEntityName expects array\\<int\\|string\\>\\|int\\|string, array\\<int, float\\|int\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, string\\>\\>\\|true given\\.$#',
 	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type float\\|int\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
@@ -17186,7 +14198,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'label\' might not exist on array\\{\\}\\|array\\{label\\: non\\-falsy\\-string, id\\: mixed\\}\\.$#',
+	'message' => '#^Offset \'label\' might not exist on array\\{\\}\\|array\\{label\\: non\\-falsy\\-string, id\\: string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
@@ -17990,9 +15002,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of method PearDatabase\\:\\:sql_escape_string\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
 $ignoreErrors[] = [
@@ -18002,8 +15032,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property Dailyreports\\:\\:\\$IsCustomModule has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Dailyreports\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
@@ -18136,13 +15184,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Dailyreports/models/RelationListView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Dailyreports/models/RelationListView.php',
 ];
 $ignoreErrors[] = [
@@ -18214,7 +15262,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Dailyreports/views/Detail.php',
 ];
 $ignoreErrors[] = [
@@ -18254,6 +15302,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and list\\<string\\>\\|false results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:error\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -18285,6 +15339,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'type\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
@@ -18350,7 +15410,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$fileName of function sanitizeUploadFileName expects string, array\\<string\\>\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$id of method Documents\\:\\:insertIntoAttachment\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
@@ -18442,6 +15520,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property Documents\\:\\:\\$additional_column_fields has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/Documents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Documents\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
@@ -19468,6 +16552,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Documents_Record_Model\\:\\:get\\(\\) has invalid return type Value\\.$#',
 	'identifier' => 'class.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Documents_Record_Model\\:\\:get\\(\\) should return Value but returns string\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/models/Record.php',
 ];
@@ -21356,6 +18446,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Emails/Emails.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/Emails.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Emails/Emails.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of method PearDatabase\\:\\:sql_escape_string\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -21374,9 +18482,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/Emails.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
 ];
 $ignoreErrors[] = [
@@ -21398,12 +18512,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Path in require_once\\(\\) "modules/Webmails/MailBox\\.php" is not a file or it does not exist\\.$#',
 	'identifier' => 'requireOnce.fileNotFound',
 	'count' => 2,
@@ -21418,6 +18526,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Path in require_once\\(\\) "modules/Webmails/Webmails\\.php" is not a file or it does not exist\\.$#',
 	'identifier' => 'requireOnce.fileNotFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/Emails.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Emails\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
 ];
@@ -21677,12 +18791,6 @@ $ignoreErrors[] = [
 	'message' => '#^Call to function is_object\\(\\) with SMTP will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function set_magic_quotes_runtime\\(\\) on a separate line has no effect\\.$#',
-	'identifier' => 'function.resultUnused',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Emails/class.phpmailer.php',
 ];
 $ignoreErrors[] = [
@@ -22562,6 +19670,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/mail.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$name of method PHPMailer\\:\\:addBCC\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -22817,6 +19931,12 @@ $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between mixed and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Emails/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\.\\=" between string\\|Value and non\\-falsy\\-string results in an error\\.$#',
+	'identifier' => 'assignOp.invalid',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -23114,7 +20234,31 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$description of static method Emails_Record_Model\\:\\:buildPlainTextBody\\(\\) expects string, string\\|Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, string\\|Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$path of method PHPMailer\\:\\:addEmbeddedImage\\(\\) expects string, Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/models/Record.php',
@@ -23150,6 +20294,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, type given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -23163,6 +20313,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property PHPMailer\\:\\:\\$Body \\(string\\) does not accept mixed\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$Body \\(string\\) does not accept string\\|Value\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/models/Record.php',
@@ -23496,6 +20652,12 @@ $ignoreErrors[] = [
 	'identifier' => 'ternary.alwaysTrue',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Events/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Faq\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Faq/Faq.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Faq\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
@@ -24860,6 +22022,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$groupIds might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -25682,6 +22850,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of method CRMEntity\\:\\:save_related_module\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -25694,7 +22874,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userid of function getUserFullName expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
@@ -25706,25 +22904,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, bool\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 22,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$file_details of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects array, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 4,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#3 \\$file_details of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
@@ -25738,6 +22930,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Part \\$where \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property HelpDesk\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
@@ -25835,6 +23033,12 @@ $ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always false\\.$#',
 	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/HelpDesk/HelpDeskHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDeskHandler.php',
 ];
 $ignoreErrors[] = [
@@ -26978,6 +24182,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$moduleName of static method Import_HistoryView_Model\\:\\:getImportStatusCount\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Access to property \\$basetable on an unknown class Value\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 2,
@@ -27310,6 +24520,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Import_Reference_Model\\:\\:resolve\\(\\) has parameter \\$parsed with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/models/Reference.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Import_Reference_Model\\:\\:resolve\\(\\) should return int\\|false but returns int\\<min, \\-1\\>\\|int\\<1, max\\>\\|non\\-falsy\\-string\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
@@ -28610,6 +25826,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Charges.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Charges.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property Inventory_Charges_Model\\:\\:\\$taxes has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -28736,6 +25958,48 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Module.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\*" between mixed and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\+" between float and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\+" between mixed and float results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\+" between mixed and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getInventoryMappingFields\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -28750,6 +26014,120 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to function is_numeric\\(\\) with float will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'amount\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'chargesAndItsTaxes\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'compoundon\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'deductTaxes\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'deductTaxesTotalAmount\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'discountTotal_final\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'discount_amount_final\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'hdnSubTotal\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'key\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'percentage\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'preTaxTotal\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'shipping_handling_charge\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'shtax_totalamount\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'tax_totalamount\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'taxid\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'taxtype\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'totalAfterDiscount\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset int\\<0, max\\> on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset mixed on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
@@ -28769,6 +26147,12 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot call method getModuleName\\(\\) on mixed\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot cast mixed to float\\.$#',
+	'identifier' => 'cast.double',
+	'count' => 10,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -28796,6 +26180,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method Inventory_Record_Model\\:\\:getCurrencyInfo\\(\\) should return string but returns array\\<string, string\\|null\\>\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Inventory_Record_Model\\:\\:getDeductTaxes\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -28803,6 +26193,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Inventory_Record_Model\\:\\:getDeductTaxes\\(\\) should return array but returns Value\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Inventory_Record_Model\\:\\:getInventoryTermsAndConditions\\(\\) should return string but returns string\\|null\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
@@ -28868,6 +26264,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$productid of function getTaxDetailsForProduct expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$product_ids of function getPricesForProducts expects array\\<int\\|string\\>, list\\<mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$fieldname of function getFieldVisibilityPermission expects string, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -28876,7 +26284,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 10,
+	'count' => 18,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -29546,6 +26954,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/views/SubProductsPopupAjax.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'test/product/\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Invoice/CreatePDF.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method Vtiger_InventoryPDFController\\:\\:loadRecord\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Invoice/CreatePDF.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$recordId of function getModuleSequenceNumber expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Invoice/CreatePDF.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'Entering create…\' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
@@ -29660,6 +27086,36 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Part \\$where \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
@@ -29680,6 +27136,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property Invoice\\:\\:\\$additional_column_fields has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Invoice\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
 ];
@@ -29960,13 +27422,43 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$fld_module of function getFieldVisibilityPermission expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 4,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 8,
+	'path' => __DIR__ . '/modules/Leads/Leads.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Leads/Leads.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 8,
+	'path' => __DIR__ . '/modules/Leads/Leads.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Leads/Leads.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 8,
+	'path' => __DIR__ . '/modules/Leads/Leads.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
@@ -29992,6 +27484,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property Leads\\:\\:\\$additional_column_fields has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Leads/Leads.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Leads\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
 ];
@@ -30464,6 +27962,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Leads/views/SaveConvertLead.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Leads/views/SaveConvertLead.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method MailManager_Config\\:\\:get\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -30632,9 +28136,51 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function getEntityName expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method MailManager_Relate_Action\\:\\:buildDetailViewLink\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of method MailManager_Relate_Action\\:\\:__CreateNewEmail\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$record of static method MailManager_Relate_Action\\:\\:buildDetailViewLink\\(\\) expects int, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$sourceModule of function relateEntities expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$label of static method MailManager_Relate_Action\\:\\:buildDetailViewLink\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
 ];
 $ignoreErrors[] = [
@@ -30725,6 +28271,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$from of function move_uploaded_file expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$badFileExtensions of function sanitizeUploadFileName expects array\\<string\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/MailManager/actions/Upload.php',
 ];
 $ignoreErrors[] = [
@@ -31730,6 +29282,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$badFileExtensions of function sanitizeUploadFileName expects array\\<string\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$length of function fread expects int\\<1, max\\>, int\\<0, max\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -31755,6 +29313,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property MailManager_Message_Model\\:\\:\\$mUid \\(int\\) does not accept int\\|false\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property MailManager_Message_Model\\:\\:\\$mUid \\(int\\) does not accept string\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Message.php',
@@ -31974,6 +29538,12 @@ $ignoreErrors[] = [
 	'identifier' => 'identical.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Draft.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\:\\:getDrafts\\(\\)\\.$#',
@@ -32246,6 +29816,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$parent_type of function getMergedDescription expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -32302,6 +29878,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method MailManager_MassActionAjax_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/views/MassActionAjax.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string, int given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/MassActionAjax.php',
 ];
@@ -32799,6 +30381,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
@@ -34174,6 +31762,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Mobile_WS_FetchModuleOwners\\:\\:getUsers\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
 ];
@@ -36038,6 +33632,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property ModCommentsCore\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
 	'identifier' => 'isset.property',
 	'count' => 3,
@@ -36170,9 +33770,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, bool\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of method CRMEntity\\:\\:trackLinkedInfo\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
 ];
 $ignoreErrors[] = [
@@ -36185,6 +33803,24 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$ids_list of function getEntityName expects array\\<int\\|string\\>\\|int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 11,
+	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
 ];
 $ignoreErrors[] = [
@@ -36585,6 +34221,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function mb_convert_encoding expects array\\|string, Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function mb_substr expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModComments/models/Record.php',
@@ -37178,6 +34820,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Property PBXManager\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property PBXManager\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -37622,6 +35270,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PBXManager/models/Module.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<array\\<string, int\\|string\\>\\>\\|false supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PBXManager/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
@@ -37690,6 +35344,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$values$#',
 	'identifier' => 'parameter.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PBXManager/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PBXManager/models/Record.php',
 ];
@@ -39009,15 +36669,45 @@ Returns Export Potentials Query\\.\\)\\: Unexpected token "reference", expected 
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$fld_module of function getFieldVisibilityPermission expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 9,
+	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 6,
+	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 8,
+	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 5,
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 5,
+	'count' => 9,
+	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
 $ignoreErrors[] = [
@@ -39047,6 +36737,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property Potentials\\:\\:\\$LBL_POTENTIAL_MAPPING has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Potentials\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
@@ -39179,6 +36875,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Potentials_GroupedBySalesStage_Dashboard\\:\\:getSearchParams\\(\\) has parameter \\$stage with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Potentials/dashboards/GroupedBySalesStage.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/dashboards/GroupedBySalesStage.php',
 ];
@@ -39519,19 +37221,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$entityvalues of function vtws_convertPotential expects array\\{potentialId\\: string, assignedTo\\?\\: string, transferRelatedRecordsTo\\?\\: string, entities\\: array\\<string, array\\{create\\: bool, name\\: string, source\\?\\: string\\}\\>\\}, array\\{assignedTo\\: string, potentialId\\: string, entities\\?\\: array\\{Project\\: non\\-empty\\-array\\}\\} given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:updateListPrice\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Binary operation "/" between mixed and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getPriceBookRelatedServices\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:updateListPrice\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
@@ -39657,7 +37365,37 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$module of function getNonAdminAccessControlQuery expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
@@ -39665,6 +37403,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PriceBooks\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
@@ -39737,6 +37481,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method PriceBooks_ExportData_Action\\:\\:sanitizeValues\\(\\) has parameter \\$arr with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PriceBooks/actions/ExportData.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function getEntityName expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/actions/ExportData.php',
 ];
@@ -40083,6 +37833,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
@@ -40145,7 +37901,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/PriceBooks/views/Detail.php',
 ];
 $ignoreErrors[] = [
@@ -40301,7 +38057,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/PriceBooks/views/ProductPriceBookPopup.php',
 ];
 $ignoreErrors[] = [
@@ -40515,6 +38271,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$fld_module of function getFieldVisibilityPermission expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/Products.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$id of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects int, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -40527,9 +38289,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$productid of function getBaseConversionRateForProduct expects int, int\\|string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 21,
+	'path' => __DIR__ . '/modules/Products/Products.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 10,
+	'path' => __DIR__ . '/modules/Products/Products.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$productid of function getBaseConversionRateForProduct expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/Products.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 22,
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
@@ -40545,15 +38325,33 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 11,
+	'path' => __DIR__ . '/modules/Products/Products.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$type of function getTaxId expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Products/Products.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$type of function getTaxPercentage expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/Products.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of static method CurrencyField\\:\\:convertToDBFormat\\(\\) expects float\\|int, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 10,
+	'count' => 22,
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
@@ -40563,14 +38361,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 11,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Part \\$transferEntityIds \\(array\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/Products.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Products\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
@@ -40623,6 +38427,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/actions/ExportData.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'list\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/actions/ExportData.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'value\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/actions/ExportData.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Products_ExportData_Action\\:\\:getAllRegions\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -40649,6 +38471,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Products_ExportData_Action\\:\\:sanitizeValues\\(\\) has parameter \\$arr with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/actions/ExportData.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$keys of function array_fill_keys expects array, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/actions/ExportData.php',
 ];
@@ -40809,6 +38637,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/ListView.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/ListView.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset int\\<1, max\\> on list\\<string\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -40823,6 +38657,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/ListView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot assign offset 0 to list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAssign.dimType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/ListView.php',
 ];
@@ -41091,6 +38931,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Module.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\*" between float and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getPricesForProducts\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 3,
@@ -41109,9 +38955,45 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array\\<non\\-empty\\-list\\> will always evaluate to true\\.$#',
+	'message' => '#^Call to function is_array\\(\\) with array\\<non\\-empty\\-list\\<string\\>\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'amount\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'grandTotal\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'hdnSubTotal\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'percentage\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset int\\<0, max\\> on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot cast mixed to float\\.$#',
+	'identifier' => 'cast.double',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -41308,6 +39190,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$priceDetails in empty\\(\\) always exists and is not falsy\\.$#',
+	'identifier' => 'empty.variable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$productDetails in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
@@ -41853,7 +39741,49 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Project/Project.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Project/Project.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Project/Project.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Project/Project.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module_name of method CRMEntity\\:\\:save\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Project/Project.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Project/Project.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Project/Project.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Project/Project.php',
@@ -41865,25 +39795,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$height of function imagecreate expects int\\<1, max\\>, float\\|int\\<0, max\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$src_image of function imagecopyresized expects GdImage, GdImage\\|false given\\.$#',
+	'message' => '#^Parameter \\#2 \\$module of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#2 \\$src_image of function imagecopyresized expects GdImage, GdImage\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Project/Project.php',
@@ -41909,6 +39833,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property Project\\:\\:\\$IsCustomModule has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Project/Project.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Project\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
@@ -42159,6 +40089,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Project/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$projectTasks might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -42273,6 +40209,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/views/MassActionAjax.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Project/views/MassActionAjax.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -42359,6 +40301,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property ProjectMilestone\\:\\:\\$IsCustomModule has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property ProjectMilestone\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
 ];
@@ -42573,13 +40521,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
@@ -42587,6 +40547,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property ProjectTask\\:\\:\\$IsCustomModule has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property ProjectTask\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
@@ -42969,6 +40935,30 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$arrays of function array_diff expects an array of values castable to string, array\\<mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -42978,6 +40968,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$arrays of function array_intersect expects an array of values castable to string, array\\<mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
 ];
 $ignoreErrors[] = [
@@ -43001,6 +40997,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property PurchaseOrder\\:\\:\\$billadr_table has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property PurchaseOrder\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
 ];
@@ -43155,6 +41157,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/views/ProductsPopupAjax.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'test/product/\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Quotes/CreatePDF.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method Vtiger_InventoryPDFController\\:\\:loadRecord\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Quotes/CreatePDF.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$recordId of function getModuleSequenceNumber expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Quotes/CreatePDF.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$currentModule might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
@@ -43293,6 +41313,36 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Part \\$where \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
@@ -43307,6 +41357,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property Quotes\\:\\:\\$billadr_table has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Quotes\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
 ];
@@ -43641,6 +41697,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/RecycleBin/models/Module.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/RecycleBin/models/Module.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of method CRMEntity\\:\\:restore\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -43809,9 +41871,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/RecycleBin/views/ListAjax.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always false\\.$#',
 	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 4 might not exist on \'All\'\\|non\\-empty\\-list\\<string\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
 ];
 $ignoreErrors[] = [
@@ -43822,6 +41902,18 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function getSecondaryColumns_AdvFilterHTML expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$reportid of class Reports constructor expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$reportid of method Reports\\:\\:getAdvancedFilterList\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
@@ -43863,8 +41955,38 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \'RelCalendar\' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and array\\{value\\: string, type\\: string\\|null\\}\\|string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset int\\<0, max\\> on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
@@ -43872,6 +41994,12 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$table_name on CRMEntity\\|null\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 3,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot use array destructuring on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonArray',
+	'count' => 7,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -43883,6 +42011,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method ReportRun\\:\\:GenerateReport\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method ReportRun\\:\\:sGetSQLforReport\\(\\) should return string but returns string\\|null\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
@@ -43905,6 +42039,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset string might not exist on array\\<string, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$advfilterlist of method ReportRun\\:\\:generateAdvFilterSql\\(\\) expects array\\<int\\|string, array\\{columns\\: array\\<int, array\\{columnname\\: string, comparator\\: string, value\\: string, column_condition\\: string\\}\\>, condition\\?\\: string\\}\\>, array\\<int\\|string, array\\{columns\\: non\\-empty\\-list\\<array\\{columnname\\: string, comparator\\: string, value\\: float\\|int\\|string, column_condition\\: string\\}\\>, condition\\?\\: string\\}\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -43912,6 +42052,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$array of function array_keys expects array, array\\<string, string\\>\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$array of function array_keys expects array, array\\<string, string\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
@@ -43941,6 +42087,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$stream of function fclose expects resource, resource\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -43959,9 +42111,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 6,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of static method CurrencyField\\:\\:convertToDBFormat\\(\\) expects float\\|int, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, list\\<string\\>\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -43995,15 +42165,39 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$value of static method EnhancedQueryGenerator\\:\\:getSpecialDateConditionValue\\(\\) expects int, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#4 \\$pDataType of method PHPExcel_Worksheet\\:\\:setCellValueExplicitByColumnAndRow\\(\\) expects string, true given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Part \\$entityIdFieldName \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Part \\$entityTableName \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 6,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -44031,6 +42225,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Variable \\$module in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.variable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to method assign\\(\\) on an unknown class vtigerCRM_Smarty\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 12,
@@ -44045,6 +42245,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Instantiated class vtigerCRM_Smarty not found\\.$#',
 	'identifier' => 'class.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportSharing.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportSharing.php',
 ];
@@ -44079,6 +42285,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportType.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$reportid of class Reports constructor expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportType.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$current_language might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -44097,9 +42309,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot cast mixed to float\\.$#',
+	'identifier' => 'cast.double',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot use array destructuring on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonArray',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Function getFieldByReportLabel\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function getReportFieldValue\\(\\) should return array\\{value\\: string, type\\: string\\|null\\}\\|string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
@@ -44139,6 +42369,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function htmlentities expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of class CurrencyField constructor expects float\\|int, float\\|int\\|string\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -44151,7 +42387,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$id of function getSingleFieldValue expects int, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$value of function decimalFormat expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$currencySymbol of static method CurrencyField\\:\\:appendCurrencySymbol\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#4 \\$id of function getSingleFieldValue expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
@@ -44217,6 +42465,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot use array destructuring on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonArray',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\!\\= between \'D\'\\|\'DT\'\\|\'T\' and \'\' will always evaluate to true\\.$#',
 	'identifier' => 'notEqual.alwaysTrue',
 	'count' => 1,
@@ -44235,9 +42489,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$array of function array_push expects array, list\\<string\\>\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$blockid of function getBlockName expects int, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string, null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$roleId of function getParentRole expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
@@ -44265,6 +42537,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, list\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$rpt_fldr_id of static method Reports\\:\\:getReportSharingQuery\\(\\) expects int\\|string\\|false, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -44285,12 +42563,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#4 \\$allColumnsListByBlocks of method Reports\\:\\:getBlockFieldList\\(\\) expects array\\<int\\|string, array\\<string, string\\>\\>, array\\<int\\|string, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter &\\$module_columnlist by\\-ref type of method Reports\\:\\:fixGetColumnsListbyBlockForInventory\\(\\) expects array\\<string, string\\>, array\\<string, mixed\\> given\\.$#',
-	'identifier' => 'parameterByRef.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
@@ -44481,6 +42753,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$address of method PHPMailer\\:\\:addAddress\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -44512,6 +42790,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$roleid of function getRoleName expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
@@ -44568,6 +42852,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$name of static method VTScheduledReport\\:\\:generateRecipientOption\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
@@ -44631,6 +42921,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/actions/Save.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot use array destructuring on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonArray',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/dashboards/ChartReportWidget.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Iterating over an object of an unknown class Value\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
@@ -44655,6 +42951,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 6,
+	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot call method get\\(\\) on Vtiger_Field_Model\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -44676,6 +42984,12 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot call method set\\(\\) on Vtiger_Field_Model\\|false\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 5,
+	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot use array destructuring on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonArray',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
@@ -44721,7 +43035,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$data of method VerticalbarChart\\:\\:sortReportByMonth\\(\\) expects array\\{labels\\: array\\<int, string\\>, values\\: array\\<int, mixed\\>, links\\: array\\<int, string\\>\\}, array\\{labels\\: non\\-empty\\-list\\|null, values\\: array\\<int\\<0, max\\>, non\\-empty\\-list\\<float\\|int\\>\\>, links\\: list\\<string\\>, type\\: \'multiBar\'\\|\'singleBar\', data_labels\\: list\\<string\\>, data_type\\: list\\<string\\>, graph_label\\: string\\} given\\.$#',
+	'message' => '#^Parameter \\#1 \\$data of method VerticalbarChart\\:\\:sortReportByMonth\\(\\) expects array\\{labels\\: array\\<int, string\\>, values\\: array\\<int, mixed\\>, links\\: array\\<int, string\\>\\}, array\\{labels\\: non\\-empty\\-list\\<string\\>\\|null, values\\: array\\<int\\<0, max\\>, non\\-empty\\-list\\<float\\|int\\>\\>, links\\: list\\<string\\>, type\\: \'multiBar\'\\|\'singleBar\', data_labels\\: list\\<string\\>, data_type\\: list\\<string\\>, graph_label\\: string\\} given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
@@ -44807,6 +43121,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Reports_Folder_Model\\:\\:getName\\(\\) should return string but returns Value\\.$#',
 	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string, object given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
@@ -44987,6 +43307,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot use array destructuring on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonArray',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
@@ -45237,6 +43563,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Report.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, list\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/Report.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
@@ -45327,6 +43659,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function substr expects string, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -45334,6 +43672,18 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$timezoneId of function date_default_timezone_set expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of function getUserEmail expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of function getUserFullName expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
@@ -45372,6 +43722,12 @@ $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_RecordStructure_Model\\:\\:getSecondaryModuleRecordStructure\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot use array destructuring on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonArray',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
 ];
 $ignoreErrors[] = [
@@ -45445,6 +43801,12 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/ChartEdit.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot use array destructuring on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonArray',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/views/ChartSaveAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Iterating over an object of an unknown class Value\\.$#',
@@ -45897,8 +44259,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$message of static method SMSNotifier\\:\\:fireSendSMS\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$sourceRecordId of function relateEntities expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#5 \\$destinationRecordIds of function relateEntities expects array\\<int\\|string\\>\\|int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Part \\$providertype \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
 ];
@@ -46026,6 +44412,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
 ];
 $ignoreErrors[] = [
@@ -46219,6 +44611,24 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/ext/SMSProvider.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 7,
+	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method TextAnywhere\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
@@ -46503,6 +44913,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATell.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_ClickATell_Provider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
 	'identifier' => 'parameter.defaultValue',
 	'count' => 1,
@@ -46695,6 +45111,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_IndiaSms_Provider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
 	'identifier' => 'parameter.defaultValue',
 	'count' => 1,
@@ -46861,6 +45283,12 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_MyProvider_Provider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
@@ -47139,6 +45567,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 7,
+	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_TextAnywhere_Provider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
 	'identifier' => 'parameter.defaultValue',
 	'count' => 1,
@@ -47242,6 +45688,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function urlencode expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function split expects string, float\\|int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
@@ -47421,6 +45873,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property VTSMSTask\\:\\:\\$cache has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -47583,6 +46041,36 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Part \\$where \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
@@ -47597,6 +46085,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property SalesOrder\\:\\:\\$billadr_table has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property SalesOrder\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
 ];
@@ -47781,6 +46275,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SalesOrder/models/MassEditRecordStructure.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\*" between non\\-falsy\\-string and 100 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method CRMEntity\\:\\:getRelatedContactsIds\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -47865,7 +46365,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function decimalFormat expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
@@ -47885,6 +46397,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property ServiceContracts\\:\\:\\$IsCustomModule has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property ServiceContracts\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
@@ -48105,7 +46623,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset string on mixed\\.$#',
+	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Services/Services.php',
@@ -48237,7 +46755,67 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$productid of function getBaseConversionRateForProduct expects int, int\\|string\\|null given\\.$#',
+	'message' => '#^Offset \'LBL_LIST_SERVICE_NAME\' might not exist on array\\<string, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'LBL_PB_LIST_PRICE\' might not exist on array\\<string, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'LBL_SERVICE_UNIT_PRICE\' might not exist on array\\<string, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$lv_array of function setSessionVar expects array\\<string, mixed\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 11,
+	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$productid of function getBaseConversionRateForProduct expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 11,
+	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 6,
+	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$type of function getTaxId expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$type of function getTaxPercentage expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Services/Services.php',
@@ -48249,15 +46827,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 5,
+	'count' => 11,
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#5 \\$related of function setSessionVar expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 6,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
@@ -48269,6 +46847,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property Services\\:\\:\\$IsCustomModule has no type specified\\.$#',
 	'identifier' => 'missingType.property',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Services\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
@@ -48599,6 +47183,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_CronTasks_Record_Model\\:\\:getRunOnWeekdays\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Settings_CronTasks_Record_Model\\:\\:getRuntimeState\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Record.php',
 ];
@@ -49041,7 +47631,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/CustomerPortal/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'widgets\' might not exist on array\\{\\}\\|array\\{url\\: mixed, default_assignee\\: mixed, support_notification\\: mixed, announcement\\: mixed, shortcuts\\: mixed, widgets\\: mixed\\}\\.$#',
+	'message' => '#^Offset \'widgets\' might not exist on array\\{\\}\\|array\\{url\\: mixed, default_assignee\\: mixed, support_notification\\: mixed, announcement\\: mixed, shortcuts\\: string, widgets\\: string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/CustomerPortal/models/Module.php',
@@ -50537,6 +49127,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$value$#',
 	'identifier' => 'parameter.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$grpId of function deleteGroupRelatedSharingRules expects int\\|string, float\\|int given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
 ];
@@ -53361,6 +51957,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerRule.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property Vtiger_MailScannerRule\\:\\:\\$actions has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -53805,6 +52407,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function validateServerName expects string, Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/MailConverter/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property Settings_MailConverter_Record_Model\\:\\:\\$module has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -53981,6 +52589,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_MailConverter_RuleRecord_Model\\:\\:save\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/models/RuleRecord.php',
 ];
@@ -54201,6 +52815,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/ModuleManager/models/Extension.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/ModuleManager/models/Extension.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property Settings_ModuleManager_Extension_Model\\:\\:\\$EXTENSION_LOOKUP_URL has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -54264,6 +52884,12 @@ $ignoreErrors[] = [
 	'message' => '#^Method Settings_ModuleManager_Module_Model\\:\\:getModulesSupportingSequenceNumbering\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/ModuleManager/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$modules of function vtlib_toggleModuleAccess expects list\\<string\\>\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Settings/ModuleManager/models/Module.php',
 ];
 $ignoreErrors[] = [
@@ -54887,7 +53513,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, list\\<mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 9,
+	'count' => 10,
 	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
 ];
 $ignoreErrors[] = [
@@ -54935,6 +53561,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$roleIdList$#',
 	'identifier' => 'parameter.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
 ];
@@ -55895,6 +54527,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Roles_Record_Model\\:\\:setParent\\(\\) has parameter \\$parentRole with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$roleId of function deleteRoleRelatedSharingRules expects string, float\\|int given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
 ];
@@ -58071,6 +56709,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$request of method Webform_CheckCaptcha\\:\\:checkCaptchaNow\\(\\) expects string, array\\<mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$remoteip of function recaptcha_check_answer expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -58977,6 +57621,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Workflows/models/ListView.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Loose comparison using \\!\\= between non\\-falsy\\-string and \'\' will always evaluate to true\\.$#',
+	'identifier' => 'notEqual.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Workflows/models/ListView.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Settings_Workflows_ListView_Model\\:\\:getListViewCount\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -59445,6 +58095,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Workflows/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Workflows/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Offset 0 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -59465,6 +58121,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset 3 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Workflows/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$currencyid of function getCurrencyName expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Workflows/models/Record.php',
 ];
@@ -59526,6 +58188,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Settings/Workflows/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Workflows/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -60495,6 +59163,48 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$roleId of function getParentRole expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$roleId of function getRoleSubordinates expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$roleId of function getSubordinateRoleAndUsers expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$roleid of function getRoleInformation expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function escape_single_quotes expects string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$module of function populateRelatedSharingPrivileges expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#4 \\$relmodule of function populateRelatedSharingPrivileges expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$mod_share_permission$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -60587,6 +59297,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\+\\=" between mixed and 1 results in an error\\.$#',
 	'identifier' => 'assignOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'\\$currency_name \\= \\\\\'\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
@@ -60713,6 +59429,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\!\\= between int and \'\' will always evaluate to true\\.$#',
 	'identifier' => 'notEqual.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Loose comparison using \\=\\= between \'true\'\\|true and \'true\' will always evaluate to true\\.$#',
+	'identifier' => 'equal.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
@@ -60957,12 +59679,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$file_details of function validateImageFile expects string, array given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$from of function move_uploaded_file expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -61012,6 +59728,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function substr expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$user of function is_admin expects Users, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
@@ -61092,6 +59814,12 @@ $ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 4,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
@@ -61635,6 +60363,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function purifyHtmlEventAttributes expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/actions/SaveAjax.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#5 \\$user of function vtws_changePassword expects Users, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -62075,6 +60809,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Users_ListView_Model\\:\\:getOrderBySql\\(\\) has parameter \\$sortConditions with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/models/ListView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$user of function is_admin expects Users, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/models/ListView.php',
 ];
@@ -63597,15 +62337,33 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 7,
+	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 6,
+	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
+	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 7,
 	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
 ];
 $ignoreErrors[] = [
@@ -63617,6 +62375,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Part \\$where \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Vendors\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept array\\|TrackableObject\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
 ];
@@ -63934,6 +62698,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
@@ -64264,6 +63034,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
@@ -66063,20 +64839,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/Webforms.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type string supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method CRMEntity\\:\\:getActiveAdminId\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with string will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
@@ -66141,8 +64905,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'urlencodeenable\' does not exist on string\\.$#',
-	'identifier' => 'offsetAccess.notFound',
+	'message' => '#^Offset mixed on non\\-empty\\-array\\<string\\> in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.offset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
@@ -66159,7 +64923,31 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$publicid of static method Webforms_Model\\:\\:retrieveWithPublicId\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/capture.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/capture.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userId of static method Users_Record_Model\\:\\:getInstanceFromPreferenceFile\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/capture.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/capture.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
@@ -66267,13 +65055,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between 0\\|string and 1 results in an error\\.$#',
+	'message' => '#^Binary operation "\\+" between float and string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between float and string results in an error\\.$#',
+	'message' => '#^Binary operation "\\+" between mixed and 1 results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -66303,7 +65091,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0\\|string on mixed\\.$#',
+	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -66327,14 +65115,68 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method Webforms_Model\\:\\:getDescription\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Webforms_Model\\:\\:getEnabled\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Webforms_Model\\:\\:getFields\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method Webforms_Model\\:\\:getId\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Webforms_Model\\:\\:getName\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Webforms_Model\\:\\:getOwnerId\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Webforms_Model\\:\\:getPublicId\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Webforms_Model\\:\\:getReturnUrl\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Webforms_Model\\:\\:getRoundrobin\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Webforms_Model\\:\\:getRoundrobinOwnerId\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Webforms_Model\\:\\:getTargetModule\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
@@ -66411,7 +65253,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$fieldNames of method Webforms_Model\\:\\:setFields\\(\\) expects array, string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$fieldNames of method Webforms_Model\\:\\:setFields\\(\\) expects array, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$json of function json_decode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -66436,6 +65284,18 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$relatedRecordId of function vtws_add_related expects list\\<string\\>\\|string, non\\-empty\\-list\\<mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$required of method Webforms_Model\\:\\:setFields\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$value of method Webforms_Model\\:\\:setFields\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -66951,12 +65811,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'Users\' on 0\\|0\\.0\\|\'\'\\|\'0\'\\|array\\{\\}\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method forId\\(\\) on bool\\|VTEntityCache\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -67089,6 +65943,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -67096,6 +65956,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userid of method Users\\:\\:retrieveCurrentUserInfoFromFile\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$currencySymbol of static method CurrencyField\\:\\:appendCurrencySymbol\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
@@ -67680,6 +66546,18 @@ $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:setup\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowManager.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'class\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowManager.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'classpath\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowManager.inc',
 ];
 $ignoreErrors[] = [
@@ -68295,6 +67173,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset string\\|null might not exist on array\\{Task\\: \'Calendar\', Emails\\: \'Emails\'\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property VTWorkflowUtils\\:\\:\\$loggedInUser has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -68433,6 +67317,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkflowComponents.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function vtlib_isModuleActive expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkflowComponents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkflowComponents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkflowComponents.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$calendar_repeat_limit_date\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -68495,6 +67397,54 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Instantiated class vtigerCRM_Smarty not found\\.$#',
 	'identifier' => 'class.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/edittask.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'LBL_EDIT_TASK\' might not exist on array\\<string, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/edittask.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'LBL_EDIT_TASK_TITLE\' might not exist on array\\<string, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/edittask.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'LBL_ERROR_NOT_ADMIN\' might not exist on array\\<string, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/edittask.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'LBL_ERROR_NO_TASK\' might not exist on array\\<string, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/edittask.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'LBL_ERROR_NO_WORKFLOW\' might not exist on array\\<string, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/edittask.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, array\\<string, string\\>\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/edittask.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, array\\<string, string\\>\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/edittask.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\.\\.\\.\\$arrays of function array_merge expects array, array\\<string, string\\>\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/edittask.php',
 ];
@@ -69243,6 +68193,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#5 \\$destinationRecordIds of function relateEntities expects array\\<int\\|string\\>\\|int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 3,
@@ -69963,6 +68919,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of static method Vtiger_Functions\\:\\:extractNameEmail\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -69982,6 +68944,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$name of method PHPMailer\\:\\:addCC\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#5 \\$destinationRecordIds of function relateEntities expects array\\<int\\|string\\>\\|int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
@@ -70215,6 +69183,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$id of method CRMEntity\\:\\:trash\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -70413,6 +69387,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$currencyid of function getCurrencyName expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
@@ -70440,6 +69420,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function trim expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 6,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function getValidDBInsertDateTimeValue expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
@@ -70579,6 +69565,12 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset string on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 6,
+	'path' => __DIR__ . '/tests/Integration/Cron/DispatchTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Result of method FR_CronDispatcher\\:\\:releaseLock\\(\\) \\(void\\) is used\\.$#',

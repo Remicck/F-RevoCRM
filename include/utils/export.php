@@ -76,10 +76,12 @@ if ($allow_exports=='none' || ( $allow_exports=='admin' && ! is_admin($current_u
 <?php
 }
 
-/**Function convert line breaks to space in description during export
+/** Function convert line breaks to space in description during export
  * Pram $str - text
  * retrun type string
-*/
+ * @param string $str
+ * @return string|null
+ */
 function br2nl_vt($str)
 {
 	global $log;
@@ -128,10 +130,10 @@ function export($type){
 	if($search_type != 'includesearch' && $type != 'Calendar') {
 		$stdfiltersql = $oCustomView->getCVStdFilterSQL($viewid);
 		$advfiltersql = $oCustomView->getCVAdvFilterSQL($viewid);
-		if(isset($stdfiltersql) && $stdfiltersql != ''){
+		if($stdfiltersql != ''){
 			$query .= ' and '.$stdfiltersql;
 		}
-		if(isset($advfiltersql) && $advfiltersql != '') {
+		if($advfiltersql != '') {
 			$query .= ' and '.$advfiltersql;
 		}
 	}
@@ -275,11 +277,14 @@ exit;
  * this is to make sure that the data is sanitized before sending for export
  */
 class ExportUtils{
+	/** @var array<string, array<string, string|null>> */
 	var $fieldsArr = array();
+	/** @var array<string, mixed> */
 	var $picklistValues = array();
 	
 	/**
 	 * @param string $module
+	 * @param array<int, string> $fields_array
 	 */
 	function __construct($module, $fields_array)
 	{
@@ -288,6 +293,7 @@ class ExportUtils{
 	/**
 	 * @param string $module
 	 * @return void
+	 * @param array<int, string> $fields_array
 	 */
 	function ExportUtils($module, $fields_array){
 		// PHP4-style constructor.
@@ -300,6 +306,7 @@ class ExportUtils{
 	/**
 	 * @param string $module
 	 * @return void
+	 * @param array<int, string> $fields_array
 	 */
 	function __init($module, $fields_array){
 		$infoArr = self::getInformationArray($module);
@@ -314,7 +321,8 @@ class ExportUtils{
 	
 	/**
 	 * this function takes in an array of values for an user and sanitizes it for export
-	 * @param array $arr - the array of values
+	 * @param array<string, string|null> $arr
+	 * @return array<string, mixed>
 	 */
 	function sanitizeValues($arr){
 		global $current_user, $adb;
@@ -364,6 +372,7 @@ class ExportUtils{
 	/**
 	 * this function takes in a module name and returns the field information for it
 	 * @param string $module
+	 * @return array<string, array<string, string|null>>
 	 */
 	static function getInformationArray($module){
 		require_once 'include/utils/utils.php';

@@ -19,8 +19,9 @@ require_once 'includes/runtime/Cache.php';
 global $log;
 
 /** To retreive the mail server info resultset for the specified user
-  * @param $user -- The user object:: Type Object
+  * @param Users $user -- The user object:: Type Object
   * @returns  the mail server info resultset
+  * @return ADORecordSet|false
  */
 function getMailServerInfo($user)
 {
@@ -36,6 +37,7 @@ function getMailServerInfo($user)
 /** To get the Role of the specified user
   * @param int|string $userid -- The user Id:: Type integer
   * @returns  vtiger_roleid :: Type String
+  * @return string|null
  */
 function fetchUserRole($userid)
 {
@@ -78,6 +80,7 @@ function fetchUserGroupids($userid)
   *                                |
   *                        $tabidn=>Array(actionid1=>permission, actionid2=>permission,...,actionidn=>permission))
   *
+  * @return array<int|string, array<int|string, string|null>>
  */
 
 function getTabsUtilityActionPermission($profileid)
@@ -112,7 +115,7 @@ function getTabsUtilityActionPermission($profileid)
 	return $check;
 
 }
-/**This Function returns the Default Organisation Sharing Action Array for all modules whose sharing actions are editable
+/** This Function returns the Default Organisation Sharing Action Array for all modules whose sharing actions are editable
   * The result array will be in the following format:
   * Arr=(tabid1=>Sharing Action Id,
   *      tabid2=>SharingAction Id,
@@ -120,6 +123,7 @@ function getTabsUtilityActionPermission($profileid)
   *            |
   *            |
   *      tabid3=>SharingAcion Id)
+  * @return array<int|string, mixed>
   */
 
 function getDefaultSharingEditAction()
@@ -130,6 +134,7 @@ function getDefaultSharingEditAction()
 	//retreiving the standard permissions
 	$sql= "select * from vtiger_def_org_share where editstatus=0";
 	$result = $adb->pquery($sql, array());
+	$copy = array();
 	$permissionRow=$adb->fetch_array($result);
 	do
 	{
@@ -144,7 +149,7 @@ function getDefaultSharingEditAction()
 	return $copy;
 
 }
-/**This Function returns the Default Organisation Sharing Action Array for modules with edit status in (0,1)
+/** This Function returns the Default Organisation Sharing Action Array for modules with edit status in (0,1)
   * The result array will be in the following format:
   * Arr=(tabid1=>Sharing Action Id,
   *      tabid2=>SharingAction Id,
@@ -152,6 +157,7 @@ function getDefaultSharingEditAction()
   *            |
   *            |
   *      tabid3=>SharingAcion Id)
+  * @return array<int|string, mixed>
   */
 function getDefaultSharingAction()
 {
@@ -161,6 +167,7 @@ function getDefaultSharingAction()
 	//retreivin the standard permissions
 	$sql= "select * from vtiger_def_org_share where editstatus in(0,1)";
 	$result = $adb->pquery($sql, array());
+	$copy = array();
 	$permissionRow=$adb->fetch_array($result);
 	do
 	{
@@ -176,7 +183,7 @@ function getDefaultSharingAction()
 }
 
 
-/**This Function returns the Default Organisation Sharing Action Array for all modules
+/** This Function returns the Default Organisation Sharing Action Array for all modules
   * The result array will be in the following format:
   * Arr=(tabid1=>Sharing Action Id,
   *      tabid2=>SharingAction Id,
@@ -184,6 +191,7 @@ function getDefaultSharingAction()
   *            |
   *            |
   *      tabid3=>SharingAcion Id)
+  * @return array<int|string, string|null>
   */
 function getAllDefaultSharingAction()
 {
@@ -239,7 +247,7 @@ $log->debug("Entering updateUser2RoleMapping(".$roleid.",".$userid.") method ...
 /** Function to get the vtiger_role name from the vtiger_roleid
   * @param string $roleid -- Role Id:: Type varchar
   * @returns $rolename -- Role Name:: Type varchar
-  *
+  * @return string|null
  */
 function getRoleName($roleid)
 {
@@ -254,9 +262,8 @@ function getRoleName($roleid)
 }
 
 /** Function to check if the currently logged in user is permitted to perform the specified action
-  * @param $module -- Module Name:: Type varchar
-  * @param $actionname -- Action Name:: Type varchar
-  * @param $recordid -- Record Id:: Type integer
+  * @param string $module -- Module Name:: Type varchar
+  * @param string $actionname -- Action Name:: Type varchar
   * @returns yes or no. If Yes means this action is allowed for the currently logged in user. If no means this action is not allowed for the currently logged in user
   *
  * @param int|string $record_id
@@ -277,6 +284,13 @@ function isPermitted($module,$actionname,$record_id='')
 	global $seclog;
 	require('user_privileges/user_privileges_'.$current_user->id.'.php');
 	require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+	/** @var bool $is_admin */
+	/** @var array<int, int> $profileGlobalPermission */
+	/** @var array<int, int> $profileTabsPermission */
+	/** @var array<int, array<int, int>> $profileActionPermission */
+	/** @var array<int, int> $defaultOrgSharingPermission */
+	/** @var array<string, list<int>> $subordinate_roles_users */
+	/** @var list<int> $current_user_groups */
 	$permission = "no";
 	$parenttab = isset($_REQUEST['parenttab']) ? $_REQUEST['parenttab'] : null;
 	if(($module == 'Users' || $module == 'Home' || $module == 'uploads') && $parenttab != 'Settings')
@@ -392,14 +406,11 @@ function isPermitted($module,$actionname,$record_id='')
 		}
 
 		//If modules is Products,Vendors,Faq,PriceBook then no sharing
-		if($record_id != '')
+		if(getTabOwnedBy($module) == 1)
 		{
-			if(getTabOwnedBy($module) == 1)
-			{
-				$permission = "yes";
-				$log->debug("Exiting isPermitted method ...");
-				return $permission;
-			}
+			$permission = "yes";
+			$log->debug("Exiting isPermitted method ...");
+			return $permission;
 		}
 
 		//Retreiving the RecordOwnerId
@@ -563,14 +574,11 @@ function isPermitted($module,$actionname,$record_id='')
 			{
 				if($module == 'Calendar')
 				{
-					$permission='yes';
-					if($module == 'Calendar') {
-						$activityType = vtws_getCalendarEntityType($record_id);
-						if($activityType == 'Events') {
-							$permission = isCalendarPermittedBySharing($record_id);
-						} else {
-							$permission = isToDoPermittedBySharing($record_id);
-						}
+					$activityType = vtws_getCalendarEntityType($record_id);
+					if($activityType == 'Events') {
+						$permission = isCalendarPermittedBySharing($record_id);
+					} else {
+						$permission = isToDoPermittedBySharing($record_id);
 					}
 					$log->debug("Exiting isPermitted method ...");
 					return $permission;
@@ -613,8 +621,7 @@ function isPermitted($module,$actionname,$record_id='')
 
 /** Function to check if the currently logged in user has Read Access due to Sharing for the specified record
   * @param string $module -- Module Name:: Type varchar
-  * @param $actionid -- Action Id:: Type integer
-  * @param $recordid -- Record Id:: Type integer
+  * @param int|string $actionid -- Action Id:: Type integer
   * @param int|string $tabid -- Tab Id:: Type integer
   * @returns yes or no. If Yes means this action is allowed for the currently logged in user. If no means this action is not allowed for the currently logged in user
  * @param int|string $record_id
@@ -627,6 +634,7 @@ function isReadPermittedBySharing($module,$tabid,$actionid,$record_id)
 	global $adb;
 	global $current_user;
 	require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+	/** @var array<int, list<int>> $related_module_share */
 	$ownertype='';
 	$ownerid='';
 	$sharePer='no';
@@ -688,7 +696,7 @@ function isReadPermittedBySharing($module,$tabid,$actionid,$record_id)
 	}
 
 	//Checking for the Related Sharing Permission
-	$relatedModuleArray=$related_module_share[$tabid];
+	$relatedModuleArray=$related_module_share[$tabid] ?? null;
 	if(is_array($relatedModuleArray))
 	{
 		foreach($relatedModuleArray as $parModId)
@@ -756,8 +764,7 @@ function isReadPermittedBySharing($module,$tabid,$actionid,$record_id)
 
 /** Function to check if the currently logged in user has Write Access due to Sharing for the specified record
   * @param string $module -- Module Name:: Type varchar
-  * @param $actionid -- Action Id:: Type integer
-  * @param $recordid -- Record Id:: Type integer
+  * @param int|string $actionid -- Action Id:: Type integer
   * @param int|string $tabid -- Tab Id:: Type integer
   * @returns yes or no. If Yes means this action is allowed for the currently logged in user. If no means this action is not allowed for the currently logged in user
  * @param int|string $record_id
@@ -770,6 +777,7 @@ function isReadWritePermittedBySharing($module,$tabid,$actionid,$record_id)
 	global $adb;
 	global $current_user;
 	require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+	/** @var array<int, list<int>> $related_module_share */
 	$ownertype='';
 	$ownerid='';
 	$sharePer='no';
@@ -830,7 +838,7 @@ function isReadWritePermittedBySharing($module,$tabid,$actionid,$record_id)
 		}
 	}
 	//Checking for the Related Sharing Permission
-	$relatedModuleArray=$related_module_share[$tabid];
+	$relatedModuleArray=$related_module_share[$tabid] ?? null;
 	if(is_array($relatedModuleArray))
 	{
 		foreach($relatedModuleArray as $parModId)
@@ -899,6 +907,7 @@ function isReadWritePermittedBySharing($module,$tabid,$actionid,$record_id)
   * @param int|string $profileid -- Profile Id:: Type integer
   * @returns Profile Gloabal Permission Array in the following format:
   * $profileGloblaPermisson=Array($viewall_actionid=>permission, $editall_actionid=>permission)
+  * @return array<int|string, string|null>
  */
 function getProfileGlobalPermission($profileid)
 {
@@ -909,6 +918,7 @@ $log->debug("Entering getProfileGlobalPermission(".$profileid.") method ...");
   $result = $adb->pquery($sql, array($profileid));
   $num_rows = $adb->num_rows($result);
 
+  $copy = array();
   for($i=0; $i<$num_rows; $i++)
   {
 	$act_id = $adb->query_result($result,$i,"globalactionid");
@@ -925,6 +935,7 @@ $log->debug("Entering getProfileGlobalPermission(".$profileid.") method ...");
   * @param int|string $profileid -- Profile Id:: Type integer
   * @returns Profile Tabs Permission Array in the following format:
   * $profileTabPermisson=Array($tabid1=>permission, $tabid2=>permission,........., $tabidn=>permission)
+  * @return array<int|string, string|null>
  */
 function getProfileTabsPermission($profileid)
 {
@@ -963,6 +974,7 @@ $log->debug("Exiting getProfileTabsPermission method ...");
   *                        $tabid2=>Array(actionid1=>permission, actionid2=>permission,...,actionidn=>permission),
   *                                |
   *                        $tabidn=>Array(actionid1=>permission, actionid2=>permission,...,actionidn=>permission))
+  * @return array<int|string, array<int|string, string|null>>
  */
 function getProfileActionPermission($profileid)
 {
@@ -1005,6 +1017,7 @@ $log->debug("Exiting getProfileActionPermission method ...");
   *                        $tabid2=>Array(actionid1=>permission, actionid2=>permission,...,actionidn=>permission),
   *                                |
   *                        $tabidn=>Array(actionid1=>permission, actionid2=>permission,...,actionidn=>permission))
+  * @return array<int|string, array<int|string, string|null>>
  */
 function getProfileAllActionPermission($profileid)
 {
@@ -1028,6 +1041,7 @@ $log->debug("Exiting getProfileAllActionPermission method ...");
 
 /** Function to get all  the vtiger_role information
   * @returns $allRoleDetailArray-- Array will contain the details of all the vtiger_roles. RoleId will be the key:: Type array
+  * @return array<string, array{0: string|null, 1: string|null, 2: string}>
  */
 function getAllRoleDetails()
 {
@@ -1082,6 +1096,7 @@ $log->debug("Entering getAllRoleDetails() method ...");
   * @param string $roleid -- RoleId :: Type varchar
   * @returns $roleInfoArray-- RoleInfoArray in the following format:
   *       $roleInfo=Array($roleId=>Array($rolename,$parentrole,$roledepth,$immediateParent));
+  * @return array<string, array{0: string|null, 1: string|null, 2: string|null, 3: string}>
  */
 function getRoleInformation($roleid)
 {
@@ -1107,10 +1122,10 @@ function getRoleInformation($roleid)
 }
 
 /** Function to get the vtiger_role related vtiger_users
-  * @param $roleid -- RoleId :: Type varchar
   * @returns $roleUsers-- Role Related User Array in the following format:
   *       $roleUsers=Array($userId1=>$userName,$userId2=>$userName,........,$userIdn=>$userName));
  * @param string $roleId
+ * @return array<int|string, string>
  */
 function getRoleUsers($roleId)
 {
@@ -1133,10 +1148,10 @@ function getRoleUsers($roleId)
 
 
 /** Function to get the vtiger_role related user ids
-  * @param $roleid -- RoleId :: Type varchar
   * @returns $roleUserIds-- Role Related User Array in the following format:
   *       $roleUserIds=Array($userId1,$userId2,........,$userIdn);
  * @param string $roleId
+ * @return list<string>
  */
 
 function getRoleUserIds($roleId)
@@ -1159,10 +1174,10 @@ function getRoleUserIds($roleId)
 }
 
 /** Function to get the vtiger_role and subordinate vtiger_users
-  * @param $roleid -- RoleId :: Type varchar
   * @returns $roleSubUsers-- Role and Subordinates Related Users Array in the following format:
   *       $roleSubUsers=Array($userId1=>$userName,$userId2=>$userName,........,$userIdn=>$userName));
  * @param string $roleId
+ * @return array<int|string, string|null>
  */
 function getRoleAndSubordinateUsers($roleId)
 {
@@ -1186,10 +1201,10 @@ function getRoleAndSubordinateUsers($roleId)
 }
 
 /** Function to get the vtiger_role and subordinate Information for the specified vtiger_roleId
-  * @param $roleid -- RoleId :: Type varchar
   * @returns $roleSubInfo-- Role and Subordinates Information array in the following format:
   *       $roleSubInfo=Array($roleId1=>Array($rolename,$parentrole,$roledepth,$immediateParent), $roleId2=>Array($rolename,$parentrole,$roledepth,$immediateParent),.....);
  * @param string $roleId
+ * @return array<string, array{0: string|null, 1: string|null, 2: string|null}>
  */
 function getRoleAndSubordinatesInformation($roleId)
 {
@@ -1229,10 +1244,10 @@ function getRoleAndSubordinatesInformation($roleId)
 
 
 /** Function to get the vtiger_role and subordinate vtiger_role ids
-  * @param $roleid -- RoleId :: Type varchar
   * @returns $roleSubRoleIds-- Role and Subordinates RoleIds in an Array in the following format:
   *       $roleSubRoleIds=Array($roleId1,$roleId2,........,$roleIdn);
  * @param string $roleId
+ * @return list<string>
  */
 function getRoleAndSubordinatesRoleIds($roleId)
 {
@@ -1259,8 +1274,7 @@ function getRoleAndSubordinatesRoleIds($roleId)
 }
 
 /** Function to delete the vtiger_role related sharing rules
-  * @param $roleid -- RoleId :: Type varchar
- * @param float|int $roleId
+ * @param string $roleId -- RoleId :: Type varchar
  * @return void
  */
 function deleteRoleRelatedSharingRules($roleId)
@@ -1301,8 +1315,7 @@ function deleteRoleRelatedSharingRules($roleId)
 }
 
 /** Function to delete the group related sharing rules
-  * @param $roleid -- RoleId :: Type varchar
- * @param float|int $grpId
+ * @param int|string $grpId
  * @return void
  */
 function deleteGroupRelatedSharingRules($grpId)
@@ -1345,6 +1358,7 @@ function deleteGroupRelatedSharingRules($grpId)
 /** Function to get userid and username of all vtiger_users
   * @returns $userArray -- User Array in the following format:
   * $userArray=Array($userid1=>$username, $userid2=>$username,............,$useridn=>$username);
+  * @return array<int|string, string>
  */
 function getAllUserName()
 {
@@ -1371,6 +1385,7 @@ function getAllUserName()
 /** Function to get groupid and groupname of all vtiger_groups
   * @returns $grpArray -- Group Array in the following format:
   * $grpArray=Array($grpid1=>$grpname, $grpid2=>$grpname,............,$grpidn=>$grpname);
+  * @return array<int|string, string|null>
  */
 function getAllGroupName()
 {
@@ -1396,6 +1411,7 @@ function getAllGroupName()
 /** This function is to delete the organisation level sharing rule
   * It takes the following input parameters:
   *     $shareid -- Id of the Sharing Rule to be updated
+  * @param int|string $shareid
   * @return void
   */
 function deleteSharingRule($shareid)
@@ -1451,7 +1467,7 @@ function getDataShareTableName()
 }
 
 /** Function to get the Data Share Table Name from the speciified type string
- *  @param $typeString -- Datashare Type Sting :: Type Varchar
+ *  @param string $typeString -- Datashare Type Sting :: Type Varchar
  *  @returns Table Name -- Type Varchar
  *
  * @return string
@@ -1473,6 +1489,7 @@ function getDSTableNameForType($typeString)
   *This function will return the vtiger_profiles associated to the specified vtiger_users in an Array in the following format:
   *     $userProfileArray=(profileid1,profileid2,profileid3,...,profileidn);
   * @param int|string $userId
+  * @return list<string>
   */
 function getUserProfile($userId)
 {
@@ -1501,6 +1518,7 @@ function getUserProfile($userId)
   *     $gloabalPerrArray=(view all action id=>permission,
 			   edit all action id=>permission)							);
   * @param int|string $userId
+  * @return array<int|string, string|null>
   */
 function getCombinedUserGlobalPermissions($userId)
 {
@@ -1548,6 +1566,7 @@ function getCombinedUserGlobalPermissions($userId)
   *     $tabPerrArray=(tabid1=>permission,
   *			   tabid2=>permission)							);
   * @param int|string $userId
+  * @return array<int|string, int|string|null>
   */
 function getCombinedUserTabsPermissions($userId)
 {
@@ -1594,6 +1613,7 @@ function getCombinedUserTabsPermissions($userId)
   *     $actionPerrArray=(tabid1=>permission,
   *			   tabid2=>permission);
  * @param int|string $userId
+ * @return array<int|string, array<int|string, string|null>>
  */
 function getCombinedUserActionPermissions($userId)
 {
@@ -1678,6 +1698,7 @@ function getParentRole($roleId)
   * @returns  subordinate vtiger_role array in the following format:
   *     $subordinateRoleArray=(roleid1,roleid2,.......,roleidn);
  * @param string $roleId
+ * @return list<string>
  */
 function getRoleSubordinates($roleId)
 {
@@ -1722,6 +1743,7 @@ function getRoleSubordinates($roleId)
 						|
 				   vtiger_roleidn=>Array(userid1,userid2,userid3));
  * @param string $roleId
+ * @return array<string, array<int|string, string>>
  */
 function getSubordinateRoleAndUsers($roleId)
 {
@@ -1741,12 +1763,16 @@ function getSubordinateRoleAndUsers($roleId)
 
 }
 
+/**
+ * @return list<int>
+ */
 function getCurrentUserProfileList()
 {
 	global $log;
 	$log->debug("Entering getCurrentUserProfileList() method ...");
 		global $current_user;
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
+		/** @var list<int> $current_user_profiles */
 		$profList = array();
 		$i=0;
 		foreach ($current_user_profiles as $profid)
@@ -1760,6 +1786,10 @@ function getCurrentUserProfileList()
 }
 
 
+/**
+ * @param int|string|false $userid
+ * @return list<int>
+ */
 function getCurrentUserGroupList($userid = false) {
 	global $log;
 	$log->debug("Entering getCurrentUserGroupList() method ...");
@@ -1769,6 +1799,7 @@ function getCurrentUserGroupList($userid = false) {
 	}
 
 	require('user_privileges/user_privileges_' . $userid . '.php');
+	/** @var list<int> $current_user_groups */
 	$grpList = array();
 	if (sizeof($current_user_groups) > 0) {
 		$i = 0;
@@ -1783,6 +1814,7 @@ function getCurrentUserGroupList($userid = false) {
 
 /**
  * @param string $module
+ * @return list<int|string|null>
  */
 function getWriteSharingGroupsList($module)
 {
@@ -1806,12 +1838,14 @@ function getWriteSharingGroupsList($module)
 }
 
 /**
+ * @param array<int|string|null> $array
  * @param string $data_type
+ * @return list<int|string|null>
  */
 function constructList($array,$data_type)
 {
 	global $log;
-	$log->debug("Entering constructList(".$array.",".$data_type.") method ...");
+	$log->debug("Entering constructList(".print_r($array, true).",".$data_type.") method ...");
 	$list= array();
 	if(sizeof($array) > 0)
 	{
@@ -1849,7 +1883,10 @@ function getListViewSecurityParameter($module)
 	{
 			require('user_privileges/user_privileges_'.$current_user->id.'.php');
 			require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+			/** @var string $current_user_parent_role_seq */
+			/** @var list<int> $current_user_groups */
 	}
+	$sec_query = '';
 	if($module == 'Leads')
 	{
 		$sec_query .= " and (
@@ -1926,7 +1963,7 @@ function getListViewSecurityParameter($module)
 	{
 		require_once('modules/Calendar/CalendarCommon.php');
 		$shared_ids = getSharedCalendarId($current_user->id);
-		if(isset($shared_ids) && $shared_ids != '')
+		if($shared_ids != '')
 			$condition = " or (vtiger_crmentity.smownerid in($shared_ids) and vtiger_activity.visibility = 'Public')";
 		else
 			$condition = null;
@@ -2045,6 +2082,7 @@ function getListViewSecurityParameter($module)
 
 /**
  * @param string $module
+ * @return ADORecordSet|false
  */
 function get_current_user_access_groups($module)
 {
@@ -2080,8 +2118,9 @@ function get_current_user_access_groups($module)
 	return $result;
 }
 /** Function to get the Group Id for a given group groupname
- *  @param $groupname -- Groupname
+ *  @param string $groupname -- Groupname
  *  @returns Group Id -- Type Integer
+ *  @return int|string
  */
 
 function getGrpId($groupname)
@@ -2100,11 +2139,12 @@ function getGrpId($groupname)
 }
 
 /** Function to check permission to access a vtiger_field for a given user
-  * @param $fld_module -- Module :: Type String
+  * @param string $fld_module -- Module :: Type String
   * @param int|string $userid -- User Id :: Type integer
   * @param string $fieldname -- Field Name :: Type varchar
   * @returns $rolename -- Role Name :: Type varchar
   *
+ * @param string $accessmode
  * @return string
  */
 function getFieldVisibilityPermission($fld_module, $userid, $fieldname, $accessmode='readonly')
@@ -2122,6 +2162,8 @@ function getFieldVisibilityPermission($fld_module, $userid, $fieldname, $accessm
 	}
 
 	require('user_privileges/user_privileges_'.$userid.'.php');
+	/** @var bool $is_admin */
+	/** @var array<int, int> $profileGlobalPermission */
 
 	/* Asha: Fix for ticket #4508. Users with View all and Edit all permission will also have visibility permission for all fields */
 	if($is_admin || $profileGlobalPermission[1] == 0 || $profileGlobalPermission[2] ==0)
@@ -2173,6 +2215,7 @@ function getFieldVisibilityPermission($fld_module, $userid, $fieldname, $accessm
  * @param $tablename -- tablename :: Type String
  * @param string $columnname -- columnname :: Type String
  * @param string $module -- Module Name :: Type varchar
+ * @param string $accessmode
  * @return string
  */
 function getColumnVisibilityPermission($userid, $columnname, $module, $accessmode='readonly')
@@ -2196,7 +2239,7 @@ function getColumnVisibilityPermission($userid, $columnname, $module, $accessmod
 
 /** Function to get the permitted module name Array with presence as 0
   * @returns permitted module name Array :: Type Array
-  *
+  * @return list<string|null>
  */
 function getPermittedModuleNames()
 {
@@ -2206,6 +2249,10 @@ function getPermittedModuleNames()
 	$permittedModules=Array();
 	require('user_privileges/user_privileges_'.$current_user->id.'.php');
 	include('tabdata.php');
+	/** @var bool $is_admin */
+	/** @var array<int, int> $profileGlobalPermission */
+	/** @var array<int, int> $profileTabsPermission */
+	/** @var array<int, int> $tab_seq_array */
 
 	if($is_admin == false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1)
 	{
@@ -2239,13 +2286,17 @@ function getPermittedModuleNames()
 /**
  * Function to get the permitted module id Array with presence as 0
  * @global Users $current_user
- * @return Array Array of accessible tabids.
+ * @return list<int|string|null> Array of accessible tabids.
  */
 function getPermittedModuleIdList() {
 	global $current_user;
 	$permittedModules=Array();
 	require('user_privileges/user_privileges_'.$current_user->id.'.php');
 	include('tabdata.php');
+	/** @var bool $is_admin */
+	/** @var array<int, int> $profileGlobalPermission */
+	/** @var array<int, int> $profileTabsPermission */
+	/** @var array<int, int> $tab_seq_array */
 
 	if($is_admin == false && $profileGlobalPermission[1] == 1 &&
 			$profileGlobalPermission[2] == 1) {
@@ -2295,7 +2346,8 @@ function RecalculateSharingRules()
 /** Function to get the list of module for which the user defined sharing rules can be defined
   * @returns Array:: Type array
   *
-  * @param list<string>|bool $eliminateModules
+  * @param list<string>|false|null $eliminateModules
+  * @return list<string>
   */
 function getSharingModuleList($eliminateModules=false)
 {
@@ -2393,8 +2445,10 @@ function isCalendarPermittedForInvitee($module, $recordId)
 function isToDoPermittedBySharing($recordId) {
 	global $current_user;
 	require('user_privileges/user_privileges_'.$current_user->id.'.php');
+	/** @var array<int, int> $profileGlobalPermission */
 	$permission = 'no';
-	$recordOwnerId = end(getRecordOwnerId($recordId));
+	$recordOwnerArr = getRecordOwnerId($recordId);
+	$recordOwnerId = end($recordOwnerArr);
 	if (vtws_getOwnerType($recordOwnerId) == "Groups" || ($profileGlobalPermission[1] == 0 || $profileGlobalPermission[2] == 0)) {
 		$permission = "Yes";
 	} else {
@@ -2442,12 +2496,14 @@ function getNonAdminAccessControlQuery($module,$user,$scope=''){
 }
 
 /**
+ * @param string $query
+ * @param string $fromClause
  * @return string
  */
 function appendFromClauseToQuery($query,$fromClause) {
-	$query = preg_replace('/\s+/', ' ', $query);
-	$condition = substr($query, strripos($query,' where '),strlen($query));
-	$newQuery = substr($query, 0, strripos($query,' where '));
+	$query = (string) preg_replace('/\s+/', ' ', $query);
+	$condition = substr($query, (int) strripos($query,' where '),strlen($query));
+	$newQuery = substr($query, 0, (int) strripos($query,' where '));
 	$query = $newQuery.$fromClause.$condition;
 	return $query;
 }

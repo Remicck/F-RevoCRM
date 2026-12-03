@@ -18,22 +18,36 @@ require_once 'include/events/SqlResultIterator.inc';
 class EmailTemplate {
 	const MAX_DEPTH = 1;
 
+	/** @var string */
 	protected $module;
+	/** @var string|null */
 	protected $rawDescription;
+	/** @var string|null */
 	protected $processedDescription;
+	/** @var int|string */
 	protected $recordId;
+	/** @var bool */
 	protected $processed;
+	/** @var array<string, list<string>> */
 	protected $templateFields;
+	/** @var Users */
 	protected $user;
+	/** @var array<string, bool> */
 	protected $processedmodules;
+	/** @var array<string, list<string>> */
 	protected $referencedFields;
+	/** @var array<int|string, list<mixed>> */
 	protected $multiRefValues = array();
+	/** @var list<mixed> */
 	protected $multiRefIds = array();
+	/** @var bool */
 	public $removeTags = false;
 
 	/**
 	 * @param string $module
 	 * @param int|string $recordId
+	 * @param string $description
+	 * @param Users $user
 	 */
 	public function __construct($module, $description, $recordId, $user) {
 		$this->module = $module;
@@ -45,6 +59,7 @@ class EmailTemplate {
 
 	/**
 	 * @return void
+	 * @param string $description
 	 */
 	public function setDescription($description) {
         // Because if we have two dollars like this "$$" it's not working because it'll be like escape char
@@ -69,6 +84,7 @@ class EmailTemplate {
 
 	/**
 	 * @param string $module
+	 * @return list<string>
 	 */
 	private function getTemplateVariableListForModule($module) {
 		return $this->templateFields[strtolower($module)];
@@ -77,6 +93,7 @@ class EmailTemplate {
 	/**
 	 * @param float|int $depth
 	 * @return void
+	 * @param array{parentMeta: EntityMeta, referencedMeta: EntityMeta, field: string, id: int|string, owner?: bool}|null $params
 	 */
 	public function process($params, $depth=0) {
 		if($depth > self::MAX_DEPTH) {
@@ -92,6 +109,8 @@ class EmailTemplate {
 		$fieldColumnMapping = $meta->getFieldColumnMapping();
 		$columnTableMapping = $meta->getColumnTableMapping();
         $currentUsersModel = Users_Record_Model::getCurrentUserModel();
+		$referenceColumn = null;
+
 
 		if ($this->isProcessingReferenceField($params)) {
 			$parentFieldColumnMapping = $meta->getFieldColumnMapping();
@@ -189,7 +208,7 @@ class EmailTemplate {
 						//Emails are wrapping with hyperlinks, so skipping email fields as well
 						if($fieldModel->isReferenceField() || $fieldModel->isOwnerField() || in_array($fieldModel->get('uitype'), [13, 117])) {
 							if ($referenceColumn == 'contactid' && $this->module == 'Events') {
-								/**Getting multi reference record's reference/owner/uitype = 13 values 
+								/** Getting multi reference record's reference/owner/uitype = 13 values 
 								 * and storing it in a class variable, later we will glue them with comma(,)
 s								 */
 								$this->multiRefValues[$field][] = strip_tags($fieldModel->getDisplayValue($value, $row->get('vt_recordid')));
@@ -283,7 +302,7 @@ s								 */
 									$values[$fieldName], $module);
 						} elseif (strcasecmp($webserviceField->getFieldDataType(), 'datetime') === 0) {
 							if ($referenceColumn == 'contactid' && $this->module == 'Events') {
-								$$this->multiRefValues[$fieldName][] = $values[$fieldName];
+								$this->multiRefValues[$fieldName][] = $values[$fieldName];
 							} else {
 								$values[$fieldName] = $values[$fieldName];
 							}
@@ -308,7 +327,7 @@ s								 */
 						$needle = '$' . strtolower($this->module) . '-' . $parentFieldColumnMapping[$params['field']] . ':' . $column . '$';
 						//mergeing all multi reference fields with their respective values.
 						if ($this->module == 'Events' && $referenceColumn == 'contactid') {
-							$multiRefValues = $this->multiRefValues[array_search($column, $fieldColumnMapping)];
+							$multiRefValues = $this->multiRefValues[array_search($column, $fieldColumnMapping)] ?? null;
 							if (is_array($multiRefValues)) {
 								$replacer = implode(',', $this->multiRefValues[array_search($column, $fieldColumnMapping)]);
 							} else {
@@ -324,7 +343,7 @@ s								 */
 
 						$this->processedDescription = str_replace($needle, $replacer, $this->processedDescription);
 					}
-					if (!$params['owner'])
+					if (empty($params['owner']))
 						$this->processedmodules[$module] = true;
 				}
 			}
@@ -334,6 +353,8 @@ s								 */
 
 	/**
 	 * @return bool
+	 * @param array{parentMeta: EntityMeta, referencedMeta: EntityMeta, field: string, id: int|string, owner?: bool}|null $params
+	 * @phpstan-assert-if-true !null $params
 	 */
 	public function isProcessingReferenceField($params) {
 		if (!empty($params['referencedMeta'])
@@ -346,6 +367,9 @@ s								 */
 		return false;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getProcessedDescription() {
 		if (!$this->processed) {
 			$this->process(null);
@@ -367,6 +391,8 @@ s								 */
 
 	/**
 	 * @return bool
+	 * @param string $field
+	 * @param string $mod
 	 */
 	public function isActive($field, $mod) {
 		global $adb;

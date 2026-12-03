@@ -10,9 +10,12 @@
 
 class ConfigReader {
 
+	/** @var array<string, mixed> */
 	protected $properties = array();
+	/** @var string */
 	protected $name;
 
+	/** @var array<string, array<string, mixed>> */
 	static $propertiesCache = array();
 
 	//TODO - Instead of path to file, we may have to support sending the array/map directly
@@ -21,6 +24,7 @@ class ConfigReader {
 	/**
 	 * @param string $path
 	 * @param string $name
+	 * @param bool $force
 	 */
 	function  __construct($path, $name, $force = false) {
 		$this->load($path, $name, $force);
@@ -30,6 +34,7 @@ class ConfigReader {
 	 * @param string $path
 	 * @param string $name
 	 * @return void
+	 * @param bool $force
 	 */
 	function load($path, $name, $force = false) {
 		$this->name = $path;
@@ -44,6 +49,8 @@ class ConfigReader {
 
 	/**
 	 * @return void
+	 * @param string $key
+	 * @param mixed $value
 	 */
 	function setConfig($key, $value) {
 		if(empty($key)) return;
@@ -52,6 +59,10 @@ class ConfigReader {
 		self::$propertiesCache[$this->name] = $this->properties;
 	}
 
+	/**
+	 * @param string $key
+	 * @return mixed
+	 */
 	function getConfig($key) {
 		if(empty($key)) return '';
 		return $this->properties[$key];

@@ -52,6 +52,8 @@ function getPermittedFieldsQuery($module, $disp_view)
 
 	global $current_user;
 	require('user_privileges/user_privileges_'.$current_user->id.'.php');
+	/** @var bool $is_admin */
+	/** @var array<int, int> $profileGlobalPermission */
 
 	//To get the permitted blocks
 	$blockid_list = getPermittedBlocks($module, $disp_view);
@@ -82,6 +84,7 @@ function getFieldsListFromQuery($query)
 
 	$result = $adb->pquery($query, array());
 	$num_rows = $adb->num_rows($result);
+	$fields = '';
 
 	for($i=0; $i < $num_rows;$i++)
 	{

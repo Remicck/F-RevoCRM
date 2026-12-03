@@ -26,6 +26,7 @@ class Encryption
  	/**
  	 * @param string $inputString
  	 * @return string
+ 	 * @param int $byteLength
  	 */
  	function asc2bin($inputString, $byteLength=8)
 	{
@@ -44,6 +45,7 @@ class Encryption
 	/**
 	 * @param string $binaryInput
 	 * @return bool|string
+	 * @param int $byteLength
 	 */
 	function bin2asc($binaryInput, $byteLength=8)
 	{
@@ -59,7 +61,7 @@ class Encryption
 		{
 			// extract character's binary code
 			$charBinary = substr($binaryInput, $x, $byteLength);
-			$origStr .= chr(bindec($charBinary)); // conversion to ASCII.
+			$origStr .= chr((int) bindec($charBinary)); // conversion to ASCII.
 		}
 		return $origStr;
 	}
@@ -112,6 +114,11 @@ class Encryption
 		}
 		return base64_decode($data);
 	}
+	/**
+	 * @param string $string
+	 * @param string $key
+	 * @return string
+	 */
 	function x_Encrypt($string, $key)
 	{
 		for($i=0; $i<strlen($string); $i++)
@@ -124,6 +131,11 @@ class Encryption
 		return $string;
 	}
 
+	/**
+	 * @param string $string
+	 * @param string $key
+	 * @return string
+	 */
 	function x_Decrypt($string, $key)
 	{
 		for($i=0; $i<strlen($string); $i++)

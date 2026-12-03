@@ -34,13 +34,22 @@ class FR_BusinessDay {
     /** 週休の曜日を保持する設定名 */
     const SETTING_WEEKLY_HOLIDAYS = 'weekly_holidays';
 
-    /** 読み込み済みのマスタ（'Y-m-d' => day_type）。リクエスト内キャッシュ */
+    /**
+     * 読み込み済みのマスタ（'Y-m-d' => day_type）。リクエスト内キャッシュ
+     * @var array<string, mixed>
+     */
     private static $cache = array();
 
-    /** キャッシュ済みの年 */
+    /**
+     * キャッシュ済みの年
+     * @var array<int|string, bool>
+     */
     private static $loadedYears = array();
 
-    /** 週休の曜日のキャッシュ（未読込は null） */
+    /**
+     * 週休の曜日のキャッシュ（未読込は null）
+     * @var list<int>|null
+     */
     private static $weeklyHolidays = null;
 
     /**
@@ -49,7 +58,7 @@ class FR_BusinessDay {
      * 設定 > 休祝日マスタの画面で保存した値（vtiger_holiday_settings）を使う。
      * 未設定の場合は土日を既定とする。
      *
-     * @return array 0（日曜）〜6（土曜）の配列（昇順）
+     * @return list<int> 0（日曜）〜6（土曜）の配列（昇順）
      */
     public static function getWeeklyHolidays() {
         if (self::$weeklyHolidays !== null) {
@@ -76,8 +85,8 @@ class FR_BusinessDay {
     /**
      * 週休の曜日を保存する
      *
-     * @param array $weekdays 0（日曜）〜6（土曜）の配列。空配列なら週休なし
-     * @return array 保存した曜日の配列
+     * @param array<mixed> $weekdays 0（日曜）〜6（土曜）の配列。空配列なら週休なし
+     * @return list<int> 保存した曜日の配列
      */
     public static function setWeeklyHolidays($weekdays) {
         $weekdays = self::normalizeWeekdays($weekdays);
@@ -107,8 +116,8 @@ class FR_BusinessDay {
     /**
      * 曜日の配列を 0〜6 の重複なし昇順に整える
      *
-     * @param array|string $weekdays 配列またはカンマ区切りの文字列
-     * @return array
+     * @param array<mixed>|string|null $weekdays 配列またはカンマ区切りの文字列
+     * @return list<int>
      */
     public static function normalizeWeekdays($weekdays) {
         if (!is_array($weekdays)) {
@@ -280,7 +289,7 @@ class FR_BusinessDay {
             $to = $swap;
         }
 
-        $fromTimestamp = strtotime($from);
+        $fromTimestamp = (int) strtotime($from);
         $totalDays = (int) round((strtotime($to) - $fromTimestamp) / 86400) + 1;
 
         // 1. 週休の曜日から営業日数を求める
@@ -318,7 +327,7 @@ class FR_BusinessDay {
      * @param string $from 'Y-m-d'
      * @param string $to 'Y-m-d'
      * @param string|null $dayType 'holiday' / 'workday' / null（すべて）
-     * @return array 日付昇順の配列。各要素は holiday_date / holiday_name / day_type / holiday_type
+     * @return list<array<string, mixed>> 日付昇順の配列。各要素は holiday_date / holiday_name / day_type / holiday_type
      */
     public static function getRegisteredDays($from, $to, $dayType = null) {
         $from = self::normalize($from);

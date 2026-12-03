@@ -28,21 +28,36 @@ require_once 'include/QueryGenerator/EnhancedQueryGenerator.php';
 require_once 'include/ListView/ListViewController.php';
 require_once 'includes/runtime/Cache.php';
 
+/**
+ * @param Users $user
+ * @return bool
+ */
 function is_admin($user) {
 	return Vtiger_Functions::userIsAdministrator($user);
 }
 
+/**
+ * @return string
+ */
 function parse_calendardate() {
 	return Vtiger_Functions::currentUserJSDateFormat();
 }
 
 /**
  * @param bool $encode
+ * @template T
+ * @param T $string
+ * @return (T is string ? string|null : T)
  */
 function from_html($string, $encode = true) {
 	return Vtiger_Functions::fromHTML($string, $encode);
 }
 
+/**
+ * @template T
+ * @param T $string
+ * @return (T is string ? string : T)
+ */
 function fck_from_html($string) {
 	return Vtiger_Functions::fromHTML_FCK($string);
 }
@@ -50,6 +65,7 @@ function fck_from_html($string) {
 /**
  * @param bool $encode
  * @param string $string
+ * @return string
  */
 function popup_from_html($string, $encode = true) {
 	return Vtiger_Functions::fromHTML_Popup($string, $encode);
@@ -57,17 +73,24 @@ function popup_from_html($string, $encode = true) {
 
 /**
  * @param int|string $id
+ * @return numeric-string|null
  */
 function fetchCurrency($id) {
 	return Vtiger_Functions::userCurrencyId($id);
 }
 
+/**
+ * @param int|string $currencyid
+ * @param bool $show_symbol
+ * @return string|null
+ */
 function getCurrencyName($currencyid, $show_symbol = true) {
 	return Vtiger_Functions::getCurrencyName($currencyid, $show_symbol);
 }
 
 /**
  * @param string $module
+ * @return numeric-string|null
  */
 function getTabid($module) {
 	return Vtiger_Functions::getModuleId($module);
@@ -77,6 +100,7 @@ function getTabid($module) {
  * @param bool $onlyactive
  * @param int|string $tabid
  * @param string $fieldname
+ * @return int|string|false
  */
 function getFieldid($tabid, $fieldname, $onlyactive = true) {
 	return Vtiger_Functions::getModuleFieldId($tabid, $fieldname, $onlyactive);
@@ -84,6 +108,7 @@ function getFieldid($tabid, $fieldname, $onlyactive = true) {
 
 /**
  * @param string $module
+ * @return numeric-string|null
  */
 function getTabOwnedBy($module) {
 	return Vtiger_Functions::getModuleOwner($module);
@@ -91,23 +116,40 @@ function getTabOwnedBy($module) {
 
 /**
  * @param int|string $crmid
+ * @return string|null
  */
 function getSalesEntityType($crmid) {
 	return Vtiger_Functions::getCRMRecordType($crmid);
 }
 
+/**
+ * @param int|string $account_id
+ * @return string|null
+ */
 function getAccountName($account_id) {
 	return Vtiger_Functions::getCRMRecordLabel($account_id);
 }
 
+/**
+ * @param int|string $product_id
+ * @return string|null
+ */
 function getProductName($product_id) {
 	return Vtiger_Functions::getCRMRecordLabel($product_id);
 }
 
+/**
+ * @param int|string $potential_id
+ * @return string|null
+ */
 function getPotentialName($potential_id) {
 	return Vtiger_Functions::getCRMRecordLabel($potential_id);
 }
 
+/**
+ * @param int|string $contact_id
+ * @return string|null
+ */
 function getContactName($contact_id) {
 	return Vtiger_Functions::getCRMRecordLabel($contact_id);
 }
@@ -115,6 +157,8 @@ function getContactName($contact_id) {
 /**
  * @param int $row_count
  * @param string $module
+ * @param ADORecordSet|false $result
+ * @return string
  */
 function getFullNameFromQResult($result, $row_count, $module) {
 	return Vtiger_Deprecated::getFullNameFromQResult($result, $row_count, $module);
@@ -122,33 +166,56 @@ function getFullNameFromQResult($result, $row_count, $module) {
 
 /**
  * @param string $module
+ * @param array<string, mixed> $fieldValues
+ * @return string
  */
 function getFullNameFromArray($module, $fieldValues) {
 	return Vtiger_Deprecated::getFullNameFromArray($module, $fieldValues);
 }
 
+/**
+ * @param int|string $campaign_id
+ * @return string|null
+ */
 function getCampaignName($campaign_id) {
 	return Vtiger_Functions::getCRMRecordLabel($campaign_id);
 }
 
+/**
+ * @param int|string $vendor_id
+ * @return string|null
+ */
 function getVendorName($vendor_id) {
 	return Vtiger_Functions::getCRMRecordLabel($vendor_id);
 }
 
+/**
+ * @param int|string $quote_id
+ * @return string|null
+ */
 function getQuoteName($quote_id) {
 	return Vtiger_Functions::getCRMRecordLabel($quote_id);
 }
 
+/**
+ * @param int|string $pricebookid
+ * @return string|null
+ */
 function getPriceBookName($pricebookid) {
 	return Vtiger_Functions::getCRMRecordLabel($pricebookid);
 }
 
+/**
+ * @param int|string $so_id
+ * @return string|null
+ */
 function getSoName($so_id) {
 	return Vtiger_Functions::getCRMRecordLabel($so_id);
 }
 
 /**
  * @param int|string $groupid
+ * @return array{0?: string, 1?: int|string}
  */
 function getGroupName($groupid) {
 	return Vtiger_Functions::getGroupName($groupid);
@@ -156,6 +223,7 @@ function getGroupName($groupid) {
 
 /**
  * @param int|string $userid
+ * @return string|null
  */
 function getUserName($userid) {
 	return Vtiger_Functions::getUserName($userid);
@@ -163,22 +231,31 @@ function getUserName($userid) {
 
 /**
  * @param int|string $userid
+ * @return string
  */
 function getUserFullName($userid) {
 	return Vtiger_Functions::getUserRecordLabel($userid);
 }
 
 /**
- * @param string $parent_id
+ * @param int|string $parent_id
+ * @return string|null
  */
 function getParentName($parent_id) {
 	return Vtiger_Functions::getCRMRecordLabel($parent_id);
 	}
 
+/**
+ * @param string $cur_date_val
+ * @return string
+ */
 function getValidDisplayDate($cur_date_val) {
 	return Vtiger_Functions::currentUserDisplayDate($cur_date_val);
 }
 
+/**
+ * @return string
+ */
 function getNewDisplayDate() {
 	return Vtiger_Functions::currentUserDisplayDateNew();
 }
@@ -187,6 +264,7 @@ function getNewDisplayDate() {
  * in array format for a given id.
  * param $id - vtiger_currency id.
  * @param int|string $id
+ * @return array{rate: mixed, symbol: mixed}
  */
 function getCurrencySymbolandCRate($id) {
 	return Vtiger_Functions::getCurrencySymbolandRate($id);
@@ -195,6 +273,7 @@ function getCurrencySymbolandCRate($id) {
 /** This function returns the terms and condition from the database.
  * Takes no param and the return type is text.
  * @param string $moduleName
+ * @return string|null
  */
 function getTermsAndConditions($moduleName) {
 	return Vtiger_Functions::getInventoryTermsAndCondition($moduleName);
@@ -203,6 +282,7 @@ function getTermsAndConditions($moduleName) {
 /** This function returns a string with removed new line character, single quote, and back slash double quoute.
  * param $str - string to be converted.
  * @param string $str
+ * @return string|null
  */
 function br2nl($str) {
 	return Vtiger_Functions::br2nl($str);
@@ -214,6 +294,7 @@ function br2nl($str) {
  * This returns string type value
  * @param string $label
  * @param int|string $tabid
+ * @return string|null
  */
 function getBlockId($tabid, $label) {
 	return Vtiger_Deprecated::getBlockId($tabid, $label);
@@ -224,6 +305,7 @@ function getBlockId($tabid, $label) {
  * Takes the input parameter as $module - module name
  * This returns value string type
  * @param string $module
+ * @return string
  */
 function getParentTabFromModule($module) {
 	return Vtiger_Deprecated::getParentTabFromModule($module);
@@ -233,6 +315,7 @@ function getParentTabFromModule($module) {
  * This function is used to get the Parent Tab name for a given module.
  * Takes no parameter but gets the vtiger_parenttab value from form request
  * This returns value string type
+ * @return string
  */
 function getParentTab() {
 	return Vtiger_Deprecated::getParentTab();
@@ -240,12 +323,16 @@ function getParentTab() {
 
 /**
  * This function is used to set the Object values from the REQUEST values.
- * @param  object $focus reference $focus - reference of the object
+ * @param  CRMEntity $focus reference $focus - reference of the object
+ * @return null
  */
 function setObjectValuesFromRequest($focus) {
 	return Vtiger_Deprecated::copyValuesFromRequest($focus);
 }
 
+/**
+ * @return null
+ */
 function create_tab_data_file() {
 	return Vtiger_Deprecated::createModuleMetaFile();
 }
@@ -254,6 +341,7 @@ function create_tab_data_file() {
  * Function to write the vtiger_parenttabid and name to a flat file parent_tabdata.txt so that the data
  * is obtained from the file instead of repeated queries
  * returns null
+ * @return null
  */
 function create_parenttab_data_file() {
 	return Vtiger_Deprecated::createModuleGroupMetaFile();
@@ -262,6 +350,8 @@ function create_parenttab_data_file() {
 /**
  * @param bool $compute
  * @param string $module
+ * @param array<int|string>|int|string $ids_list
+ * @return array<int|string, string|null>
  */
 function getEntityName($module, $ids_list, $compute=true) {
 	if ($compute) {
@@ -274,6 +364,7 @@ function getEntityName($module, $ids_list, $compute=true) {
 /**
  * 	This function is used to decide the File Storage Path in where we will upload the file in the server.
  * 	return string $filepath  - filepath inwhere the file should be stored in the server will be return
+ * @return string
  */
 function decideFilePath() {
 	return Vtiger_Functions::initStorageFileDirectory();
@@ -281,8 +372,9 @@ function decideFilePath() {
 
 /**
  * 	This function is used to check whether the attached file is a image file or not
- * 	@param string $file_details  - vtiger_files array which contains all the uploaded file details
+ * 	@param array<string, mixed> $file_details
  * 	return string $save_image - true or false. if the image can be uploaded then true will return otherwise false.
+ * @return bool
  */
 function validateImageFile($file_details) {
 	return Vtiger_Functions::validateImage($file_details);
@@ -290,8 +382,9 @@ function validateImageFile($file_details) {
 
 /**
  * 	This function is used to get the Email Template Details like subject and content for particular template.
- * 	@param int $templateid - Template Id for an Email Template
+ * 	@param int|string $templateid
  * 	return array $returndata - Returns Subject, Body of Template of the the particular email template.
+ * @return array{0: int|string, 1: string|null, 2: string|null}
  */
 function getTemplateDetails($templateid) {
 	return Vtiger_Deprecated::getTemplateDetails($templateid);
@@ -299,12 +392,12 @@ function getTemplateDetails($templateid) {
 
 /**
  * 	This function is used to merge the Template Details with the email description
- *  @param string $description  -body of the mail(ie template)
- * 	@param int $tid - Id of the entity
- *  @param string $parent_type - module of the entity
+ *  @param string $description
+ *  @param string $parent_type
  * 	return string $description - Returns description, merged with the input template.
  * @param int|string $id
  * @param bool $removeTags
+ * @return string
  */
 function getMergedDescription($description, $id, $parent_type, $removeTags = false) {
 	return Vtiger_Functions::getMergedDescription($description, $id, $parent_type, $removeTags);
@@ -314,8 +407,9 @@ function getMergedDescription($description, $id, $parent_type, $removeTags = fal
  * 	@param string $tablename - tablename from which we will retrieve the field value
  * 	@param string $fieldname - fieldname to which we want to get the value from database
  * 	@param string $idname	 - idname which is the name of the entity id in the table like, inoviceid, quoteid, etc.,
- * 	@param int    $id	 - entity id
+ * 	@param int|string $id
  * 	return string $fieldval  - field value of the needed fieldname from database will be returned
+ * @return string|null
  */
 function getSingleFieldValue($tablename, $fieldname, $idname, $id) {
 	return Vtiger_Functions::getSingleFieldValue($tablename, $fieldname, $idname, $id);
@@ -324,6 +418,7 @@ function getSingleFieldValue($tablename, $fieldname, $idname, $id) {
 /** 	Function used to retrieve the announcements from database
  * 	The function accepts no argument and returns the announcements
  * 	return string $announcement  - List of announments for the CRM users
+ * @return string
  */
 function get_announcements() {
 	return Vtiger_Deprecated::getAnnouncements();
@@ -332,6 +427,7 @@ function get_announcements() {
 /**
  *  Function to get recurring info depending on the recurring type
  *  return  $recurObj       - Object of class RecurringType
+ * @return RecurringType|null
  */
 function getrecurringObjValue() {
 	return Vtiger_Functions::getRecurringObjValue();
@@ -341,6 +437,7 @@ function getrecurringObjValue() {
  * @param string $str
  * @param string $module
  * @param string $language
+ * @return string
  */
 function getTranslatedString($str, $module = 'Vtiger', $language = '') {
 	return Vtiger_Functions::getTranslatedString($str, $module, $language);
@@ -355,10 +452,17 @@ function getTranslatedCurrencyString($str) {
 	return Vtiger_Deprecated::getTranslatedCurrencyString($str);
 	}
 
+/**
+ * @param int|string $ticketid
+ * @return string
+ */
 function getTicketComments($ticketid) {
 	return Vtiger_Functions::getTicketComments($ticketid);
 }
 
+/**
+ * @return string
+ */
 function makeRandomPassword() {
 	return Vtiger_Functions::generateRandomPassword();
 }
@@ -367,24 +471,29 @@ function makeRandomPassword() {
  * This function is used to get cvid of default "all" view for any module.
  * @param string $module
  * Returns: a cvid of a module
+ * @return int|string
  */
 function getCvIdOfAll($module) {
 	return Vtiger_Deprecated::getIdOfCustomViewByNameAll($module);
 }
 
 /** gives the option  to display  the tagclouds or not for the current user
- * * @param int|string $id -- user id:: Type integer
+ * @param int|string $id -- user id:: Type integer
  * * @returns true or false in $tag_cloud_view
  * * Added to provide User based Tagcloud
- * */
+ *
+ * @return string
+ */
 function getTagCloudView($id = "") {
 	return Vtiger_Functions::getTagCloudView($id);
 }
 
 /** Stores the option in database to display  the tagclouds or not for the current user
- * * @param int|string|null $id -- user id:: Type integer
+ * @param int|string|null $id -- user id:: Type integer
  * * Added to provide User based Tagcloud
- * */
+ *
+ * @return null
+ */
 function SaveTagCloudView($id = "") {
 	return Vtiger_Deprecated::SaveTagCloudView($id);
 }
@@ -411,6 +520,9 @@ function SaveTagCloudView($id = "") {
  * *
  * *
  * @param string $column_name
+ * @param string $table_name
+ * @param string $type_of_data
+ * @return string
  */
 function ChangeTypeOfData_Filter($table_name, $column_name, $type_of_data) {
 	return Vtiger_Functions::transformFieldTypeOfData($table_name, $column_name, $type_of_data);
@@ -420,6 +532,7 @@ function ChangeTypeOfData_Filter($table_name, $column_name, $type_of_data) {
  * * This function will called after migration.
  * *
  * @return void
+ * @param string|null $path
  */
 function clear_smarty_cache($path = null) {
 	Vtiger_Deprecated::clearSmartyCompiledFiles($path);
@@ -428,7 +541,11 @@ function clear_smarty_cache($path = null) {
 /** Get Smarty compiled file for the specified template filename.
  * * @param $template_file Template filename for which the compiled file has to be returned.
  * * @return Compiled file for the specified template file.
- * */
+ *
+ * @param string $template_file
+ * @param string|null $path
+ * @return string|null
+ */
 function get_smarty_compiled_file($template_file, $path = null) {
 	return Vtiger_Deprecated::getSmartyCompiledTemplateFile($template_file, $path);
 }
@@ -447,7 +564,7 @@ function perform_post_migration_activities() {
  *  	$fldVal = Array(0=>value,1=>value1,-------------,n=>valuen)
  * @param string $tablename
  * @param string $roleid
- *  @return Array of picklist values accessible by the user.
+ *  @return list<string>
  */
 function getPickListValues($tablename, $roleid) {
 	return Vtiger_Functions::getPickListValuesFromTableForRole($tablename, $roleid);
@@ -456,6 +573,7 @@ function getPickListValues($tablename, $roleid) {
 /**
  * Function to check the file access is made within web root directory and whether it is not from unsafe directories
  * @return void
+ * @param string $filepath
  */
 function checkFileAccessForInclusion($filepath) {
 	Vtiger_Deprecated::checkFileAccessForInclusion($filepath);
@@ -491,8 +609,9 @@ function isFileAccessible($filepath) {
 }
 
 /** Function to get the ActivityType for the given entity id
- *  @param mixed $id entityid : Type Integer
+ *  @param int|string $id
  *  return the activity type for the given id
+ * @return string|null
  */
 function getActivityType($id) {
 	return Vtiger_Functions::getActivityType($id);
@@ -501,12 +620,16 @@ function getActivityType($id) {
 /**
  * Function to get owner name either user or group
  * @param int|string $id
+ * @return string|null
  */
 function getOwnerName($id) {
 	return Vtiger_Functions::getOwnerRecordLabel($id);
 }
 
-/** Function to get owner name either user or group */
+/** Function to get owner name either user or group
+ * @param array<int|string>|int|string $idList
+ * @return array<int|string, string|null>
+ */
 function getOwnerNameList($idList) {
 	return Vtiger_Functions::getOwnerRecordLabels($idList);
 }
@@ -533,7 +656,7 @@ function getEntityField($module) {
  * this function returns the entity information for a given module; for e.g. for Contacts module
  * it returns the information of tablename, modulename, fieldsname and id gets from vtiger_entityname
  * @param string $module - the module name
- * @return array $data - the entity information for the module
+ * @return array<string, mixed>
  */
 function getEntityFieldNames($module) {
 	return Vtiger_Functions::getEntityModuleInfoFieldsFormatted($module);
@@ -545,7 +668,9 @@ function getEntityFieldNames($module) {
  * @param2 $fieldsName - fieldname with respect to module (ex : 'Accounts' - 'accountname', 'Contacts' - 'lastname','firstname')
  * @param3 $fieldValues - array of fieldname and its value
  * @param string $module
- * @return string $fieldConcatName - the entity field name for the module
+ * @return string
+ * @param list<string>|string $fieldsName
+ * @param array<string, mixed> $fieldValues
  */
 function getEntityFieldNameDisplay($module, $fieldsName, $fieldValues) {
 	return Vtiger_Deprecated::getCurrentUserEntityFieldNameDisplay($module, $fieldsName, $fieldValues);
@@ -561,6 +686,7 @@ require_once('include/utils/VtlibUtils.php');
 
 /**
  * @param string $string
+ * @return string|null
  */
 function vt_suppressHTMLTags($string) {
 	return Vtiger_Functions::suppressHTMLTags($string);
@@ -569,6 +695,8 @@ function vt_suppressHTMLTags($string) {
 /**
  * @param array<string, string>|array<int|string, string> $input
  * @param string $module
+ * @param string $glue
+ * @return string
  */
 function getSqlForNameInDisplayFormat($input, $module, $glue = ' ') {
 	return Vtiger_Deprecated::getSqlForNameInDisplayFormat($input, $module, $glue);
@@ -577,15 +705,24 @@ function getSqlForNameInDisplayFormat($input, $module, $glue = ' ') {
 /**
  * @param string $recordId
  * @param string $module
+ * @return string|null
  */
 function getModuleSequenceNumber($module, $recordId) {
 	return Vtiger_Deprecated::getModuleSequenceNumber($module, $recordId);
 	}
 
+/**
+ * @param int|string $invoiceId
+ * @return string|null
+ */
 function getInvoiceStatus($invoiceId) {
 	return Vtiger_Functions::getInvoiceStatus($invoiceId);
 }
 
+/**
+ * @param string $value
+ * @return string
+ */
 function decimalFormat($value){
 	return Vtiger_Functions::formatDecimal($value);
 }
@@ -593,11 +730,15 @@ function decimalFormat($value){
 /**
  * @param string $module
  * @param int|string $recordId
+ * @return null
  */
 function updateRecordLabel($module,$recordId){
 	return Vtiger_Functions::updateCRMRecordLabel($module, $recordId);
 }
 
+/**
+ * @return ADORecordSet|false
+ */
 function get_group_options() {
     return Vtiger_Functions::get_group_options();
 }

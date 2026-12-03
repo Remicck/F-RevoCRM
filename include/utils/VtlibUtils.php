@@ -18,6 +18,8 @@ if(!isset($__cache_vtiger_imagepath)) {
 }
 /**
  * @param string $imagename
+ * @param string $themename
+ * @return string
  */
 function vtiger_imageurl($imagename, $themename) {
 	global $__cache_vtiger_imagepath;
@@ -43,6 +45,7 @@ function vtiger_imageurl($imagename, $themename) {
 /**
  * Get module name by id.
  * @param int|string $tabid
+ * @return string|null
  */
 function vtlib_getModuleNameById($tabid) {
 	global $adb;
@@ -54,6 +57,7 @@ function vtlib_getModuleNameById($tabid) {
 /**
  * Get module names for which sharing access can be controlled.
  * NOTE: Ignore the standard modules which is already handled.
+ * @return list<string>
  */
 function vtlib_getModuleNameForSharing() {
 	global $adb;
@@ -71,6 +75,7 @@ $__cache_module_activeinfo = Array();
 /**
  * Fetch module active information at one shot, but return all the information fetched.
  * @param bool $force
+ * @return list<array<int|string, mixed>>
  */
 function vtlib_prefetchModuleActiveInfo($force = true) {
 	global $__cache_module_activeinfo;
@@ -110,6 +115,8 @@ function vtlib_isModuleActive($module) {
 
 	if(!isset($__cache_module_activeinfo[$module])) {
 		include 'tabdata.php';
+		/** @var array<string, int> $tab_info_array */
+		/** @var array<int, int> $tab_seq_array */
 		$tabId = $tab_info_array[$module];
 		$presence = $tab_seq_array[$tabId];
 		$__cache_module_activeinfo[$module] = $presence;
@@ -154,6 +161,7 @@ function vtlib_moduleAlwaysActive() {
  * Toggle the module (enable/disable)
  * @param bool $enable_disable
  * @return void
+ * @param string|list<string> $modules
  */
 function vtlib_toggleModuleAccess($modules, $enable_disable) {
 	global $adb, $__cache_module_activeinfo;
@@ -166,7 +174,7 @@ function vtlib_toggleModuleAccess($modules, $enable_disable) {
 	if($enable_disable === true) {
 		$enable_disable = 0;
 		$event_type = Vtiger_Module::EVENT_MODULE_ENABLED;
-	} else if($enable_disable === false) {
+	} else {
 		$enable_disable = 1;
 		$event_type = Vtiger_Module::EVENT_MODULE_DISABLED;
         //Update default landing page to dashboard if module is disabled.
@@ -175,6 +183,7 @@ function vtlib_toggleModuleAccess($modules, $enable_disable) {
 
 	$checkResult = $adb->pquery('SELECT name FROM vtiger_tab WHERE name IN ('. generateQuestionMarks($modules) .')', array($modules));
 	$rows = $adb->num_rows($checkResult);
+	$existingModules = array();
 	for($i=0; $i<$rows; $i++) {
 		$existingModules[] = $adb->query_result($checkResult, $i, 'name');
 	}
@@ -201,6 +210,7 @@ function vtlib_toggleModuleAccess($modules, $enable_disable) {
 
 /**
  * Get list of module with current status which can be controlled.
+ * @return array<string, array{customized: string|null, presence: string|null, hassettings: bool, isentitytype: string|null}>
  */
 function vtlib_getToggleModuleInfo() {
 	global $adb;
@@ -223,6 +233,7 @@ function vtlib_getToggleModuleInfo() {
 
 /**
  * Get list of language and its current status.
+ * @return array<string, array{label: mixed, active: mixed}>
  */
 function vtlib_getToggleLanguageInfo() {
 	global $adb;
@@ -246,6 +257,8 @@ function vtlib_getToggleLanguageInfo() {
 /**
  * Toggle the language (enable/disable)
  * @return void
+ * @param string $langprefix
+ * @param bool|int $enable_disable
  */
 function vtlib_toggleLanguageAccess($langprefix, $enable_disable) {
 	global $adb;
@@ -265,6 +278,7 @@ function vtlib_toggleLanguageAccess($langprefix, $enable_disable) {
 /**
  * Get help information set for the module fields.
  * @param string $module
+ * @return array<string, string>
  */
 function vtlib_getFieldHelpInfo($module) {
 	global $adb;
@@ -287,6 +301,7 @@ function vtlib_getFieldHelpInfo($module) {
  * Setup mandatory (requried) module variable values in the module class.
  * @param CRMEntity $focus
  * @return void
+ * @param string $module
  */
 function vtlib_setup_modulevars($module, $focus) {
 	if($module == 'Events') $module='Calendar';
@@ -532,10 +547,13 @@ function __vtlib_get_modulevar_value($module, $varname) {
 			return $returnValue['related_tables'];
 		}
 	}
+	return null;
 }
 
 /**
  * Convert given text input to singular.
+ * @param string $text
+ * @return string
  */
 function vtlib_tosingular($text) {
 	$lastpos = strripos($text, 's');
@@ -547,6 +565,7 @@ function vtlib_tosingular($text) {
 /**
  * Get picklist values that is accessible by all roles.
  * @return list<int|string>
+ * @param string $field_columnname
  */
 function vtlib_getPicklistValues_AccessibleToAll($field_columnname) {
 	global $adb;
@@ -594,6 +613,7 @@ function vtlib_getPicklistValues_AccessibleToAll($field_columnname) {
 /**
  * Get all picklist values for a non-standard picklist type.
  * @param string $field_columnname
+ * @return list<string|null>
  */
 function vtlib_getPicklistValues($field_columnname) {
 	global $adb;
@@ -647,6 +667,7 @@ function vtlib_getModuleTemplate($module, $templateName) {
 /**
  * Check if give path is writeable.
  * @return bool
+ * @param string $path
  */
 function vtlib_isWriteable($path) {
 	if(is_dir($path)) {
@@ -660,6 +681,7 @@ function vtlib_isWriteable($path) {
  * Check if given directory is writeable.
  * NOTE: The check is made by trying to create a random file in the directory.
  * @return bool
+ * @param string $dirpath
  */
 function vtlib_isDirWriteable($dirpath) {
 	if(is_dir($dirpath)) {
@@ -684,9 +706,9 @@ $__htmlpurifier_instance = false;
 /**
  * Purify (Cleanup) malicious snippets of code from the input
  *
- * @param String $value
+ * @param mixed $input
  * @param bool $ignore Skip cleaning of the input
- * @return String
+ * @return ($input is string ? string : ($input is array ? array<mixed> : mixed))
  */
 function vtlib_purify($input, $ignore = false) {
     global $__htmlpurifier_instance, $root_directory, $default_charset;
@@ -817,6 +839,10 @@ $htmlEventAttributes = "onerror|onblur|onchange|oncontextmenu|onfocus|oninput|on
 }
 
 //function to remove script tag and its contents
+/**
+ * @param string $value
+ * @return string|null
+ */
 function purifyScript($value){
     $scriptRegex = '/(&.*?lt;|<)script[\w\W]*?(>|&.*?gt;)[\w\W]*?(&.*?lt;|<)\/script(>|&.*?gt;|\s)/i';
     $value = preg_replace($scriptRegex,'',$value);
@@ -826,8 +852,13 @@ function purifyScript($value){
 
 
 //function to purify html tag having 'javascript:' string by removing the tag contents.
+/**
+ * @param string|null $value
+ * @return string|null
+ */
 function purifyJavascriptAlert($value){
     $restrictJavascriptInTags = array('a','iframe','object','embed','animate','set','base','button','input','form');
+    $originalValue = $value;
     
     foreach($restrictJavascriptInTags as $tag){
         
@@ -836,13 +867,13 @@ function purifyJavascriptAlert($value){
         }
         
         // skip javascript: contents check if tag is not available,as javascript: regex will cause performace issue if the contents will be large 
-        if (preg_match_all('/(&.*?lt;|<)'.$tag.'[^>]*?(>|&.*?gt;)/i', $value,$matches)) {
+        if (preg_match_all('/(&.*?lt;|<)'.$tag.'[^>]*?(>|&.*?gt;)/i', (string) $value,$matches)) {
             $javaScriptRegex = '/(&.*?lt;|<).?'.$tag.' [^>]*(j[\s]?a[\s]?v[\s]?a[\s]?s[\s]?c[\s]?r[\s]?i[\s]?p[\s]?t[\s]*[=&%#:])[^>]*?(>|&.*?gt;)/i';
             foreach($matches[0] as $matchedValue){
                 //strict check addded - if &tab;/&newLine added in the above tags we are replacing it to spaces.
                 $purifyContent = preg_replace('/&NewLine;|&amp;NewLine;|&Tab;|&amp;Tab;|\t/i',' ',$matchedValue);
-                $purifyContent = preg_replace($javaScriptRegex,"<$tag>",$purifyContent);
-                $value = str_replace($matchedValue, $purifyContent, $value);
+                $purifyContent = preg_replace($javaScriptRegex,"<$tag>",(string) $purifyContent);
+                $value = str_replace($matchedValue, (string) $purifyContent, (string) $value);
                 
                 /*
                 * if the content length will more. In that case, preg_replace will fail and return Null due to PREG_BACKTRACK_LIMIT_ERROR error
@@ -863,7 +894,7 @@ function purifyJavascriptAlert($value){
  * Function to return the valid SQl input.
  * @param string $string
  * @param bool $skipEmpty Skip the check if string is empty.
- * @return string $string/false
+ * @return string|false
  */
 function vtlib_purifyForSql($string, $skipEmpty=true) {
 	$pattern = "/^[_a-zA-Z0-9.:\-]+$/";
@@ -877,7 +908,7 @@ function vtlib_purifyForSql($string, $skipEmpty=true) {
  * Process the UI Widget requested
  * @param Vtiger_Link $widgetLinkInfo
  * @param mixed $context Current Smarty Context $context
- * @return
+ * @return mixed
  */
 function vtlib_process_widget($widgetLinkInfo, $context = false) {
 	if (preg_match("/^block:\/\/(.*)/", $widgetLinkInfo->linkurl, $matches)) {
@@ -911,6 +942,10 @@ function vtlib_module_icon($modulename){
 	return "modules/Vtiger/Vtiger.png";
 }
 
+/**
+ * @param string $filename
+ * @return string
+ */
 function vtlib_mime_content_type($filename) {
 	return Vtiger_Functions::mime_content_type($filename);
 }
@@ -919,7 +954,7 @@ function vtlib_mime_content_type($filename) {
  * Function to add settings entry in CRM settings page
  * @param string $linkName
  * @param string $linkURL
- * @param string $blockName
+ * @param string|false $blockName
  * @return bool true/false
  */
 function vtlib_addSettingsLink($linkName, $linkURL, $blockName = false) {
@@ -974,10 +1009,12 @@ if (!function_exists('split')) {
     /**
      * @param string $pattern
      * @param int|null $limit
+     * @param string $string
+     * @return list<string>|false
      */
     function split($pattern, $string, $limit = null) {
         $regex = '/' . preg_replace('/\//', '\\/', $pattern) . '/';
-        return preg_split($regex, $string, $limit);
+        return preg_split($regex, $string, (int) $limit);
     }
 
 }
@@ -985,57 +1022,30 @@ if (!function_exists('split')) {
 /**
  * @param bool $ignore_case
  * @param string $str
- * @return bool|int
+ * @return int|false
+ * @param string $pattern
  */
 function php7_compat_ereg($pattern, $str, $ignore_case=false) {
 	$regex = '/'. preg_replace('/\//', '\\/', $pattern) .'/' . ($ignore_case ? 'i': '');
 	return preg_match($regex, $str);
 }
 
-/**
- * @return bool|int
- */
-/**
- * @return bool|int
- */
-/**
- * @return bool|int
- */
-/**
- * @return bool|int
- */
-/**
- * @param string $str
- */
-/**
- * @return bool|int
- */
-/**
- * @return bool|int
- */
-if (!function_exists('ereg')) { function ereg($pattern, $str) { return php7_compat_ereg($pattern, $str); } }
-/**
- * @return bool|int
- */
-/**
- * @return bool|int
- */
-/**
- * @return bool|int
- */
-/**
- * @return bool|int
- */
-/**
- * @param string $str
- */
-/**
- * @return bool|int
- */
-/**
- * @return bool|int
- */
-if (!function_exists('eregi')) { function eregi($pattern, $str) { return php7_compat_ereg($pattern, $str, true); } }
+if (!function_exists('ereg')) {
+	/**
+	 * @param string $pattern
+	 * @param string $str
+	 * @return int|false
+	 */
+	function ereg($pattern, $str) { return php7_compat_ereg($pattern, $str); }
+}
+if (!function_exists('eregi')) {
+	/**
+	 * @param string $pattern
+	 * @param string $str
+	 * @return int|false
+	 */
+	function eregi($pattern, $str) { return php7_compat_ereg($pattern, $str, true); }
+}
 
 /**
  * PHP8 support
@@ -1051,6 +1061,7 @@ if (!function_exists('get_magic_quotes_gpc')) {
 
 /**
  * @return int
+ * @param mixed $value
  */
 function php7_count($value) {
 	// PHP 8.x does not like count(null) or count(string)

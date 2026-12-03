@@ -27,13 +27,12 @@ DEFINE("FF_BIG5",'Big5');
 
 DEFINE("FF_FONT1",'Vera');
 
-/**This function is used to get the font name when a language code is given
+/** This function is used to get the font name when a language code is given
 * Param $locale - language code
 * Return type string - font name
+* @param string $locale
+* @return string
 */
-/**
- * @return string
- */
 function calculate_font_name($locale)
 
 {
@@ -61,12 +60,9 @@ function calculate_font_name($locale)
 			$log->debug("Exiting calculate_font_name method ...");
 			return FF_DEJAVUSAN;
 	}
-
-	$log->debug("Exiting calculate_font_name method ...");
-	return FF_DEJAVUSAN;
 }
 
-/**This function is used to generate the n colors.
+/** This function is used to generate the n colors.
 * Param $count - number of colors to generate
 * Param $start - value of first color
 * Param $step - color increment to apply
@@ -94,7 +90,7 @@ function color_generator($count = 1, $start = '33CCFF', $step = '221133')
 	// buils $count colours adding $step to $start
 	$result = array();
 	for($i=1; $i<=$count; $i++){
-		array_push($result,"#".dechex($colors[0]).dechex($colors[1]).dechex($colors[2]));
+		array_push($result,"#".dechex((int) $colors[0]).dechex((int) $colors[1]).dechex((int) $colors[2]));
 		for($j=0; $j<3; $j++) {
 			$colors[$j] += $steps[$j];
 			if($colors[$j] > 0xFF) $colors[$j] -= 0xFF;
@@ -104,7 +100,7 @@ function color_generator($count = 1, $start = '33CCFF', $step = '221133')
 	return $result;
 }
 
-/**This function is used to define the optimum spacin for tick marks on an axis
+/** This function is used to define the optimum spacin for tick marks on an axis
 * Param $max - maximum value of axis
 * Return type array - array of 2 values major and minor spacing
 */

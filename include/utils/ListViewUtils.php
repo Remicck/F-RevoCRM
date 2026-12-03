@@ -30,6 +30,7 @@ require_once('include/Zend/Json.php');
  * @param string $module -- module name:: Type string
  * @param string $where -- where:: Type string
  * @returns $query -- query:: Type query
+ * @return string|null
  */
 function getListQuery($module, $where = '') {
 	global $log;
@@ -520,6 +521,9 @@ function getListQuery($module, $where = '') {
  * @param string $module
  * @param string $related
  * @return void
+ * @param array<string, mixed> $lv_array
+ * @param int $noofrows
+ * @param int $max_ent
  */
 function setSessionVar($lv_array, $noofrows, $max_ent, $module = '', $related = '') {
 	$start = '';
@@ -574,10 +578,11 @@ function setSessionVar($lv_array, $noofrows, $max_ent, $module = '', $related = 
  * @param string $related_module
  * @param int|string $recordid
  * @return string|null
+ * @param array<string, float|int|string> $navigation_array
  */
 function getRelatedTableHeaderNavigation($navigation_array, $url_qry, $module, $related_module, $recordid) {
 	global $log, $app_strings, $adb;
-	$log->debug("Entering getTableHeaderNavigation(" . $navigation_array . "," . $url_qry . "," . $module . "," . $action_val . "," . $viewid . ") method ...");
+	$log->debug("Entering getTableHeaderNavigation(" . print_r($navigation_array, true) . "," . $url_qry . "," . $module . "," . $related_module . "," . $recordid . ") method ...");
 	global $theme;
 	$relatedTabId = getTabid($related_module);
 	$tabid = getTabid($module);
@@ -585,7 +590,7 @@ function getRelatedTableHeaderNavigation($navigation_array, $url_qry, $module, $
 	$relatedListResult = $adb->pquery('SELECT * FROM vtiger_relatedlists WHERE tabid=? AND
 		related_tabid=?', array($tabid, $relatedTabId));
 	if (empty($relatedListResult))
-		return;
+		return null;
 	$relatedListRow = $adb->fetch_row($relatedListResult);
 	$header = $relatedListRow['label'];
 	$actions = $relatedListRow['actions'];
@@ -636,7 +641,7 @@ function getRelatedTableHeaderNavigation($navigation_array, $url_qry, $module, $
 	$output .= '</td>';
 	$log->debug("Exiting getTableHeaderNavigation method ...");
 	if ($navigation_array['first'] == '')
-		return;
+		return null;
 	else
 		return $output;
 }
@@ -670,6 +675,8 @@ function getEntityId($module, $entityName) {
 /**
  * @param string $module
  * @return int
+ * @param array<string, mixed>|string $referenceValueList
+ * @param array<mixed> $cache
  */
 function getEntityIdByColumns($module, $referenceValueList, $cache) {
 	global $log;
@@ -690,6 +697,10 @@ function getEntityIdByColumns($module, $referenceValueList, $cache) {
 	return $entityId;
 }
 
+/**
+ * @param string $str
+ * @return string
+ */
 function decode_emptyspace_html($str){
 	$str = str_replace("&nbsp;", "*#chr*#",$str); // (*#chr*#) used as jargan to replace it back with &nbsp;
 	$str = str_replace("\xc2\xa0", "*#chr*#",$str); // Ã (for special chrtr)
@@ -700,6 +711,7 @@ function decode_emptyspace_html($str){
 
 /**
  * @param string $str
+ * @return string
  */
 function decode_html($str) {
 	global $default_charset;
@@ -712,6 +724,7 @@ function decode_html($str) {
 
 /**
  * @param string $str
+ * @return string
  */
 function popup_decode_html($str) {
 	global $default_charset;
@@ -721,6 +734,10 @@ function popup_decode_html($str) {
 }
 
 //function added to check the text length in the listview.
+/**
+ * @param string $field_val
+ * @return string|null
+ */
 function textlength_check($field_val) {
 	global $listview_max_textlength, $default_charset;
 	if ($listview_max_textlength && $listview_max_textlength > 0) {
@@ -743,12 +760,13 @@ function textlength_check($field_val) {
  * it expects the uitype of the field to be 10
  * @param string $module - the modulename
  * @param string $fieldname - the field name
- * @return string $data - the first related module
+ * @return string|null
  */
 function getFirstModule($module, $fieldname) {
 	global $adb;
 	$sql = "select fieldid, uitype from vtiger_field where tabid=? and fieldname=?";
 	$result = $adb->pquery($sql, array(getTabid($module), $fieldname));
+	$data = null;
 
 	if ($adb->num_rows($result) > 0) {
 		$uitype = $adb->query_result($result, 0, "uitype");
@@ -767,6 +785,12 @@ function getFirstModule($module, $fieldname) {
 	return $data;
 }
 
+/**
+ * @param int $start
+ * @param int $size
+ * @param int|null $total
+ * @return array<string, float|int|string>
+ */
 function VT_getSimpleNavigationValues($start, $size, $total) {
 	$prev = $start - 1;
 	if ($prev < 0) {
@@ -793,6 +817,8 @@ function VT_getSimpleNavigationValues($start, $size, $total) {
 /**
  * @param float|int $limitStartRecord
  * @return string
+ * @param ADORecordSet|false $listResult
+ * @param int|string $totalRows
  */
 function getRecordRangeMessage($listResult, $limitStartRecord, $totalRows = '') {
 	global $adb, $app_strings;
@@ -811,6 +837,8 @@ function getRecordRangeMessage($listResult, $limitStartRecord, $totalRows = '') 
 /**
  * @param string $query
  * @param string $module
+ * @param string $scope
+ * @return string|null
  */
 function listQueryNonAdminChange($query, $module, $scope = '') {
 	$instance = CRMEntity::getInstance($module);
@@ -829,6 +857,8 @@ function html_strlen($str) {
 /**
  * @param string $str
  * @return string
+ * @param int $start
+ * @param int|null $length
  */
 function html_substr($str, $start, $length = NULL) {
 	if ($length === 0)
@@ -845,7 +875,7 @@ function html_substr($str, $start, $length = NULL) {
 	$chars = preg_split('/(&[^;\s]+;)|/', $str, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_OFFSET_CAPTURE);
 	$html_length = php7_count($chars);
 	// check if we can predict the return value and save some processing time
-	if (($html_length === 0) or ($start >= $html_length) or (isset($length) and ($length <= -$html_length)))
+	if ($chars === false or ($html_length === 0) or ($start >= $html_length) or (isset($length) and ($length <= -$html_length)))
 		return "";
 
 	//calculate start position
