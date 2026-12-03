@@ -66,6 +66,15 @@ parameters:
         -
             identifier: regexp.pattern
             path: modules/Vtiger/helpers/PDF.php
+        # Vtiger_Functions::extractNameEmail() の正規表現は文字クラス内の `\w-+` が無効な範囲として
+        # 扱われ、実行時も常に失敗する（実バグ）。コア（vtlib）のためここでは直さない。
+        # メッセージにエラー位置（PCRE のバージョンで変わる）が含まれるため、baseline ではなく識別子で除外する。
+        -
+            identifier: regexp.pattern
+            path: vtlib/Vtiger/Functions.php
+    # コアの誤った PHPDoc を解析時だけ正しい型で上書きする（詳細は各 stub のコメント）
+    stubFiles:
+        - phpstan/stubs/vtiger-core.stub
     bootstrapFiles:
         - phpstan-bootstrap.php
         - vtlib/Vtiger/Utils.php
