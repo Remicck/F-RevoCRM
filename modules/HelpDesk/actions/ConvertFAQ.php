@@ -10,6 +10,9 @@
 
 class HelpDesk_ConvertFAQ_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -27,6 +30,7 @@ class HelpDesk_ConvertFAQ_Action extends Vtiger_Action_Controller {
 
 		$result = array();
 		if (!empty ($recordId)) {
+			/** @var HelpDesk_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 
 			$faqRecordModel = Faq_Record_Model::getInstanceFromHelpDesk($recordModel);

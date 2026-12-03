@@ -10,6 +10,10 @@
 
 class ProjectTask_Module_Model extends Vtiger_Module_Model {
 
+	/**
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> List of Vtiger_Link_Model instances
+	 */
 	public function getSideBarLinks($linkParams) {
 		$linkTypes = array('SIDEBARLINK', 'SIDEBARWIDGET');
 		$links = parent::getSideBarLinks($linkParams);
@@ -42,11 +46,17 @@ class ProjectTask_Module_Model extends Vtiger_Module_Model {
 		return $links;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getProjectsListUrl() {
 		$taskModel = Vtiger_Module_Model::getInstance('Project');
 		return $taskModel->getListViewUrl();
 	}
 	
+    /**
+     * @return string
+     */
     public function getMilestonesListUrl() {
     $milestoneModel = Vtiger_Module_Model::getInstance('ProjectMilestone');
     return $milestoneModel->getListViewUrl();
@@ -61,9 +71,10 @@ class ProjectTask_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Function to get list of field for related list
-	 * @return array empty array
+	 * @return array<string, mixed> empty array
 	 */
 	public function getConfigureRelatedListFields(){
+		/** @var array<string, mixed> $relatedListFields */
 		$relatedListFields = parent::getConfigureRelatedListFields();
 		if (!$relatedListFields) {
 			//If there is no summary view fieldsenabled, 
@@ -77,13 +88,13 @@ class ProjectTask_Module_Model extends Vtiger_Module_Model {
 			}
 		}
 		//ProjectTask Progress and Status should show in Projects summary view
-		if(!$relatedListFields['projecttaskstatus']) {
+		if(empty($relatedListFields['projecttaskstatus'])) {
 			$fieldModel = Vtiger_Field_Model::getInstance('projecttaskstatus', $this);
 			if($fieldModel && $fieldModel->isViewableInDetailView()) {
 				$relatedListFields['projecttaskstatus'] = 'projecttaskstatus';
 			}
 		}
-		if(!$relatedListFields['projecttaskprogress']) {
+		if(empty($relatedListFields['projecttaskprogress'])) {
 			$fieldModel = Vtiger_Field_Model::getInstance('projecttaskprogress', $this);
 			if($fieldModel && $fieldModel->isViewableInDetailView()) {
 				$relatedListFields['projecttaskprogress'] = 'projecttaskprogress';

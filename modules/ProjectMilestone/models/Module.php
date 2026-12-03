@@ -10,6 +10,10 @@
 
 class ProjectMilestone_Module_Model extends Vtiger_Module_Model {
 
+	/**
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> List of Vtiger_Link_Model instances
+	 */
 	public function getSideBarLinks($linkParams) {
 		$linkTypes = array('SIDEBARLINK', 'SIDEBARWIDGET');
 		$links = parent::getSideBarLinks($linkParams);
@@ -42,11 +46,17 @@ class ProjectMilestone_Module_Model extends Vtiger_Module_Model {
 		return $links;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getProjectsListUrl() {
 		$taskModel = Vtiger_Module_Model::getInstance('Project');
 		return $taskModel->getListViewUrl();
 	}
 	
+    /**
+     * @return string
+     */
     public function getTasksListUrl() {
 		$taskModel = Vtiger_Module_Model::getInstance('ProjectTask');
 		return $taskModel->getListViewUrl();

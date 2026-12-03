@@ -14,6 +14,7 @@
  ********************************************************************************/
 class Campaigns extends CRMEntity {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, array<string, string|null>>|null キャンペーン関連ステータス名 => vtiger_campaignrelstatus の行（add_status_popup() で読み込む） */
 	public $campaignrelstatus;
 
 	var $log;
@@ -56,20 +57,24 @@ class Campaigns extends CRMEntity {
 
 	//var $groupTable = Array('vtiger_campaigngrouprelation','campaignid');
 
+	/** @var array<string, array<string, string>> */
 	var $search_fields = Array(
 			'Campaign Name'=>Array('vtiger_campaign'=>'campaignname'),
 			'Campaign Type'=>Array('vtiger_campaign'=>'campaigntype'),
 			);
 
+	/** @var array<string, string> */
 	var $search_fields_name = Array(
 			'Campaign Name'=>'campaignname',
 			'Campaign Type'=>'campaigntype',
 			);
 	// Used when enabling/disabling the mandatory fields for the module.
 	// Refers to vtiger_field.fieldname values.
+	/** @var list<string> */
 	var $mandatory_fields = Array('campaignname','createdtime' ,'modifiedtime','assigned_user_id');
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'campaignname';
         function __construct() {
             $this->log =Logger::getLogger('campaign');
@@ -99,15 +104,17 @@ class Campaigns extends CRMEntity {
 	 * returns related Accounts record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 * @return array<string, string>
+	 * @param string|list<string>|false $actions
+	 * @return array<string, mixed>
 	 */
 	function get_accounts($id, $cur_tab_id, $rel_tab_id, $actions = false) {
 		global $log, $singlepane_view,$currentModule;
 		$log->debug("Entering get_accounts(".$id.") method ...");
 		$this_module = $currentModule;
 
-		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		$related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
 
 		$is_CampaignStatusAllowed = false;
@@ -200,14 +207,17 @@ class Campaigns extends CRMEntity {
 	 * returns related Contacts record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
+	 * @param string|list<string>|false $actions
+	 * @return array<string, mixed>
 	 */
 	function get_contacts($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule;
 		$log->debug("Entering get_contacts(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
 
 		$is_CampaignStatusAllowed = false;
@@ -301,14 +311,17 @@ class Campaigns extends CRMEntity {
 	 * returns related Leads record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
+	 * @param string|list<string>|false $actions
+	 * @return array<string, mixed>
 	 */
 	function get_leads($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view, $currentModule;
         $log->debug("Entering get_leads(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
 
 		$is_CampaignStatusAllowed = false;
@@ -398,15 +411,17 @@ class Campaigns extends CRMEntity {
 	 * returns related potentials record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 * @return array<string, string>
+	 * @param string|list<string>|false $actions
+	 * @return array<string, mixed>
 	 */
 	function get_opportunities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_opportunities(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -461,14 +476,15 @@ class Campaigns extends CRMEntity {
 	 * returns related activities record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 * @return array<string, string>
+	 * @param string|list<string>|false $actions
+	 * @return array<string, mixed>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_activities(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/Activity.php");
 		$other = new Activity();
         vtlib_setup_modulevars($related_module, $other);
@@ -548,10 +564,12 @@ class Campaigns extends CRMEntity {
 	 * returns true on success
 	 */
 	/**
+	 * @param array<string, mixed> $related_list GetRelatedList() の戻り値
 	 * @param int $status_column
 	 * @param string $related_module
+	 * @return array<string, mixed>
 	 */
-	function add_status_popup($related_list, $status_column = 7, $related_module)
+	function add_status_popup($related_list, $status_column, $related_module)
 	{
 		global $adb;
 
@@ -681,6 +699,11 @@ class Campaigns extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
+	 * @param int|string $crmid
+	 * @param string $with_module
+	 * @param int|string|list<int|string> $with_crmids
+	 * @param array<string, mixed> $otherParams
 	 * @return void
 	 */
 	function save_related_module($module, $crmid, $with_module, $with_crmids, $otherParams = array()) {

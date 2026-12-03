@@ -19,7 +19,7 @@ class HelpDesk_Detail_View extends Vtiger_Detail_View {
 	/**
 	 * Function to get activities
 	 * @param Vtiger_Request $request
-	 * @return array of activity models>
+	 * @return string|null 関連する活動の HTML（Calendar の権限が無ければ null）
 	 */
 	public function getActivities(Vtiger_Request $request) {
 		$moduleName = 'Calendar';
@@ -55,5 +55,6 @@ class HelpDesk_Detail_View extends Vtiger_Detail_View {
 
 			return $viewer->view('RelatedActivities.tpl', $moduleName, true);
 		}
+		return null;
 	}
 }

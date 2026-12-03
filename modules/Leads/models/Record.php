@@ -22,7 +22,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 	 * Static Function to get the list of records matching the search key
 	 * @param string $searchKey
 	 * @param string|bool $module
-	 * @return array - List of Vtiger_Record_Model or Module Specific Record Model instances
+	 * @return array<string, array<int|string, Vtiger_Record_Model>> - List of Vtiger_Record_Model or Module Specific Record Model instances
 	 */
 	public static function getSearchResult($searchKey, $module=false) {
 		$db = PearDatabase::getInstance();
@@ -48,6 +48,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 			}
 			$moduleModel = $moduleModels[$moduleName];
 			$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'Record', $moduleName);
+			/** @var Vtiger_Record_Model $recordInstance */
 			$recordInstance = new $modelClassName();
 			$matchingRecords[$moduleName][$row['id']] = $recordInstance->setData($row)->setModuleFromInstance($moduleModel);
 		}
@@ -56,7 +57,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Account fields for Lead Convert
-	 * @return Array
+	 * @return list<Vtiger_Field_Model>|null 作成権限が無ければ null
 	 */
 	function getAccountFieldsForLeadConvert() {
 		$accountsFields = array();
@@ -64,7 +65,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 		$moduleName = 'Accounts';
 
 		if(!Users_Privileges_Model::isPermitted($moduleName, 'CreateView')) {
-			return;
+			return null;
 		}
 
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -79,8 +80,8 @@ class Leads_Record_Model extends Vtiger_Record_Model {
                         unset($complusoryFields[$keyIndex]);
                     }
 					$leadMappedField = $this->getConvertLeadMappedField($fieldName, $moduleName);
-                    if($this->get($leadMappedField)) {
-                        $fieldModel->set('fieldvalue', $this->get($leadMappedField));
+                    if($this->get((string) $leadMappedField)) {
+                        $fieldModel->set('fieldvalue', $this->get((string) $leadMappedField));
                     } else {
                         $fieldModel->set('fieldvalue', $fieldModel->getDefaultFieldValue());
                     } 
@@ -92,8 +93,8 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 				if($fieldModel->getPermissions('readwrite') && $fieldModel->isEditable()) {
                     $industryFieldModel = $moduleModel->getField($complusoryField);
                     $industryLeadMappedField = $this->getConvertLeadMappedField($complusoryField, $moduleName);
-                    if($this->get($industryLeadMappedField)) {
-                        $industryFieldModel->set('fieldvalue', $this->get($industryLeadMappedField));
+                    if($this->get((string) $industryLeadMappedField)) {
+                        $industryFieldModel->set('fieldvalue', $this->get((string) $industryLeadMappedField));
                     } else {
                         $industryFieldModel->set('fieldvalue', $industryFieldModel->getDefaultFieldValue());
                     }
@@ -106,7 +107,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Contact fields for Lead Convert
-	 * @return Array
+	 * @return list<Vtiger_Field_Model>|null 作成権限が無ければ null
 	 */
 	function getContactFieldsForLeadConvert() {
 		$contactsFields = array();
@@ -114,7 +115,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 		$moduleName = 'Contacts';
 
 		if(!Users_Privileges_Model::isPermitted($moduleName, 'CreateView')) {
-			return;
+			return null;
 		}
 
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -129,7 +130,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
                     }
 
                     $leadMappedField = $this->getConvertLeadMappedField($fieldName, $moduleName);
-                    $fieldValue = $this->get($leadMappedField);
+                    $fieldValue = $this->get((string) $leadMappedField);
                     if ($fieldName === 'account_id') {
                         $fieldValue = $this->get('company');
                     }
@@ -147,8 +148,8 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 				if($fieldModel->getPermissions('readwrite') && $fieldModel->isEditable()) {
 					$leadMappedField = $this->getConvertLeadMappedField($complusoryField, $moduleName);
 					$fieldModel = $moduleModel->getField($complusoryField);
-                    if($this->get($leadMappedField)) {
-                        $fieldModel->set('fieldvalue', $this->get($leadMappedField));
+                    if($this->get((string) $leadMappedField)) {
+                        $fieldModel->set('fieldvalue', $this->get((string) $leadMappedField));
                     } else {
                         $fieldModel->set('fieldvalue', $fieldModel->getDefaultFieldValue());
                     }
@@ -161,7 +162,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Potential fields for Lead Convert
-	 * @return Array
+	 * @return list<Vtiger_Field_Model>|null 作成権限が無ければ null
 	 */
 	function getPotentialsFieldsForLeadConvert() {
 		$potentialFields = array();
@@ -169,7 +170,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 		$moduleName = 'Potentials';
 
 		if(!Users_Privileges_Model::isPermitted($moduleName, 'CreateView')) {
-			return;
+			return null;
 		}
 
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -185,8 +186,8 @@ class Leads_Record_Model extends Vtiger_Record_Model {
                         unset($complusoryFields[$keyIndex]);
                     }
 					$leadMappedField = $this->getConvertLeadMappedField($fieldName, $moduleName);
-                    if($this->get($leadMappedField)) { 
-                        $fieldModel->set('fieldvalue', $this->get($leadMappedField));
+                    if($this->get((string) $leadMappedField)) { 
+                        $fieldModel->set('fieldvalue', $this->get((string) $leadMappedField));
                     } else {
                         $fieldModel->set('fieldvalue', $fieldModel->getDefaultFieldValue());
                     }
@@ -198,8 +199,8 @@ class Leads_Record_Model extends Vtiger_Record_Model {
                 if($fieldModel->getPermissions('readwrite') && $fieldModel->isEditable()) {
                     $fieldModel = $moduleModel->getField($complusoryField);
                     $amountLeadMappedField = $this->getConvertLeadMappedField($complusoryField, $moduleName);
-                    if($this->get($amountLeadMappedField)) {
-                        $fieldModel->set('fieldvalue', $this->get($amountLeadMappedField));
+                    if($this->get((string) $amountLeadMappedField)) {
+                        $fieldModel->set('fieldvalue', $this->get((string) $amountLeadMappedField));
                     } else {
                         $fieldModel->set('fieldvalue', $fieldModel->getDefaultFieldValue());
                     }
@@ -214,9 +215,10 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 	 * Function returns field mapped to Leads field, used in Lead Convert for settings the field values
 	 * @param string $fieldName
 	 * @param string $moduleName
-	 * @return string
+	 * @return string|null 対応する項目が無ければ null
 	 */
 	function getConvertLeadMappedField($fieldName, $moduleName) {
+		/** @var array<string, array<string, string>>|null $mappingFields */
 		$mappingFields = $this->get('mappingFields');
 
 		if (!$mappingFields) {
@@ -266,7 +268,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the fields required for Lead Convert
-	 * @return array of Vtiger_Field_Model>
+	 * @return array<string, list<Vtiger_Field_Model>>
 	 */
 	function getConvertLeadFields() {
 		$convertFields = array();
@@ -307,7 +309,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
     
     /**
 	 * Function to check whether the lead is converted or not
-	 * @return True if the Lead is Converted false otherwise.
+	 * @return bool True if the Lead is Converted false otherwise.
 	 */
     function isLeadConverted() {
         $db = PearDatabase::getInstance();

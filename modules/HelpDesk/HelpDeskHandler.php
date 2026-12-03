@@ -39,10 +39,11 @@ function HelpDesk_nofifyOnPortalTicketCreation($entityData) {
 	$adb = PearDatabase::getInstance();
 	$moduleName = $entityData->getModuleName();
 	$wsId = $entityData->getId();
-	$parts = explode('x', $wsId);
+	$parts = explode('x', (string) $wsId);
 	$entityId = $parts[1];
 
 	$ownerIdInfo = getRecordOwnerId($entityId);
+	$to_email = null;
 	if(!empty($ownerIdInfo['Users'])) {
 		$ownerId = $ownerIdInfo['Users'];
 		$to_email = getUserEmailId('id',$ownerId);
@@ -51,13 +52,20 @@ function HelpDesk_nofifyOnPortalTicketCreation($entityData) {
 		$ownerId = $ownerIdInfo['Groups'];
 		$to_email = implode(',', getDefaultAssigneeEmailIds($ownerId));
 	}
+	/** @var int|string|null $wsParentId */
 	$wsParentId = $entityData->get('contact_id');
-	$parentIdParts = explode('x', $wsParentId);
+	$parentIdParts = explode('x', (string) $wsParentId);
 	$parentId = $parentIdParts[1];
 
-	$subject = '[From Portal] ' .$entityData->get('ticket_no'). " [ Ticket Id : $entityId ] " .$entityData->get('ticket_title');
-	$contents = ' Ticket No : '.$entityData->get('ticket_no'). '<br> Ticket ID : '.$entityId.'<br> Ticket Title : '.
-							$entityData->get('ticket_title').'<br><br>'.$entityData->get('description');
+	/** @var string|null $ticketNo */
+	$ticketNo = $entityData->get('ticket_no');
+	/** @var string|null $ticketTitle */
+	$ticketTitle = $entityData->get('ticket_title');
+	/** @var string|null $description */
+	$description = $entityData->get('description');
+	$subject = '[From Portal] ' .$ticketNo. " [ Ticket Id : $entityId ] " .$ticketTitle;
+	$contents = ' Ticket No : '.$ticketNo. '<br> Ticket ID : '.$entityId.'<br> Ticket Title : '.
+							$ticketTitle.'<br><br>'.$description;
 
 	//get the contact email id who creates the ticket from portal and use this email as from email id in email
 	$result = $adb->pquery("SELECT email, concat (firstname,' ',lastname) as name FROM vtiger_contactdetails WHERE contactid=?", array($parentId));
@@ -80,10 +88,12 @@ function HelpDesk_notifyOnPortalTicketComment($entityData) {
 	$adb = PearDatabase::getInstance();
 	$moduleName = $entityData->getModuleName();
 	$wsId = $entityData->getId();
-	$parts = explode('x', $wsId);
+	$parts = explode('x', (string) $wsId);
 	$entityId = $parts[1];
 
 	$ownerIdInfo = getRecordOwnerId($entityId);
+	$ownerName = null;
+	$to_email = null;
 
 	if(!empty($ownerIdInfo['Users'])) {
 		$ownerId = $ownerIdInfo['Users'];
@@ -96,18 +106,23 @@ function HelpDesk_notifyOnPortalTicketComment($entityData) {
 		$ownerName = $groupInfo[0];
 		$to_email = implode(',', getDefaultAssigneeEmailIds($ownerId));
 	}
+	/** @var int|string|null $wsParentId */
 	$wsParentId = $entityData->get('contact_id');
-	$parentIdParts = explode('x', $wsParentId);
+	$parentIdParts = explode('x', (string) $wsParentId);
 	$parentId = $parentIdParts[1];
 
 	$entityDelta = new VTEntityDelta();
+	/** @var string|null $oldComments */
 	$oldComments = $entityDelta->getOldValue($entityData->getModuleName(), $entityId, 'comments');
+	/** @var string|null $newComments */
 	$newComments = $entityDelta->getCurrentValue($entityData->getModuleName(), $entityId, 'comments');
-	$commentDiff = str_replace($oldComments, '', $newComments);
+	$commentDiff = str_replace((string) $oldComments, '', (string) $newComments);
 	$latestComment = strip_tags($commentDiff);
 
 	//send mail to the assigned to user when customer add comment
-	$subject = getTranslatedString('LBL_RESPONSE_TO_TICKET_NUMBER', $moduleName). ' : ' .$entityData->get('ticket_no'). ' ' .getTranslatedString('LBL_CUSTOMER_PORTAL', $moduleName);
+	/** @var string|null $ticketNo */
+	$ticketNo = $entityData->get('ticket_no');
+	$subject = getTranslatedString('LBL_RESPONSE_TO_TICKET_NUMBER', $moduleName). ' : ' .$ticketNo. ' ' .getTranslatedString('LBL_CUSTOMER_PORTAL', $moduleName);
 	$contents = getTranslatedString('Dear', $moduleName)." ".$ownerName.","."<br><br>"
 						.getTranslatedString('LBL_CUSTOMER_COMMENTS', $moduleName)."<br><br>
 						<b>".$latestComment."</b><br><br>"
@@ -133,7 +148,7 @@ function HelpDesk_notifyParentOnTicketChange($entityData) {
 	$adb = PearDatabase::getInstance();
 	$moduleName = $entityData->getModuleName();
 	$wsId = $entityData->getId();
-	$parts = explode('x', $wsId);
+	$parts = explode('x', (string) $wsId);
 	$entityId = $parts[1];
 
 	$isNew = $entityData->isNew();
@@ -144,12 +159,20 @@ function HelpDesk_notifyParentOnTicketChange($entityData) {
 		$reply = '';
 	}
 
-	$subject = $entityData->get('ticket_no') . " [ Ticket Id : $entityId ] " . $reply . $entityData->get('ticket_title');
+	/** @var string|null $ticketNo */
+	$ticketNo = $entityData->get('ticket_no');
+	/** @var string|null $ticketTitle */
+	$ticketTitle = $entityData->get('ticket_title');
+	$subject = $ticketNo . " [ Ticket Id : $entityId ] " . $reply . $ticketTitle;
 	$emailoptout = 0;
+	$parent_email = null;
+	$isPortalUser = null;
+	/** @var int|string|null $wsContactId */
 	$wsContactId = $entityData->get('contact_id');
-	$contactId = explode('x', $wsContactId);
+	$contactId = explode('x', (string) $wsContactId);
+	/** @var int|string|null $wsAccountId */
 	$wsAccountId = $entityData->get('parent_id');
-	$accountId = explode('x', $wsAccountId);
+	$accountId = explode('x', (string) $wsAccountId);
 	//To get the emailoptout vtiger_field value and then decide whether send mail about the tickets or not
 	if(!empty($contactId[0])) {
 		$result = $adb->pquery('SELECT email, emailoptout, lastname, firstname FROM vtiger_contactdetails WHERE
@@ -161,7 +184,8 @@ function HelpDesk_notifyParentOnTicketChange($entityData) {
 		//Get the status of the vtiger_portal user. if the customer is active then send the vtiger_portal link in the mail
 		if($parent_email != '') {
 			$sql = "SELECT * FROM vtiger_portalinfo WHERE user_name=?";
-			$isPortalUser = $adb->query_result($adb->pquery($sql, array($contact_mailid)),0,'isactive');
+			$portalResult = $adb->pquery($sql, array($contact_mailid));
+			$isPortalUser = $adb->query_result($portalResult,0,'isactive');
 		}
 	} elseif(!empty($accountId[0])) {
 		$result = $adb->pquery("SELECT accountname, emailoptout, email1 FROM vtiger_account WHERE accountid=?",
@@ -202,7 +226,7 @@ function HelpDesk_notifyOwnerOnTicketChange($entityData) {
 
 	$moduleName = $entityData->getModuleName();
 	$wsId = $entityData->getId();
-	$parts = explode('x', $wsId);
+	$parts = explode('x', (string) $wsId);
 	$entityId = $parts[1];
 
 	$isNew = $entityData->isNew();
@@ -213,16 +237,23 @@ function HelpDesk_notifyOwnerOnTicketChange($entityData) {
 		$reply = '';
 	}
 
-	$subject = getTranslatedString('LBL_TICKET_NUMBER', $moduleName). ' : ' .$entityData->get('ticket_no'). ' ' .$reply.$entityData->get('ticket_title');
+	/** @var string|null $ticketNo */
+	$ticketNo = $entityData->get('ticket_no');
+	/** @var string|null $ticketTitle */
+	$ticketTitle = $entityData->get('ticket_title');
+	$subject = getTranslatedString('LBL_TICKET_NUMBER', $moduleName). ' : ' .$ticketNo. ' ' .$reply.$ticketTitle;
 
 	$email_body = HelpDesk::getTicketEmailContents($entityData, true);
 	if(PerformancePrefs::getBoolean('NOTIFY_OWNER_EMAILS', true) === true){
 		//send mail to the assigned to user and the parent to whom this ticket is assigned
 		require_once('modules/Emails/mail.php');
+		/** @var int|string|null $wsAssignedUserId */
 		$wsAssignedUserId = $entityData->get('assigned_user_id');
-		$userIdParts = explode('x', $wsAssignedUserId);
+		$userIdParts = explode('x', (string) $wsAssignedUserId);
 		$ownerId = $userIdParts[1];
 		$ownerType = vtws_getOwnerType($ownerId);
+		$to_email = null;
+		$mail_status = null;
 
 		if($ownerType == 'Users') {
 			$to_email = getUserEmailId('id',$ownerId);

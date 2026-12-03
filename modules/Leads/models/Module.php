@@ -11,8 +11,8 @@
 class Leads_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param array $linkParams
-	 * @return array List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$links = parent::getSideBarLinks($linkParams);
@@ -37,7 +37,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
     /**
 	 * Function returns Settings Links
-	 * @return Array
+	 * @return list<array<string, string>>
 	 */
 	public function getSettingLinks() {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -65,7 +65,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
     /**
 	 * Function to get the list of recently visisted records
 	 * @param int|float $limit
-	 * @return array - List of Vtiger_Record_Model or Module Specific Record Model instances
+	 * @return array<int|string, Vtiger_Record_Model> - List of Vtiger_Record_Model or Module Specific Record Model instances
 	 */
 	public function getRecentRecords($limit=10) {
 		$db = PearDatabase::getInstance();
@@ -91,8 +91,9 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the Number of Leads created per week
-	 * @param mixed $data
-	 * @return array
+	 * @param int|string|null $owner 担当者 ID（空なら絞り込まない）
+	 * @param array{start: string, end: string}|null|'' $dateFilter
+	 * @return array<int, array{0: string|null, 1: string|null}>
 	 */
 	public function getLeadsCreated($owner, $dateFilter) {
 		$db = PearDatabase::getInstance();
@@ -103,6 +104,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 		}
 		
 		$params = array();
+		$dateFilterSql = '';
 		if(!empty($dateFilter)) {
 			$dateFilterSql = ' AND createdtime BETWEEN ? AND ? ';
 			//appended time frame and converted to db time zone in showwidget.php
@@ -126,8 +128,9 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Leads grouped by Status
-	 * @param mixed $data
-	 * @return array
+	 * @param int|string|null $owner 担当者 ID（空なら絞り込まない）
+	 * @param array{start: string, end: string}|null|'' $dateFilter
+	 * @return array<int, array{0: string|null, 1: string, 2: string}>
 	 */
 	public function getLeadsByStatus($owner,$dateFilter) {
 		$db = PearDatabase::getInstance();
@@ -143,6 +146,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 			$ownerSql = ' AND vtiger_leaddetails.'.$ownerSql;
 		}
 		
+		$dateFilterSql = '';
 		if(!empty($dateFilter)) {
 			$dateFilterSql = ' AND vtiger_leaddetails.createdtime BETWEEN ? AND ? ';
 			//appended time frame and converted to db time zone in showwidget.php
@@ -177,8 +181,9 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Leads grouped by Source
-	 * @param mixed $data
-	 * @return array
+	 * @param int|string|null $owner 担当者 ID（空なら絞り込まない）
+	 * @param array{start: string, end: string}|null|'' $dateFilter
+	 * @return array<int, array{0: string|null, 1: string, 2: string}>
 	 */
 	public function getLeadsBySource($owner,$dateFilter) {
 		$db = PearDatabase::getInstance();
@@ -194,6 +199,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 			$ownerSql = ' AND vtiger_leaddetails.'.$ownerSql;
 		}
 		
+		$dateFilterSql = '';
 		if(!empty($dateFilter)) {
 			$dateFilterSql = ' AND vtiger_leaddetails.createdtime BETWEEN ? AND ? ';
 			//appended time frame and converted to db time zone in showwidget.php
@@ -227,8 +233,9 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Leads grouped by Industry
-	 * @param mixed $data
-	 * @return array
+	 * @param int|string|null $owner 担当者 ID（空なら絞り込まない）
+	 * @param array{start: string, end: string}|null|'' $dateFilter
+	 * @return array<int, array{0: string|null, 1: string, 2: string}>
 	 */
 	public function getLeadsByIndustry($owner,$dateFilter) {
 		$db = PearDatabase::getInstance();
@@ -244,6 +251,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 			$ownerSql = ' AND vtiger_leaddetails.'.$ownerSql;
 		}
 		
+		$dateFilterSql = '';
 		if(!empty($dateFilter)) {
 			$dateFilterSql = ' AND vtiger_leaddetails.createdtime BETWEEN ? AND ? ';
 			//appended time frame and converted to db time zone in showwidget.php
@@ -277,7 +285,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get relation query for particular module with function name
-	 * @param mixed $recordId
+	 * @param int|string $recordId
 	 * @param string $functionName
 	 * @param Vtiger_Module_Model $relatedModule
 	 * @param int|string $relationId
@@ -307,6 +315,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 				$query = appendFromClauseToQuery($query, $nonAdminQuery);
 
 				if(trim($nonAdminQuery)) {
+					/** @var Activity $relModuleFocus get_activities の関連先は Calendar */
 					$relModuleFocus = CRMEntity::getInstance($relatedModuleName);
 					$condition = $relModuleFocus->buildWhereClauseConditionForCalendar();
 					if($condition) {
@@ -323,8 +332,8 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Converted Information for selected records
-	 * @param array $recordIdsList
-	 * @return array converted Info
+	 * @param list<int|string> $recordIdsList
+	 * @return array<string, string|null> converted Info（リード ID => converted）
 	 */
 	public static function getConvertedInfo($recordIdsList = array()) {
 		$convertedInfo = array();
@@ -347,7 +356,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 	 * @param string $field parent fieldname
 	 * @param int $record parent id
 	 * @param string $listQuery
-	 * @return string Listview Query
+	 * @return string|null Listview Query（対象外の参照元モジュールなら null）
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		if (in_array($sourceModule, array('Campaigns', 'Products', 'Services', 'Emails'))) {
@@ -378,6 +387,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 			}
 			return $overRideQuery;
 		}
+		return null;
 	}
 
 	/**

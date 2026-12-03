@@ -11,6 +11,7 @@
 class Potentials_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int|string|null */
 	public $savedRecordId;
 
 	/**

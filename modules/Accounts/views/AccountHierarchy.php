@@ -10,6 +10,9 @@
 
 class Accounts_AccountHierarchy_View extends Vtiger_View_Controller {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -21,6 +24,7 @@ class Accounts_AccountHierarchy_View extends Vtiger_View_Controller {
 	}
 	
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
@@ -34,6 +38,7 @@ class Accounts_AccountHierarchy_View extends Vtiger_View_Controller {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');
 
+		/** @var Accounts_Record_Model $recordModel */
 		$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 		$hierarchy = $recordModel->getAccountHierarchy();
 		

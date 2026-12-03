@@ -35,9 +35,9 @@ class Campaigns_Module_Model extends Vtiger_Module_Model {
 	 * Function to get list view query for popup window
 	 * @param string $sourceModule Parent module
 	 * @param string $field parent fieldname
-	 * @param int $record parent id
+	 * @param int|string $record parent id
 	 * @param string $listQuery
-	 * @return string Listview Query
+	 * @return string|null Listview Query（対象外の親モジュールのときは null）
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		if (in_array($sourceModule, array('Leads', 'Accounts', 'Contacts'))) {
@@ -52,6 +52,7 @@ class Campaigns_Module_Model extends Vtiger_Module_Model {
 			$pos = stripos($listQuery, 'where');
 
 			if ($pos) {
+				/** @var list<string> $split パターンは固定なので失敗しない */
 				$split = preg_split('/where/i', $listQuery);
 				$overRideQuery = $split[0] . ' WHERE ' . $split[1] . ' AND ' . $condition;
 			} else {
@@ -59,6 +60,7 @@ class Campaigns_Module_Model extends Vtiger_Module_Model {
 			}
 			return $overRideQuery;
 		}
+		return null;
 	}
 
 	/**
@@ -66,8 +68,11 @@ class Campaigns_Module_Model extends Vtiger_Module_Model {
 	 * @return list<Vtiger_Link_Model>
 	 */
 	public function getQuickMenuModels() {
+		$basicListViewLinks = array();
+		$links = array();
 		if ($this->isEntityModule()) {
 			$moduleName = $this->getName();
+			/** @var Vtiger_ListView_Model $listViewModel */
 			$listViewModel = Vtiger_ListView_Model::getCleanInstance($moduleName);
 			$basicListViewLinks = $listViewModel->getBasicLinks();
 		}
@@ -84,8 +89,9 @@ class Campaigns_Module_Model extends Vtiger_Module_Model {
 		return $links;
 	}
 
-	/*
+	/**
 	 * Function to get supported utility actions for a module
+	 * @return list<string>
 	 */
 	function getUtilityActionsNames() {
 		return array();

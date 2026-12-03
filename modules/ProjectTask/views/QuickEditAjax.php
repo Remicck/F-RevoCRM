@@ -10,12 +10,16 @@
 
 class ProjectTask_QuickEditAjax_View extends Vtiger_IndexAjax_View {
 
+	/**
+	 * @return bool
+	 */
 	public function checkPermission(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 
 		if (!(Users_Privileges_Model::isPermitted($moduleName, 'EditView'))) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', $moduleName));
 		}
+		return true;
 	}
 
 	/**
@@ -72,6 +76,9 @@ class ProjectTask_QuickEditAjax_View extends Vtiger_IndexAjax_View {
 		$viewer->view('QuickEdit.tpl', $moduleName);
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$jsFileNames = array(

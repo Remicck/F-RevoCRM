@@ -32,6 +32,7 @@ class Project_EditAjax_View extends Vtiger_IndexAjax_View {
 	public function editColor(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->get('module');
+		/** @var Project_Record_Model $parentRecordModel */
 		$parentRecordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 		$viewer->assign('MODULE', $moduleName);
 		$viewer->assign('STATUS', $request->get('status'));

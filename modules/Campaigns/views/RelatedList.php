@@ -9,6 +9,9 @@
  *************************************************************************************/
 
 class Campaigns_RelatedList_View extends Vtiger_RelatedList_View {
+	/**
+	 * @return string|bool 関連リストの HTML（Vtiger_Viewer::view() の戻り値）
+	 */
 	function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$relatedModuleName = $request->get('relatedModule');

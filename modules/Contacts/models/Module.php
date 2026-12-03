@@ -11,8 +11,8 @@
 class Contacts_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param array $linkParams
-	 * @return array List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$parentQuickLinks = parent::getSideBarLinks($linkParams);
@@ -37,9 +37,11 @@ class Contacts_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the Calendar Events for the module
+	 * @param string $mode upcoming / overdue / ''
 	 * @param Vtiger_Paging_Model $pagingModel
+	 * @param int|string|null $user 'all' か担当者 ID
 	 * @param int|string|bool $recordId
-	 * @return array
+	 * @return array<int|string, Vtiger_Record_Model>
 	 */
 	public function getCalendarActivities($mode, $pagingModel, $user, $recordId = false) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -65,6 +67,7 @@ class Contacts_Module_Model extends Vtiger_Module_Model {
 					AND (vtiger_activity.activitytype NOT IN ('Emails'))";
 
 		if(!$currentUser->isAdminUser()) {
+			/** @var Activity $moduleFocus */
 			$moduleFocus = CRMEntity::getInstance('Calendar');
 			$condition = $moduleFocus->buildWhereClauseConditionForCalendar();
 			if($condition) {
@@ -100,6 +103,9 @@ class Contacts_Module_Model extends Vtiger_Module_Model {
 		$recordsToUnset = array();
 		for($i=0; $i<$numOfRows; $i++) {
 			$newRow = $db->query_result_rowdata($result, $i);
+			if (!$newRow) {
+				continue; // $i < num_rows なので行は必ずある（型を絞るため）
+			}
 			$model = Vtiger_Record_Model::getCleanInstance('Calendar');
 			$ownerId = $newRow['smownerid'];
 			$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -131,7 +137,7 @@ class Contacts_Module_Model extends Vtiger_Module_Model {
 			$model->setData($newRow);
 			$model->setId($newRow['crmid']);
 			$activities[$newRow['crmid']] = $model;
-			if(!$currentUser->isAdminUser() && $newRow['activitytype'] == 'Task' && isToDoPermittedBySharing($newRow['crmid']) == 'no') { 
+			if(!$currentUser->isAdminUser() && $newRow['activitytype'] == 'Task' && isToDoPermittedBySharing((string) $newRow['crmid']) == 'no') { 
 				$recordsToUnset[] = $newRow['crmid'];
 			}
 		}
@@ -153,9 +159,10 @@ class Contacts_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function returns query for module record's search
 	 * @param string $searchValue - part of record name (label column of crmentity table)
-	 * @param int $parentId - parent record id
-	 * @param string $parentModule - parent module name
-	 * @return string - query
+	 * @param list<string> $searchFields
+	 * @param int|string|false $parentId - parent record id
+	 * @param string|false $parentModule - parent module name
+	 * @return string|null - query（convert2Sql() は失敗すると null を返す）
 	 */
 	function getSearchRecordsQuery($searchValue, $searchFields, $parentId=false, $parentModule=false) {
         $db = PearDatabase::getInstance();
@@ -251,7 +258,7 @@ class Contacts_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get relation query for particular module with function name
-	 * @param mixed $recordId
+	 * @param int|string $recordId
 	 * @param string $functionName
 	 * @param Vtiger_Module_Model $relatedModule
 	 * @param int|string $relationId
@@ -282,6 +289,7 @@ class Contacts_Module_Model extends Vtiger_Module_Model {
 				$query = appendFromClauseToQuery($query, $nonAdminQuery);
 
 				if(trim($nonAdminQuery)) {
+					/** @var Activity $relModuleFocus get_activities の関連先は Calendar */
 					$relModuleFocus = CRMEntity::getInstance($relatedModuleName);
 					$condition = $relModuleFocus->buildWhereClauseConditionForCalendar();
 					if($condition) {
@@ -302,11 +310,13 @@ class Contacts_Module_Model extends Vtiger_Module_Model {
 	 * @param string $field parent fieldname
 	 * @param int $record parent id
 	 * @param string $listQuery
-	 * @return string Listview Query
+	 * @return string|null Listview Query（対象外の参照元モジュールなら null）
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		if (in_array($sourceModule, array('Campaigns', 'Potentials', 'Vendors', 'Products', 'Services', 'Emails'))
 				|| ($sourceModule === 'Contacts' && $field === 'contact_id' && $record)) {
+			// else 節に来るのは下の switch で値が入る参照元だけ（初期化は型のため）
+			$tableName = $fieldName = $relatedFieldName = '';
 			switch ($sourceModule) {
 				case 'Campaigns'	: $tableName = 'vtiger_campaigncontrel';	$fieldName = 'contactid';	$relatedFieldName ='campaignid';	break;
 				case 'Potentials'	: $tableName = 'vtiger_contpotentialrel';	$fieldName = 'contactid';	$relatedFieldName ='potentialid';	break;
@@ -330,6 +340,7 @@ class Contacts_Module_Model extends Vtiger_Module_Model {
 
 			$position = stripos($listQuery, 'where');
 			if($position) {
+				/** @var list<string> $split 固定のパターンなので false にならない */
 				$split = preg_split('/where/i', $listQuery);
 				$overRideQuery = $split[0] . ' WHERE ' . $split[1] . ' AND ' . $condition;
 			} else {
@@ -337,6 +348,7 @@ class Contacts_Module_Model extends Vtiger_Module_Model {
 			}
 			return $overRideQuery;
 		}
+		return null;
 	}
     
     /**

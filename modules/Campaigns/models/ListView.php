@@ -12,8 +12,8 @@ class Campaigns_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of listview links for the module
-	 * @param array $linkParams
-	 * @return array - Associate array of Link Type to List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> - Associate array of Link Type to List of Vtiger_Link_Model instances
 	 */
 	public function getListViewLinks($linkParams) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -38,11 +38,6 @@ class Campaigns_ListView_Model extends Vtiger_ListView_Model {
 			$links['LISTVIEWBASIC'][] = Vtiger_Link_Model::getInstanceFromValues($basicLink);
 		}
 
-		$advancedLinks = array();
-
-		foreach($advancedLinks as $advancedLink) {
-			$links['LISTVIEW'][] = Vtiger_Link_Model::getInstanceFromValues($advancedLink);
-		}
         
         if($currentUserModel->isAdminUser()) {
 

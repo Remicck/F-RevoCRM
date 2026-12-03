@@ -12,7 +12,7 @@ class Campaigns_Relation_Model extends Vtiger_Relation_Model {
 
 	/**
 	 * Function to get Email enabled modules list for detail view of record
-	 * @return array List of modules
+	 * @return array<string, array{fieldName: string, tableName: string}> List of modules
 	 */
 	public function getEmailEnabledModulesInfoForDetailView() {
 		return array(
@@ -24,7 +24,7 @@ class Campaigns_Relation_Model extends Vtiger_Relation_Model {
 
 	/**
 	 * Function to get Campaigns Relation status values
-	 * @return array List of status values
+	 * @return array<int|string, string|null> List of status values（ID => ステータス名）
 	 */
 	public function getCampaignRelationStatusValues() {
 		$statusValues = array();
@@ -40,8 +40,8 @@ class Campaigns_Relation_Model extends Vtiger_Relation_Model {
 
 	/**
 	 * Function to update the status of relation
-	 * @param int|float $sourceRecordId Campaign record id
-	 * @param array $statusDetails
+	 * @param int|string $sourceRecordId Campaign record id
+	 * @param array<int|string, int|string> $statusDetails 関連レコード ID => ステータス ID
 	 * @return void
 	 */
 	public function updateStatus($sourceRecordId, $statusDetails = array()) {

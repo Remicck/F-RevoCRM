@@ -10,9 +10,16 @@
 
 class Potentials_Record_Model extends Vtiger_Record_Model {
 
+	/**
+	 * @return string
+	 */
 	function getCreateInvoiceUrl() {
 		$invoiceModuleModel = Vtiger_Module_Model::getInstance('Invoice');
-		return $invoiceModuleModel->getCreateRecordUrl().'&sourceRecord='.$this->getId().'&sourceModule='.$this->getModuleName().'&potential_id='.$this->getId().'&account_id='.$this->get('related_to').'&contact_id='.$this->get('contact_id');
+		/** @var int|string|null $accountId */
+		$accountId = $this->get('related_to');
+		/** @var int|string|null $contactId */
+		$contactId = $this->get('contact_id');
+		return $invoiceModuleModel->getCreateRecordUrl().'&sourceRecord='.$this->getId().'&sourceModule='.$this->getModuleName().'&potential_id='.$this->getId().'&account_id='.$accountId.'&contact_id='.$contactId;
 	}
 
 	/**
@@ -35,7 +42,7 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get List of Fields which are related from Contacts to Inventyory Record
-	 * @return array
+	 * @return list<array{parentField: string, inventoryField: string, defaultValue: string}>
 	 */
 	public function getInventoryMappingFields() {
 		return array(
@@ -50,7 +57,11 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 	 */
 	public function getCreateQuoteUrl() {
 		$quoteModuleModel = Vtiger_Module_Model::getInstance('Quotes');
-		return $quoteModuleModel->getCreateRecordUrl().'&sourceRecord='.$this->getId().'&sourceModule='.$this->getModuleName().'&potential_id='.$this->getId().'&account_id='.$this->get('related_to').'&contact_id='.$this->get('contact_id').'&relationOperation=true';
+		/** @var int|string|null $accountId */
+		$accountId = $this->get('related_to');
+		/** @var int|string|null $contactId */
+		$contactId = $this->get('contact_id');
+		return $quoteModuleModel->getCreateRecordUrl().'&sourceRecord='.$this->getId().'&sourceModule='.$this->getModuleName().'&potential_id='.$this->getId().'&account_id='.$accountId.'&contact_id='.$contactId.'&relationOperation=true';
 	}
 
 	/**
@@ -59,8 +70,12 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 	 */
 	public function getCreateSalesOrderUrl() {
 		$salesOrderModuleModel = Vtiger_Module_Model::getInstance('SalesOrder');
+		/** @var int|string|null $accountId */
+		$accountId = $this->get('related_to');
+		/** @var int|string|null $contactId */
+		$contactId = $this->get('contact_id');
 		return $salesOrderModuleModel->getCreateRecordUrl().'&sourceRecord='.$this->getId().'&sourceModule='.$this->getModuleName().
-				'&potential_id='.$this->getId().'&account_id='.$this->get('related_to').'&contact_id='.$this->get('contact_id').
+				'&potential_id='.$this->getId().'&account_id='.$accountId.'&contact_id='.$contactId.
 				'&relationOperation=true';
 	}
 
@@ -74,7 +89,7 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the fields required for Potential Convert
-	 * @return array of Vtiger_Field_Model>
+	 * @return array<string, list<Vtiger_Field_Model>>
 	 */
 	function getConvertPotentialFields() {
 		$convertFields = array();
@@ -88,7 +103,7 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Project fields for Potential Convert
-	 * @return Array
+	 * @return list<Vtiger_Field_Model>|null 作成権限が無ければ null
 	 */
 	function getProjectFieldsForPotentialConvert() {
 		$projectFields = array();
@@ -96,7 +111,7 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 		$moduleName = 'Project';
 
 		if(!Users_Privileges_Model::isPermitted($moduleName, 'CreateView')) {
-			return;
+			return null;
 		}
 
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -105,8 +120,8 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 			foreach ($fieldModels as $fieldName => $fieldModel) {
 				if($fieldModel->isMandatory() && !in_array($fieldName, array('assigned_user_id', 'potentialid'))) {
 					$potentialMappedField = $this->getConvertPotentialMappedField($fieldName, $moduleName);
-					if($this->get($potentialMappedField)) {
-						$fieldModel->set('fieldvalue', $this->get($potentialMappedField));
+					if($this->get((string) $potentialMappedField)) {
+						$fieldModel->set('fieldvalue', $this->get((string) $potentialMappedField));
 					} else {
 						$fieldModel->set('fieldvalue', $fieldModel->getDefaultFieldValue());
 					} 
@@ -122,9 +137,10 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 	 * Function returns field mapped to Potentials field, used in Potential Convert for settings the field values
 	 * @param string $fieldName
 	 * @param string $moduleName
-	 * @return string
+	 * @return string|null 対応する項目が無ければ null
 	 */
 	function getConvertPotentialMappedField($fieldName, $moduleName) {
+		/** @var array<string, array<string, string>>|null $mappingFields */
 		$mappingFields = $this->get('mappingFields');
 
 		if (!$mappingFields) {
@@ -162,7 +178,7 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to check whether the Potential is converted or not
-	 * @return True if the Potential is Converted false otherwise.
+	 * @return bool True if the Potential is Converted false otherwise.
 	 */
 	function isPotentialConverted() {
 		$db = PearDatabase::getInstance();

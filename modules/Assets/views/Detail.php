@@ -11,6 +11,7 @@
 class Assets_Detail_View extends Vtiger_Detail_View {
 
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	function preProcess(Vtiger_Request $request, $display=true) {

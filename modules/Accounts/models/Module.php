@@ -12,8 +12,8 @@ class Accounts_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param array $linkParams
-	 * @return array List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$parentQuickLinks = parent::getSideBarLinks($linkParams);
@@ -42,7 +42,7 @@ class Accounts_Module_Model extends Vtiger_Module_Model {
 	 * @param string $field parent fieldname
 	 * @param int $record parent id
 	 * @param string $listQuery
-	 * @return string Listview Query
+	 * @return string|null Listview Query（対象外の参照元モジュールなら null）
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		if (($sourceModule == 'Accounts' && $field == 'account_id' && $record)
@@ -67,6 +67,7 @@ class Accounts_Module_Model extends Vtiger_Module_Model {
 
 			$position = stripos($listQuery, 'where');
 			if($position) {
+				/** @var list<string> $split 固定のパターンなので false にならない */
 				$split = preg_split('/where/i', $listQuery);
 				$overRideQuery = $split[0] . ' WHERE ' . $split[1] . ' AND ' . $condition;
 			} else {
@@ -74,11 +75,12 @@ class Accounts_Module_Model extends Vtiger_Module_Model {
 			}
 			return $overRideQuery;
 		}
+		return null;
 	}
 
 	/**
 	 * Function to get relation query for particular module with function name
-	 * @param mixed $recordId
+	 * @param int|string $recordId
 	 * @param string $functionName
 	 * @param Vtiger_Module_Model $relatedModule
 	 * @param int|string $relationId
@@ -86,6 +88,7 @@ class Accounts_Module_Model extends Vtiger_Module_Model {
 	 */
 	public function getRelationQuery($recordId, $functionName, $relatedModule, $relationId) {
 		if ($functionName === 'get_activities') {
+			/** @var Accounts $focus */
 			$focus = CRMEntity::getInstance($this->getName());
 			$focus->id = $recordId;
 			$entityIds = $focus->getRelatedContactsIds();
@@ -122,6 +125,7 @@ class Accounts_Module_Model extends Vtiger_Module_Model {
 				$query = appendFromClauseToQuery($query, $nonAdminQuery);
 
 				if(trim($nonAdminQuery)) {
+					/** @var Activity $relModuleFocus get_activities の関連先は Calendar */
 					$relModuleFocus = CRMEntity::getInstance($relatedModuleName);
 					$condition = $relModuleFocus->buildWhereClauseConditionForCalendar();
 					if($condition) {
@@ -143,9 +147,9 @@ class Accounts_Module_Model extends Vtiger_Module_Model {
 	 * Function returns the Calendar Events for the module
 	 * @param string $mode - upcoming/overdue mode
 	 * @param Vtiger_Paging_Model $pagingModel - $pagingModel
-	 * @param string $user - all/userid
-	 * @param string $recordId - record id
-	 * @return array
+	 * @param int|string|null $user - all/userid
+	 * @param int|string|false $recordId - record id
+	 * @return list<Vtiger_Record_Model>
 	 */
 	function getCalendarActivities($mode, $pagingModel, $user, $recordId = false) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -283,6 +287,7 @@ class Accounts_Module_Model extends Vtiger_Module_Model {
 		}
 
 		if ($recordId) {
+			/** @var Accounts $focus */
 			$focus = CRMEntity::getInstance($this->getName());
 			$focus->id = $recordId;
 			$entityIds = $focus->getRelatedContactsIds();
@@ -359,6 +364,9 @@ class Accounts_Module_Model extends Vtiger_Module_Model {
 		$activities = array();
 		for($i=0; $i<$numOfRows; $i++) {
 			$newRow = $db->query_result_rowdata($result, $i);
+			if (!$newRow) {
+				continue; // $i < num_rows なので行は必ずある（型を絞るため）
+			}
 			$model = Vtiger_Record_Model::getCleanInstance('Calendar');
 			$ownerId = $newRow['smownerid'];
 			$currentUser = Users_Record_Model::getCurrentUserModel();

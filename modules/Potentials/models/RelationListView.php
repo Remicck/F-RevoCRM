@@ -10,6 +10,9 @@
 
 class Potentials_RelationListView_Model extends Vtiger_RelationListView_Model {
 
+	/**
+	 * @return string
+	 */
 	public function getCreateViewUrl() {
 		$createViewUrl = parent::getCreateViewUrl();
 		$relationModel = $this->getRelationModel();

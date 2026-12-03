@@ -10,6 +10,9 @@
 
 class Project_ExportChart_View extends Vtiger_Index_View {
 
+	/**
+	 * @return bool
+	 */
 	function checkPermission(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$moduleModel = Reports_Module_Model::getInstance($moduleName);
@@ -21,9 +24,11 @@ class Project_ExportChart_View extends Vtiger_Index_View {
 		if (!$currentUserPriviligesModel->hasModulePermission($moduleModel->getId())) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED'));
 		}
+		return true;
 	}
 
 	/**
+	 * @param bool $display
 	 * @return bool
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
@@ -40,7 +45,7 @@ class Project_ExportChart_View extends Vtiger_Index_View {
 	/**
 	 * @return void
 	 */
-	function process(Vtiger_request $request) {
+	function process(Vtiger_Request $request) {
 		$this->GetPrintReport($request);
 	}
 
@@ -54,6 +59,7 @@ class Project_ExportChart_View extends Vtiger_Index_View {
 		$projectTasks = array();
 		$moduleName = $request->getModule();
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
+		/** @var Project_Record_Model $parentRecordModel */
 		$parentRecordModel = Vtiger_Record_Model::getInstanceById($parentId, $moduleName);
 		$projectTasks['tasks'] = $parentRecordModel->getProjectTasks();
 		$projectTasks["selectedRow"] = 0;

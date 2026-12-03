@@ -16,6 +16,7 @@ class ProjectTask_SaveTask_Action extends Vtiger_Save_Action {
 	public function process(Vtiger_Request $request) {
 		$response = new Vtiger_Response();
 		try {
+			/** @var Vtiger_Record_Model $recordModel */
 			$recordModel = $this->saveRecord($request);
 			$response->setResult(array('record' => $recordModel->getId(), 'module' => $recordModel->getModuleName()));
 		} catch (DuplicateException $e) {

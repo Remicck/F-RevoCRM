@@ -52,9 +52,11 @@ class ServiceContractsHandler extends VTEventHandler {
 			if ($moduleName == 'HelpDesk' && $_REQUEST['return_module'] != 'ServiceContracts') {
 				$ticketId = $entityData->getId();
 				$data = $entityData->getData();
+				/** @var string|null $ticketStatus */
+				$ticketStatus = $data['ticketstatus'];
 				if($data['ticketstatus'] != $entityData->oldStatus) {
-					if(strtolower($data['ticketstatus']) == 'closed' || strtolower($entityData->oldStatus) == 'closed') {
-						if (strtolower($entityData->oldStatus) == 'closed') {
+					if(strtolower((string) $ticketStatus) == 'closed' || strtolower((string) $entityData->oldStatus) == 'closed') {
+						if (strtolower((string) $entityData->oldStatus) == 'closed') {
 							$op = '-';
 						} else {
 							$op = '+';
@@ -70,10 +72,12 @@ class ServiceContractsHandler extends VTEventHandler {
 						if($noOfContracts > 0) {
 							for($i=0;$i<$noOfContracts;$i++) {
 								$contract_id = $adb->query_result($contract_tktresult,$i,'crmid');								
+								/** @var ServiceContracts $scFocus */
 								$scFocus = CRMEntity::getInstance('ServiceContracts');
 								$scFocus->id = $contract_id;
 								$scFocus->retrieve_entity_info($contract_id,'ServiceContracts');
 								
+								/** @var numeric-string|null $prevUsedUnits used_units は decimal 列 */
 								$prevUsedUnits = $scFocus->column_fields['used_units'];
 								if(empty($prevUsedUnits)) $prevUsedUnits = 0;
 								
@@ -95,6 +99,7 @@ class ServiceContractsHandler extends VTEventHandler {
 			if ($moduleName == 'ServiceContracts') {				
 				$contractId = $entityData->getId();	
 				$data = $entityData->getData();							
+				/** @var ServiceContracts $scFocus */
 				$scFocus = CRMEntity::getInstance('ServiceContracts');
 				if($data['tracking_unit'] != $entityData->oldTrackingUnit) { // Need to recompute used_units based when tracking_unit changes.
 					$scFocus->updateServiceContractState($contractId);

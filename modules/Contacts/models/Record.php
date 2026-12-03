@@ -31,7 +31,7 @@ class Contacts_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get List of Fields which are related from Contacts to Inventory Record
-	 * @return array
+	 * @return list<array{parentField: string, inventoryField: string, defaultValue: string}>
 	 */
 	public function getInventoryMappingFields() {
 		return array(

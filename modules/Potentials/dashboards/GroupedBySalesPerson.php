@@ -11,6 +11,8 @@
 class Potentials_GroupedBySalesPerson_Dashboard extends Vtiger_IndexAjax_View {
     
     /**
+     * @param string $assignedto 担当者名
+     * @param string $stage 販売進捗段階
      * @return string
      */
     function getSearchParams($assignedto,$stage) {

@@ -16,6 +16,9 @@ class Campaigns_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 		$this->exposeMethod('updateStatus');
 	}
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$mode = $request->getMode();
@@ -105,7 +108,7 @@ class Campaigns_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 
 			$response->setResult(array(true));
 		} else {
-			$response->setError($code);
+			$response->setError(null);
 		}
 		$response->emit();
 	}

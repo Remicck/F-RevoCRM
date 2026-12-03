@@ -11,6 +11,9 @@ vimport('~~/include/Webservices/ConvertLead.php');
 
 class Leads_SaveConvertLead_View extends Vtiger_View_Controller {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -34,6 +37,7 @@ class Leads_SaveConvertLead_View extends Vtiger_View_Controller {
 		$entityValues['leadId'] =  vtws_getWebserviceEntityId($request->getModule(), $recordId);
 		$entityValues['imageAttachmentId'] = $request->get('imageAttachmentId');
 
+		/** @var Leads_Record_Model $recordModel 変換画面の対象は自モジュールのレコード */
 		$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $request->getModule());
 		$convertLeadFields = $recordModel->getConvertLeadFields();
 
@@ -101,7 +105,7 @@ class Leads_SaveConvertLead_View extends Vtiger_View_Controller {
 
 	/**
 	 * @param Vtiger_Request $request
-	 * @param Exception|bool $exception
+	 * @param Exception|false $exception
 	 * @return void
 	 */
 	function showError($request, $exception=false) {

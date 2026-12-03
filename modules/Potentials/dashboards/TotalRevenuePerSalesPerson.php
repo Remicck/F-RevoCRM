@@ -11,6 +11,8 @@
 class Potentials_TotalRevenuePerSalesPerson_Dashboard extends Vtiger_IndexAjax_View {
     
     /**
+     * @param string $assignedto 担当者名
+     * @param array{start: string, end: string}|null|'' $dates
      * @return string
      */
     function getSearchParams($assignedto,$dates) {

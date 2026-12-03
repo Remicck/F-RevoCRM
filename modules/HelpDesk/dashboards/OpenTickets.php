@@ -11,6 +11,7 @@
 class HelpDesk_OpenTickets_Dashboard extends Vtiger_IndexAjax_View {
     
     /**
+     * @param string|null $value 担当者名
      * @return string
      */
     function getSearchParams($value) {

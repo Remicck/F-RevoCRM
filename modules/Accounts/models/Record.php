@@ -12,9 +12,10 @@ class Accounts_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the details of Accounts Hierarchy
-	 * @return array
+	 * @return array{header: list<string>, entries: array<int|string, list<int|string|null>>}
 	 */
 	function getAccountHierarchy() {
+		/** @var Accounts $focus */
 		$focus = CRMEntity::getInstance($this->getModuleName());
 		$hierarchy = $focus->getAccountHierarchy($this->getId());
 		$i=0;
@@ -76,7 +77,7 @@ class Accounts_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get List of Fields which are related from Accounts to Inventory Record.
-	 * @return array
+	 * @return list<array{parentField: string, inventoryField: string, defaultValue: string}>
 	 */
 	public function getInventoryMappingFields() {
 		return array(

@@ -13,7 +13,7 @@ class Potentials_FunnelAmount_Dashboard extends Vtiger_IndexAjax_View {
 	/**
 	 * Retrieves css styles that need to loaded in the page
 	 * @param Vtiger_Request $request - request model
-	 * @return array - array of Vtiger_CssScript_Model
+	 * @return array<int|string, Vtiger_CssScript_Model> - array of Vtiger_CssScript_Model
 	 */
 	function getHeaderCss(Vtiger_Request $request){
 		$cssFileNames = array(
@@ -24,6 +24,7 @@ class Potentials_FunnelAmount_Dashboard extends Vtiger_IndexAjax_View {
 	}
     
     /**
+     * @param string $stage 販売進捗段階
      * @return string
      */
     function getSearchParams($stage) {

@@ -28,7 +28,7 @@ class HelpDesk_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Comments List of this Record
-	 * @return string
+	 * @return list<string|null>
 	 */
 	public function getCommentsList() {
 		$db = PearDatabase::getInstance();

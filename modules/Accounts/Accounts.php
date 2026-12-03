@@ -31,6 +31,7 @@ class Accounts extends CRMEntity {
 	 * Mandatory table for supporting custom fields.
 	 */
 	var $customFieldTable = Array('vtiger_accountscf', 'accountid');
+	/** @var string */
 	var $entity_table = "vtiger_crmentity";
 
 	var $column_fields = Array();
@@ -57,12 +58,14 @@ class Accounts extends CRMEntity {
 			);
 	var $list_link_field= 'accountname';
 
+	/** @var array<string, array<string, string>> */
 	var $search_fields = Array(
 			'Account Name'=>Array('vtiger_account'=>'accountname'),
 			'Billing City'=>Array('vtiger_accountbillads'=>'bill_city'),
 			'Assigned To'=>Array('vtiger_crmentity'=>'smownerid'),
 			);
 
+	/** @var array<string, string> */
 	var $search_fields_name = Array(
 			'Account Name'=>'accountname',
 			'Billing City'=>'bill_city',
@@ -73,9 +76,11 @@ class Accounts extends CRMEntity {
 
 	// Used when enabling/disabling the mandatory fields for the module.
 	// Refers to vtiger_field.fieldname values.
+	/** @var list<string> */
 	var $mandatory_fields = Array('assigned_user_id', 'createdtime', 'modifiedtime', 'accountname');
 
 	//Default Fields for Email Templates -- Pavani
+	/** @var list<string> */
 	var $emailTemplate_defaultFields = array('accountname','account_type','industry','annualrevenue','phone','email1','rating','website','fax');
 
 	//Added these variables which are used as default order by and sortorder in ListView
@@ -83,8 +88,10 @@ class Accounts extends CRMEntity {
 	var $default_sort_order = 'ASC';
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'accountname';
 
+	/** @var array<string, array{table_name: string, table_index: string, rel_index: string}> */
 	var $related_module_table_index = array(
 		'Contacts' => array('table_name' => 'vtiger_contactdetails', 'table_index' => 'contactid', 'rel_index' => 'accountid'),
 		'Potentials' => array('table_name' => 'vtiger_potential', 'table_index' => 'potentialid', 'rel_index' => 'related_to'),
@@ -127,18 +134,20 @@ class Accounts extends CRMEntity {
 	// Mike Crowe Mod --------------------------------------------------------Default ordering for us
 	/** Returns a list of the associated Campaigns
 	 * @param int|string $id -- campaign id :: Type Integer
+	 * @param string|list<string>|false $actions
 	 * @returns list of campaigns in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 * @return array<string, string>
+	 * @return array<string, mixed>
 	 */
 	function get_campaigns($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_campaigns(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -201,15 +210,17 @@ class Accounts extends CRMEntity {
 	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 * @return array<string, string>
+	 * @param string|list<string>|false $actions
+	 * @return array<string, mixed>
 	 */
 	function get_contacts($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_contacts(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -269,15 +280,17 @@ class Accounts extends CRMEntity {
 	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 * @return array<string, string>
+	 * @param string|list<string>|false $actions
+	 * @return array<string, mixed>
 	 */
 	function get_purchaseorder($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_purchaseorder(".$id.") method ...");
 		$this_module = $currentModule;
 
-		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		$related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
 		vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -331,15 +344,17 @@ class Accounts extends CRMEntity {
 	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 * @return array<string, string>
+	 * @param string|list<string>|false $actions
+	 * @return array<string, mixed>
 	 */
 	function get_opportunities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_opportunities(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -407,14 +422,15 @@ class Accounts extends CRMEntity {
 	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 * @return array<string, string>
+	 * @param string|list<string>|false $actions
+	 * @return array<string, mixed>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_activities(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/Activity.php");
 		$other = new Activity();
         vtlib_setup_modulevars($related_module, $other);
@@ -489,7 +505,7 @@ class Accounts extends CRMEntity {
 	 * Function to get Account related Task & Event which have activity type Held, Completed or Deferred.
  	 * @param int $id - accountid
  	 * returns related Task or Event record in array format
- 	 * @return string
+ 	 * @return array<string, string>|null
  	 */
 	function get_history($id)
 	{
@@ -536,15 +552,17 @@ class Accounts extends CRMEntity {
 	* @param int|string $id
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
-	* @return array<string, string>
+	* @param string|list<string>|false $actions
+	* @return array<string, mixed>
 	*/
 	function get_emails($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user, $adb;
 		$log->debug("Entering get_emails(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -601,15 +619,17 @@ class Accounts extends CRMEntity {
 	* returns related Quotes record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
-	* @return array<string, string>
+	* @param string|list<string>|false $actions
+	* @return array<string, mixed>
 	*/
 	function get_quotes($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_quotes(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -673,15 +693,17 @@ class Accounts extends CRMEntity {
 	* returns related Invoices record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
-	* @return array<string, string>
+	* @param string|list<string>|false $actions
+	* @return array<string, mixed>
 	*/
 	function get_invoices($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_invoices(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -746,15 +768,17 @@ class Accounts extends CRMEntity {
 	* returns related SalesOrder record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
-	* @return array<string, string>
+	* @param string|list<string>|false $actions
+	* @return array<string, mixed>
 	*/
 	function get_salesorder($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_salesorder(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -819,15 +843,17 @@ class Accounts extends CRMEntity {
 	* returns related Ticket record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
-	* @return array<string, string>
+	* @param string|list<string>|false $actions
+	* @return array<string, mixed>
 	*/
 	function get_tickets($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_tickets(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -887,15 +913,17 @@ class Accounts extends CRMEntity {
 	* returns related Products record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
-	* @return array<string, string>
+	* @param string|list<string>|false $actions
+	* @return array<string, mixed>
 	*/
 	function get_products($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_products(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -946,7 +974,7 @@ class Accounts extends CRMEntity {
 	}
 
 	/** Function to export the account records in CSV Format
-	* @param mixed $where reference variable - where condition is passed when the query is executed
+	* @param string $where reference variable - where condition is passed when the query is executed
 	* Returns Export Accounts Query.
 	* @return string
 	*/
@@ -995,12 +1023,18 @@ class Accounts extends CRMEntity {
 	/** Function to get the Columnnames of the Account Record
 	* Used By vtigerCRM Word Plugin
 	* Returns the Merge Fields for Word Plugin
+	* @return array<int, string>
 	*/
 	function getColumnNames_Acnt()
 	{
 		global $log,$current_user;
 		$log->debug("Entering getColumnNames_Acnt() method ...");
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
+		/**
+		 * user_privileges_<id>.php が定義する変数（$profileGlobalPermission は管理者以外のときだけ定義される）
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 */
 		if($is_admin == true || $profileGlobalPermission[1] == 0 || $profileGlobalPermission[2] == 0)
 		{
 			$sql1 = "SELECT fieldlabel FROM vtiger_field WHERE tabid = 6 and vtiger_field.presence in (0,2)";
@@ -1017,10 +1051,11 @@ class Accounts extends CRMEntity {
 		}
 		$result = $this->db->pquery($sql1, $params1);
 		$numRows = $this->db->num_rows($result);
+		$custom_fields = array();
 		for($i=0; $i < $numRows;$i++)
 		{
-			$custom_fields[$i] = $this->db->query_result($result,$i,"fieldlabel");
-			$custom_fields[$i] = preg_replace("/\s+/","",$custom_fields[$i]);
+			$custom_fields[$i] = (string) $this->db->query_result($result,$i,"fieldlabel");
+			$custom_fields[$i] = (string) preg_replace("/\s+/","",$custom_fields[$i]);
 			$custom_fields[$i] = strtoupper($custom_fields[$i]);
 		}
 		$mergeflds = $custom_fields;
@@ -1031,13 +1066,13 @@ class Accounts extends CRMEntity {
 	/**
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
-	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
+	 * @param list<int|string> $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;
-		$log->debug("Entering function transferRelatedRecords ($module, $transferEntityIds, $entityId)");
+		$log->debug("Entering function transferRelatedRecords ($module, ".implode(',', $transferEntityIds).", $entityId)");
 
 		$rel_table_arr = Array("Contacts"=>"vtiger_contactdetails","Potentials"=>"vtiger_potential","Quotes"=>"vtiger_quotes",
 					"SalesOrder"=>"vtiger_salesorder","Invoice"=>"vtiger_invoice","Activities"=>"vtiger_seactivityrel",
@@ -1049,13 +1084,13 @@ class Accounts extends CRMEntity {
 					"vtiger_salesorder"=>"salesorderid","vtiger_invoice"=>"invoiceid","vtiger_seactivityrel"=>"activityid",
 					"vtiger_senotesrel"=>"notesid","vtiger_seattachmentsrel"=>"attachmentsid","vtiger_troubletickets"=>"ticketid",
 					"vtiger_seproductsrel"=>"productid","vtiger_servicecontracts"=>"servicecontractsid","vtiger_campaignaccountrel"=>"campaignid",
-					"vtiger_assets"=>"assetsid","vtiger_project"=>"projectid","vtiger_seactivityrel"=>"activityid");
+					"vtiger_assets"=>"assetsid","vtiger_project"=>"projectid");
 
 		$entity_tbl_field_arr = Array("vtiger_contactdetails"=>"accountid","vtiger_potential"=>"related_to","vtiger_quotes"=>"accountid",
 					"vtiger_salesorder"=>"accountid","vtiger_invoice"=>"accountid","vtiger_seactivityrel"=>"crmid",
 					"vtiger_senotesrel"=>"crmid","vtiger_seattachmentsrel"=>"crmid","vtiger_troubletickets"=>"parent_id",
 					"vtiger_seproductsrel"=>"crmid","vtiger_servicecontracts"=>"sc_related_to","vtiger_campaignaccountrel"=>"accountid",
-					"vtiger_assets"=>"account","vtiger_project"=>"linktoaccountscontacts","vtiger_seactivityrel"=>"crmid");
+					"vtiger_assets"=>"account","vtiger_project"=>"linktoaccountscontacts");
 
 		foreach($transferEntityIds as $transferId) {
 			foreach($rel_table_arr as $rel_module=>$rel_table) {
@@ -1190,6 +1225,7 @@ class Accounts extends CRMEntity {
 	* Function to get Account hierarchy of the given Account
 	* @param int $id - accountid
 	* returns Account hierarchy in array format
+	* @return array{header: list<string>, entries: array<int|string, list<int|string|null>>}
 	*/
 	function getAccountHierarchy($id) {
 		global $log, $adb, $current_user;
@@ -1213,7 +1249,7 @@ class Accounts extends CRMEntity {
 		$accounts_list = $this->__getParentAccounts($id, $accounts_list, $encountered_accounts);
 
 		// Get the accounts hierarchy (list of child accounts) based on the current account
-		$accounts_list = $this->__getChildAccounts($id, $accounts_list, $accounts_list[$id]['depth']);
+		$accounts_list = $this->__getChildAccounts($id, $accounts_list, (int) $accounts_list[$id]['depth']);
 
 		// Create array of all the accounts in the hierarchy
 		foreach($accounts_list as $account_id => $account_info) {
@@ -1238,7 +1274,7 @@ class Accounts extends CRMEntity {
 							$data = '<b>'.$data.'</b>';
 						}
 						// - to show the hierarchy of the Accounts
-						$account_depth = str_repeat(" .. ", $account_info['depth'] * 2);
+						$account_depth = str_repeat(" .. ", (int) $account_info['depth'] * 2);
 						$data = $account_depth . $data;
 					} else if ($colname == 'website') {
 						$data = '<a href="http://'. $data .'" target="_blank">'.$data.'</a>';
@@ -1256,13 +1292,16 @@ class Accounts extends CRMEntity {
 
 	/**
 	* Function to Recursively get all the upper accounts of a given Account
-	* @param int $id - accountid
-	* @param  array   $parent_accounts   - Array of all the parent accounts
+	* @param int|string|null $id - accountid
+	* @param  array<int|string, array<string, int|string|null>>   $parent_accounts   - Array of all the parent accounts
+	* @param list<int|string|null> $encountered_accounts
 	* returns All the parent accounts of the given accountid in array format
+	* @return array<int|string, array<string, int|string|null>>
 	*/
 	function __getParentAccounts($id, &$parent_accounts, &$encountered_accounts) {
 		global $log, $adb;
-        $log->debug("Entering __getParentAccounts(".$id.",".$parent_accounts.") method ...");
+		/** @var PearDatabase $adb */
+        $log->debug("Entering __getParentAccounts(".$id.",".implode(',', array_keys($parent_accounts)).") method ...");
 
 		$query = "SELECT parentid FROM vtiger_account " .
 				" INNER JOIN vtiger_crmentity ON vtiger_crmentity.crmid = vtiger_account.accountid" .
@@ -1300,7 +1339,7 @@ class Accounts extends CRMEntity {
 		$depth = 0;
 		$immediate_parentid = $adb->query_result($res, 0, 'parentid');
 		if (isset($parent_accounts[$immediate_parentid])) {
-			$depth = $parent_accounts[$immediate_parentid]['depth'] + 1;
+			$depth = (int) $parent_accounts[$immediate_parentid]['depth'] + 1;
 		}
 		$parent_account_info['depth'] = $depth;
 		foreach($this->list_fields_name as $fieldname=>$columnname) {
@@ -1317,14 +1356,16 @@ class Accounts extends CRMEntity {
 
 	/**
 	* Function to Recursively get all the child accounts of a given Account
-	* @param int $id - accountid
-	* @param  array   $child_accounts   - Array of all the child accounts
+	* @param int|string|null $id - accountid
+	* @param  array<int|string, array<string, int|string|null>>   $child_accounts   - Array of all the child accounts
 	* @param int $depth - Depth at which the particular account has to be placed in the hierarchy
 	* returns All the child accounts of the given accountid in array format
+	* @return array<int|string, array<string, int|string|null>>
 	*/
 	function __getChildAccounts($id, &$child_accounts, $depth) {
 		global $log, $adb;
-        $log->debug("Entering __getChildAccounts(".$id.",".$child_accounts.",".$depth.") method ...");
+		/** @var PearDatabase $adb */
+        $log->debug("Entering __getChildAccounts(".$id.",".implode(',', array_keys($child_accounts)).",".$depth.") method ...");
 
 		$userNameSql = getSqlForNameInDisplayFormat(array('last_name' => 'vtiger_users.last_name', 'first_name'=> 'vtiger_users.first_name',), 'Users');
 		$query = "SELECT vtiger_account.*, vtiger_accountbillads.*," .
@@ -1348,7 +1389,7 @@ class Accounts extends CRMEntity {
 			$depth = $depth + 1;
 			for($i=0;$i<$num_rows;$i++) {
 				$child_acc_id = $adb->query_result($res, $i, 'accountid');
-				if(array_key_exists($child_acc_id,$child_accounts)) {
+				if(array_key_exists((string) $child_acc_id,$child_accounts)) {
 					continue;
 				}
 				$child_account_info = array();
@@ -1476,6 +1517,11 @@ class Accounts extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
+	 * @param int|string $crmid
+	 * @param string $with_module
+	 * @param int|string|list<int|string> $with_crmids
+	 * @param array<string, mixed> $otherParams
 	 * @return void
 	 */
 	function save_related_module($module, $crmid, $with_module, $with_crmids, $otherParams = array()) {
@@ -1498,22 +1544,27 @@ class Accounts extends CRMEntity {
 		}
 	}
 
+	/**
+	 * @param array<string, string> $app_strings
+	 * @param array<string, string>|false $mod_strings
+	 * @return array<string, string|null>
+	 */
 	function getListButtons($app_strings,$mod_strings = false) {
 		$list_buttons = Array();
 
 		if(isPermitted('Accounts','Delete','') == 'yes') {
-			$list_buttons['del'] = $app_strings[LBL_MASS_DELETE];
+			$list_buttons['del'] = $app_strings['LBL_MASS_DELETE'];
 		}
 		if(isPermitted('Accounts','EditView','') == 'yes') {
-			$list_buttons['mass_edit'] = $app_strings[LBL_MASS_EDIT];
-			$list_buttons['c_owner'] = $app_strings[LBL_CHANGE_OWNER];
+			$list_buttons['mass_edit'] = $app_strings['LBL_MASS_EDIT'];
+			$list_buttons['c_owner'] = $app_strings['LBL_CHANGE_OWNER'];
 		}
 		if(isPermitted('Emails','EditView','') == 'yes') {
-			$list_buttons['s_mail'] = $app_strings[LBL_SEND_MAIL_BUTTON];
+			$list_buttons['s_mail'] = $app_strings['LBL_SEND_MAIL_BUTTON'];
 		}
 		// mailer export
 		if(isPermitted('Accounts','Export','') == 'yes') {
-			$list_buttons['mailer_exp'] = $mod_strings[LBL_MAILER_EXPORT];
+			$list_buttons['mailer_exp'] = is_array($mod_strings) ? $mod_strings['LBL_MAILER_EXPORT'] : null;
 		}
 		// end of mailer export
 		return $list_buttons;
@@ -1524,7 +1575,8 @@ class Accounts extends CRMEntity {
 	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 * @return array<string, string>
+	 * @param string|list<string>|false $actions
+	 * @return array<string, mixed>
 	 */
 	function get_attachments($id, $cur_tab_id, $rel_tab_id, $actions = false) {
 
@@ -1532,7 +1584,7 @@ class Accounts extends CRMEntity {
 		$this_module = $currentModule;
 		$parenttab = getParentTab();
 
-		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		$related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		$other = CRMEntity::getInstance($related_module);
 
 		// Some standard module class doesn't have required variables
@@ -1599,7 +1651,8 @@ class Accounts extends CRMEntity {
 	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 * @return array<string, string>
+	 * @param string|list<string>|false $actions
+	 * @return array<string, mixed>
 	 */
 	function get_merged_list($id, $cur_tab_id, $rel_tab_id, $actions = false) {
 
@@ -1607,7 +1660,7 @@ class Accounts extends CRMEntity {
 
 		$parenttab = getParentTab();
 
-		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		$related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		$other = CRMEntity::getInstance($related_module);
 
 		// Some standard module class doesn't have required variables
@@ -1639,7 +1692,7 @@ class Accounts extends CRMEntity {
 				if (is_string($actions))
 					$actions = explode(',', strtoupper($actions));
 				if (in_array('ADD', $actions) && isPermitted($related_module, 1, '') == 'yes'
-						&& getFieldVisibilityPermission($related_module, $current_user->id, $dependentField, 'readwrite') == '0') {
+						&& getFieldVisibilityPermission($related_module, $current_user->id, (string) $dependentField, 'readwrite') == '0') {
 					$button .= "<input title='" . getTranslatedString('LBL_ADD_NEW') . " " . getTranslatedString($singular_modname, $related_module) . "' class='crmbutton small create'" .
 							" onclick='this.form.action.value=\"EditView\";this.form.module.value=\"$related_module\"' type='submit' name='button'" .
 							" value='" . getTranslatedString('LBL_ADD_NEW') . " " . getTranslatedString($singular_modname, $related_module) . "'>&nbsp;";
@@ -1709,7 +1762,8 @@ class Accounts extends CRMEntity {
 	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 * @return array<string, string>
+	 * @param string|list<string>|false $actions
+	 * @return array<string, mixed>
 	 */
 	function get_related_list($id, $cur_tab_id, $rel_tab_id, $actions = false) {
 
@@ -1717,7 +1771,7 @@ class Accounts extends CRMEntity {
 
 		$parenttab = getParentTab();
 
-		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		$related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		$other = CRMEntity::getInstance($related_module);
 
 		// Some standard module class doesn't have required variables
@@ -1752,6 +1806,7 @@ class Accounts extends CRMEntity {
 		}
 
 		$more_relation = '';
+		$query = '';
 		if (!empty($other->related_tables)) {
 			foreach ($other->related_tables as $tname => $relmap) {
 				$query .= ", $tname.*";
@@ -1791,7 +1846,8 @@ class Accounts extends CRMEntity {
 
 	/* Function to get related contact ids for an account record*/
 	/**
-	 * @param int|null $id
+	 * @param int|string|null $id
+	 * @return list<string|null>
 	 */
 	function getRelatedContactsIds($id = null) {
 		global $adb;
@@ -1813,6 +1869,7 @@ class Accounts extends CRMEntity {
 
 	/**
 	 * @param int|string $id
+	 * @return list<string|null>
 	 */
 	function getRelatedPotentialIds($id) {
 		$relatedIds = array();
@@ -1829,6 +1886,7 @@ class Accounts extends CRMEntity {
 
 	/**
 	 * @param int|string $id
+	 * @return list<string|null>
 	 */
 	function getRelatedTicketIds($id) {
 		$relatedIds = array();

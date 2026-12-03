@@ -11,6 +11,9 @@
 class Leads_LeadsByStatus_Dashboard extends Vtiger_IndexAjax_View {
     
     /**
+     * @param string $value 絞り込む項目の値
+     * @param int|string|null $assignedto 担当者 ID（空なら絞り込まない）
+     * @param array{start: string, end: string}|null|'' $dates
      * @return string
      */
     function getSearchParams($value,$assignedto,$dates) {

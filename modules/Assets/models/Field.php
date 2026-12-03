@@ -15,7 +15,7 @@ class Assets_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function returns special validator for fields
-	 * @return array
+	 * @return array<int|string, mixed>
 	 */
 	function getValidator() {
 		$validator = array();

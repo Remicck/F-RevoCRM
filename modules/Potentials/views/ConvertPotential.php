@@ -10,6 +10,9 @@
 
 class Potentials_ConvertPotential_View extends Vtiger_Index_View {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -29,6 +32,7 @@ class Potentials_ConvertPotential_View extends Vtiger_Index_View {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();
 
+		/** @var Potentials_Record_Model $recordModel 変換画面の対象は自モジュールのレコード */
 		$recordModel = Vtiger_Record_Model::getInstanceById($recordId);
 		$moduleModel = $recordModel->getModule();
 

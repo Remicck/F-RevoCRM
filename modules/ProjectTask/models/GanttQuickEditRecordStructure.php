@@ -12,7 +12,7 @@ class ProjectTask_GanttQuickEditRecordStructure_Model extends Vtiger_QuickCreate
 
 	/**
 	 * Function to get the values in stuctured format
-	 * @return array - values in structure array('block'=>array(fieldinfo));
+	 * @return array<string, Vtiger_Field_Model> - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
 		if (!empty($this->structuredValues)) {

@@ -9,8 +9,12 @@
  *************************************************************************************/
 
 class Accounts_TransferOwnership_Action extends Vtiger_Action_Controller {
+	/** @var list<int|string> 権限を確認して移管できるレコード ID */
 	var $transferRecordIds = Array();
 	
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
@@ -41,6 +45,7 @@ class Accounts_TransferOwnership_Action extends Vtiger_Action_Controller {
 		$module = $request->getModule();
 		$moduleModel = Vtiger_Module_Model::getInstance($module);
 		$transferOwnerId = $request->get('transferOwnerId');
+		$recordIds = null; // 以前は未定義のまま渡していた（値は同じ null）
 		if(!empty($this->transferRecordIds)){
 			$recordIds = $this->transferRecordIds;
 		}
@@ -54,6 +59,9 @@ class Accounts_TransferOwnership_Action extends Vtiger_Action_Controller {
 		$response->emit();
 	}
 	
+	/**
+	 * @return list<int|string> 対象の取引先と、その関連レコードの ID
+	 */
 	public function getRecordIds(Vtiger_Request $request) {
 		$module = $request->getModule();
 		$moduleModel = Vtiger_Module_Model::getInstance($module);
@@ -71,6 +79,9 @@ class Accounts_TransferOwnership_Action extends Vtiger_Action_Controller {
 		return $relatedModuleRecordIds;
 	}
 	
+	/**
+	 * @return array<int|string|null> 選択された（または一覧の条件に合う）取引先の ID
+	 */
 	protected function getBaseModuleRecordIds(Vtiger_Request $request) {
 		$cvId = $request->get('viewname');
 		$module = $request->getModule();

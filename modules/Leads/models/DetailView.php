@@ -11,8 +11,8 @@
 class Leads_DetailView_Model extends Accounts_DetailView_Model {
 	/**
 	 * Function to get the detail view links (links and widgets)
-	 * @param array $linkParams - parameters which will be used to calicaulate the params
-	 * @return array - array of link models in the format as below
+	 * @param array<string, mixed> $linkParams - parameters which will be used to calicaulate the params
+	 * @return array<string, list<Vtiger_Link_Model>> - array of link models in the format as below
 	 *                   array('linktype'=>list of link models);
 	 */
 	public function getDetailViewLinks($linkParams) {

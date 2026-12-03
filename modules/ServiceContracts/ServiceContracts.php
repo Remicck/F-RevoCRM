@@ -60,6 +60,7 @@ class ServiceContracts extends CRMEntity {
 	var $list_link_field = 'subject';
 
 	// For Popup listview and UI type support
+	/** @var array<string, list<string>> */
 	var $search_fields = Array(
 		/* Format: Field Label => Array(tablename, columnname) */
 		// tablename should not have prefix 'vtiger_'
@@ -69,6 +70,7 @@ class ServiceContracts extends CRMEntity {
 		'Used Units' => Array('servicecontracts','used_units'),
 		'Total Units' => Array('servicecontracts','total_units')
 	);
+	/** @var array<string, string> */
 	var $search_fields_name = Array (
 		/* Format: Field Label => fieldname */
 		'Subject' => 'subject',
@@ -85,9 +87,11 @@ class ServiceContracts extends CRMEntity {
 	var $sortby_fields = Array();
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'subject';
 
 	// Column value to use on detail view record text display
+	/** @var string */
 	var $def_detailview_recname = 'subject';
 
 	// Required Information for enabling Import feature
@@ -95,6 +99,7 @@ class ServiceContracts extends CRMEntity {
 
 	// Used when enabling/disabling the mandatory fields for the module.
 	// Refers to vtiger_field.fieldname values.
+	/** @var list<string> */
 	var $mandatory_fields = Array('subject','assigned_user_id');
 
 	// Callback function list during Importing
@@ -120,8 +125,8 @@ class ServiceContracts extends CRMEntity {
 		$for_crmid  = $_REQUEST['return_id'];
 		if ($return_action && $for_module && $for_crmid) {
 			if ($for_module == 'HelpDesk') {
-				$on_focus = CRMEntity::getInstance($for_module);
-				$on_focus->save_related_module($for_module, $for_crmid, $module, $this->id);
+				$on_focus = CRMEntity::getInstance('HelpDesk');
+				$on_focus->save_related_module('HelpDesk', $for_crmid, $module, $this->id);
 			}
 		}
 	}
@@ -168,7 +173,7 @@ class ServiceContracts extends CRMEntity {
 		$linkedFieldsCount = $this->db->num_rows($linkedModulesQuery);
 
 		for($i=0; $i<$linkedFieldsCount; $i++) {
-			$related_module = $this->db->query_result($linkedModulesQuery, $i, 'relmodule');
+			$related_module = (string) $this->db->query_result($linkedModulesQuery, $i, 'relmodule');
 			$fieldname = $this->db->query_result($linkedModulesQuery, $i, 'fieldname');
 			$columnname = $this->db->query_result($linkedModulesQuery, $i, 'columnname');
 
@@ -194,6 +199,14 @@ class ServiceContracts extends CRMEntity {
 		global $current_user;
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+		/**
+		 * user_privileges_<id>.php / sharing_privileges_<id>.php が定義する変数（管理者のときは $is_admin だけが定義される）
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 * @var array<int, int> $defaultOrgSharingPermission
+		 * @var string $current_user_parent_role_seq
+		 * @var array<int, int|string> $current_user_groups
+		 */
 
 		$sec_query = '';
 		$tabid = getTabid($module);
@@ -318,7 +331,7 @@ class ServiceContracts extends CRMEntity {
 		$linkedFieldsCount = $this->db->num_rows($linkedModulesQuery);
 
 		for($i=0; $i<$linkedFieldsCount; $i++) {
-			$related_module = $this->db->query_result($linkedModulesQuery, $i, 'relmodule');
+			$related_module = (string) $this->db->query_result($linkedModulesQuery, $i, 'relmodule');
 			$fieldname = $this->db->query_result($linkedModulesQuery, $i, 'fieldname');
 			$columnname = $this->db->query_result($linkedModulesQuery, $i, 'columnname');
 
@@ -341,36 +354,33 @@ class ServiceContracts extends CRMEntity {
 	/**
 	 * Function which will give the basic query to find duplicates
 	 * @param string $module
+	 * @param string $table_cols
+	 * @param string $field_values
+	 * @param mixed $ui_type_arr get_on_clause() に渡すだけで使われない
+	 * @param string $select_cols
 	 * @return string
 	 */
 	function getDuplicatesQuery($module,$table_cols,$field_values,$ui_type_arr,$select_cols='') {
 		$select_clause = "SELECT ". $this->table_name .".".$this->table_index ." AS recordid, vtiger_users_last_import.deleted,".$table_cols;
-
-		// Select Custom Field Table Columns if present
-		if(isset($this->customFieldTable)) $query .= ", " . $this->customFieldTable[0] . ".* ";
 
 		$from_clause = " FROM $this->table_name";
 
 		$from_clause .= "	INNER JOIN vtiger_crmentity ON vtiger_crmentity.crmid = $this->table_name.$this->table_index";
 
 		// Consider custom table join as well.
-		if(isset($this->customFieldTable)) {
-			$from_clause .= " INNER JOIN ".$this->customFieldTable[0]." ON ".$this->customFieldTable[0].'.'.$this->customFieldTable[1] .
-					  " = $this->table_name.$this->table_index";
-		}
+		$from_clause .= " INNER JOIN ".$this->customFieldTable[0]." ON ".$this->customFieldTable[0].'.'.$this->customFieldTable[1] .
+				  " = $this->table_name.$this->table_index";
 		$from_clause .= " LEFT JOIN vtiger_users ON vtiger_users.id = vtiger_crmentity.smownerid
 				LEFT JOIN vtiger_groups ON vtiger_groups.groupid = vtiger_crmentity.smownerid";
 
 		$where_clause = "	WHERE vtiger_crmentity.deleted = 0";
 		$where_clause .= $this->getListViewSecurityParameter($module);
 
-		if (isset($select_cols) && trim($select_cols) != '') {
+		if (trim($select_cols) != '') {
 			$sub_query = "SELECT $select_cols FROM  $this->table_name AS t " .
 				" INNER JOIN vtiger_crmentity AS crm ON crm.crmid = t.".$this->table_index;
 			// Consider custom table join as well.
-			if(isset($this->customFieldTable)) {
-				$sub_query .= " INNER JOIN ".$this->customFieldTable[0]." tcf ON tcf.".$this->customFieldTable[1]." = t.$this->table_index";
-			}
+			$sub_query .= " INNER JOIN ".$this->customFieldTable[0]." tcf ON tcf.".$this->customFieldTable[1]." = t.$this->table_index";
 			$sub_query .= " WHERE crm.deleted=0 GROUP BY $select_cols HAVING COUNT(*)>1";
 		} else {
 			$sub_query = "SELECT $table_cols $from_clause $where_clause GROUP BY $table_cols HAVING COUNT(*)>1";
@@ -440,6 +450,11 @@ class ServiceContracts extends CRMEntity {
 	 * Handle saving related module information.
 	 * NOTE: This function has been added to CRMEntity (base class).
 	 * You can override the behavior by re-defining it here.
+	 * @param string $module
+	 * @param int|string $crmid
+	 * @param string $with_module
+	 * @param int|string|list<int|string> $with_crmids
+	 * @param array<string, mixed> $otherParams
 	 * @return void
 	 */
 	function save_related_module($module, $crmid, $with_module, $with_crmids, $otherParams = array()) {
@@ -456,7 +471,8 @@ class ServiceContracts extends CRMEntity {
 
 	 // Function to Update the parent_id of HelpDesk with sc_related_to of ServiceContracts if the parent_id is not set.
 	 /**
-	  * @param int $focusId
+	  * @param int|string $focusId
+	  * @param int|string|list<int|string> $entityIds
 	  * @return void
 	  */
 	 function updateHelpDeskRelatedTo($focusId, $entityIds) {
@@ -487,7 +503,7 @@ class ServiceContracts extends CRMEntity {
 
 	// Function to Compute and Update the Used Units and Progress of the Service Contract based on all the related Trouble tickets.
 	/**
-	 * @param int $focusId
+	 * @param int|string $focusId
 	 * @return void
 	 */
 	function updateServiceContractState($focusId) {
@@ -511,7 +527,9 @@ class ServiceContracts extends CRMEntity {
 			$ticketFocus->id = $ticketId;
 			if(isRecordExists($ticketId)) {
 				$ticketFocus->retrieve_entity_info($ticketId, 'HelpDesk');
-				if (strtolower($ticketFocus->column_fields['ticketstatus']) == 'closed') {
+				/** @var string|null $ticketStatus */
+				$ticketStatus = $ticketFocus->column_fields['ticketstatus'];
+				if (strtolower((string) $ticketStatus) == 'closed') {
 					$totalUsedUnits += $this->computeUsedUnits($ticketFocus->column_fields);
 				}
 			}
@@ -522,24 +540,35 @@ class ServiceContracts extends CRMEntity {
 	}
 
 	// Function to Upate the Used Units of the Service Contract based on the given Ticket id.
+	/**
+	 * @param TrackableObject|array<string, mixed> $ticketData チケットの column_fields
+	 * @param string $operator 未使用
+	 * @return int|float|numeric-string
+	 */
 	function computeUsedUnits($ticketData, $operator='+') {
-		$trackingUnit = strtolower($this->column_fields['tracking_unit']);
+		/** @var string|null $trackingUnitValue */
+		$trackingUnitValue = $this->column_fields['tracking_unit'];
+		$trackingUnit = strtolower((string) $trackingUnitValue);
 		$workingHoursPerDay = 24;
+		/** @var numeric-string|int|float|null $ticketDays DB の decimal 列（空のときは '' または null） */
+		$ticketDays = $ticketData['days'];
+		/** @var numeric-string|int|float|null $ticketHours DB の decimal 列（空のときは '' または null） */
+		$ticketHours = $ticketData['hours'];
 
 		$usedUnits = 0;
 		if ($trackingUnit == 'incidents') {
 			$usedUnits = 1;
 		} elseif ($trackingUnit == 'days') {
-			if(!empty($ticketData['days'])) {
-				$usedUnits = $ticketData['days'];
-			} elseif(!empty($ticketData['hours'])) {
-				$usedUnits = $ticketData['hours'] / $workingHoursPerDay;
+			if(!empty($ticketDays)) {
+				$usedUnits = $ticketDays;
+			} elseif(!empty($ticketHours)) {
+				$usedUnits = $ticketHours / $workingHoursPerDay;
 			}
 		} elseif ($trackingUnit == 'hours') {
-			if(!empty($ticketData['hours'])) {
-				$usedUnits = $ticketData['hours'];
-			} elseif(!empty($ticketData['days'])) {
-				$usedUnits = $ticketData['days'] * $workingHoursPerDay;
+			if(!empty($ticketHours)) {
+				$usedUnits = $ticketHours;
+			} elseif(!empty($ticketDays)) {
+				$usedUnits = $ticketDays * $workingHoursPerDay;
 			}
 		}
 		return $usedUnits;
@@ -547,7 +576,7 @@ class ServiceContracts extends CRMEntity {
 
 	// Function to Upate the Used Units of the Service Contract.
 	/**
-	 * @param float|int $usedUnits
+	 * @param float|int|numeric-string $usedUnits
 	 * @return void
 	 */
 	function updateUsedUnits($usedUnits) {
@@ -630,6 +659,10 @@ class ServiceContracts extends CRMEntity {
 	 * Handle deleting related module information.
 	 * NOTE: This function has been added to CRMEntity (base class).
 	 * You can override the behavior by re-defining it here.
+	 * @param string $module
+	 * @param int|string $crmid
+	 * @param string $with_module
+	 * @param int|string|list<int|string> $with_crmid
 	 * @return void
 	 */
 	function delete_related_module($module, $crmid, $with_module, $with_crmid) {
@@ -656,7 +689,10 @@ class ServiceContracts extends CRMEntity {
         $return_module = Vtiger_Util_Helper::validateStringForSql($return_module);
         $return_id = Vtiger_Util_Helper::validateStringForSql($return_id);
 
+		$entityIds = '';
+		$return_modules = '';
 		if($return_module == 'Accounts') {
+			/** @var Accounts $focus */
 			$focus = CRMEntity::getInstance($return_module);
 			$entityIds = $focus->getRelatedContactsIds($return_id);
 			array_push($entityIds, $return_id);
@@ -681,7 +717,7 @@ class ServiceContracts extends CRMEntity {
 				$tabId = $this->db->query_result($fieldRes, $i, 'tabid');
 				$tableName = $this->db->query_result($fieldRes, $i, 'tablename');
 				$columnName = $this->db->query_result($fieldRes, $i, 'columnname');
-				$relatedModule = vtlib_getModuleNameById($tabId);
+				$relatedModule = (string) vtlib_getModuleNameById((string) $tabId);
 				$focusObj = CRMEntity::getInstance($relatedModule);
 
 				$updateQuery = "UPDATE $tableName SET $columnName=? WHERE $columnName IN ($entityIds) AND $focusObj->table_index=?";
@@ -694,13 +730,13 @@ class ServiceContracts extends CRMEntity {
 	/**
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
-	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
+	 * @param list<int|string> $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;
-		$log->debug("Entering function transferRelatedRecords ($module, $transferEntityIds, $entityId)");
+		$log->debug("Entering function transferRelatedRecords ($module, ".implode(',', $transferEntityIds).", $entityId)");
 
 		$rel_table_arr = Array("Documents"=>"vtiger_senotesrel","Attachments"=>"vtiger_seattachmentsrel");
 

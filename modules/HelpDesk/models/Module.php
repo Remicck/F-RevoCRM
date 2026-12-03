@@ -12,8 +12,8 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param array $linkParams
-	 * @return array List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$parentQuickLinks = parent::getSideBarLinks($linkParams);
@@ -38,7 +38,7 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Settings links for admin user
-	 * @return Array
+	 * @return list<array{linktype: string, linklabel: string, linkurl: string, linkicon: string}>
 	 */
 	public function getSettingLinks() {
 		$settingsLinks = parent::getSettingLinks();
@@ -58,8 +58,7 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Tickets grouped by Status
-	 * @param mixed $data
-	 * @return array
+	 * @return list<array<int|string, string|null>>
 	 */
 	public function getOpenTickets() {
 		$db = PearDatabase::getInstance();
@@ -79,6 +78,9 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 		$data = array();
 		for($i=0; $i<$db->num_rows($result); $i++) {
 			$row = $db->query_result_rowdata($result, $i);
+			if (!$row) {
+				continue; // $i < num_rows なので行は必ずある（型を絞るため）
+			}
 						$row['name'] = decode_html($row['name']);
 			$data[] = $row;
 		}
@@ -87,8 +89,9 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Tickets grouped by Status
-	 * @param mixed $data
-	 * @return array
+	 * @param int|string|null $owner 担当者 ID（空なら全員）
+	 * @param array{start: string, end: string}|''|null $dateFilter
+	 * @return array<int, array{0: string|null, 1: mixed, 2: string}> [件数, 翻訳したステータス（vtranslate() の戻り値）, ステータス値]
 	 */
 	public function getTicketsByStatus($owner, $dateFilter) {
 		$db = PearDatabase::getInstance();
@@ -99,6 +102,7 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 		}
 
 		$params = array();
+		$dateFilterSql = '';
 		if(!empty($dateFilter)) {
 			$dateFilterSql = ' AND vtiger_troubletickets.createdtime BETWEEN ? AND ? ';
 			//appended time frame and converted to db time zone in showwidget.php
@@ -121,6 +125,9 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 
 		for($i=0; $i<$db->num_rows($result); $i++) {
 			$row = $db->query_result_rowdata($result, $i);
+			if (!$row) {
+				continue; // $i < num_rows なので行は必ずある（型を絞るため）
+			}
 			$response[$i][0] = $row['count'];
 			$ticketStatusVal = $row['statusvalue'];
 			if($ticketStatusVal == '') {
@@ -134,7 +141,7 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get relation query for particular module with function name
-	 * @param mixed $recordId
+	 * @param int|string $recordId
 	 * @param string $functionName
 	 * @param Vtiger_Module_Model $relatedModule
 	 * @param int|string $relationId
@@ -164,6 +171,7 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 				$query = appendFromClauseToQuery($query, $nonAdminQuery);
 
 				if(trim($nonAdminQuery)) {
+					/** @var Activity $relModuleFocus get_activities の関連先は Calendar */
 					$relModuleFocus = CRMEntity::getInstance($relatedModuleName);
 					$condition = $relModuleFocus->buildWhereClauseConditionForCalendar();
 					if($condition) {
@@ -184,7 +192,7 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 	 * @param string $field parent fieldname
 	 * @param int $record parent id
 	 * @param string $listQuery
-	 * @return string Listview Query
+	 * @return string|null Listview Query（対象外の参照元モジュールなら null）
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		if (in_array($sourceModule, array('Assets', 'Project', 'ServiceContracts', 'Services'))) {
@@ -194,6 +202,7 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 			$pos = stripos($listQuery, 'where');
 
 			if ($pos) {
+				/** @var list<string> $split 固定のパターンなので false にならない */
 				$split = preg_split('/where/i', $listQuery);
 				$overRideQuery = $split[0] . ' WHERE ' . $split[1] . ' AND ' . $condition;
 			} else {
@@ -201,11 +210,12 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 			}
 			return $overRideQuery;
 		}
+		return null;
 	}
 
 	 /**
 	 * Function to get list of field for header view
-	 * @return array list of field models <Vtiger_Field_Model>
+	 * @return array<string, string> 列名 => 項目名
 	 */
 	function getConfigureRelatedListFields(){
 		$summaryViewFields = $this->getSummaryViewFieldsList();

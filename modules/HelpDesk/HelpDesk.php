@@ -27,6 +27,7 @@ class HelpDesk extends CRMEntity {
 
 	var $column_fields = Array();
 	//Pavani: Assign value to entity_table
+        /** @var string */
         var $entity_table = "vtiger_crmentity";
 
 	var $sortby_fields = Array('title','status','priority','crmid','firstname','smownerid');
@@ -41,7 +42,7 @@ class HelpDesk extends CRMEntity {
 					'Contact Name'=>Array('troubletickets'=>'contact_id'),
 					'Status'=>Array('troubletickets'=>'status'),
 					'Priority'=>Array('troubletickets'=>'priority'),
-					'Assigned To'=>Array('crmentity','smownerid')
+					'Assigned To'=>Array('crmentity'=>'smownerid')
 				);
 
 	var $list_fields_name = Array(
@@ -56,6 +57,7 @@ class HelpDesk extends CRMEntity {
 
 	var $list_link_field= 'ticket_title';
 
+	/** @var list<string> */
 	var $range_fields = Array(
 				        'ticketid',
 					'title',
@@ -73,11 +75,13 @@ class HelpDesk extends CRMEntity {
 					'modifiedtime',
 					'createdtime'
 				);
+	/** @var array<string, array<string, string>> */
 	var $search_fields = Array(
 		//'Ticket ID' => Array('vtiger_crmentity'=>'crmid'),
 		'Ticket No' =>Array('vtiger_troubletickets'=>'ticket_no'),
 		'Title' => Array('vtiger_troubletickets'=>'title')
 		);
+	/** @var array<string, string> */
 	var $search_fields_name = Array(
 		'Ticket No' => 'ticket_no',
 		'Title'=>'ticket_title',
@@ -87,6 +91,7 @@ class HelpDesk extends CRMEntity {
 
 	// Used when enabling/disabling the mandatory fields for the module.
 	// Refers to vtiger_field.fieldname values.
+	/** @var list<string> */
 	var $mandatory_fields = Array('assigned_user_id', 'createdtime', 'modifiedtime', 'ticket_title', 'update_log','ticketpriorities','ticketstatus');
 
      //Added these variables which are used as default order by and sortorder in ListView
@@ -94,6 +99,7 @@ class HelpDesk extends CRMEntity {
         var $default_sort_order = 'DESC';
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'ticket_title';
 
 	//var $groupTable = Array('vtiger_ticketgrouprelation','ticketid');
@@ -134,18 +140,24 @@ class HelpDesk extends CRMEntity {
 		$for_crmid  = $_REQUEST['return_id'];
 		if ($return_action && $for_module && $for_crmid) {
 			if ($for_module == 'ServiceContracts') {
-				$on_focus = CRMEntity::getInstance($for_module);
-				$on_focus->save_related_module($for_module, $for_crmid, $module, $this->id);
+				$on_focus = CRMEntity::getInstance('ServiceContracts');
+				$on_focus->save_related_module('ServiceContracts', $for_crmid, $module, $this->id);
 			}
 		}
 	}
 
 	/**
+	 * @param string $module
+	 * @param int|string $crmid
+	 * @param string $with_module
+	 * @param int|string|list<int|string> $with_crmid
+	 * @param array<string, mixed> $otherParams
 	 * @return void
 	 */
 	function save_related_module($module, $crmid, $with_module, $with_crmid, $otherParams = array()) {
 		parent::save_related_module($module, $crmid, $with_module, $with_crmid);
 		if ($with_module == 'ServiceContracts') {
+			/** @var ServiceContracts $serviceContract */
 			$serviceContract = CRMEntity::getInstance("ServiceContracts");
 	 		$serviceContract->updateHelpDeskRelatedTo($with_crmid,$crmid);
 	 		$serviceContract->updateServiceContractState($with_crmid);
@@ -184,7 +196,7 @@ class HelpDesk extends CRMEntity {
 
 	/**
 	 *      This function is used to add the vtiger_attachments. This will call the function uploadAndSaveFile which will upload the attachment into the server and save that attachment information in the database.
-	 *      @param int $id  - entity id to which the vtiger_files to be uploaded
+	 *      @param int|string|null $id  - entity id to which the vtiger_files to be uploaded
 	 *      @param string $module  - the current module name
 	* @return void
 	*/
@@ -198,9 +210,12 @@ class HelpDesk extends CRMEntity {
 		if(php7_count($_FILES)) {
 			foreach($_FILES as $fileindex => $files)
 			{
+				/** @var array{name: string, type: string, tmp_name: string, error: int, size: int, original_name?: string|null} $files */
 				if($files['name'] != '' && $files['size'] > 0)
 				{
-					$files['original_name'] = vtlib_purify($_REQUEST[$fileindex.'_hidden']);
+					/** @var string|null $originalName */
+					$originalName = vtlib_purify($_REQUEST[$fileindex.'_hidden']);
+					$files['original_name'] = $originalName;
 					$file_saved = $this->uploadAndSaveFile($id,$module,$files);
 				}
 			}
@@ -213,14 +228,15 @@ class HelpDesk extends CRMEntity {
      *  @param  int $id - ticket id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
-	 *	@return array - return an array which will be returned from the function GetRelatedList
+	 * @param string|list<string>|false $actions
+	 *	@return array<string, mixed> - return an array which will be returned from the function GetRelatedList
      **/
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
 		$log->debug("Entering get_activities(".$id.") method ...");
 		$this_module = $currentModule;
 
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/Activity.php");
 		$other = new Activity();
         vtlib_setup_modulevars($related_module, $other);
@@ -280,7 +296,7 @@ class HelpDesk extends CRMEntity {
 
 	/**     Function to get the Ticket History information as in array format
 	 *	@param int $ticketid - ticket id
-	 *	@return array - return an array with title and the ticket history informations in the following format
+	 *	@return array{header: list<string|null>, entries: list<string>|false} - return an array with title and the ticket history informations in the following format
 							array(
 								header=>array('0'=>'title'),
 								entries=>array('0'=>'info1','1'=>'info2',etc.,)
@@ -289,13 +305,14 @@ class HelpDesk extends CRMEntity {
 	function get_ticket_history($ticketid)
 	{
 		global $log, $adb;
+		/** @var PearDatabase $adb */
 		$log->debug("Entering into get_ticket_history($ticketid) method ...");
 
 		$query="select title,update_log from vtiger_troubletickets where ticketid=?";
 		$result=$adb->pquery($query, array($ticketid));
 		$update_log = $adb->query_result($result,0,"update_log");
 
-		$splitval = split('--//--',trim($update_log,'--//--'));
+		$splitval = split('--//--',trim((string) $update_log,'--//--'));
 
 		$header[] = $adb->query_result($result,0,"title");
 
@@ -308,7 +325,7 @@ class HelpDesk extends CRMEntity {
 
 	/**	Function to process the list query and return the result with number of rows
 	 *	@param  string $query - query
-	 *	@return array  $response - array(	list           => array(
+	 *	@return array{list: list<array<string, string|null>>, row_count: int|null, next_offset: null, previous_offset: null}  $response - array(	list           => array(
 											$i => array(key => val)
 									       ),
 							row_count      => '',
@@ -347,21 +364,26 @@ class HelpDesk extends CRMEntity {
 		$response = Array();
 	        $response['list'] = $list;
         	$response['row_count'] = $rows_found;
-	        $response['next_offset'] = $next_offset;
-        	$response['previous_offset'] = $previous_offset;
+	        $response['next_offset'] = null;
+        	$response['previous_offset'] = null;
 
 		$log->debug("Exiting process_list_query method ...");
 	        return $response;
 	}
 
 	/**	Function to get the HelpDesk field labels in caps letters without space
-	 *	@return array $mergeflds - array(	key => val	)    where   key=0,1,2..n & val = ASSIGNEDTO,RELATEDTO, .,etc
+	 *	@return array<int, string> $mergeflds - array(	key => val	)    where   key=0,1,2..n & val = ASSIGNEDTO,RELATEDTO, .,etc
 	**/
 	function getColumnNames_Hd()
 	{
 		global $log,$current_user;
 		$log->debug("Entering getColumnNames_Hd() method ...");
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
+		/**
+		 * user_privileges_<id>.php が定義する変数（$profileGlobalPermission は管理者以外のときだけ定義される）
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 */
 		if($is_admin == true || $profileGlobalPermission[1] == 0 || $profileGlobalPermission[2] == 0)
 		{
 			$sql1 = "select fieldlabel from vtiger_field where tabid=13 and block <> 30 and vtiger_field.uitype <> '61' and vtiger_field.presence in (0,2)";
@@ -378,10 +400,11 @@ class HelpDesk extends CRMEntity {
 		}
 		$result = $this->db->pquery($sql1, $params1);
 		$numRows = $this->db->num_rows($result);
+		$custom_fields = array();
 		for($i=0; $i < $numRows;$i++)
 		{
-			$custom_fields[$i] = $this->db->query_result($result,$i,"fieldlabel");
-			$custom_fields[$i] = preg_replace("/\s+/","",$custom_fields[$i]);
+			$custom_fields[$i] = (string) $this->db->query_result($result,$i,"fieldlabel");
+			$custom_fields[$i] = (string) preg_replace("/\s+/","",$custom_fields[$i]);
 			$custom_fields[$i] = strtoupper($custom_fields[$i]);
 		}
 		$mergeflds = $custom_fields;
@@ -406,7 +429,7 @@ class HelpDesk extends CRMEntity {
 	}
 	// Function to create, export query for helpdesk module
         /** Function to export the ticket records in CSV Format
-        * @param mixed $where reference variable - where condition is passed when the query is executed
+        * @param string $where reference variable - where condition is passed when the query is executed
         * Returns Export Tickets Query.
         * @return string
         */
@@ -458,7 +481,7 @@ class HelpDesk extends CRMEntity {
 
 	/**	Function used to get the Activity History
 	 *	@param	int	$id - ticket id to which we want to display the activity history
-	 *	@return  array	- return an array which will be returned from the function getHistory
+	 *	@return  array<string, string>|null	- return an array which will be returned from the function getHistory
 	 */
 	function get_history($id)
 	{
@@ -483,8 +506,10 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 	}
 
 	/** Function to get the update ticket history for the specified ticketid
-	  * @param $id -- $ticketid:: Type Integer
 	 * @param CRMEntity $focus
+	 * @param string $mode 'edit' のときは変更履歴、それ以外は作成時の履歴を作る
+	 * @param string|list<string> $assigned_group_name
+	 * @param string $assigntype 'T'（グループ）または 'U'（ユーザー）
 	 * @return string
 	 */
 	function constructUpdateLog($focus, $mode, $assigned_group_name, $assigntype)
@@ -502,7 +527,9 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 			}
 			elseif($focus->column_fields['assigned_user_id'] != '')
 			{
-				$updatelog .= " user ".getUserFullName($focus->column_fields['assigned_user_id']);
+				/** @var int|string $assignedUserId */
+				$assignedUserId = $focus->column_fields['assigned_user_id'];
+				$updatelog .= " user ".getUserFullName($assignedUserId);
 			}
 			else
 			{
@@ -529,33 +556,43 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 			$old_category = $adb->query_result($tktresult,0,"category");
 
 			//Assigned to change log
-			if($focus->column_fields['assigned_user_id'] != $old_owner_id)
+			/** @var int|string $assignedUserId */
+			$assignedUserId = $focus->column_fields['assigned_user_id'];
+			/** @var string|null $ticketStatus */
+			$ticketStatus = $focus->column_fields['ticketstatus'];
+			/** @var string|null $ticketPriority */
+			$ticketPriority = $focus->column_fields['ticketpriorities'];
+			/** @var string|null $ticketSeverity */
+			$ticketSeverity = $focus->column_fields['ticketseverities'];
+			/** @var string|null $ticketCategory */
+			$ticketCategory = $focus->column_fields['ticketcategories'];
+			if($assignedUserId != $old_owner_id)
 			{
-				$owner_name = getOwnerName($focus->column_fields['assigned_user_id']);
+				$owner_name = getOwnerName($assignedUserId);
 				if($assigntype == 'T')
 					$updatelog .= ' Transferred to group '.$owner_name.'\.';
 				else
 					$updatelog .= ' Transferred to user '.decode_html($owner_name).'\.'; // Need to decode UTF characters which are migrated from versions < 5.0.4.
 			}
 			//Status change log
-			if($old_status != $focus->column_fields['ticketstatus'] && $focus->column_fields['ticketstatus'] != '')
+			if($old_status != $ticketStatus && $ticketStatus != '')
 			{
-				$updatelog .= ' Status Changed to '.$focus->column_fields['ticketstatus'].'\.';
+				$updatelog .= ' Status Changed to '.$ticketStatus.'\.';
 			}
 			//Priority change log
-			if($old_priority != $focus->column_fields['ticketpriorities'] && $focus->column_fields['ticketpriorities'] != '')
+			if($old_priority != $ticketPriority && $ticketPriority != '')
 			{
-				$updatelog .= ' Priority Changed to '.$focus->column_fields['ticketpriorities'].'\.';
+				$updatelog .= ' Priority Changed to '.$ticketPriority.'\.';
 			}
 			//Severity change log
-			if($old_severity != $focus->column_fields['ticketseverities'] && $focus->column_fields['ticketseverities'] != '')
+			if($old_severity != $ticketSeverity && $ticketSeverity != '')
 			{
-				$updatelog .= ' Severity Changed to '.$focus->column_fields['ticketseverities'].'\.';
+				$updatelog .= ' Severity Changed to '.$ticketSeverity.'\.';
 			}
 			//Category change log
-			if($old_category != $focus->column_fields['ticketcategories'] && $focus->column_fields['ticketcategories'] != '')
+			if($old_category != $ticketCategory && $ticketCategory != '')
 			{
-				$updatelog .= ' Category Changed to '.$focus->column_fields['ticketcategories'].'\.';
+				$updatelog .= ' Category Changed to '.$ticketCategory.'\.';
 			}
 
 			$updatelog .= ' -- '.date("l dS F Y h:i:s A").' by '.$current_user->user_name.'--//--';
@@ -566,13 +603,13 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 	/**
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
-	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
+	 * @param list<int|string> $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;
-		$log->debug("Entering function transferRelatedRecords ($module, $transferEntityIds, $entityId)");
+		$log->debug("Entering function transferRelatedRecords ($module, ".implode(',', $transferEntityIds).", $entityId)");
 
 		$rel_table_arr = Array("Activities"=>"vtiger_seactivityrel","Attachments"=>"vtiger_seattachmentsrel","Documents"=>"vtiger_senotesrel");
 
@@ -728,8 +765,8 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 		$moduleName = $entityData->getModuleName();
 		$wsId = $entityData->getId();
 
-		if (strpos($wsId,'x')) {
-			$parts = explode('x', $wsId);
+		if (strpos((string) $wsId,'x')) {
+			$parts = explode('x', (string) $wsId);
 			$entityId = $parts[1];
 		} else {
 			$entityId = $wsId;
@@ -746,38 +783,58 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 		}
 
 
+		/** @var int|string|null $wsParentId */
 		$wsParentId = $entityData->get('contact_id');
-		$parentIdParts = explode('x', $wsParentId);
+		$parentIdParts = explode('x', (string) $wsParentId);
 
 		// If this function is being triggered as part of Eventing API
 		// Then the reference field ID will not matching the webservice format.
 		// Regardless of the entry we need just the ID
 		$parentId = array_pop($parentIdParts);
 
+		/** @var string|null $ticketTitle */
+		$ticketTitle = $entityData->get('ticket_title');
+		/** @var string|null $ticketNo */
+		$ticketNo = $entityData->get('ticket_no');
+		/** @var string|null $ticketStatus */
+		$ticketStatus = $entityData->get('ticketstatus');
+		/** @var string|null $ticketCategory */
+		$ticketCategory = $entityData->get('ticketcategories');
+		/** @var string|null $ticketSeverity */
+		$ticketSeverity = $entityData->get('ticketseverities');
+		/** @var string|null $ticketPriority */
+		$ticketPriority = $entityData->get('ticketpriorities');
+		/** @var string|null $description */
+		$description = $entityData->get('description');
+		/** @var string|null $solution */
+		$solution = $entityData->get('solution');
 		$desc = getTranslatedString('Ticket ID', $moduleName) . ' : ' . $entityId . '<br>'
 				. getTranslatedString('Ticket Title', $moduleName) . ' : ' . $temp . ' '
-				. $entityData->get('ticket_title');
+				. $ticketTitle;
 		$name = (!$toOwner)?getParentName($parentId):'';
 		$desc .= "<br><br>" . getTranslatedString('Hi', $moduleName) . " " . $name . ",<br><br>"
 				. getTranslatedString('LBL_PORTAL_BODY_MAILINFO', $moduleName) . " " . $reply . " " . getTranslatedString('LBL_DETAIL', $moduleName) . "<br>";
-		$desc .= "<br>" . getTranslatedString('Ticket No', $moduleName) . " : " . $entityData->get('ticket_no');
-		$desc .= "<br>" . getTranslatedString('Status', $moduleName) . " : " . $entityData->get('ticketstatus');
-		$desc .= "<br>" . getTranslatedString('Category', $moduleName) . " : " . $entityData->get('ticketcategories');
-		$desc .= "<br>" . getTranslatedString('Severity', $moduleName) . " : " . $entityData->get('ticketseverities');
-		$desc .= "<br>" . getTranslatedString('Priority', $moduleName) . " : " . $entityData->get('ticketpriorities');
-		$desc .= "<br><br>" . getTranslatedString('Description', $moduleName) . " : <br>" . $entityData->get('description');
-		$desc .= "<br><br>" . getTranslatedString('Solution', $moduleName) . " : <br>" . $entityData->get('solution');
+		$desc .= "<br>" . getTranslatedString('Ticket No', $moduleName) . " : " . $ticketNo;
+		$desc .= "<br>" . getTranslatedString('Status', $moduleName) . " : " . $ticketStatus;
+		$desc .= "<br>" . getTranslatedString('Category', $moduleName) . " : " . $ticketCategory;
+		$desc .= "<br>" . getTranslatedString('Severity', $moduleName) . " : " . $ticketSeverity;
+		$desc .= "<br>" . getTranslatedString('Priority', $moduleName) . " : " . $ticketPriority;
+		$desc .= "<br><br>" . getTranslatedString('Description', $moduleName) . " : <br>" . $description;
+		$desc .= "<br><br>" . getTranslatedString('Solution', $moduleName) . " : <br>" . $solution;
 		$desc .= getTicketComments($entityId);
 
 		$sql = "SELECT * FROM vtiger_ticketcf WHERE ticketid = ?";
 		$result = $adb->pquery($sql, array($entityId));
 		$cffields = $adb->getFieldsArray($result);
-		foreach ($cffields as $cfOneField) {
-			if ($cfOneField != 'ticketid' && $cfOneField != 'from_portal') {
-				$cfData = $adb->query_result($result, 0, $cfOneField);
-				$sql = "SELECT fieldlabel FROM vtiger_field WHERE columnname = ? and vtiger_field.presence in (0,2)";
-				$cfLabel = $adb->query_result($adb->pquery($sql, array($cfOneField)), 0, 'fieldlabel');
-				$desc .= '<br>' . $cfLabel . ' : ' . $cfData;
+		if (is_array($cffields)) {
+			foreach ($cffields as $cfOneField) {
+				if ($cfOneField != 'ticketid' && $cfOneField != 'from_portal') {
+					$cfData = $adb->query_result($result, 0, $cfOneField);
+					$sql = "SELECT fieldlabel FROM vtiger_field WHERE columnname = ? and vtiger_field.presence in (0,2)";
+					$cfLabelResult = $adb->pquery($sql, array($cfOneField));
+					$cfLabel = $adb->query_result($cfLabelResult, 0, 'fieldlabel');
+					$desc .= '<br>' . $cfLabel . ' : ' . $cfData;
+				}
 			}
 		}
 		$desc .= '<br><br>' . getTranslatedString("LBL_REGARDS", $moduleName) . ',<br>' . $HELPDESK_SUPPORT_NAME ;
@@ -795,14 +852,15 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 		$moduleName = $entityData->getModuleName();
 		$wsId = $entityData->getId();
 
-		if(strpos($wsId,'x')){
-			$parts = explode('x', $wsId);
+		if(strpos((string) $wsId,'x')){
+			$parts = explode('x', (string) $wsId);
 			$entityId = $parts[1];
 		} else{
 			$entityId = $wsId;
 		}
+		/** @var int|string|null $wsParentId */
 		$wsParentId = $entityData->get('contact_id');
-		$parentIdParts = explode('x', $wsParentId);
+		$parentIdParts = explode('x', (string) $wsParentId);
 
 		// If this function is being triggered as part of Eventing API
 		// Then the reference field ID will not matching the webservice format.
@@ -814,7 +872,9 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 		$contents = getTranslatedString('Dear', $moduleName).' ';
 		$contents .= ($parentId) ? getParentName($parentId) : '';
 		$contents .= ",<br>";
-		$contents .= getTranslatedString('reply', $moduleName) . ' <b>' . $entityData->get('ticket_title')
+		/** @var string|null $ticketTitle */
+		$ticketTitle = $entityData->get('ticket_title');
+		$contents .= getTranslatedString('reply', $moduleName) . ' <b>' . $ticketTitle
 				. '</b> ' . getTranslatedString('customer_portal', $moduleName);
 		$contents .= getTranslatedString("link", $moduleName) . '<br>';
 		$contents .= $portalUrl;
@@ -833,12 +893,14 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
      * @param int|string $id
      * @param int|string $cur_tab_id
      * @param int|string $rel_tab_id
-     * @return array<string, string>
+     * @param string|list<string>|false $actions
+     * @return array<string, mixed>
      */
     function get_emails($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $currentModule;
-        $related_module = vtlib_getModuleNameById($rel_tab_id);
+        $related_module = (string) vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
         vtlib_setup_modulevars($related_module, $other);
 

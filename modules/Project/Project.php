@@ -60,6 +60,7 @@ class Project extends CRMEntity {
 	var $list_link_field = 'projectname';
 
 	// For Popup listview and UI type support
+	/** @var array<string, list<string>> */
 	var $search_fields = Array(
 	/* Format: Field Label => Array(tablename, columnname) */
 	// tablename should not have prefix 'vtiger_'
@@ -68,6 +69,7 @@ class Project extends CRMEntity {
 	'Status'=>Array('project','projectstatus'),
 	'Type'=>Array('project','projecttype'),
 	);
+	/** @var array<string, string> */
 	var $search_fields_name = Array(
 	/* Format: Field Label => fieldname */
 	'Project Name'=> 'projectname',
@@ -83,9 +85,11 @@ class Project extends CRMEntity {
 	var $sortby_fields = Array();
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'projectname';
 
 	// Column value to use on detail view record text display
+	/** @var string */
 	var $def_detailview_recname = 'projectname';
 
 	// Required Information for enabling Import feature
@@ -98,6 +102,7 @@ class Project extends CRMEntity {
 	var $default_sort_order='ASC';
 	// Used when enabling/disabling the mandatory fields for the module.
 	// Refers to vtiger_field.fieldname values.
+	/** @var list<string> */
 	var $mandatory_fields = Array('createdtime', 'modifiedtime', 'projectname', 'assigned_user_id');
 
 	function __construct() {
@@ -129,6 +134,7 @@ class Project extends CRMEntity {
 	/**
 	 * Get list view query (send more WHERE clause condition if required)
 	 * @param string $module
+	 * @param string $usewhere
 	 * @return string
 	 */
 	function getListQuery($module, $usewhere='') {
@@ -165,7 +171,7 @@ class Project extends CRMEntity {
 		$linkedFieldsCount = $this->db->num_rows($linkedModulesQuery);
 
 		for($i=0; $i<$linkedFieldsCount; $i++) {
-			$related_module = $this->db->query_result($linkedModulesQuery, $i, 'relmodule');
+			$related_module = (string) $this->db->query_result($linkedModulesQuery, $i, 'relmodule');
 			$fieldname = $this->db->query_result($linkedModulesQuery, $i, 'fieldname');
 			$columnname = $this->db->query_result($linkedModulesQuery, $i, 'columnname');
 
@@ -193,6 +199,14 @@ class Project extends CRMEntity {
 		global $current_user;
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+		/**
+		 * user_privileges_<id>.php / sharing_privileges_<id>.php が定義する変数（管理者のときは $is_admin だけが定義される）
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 * @var array<int, int> $defaultOrgSharingPermission
+		 * @var string $current_user_parent_role_seq
+		 * @var array<int, int|string> $current_user_groups
+		 */
 
 		$sec_query = '';
 		$tabid = getTabid($module);
@@ -264,7 +278,7 @@ class Project extends CRMEntity {
 		$linkedFieldsCount = $this->db->num_rows($linkedModulesQuery);
 
 		for($i=0; $i<$linkedFieldsCount; $i++) {
-			$related_module = $this->db->query_result($linkedModulesQuery, $i, 'relmodule');
+			$related_module = (string) $this->db->query_result($linkedModulesQuery, $i, 'relmodule');
 			$fieldname = $this->db->query_result($linkedModulesQuery, $i, 'fieldname');
 			$columnname = $this->db->query_result($linkedModulesQuery, $i, 'columnname');
 
@@ -293,36 +307,33 @@ class Project extends CRMEntity {
 	/**
 	 * Function which will give the basic query to find duplicates
 	 * @param string $module
+	 * @param string $table_cols
+	 * @param string $field_values
+	 * @param mixed $ui_type_arr get_on_clause() に渡すだけで使われない
+	 * @param string $select_cols
 	 * @return string
 	 */
 	function getDuplicatesQuery($module,$table_cols,$field_values,$ui_type_arr,$select_cols='') {
 		$select_clause = "SELECT ". $this->table_name .".".$this->table_index ." AS recordid, vtiger_users_last_import.deleted,".$table_cols;
-
-		// Select Custom Field Table Columns if present
-		if(isset($this->customFieldTable)) $query .= ", " . $this->customFieldTable[0] . ".* ";
 
 		$from_clause = " FROM $this->table_name";
 
 		$from_clause .= "	INNER JOIN vtiger_crmentity ON vtiger_crmentity.crmid = $this->table_name.$this->table_index";
 
 		// Consider custom table join as well.
-		if(isset($this->customFieldTable)) {
-			$from_clause .= " INNER JOIN ".$this->customFieldTable[0]." ON ".$this->customFieldTable[0].'.'.$this->customFieldTable[1] .
-				      " = $this->table_name.$this->table_index";
-		}
+		$from_clause .= " INNER JOIN ".$this->customFieldTable[0]." ON ".$this->customFieldTable[0].'.'.$this->customFieldTable[1] .
+			      " = $this->table_name.$this->table_index";
 		$from_clause .= " LEFT JOIN vtiger_users ON vtiger_users.id = vtiger_crmentity.smownerid
 						LEFT JOIN vtiger_groups ON vtiger_groups.groupid = vtiger_crmentity.smownerid";
 
 		$where_clause = "	WHERE vtiger_crmentity.deleted = 0";
 		$where_clause .= $this->getListViewSecurityParameter($module);
 
-		if (isset($select_cols) && trim($select_cols) != '') {
+		if (trim($select_cols) != '') {
 			$sub_query = "SELECT $select_cols FROM  $this->table_name AS t " .
 				" INNER JOIN vtiger_crmentity AS crm ON crm.crmid = t.".$this->table_index;
 			// Consider custom table join as well.
-			if(isset($this->customFieldTable)) {
-				$sub_query .= " LEFT JOIN ".$this->customFieldTable[0]." tcf ON tcf.".$this->customFieldTable[1]." = t.$this->table_index";
-			}
+			$sub_query .= " LEFT JOIN ".$this->customFieldTable[0]." tcf ON tcf.".$this->customFieldTable[1]." = t.$this->table_index";
 			$sub_query .= " WHERE crm.deleted=0 GROUP BY $select_cols HAVING COUNT(*)>1";
 		} else {
 			$sub_query = "SELECT $table_cols $from_clause $where_clause GROUP BY $table_cols HAVING COUNT(*)>1";
@@ -461,6 +472,10 @@ class Project extends CRMEntity {
      * that queries the child module's table (column of the uitype10 field)
      *
      * @see data/CRMEntity#delete_related_module($module, $crmid, $with_module, $with_crmid)
+     * @param string $module
+     * @param int|string $crmid
+     * @param string $with_module
+     * @param int|string|list<int|string> $with_crmid
      * @return void
      */
     function delete_related_module($module, $crmid, $with_module, $with_crmid) {
@@ -468,6 +483,7 @@ class Project extends CRMEntity {
              parent::delete_related_module($module, $crmid, $with_module, $with_crmid);
              return;
          }
+        /** @var string|null $destinationModule */
         $destinationModule = vtlib_purify($_REQUEST['destination_module']);
 		if(empty($destinationModule)) $destinationModule = $with_module;
         if (!is_array($with_crmid)) $with_crmid = Array($with_crmid);
@@ -498,6 +514,14 @@ class Project extends CRMEntity {
 	//function get_dependents_list($id, $cur_tab_id, $rel_tab_id, $actions=false) { }
 
 
+	/**
+	 * 旧来のガントチャート（BURAK_Gantt ライブラリは同梱されていない）
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
+	 * @param string|list<string>|false $actions
+	 * @return array{header: array<int, string>, entries: array<int, list<string>>}
+	 */
 	function get_gantt_chart($id, $cur_tab_id, $rel_tab_id, $actions=false){
 		require_once("BURAK_Gantt.class.php");
 
@@ -586,7 +610,10 @@ class Project extends CRMEntity {
         $return_module = Vtiger_Util_Helper::validateStringForSql($return_module);
         $return_id = Vtiger_Util_Helper::validateStringForSql($return_id);
 
+		$entityIds = '';
+		$return_modules = '';
 		if($return_module == 'Accounts') {
+			/** @var Accounts $focus */
 			$focus = CRMEntity::getInstance($return_module);
 			$entityIds = $focus->getRelatedContactsIds($return_id);
 			array_push($entityIds, $return_id);
@@ -612,7 +639,7 @@ class Project extends CRMEntity {
                 $tabId = $this->db->query_result($fieldRes, $i, 'tabid');
                 $tableName = $this->db->query_result($fieldRes, $i, 'tablename');
                 $columnName = $this->db->query_result($fieldRes, $i, 'columnname');
-                $relatedModule = vtlib_getModuleNameById($tabId);
+                $relatedModule = (string) vtlib_getModuleNameById((string) $tabId);
                 $focusObj = CRMEntity::getInstance($relatedModule);
 
                 $updateQuery = "UPDATE $tableName SET $columnName=? WHERE $columnName IN ($entityIds) AND $focusObj->table_index=?";
@@ -625,13 +652,13 @@ class Project extends CRMEntity {
     /**
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
-	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
+	 * @param list<int|string> $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;
-		$log->debug("Entering function transferRelatedRecords ($module, $transferEntityIds, $entityId)");
+		$log->debug("Entering function transferRelatedRecords ($module, ".implode(',', $transferEntityIds).", $entityId)");
 
 		$rel_table_arr = Array("ProjectTask"=>"vtiger_projecttask",'ProjectMilestone'=>'vtiger_projectmilestone',
                                 "Documents"=>"vtiger_senotesrel","Attachments"=>"vtiger_seattachmentsrel");
@@ -666,19 +693,24 @@ class Project extends CRMEntity {
 	
 	/**
 	 * @param int|string $recordId
-	 * @return array<string, string>
+	 * @param int|string $currentTabId
+	 * @param int|string $relTabId
+	 * @param string|list<string>|false $actions
+	 * @return array<string, mixed>
 	 */
 	function get_emails($recordId, $currentTabId, $relTabId, $actions=false) {
 		global $currentModule,$single_pane_view;
-		$relModuleName = vtlib_getModuleNameById($relTabId);
+		$relModuleName = (string) vtlib_getModuleNameById($relTabId);
 		$singularRelModuleName = vtlib_tosingular($relModuleName);
 		require_once "modules/$relModuleName/$relModuleName.php";
+		/** @var CRMEntity $relModuleFocus */
 		$relModuleFocus = new $relModuleName();
 		vtlib_setup_modulevars($relModuleName, $relModuleFocus);
 		
 		
 		$returnSet = '&return_module='.$currentModule.'&return_action=CallRelatedList&return_id='.$recordId;
 		
+		$button = '';
 		$button .= '<input type="hidden" name="email_directing_module"><input type="hidden" name="record">';
 		if($actions) {
 			if(is_string($actions)) $actions = explode(',', strtoupper($actions));
@@ -723,7 +755,7 @@ class Project extends CRMEntity {
 	  /** 
 	 * Function to get the project task for a project
 	 * @param int|string $recordId
-	 * @return array - $projectTasks
+	 * @return list<array<int|string, string|null>> - $projectTasks
 	 */
 	public function getProjectTasks($recordId) {
 		$db = PearDatabase::getInstance();
@@ -731,6 +763,7 @@ class Project extends CRMEntity {
 				INNER JOIN vtiger_crmentity ON vtiger_projecttask.projecttaskid = vtiger_crmentity.crmid
 				WHERE projectid=? AND vtiger_crmentity.deleted=0";
 		$result = $db->pquery($sql, array($recordId));
+		$projectTasks = array();
 		while($record = $db->fetchByAssoc($result)){
 			$projectTasks[] = $record;
 		}

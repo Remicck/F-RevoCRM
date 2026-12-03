@@ -10,12 +10,19 @@
 
 class ProjectTask_MassActionAjax_View extends Project_MassActionAjax_View {
 
+	/**
+	 * @return array<int|string, array<string, array<string, Vtiger_Field_Model>>> レコード ID => モジュール名 => メールアドレス => 項目
+	 */
 	protected function getEmailFieldsInfo(Vtiger_Request $request) {
 		$sourceModule = $request->getModule();
 		$emailFieldsInfo = parent::getEmailFieldsInfo($request);
 		//get parent email fields and their reference email fields
 		$moduleModel = Vtiger_Module_Model::getInstance('Project');
 		$recipientPrefModel = Vtiger_RecipientPreference_Model::getInstance($sourceModule);
+		global $current_user;
+		$db = PearDatabase::getInstance();
+		$recipientPrefs = array();
+		$projectTaskIds = array();
 
 		if ($recipientPrefModel)
 			$recipientPrefs = $recipientPrefModel->getPreferences();
@@ -72,11 +79,11 @@ class ProjectTask_MassActionAjax_View extends Project_MassActionAjax_View {
 		}
 
 		if (count($accesibleFields) > 0) {
+			/** @var list<int|string> $projectTaskIds 選択されたレコード ID（親クラスの @return integer は誤り） */
 			$projectTaskIds = $this->getRecordsListFromRequest($request);
 			//get parent project records
 			$projectIds = $this->getProjectIds($projectTaskIds);
 
-			global $current_user;
 			$queryGen = new QueryGenerator($moduleModel->getName(), $current_user);
 			$selectFields = array_keys($accesibleFields);
 			$queryGen->setFields($selectFields);
@@ -87,7 +94,6 @@ class ProjectTask_MassActionAjax_View extends Project_MassActionAjax_View {
 				$query .= ' AND '.$emailOptout->get('column').' = 0';
 			}
 
-			$db = PearDatabase::getInstance();
 			$result = $db->pquery($query, $projectIds);
 			$num_rows = $db->num_rows($result);
 
@@ -163,7 +169,7 @@ class ProjectTask_MassActionAjax_View extends Project_MassActionAjax_View {
 			}
 		}
 		$viewer = $this->getViewer($request);
-		$viewer->assign('RECORDS_COUNT', count($projectTaskIds));
+		$viewer->assign('RECORDS_COUNT', php7_count($projectTaskIds));
 		if ($recipientPrefModel && !empty($recipientPrefs)) {
 			$viewer->assign('RECIPIENT_PREF_ENABLED', true);
 		}
@@ -171,6 +177,10 @@ class ProjectTask_MassActionAjax_View extends Project_MassActionAjax_View {
 		return $emailFieldsInfo;
 	}
 
+	/**
+	 * @param list<int|string> $taskIds プロジェクトタスクの ID
+	 * @return list<string|null> 親プロジェクトの ID
+	 */
 	protected function getProjectIds($taskIds = array()) {
 		$projectIds = array();
 		if (!empty($taskIds)) {
@@ -190,6 +200,9 @@ class ProjectTask_MassActionAjax_View extends Project_MassActionAjax_View {
 		return $projectIds;
 	}
 
+	/**
+	 * @return bool|mixed 親クラスの判定結果をそのまま返すことがある
+	 */
 	protected function isPreferencesNeedToBeUpdated(Vtiger_Request $request) {
 		$parentStatus = parent::isPreferencesNeedToBeUpdated($request);
 		if (!$parentStatus) {

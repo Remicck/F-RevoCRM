@@ -21,6 +21,7 @@ class Accounts_MassEditRecordStructure_Model extends Vtiger_MassEditRecordStruct
 	 */
 	/**
 	 * @param Vtiger_Field_Model $fieldModel
+	 * @return bool
 	 */
 	public function isFieldRestricted($fieldModel){
 		$restricted = parent::isFieldRestricted($fieldModel);

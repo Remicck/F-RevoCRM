@@ -16,9 +16,10 @@ function Contacts_sendCustomerPortalLoginDetails($entityData){
 	$adb = PearDatabase::getInstance();
 	$moduleName = $entityData->getModuleName();
 	$wsId = $entityData->getId();
-	$parts = explode('x', $wsId);
+	$parts = explode('x', (string) $wsId);
 	$entityId = $parts[1];
 	$entityDelta = new VTEntityDelta();
+	/** @var string|null $email */
 	$email = $entityData->get('email');
 
 	$isEmailChanged = $entityDelta->hasChanged($moduleName, $entityId, 'email') && $email;//changed and not empty
@@ -36,14 +37,10 @@ function Contacts_sendCustomerPortalLoginDetails($entityData){
 			$isactive = $adb->query_result($result,0,'isactive');
 			if($email == $dbusername && $isactive == 1 && !$entityData->isNew()){
 				$update = false;
-			} else if($isPortalEnabled) {
+			} else {
 				$sql = "UPDATE vtiger_portalinfo SET user_name=?, isactive=? WHERE id=?";
 				$adb->pquery($sql, array($email, 1, $entityId));
 				$update = true;
-			} else {
-				$sql = "UPDATE vtiger_portalinfo SET user_name=?, isactive=? WHERE id=?";
-				$adb->pquery($sql, array($email, 0, $entityId));
-				$update = false;
 			}
 		}
 
@@ -72,6 +69,7 @@ function Contacts_sendCustomerPortalLoginDetails($entityData){
 		if ($sendEmail && $entityData->get('emailoptout') == 0) {
 			global $current_user,$HELPDESK_SUPPORT_EMAIL_ID, $HELPDESK_SUPPORT_NAME;
 			require_once("modules/Emails/mail.php");
+			/** @var array{subject: string|null, body: string|null} $emailData 'LoginDetails' を渡すと配列が返る */
 			$emailData = Contacts::getPortalEmailContents($entityData,$password,'LoginDetails');
 			$subject = $emailData['subject'];
 			if(empty($subject)) {

@@ -12,8 +12,8 @@ class HelpDesk_DetailView_Model extends Vtiger_DetailView_Model {
 
 	/**
 	 * Function to get the detail view links (links and widgets)
-	 * @param array $linkParams - parameters which will be used to calicaulate the params
-	 * @return array - array of link models in the format as below
+	 * @param array<string, mixed> $linkParams - parameters which will be used to calicaulate the params
+	 * @return array<string, list<Vtiger_Link_Model>> - array of link models in the format as below
 	 *                   array('linktype'=>list of link models);
 	 */
 	public function getDetailViewLinks($linkParams) {
@@ -50,7 +50,7 @@ class HelpDesk_DetailView_Model extends Vtiger_DetailView_Model {
 
 	/**
 	 * Function to get the detail view widgets
-	 * @return array - List of widgets , where each widget is an Vtiger_Link_Model
+	 * @return list<Vtiger_Link_Model> - List of widgets , where each widget is an Vtiger_Link_Model
 	 */
 	public function getWidgets() {
 		$userPrivilegesModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();

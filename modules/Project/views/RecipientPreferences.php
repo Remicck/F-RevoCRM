@@ -12,10 +12,13 @@ class Project_RecipientPreferences_View extends Vtiger_RecipientPreferences_View
 
 	/**
 	 * @param string $moduleName
+	 * @return array<int|string, array<string, Vtiger_Field_Model>> モジュール ID => 項目名 => メール項目
 	 */
 	protected function getEmailFieldsInfo($moduleName) {
+		/** @var array<int|string, array<string, Vtiger_Field_Model>> $parentEmailFieldsInfo */
 		$parentEmailFieldsInfo = parent::getEmailFieldsInfo($moduleName);
 		$recipientPrefModel = Vtiger_RecipientPreference_Model::getInstance($moduleName);
+		$prefs = array();
 		if ($recipientPrefModel) {
 			$prefs = $recipientPrefModel->getPreferences();
 		}

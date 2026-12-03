@@ -12,7 +12,9 @@ class Assets_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * @param string $sourceModule
+	 * @param string $field
 	 * @param int|string $record
+	 * @param string $listQuery
 	 * @return string|null
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
@@ -23,6 +25,7 @@ class Assets_Module_Model extends Vtiger_Module_Model {
 
 			$pos = stripos($listQuery, 'where');
 			if ($pos) {
+				/** @var list<string> $split パターンは固定なので失敗しない */
 				$split = preg_split('/where/i', $listQuery);
 				$overRideQuery = $split[0].' WHERE '.$split[1].' AND '.$condition;
 			} else {
@@ -30,6 +33,7 @@ class Assets_Module_Model extends Vtiger_Module_Model {
 			}
 			return $overRideQuery;
 		}
+		return null;
 	}
 
 	/**

@@ -13,8 +13,8 @@ class Campaigns_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get selected ids list of related module for send email
 	 * @param string $relatedModuleName
-	 * @param array $excludedIds
-	 * @return array List of selected ids
+	 * @param list<int|string>|false $excludedIds
+	 * @return list<string|null> List of selected ids
 	 */
 	public function getSelectedIdsList($relatedModuleName, $excludedIds = false) {
 		$db = PearDatabase::getInstance();

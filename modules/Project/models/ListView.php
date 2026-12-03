@@ -15,8 +15,8 @@ class Project_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of listview links
-	 * @param array $linkParams Parameters to be replaced in the link template
-	 * @return array - an array of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams Parameters to be replaced in the link template
+	 * @return array<string, list<Vtiger_Link_Model>> - an array of Vtiger_Link_Model instances
 	 */
 	public function getListViewLinks($linkParams) {
         $userPrivilegesModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();

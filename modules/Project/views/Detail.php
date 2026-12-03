@@ -18,11 +18,13 @@ class Project_Detail_View extends Vtiger_Detail_View {
 
 	/**
 	 * @param Vtiger_Request $request
+	 * @return string|bool
 	 */
 	public function showModuleSummaryView($request) {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();
 
+		/** @var Project_Record_Model $recordModel */
 		$recordModel = Vtiger_Record_Model::getInstanceById($recordId);
 		$recordStrucure = Vtiger_RecordStructure_Model::getInstanceFromRecordModel($recordModel, Vtiger_RecordStructure_Model::RECORD_STRUCTURE_MODE_SUMMARY);
 		
@@ -112,12 +114,14 @@ class Project_Detail_View extends Vtiger_Detail_View {
 	/**
 	 * Function to show Gantt chart
 	 * @param Vtiger_Request $request
+	 * @return string|bool
 	 */
 	public function showChart(Vtiger_Request $request) {
 		$parentId = $request->get('record');
 		$projectTasks = array();
 		$moduleName = $request->getModule();
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
+		/** @var Project_Record_Model $parentRecordModel */
 		$parentRecordModel = Vtiger_Record_Model::getInstanceById($parentId, $moduleName);
 		$projectTaskModel = Vtiger_Module_Model::getInstance('ProjectTask');
 		$projectTasks['tasks'] = $parentRecordModel->getProjectTasks();
@@ -141,6 +145,7 @@ class Project_Detail_View extends Vtiger_Detail_View {
 	/**
 	 * Function get gantt specific headerscript
 	 * @param Vtiger_Request $request
+	 * @return array<int|string, Vtiger_JsScript_Model>
 	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -169,6 +174,7 @@ class Project_Detail_View extends Vtiger_Detail_View {
 	/**
 	 * Function to get the css styles for gantt chart
 	 * @param  Vtiger_Request $request
+	 * @return array<int|string, Vtiger_CssScript_Model>
 	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);

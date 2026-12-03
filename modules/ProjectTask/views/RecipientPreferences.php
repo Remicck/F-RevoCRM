@@ -27,11 +27,13 @@ class ProjectTask_RecipientPreferences_View extends Project_RecipientPreferences
 	// シグネチャ不一致の致命的エラーになる。この実装は ProjectTask 固定のため $moduleName は使わない。
 	/**
 	 * @param string|null $moduleName
+	 * @return array<int|string, array<string, Vtiger_Field_Model>> モジュール ID => 項目名 => メール項目
 	 */
 	protected function getEmailFieldsInfo($moduleName = null) {
 		$emailFieldsInfo = array();
 		$emailFieldsList = array();
 		$recipientPrefModel = Vtiger_RecipientPreference_Model::getInstance('ProjectTask');
+		$prefs = array();
 		if ($recipientPrefModel) {
 			$prefs = $recipientPrefModel->getPreferences();
 		}

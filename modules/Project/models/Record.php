@@ -12,11 +12,12 @@
 
 	/**
 	 * Function to get the summary information for module
-	 * @return array - values which need to be shown as summary
+	 * @return array{projecttaskstatus: array<string, mixed>, projecttaskpriority: array<string, int>}|null - values which need to be shown as summary（プロジェクトタスクの権限が無いときは null）
 	 */
 	public function getSummaryInfo() {
 		$userPrivilegesModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
 		$projectTaskInstance = Vtiger_Module_Model::getInstance('ProjectTask');
+		$summaryInfo = null;
 		if($userPrivilegesModel->hasModulePermission($projectTaskInstance->getId())) {
 			$adb = PearDatabase::getInstance();
 
@@ -77,7 +78,7 @@
 
 	/** 
 	 * Function to get the project task for a project
-	 * @return array - $projectTasks
+	 * @return list<array<int|string, int|float|string|null>>|null - $projectTasks（タスクが無いときは null）
 	 */
 	public function getProjectTasks() {
 		$recordId  = $this->getId();
@@ -88,14 +89,20 @@
 				WHERE projectid=? AND vtiger_crmentity.deleted=0 AND vtiger_projecttask.startdate IS NOT NULL AND vtiger_projecttask.enddate IS NOT NULL";
 
 		$result = $db->pquery($sql, array($recordId));
+		$projectTasks = null;
 		$i = -1;
 		while($record = $db->fetchByAssoc($result)){
+			// startdate・enddate は SQL で NULL を除いている
+			$taskName = (string) $record['name'];
+			$taskStatus = $record['projecttaskstatus'];
+			$startDate = (string) $record['startdate'];
+			$endDate = (string) $record['enddate'];
 			$record['id'] = $i;
-			$record['name'] = decode_html(textlength_check($record['name']));
-			$record['status'] = self::getGanttStatus($record['projecttaskstatus']);
-			$record['start'] = strtotime($record['startdate']) * 1000;
-			$record['duration'] = $this->getDuration($record['startdate'], $record['enddate']);
-			$record['end'] = strtotime($record['enddate']) * 1000;
+			$record['name'] = decode_html(textlength_check($taskName));
+			$record['status'] = self::getGanttStatus($taskStatus);
+			$record['start'] = strtotime($startDate) * 1000;
+			$record['duration'] = $this->getDuration($startDate, $endDate);
+			$record['end'] = strtotime($endDate) * 1000;
 			$projectTasks[] = $record;
 			$i--;
 		}
@@ -105,8 +112,9 @@
 
 	/**
 	 * Function to get the duration
-	 * @param string $startDate,$endDate
-	 * @return mixed $duration
+	 * @param string $startDate
+	 * @param string $endDate
+	 * @return float|int $duration
 	 */
 	public function getDuration($startDate,$endDate) {
 		$difference = strtotime($endDate) - strtotime($startDate);
@@ -122,6 +130,10 @@
 		return $duration;
 	}
 
+	/**
+	 * @param string|null $status タスクのステータス
+	 * @return string|null
+	 */
 	static public function getGanttStatus($status) {
 		switch($status) {
 			case 'Open'			: return 'STATUS_UNDEFINED';
@@ -133,6 +145,9 @@
 		}
 	}
 
+	/**
+	 * @return array<string, string|null> ステータス => 色
+	 */
  function getStatusColors() {
 		$statusColorMap = array();
 		$db = PearDatabase::getInstance();
@@ -152,7 +167,8 @@
 	}
 
 	/**
-	 * @param string $color
+	 * @param string|null $status
+	 * @param string|null $color
 	 * @return string
 	 */
 	static function getGanttStatusCss($status, $color) {
@@ -162,7 +178,8 @@
 	}
 
 	/**
-	 * @param string $color
+	 * @param string|null $status
+	 * @param string|null $color
 	 * @return string
 	 */
 	static function getGanttSvgStatusCss($status, $color) {

@@ -58,6 +58,7 @@ class Assets extends CRMEntity {
 	var $list_link_field= 'assetname';
 
 	// For Popup listview and UI type support
+	/** @var array<string, array<string, string>> */
 	var $search_fields = Array(
 		/* Format: Field Label => Array(tablename, columnname) */
 		// tablename should not have prefix 'vtiger_'
@@ -66,6 +67,7 @@ class Assets extends CRMEntity {
 		'Customer Name'=>Array('account'=>'account'),
 		'Product Name'=>Array('products'=>'product')
 	);
+	/** @var array<string, string> */
 	var $search_fields_name = Array(
 		/* Format: Field Label => fieldname */
 		'Asset No'=>'asset_no',
@@ -81,6 +83,7 @@ class Assets extends CRMEntity {
 	var $sortby_fields = Array();
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'assetname';
 
 	// Required Information for enabling Import feature
@@ -88,6 +91,7 @@ class Assets extends CRMEntity {
 
 	// Used when enabling/disabling the mandatory fields for the module.
 	// Refers to vtiger_field.fieldname values.
+	/** @var list<string> */
 	var $mandatory_fields = Array('assetname', 'product', 'assigned_user_id');
 
 	// Callback function list during Importing
@@ -96,6 +100,7 @@ class Assets extends CRMEntity {
 	var $default_order_by = 'assetname';
 	var $default_sort_order='ASC';
 
+	/** @var null 未使用（どこからも設定・参照されない） */
 	var $unit_price;
 
 	/**	Constructor which will set the column_fields in this object
@@ -158,7 +163,7 @@ class Assets extends CRMEntity {
 		$linkedFieldsCount = $this->db->num_rows($linkedModulesQuery);
 
 		for($i=0; $i<$linkedFieldsCount; $i++) {
-			$related_module = $this->db->query_result($linkedModulesQuery, $i, 'relmodule');
+			$related_module = (string) $this->db->query_result($linkedModulesQuery, $i, 'relmodule');
 			$fieldname = $this->db->query_result($linkedModulesQuery, $i, 'fieldname');
 			$columnname = $this->db->query_result($linkedModulesQuery, $i, 'columnname');
 
@@ -182,6 +187,14 @@ class Assets extends CRMEntity {
 		global $current_user;
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+		/**
+		 * user_privileges_<id>.php / sharing_privileges_<id>.php が定義する変数（管理者のときは $is_admin だけが定義される）
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 * @var array<int, int> $defaultOrgSharingPermission
+		 * @var string $current_user_parent_role_seq
+		 * @var array<int, int|string> $current_user_groups
+		 */
 
 		$sec_query = '';
 		$tabid = getTabid($module);
@@ -254,6 +267,14 @@ class Assets extends CRMEntity {
 
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+		/**
+		 * user_privileges_<id>.php / sharing_privileges_<id>.php が定義する変数（管理者のときは $is_admin だけが定義される）
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 * @var array<int, int> $defaultOrgSharingPermission
+		 * @var string $current_user_parent_role_seq
+		 * @var array<int, int|string> $current_user_groups
+		 */
 
 		// Security Check for Field Access
 		if($is_admin==false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1 && $defaultOrgSharingPermission[getTabid('Assets')] == 3)
@@ -275,36 +296,33 @@ class Assets extends CRMEntity {
 	/**
 	 * Function which will give the basic query to find duplicates
 	 * @param string $module
+	 * @param string $table_cols
+	 * @param string $field_values
+	 * @param mixed $ui_type_arr get_on_clause() に渡すだけで使われない
+	 * @param string $select_cols
 	 * @return string
 	 */
 	function getDuplicatesQuery($module,$table_cols,$field_values,$ui_type_arr,$select_cols='') {
 		$select_clause = "SELECT ". $this->table_name .".".$this->table_index ." AS recordid, vtiger_users_last_import.deleted,".$table_cols;
-
-		// Select Custom Field Table Columns if present
-		if(isset($this->customFieldTable)) $query .= ", " . $this->customFieldTable[0] . ".* ";
 
 		$from_clause = " FROM $this->table_name";
 
 		$from_clause .= "	INNER JOIN vtiger_crmentity ON vtiger_crmentity.crmid = $this->table_name.$this->table_index";
 
 		// Consider custom table join as well.
-		if(isset($this->customFieldTable)) {
-			$from_clause .= " INNER JOIN ".$this->customFieldTable[0]." ON ".$this->customFieldTable[0].'.'.$this->customFieldTable[1] .
-				      " = $this->table_name.$this->table_index";
-		}
+		$from_clause .= " INNER JOIN ".$this->customFieldTable[0]." ON ".$this->customFieldTable[0].'.'.$this->customFieldTable[1] .
+			      " = $this->table_name.$this->table_index";
 		$from_clause .= " LEFT JOIN vtiger_users ON vtiger_users.id = vtiger_crmentity.smownerid
 						LEFT JOIN vtiger_groups ON vtiger_groups.groupid = vtiger_crmentity.smownerid";
 
 		$where_clause = "	WHERE vtiger_crmentity.deleted = 0";
 		$where_clause .= $this->getListViewSecurityParameter($module);
 
-		if (isset($select_cols) && trim($select_cols) != '') {
+		if (trim($select_cols) != '') {
 			$sub_query = "SELECT $select_cols FROM  $this->table_name AS t " .
 				" INNER JOIN vtiger_crmentity AS crm ON crm.crmid = t.".$this->table_index;
 			// Consider custom table join as well.
-			if(isset($this->customFieldTable)) {
-				$sub_query .= " INNER JOIN ".$this->customFieldTable[0]." tcf ON tcf.".$this->customFieldTable[1]." = t.$this->table_index";
-			}
+			$sub_query .= " INNER JOIN ".$this->customFieldTable[0]." tcf ON tcf.".$this->customFieldTable[1]." = t.$this->table_index";
 			$sub_query .= " WHERE crm.deleted=0 GROUP BY $select_cols HAVING COUNT(*)>1";
 		} else {
 			$sub_query = "SELECT $table_cols $from_clause $where_clause GROUP BY $table_cols HAVING COUNT(*)>1";
@@ -441,7 +459,7 @@ class Assets extends CRMEntity {
 			if($checkAlreadyExists && $adb->num_rows($checkAlreadyExists) < 1) {
 				$maxSequenceQuery = $adb->pquery("SELECT max(sequence) as maxsequence FROM vtiger_customerportal_tabs", array());
 				$maxSequence = $adb->query_result($maxSequenceQuery, 0, 'maxsequence');
-				$nextSequence = $maxSequence+1;
+				$nextSequence = (int) $maxSequence+1;
 				$adb->pquery("INSERT INTO vtiger_customerportal_tabs(tabid,visible,sequence) VALUES (?,?,?)", array($assetsTabId,1,$nextSequence));
 			}
 			$checkAlreadyExists = $adb->pquery('SELECT 1 FROM vtiger_customerportal_prefs WHERE tabid=?', array($assetsTabId));
@@ -454,13 +472,13 @@ class Assets extends CRMEntity {
     /**
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
-	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
+	 * @param list<int|string> $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;
-		$log->debug("Entering function transferRelatedRecords ($module, $transferEntityIds, $entityId)");
+		$log->debug("Entering function transferRelatedRecords ($module, ".implode(',', $transferEntityIds).", $entityId)");
 
 		$rel_table_arr = Array("Documents"=>"vtiger_senotesrel","Attachments"=>"vtiger_seattachmentsrel");
 

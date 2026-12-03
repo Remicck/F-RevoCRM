@@ -10,11 +10,18 @@
 
 class Project_MassActionAjax_View extends Vtiger_MassActionAjax_View {
 
+	/**
+	 * @return array<int|string, array<string, array<string, Vtiger_Field_Model>>> レコード ID => モジュール名 => メールアドレス => 項目
+	 */
 	protected function getEmailFieldsInfo(Vtiger_Request $request) {
 		$sourceModule = $request->getModule();
 		$emailFieldsInfo = array();
 		$moduleModel = Vtiger_Module_Model::getInstance($sourceModule);
 		$recipientPrefModel = Vtiger_RecipientPreference_Model::getInstance($sourceModule);
+		global $current_user;
+		$db = PearDatabase::getInstance();
+		$recipientPrefs = array();
+		$recordIds = array();
 
 		if ($recipientPrefModel)
 			$recipientPrefs = $recipientPrefModel->getPreferences();
@@ -71,8 +78,8 @@ class Project_MassActionAjax_View extends Vtiger_MassActionAjax_View {
 		}
 
 		if (count($accesibleFields) > 0) {
+			/** @var list<int|string> $recordIds 選択されたレコード ID（親クラスの @return integer は誤り） */
 			$recordIds = $this->getRecordsListFromRequest($request);
-			global $current_user;
 			$baseTableId = $moduleModel->get('basetableid');
 			$queryGen = new QueryGenerator($moduleModel->getName(), $current_user);
 			$selectFields = array_keys($accesibleFields);
@@ -85,7 +92,6 @@ class Project_MassActionAjax_View extends Vtiger_MassActionAjax_View {
 				$query .= ' AND '.$emailOptout->get('column').' = 0';
 			}
 
-			$db = PearDatabase::getInstance();
 			$result = $db->pquery($query, $recordIds);
 			$num_rows = $db->num_rows($result);
 
@@ -162,7 +168,7 @@ class Project_MassActionAjax_View extends Vtiger_MassActionAjax_View {
 			}
 		}
 		$viewer = $this->getViewer($request);
-		$viewer->assign('RECORDS_COUNT', count($recordIds));
+		$viewer->assign('RECORDS_COUNT', php7_count($recordIds));
 		if ($recipientPrefModel && !empty($recipientPrefs)) {
 			$viewer->assign('RECIPIENT_PREF_ENABLED', true);
 		}
@@ -171,6 +177,9 @@ class Project_MassActionAjax_View extends Vtiger_MassActionAjax_View {
 		return $emailFieldsInfo;
 	}
 
+	/**
+	 * @return bool|mixed 親クラスの判定結果をそのまま返すことがある
+	 */
 	protected function isPreferencesNeedToBeUpdated(Vtiger_Request $request) {
 		$parentStatus = parent::isPreferencesNeedToBeUpdated($request);
 		if (!$parentStatus) {

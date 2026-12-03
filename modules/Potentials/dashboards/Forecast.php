@@ -13,7 +13,7 @@ class Potentials_Forecast_Dashboard extends Vtiger_IndexAjax_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 
@@ -42,6 +42,7 @@ class Potentials_Forecast_Dashboard extends Vtiger_IndexAjax_View {
 		$expectedclosedate = $request->get('expectedclosedate');
 		
 		//Date conversion from user to database format
+		$closingdates = null;
 		if(!empty($expectedclosedate)) {
 			$closingdates['start'] = Vtiger_Date_UIType::getDBInsertedValue($expectedclosedate['start']);
 			$closingdates['end'] = Vtiger_Date_UIType::getDBInsertedValue($expectedclosedate['end']);

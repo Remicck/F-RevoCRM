@@ -15,6 +15,9 @@ class Campaigns_DetailAjax_Action extends Vtiger_BasicAjax_Action {
 		$this->exposeMethod('getRecordsCount');
 	}
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$mode = $request->getMode();
@@ -47,7 +50,7 @@ class Campaigns_DetailAjax_Action extends Vtiger_BasicAjax_Action {
 	/**
 	 * Function to get related Records count from this relation
 	 * @param Vtiger_Request $request
-	 * @return int|float Number of record from this relation
+	 * @return void 件数（module・viewname・count）を JSON で出力する
 	 */
 	public function getRecordsCount(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -60,7 +63,7 @@ class Campaigns_DetailAjax_Action extends Vtiger_BasicAjax_Action {
 		$count =  $relationListView->getRelatedEntriesCount();
 		$result = array();
 		$result['module'] = $moduleName;
-		$result['viewname'] = $cvId;
+		$result['viewname'] = null;
 		$result['count'] = $count;
 
 		$response = new Vtiger_Response();

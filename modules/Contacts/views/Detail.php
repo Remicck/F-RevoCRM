@@ -15,6 +15,9 @@ class Contacts_Detail_View extends Accounts_Detail_View {
 		parent::__construct();
 	}
 
+	/**
+	 * @return mixed 親の showModuleDetailView() の戻り値（テンプレートの出力）
+	 */
 	public function showModuleDetailView(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();

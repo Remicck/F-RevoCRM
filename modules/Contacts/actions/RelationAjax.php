@@ -23,6 +23,7 @@ class Contacts_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 			foreach ($autoFillData as $data) {
 				$autoFillModule = $data['module'];
 				$autoFillFieldName = $data['fieldname'];
+				/** @var int|string $autofillRecordId 参照項目の値（レコード ID） */
 				$autofillRecordId = $recordModel->get($autoFillFieldName);
 
 				$autoFillNameArray = getEntityName($autoFillModule, $autofillRecordId);
