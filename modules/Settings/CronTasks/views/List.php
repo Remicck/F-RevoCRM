@@ -19,6 +19,7 @@ class Settings_CronTasks_List_View extends Settings_Vtiger_List_View {
 		$moduleName = $request->getModule();
 		$qualifiedModuleName = $request->getModule(false);
 
+		/** @var Settings_Vtiger_ListView_Model $listViewModel getInstance() の @return は Settings_Vtiger_Module_Model と誤っている */
 		$listViewModel = Settings_Vtiger_ListView_Model::getInstance($qualifiedModuleName);
 		$listViewModel->set('orderby', 'sequence');		 
 
@@ -48,7 +49,7 @@ class Settings_CronTasks_List_View extends Settings_Vtiger_List_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -64,6 +65,9 @@ class Settings_CronTasks_List_View extends Settings_Vtiger_List_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 

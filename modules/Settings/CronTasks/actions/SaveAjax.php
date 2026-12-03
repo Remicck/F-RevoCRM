@@ -28,6 +28,9 @@ class Settings_CronTasks_SaveAjax_Action extends Settings_Vtiger_Index_Action {
 		$qualifiedModuleName = $request->getModule(false);
 
 		$recordModel = Settings_CronTasks_Record_Model::getInstanceById($recordId, $qualifiedModuleName);
+		if ($recordModel === false) {
+			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', 'Vtiger'));
+		}
 
 		$fieldsList = $recordModel->getModule()->getEditableFieldsList();
 		foreach ($fieldsList as $fieldName) {

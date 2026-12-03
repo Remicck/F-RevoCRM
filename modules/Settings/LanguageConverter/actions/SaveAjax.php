@@ -20,9 +20,6 @@ class Settings_LanguageConverter_SaveAjax_Action extends Settings_Vtiger_Basic_A
         if(empty($record)) {
 			//get instance from currency name, Aleady deleted and adding again same currency case 
             $recordModel = Settings_LanguageConverter_Record_Model::getInstanceById($request->get('id'));
-            if(empty($recordModel)) {
-				$recordModel = new Settings_LanguageConverter_Record_Model();
-			}
 		} else {
             $recordModel = Settings_LanguageConverter_Record_Model::getInstanceById($record);
         }

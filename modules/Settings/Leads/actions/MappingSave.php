@@ -10,6 +10,9 @@
 
 class Settings_Leads_MappingSave_Action extends Settings_Vtiger_Index_Action {
     
+    /**
+     * @return array<int, array<string, string>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');

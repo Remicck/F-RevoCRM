@@ -12,8 +12,13 @@ class Settings_PBXManager_Record_Model extends Settings_Vtiger_Record_Model {
 
     const tableName = 'vtiger_pbxmanager_gateway';
     
+    /**
+     * @return int|string|null vtiger_pbxmanager_gateway.id（未保存なら null）
+     */
     public function getId() {
-        return $this->get('id');
+        /** @var int|string|null $id */
+        $id = $this->get('id');
+        return $id;
     }
 
     /**
@@ -36,6 +41,9 @@ class Settings_PBXManager_Record_Model extends Settings_Vtiger_Record_Model {
         return new self;
     }
     
+    /**
+     * @return Settings_PBXManager_Record_Model
+     */
      public static function getInstance(){
         $serverModel = new self();
         $db = PearDatabase::getInstance();
@@ -44,12 +52,16 @@ class Settings_PBXManager_Record_Model extends Settings_Vtiger_Record_Model {
         $gatewatResultCount = $db->num_rows($gatewatResult);
         
         if($gatewatResultCount > 0) {
+            /** @var array<int|string, string|null> $rowData num_rows > 0 なので行は必ずある */
             $rowData = $db->query_result_rowdata($gatewatResult, 0);
             $serverModel->set('gateway',$rowData['gateway']);
             $serverModel->set('id',$rowData['id']);
+            /** @var array<string, mixed>|null $parameters 設定値の JSON（項目名 => 値） */
             $parameters = Zend_Json::decode(decode_html($rowData['parameters']));
-            foreach ($parameters as $fieldName => $fieldValue) {
-                    $serverModel->set($fieldName,$fieldValue);
+            if (is_array($parameters)) {
+                foreach ($parameters as $fieldName => $fieldValue) {
+                        $serverModel->set($fieldName,$fieldValue);
+                }
             }
             return $serverModel;
         }
@@ -58,7 +70,8 @@ class Settings_PBXManager_Record_Model extends Settings_Vtiger_Record_Model {
     
     /**
      * @param int|string $recordId
-     * @return bool|Settings_PBXManager_Record_Model
+     * @param string $qualifiedModuleName
+     * @return false|Settings_PBXManager_Record_Model
      */
     public static function getInstanceById($recordId, $qualifiedModuleName) {
 		$db = PearDatabase::getInstance();
@@ -66,14 +79,18 @@ class Settings_PBXManager_Record_Model extends Settings_Vtiger_Record_Model {
 
 		if ($db->num_rows($result)) {
 			$moduleModel = Settings_Vtiger_Module_Model::getInstance($qualifiedModuleName);
+			/** @var array<int|string, string|null> $rowData num_rows > 0 なので行は必ずある */
 			$rowData = $db->query_result_rowdata($result, 0);
 
 			$recordModel = new self();
 			$recordModel->setData($rowData);
 
-			$parameters = Zend_Json::decode(decode_html($recordModel->get('parameters')));
-			foreach ($parameters as $fieldName => $fieldValue) {
-				$recordModel->set($fieldName, $fieldValue);
+			/** @var array<string, mixed>|null $parameters 設定値の JSON（項目名 => 値） */
+			$parameters = Zend_Json::decode(decode_html($rowData['parameters']));
+			if (is_array($parameters)) {
+				foreach ($parameters as $fieldName => $fieldValue) {
+					$recordModel->set($fieldName, $fieldValue);
+				}
 			}
 			return $recordModel;
 		}
@@ -85,7 +102,7 @@ class Settings_PBXManager_Record_Model extends Settings_Vtiger_Record_Model {
      */
     public function save() {
 		$db = PearDatabase::getInstance();
-		$parameters = '';
+		$parameters = array();
 		$selectedGateway = $this->get('gateway');
                 $connector = new PBXManager_PBXManager_Connector;
                 

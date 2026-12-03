@@ -10,47 +10,83 @@
  ************************************************************************************/
 
 class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
+    /** @var array<string, string|null> キー => 値 */
     private static $cache = array();
+
+    // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    /** @var string|int|null vtiger_parameters.id（get('id') と同じ値） */
+    public $id;
+    /** @var Settings_Vtiger_Module_Model|null setModule() で設定する（現在は設定している箇所が無い） */
+    public $module;
+
+    /**
+     * vtiger_parameters の列の値。DB の行（文字列か NULL）か、Save API が設定した値（文字列・整数）。
+     *
+     * @param string $key
+     * @return string|int|null
+     */
+    private function getColumnValue($key) {
+        /** @var string|int|null $value */
+        $value = $this->get($key);
+        return $value;
+    }
 
     /**
      * Function to get Id of this record instance
-     * @return int id
+     * @return string|int|null id
      */
     public function getId() {
-        return $this->get('id');
+        return $this->getColumnValue('id');
     }
 
-    /*
+    /**
      * Function to get Name of this record
-     * @return <String>
+     * @return string|int|null
      */
     public function getKey() {
-        return $this->get('key');
+        return $this->getColumnValue('key');
     }
 
+    /**
+     * @return string|int|null
+     */
     public function getValue() {
-        return $this->get('value');
+        return $this->getColumnValue('value');
     }
 
+    /**
+     * @return string|int|null
+     */
     public function getDescription() {
-        return $this->get('description');
+        return $this->getColumnValue('description');
     }
 
+    /**
+     * @return string
+     */
     public function getType() {
-        return $this->get('type') ?: 'string';
+        /** @var string|null $type vtiger_parameters.type */
+        $type = $this->get('type');
+        return $type ?: 'string';
     }
 
+    /**
+     * @return int
+     */
     public function getSecret() {
-        return (int)$this->get('secret');
+        return (int)$this->getColumnValue('secret');
     }
 
+    /**
+     * @return string|int|null
+     */
     public function getName() {
-        return $this->get('key');
+        return $this->getColumnValue('key');
     }
 
     /**
      * Function to get module instance of this record
-     * @return mixed
+     * @return Settings_Vtiger_Module_Model|null
      */
     public function getModule() {
         return $this->module;
@@ -58,7 +94,7 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
 
     /**
      * Function to set module to this record instance
-     * @param Settings_Parameters_Record_Model $moduleModel
+     * @param Settings_Vtiger_Module_Model $moduleModel
      * @return Settings_Parameters_Record_Model record model
      */
     public function setModule($moduleModel) {
@@ -69,13 +105,15 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
     /**
      * Function to get display value of every field from this record
      * @param string $fieldName
-     * @return string
+     * @return string|int|null
      */
     public function getDisplayValue($fieldName) {
-        $fieldValue = $this->get($fieldName);
+        $fieldValue = $this->getColumnValue($fieldName);
         switch ($fieldName) {
         case 'modulename' :
-            $fieldValue = vtranslate($fieldValue,  $this->module->getParentName().':'.$this->module->getName());
+            /** @var Settings_Vtiger_Module_Model $module 一覧（Settings_Vtiger_ListView_Model）が setModule() で設定している */
+            $module = $this->module;
+            $fieldValue = vtranslate($fieldValue,  $module->getParentName().':'.$module->getName());
             break;
         default :
             break;
@@ -117,13 +155,14 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
             $record->set("type", $adb->query_result($result, 0, "type"));
             $record->set("secret", $adb->query_result($result, 0, "secret"));
             $record->set("description", $adb->query_result($result, 0, "description"));
-            $record->id = $record->get("id");
+            $record->id = $record->getId();
         }
 
         return $record;
     }
 
     /**
+     * @param string $key
      * @return Settings_Parameters_Record_Model
      */
     public static function getInstanceByKey($key) {
@@ -154,7 +193,7 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
             $record->set("type", $adb->query_result($result, 0, "type"));
             $record->set("secret", $adb->query_result($result, 0, "secret"));
             $record->set("description", $adb->query_result($result, 0, "description"));
-            $record->id = $record->get("id");
+            $record->id = $record->getId();
         }
 
         return $record;
@@ -169,7 +208,7 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
     }
 
     /**
-     * @return int
+     * @return string|int|null
      */
     public function save() {
         global $adb;
@@ -243,6 +282,7 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
      * パラメーターの値を取得する
      * @param string $key
      * @param string|null $defaultValue
+     * @return string|null
      */
     public static function getParameterValue($key, $defaultValue=null) {
         global $adb;
@@ -251,6 +291,7 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
             return self::$cache[$key];
         }
 
+        $value = null;
         $result = $adb->pquery("SELECT `value` FROM vtiger_parameters WHERE `key` = ?",array($key));
         if($adb->num_rows($result) > 0) {
             $value = $adb->query_result($result, 0, "value");

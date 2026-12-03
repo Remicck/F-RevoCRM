@@ -11,14 +11,18 @@ vimport('~~modules/PickList/DependentPickListUtils.php');
 
 class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Model {
 
+	/** @var list<array<string, mixed>>|false */
 	private $mapping = false;
+	/** @var array<int|string, string>|false */
 	private $sourcePickListValues = false;
+	/** @var array<int|string, string>|false */
 	private $targetPickListValues = false;
+	/** @var array<int|string, string>|false */
 	private $nonMappedSourcePickListValues = false;
 
 	/**
 	 * Function to get the Id
-	 * @return int|float
+	 * @return string
 	 */
 	public function getId() {
 		return '';
@@ -35,9 +39,9 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 	 * @return list<Vtiger_Link_Model>
 	 */
 	public function getRecordLinks() {
-		$soureModule = $this->get('sourceModule');
-		$sourceField = $this->get('sourcefield');
-		$targetField = $this->get('targetfield');
+		$soureModule = $this->getStringValue('sourceModule');
+		$sourceField = $this->getStringValue('sourcefield');
+		$targetField = $this->getStringValue('targetfield');
 		$editLink = array(
 			'linkurl' => "javascript:Settings_PickListDependency_Js.triggerEdit(event, '$soureModule', '$sourceField', '$targetField')",
 			'linklabel' => 'LBL_EDIT',
@@ -54,9 +58,25 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 		return array($editLinkInstance,$deleteLinkInstance);
 	}
 
+	/**
+	 * sourceModule（モジュール名）・sourcefield / targetfield（項目名）など、文字列で持っている値。
+	 * getInstanceWith() か、一覧（Settings_PickListDependency_ListView_Model）が vtiger_picklist_dependency の値を設定する。
+	 *
+	 * @param string $key
+	 * @return string
+	 */
+	private function getStringValue($key) {
+		/** @var string $value */
+		$value = $this->get($key);
+		return $value;
+	}
+
+	/**
+	 * @return array<int|string, string|null> 項目名 => 項目ラベル
+	 */
 	public function getAllPickListFields() {
 		$db = PearDatabase::getInstance();
-		$tabId = getTabid($this->get('sourceModule'));
+		$tabId = getTabid($this->getStringValue('sourceModule'));
 
 		$query="select vtiger_field.fieldlabel,vtiger_field.fieldname FROM vtiger_field" .
 				" where displaytype=1 and vtiger_field.tabid=? and vtiger_field.uitype in ('15','16') " .
@@ -74,9 +94,12 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 		return $fieldlist;
 	}
 
+	/**
+	 * @return list<array<string, mixed>>
+	 */
 	public function getPickListDependency() {
 		if(empty($this->mapping)) {
-			$dependency = Vtiger_DependencyPicklist::getPickListDependency($this->get('sourceModule'), $this->get('sourcefield'), $this->get('targetfield'));
+			$dependency = Vtiger_DependencyPicklist::getPickListDependency($this->getStringValue('sourceModule'), $this->getStringValue('sourcefield'), $this->getStringValue('targetfield'));
 			$this->mapping = $dependency['valuemapping'];
 		}
 		return $this->mapping;
@@ -84,6 +107,7 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 
 	/**
 	 * @param string $fieldName
+	 * @return array<int|string, string>
 	 */
 	private function getPickListValues($fieldName) {
 		$sourceModule = $this->get('sourceModule');
@@ -106,26 +130,37 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 		return $picklistValues;
 	}
 
+	/**
+	 * @return array<int|string, string>
+	 */
 	public function getSourcePickListValues() {
 		if(empty($this->sourcePickListValues)) {
-			$this->sourcePickListValues = $this->getPickListValues($this->get('sourcefield'));
+			$this->sourcePickListValues = $this->getPickListValues($this->getStringValue('sourcefield'));
 		}
 		return $this->sourcePickListValues;
 	}
 
+	/**
+	 * @return array<int|string, string>
+	 */
 	public function getTargetPickListValues() {
 		if(empty($this->targetPickListValues)) {
-			$this->targetPickListValues = $this->getPickListValues($this->get('targetfield'));
+			$this->targetPickListValues = $this->getPickListValues($this->getStringValue('targetfield'));
 		}
 		return $this->targetPickListValues;
 	}
 
+	/**
+	 * @return array<int|string, string>
+	 */
 	public function getNonMappedSourcePickListValues() {
 		if(empty($this->nonMappedSourcePickListValues)) {
 			$sourcePickListValues = $this->getSourcePickListValues();
 			$dependencyMapping = $this->getPickListDependency();
 			foreach($dependencyMapping as $mappingDetails) {
-				unset($sourcePickListValues[$mappingDetails['sourcevalue']]);
+				/** @var string $sourceValue vtiger_picklist_dependency.sourcevalue */
+				$sourceValue = $mappingDetails['sourcevalue'];
+				unset($sourcePickListValues[$sourceValue]);
 			}
 			$this->nonMappedSourcePickListValues =  $sourcePickListValues;
 		}
@@ -133,6 +168,7 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 	}
 
 	/**
+	 * @param mixed $mapping valuemapping（画面から送られた対応表）
 	 * @return bool
 	 */
 	public function save($mapping) {
@@ -140,7 +176,7 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 		$dependencyMap['sourcefield'] = $this->get('sourcefield');
 		$dependencyMap['targetfield'] = $this->get('targetfield');
 		$dependencyMap['valuemapping'] = $mapping;
-		Vtiger_DependencyPicklist::savePickListDependencies($this->get('sourceModule'), $dependencyMap);
+		Vtiger_DependencyPicklist::savePickListDependencies($this->getStringValue('sourceModule'), $dependencyMap);
 		return true;
 	}
 
@@ -148,7 +184,7 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 	 * @return bool
 	 */
 	public function delete() {
-		Vtiger_DependencyPicklist::deletePickListDependencies($this->get('sourceModule'), $this->get('sourcefield'), $this->get('targetfield'));
+		Vtiger_DependencyPicklist::deletePickListDependencies($this->getStringValue('sourceModule'), $this->getStringValue('sourcefield'), $this->getStringValue('targetfield'));
 		return true;
 	}
 
@@ -158,7 +194,7 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 	private function loadFieldLabels()  {
 		$db = PearDatabase::getInstance();
 
-		$tabId = getTabid($this->get('sourceModule'));
+		$tabId = getTabid($this->getStringValue('sourceModule'));
 		$fieldNames = array($this->get('sourcefield'),$this->get('targetfield'));
 
 		$query = 'SELECT fieldlabel,fieldname FROM vtiger_field WHERE fieldname IN ('.generateQuestionMarks($fieldNames).') AND tabid = ?';
@@ -166,6 +202,7 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 		$result = $db->pquery($query, $params);
 		$num_rows = $db->num_rows($result);
 		for($i=0; $i<$num_rows; $i++) {
+			/** @var array<string, string|null> $row $i < num_rows なので行は必ずある */
 			$row = $db->query_result_rowdata($result,$i);
 			$fieldName = $row['fieldname'];
 			if($fieldName == $this->get('sourcefield')) {
@@ -176,6 +213,9 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getSourceFieldLabel() {
 		$sourceFieldLabel = $this->get('sourcelabel');
 		if(empty($sourceFieldLabel)) {
@@ -184,6 +224,9 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 		return vtranslate($this->get('sourcelabel'), $this->get('sourceModule'));
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getTargetFieldLabel() {
 		$targetFieldLabel = $this->get('targetlabel');
 		if(empty($targetFieldLabel)) {
@@ -194,6 +237,8 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 
 	/**
 	 * @param string $module
+	 * @param string $sourceField
+	 * @param string $targetField
 	 * @return Settings_PickListDependency_Record_Model
 	 */
 	public static function getInstanceWith($module, $sourceField, $targetField) {
@@ -204,6 +249,10 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 		return $self;
 	}
 
+	/**
+	 * @param string $key
+	 * @return string
+	 */
 	public function getDisplayValue($key) {
 		return vtranslate($this->get($key), $this->get('sourceModule'));
 	}

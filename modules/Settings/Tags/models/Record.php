@@ -11,18 +11,28 @@
 
 class Settings_Tags_Record_Model extends Settings_Vtiger_Record_Model {
  
+    /**
+     * @return int|string|null vtiger_freetags.id
+     */
     public function getId() {
-        return $this->get('id');
+        /** @var int|string|null $id */
+        $id = $this->get('id');
+        return $id;
     }
     
+    /**
+     * @return string|null vtiger_freetags.tag
+     */
     public function getName() {
-        return $this->get('tag');
+        /** @var string|null $name */
+        $name = $this->get('tag');
+        return $name;
     }
     
     
     /**
 	 * Function to get the list view actions for the record
-	 * @return array - Associate array of Vtiger_Link_Model instances
+	 * @return list<Vtiger_Link_Model> - Associate array of Vtiger_Link_Model instances
 	 */
 	public function getRecordLinks() {
 
@@ -55,6 +65,9 @@ class Settings_Tags_Record_Model extends Settings_Vtiger_Record_Model {
         return 'index.php?module=Vtiger&action=TagCloud&mode=remove&tag_id='.$this->getId();
     }
     
+    /**
+     * @return array<int|string, mixed>
+     */
     public function getRowInfo() {
         return $this->getData();
     }

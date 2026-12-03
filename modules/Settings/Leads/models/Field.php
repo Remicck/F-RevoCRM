@@ -44,7 +44,7 @@ class Settings_Leads_Field_Model extends Vtiger_Field_Model {
 	/**
 	 * Function to get instance
 	 * @param string|int $value
-	 * @param string $module
+	 * @param Vtiger_Module_Model|false $module
 	 * @return Settings_Leads_Field_Model field model
 	 */
 	public static function getInstance($value, $module = false) {

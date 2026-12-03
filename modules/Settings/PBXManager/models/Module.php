@@ -12,7 +12,7 @@ class Settings_PBXManager_Module_Model extends Settings_Vtiger_Module_Model{
     
     /**
 	 * Function to get the module model
-	 * @return string
+	 * @return Settings_PBXManager_Module_Model
 	 */
     public static function getCleanInstance(){
         return new self;
@@ -47,6 +47,7 @@ class Settings_PBXManager_Module_Model extends Settings_Vtiger_Module_Model{
     }
     
     /**
+     * @param bool $raw
      * @return string
      */
     public function getModule($raw=true) {
@@ -61,7 +62,7 @@ class Settings_PBXManager_Module_Model extends Settings_Vtiger_Module_Model{
 	}
     
     /**
-     * @return Settings_Vtiger_MenuItem_Model
+     * @return Settings_Vtiger_MenuItem_Model|false
      */
     public function getMenuItem() {
         $menuItem = Settings_Vtiger_MenuItem_Model::getInstance('LBL_PBXMANAGER');
@@ -80,8 +81,7 @@ class Settings_PBXManager_Module_Model extends Settings_Vtiger_Module_Model{
      * @return string
      */
     public function getDetailViewUrl() {
-        $menuItem = $this->getMenuItem();
-        return 'index.php?module='.$this->getModuleName().'&parent=Settings&view='.$this->getDefaultViewName().'&block='.$menuItem->get('blockid').'&fieldid='.$menuItem->get('fieldid');
+        return 'index.php?module='.$this->getModuleName().'&parent=Settings&view='.$this->getDefaultViewName().$this->getMenuItemUrlParams();
     }
 
 
@@ -90,8 +90,23 @@ class Settings_PBXManager_Module_Model extends Settings_Vtiger_Module_Model{
     * @return string - url
     */
     public function getEditViewUrl() {
-            $menuItem = $this->getMenuItem();
-            return 'index.php?module='.$this->getModuleName().'&parent=Settings&view='.$this->getEditViewName().'&block='.$menuItem->get('blockid').'&fieldid='.$menuItem->get('fieldid');
+            return 'index.php?module='.$this->getModuleName().'&parent=Settings&view='.$this->getEditViewName().$this->getMenuItemUrlParams();
+    }
+
+    /**
+     * 設定メニューの項目（ブロック・項目 ID）を示す URL パラメータ
+     * @return string
+     */
+    private function getMenuItemUrlParams() {
+        $menuItem = $this->getMenuItem();
+        if (!$menuItem) {
+            return '&block=&fieldid=';
+        }
+        /** @var int|string|null $blockId vtiger_settings_field.blockid */
+        $blockId = $menuItem->get('blockid');
+        /** @var int|string|null $fieldId vtiger_settings_field.fieldid */
+        $fieldId = $menuItem->get('fieldid');
+        return '&block='.$blockId.'&fieldid='.$fieldId;
     }
     
 }

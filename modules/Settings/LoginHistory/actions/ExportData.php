@@ -10,6 +10,9 @@
 
 class Settings_LoginHistory_ExportData_Action extends Vtiger_ExportData_Action {
     
+    /**
+     * @return array<int, array<string, string>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -19,8 +22,10 @@ class Settings_LoginHistory_ExportData_Action extends Vtiger_ExportData_Action {
 		if(!$currentUserModel->isAdminUser()) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', 'Vtiger'));
 		}
+		return true;
 	}
 
+	/** @var array<string, string> 列名 => 見出しの翻訳キー */
 	var $exportableFields = array(	'login_id'		=> 'login_id',
 									'user_name'=> 'LBL_USER_NAME',
 									'user_ip'=> 'LBL_USER_IP_ADDRESS', 
@@ -33,6 +38,7 @@ class Settings_LoginHistory_ExportData_Action extends Vtiger_ExportData_Action {
 	/**
 	 * Function exports the data based on the mode
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function ExportData(Vtiger_Request $request) {
 		$this->moduleCall = true;
@@ -48,12 +54,14 @@ class Settings_LoginHistory_ExportData_Action extends Vtiger_ExportData_Action {
 			$result = $db->pquery($query, array());
 
 			$headers = $this->exportableFields;
+			$translatedHeaders = array();
 			foreach ($headers as $header) {
 				$translatedHeaders[] = vtranslate(html_entity_decode($header, ENT_QUOTES), 'Settings:LoginHistory');
 			}
 
 			$entries = array();
 			for ($i=0; $i<$db->num_rows($result); $i++) {
+				/** @var array<int|string, string|null> $record $i < num_rows なので行は必ずある */
 				$record = $db->fetchByAssoc($result, $i);
 				if($record['status'] != 'Signed off') {
 					$record['logout_time'] = '';
@@ -62,7 +70,8 @@ class Settings_LoginHistory_ExportData_Action extends Vtiger_ExportData_Action {
 				$entries[] = $record;
 			}
 
-			return $this->output($request, $translatedHeaders, $entries);
+			$this->output($request, $translatedHeaders, $entries);
+			return;
 		}
 	}
 

@@ -26,6 +26,9 @@ class Settings_Currency_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
 		} else {
             $recordModel = Settings_Currency_Record_Model::getInstance($record);
         }
+        if ($recordModel === null) {
+            throw new AppException(vtranslate('LBL_RECORD_NOT_FOUND'));
+        }
         
         $fieldList = array('currency_name','conversion_rate','currency_status','currency_code','currency_symbol');
         
@@ -47,6 +50,9 @@ class Settings_Currency_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
             }
             $id = $recordModel->save();
             $recordModel = Settings_Currency_Record_Model::getInstance($id);
+            if ($recordModel === null) {
+                throw new Exception(vtranslate('LBL_RECORD_NOT_FOUND'));
+            }
             $response->setResult(array_merge($recordModel->getData(),array('record'=> $recordModel->getId())));
         }catch (Exception $e) {
             $response->setError($e->getCode(), $e->getMessage());

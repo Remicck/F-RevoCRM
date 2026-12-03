@@ -10,6 +10,7 @@
 
 class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_View {
 
+	/** @var Settings_ExtensionStore_Extension_Model|null */
 	protected $modelInstance;
 
 	function __construct() {
@@ -35,6 +36,9 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 		}
 	}
 
+	/**
+	 * @return Settings_ExtensionStore_Extension_Model
+	 */
 	protected function getModelInstance() {
 		if (!isset($this->modelInstance)) {
 			$this->modelInstance = Settings_ExtensionStore_Extension_Model::getInstance();
@@ -53,20 +57,25 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 
 		$postResponse = $modelInstance->postReview($listing, $comment, $rating);
 		$response = new Vtiger_Response();
-		if ($postResponse['success']) {
+		if ($postResponse && $postResponse['success']) {
+			/** @var array{createdon: string, CustomerId: int|string, ...<string, mixed>} $postResult review JSON object of the marketplace API */
 			$postResult = $postResponse['result'];
 			$createdTime = str_replace('T', " ", $postResult['createdon']);
 			$postResult['createdon'] = $this->getDateString($createdTime);
 			$customerInfo = $modelInstance->getCustomerDetails($postResult['CustomerId']);
-			$postResult['Customer'] = $customerInfo['result'];
+			$postResult['Customer'] = $customerInfo['result'] ?? null;
 			$response = new Vtiger_Response();
 			$response->setResult($postResult);
 		} else {
-			$response->setError($postResponse['error']);
+			$response->setError($postResponse['error'] ?? null);
 		}
 		$response->emit();
 	}
 
+	/**
+	 * @param string $date
+	 * @return string
+	 */
 	protected function getDateString($date) {
 		$dateString = Vtiger_Util_Helper::formatDateTimeIntoDayString($date);
 		return $dateString;
@@ -86,10 +95,10 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 	protected function uninstallExtension(Vtiger_Request $request) {
 		$extensionName = $request->get('extensionName');
 		$extensionInstance = Settings_ExtensionStore_Extension_Model::getModuleFromExtnName($extensionName);
-		$extnType = $extensionInstance->get('extnType');
+		$extnType = $extensionInstance ? $extensionInstance->get('extnType') : null;
 		$response = new Vtiger_Response();
 
-		if ($extnType == 'module') {
+		if ($extensionInstance && $extnType == 'module') {
 			$extensionInstance->delete();
 			//Remove extension files
 			global $root_directory;
@@ -125,6 +134,7 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 		} else if ($extnType == 'language') {
 			$languageInstance = Settings_ExtensionStore_Extension_Model::getLanguageInstance($extensionName);
 			if ($languageInstance) {
+				/** @var string $langPrefix vtiger_language.prefix */
 				$langPrefix = $languageInstance->get('prefix');
 				Vtiger_Language::deregister($langPrefix);
 				//remove files
@@ -166,6 +176,7 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 		$options['emailAddress'] = $request->get('emailAddress');
 		$options['password'] = $request->get('password');
 		$modelInstance = $this->getModelInstance();
+		$profieInfo = null;
 
 		if ($userAction == 'signup') {
 			$options['firstName'] = $request->get('firstName');
@@ -180,10 +191,10 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 		}
 
 		$response = new Vtiger_Response();
-		if ($profieInfo['success'] != 'true') {
-			$response->setError('', $profieInfo['error']);
+		if (($profieInfo['success'] ?? null) != 'true') {
+			$response->setError('', $profieInfo['error'] ?? null);
 		} else {
-			$response->setResult($profieInfo['result']);
+			$response->setResult($profieInfo['result'] ?? null);
 		}
 		$response->emit();
 	}
@@ -219,10 +230,10 @@ class Settings_ExtensionStore_Basic_Action extends Settings_Vtiger_IndexAjax_Vie
 			$result = $modelInstance->updateCard($number, $expmonth, $expyear, $cvc, $customerId);
 		}
 		$response = new Vtiger_Response();
-		if ($result['success'] != 'true') {
-			$response->setError('', $result['error']);
+		if (($result['success'] ?? null) != 'true') {
+			$response->setError('', $result['error'] ?? null);
 		} else {
-			$response->setResult($result['result']);
+			$response->setResult($result['result'] ?? null);
 		}
 		$response->emit();
 	}

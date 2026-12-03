@@ -24,7 +24,7 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 	/**
 	 * 入力期限の方針の選択肢
 	 *
-	 * @return array 値 => 翻訳キー
+	 * @return array<string, string> 値 => 翻訳キー
 	 */
 	public static function getPolicies() {
 		return array(
@@ -36,7 +36,7 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 	/**
 	 * 現在の設定を返す
 	 *
-	 * @return array
+	 * @return array<string, int|string>
 	 */
 	public static function getSettings() {
 		return Documents_DeadlineCalculator::getSettings();
@@ -45,7 +45,7 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 	/**
 	 * 書類区分の選択肢を返す
 	 *
-	 * @return array 値 => 表示名
+	 * @return array<string, string> 値 => 表示名
 	 */
 	public static function getDocumentCategories() {
 		$categories = array();
@@ -60,7 +60,7 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 	 *
 	 * ドキュメントの関連リストを持つ（=ドキュメントを紐づけられる）モジュールを対象とする。
 	 *
-	 * @return array モジュール名 => 表示名
+	 * @return array<string, string> モジュール名 => 表示名
 	 */
 	public static function getRelatableModules() {
 		$db = PearDatabase::getInstance();
@@ -77,6 +77,7 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 		if ($result !== false) {
 			$count = $db->num_rows($result);
 			for ($i = 0; $i < $count; $i++) {
+				/** @var string $moduleName vtiger_tab.name は NOT NULL */
 				$moduleName = $db->query_result($result, $i, 'name');
 				$modules[$moduleName] = vtranslate($moduleName, $moduleName);
 			}
@@ -96,7 +97,7 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 	/**
 	 * 書類区分ごとの取引モジュール設定を返す
 	 *
-	 * @return array 書類区分 => モジュール名の配列
+	 * @return array<string, list<string>> 書類区分 => モジュール名の配列
 	 */
 	public static function getCategoryModules() {
 		$categoryModules = Documents_ComplianceChecker::getCategoryTransactionModules();
@@ -104,7 +105,7 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 		// 画面には既知の書類区分だけを出す
 		foreach (array_keys(self::getDocumentCategories()) as $category) {
 			$result[$category] = isset($categoryModules[$category])
-				? array_values($categoryModules[$category]) : array();
+				? $categoryModules[$category] : array();
 		}
 		return $result;
 	}
@@ -116,8 +117,8 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 	 * （送らなかった区分が既定値に戻ると、意図しない判定基準の変更に気付けないため）
 	 * ある区分の対象モジュールを空にしたい場合は、その区分に空配列を指定する。
 	 *
-	 * @param array|string $input 書類区分 => モジュール名の配列（JSON文字列も受け付ける）
-	 * @return array 保存後の設定
+	 * @param array<int|string, mixed>|string|null $input 書類区分 => モジュール名の配列（JSON文字列も受け付ける）
+	 * @return array<string, list<string>> 保存後の設定
 	 * @throws Exception 値が不正な場合
 	 */
 	public static function saveCategoryModules($input) {
@@ -138,11 +139,15 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 				throw new Exception(vtranslate('LBL_INVALID_CATEGORY', self::QUALIFIED_MODULE));
 			}
 			if (!is_array($modules)) {
-				$modules = ($modules === '' || $modules === null) ? array() : explode(',', (string) $modules);
+				/** @var scalar|null $rawModules 画面から送られた JSON の値（配列以外ならカンマ区切りの文字列） */
+				$rawModules = $modules;
+				$modules = ($rawModules === '' || $rawModules === null) ? array() : explode(',', (string) $rawModules);
 			}
 			$moduleNames = array();
 			foreach ($modules as $moduleName) {
-				$moduleName = trim((string) $moduleName);
+				/** @var scalar|null $rawModuleName 画面から送られた JSON の値（モジュール名） */
+				$rawModuleName = $moduleName;
+				$moduleName = trim((string) $rawModuleName);
 				if ($moduleName === '') {
 					continue;
 				}
@@ -153,7 +158,7 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 					$moduleNames[] = $moduleName;
 				}
 			}
-			$saved[$category] = $moduleNames;
+			$saved[(string) $category] = $moduleNames;
 		}
 
 		Documents_ComplianceChecker::saveCategoryTransactionModules($saved);
@@ -165,7 +170,7 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 	 *
 	 * 判定基準を変更しても既存の適合状態は変わらないため、設定画面から再判定できるようにする。
 	 *
-	 * @return array ['checked' => int, 'compliant' => int, 'non_compliant' => int]
+	 * @return array{checked: int, compliant: int, non_compliant: int, skipped: int} ['checked' => int, 'compliant' => int, 'non_compliant' => int]
 	 */
 	public static function recheckCompliance() {
 		return Documents_ComplianceChecker::batchCheck();
@@ -174,8 +179,8 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 	/**
 	 * 設定を検証して保存する
 	 *
-	 * @param array $input 画面から渡された値（policy / business_days / cycle_months / warning_days）
-	 * @return array 保存後の設定値
+	 * @param array<string, scalar|null> $input 画面から渡された値（policy / business_days / cycle_months / warning_days）
+	 * @return array<string, int|string> 保存後の設定値
 	 * @throws Exception 値が不正な場合
 	 */
 	public static function saveSettings($input) {
@@ -199,7 +204,7 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 	/**
 	 * 既存ドキュメントの入力期限を再計算する
 	 *
-	 * @return array ['checked' => int, 'updated' => int]
+	 * @return array{checked: int, updated: int} ['checked' => int, 'updated' => int]
 	 */
 	public static function recalculateAll() {
 		return Documents_DeadlineCalculator::recalculateAll();
@@ -209,7 +214,7 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 	 * 現在の設定で計算した期限の例を返す（設定内容の確認用）
 	 *
 	 * @param string|null $receiptDate 受領日（省略時は当日）
-	 * @return array ['receipt_date' => string, 'input_deadline' => string|null, 'status' => string|null]
+	 * @return array{receipt_date: string, input_deadline: string|null, status: string|null}
 	 */
 	public static function getExample($receiptDate = null) {
 		$receiptDate = empty($receiptDate) ? date('Y-m-d') : date('Y-m-d', (int) strtotime($receiptDate));
@@ -224,7 +229,7 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 	/**
 	 * 1以上 $max 以下の整数であることを確認する
 	 *
-	 * @param array $input
+	 * @param array<string, scalar|null> $input
 	 * @param string $key
 	 * @param int $max
 	 * @param string $errorKey エラー時の翻訳キー

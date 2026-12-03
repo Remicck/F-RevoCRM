@@ -11,16 +11,30 @@
 
 class Settings_Currency_Record_Model extends Settings_Vtiger_Record_Model{
     
+    /**
+     * @return int|string|null vtiger_currency_info.id（新規作成前は null）
+     */
     public function getId() {
-        return $this->get('id');
+        /** @var int|string|null $id */
+        $id = $this->get('id');
+        return $id;
     }
-    
+
+    /**
+     * @return string|null
+     */
     public function getName() {
-        return $this->get('currency_name');
+        /** @var string|null $name vtiger_currency_info.currency_name */
+        $name = $this->get('currency_name');
+        return $name;
     }
-    
+
+    /**
+     * @return bool
+     */
     public function isDisabledRestricted() {
         $db = PearDatabase::getInstance();
+        /** @var bool|null $disabledRestircted このメソッドが前回の判定結果を設定している */
         $disabledRestircted = $this->get('_disable_restricted');
         if(!empty($disabledRestircted)) {
             return $disabledRestircted;
@@ -65,14 +79,22 @@ class Settings_Currency_Record_Model extends Settings_Vtiger_Record_Model{
         return array($editLinkInstance,$deleteLinkInstance);
     }
     
+    /**
+     * @return int|string|null
+     */
     public function getDeleteStatus() {
         if($this->has('deleted')) {
-            return $this->get('deleted');
+            /** @var int|string|null $deleted vtiger_currency_info.deleted（SaveAjax は 0 を設定する） */
+            $deleted = $this->get('deleted');
+            return $deleted;
         }
         //by default non deleted
         return 0;
     }
     
+    /**
+     * @return int|string|false 保存したレコードの ID
+     */
     public function save() {
         $db = PearDatabase::getInstance();
         $id = $this->getId();
@@ -98,8 +120,14 @@ class Settings_Currency_Record_Model extends Settings_Vtiger_Record_Model{
         return $id;
     }
 
+    /**
+     * 引数（func_get_args() で受け取る）: ID または通貨名
+     *
+     * @return Settings_Currency_Record_Model|null 見つからなければ null
+     */
     public static function getInstance() {
         list($id) = func_get_args();
+        $instance = null;
         $db = PearDatabase::getInstance();
         if(Vtiger_Utils::isNumber($id)){
             $query = 'SELECT * FROM ' . Settings_Currency_Module_Model::tableName . ' WHERE id=?';
@@ -111,12 +139,17 @@ class Settings_Currency_Record_Model extends Settings_Vtiger_Record_Model{
         $result = $db->pquery($query,$params);
         if($db->num_rows($result) > 0) {
             $instance = new self();
+            /** @var array<int|string, string|null> $row num_rows > 0 なので行は必ずある */
             $row = $db->query_result_rowdata($result,0);
             $instance->setData($row);
         }
         return $instance;
     }
     
+    /**
+     * @param int|string|array<int|string, int|string>|null $includedIds
+     * @return array<int|string, Settings_Currency_Record_Model> currencyid => 通貨
+     */
     public static function getAllNonMapped($includedIds = array()) {
         $db = PearDatabase::getInstance();
         if(!is_array($includedIds)) {
@@ -142,6 +175,7 @@ class Settings_Currency_Record_Model extends Settings_Vtiger_Record_Model{
         $num_rows = $db->num_rows($result);
         
         for($i=0; $i<$num_rows; $i++) {
+            /** @var array<int|string, string|null> $row $i < num_rows なので行は必ずある */
             $row = $db->query_result_rowdata($result,$i);
             $modelInstance = new self();
             $modelInstance->setData($row);
@@ -150,6 +184,10 @@ class Settings_Currency_Record_Model extends Settings_Vtiger_Record_Model{
         return $currencyModelList;
     }
     
+    /**
+     * @param int|string|array<int|string, int|string>|null $excludedIds
+     * @return array<int|string, Settings_Currency_Record_Model> id => 通貨
+     */
     public static function getAll($excludedIds = array()) {
         $db = PearDatabase::getInstance();
         
@@ -168,6 +206,7 @@ class Settings_Currency_Record_Model extends Settings_Vtiger_Record_Model{
         $instanceList = array();
         
         for($i=0; $i<$num_rows; $i++) {
+            /** @var array<int|string, string|null> $row $i < num_rows なので行は必ずある */
             $row = $db->query_result_rowdata($result,$i);
             $instanceList[$row['id']] = new Settings_Currency_Record_Model($row); 
         }

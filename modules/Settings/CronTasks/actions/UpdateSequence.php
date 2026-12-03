@@ -17,6 +17,7 @@ class Settings_CronTasks_UpdateSequence_Action extends Settings_Vtiger_Index_Act
 		$qualifiedModuleName = $request->getModule(false);
 		$sequencesList = $request->get('sequencesList');
 
+		/** @var Settings_CronTasks_Module_Model $moduleModel */
 		$moduleModel = Settings_CronTasks_Module_Model::getInstance($qualifiedModuleName);
 
 		$response = new Vtiger_Response();

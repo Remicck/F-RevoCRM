@@ -11,11 +11,13 @@
 class Settings_Leads_Module_Model extends Vtiger_Module_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var list<string>|null */
 	public $supportedFieldIdsList;
 
 	/**
 	 * Function to get fields of this model
-	 * @return array list of field models <Settings_Leads_Field_Model>
+	 * @param mixed $blockInstance
+	 * @return array<string, array<int|string, Settings_Leads_Field_Model>> list of field models <Settings_Leads_Field_Model>（データ型 => 項目 ID => 項目）
 	 */
 	public function getFields($blockInstance=false) {
 		if (!$this->fields) {
@@ -33,7 +35,7 @@ class Settings_Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get mapping supported field ids list
-	 * @return array list of field ids
+	 * @return list<string> list of field ids
 	 */
 	public function getMappingSupportedFieldIdsList() {
 		if (!$this->supportedFieldIdsList) {
@@ -56,7 +58,9 @@ class Settings_Leads_Module_Model extends Vtiger_Module_Model {
 
 			$fieldIdsList = array();
 			for ($i=0; $i<$numOfRows; $i++) {
-				$fieldIdsList[] = $db->query_result($result, $i, 'fieldid');
+				/** @var string $fieldId vtiger_field.fieldid は NOT NULL */
+				$fieldId = $db->query_result($result, $i, 'fieldid');
+				$fieldIdsList[] = $fieldId;
 			}
 			$this->supportedFieldIdsList = $fieldIdsList;
 		}
@@ -65,7 +69,7 @@ class Settings_Leads_Module_Model extends Vtiger_Module_Model {
     
     /**
      * Function to get the Restricted Ui Types
-     * @return array Restricted ui types
+     * @return array<int, int> Restricted ui types
      */
     public function getRestrictedUitypes() {
         return array(4, 51, 52, 53, 57, 58, 70, 999);

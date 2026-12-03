@@ -25,6 +25,7 @@ class Settings_Currency_EditAjax_View extends Settings_Vtiger_IndexAjax_View{
         $allCurrencies = Settings_Currency_Record_Model::getAllNonMapped($record);
         $otherExistingCurrencies = Settings_Currency_Record_Model::getAll($record);
 		
+		$baseCurrencyModel = null;
 		foreach ($otherExistingCurrencies as $currencyModel) {
 			if($currencyModel->isBaseCurrency()) {
 				$baseCurrencyModel = $currencyModel;

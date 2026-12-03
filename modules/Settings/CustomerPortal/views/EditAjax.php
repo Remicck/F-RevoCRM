@@ -17,6 +17,7 @@ class Settings_CustomerPortal_EditAjax_View extends Settings_Vtiger_IndexAjax_Vi
 		$sourceModule = $request->get('targetModule');
 		$viewer = $this->getViewer($request);
 		$qualifiedName = $request->getModule(false);
+		/** @var Settings_CustomerPortal_Module_Model $customerModuleModel */
 		$customerModuleModel = Settings_CustomerPortal_Module_Model::getInstance($qualifiedName);
 		$customerModuleModel->set('sourceModule', $sourceModule);
 		if ($sourceModule !== 'Dashboard') {
@@ -33,13 +34,16 @@ class Settings_CustomerPortal_EditAjax_View extends Settings_Vtiger_IndexAjax_Vi
 				}
 			}
 			$selectedFields = $customerModuleModel->getSelectedFields($moduleModel->getId());
-			$decodeSelectedFields = Zend_Json::decode(decode_html($selectedFields), true);
+			/** @var array<string, int|string|bool>|null $decodeSelectedFields 項目名 => 選択されているか */
+			$decodeSelectedFields = Zend_Json::decode(decode_html($selectedFields), Zend_Json::TYPE_ARRAY);
 			//Marking all previously selected non-editable fields as non-editable for Portal.
-			foreach ($decodeSelectedFields as $field => $val) {
-				if ($fieldModels[$field]['iseditable'] && $decodeSelectedFields[$field]) {
-					$decodeSelectedFields[$field] = 1;
-				} else {
-					$decodeSelectedFields[$field] = 0;
+			if (is_array($decodeSelectedFields)) {
+				foreach ($decodeSelectedFields as $field => $val) {
+					if ($fieldModels[$field]['iseditable'] && $decodeSelectedFields[$field]) {
+						$decodeSelectedFields[$field] = 1;
+					} else {
+						$decodeSelectedFields[$field] = 0;
+					}
 				}
 			}
 			$relatedModules = $customerModuleModel->getRelatedModules($sourceModule);
@@ -53,7 +57,7 @@ class Settings_CustomerPortal_EditAjax_View extends Settings_Vtiger_IndexAjax_Vi
 			$viewer->assign('MODULE', $sourceModule);
 			$viewer->assign('RECORD_PERMISSIONS', $recordPermissions);
 			$viewer->view('PortalFields.tpl', $qualifiedName);
-		} else if ($sourceModule == 'Dashboard') {
+		} else {
 			$viewer->view('CustomerPortalDashboard.tpl', $qualifiedName);
 		}
 	}

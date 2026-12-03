@@ -54,6 +54,9 @@ class Settings_PickListDependency_Edit_View extends Settings_Vtiger_Index_View {
 		$viewer->view('EditView.tpl', $qualifiedModuleName);
 	}
 
+	/**
+	 * @return mixed Vtiger_Viewer::view() の戻り値（$fetch = true なので描画結果の HTML）
+	 */
 	public function getDependencyGraph(Vtiger_Request $request) {
 		$qualifiedName = $request->getModule(false);
 		$module = $request->get('sourceModule');
@@ -88,7 +91,7 @@ class Settings_PickListDependency_Edit_View extends Settings_Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -103,6 +106,9 @@ class Settings_PickListDependency_Edit_View extends Settings_Vtiger_Index_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 

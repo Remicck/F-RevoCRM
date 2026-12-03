@@ -40,6 +40,7 @@ class Settings_PickListDependency_Module_Model extends Settings_Vtiger_Module_Mo
 
 	/**
 	 * @param string $module
+	 * @return array<int|string, string|null> 項目名 => 項目ラベル
 	 */
 	public static function getAvailablePicklists($module) {
 		return Vtiger_DependencyPicklist::getAvailablePicklists($module);
@@ -61,6 +62,7 @@ class Settings_PickListDependency_Module_Model extends Settings_Vtiger_Module_Mo
 					GROUP BY vtiger_field.tabid HAVING count(*) > 1";
 		// END
 		$result = $adb->pquery($query, array());
+		$modules = array();
 		while($row = $adb->fetch_array($result)) {
 			$modules[$row['tablabel']] = $row['tabname'];
 		}

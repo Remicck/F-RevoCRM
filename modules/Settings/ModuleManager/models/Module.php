@@ -51,7 +51,7 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to disable a module 
-	 * @param mixed $moduleName - name of the module
+	 * @param string $moduleName - name of the module
 	 * @return void
 	 */
 	public function disableModule($moduleName) {
@@ -61,7 +61,7 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to enable the module
-	 * @param mixed $moduleName -- name of the module
+	 * @param string $moduleName -- name of the module
 	 * @return void
 	 */
 	public function enableModule($moduleName) {
@@ -72,7 +72,10 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Static Function to get the instance of Vtiger Module Model for all the modules
-	 * @return array - List of Vtiger Module Model or sub class instances
+	 * @param list<int> $presence
+	 * @param list<string> $restrictedModulesList
+	 * @param bool $sequenced
+	 * @return array<int|string, Vtiger_Module_Model> - List of Vtiger Module Model or sub class instances
 	 */
 	public static function getAll($presence = array(), $restrictedModulesList = array(),$sequenced = false) {
         if(empty($presence)){
@@ -87,7 +90,7 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function which will get count of modules
 	 * @param bool $onlyActive - if true get count of only active modules else all the modules
-	 * @return int number of modules
+	 * @return int|null number of modules（クエリが失敗したときは null）
 	 */
 	public static function getModulesCount($onlyActive = false) {
 		$db = PearDatabase::getInstance();
@@ -108,7 +111,7 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function that returns all those modules that support Module Sequence Numbering
 	 * @global PearDatabase $db - database connector
-	 * @return array of Vtiger_Module_Model>
+	 * @return array<string, Vtiger_Module_Model> of Vtiger_Module_Model>
 	 */
 	public static function getModulesSupportingSequenceNumbering() {
 		$db = PearDatabase::getInstance();
@@ -118,6 +121,7 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 
 		$moduleModels = array();
 		for($i=0; $i<$db->num_rows($result); ++$i) {
+			/** @var array<int|string, string|null> $row $i < num_rows なので行は必ずある */
 			$row = $db->query_result_rowdata($result, $i);
 			$moduleModels[$row['name']] = self::getInstanceFromArray($row);
 		}
@@ -126,7 +130,7 @@ class Settings_ModuleManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get restricted modules list
-	 * @return array List module names
+	 * @return list<string> List module names
 	 */
 	public static function getActionsRestrictedModulesList() {
 		return array('Home', 'Emails', 'Webmails');

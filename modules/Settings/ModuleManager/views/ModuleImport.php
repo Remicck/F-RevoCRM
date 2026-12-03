@@ -118,7 +118,9 @@ class Settings_ModuleManager_ModuleImport_View extends Settings_Vtiger_Index_Vie
 		if ($extensionId) {
 			if ($moduleAction !== 'Upgrade') {
 				$extensionModel = Settings_ModuleManager_Extension_Model::getInstanceById($extensionId, $fileName);
-				$extensionModel->installTrackDetails();
+				if ($extensionModel) {
+					$extensionModel->installTrackDetails();
+				}
 			}
 
 			if (strtolower($moduleType) === 'language') {
@@ -142,7 +144,7 @@ class Settings_ModuleManager_ModuleImport_View extends Settings_Vtiger_Index_Vie
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -178,7 +180,9 @@ class Settings_ModuleManager_ModuleImport_View extends Settings_Vtiger_Index_Vie
 		$uploadFile = 'usermodule_'.time().'.zip';
 		$uploadFileName = "$uploadDir/$uploadFile";
 		checkFileAccess($uploadDir);
-		if(!move_uploaded_file($_FILES['moduleZip']['tmp_name'], $uploadFileName)) {
+		/** @var array{tmp_name: string} $moduleZip アップロードされたファイル（PHP が tmp_name を文字列で設定する） */
+		$moduleZip = $_FILES['moduleZip'];
+		if(!move_uploaded_file($moduleZip['tmp_name'], $uploadFileName)) {
 			$viewer->assign('MODULEIMPORT_FAILED', true);
 		}else{
 			$package = new Vtiger_Package();

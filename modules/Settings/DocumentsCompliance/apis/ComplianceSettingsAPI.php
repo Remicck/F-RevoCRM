@@ -27,6 +27,9 @@ class Settings_DocumentsCompliance_ComplianceSettingsAPI_Api extends Vtiger_Api_
         return true;
     }
 
+    /**
+     * @return array<int, array<string, string>>
+     */
     public function requiresPermission(Vtiger_Request $request) {
         // 設定機能のため権限判定は checkPermission で管理者チェックのみ行う
         return array();
@@ -34,12 +37,15 @@ class Settings_DocumentsCompliance_ComplianceSettingsAPI_Api extends Vtiger_Api_
 
     public function checkPermission(Vtiger_Request $request) {
         $currentUser = Users_Record_Model::getCurrentUserModel();
-        if (empty($currentUser) || !$currentUser->isAdminUser()) {
+        if (!$currentUser->isAdminUser()) {
             throw new AppException(vtranslate('LBL_PERMISSION_DENIED'));
         }
         return true;
     }
 
+    /**
+     * @return Vtiger_Response
+     */
     protected function processApi(Vtiger_Request $request) {
         $mode = $request->get('mode');
         switch ($mode) {
@@ -60,6 +66,8 @@ class Settings_DocumentsCompliance_ComplianceSettingsAPI_Api extends Vtiger_Api_
 
     /**
      * 画面の初期表示に必要な情報（選択肢・設定値・ラベル）を返す
+     *
+     * @return array<string, mixed>
      */
     private function getInfo() {
         $policies = array();
@@ -96,6 +104,8 @@ class Settings_DocumentsCompliance_ComplianceSettingsAPI_Api extends Vtiger_Api_
 
     /**
      * 設定を保存する
+     *
+     * @return array<string, mixed>
      */
     private function save(Vtiger_Request $request) {
         $settings = Settings_DocumentsCompliance_Module_Model::saveSettings(array(
@@ -114,6 +124,8 @@ class Settings_DocumentsCompliance_ComplianceSettingsAPI_Api extends Vtiger_Api_
      * 書類区分ごとの取引モジュール設定を保存する
      *
      * category_modules は {"invoice":["Invoice",...],...} 形式のJSONで受け取る。
+     *
+     * @return array{category_modules: array<string, list<string>>}
      */
     private function saveCategoryModules(Vtiger_Request $request) {
         $input = $request->get('category_modules');
@@ -123,6 +135,8 @@ class Settings_DocumentsCompliance_ComplianceSettingsAPI_Api extends Vtiger_Api_
 
     /**
      * 既存ドキュメントの入力期限を再計算する
+     *
+     * @return array{checked: int, updated: int}
      */
     private function recalculate() {
         return Settings_DocumentsCompliance_Module_Model::recalculateAll();
@@ -131,8 +145,8 @@ class Settings_DocumentsCompliance_ComplianceSettingsAPI_Api extends Vtiger_Api_
     /**
      * 設定値を画面向けのキーに変換する
      *
-     * @param array $settings DeadlineCalculator の設定名 => 値
-     * @return array
+     * @param array<string, int|string> $settings DeadlineCalculator の設定名 => 値
+     * @return array<string, int|string>
      */
     private function formatSettings($settings) {
         return array(
@@ -145,6 +159,8 @@ class Settings_DocumentsCompliance_ComplianceSettingsAPI_Api extends Vtiger_Api_
 
     /**
      * 画面で使用するラベル（言語ファイルの内容）を返す
+     *
+     * @return array<string, string>
      */
     private function getLabels() {
         $keys = array(

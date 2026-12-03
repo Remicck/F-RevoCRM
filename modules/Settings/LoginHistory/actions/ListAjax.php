@@ -10,7 +10,9 @@
 
 class Settings_LoginHistory_ListAjax_Action extends Settings_Vtiger_ListAjax_Action{
 	
-	
+	/**
+	 * @return string|null 件数
+	 */
 	public function getListViewCount(Vtiger_Request $request) {
 		$qualifiedModuleName = $request->getModule(false);
 

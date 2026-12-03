@@ -56,7 +56,7 @@ class Settings_Holidays_Module_Model extends Settings_Vtiger_Module_Model {
 	/**
 	 * 休日種別の選択肢
 	 *
-	 * @return array 値 => 翻訳キー
+	 * @return array<string, string> 値 => 翻訳キー
 	 */
 	public static function getDayTypes() {
 		return array(
@@ -68,7 +68,7 @@ class Settings_Holidays_Module_Model extends Settings_Vtiger_Module_Model {
 	/**
 	 * 休日区分の選択肢
 	 *
-	 * @return array 値 => 翻訳キー
+	 * @return array<string, string> 値 => 翻訳キー
 	 */
 	public static function getHolidayTypes() {
 		return array(
@@ -81,7 +81,7 @@ class Settings_Holidays_Module_Model extends Settings_Vtiger_Module_Model {
 	/**
 	 * 一覧の絞り込みに使う年の選択肢を返す
 	 *
-	 * @return array 年の配列（降順）
+	 * @return list<int> 年の配列（降順）
 	 */
 	public static function getAvailableYears() {
 		$db = PearDatabase::getInstance();
@@ -111,7 +111,7 @@ class Settings_Holidays_Module_Model extends Settings_Vtiger_Module_Model {
 	 * 既に同じ日付が登録されている場合はスキップする（手動で編集した内容を壊さない）。
 	 *
 	 * @param int $year 西暦
-	 * @return array ['registered' => int, 'skipped' => int]
+	 * @return array{registered: int, skipped: int}
 	 * @throws Exception 対応範囲外の年を指定した場合
 	 */
 	public static function generateNationalHolidays($year) {
@@ -155,9 +155,9 @@ class Settings_Holidays_Module_Model extends Settings_Vtiger_Module_Model {
 	 *   - 公表データに無い「国民の祝日」のレコードは削除する（変則的な移動・廃止を反映するため）
 	 *   - 会社休日・その他のレコードは変更しない
 	 *
-	 * @param array $officialHolidays 'Y-m-d' => 名称
+	 * @param array<string, string> $officialHolidays 'Y-m-d' => 名称
 	 * @param int|null $onlyYear 指定した場合はその年だけ取り込む
-	 * @return array ['added' => int, 'updated' => int, 'removed' => int, 'years' => array]
+	 * @return array{added: int, updated: int, removed: int, years: list<int>}
 	 * @throws Exception
 	 */
 	public static function importOfficialHolidays($officialHolidays, $onlyYear = null) {
@@ -193,6 +193,7 @@ class Settings_Holidays_Module_Model extends Settings_Vtiger_Module_Model {
 			if ($result !== false) {
 				$count = $db->num_rows($result);
 				for ($i = 0; $i < $count; $i++) {
+					/** @var array<string, string> $row $i < num_rows なので行は必ずある（列はいずれも NOT NULL） */
 					$row = $db->query_result_rowdata($result, $i);
 					$existing[$row['holiday_date']] = array(
 						'holidayid' => (int) $row['holidayid'],
@@ -272,8 +273,9 @@ class Settings_Holidays_Module_Model extends Settings_Vtiger_Module_Model {
 	 */
 	public static function downloadOfficialCsv() {
 		$url = FR_JapaneseHolidays::OFFICIAL_CSV_URL;
-		if (!empty($GLOBALS['holidays_official_csv_url'])) {
-			$url = (string) $GLOBALS['holidays_official_csv_url'];
+		$configuredUrl = isset($GLOBALS['holidays_official_csv_url']) ? $GLOBALS['holidays_official_csv_url'] : null;
+		if (!empty($configuredUrl) && is_scalar($configuredUrl)) {
+			$url = (string) $configuredUrl;
 		}
 
 		$content = false;
@@ -298,7 +300,8 @@ class Settings_Holidays_Module_Model extends Settings_Vtiger_Module_Model {
 		if ($content === false || trim((string) $content) === '') {
 			throw new Exception(vtranslate('LBL_DOWNLOAD_FAILED', 'Settings:Holidays', $url));
 		}
-		return $content;
+		// CURLOPT_RETURNTRANSFER を指定しているので curl_exec() は文字列を返す
+		return (string) $content;
 	}
 
 	/**

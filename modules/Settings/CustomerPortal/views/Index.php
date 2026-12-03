@@ -19,13 +19,15 @@ class Settings_CustomerPortal_Index_View extends Settings_Vtiger_Index_View {
 		$qualifiedModuleName = $request->getModule(false);
 		$viewer = $this->getViewer($request);
 
+		/** @var Settings_CustomerPortal_Module_Model $moduleModel */
 		$moduleModel = Settings_Vtiger_Module_Model::getInstance($qualifiedModuleName);
 		$moduleModelList = $moduleModel->getModulesList();
 		$contactRelatedmoduleModelList = $moduleModel->getContactRelatedModulesList();
-		$moduleSequence = $moduleModel->max_sequence+1;
+		$moduleSequence = (int) $moduleModel->max_sequence + 1;
 
 		$disableModules = array('Contacts', 'Accounts');
 		$widgetsModules = array('HelpDesk', 'Faq', 'Documents');
+		$widgetsModuleList = array();
 		foreach ($moduleModelList as $key => $retrievedModuleModel) {
 			$moduleName = $retrievedModuleModel->getName();
 			if (in_array($moduleName, $disableModules)) {
@@ -37,6 +39,7 @@ class Settings_CustomerPortal_Index_View extends Settings_Vtiger_Index_View {
 			}
 		}
 		$moduleModel->getDashboardInfo();
+		/** @var array{url: string|null, default_assignee: string|null, support_notification: string|null, announcement: string|null, shortcuts: string, widgets: string}|null $dashboardInfo getDashboardInfo() が設定（設定行が無ければ null） */
 		$dashboardInfo = $moduleModel->get('dashboardInfo');
 		$viewer->assign('PORTAL_URL', vglobal('PORTAL_URL'));
 		$viewer->assign('QUALIFIED_MODULE', $qualifiedModuleName);
@@ -45,10 +48,10 @@ class Settings_CustomerPortal_Index_View extends Settings_Vtiger_Index_View {
 		$viewer->assign('GROUP_MODELS', Settings_Groups_Record_Model::getAll());
 		$viewer->assign('CURRENT_PORTAL_USER', $moduleModel->getCurrentPortalUser());
 		$viewer->assign('CURRENT_DEFAULT_ASSIGNEE', $moduleModel->getCurrentDefaultAssignee());
-		$default_shortcuts = $dashboardInfo['shortcuts'];
-		$announcement = $dashboardInfo['announcement'];
-		$widgets = json_decode($dashboardInfo['widgets'], true);
-		$supportNotification = $dashboardInfo['support_notification'];
+		$default_shortcuts = $dashboardInfo['shortcuts'] ?? null;
+		$announcement = $dashboardInfo['announcement'] ?? null;
+		$widgets = json_decode($dashboardInfo['widgets'] ?? '', true);
+		$supportNotification = $dashboardInfo['support_notification'] ?? null;
 		$viewer->assign('DEFAULT_SHORTCUTS', $default_shortcuts);
 		$viewer->assign('ANNOUNCEMENT', $announcement);
 		$viewer->assign('WIDGETS', $widgets);
@@ -61,7 +64,7 @@ class Settings_CustomerPortal_Index_View extends Settings_Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);

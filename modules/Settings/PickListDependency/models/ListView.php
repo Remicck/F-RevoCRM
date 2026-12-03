@@ -12,7 +12,7 @@ class Settings_PickListDependency_ListView_Model extends Settings_Vtiger_ListVie
 
 	/**
 	 * Function to get the list view header
-	 * @return array - List of Vtiger_Field_Model instances
+	 * @return list<Vtiger_Base_Model> - List of Vtiger_Field_Model instances
 	 */
 	public function getListViewHeaders() {
 		$field = new Vtiger_Base_Model();
@@ -36,20 +36,22 @@ class Settings_PickListDependency_ListView_Model extends Settings_Vtiger_ListVie
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return list<Settings_PickListDependency_Record_Model> - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel) {
+		/** @var string|null $forModule 絞り込むモジュール名（画面の選択。未選択なら空） */
 		$forModule = $this->get('formodule');
 
-		$dependentPicklists = Vtiger_DependencyPicklist::getDependentPicklistFields($forModule);
+		$dependentPicklists = Vtiger_DependencyPicklist::getDependentPicklistFields((string) $forModule);
 
 		$noOfRecords = php7_count($dependentPicklists);
 		$recordModelClass = Vtiger_Loader::getComponentClassName('Model', 'Record', 'Settings:PickListDependency');
 
 		$listViewRecordModels = array();
 		for($i=0; $i<$noOfRecords; $i++) {
+			/** @var Settings_PickListDependency_Record_Model $record */
 			$record = new $recordModelClass();
-			$module = $dependentPicklists[$i]['module'];
+			$module = $dependentPicklists[$i]['module'] ?? null;
 			unset($dependentPicklists[$i]['module']);
 			$record->setData($dependentPicklists[$i]);
 			$record->set('sourceModule',$module);

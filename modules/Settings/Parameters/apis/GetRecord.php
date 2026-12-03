@@ -75,7 +75,7 @@ class Settings_Parameters_GetRecord_Api extends Vtiger_Api_Controller {
         // レコード取得
         $recordModel = Settings_Parameters_Record_Model::getInstanceById($id);
         
-        if (!$recordModel || !$recordModel->getId()) {
+        if (!$recordModel->getId()) {
             throw new ApiNotFoundException('Record not found');
         }
         

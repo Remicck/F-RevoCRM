@@ -25,6 +25,7 @@ class Settings_PickListDependency_Index_Action extends Settings_Vtiger_Basic_Act
         $sourceField = $request->get('sourcefield');
         $targetField = $request->get('targetfield');
         $result = Vtiger_DependencyPicklist::checkCyclicDependency($module, $sourceField, $targetField);
+        $message = null;
         if($result) {
             $currentSourceField = Vtiger_DependencyPicklist::getPicklistSourceField($module, $sourceField, $targetField);
             $currentSourceFieldModel = Vtiger_Field_Model::getInstance($currentSourceField, $moduleModel);

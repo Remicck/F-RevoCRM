@@ -18,7 +18,7 @@ class Settings_Parameters_Module_Model extends Settings_Vtiger_Module_Model{
 
     /**
      * Function to get editable fields from this module
-     * @return array List of fieldNames
+     * @return list<string> List of fieldNames
      */
     public function getEditableFieldsList() {
         return array();

@@ -14,11 +14,14 @@ vimport('~/libraries/PHPMarkdown/Michelf/Markdown.inc.php');
 class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $description;
 
-	private static $EXTENSION_MANAGER_URL = false;
+	/** @var string|null */
 	protected $EXTENSIONSTORE_LOOKUP_URL = null;
+	/** @var string|null */
 	protected $siteURL = null;
+	/** @var string|null */
 	var $fileName;
 
 	public function __construct() {
@@ -31,18 +34,24 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 		$this->siteURL = $site_URL;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getExtensionsLookUpUrl() {
 		return $this->EXTENSIONSTORE_LOOKUP_URL;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getExtensionsManagerUrl() {
-		return self::$EXTENSION_MANAGER_URL ? self::$EXTENSION_MANAGER_URL : $this->EXTENSIONSTORE_LOOKUP_URL;
+		return $this->EXTENSIONSTORE_LOOKUP_URL;
 	}
 
 	/**
 	 * Function to set id for this instance
-	 * @param int $extensionId
-	 * @return mixed
+	 * @param mixed $extensionId
+	 * @return $this
 	 */
 	public function setId($extensionId) {
 		$this->set('id', $extensionId);
@@ -51,8 +60,8 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to set file name for this instance
-	 * @param mixed $fileName
-	 * @return mixed
+	 * @param string $fileName
+	 * @return $this
 	 */
 	public function setFileName($fileName) {
 		$this->fileName = $fileName;
@@ -61,7 +70,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get Id of this instance
-	 * @return int id
+	 * @return mixed id
 	 */
 	public function getId() {
 		return $this->get('id');
@@ -72,17 +81,22 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 	 * @return string module name
 	 */
 	public function getName() {
-		return $this->get('name');
+		/** @var string $name identifier of the listing (API) or vtiger_language.name */
+		$name = $this->get('name');
+		return $name;
 	}
 
 	/**
 	 * Function to get file name of this instance
-	 * @return string file name
+	 * @return string|null file name
 	 */
 	public function getFileName() {
 		return $this->fileName;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getDescription() {
 		return $this->description;
 	}
@@ -97,7 +111,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get package of this instance
-	 * @return Vtiger_Package package object
+	 * @return Vtiger_Package|false package object
 	 */
 	public function getPackage() {
 		$packageModel = new Vtiger_Package();
@@ -139,7 +153,8 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 	}
 
 	/**
-	 * @return bool|Settings_ExtensionStore_Extension_Model
+	 * @param string $lang
+	 * @return false|Settings_ExtensionStore_Extension_Model
 	 */
 	public static function getLanguageInstance($lang) {
 		$sql = 'SELECT id,name,prefix FROM vtiger_language WHERE name = ? OR prefix = ?';
@@ -147,6 +162,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 		$result = $db->pquery($sql, array($lang, $lang));
 		if ($db->num_rows($result) > 0) {
 			$instance = new self();
+			/** @var array<string, string|null> $row num_rows > 0 なので行は必ずある */
 			$row = $db->query_result_rowdata($result, 0);
 			$instance->setData($row);
 			return $instance;
@@ -172,9 +188,10 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get instance by using id
-	 * @param int $extensionId
-	 * @param string $fileName
-	 * @return Settings_ExtensionStore_Extension_Model $extension Model
+	 * @param mixed $extensionId
+	 * @param mixed $trial
+	 * @param string|false $fileName
+	 * @return Settings_ExtensionStore_Extension_Model|array{success: true, result: Settings_ExtensionStore_Extension_Model}|array{success: false, message: mixed}|false $extension Model
 	 */
 	public function getInstanceById($extensionId, $trial = false, $fileName = false) {
 		$uploadDir = self::getUploadDirectory();
@@ -196,12 +213,12 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 			checkFileAccess(self::getUploadDirectory());
 
 			$response = $this->download($extensionId, $trial, $uploadFileName);
-			if ($response['success']) {
+			if ($response && $response['success']) {
 				$extensionModel = new self();
 				$extensionModel->setId($extensionId)->setFileName($uploadFile);
 				return array('success' => true, 'result' => $extensionModel);
 			} else {
-				return array('success' => false, 'message' => $response['message']);
+				return array('success' => false, 'message' => $response ? $response['message'] : null);
 			}
 		}
 		return false;
@@ -209,15 +226,23 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get max created on promotion
+	 * @param string $type
+	 * @param string $function
+	 * @param string $field
+	 * @return (array{success: true, response: mixed}|array{success: false, error: string})|null
 	 */
-	public function getMaxCreatedOn($type = 'Extension', $function, $field) {
+	public function getMaxCreatedOn($type, $function, $field) {
 		$connector = $this->getConnector();
 		if ($connector) {
 			$listings = $connector->getMaxCreatedOn($type, $function, $field);
 			return $listings;
 		}
+		return null;
 	}
 
+	/**
+	 * @return array{success: true, result: mixed}|array{success: false, error: string}|array{}
+	 */
 	public function getNews() {
 		$news = array();
 		$connector = $this->getConnector();
@@ -229,9 +254,9 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all availible extensions
-	 * @param object $xmlContent
 	 * @param int|string|null $id
-	 * @return array list of extensions <Settings_ExtensionStore_Extension_Model>
+	 * @param string $type
+	 * @return array<string, Settings_ExtensionStore_Extension_Model>|array{success: false, message: mixed} list of extensions
 	 */
 	public function getListings($id = null, $type = 'Extension') {
 		$extensionModelsList = array();
@@ -244,6 +269,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 				if (!is_array($listings))
 					$listings = array($listings);
 				foreach ($listings as $listing) {
+					/** @var array{id: int|string, ...<string, mixed>} $listing listing JSON object of the marketplace API */
 					$extensionModelsList[(string) $listing['id']] = $this->getInstanceFromArray($listing);
 				}
 			} else {
@@ -255,7 +281,8 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get listings of extension id
-	 * @param int $extensionId
+	 * @param mixed $extensionId
+	 * @return array<string, Settings_ExtensionStore_Extension_Model>|array{success: false, message: mixed}|null
 	 */
 	public function getExtensionListings($extensionId) {
 		$extensionModelsList = array();
@@ -263,6 +290,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 		if ($connector) {
 			$listings = $connector->getListings($extensionId);
 			if ($listings['success']) {
+				/** @var array{id: int|string, ...<string, mixed>} $listing listing JSON object of the marketplace API */
 				$listing = $listings['response'];
 				$extensionModelsList[(string) $listing['id']] = $this->getInstanceFromArray($listing);
 				return $extensionModelsList;
@@ -270,17 +298,24 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 				return array('success' => false, 'message' => $listings['error']);
 			}
 		}
+		return null;
 	}
 
 	/**
 	 * Function to download the file of this instance
-	 * @param int $extensionId
+	 * @param mixed $extensionId
+	 * @param mixed $trial
 	 * @param string $targetFileName
-	 * @return bool true/false
+	 * @return array{success: true}|array{success: false, message: mixed}|false
 	 */
 	public function download($extensionId, $trial, $targetFileName) {
 		$extensions = $this->getExtensionListings($extensionId);
-		$downloadURL = $extensions[$extensionId]->get('downloadURL');
+		$extension = (is_array($extensions) && (is_int($extensionId) || is_string($extensionId))) ? ($extensions[$extensionId] ?? null) : null;
+		if (!$extension instanceof Settings_ExtensionStore_Extension_Model) {
+			throw new Exception('Extension not found');
+		}
+		/** @var string|null $downloadURL getInstanceFromArray() sets it only as URL string */
+		$downloadURL = $extension->get('downloadURL');
 
 		if ($trial) {
 			$downloadURL = $downloadURL.'&mode=Trial';
@@ -302,10 +337,11 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get extensions based on search
-	 * @param string $searchTerm search term
-	 * @return array list of extensions <Settings_ExtensionStore_Extension_Model>
+	 * @param mixed $searchTerm search term
+	 * @param mixed $searchType
+	 * @return array<string, Settings_ExtensionStore_Extension_Model>|array{success: false, message: mixed} list of extensions
 	 */
-	public function findListings($searchTerm = null, $searchType) {
+	public function findListings($searchTerm, $searchType) {
 		$extensionModelsList = array();
 		$connector = $this->getConnector();
 		if ($connector) {
@@ -316,6 +352,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 				if (!is_array($listings))
 					$listings = array($listings);
 				foreach ($listings as $listing) {
+					/** @var array{id: int|string, ...<string, mixed>} $listing listing JSON object of the marketplace API */
 					$extensionModelsList[(string) $listing['id']] = $this->getInstanceFromArray($listing);
 				}
 			} else {
@@ -325,10 +362,15 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 		return $extensionModelsList;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getExtensionTable() {
 		$connector = $this->getConnector();
 		if ($connector) {
 			$tableName = $connector->getExtensionTable();
+		} else {
+			$tableName = null;
 		}
 		return $tableName;
 	}
@@ -347,11 +389,15 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 		return false;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getSessionIdentifier() {
 		$connector = $this->getConnector();
 		if ($connector) {
 			return $connector->getSessionIdentifier();
 		}
+		return null;
 	}
 
 	/**
@@ -370,13 +416,14 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to registered user name for market place
+	 * @return string|false
 	 */
 	public function getRegisteredUser() {
 		$tableName = $this->getExtensionTable();
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT username FROM '.$tableName, array());
 		$userName = $db->query_result($result, 0, 'username');
-		if (strlen($userName)) {
+		if ($userName !== null && strlen($userName)) {
 			return $userName;
 		}
 		return false;
@@ -384,6 +431,8 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to register user for extension store
+	 * @param array<string, mixed> $options
+	 * @return (array{success: true, result: mixed}|array{success: false, error: string})|null
 	 */
 	public function signup($options) {
 		$connector = $this->getConnector();
@@ -391,6 +440,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 			$response = $connector->signUp($options['emailAddress'], $options['password'], $options['confirmPassword'], $options['firstName'], $options['lastName'], $options['companyName']);
 			return $response;
 		}
+		return null;
 	}
 
 	/**
@@ -405,6 +455,8 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to login user to extension store
+	 * @param array<string, mixed> $options
+	 * @return (array{success: true, result: mixed}|array{success: false, error: string})|null
 	 */
 	public function login($options) {
 		$connector = $this->getConnector();
@@ -412,10 +464,13 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 			$response = $connector->login($options['emailAddress'], $options['password'], $options['savePassword']);
 			return $response;
 		}
+		return null;
 	}
 
 	/**
 	 * Funstion to get customer reviews based on extension id
+	 * @param mixed $extensionId
+	 * @return mixed
 	 */
 	public function getCustomerReviews($extensionId) {
 		$connector = $this->getConnector();
@@ -423,10 +478,15 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 			$response = $connector->getCustomerReviews($extensionId);
 			return $response;
 		}
+		return null;
 	}
 
 	/**
 	 * Function to post customer reviews
+	 * @param mixed $listing
+	 * @param mixed $comment
+	 * @param mixed $rating
+	 * @return (array{success: true, result: mixed}|array{success: false, error: string})|null
 	 */
 	public function postReview($listing, $comment, $rating) {
 		$connector = $this->getConnector();
@@ -434,26 +494,31 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 			$response = $connector->postReview($listing, $comment, $rating);
 			return $response;
 		}
+		return null;
 	}
 
 	/**
 	 * Function to get screen shots of given extension
+	 * @param mixed $extensionId
 	 * @return array<string, Settings_ExtensionStore_Extension_Model>|null
 	 */
 	public function getScreenShots($extensionId) {
 		$screenShotListings = array();
 		$connector = $this->getConnector();
 		if ($connector) {
+			/** @var array<int|string, array{id: int|string, ...<string, mixed>}> $listings screenshot JSON objects of the marketplace API */
 			$listings = $connector->getScreenShots($extensionId);
 			foreach ($listings as $listing) {
 				$screenShotListings[(string) $listing['id']] = $this->getInstanceFromScreenShotArray($listing);
 			}
 			return $screenShotListings;
 		}
+		return null;
 	}
 
 	/**
 	 * Function to verify extension purchase
+	 * @param string $listingName
 	 * @return bool|null
 	 */
 	public function verifyPurchase($listingName) {
@@ -465,10 +530,13 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 			}
 			return false;
 		}
+		return null;
 	}
 
 	/**
 	 * Function to get listing author information
+	 * @param mixed $extensionId
+	 * @return mixed
 	 */
 	public function getListingAuthor($extensionId) {
 		$connector = $this->getConnector();
@@ -476,10 +544,12 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 			$authorInfo = $connector->getListingAuthor($extensionId);
 			return $authorInfo;
 		}
+		return null;
 	}
 
 	/**
 	 * Function to get customer profile details
+	 * @return mixed
 	 */
 	public function getProfile() {
 		$connector = $this->getConnector();
@@ -487,11 +557,12 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 			$customerInfo = $connector->getProfile();
 			return $customerInfo;
 		}
+		return null;
 	}
 
 	/**
 	 * Function to get instance by using XML node
-	 * @param mixed $listing DOM> $extensionXMLNode
+	 * @param array<string, mixed> $listing listing JSON object of the marketplace API
 	 * @return Settings_ExtensionStore_Extension_Model $extensionModel
 	 */
 	public function getInstanceFromArray($listing) {
@@ -511,18 +582,21 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 										}
 										break;
 				case 'ListingFileId':	if ($value) {
+											/** @var int|string $value file id of the listing (API) */
 											$key = 'downloadURL';
 											$value = $this->getExtensionsLookUpUrl().'/customer/listingfiles?id='.$value;
 										}
 										break;
 				case 'thumbnail'	:	if ($value) {
+											/** @var string $value image file name (API) */
 											$key = 'thumbnailURL';
-											$value = str_replace('api', "_listingimages/$value", $this->getExtensionsLookUpUrl());
+											$value = str_replace('api', "_listingimages/$value", (string) $this->getExtensionsLookUpUrl());
 										}
 										break;
 				case 'banner'		:	if ($value) {
+											/** @var string $value image file name (API) */
 											$key = 'bannerURL';
-											$value = str_replace('api', "_listingimages/$value", $this->getExtensionsLookUpUrl());
+											$value = str_replace('api', "_listingimages/$value", (string) $this->getExtensionsLookUpUrl());
 										}
 										break;
 				case 'description'	:	if ($value) {
@@ -547,6 +621,10 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 		return $extensionModel;
 	}
 
+	/**
+	 * @param string $extnName
+	 * @return Vtiger_Module_Model|false
+	 */
 	public static function getModuleFromExtnName($extnName) {
 		$moduleModel = Vtiger_Module_Model::getInstance($extnName);
 		if ($moduleModel) {
@@ -565,7 +643,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get instance by using XML node
-	 * @param mixed $listing DOM> $extensionXMLNode
+	 * @param array<string, mixed> $listing screenshot JSON object of the marketplace API
 	 * @return Settings_ExtensionStore_Extension_Model $extensionModel
 	 */
 	public function getInstanceFromScreenShotArray($listing) {
@@ -575,8 +653,9 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 			switch ($key) {
 				case 'location':
 					if ($value) {
+						/** @var string $value image file name (API) */
 						$key = 'screenShotURL';
-						$value = str_replace('api', "_listingimages/$value", $this->getExtensionsLookUpUrl());
+						$value = str_replace('api', "_listingimages/$value", (string) $this->getExtensionsLookUpUrl());
 					}
 					break;
 			}
@@ -585,16 +664,26 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 		return $extensionModel;
 	}
 
+	/**
+	 * @param int|string $customerId
+	 * @return (array{success: true, result: mixed}|array{success: false, error: string})|null
+	 */
 	public function getCustomerDetails($customerId) {
 		$connector = $this->getConnector();
 		if ($connector) {
 			$customerInfo = $connector->getCustomerDetails($customerId);
 			return $customerInfo;
 		}
+		return null;
 	}
 
 	/**
 	 * Function to insert card details of registered user
+	 * @param mixed $number
+	 * @param mixed $expmonth
+	 * @param mixed $expyear
+	 * @param mixed $cvc
+	 * @return (array{success: true, result: mixed}|array{success: false, error: string})|null
 	 */
 	public function createCard($number, $expmonth, $expyear, $cvc) {
 		$connector = $this->getConnector();
@@ -602,10 +691,17 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 			$response = $connector->createCard($number, $expmonth, $expyear, $cvc);
 			return $response;
 		}
+		return null;
 	}
 
 	/**
 	 * Function to update card details of registered user
+	 * @param mixed $number
+	 * @param mixed $expmonth
+	 * @param mixed $expyear
+	 * @param mixed $cvc
+	 * @param mixed $customerId
+	 * @return (array{success: true, result: mixed}|array{success: false, error: string})|null
 	 */
 	public function updateCard($number, $expmonth, $expyear, $cvc, $customerId) {
 		$connector = $this->getConnector();
@@ -613,10 +709,13 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 			$response = $connector->updateCard($number, $expmonth, $expyear, $cvc, $customerId);
 			return $response;
 		}
+		return null;
 	}
 
 	/**
 	 * Function to get card details of customer
+	 * @param mixed $cardId
+	 * @return mixed
 	 */
 	public function getCardDetails($cardId) {
 		$connector = $this->getConnector();
@@ -624,6 +723,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 			$response = $connector->getCardDetails($cardId);
 			return $response;
 		}
+		return null;
 	}
 
 	/**
@@ -634,10 +734,11 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param bool $isChild
 	 * @return string
 	 */
 	public static function getUploadDirectory($isChild = false) {
-		$uploadDir .= 'test/vtlib';
+		$uploadDir = 'test/vtlib';
 		if ($isChild) {
 			$uploadDir = '../'.$uploadDir;
 		}
@@ -645,6 +746,8 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param int|string $extensionId
+	 * @param string $extensionName
 	 * @return string
 	 */
 	public function getLocationUrl($extensionId, $extensionName) {
@@ -657,6 +760,10 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 		}
 	}
 
+	/**
+	 * @param array<string, mixed> $options
+	 * @return array{success: true, result: mixed}|array{success: false, error: string}
+	 */
 	public function forgotPassword($options) {
 		$emailAddress = $options['emailAddress'];
 		if (filter_var($emailAddress, FILTER_VALIDATE_EMAIL)) {
@@ -670,7 +777,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 	}
 
 	 /**
-	  * @return self|null
+	  * @return Settings_ExtensionStore_ExtnStore_Connector|null
 	  */
 	 public function getConnector() {
 		$connector = null;

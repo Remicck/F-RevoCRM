@@ -15,6 +15,7 @@ class Settings_MenuEditor_Save_Action extends Settings_Vtiger_Index_Action {
 	 */
 	public function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule(false);
+		/** @var Settings_MenuEditor_Module_Model $menuEditorModuleModel */
 		$menuEditorModuleModel = Settings_Vtiger_Module_Model::getInstance($moduleName);
 		$selectedModulesList = $request->get('selectedModulesList');
 

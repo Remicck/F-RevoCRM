@@ -30,7 +30,7 @@ Class Settings_PBXManager_Edit_View extends Vtiger_Edit_View {
         $viewer = $this->getViewer($request);
         if($id){
             $recordModel = Settings_PBXManager_Record_Model::getInstanceById($id, $qualifiedModuleName);
-            $gateway = $recordModel->get('gateway');
+            $gateway = $recordModel ? $recordModel->get('gateway') : null;
         }else{
             $recordModel = Settings_PBXManager_Record_Model::getCleanInstance();
         }

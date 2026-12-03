@@ -13,11 +13,16 @@ include_once dirname(__FILE__).'/../libraries/LoaderSuggest.php';
 class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Settings_ExtensionStore_Extension_Model|null */
 	public $modelInstance;
 
+	/** @var bool */
 	protected $registrationStatus = false;
+	/** @var bool */
 	protected $passwordStatus = false;
+	/** @var array<string, mixed> profile JSON object of the marketplace API */
 	protected $customerProfile = array();
+	/** @var mixed card JSON object of the marketplace API */
 	protected $customerCardInfo = array();
 
 	public function __construct() {
@@ -50,6 +55,7 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 		}
 
 		if ($this->registrationStatus && $this->passwordStatus) {
+			/** @var array<string, mixed>|null $customerProfile profile JSON object (or error array) of the marketplace API */
 			$customerProfile = $modelInstance->getProfile();
 			/* check if pwd is updated in marketplace by user, then marketplace will
 			 * respond with unauthozied message while getting customer profile. 
@@ -57,7 +63,7 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 			 * old password from DB and session, So user will login again with new
 			 * password
 			 */
-			if ($customerProfile['id']) {
+			if ($customerProfile['id'] ?? null) {
 				$this->customerProfile = $customerProfile;
 				$customerCardId = $customerProfile['CustomerCardId'];
 				if (!empty($customerCardId)) {
@@ -70,6 +76,9 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 		}
 	}
 
+	/**
+	 * @return Settings_ExtensionStore_Extension_Model
+	 */
 	protected function getModelInstance() {
 		if (!isset($this->modelInstance)) {
 			$this->modelInstance = Settings_ExtensionStore_Extension_Model::getInstance();
@@ -116,7 +125,7 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 
 		$loaderRequired = false;
 		$loaderInstance = new Settings_ModuleManager_LoaderSuggest();
-		$loaderInfo = $loaderRequired ? $loaderInstance->vtiger_extensionloader_suggest() : null;
+		$loaderInfo = null;
 
 		$viewer->assign('LOADER_REQUIRED', $loaderRequired);
 		$viewer->assign('LOADER_INFO', $loaderInfo);
@@ -131,7 +140,7 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -177,9 +186,9 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 		$modelInstance = $this->getModelInstance();
 
 		$extensionDetail = $modelInstance->getExtensionListings($extensionId);
-		$extension = $extensionDetail[$extensionId];
+		$extension = $extensionDetail[$extensionId] ?? null;
 
-		if ($extension && $extension->isVtigerCompatible()) {
+		if ($extension instanceof Settings_ExtensionStore_Extension_Model && $extension->isVtigerCompatible()) {
 			$customerReviews = $modelInstance->getCustomerReviews($extensionId);
 			$screenShots = $modelInstance->getScreenShots($extensionId);
 			$authorInfo = $modelInstance->getListingAuthor($extensionId);
@@ -195,7 +204,6 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 				}
 			}
 
-			$extension = $extensionDetail[$extensionId];
 			$viewer->assign('IS_PRO', true);
 			$viewer->assign('MODULE_ACTION', $moduleAction);
 			$viewer->assign('SCREEN_SHOTS', $screenShots);
@@ -208,7 +216,7 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 			$viewer->assign('REGISTRATION_STATUS', $this->registrationStatus);
 			$viewer->view('Detail.tpl', $qualifiedModuleName);
 		} else {
-			$viewer->assign('EXTENSION_LABEL', $extension->get('label'));
+			$viewer->assign('EXTENSION_LABEL', $extension instanceof Settings_ExtensionStore_Extension_Model ? $extension->get('label') : null);
 			$viewer->assign('QUALIFIED_MODULE', $qualifiedModuleName);
 			$viewer->view('ExtensionCompatibleError.tpl', $qualifiedModuleName);
 		}
@@ -228,9 +236,13 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 		$targetModuleName = $request->get('targetModule');
 		$moduleAction = $request->get('moduleAction');
 		$modelInstance = $this->getModelInstance();
+		$upgradeError = true;
+		$extensionModel = null;
+		$moduleType = '';
+		$fileName = '';
 
 		$response = $modelInstance->getInstanceById($extensionId);
-		if ($response['success']) {
+		if (is_array($response) && $response['success']) {
 			$extensionModel = $response['result'];
 			$package = $extensionModel->getPackage();
 			if ($package) {
@@ -266,7 +278,7 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 			}
 		} else {
 			$viewer->assign('ERROR', true);
-			$viewer->assign('ERROR_MESSAGE', $response['message']);
+			$viewer->assign('ERROR_MESSAGE', is_array($response) ? $response['message'] : null);
 		}
 
 		if ($extensionId && $extensionModel) {
@@ -303,9 +315,13 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 		$moduleAction = $request->get('moduleAction'); //Import/Upgrade
 		$trial = $request->get('trial');
 		$modelInstance = $this->getModelInstance();
+		$extensionModel = null;
+		$moduleType = '';
+		$fileName = '';
+		$targetModuleName = null;
 		$response = $modelInstance->getInstanceById($extensionId, $trial);
 
-		if ($response['success']) {
+		if (is_array($response) && $response['success']) {
 			$extensionModel = $response['result'];
 			$package = $extensionModel->getPackage();
 			if ($package) {
@@ -339,7 +355,7 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 			}
 		} else {
 			$viewer->assign('ERROR', true);
-			$viewer->assign('ERROR_MESSAGE', $response['message']);
+			$viewer->assign('ERROR_MESSAGE', is_array($response) ? $response['message'] : null);
 		}
 
 		if ($extensionId && $extensionModel) {

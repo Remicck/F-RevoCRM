@@ -11,14 +11,27 @@
 
 class Settings_EmailTemplates_Record_Model extends Settings_Vtiger_Record_Model {
 
+	/**
+	 * @return int|string|null vtiger_emailtemplates.templateid
+	 */
 	function getId() {
-		return $this->get('templateid');
+		/** @var int|string|null $id */
+		$id = $this->get('templateid');
+		return $id;
 	}
 
+	/**
+	 * @return string|null vtiger_emailtemplates.templatename
+	 */
 	function getName() {
-		return $this->get('templatename');
+		/** @var string|null $name */
+		$name = $this->get('templatename');
+		return $name;
 	}
 
+	/**
+	 * @return Settings_EmailTemplates_Record_Model
+	 */
 	public static function getInstance() {
 		return new self();
 	}

@@ -12,20 +12,27 @@ class Settings_LoginHistory_Record_Model extends Settings_Vtiger_Record_Model {
 	
 	/**
 	 * Function to get the Id
-	 * @return int|float Profile Id
+	 * @return int|string|null vtiger_loginhistory.login_id
 	 */
 	public function getId() {
-		return $this->get('login_id');
+		/** @var int|string|null $id */
+		$id = $this->get('login_id');
+		return $id;
 	}
 
 	/**
 	 * Function to get the Profile Name
-	 * @return string
+	 * @return string|null
 	 */
 	public function getName() {
-		return $this->get('user_name');
+		/** @var string|null $name vtiger_loginhistory.user_name */
+		$name = $this->get('user_name');
+		return $name;
 	}
 	
+	/**
+	 * @return array<string, string> ユーザー名 => 表示名
+	 */
 	public function getAccessibleUsers(){
 		$adb = PearDatabase::getInstance();
 		$usersListArray = array();
@@ -33,6 +40,7 @@ class Settings_LoginHistory_Record_Model extends Settings_Vtiger_Record_Model {
 		$query = 'SELECT user_name, last_name, first_name FROM vtiger_users';
 		$result = $adb->pquery($query, array());
 		while($row = $adb->fetchByAssoc($result)) {
+			/** @var array{user_name: string, last_name: string|null, first_name: string|null} $row vtiger_users の行 */
 			$usersListArray[$row['user_name']] = getFullNameFromArray('Users', $row);
 		}
 		return $usersListArray;
@@ -42,9 +50,10 @@ class Settings_LoginHistory_Record_Model extends Settings_Vtiger_Record_Model {
 	 * Function to retieve display value for a field
 	 * @param string $fieldName - field name for which values need to get
 	 * @param int|string|bool $recordId
-	 * @return string
+	 * @return string|null
 	 */
 	public function getDisplayValue($fieldName, $recordId = false) {
+		/** @var string|null $fieldValue vtiger_loginhistory の列の値 */
 		$fieldValue = $this->get($fieldName);
 
 		if ($fieldName == 'login_time') {

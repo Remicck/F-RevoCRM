@@ -11,13 +11,14 @@
 class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
     
     // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    /** @var array<int|string, array<string, mixed>>|null */
     public $mapping;
 
     var $name = 'Potentials';
 
 	/**
 	 * Function to get headers for detail view
-	 * @return array headers list
+	 * @return array<string, string> headers list
 	 */
 	public function getHeaders() {
 		return array('Potentials' => 'Potentials', 'Type' => 'Type', 'Projects' => 'Projects');
@@ -25,7 +26,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to get list of detail view link models
-	 * @return array list of detail view link models <Vtiger_Link_Model>
+	 * @return list<Vtiger_Link_Model> list of detail view link models <Vtiger_Link_Model>
 	 */
 	public function getDetailViewLinks() {
 		return array(Vtiger_Link_Model::getInstanceFromValues(array(
@@ -38,7 +39,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to get list of mapping link models
-	 * @return array list of mapping link models <Vtiger_Link_Model>
+	 * @return list<Vtiger_Link_Model> list of mapping link models <Vtiger_Link_Model>
 	 */
 	public function getMappingLinks() {
 		return array(Vtiger_Link_Model::getInstanceFromValues(array(
@@ -52,7 +53,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 	/**
 	 * Function to get mapping details
 	 * @param bool $editable
-	 * @return array list of mapping details
+	 * @return array<int|string, array<string, mixed>>|null list of mapping details
 	 */
 	public function getMapping($editable = false) {
 		if (!$this->mapping) {
@@ -66,6 +67,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 			$numOfRows = $db->num_rows($result);
             $mapping = array();
 			for ($i=0; $i<$numOfRows; $i++) {
+				/** @var array<int|string, string|null> $rowData $i < num_rows なので行は必ずある */
 				$rowData = $db->query_result_rowdata($result, $i);
 				$mapping[$rowData['cfmid']] = $rowData;
 			}
@@ -93,7 +95,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to save the mapping info
-	 * @param array $mapping info
+	 * @param array<int|string, array<string, string>> $mapping info（画面の入力）
 	 * @return void
 	 */
 	public function save($mapping) {
@@ -106,9 +108,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 					if ((array_key_exists('deletable', $mappingDetails)) || (!$mappingDetails['project'])) {
 						$deleteMappingsList[] = $mappingId;
 					} else {
-						if ($mappingDetails['project']) {
-							$updateMappingsList[] = $mappingDetails;
-						}
+						$updateMappingsList[] = $mappingDetails;
 					}
 				} else {
 					if ($mappingDetails['project']) {
@@ -156,7 +156,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to get restricted field ids list
-	 * @return array list of field ids
+	 * @return list<string> list of field ids
 	 */
 	public static function getRestrictedFieldIdsList() {
 		$db = PearDatabase::getInstance();
@@ -165,6 +165,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 		$restrictedIdsList = array();
 		for ($i=0; $i<$numOfRows; $i++) {
+			/** @var array<int|string, string|null> $rowData $i < num_rows なので行は必ずある */
 			$rowData = $db->query_result_rowdata($result, $i);
 			if ($rowData['projectfid']) {
 				$restrictedIdsList[] = $rowData['projectfid'];
@@ -175,7 +176,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to get mapping supported modules list
-	 * @return array
+	 * @return list<string>
 	 */
 	public static function getSupportedModulesList() {
 		return array('Project');
@@ -183,7 +184,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to delate the mapping
-	 * @param array $mappingIdsList
+	 * @param array<int|string, int|string> $mappingIdsList
 	 * @return void
 	 */
 	public static function deleteMapping($mappingIdsList) {

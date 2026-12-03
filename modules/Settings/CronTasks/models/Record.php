@@ -14,11 +14,16 @@ include_once 'include/utils/CronDispatcher.php';
 class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Settings_CronTasks_Module_Model */
 	public $module;
 
+	/** @var int */
 	static $STATUS_DISABLED = 0;
+    /** @var int */
     static $STATUS_ENABLED = 1;
+    /** @var int */
     static $STATUS_RUNNING = 2;
+	/** @var int */
 	static $STATUS_COMPLETED = 3;
 
 	/**
@@ -35,6 +40,8 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	 * 異常に気付けなかった。vtigercron.php --status と同じ判定結果をここで表示に反映する。
 	 *
 	 *   キー => array(言語ラベル, Bootstrap のラベル種別)
+	 *
+	 * @var array<string, array{string, string}>
 	 */
 	static $RUNTIME_STATE_LABELS = array(
 		'RUNNING'  => array('LBL_RUNNING', 'info'),
@@ -49,10 +56,10 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Id of this record instance
-	 * @return int id
+	 * @return int|string|null id
 	 */
 	public function getId() {
-		return $this->get('id');
+		return $this->getColumnValue('id');
 	}
 
 	/**
@@ -60,12 +67,26 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return string
 	 */
 	public function getName() {
-		return $this->get('name');
+		return (string) $this->getColumnValue('name');
+	}
+
+	/**
+	 * vtiger_cron_task の列の値。
+	 * DB の行（文字列か NULL）か、SaveAjax が画面から set() した値（文字列）が入っている。
+	 * 曜日（run_on_weekdays）は画面から配列で来ることがあるので getRunOnWeekdays() 側で扱う。
+	 *
+	 * @param string $key
+	 * @return string|int|null
+	 */
+	protected function getColumnValue($key) {
+		/** @var string|int|null $value */
+		$value = $this->get($key);
+		return $value;
 	}
 
 	/**
 	 * Function to get module instance of this record
-	 * @return mixed
+	 * @return Settings_CronTasks_Module_Model
 	 */
 	public function getModule() {
 		return $this->module;
@@ -126,9 +147,9 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
      * @return bool
      */
     function hadTimedout() {
-		$laststart = intval($this->get('laststart'));
-		$lastend = intval($this->get('lastend'));
-		$retryTimeout = intval($this->get('retry_timeout'));
+		$laststart = intval($this->getColumnValue('laststart'));
+		$lastend = intval($this->getColumnValue('lastend'));
+		$retryTimeout = intval($this->getColumnValue('retry_timeout'));
 		$currentTime = time();
 		if($laststart > 0 && $lastend === 0 && $currentTime - $laststart > $retryTimeout) {
 			return true;
@@ -138,10 +159,11 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
     
     /**
      * Get the user datetimefeild
+     * @return string
      */
     function getLastEndDateTime() {
         if($this->get('lastend') != NULL) {
-		    $lastScannedTime = Vtiger_Datetime_UIType::getDisplayDateTimeValue(date('Y-m-d H:i:s', $this->get('lastend')));
+		    $lastScannedTime = Vtiger_Datetime_UIType::getDisplayDateTimeValue(date('Y-m-d H:i:s', (int) $this->getColumnValue('lastend')));
 		    $userModel = Users_Record_Model::getCurrentUserModel();
 			$hourFormat = $userModel->get('hour_format');
 		    if($hourFormat == '24') {
@@ -160,8 +182,8 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
      * @return int
      */
     function getTimeDiff() {
-        $lastStart = intval($this->get('laststart'));
-        $lastEnd   = intval($this->get('lastend'));
+        $lastStart = intval($this->getColumnValue('laststart'));
+        $lastEnd   = intval($this->getColumnValue('lastend'));
         $timeDiff  = $lastEnd - $lastStart;
         return $timeDiff;
     }
@@ -169,10 +191,10 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to get display value of every field from this record
 	 * @param string $fieldName
-	 * @return string
+	 * @return string|int|null
 	 */
 	public function getDisplayValue($fieldName) {
-		$fieldValue = $this->get($fieldName);
+		$fieldValue = $this->getColumnValue($fieldName);
 		switch ($fieldName) {
 			case 'frequency'	: $fieldValue = $this->getScheduleDisplayValue();
 								  break;
@@ -198,7 +220,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	 * UNIX時間を、ログイン中のユーザーの書式で日時として表示する。
 	 * 未設定（0 以下）の場合は空文字。
 	 *
-	 * @param int $timestamp
+	 * @param int|string|null $timestamp
 	 * @return string
 	 */
 	protected function formatTimestamp($timestamp) {
@@ -237,9 +259,9 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return string
 	 */
 	public function getFrequencyDisplayValue() {
-		$frequency = intval($this->get('frequency'));
-		return str_pad((int) ($frequency / (60 * 60)), 2, 0, STR_PAD_LEFT) . ':'
-				. str_pad((int) (($frequency % (60 * 60)) / 60), 2, 0, STR_PAD_LEFT);
+		$frequency = intval($this->getColumnValue('frequency'));
+		return str_pad((string) (int) ($frequency / (60 * 60)), 2, '0', STR_PAD_LEFT) . ':'
+				. str_pad((string) (int) (($frequency % (60 * 60)) / 60), 2, '0', STR_PAD_LEFT);
 	}
 
 	/**
@@ -251,7 +273,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return string Bootstrap のラベル要素
 	 */
 	public function getStatusDisplayValue() {
-		$status = intval($this->get('status'));
+		$status = intval($this->getColumnValue('status'));
 
 		if ($status === self::$STATUS_RUNNING) {
 			$state = $this->getRuntimeState();
@@ -290,7 +312,8 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 			return '';
 		}
 		$rows = FR_CronDispatcher::describe(array($cronTask));
-		return isset($rows[0]['state']) ? $rows[0]['state'] : '';
+		$state = isset($rows[0]['state']) ? $rows[0]['state'] : '';
+		return is_string($state) ? $state : '';
 	}
 
 	/**
@@ -300,11 +323,11 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return string
 	 */
 	public function getRetryTimeoutDisplayValue() {
-		$configured = intval($this->get('retry_timeout'));
+		$configured = intval($this->getColumnValue('retry_timeout'));
 		$effective = ($configured > 0) ? $configured : FR_CronDispatcher::getDefaultRetryTimeout();
 
-		$hours = str_pad((int) ($effective / (60 * 60)), 2, 0, STR_PAD_LEFT);
-		$minutes = str_pad((int) (($effective % (60 * 60)) / 60), 2, 0, STR_PAD_LEFT);
+		$hours = str_pad((string) (int) ($effective / (60 * 60)), 2, '0', STR_PAD_LEFT);
+		$minutes = str_pad((string) (int) (($effective % (60 * 60)) / 60), 2, '0', STR_PAD_LEFT);
 		$display = $hours . ':' . $minutes;
 
 		if ($configured <= 0) {
@@ -333,7 +356,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return string
 	 */
 	protected function getSafeOwnerHost() {
-		return preg_replace('/[^A-Za-z0-9_\.\-]/', '', (string) $this->get('owner_host'));
+		return (string) preg_replace('/[^A-Za-z0-9_\.\-]/', '', (string) $this->getColumnValue('owner_host'));
 	}
 
 	/**
@@ -377,7 +400,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return string interval / daily / weekly / monthly
 	 */
 	public function getScheduleType() {
-		$type = (string) $this->get('schedule_type');
+		$type = (string) $this->getColumnValue('schedule_type');
 		if (in_array($type, Vtiger_Cron::$SCHEDULE_TYPES, true)) {
 			return $type;
 		}
@@ -405,7 +428,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return int |null
 	 */
 	public function getRunAtMinutes() {
-		$minutes = $this->get('run_at_minutes');
+		$minutes = $this->getColumnValue('run_at_minutes');
 		if ($minutes === null || $minutes === '') {
 			return null;
 		}
@@ -415,10 +438,22 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * 実行する曜日の一覧（0=日曜 〜 6=土曜）。指定が無い場合は空配列。
-	 * @return array
+	 * @return list<int>
 	 */
 	public function getRunOnWeekdays() {
-		return Vtiger_Cron::parseWeekdays($this->get('run_on_weekdays'));
+		return Vtiger_Cron::parseWeekdays($this->getWeekdaysValue());
+	}
+
+	/**
+	 * run_on_weekdays 列の値。DB の行ならカンマ区切りの文字列か NULL、
+	 * 画面から set() した場合は曜日の配列のこともある。
+	 *
+	 * @return array<int|string, int|string>|string|null
+	 */
+	protected function getWeekdaysValue() {
+		/** @var array<int|string, int|string>|string|null $weekdays */
+		$weekdays = $this->get('run_on_weekdays');
+		return $weekdays;
 	}
 
 	/**
@@ -426,7 +461,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return int |null
 	 */
 	public function getRunOnDay() {
-		$day = $this->get('run_on_day');
+		$day = $this->getColumnValue('run_on_day');
 		if ($day === null || $day === '') {
 			return null;
 		}
@@ -443,8 +478,8 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 		if ($minutes === null) {
 			return '';
 		}
-		return str_pad((int) ($minutes / 60), 2, 0, STR_PAD_LEFT) . ':'
-				. str_pad($minutes % 60, 2, 0, STR_PAD_LEFT);
+		return str_pad((string) (int) ($minutes / 60), 2, '0', STR_PAD_LEFT) . ':'
+				. str_pad((string) ($minutes % 60), 2, '0', STR_PAD_LEFT);
 	}
 
 	/**
@@ -486,7 +521,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return int |null
 	 */
 	public function getLogRetentionCount() {
-		$count = $this->get('log_retention_count');
+		$count = $this->getColumnValue('log_retention_count');
 		if ($count === null || $count === '') {
 			return null;
 		}
@@ -523,7 +558,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	 * 最新のログファイルの内容（末尾のみ）。
 	 *
 	 * @param int $lines 取り出す行数
-	 * @return array file / content / size / modified / truncated をキーに持つ配列。
+	 * @return array{file: string|null, content: string, size: int, modified: int, truncated: bool} file / content / size / modified / truncated をキーに持つ配列。
 	 *                 ログが無い場合は file が null。
 	 */
 	public function getLatestLog($lines = 200) {
@@ -568,14 +603,14 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 
 		// タイムアウトは画面から送られてきた場合だけ更新する。
 		// 空欄は「未設定（config.inc.php の既定値に従う）」として 0 を保存する。
-		$retryTimeout = $this->get('retry_timeout');
+		$retryTimeout = $this->getColumnValue('retry_timeout');
 		if ($retryTimeout !== null) {
 			$assignments[] = 'retry_timeout = ?';
 			$params[] = max(0, intval($retryTimeout));
 		}
 
 		// 実行ログの保持世代数。空欄は NULL（既定値に従う）として保存する。
-		$logRetention = $this->get('log_retention_count');
+		$logRetention = $this->getColumnValue('log_retention_count');
 		if ($logRetention !== null) {
 			$assignments[] = 'log_retention_count = ?';
 			$params[] = ($logRetention === '') ? null : max(0, intval($logRetention));
@@ -591,17 +626,17 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	 * 指定に必要な値が欠けている場合（毎週なのに曜日が無い等）は、実行されないタスクを
 	 * 作らないよう周期実行として扱う。
 	 *
-	 * @return array schedule_type / run_at_minutes / run_on_weekday / run_on_day
+	 * @return array{schedule_type: string, run_at_minutes: int|null, run_on_weekdays: string|null, run_on_day: int|null, frequency: int, next_run_at: int} schedule_type / run_at_minutes / run_on_weekday / run_on_day
 	 *                 / frequency / next_run_at をキーに持つ配列
 	 */
 	protected function normalizeScheduleInput() {
-		$type = (string) $this->get('schedule_type');
+		$type = (string) $this->getColumnValue('schedule_type');
 		if (!in_array($type, Vtiger_Cron::$SCHEDULE_TYPES, true)) {
 			$type = Vtiger_Cron::SCHEDULE_INTERVAL;
 		}
 
 		$runAtMinutes = $this->normalizeIntegerInput($this->get('run_at_minutes'), 0, 1439);
-		$runOnWeekdays = Vtiger_Cron::parseWeekdays($this->get('run_on_weekdays'));
+		$runOnWeekdays = Vtiger_Cron::parseWeekdays($this->getWeekdaysValue());
 		$runOnDay = $this->normalizeIntegerInput($this->get('run_on_day'), 0, 31);
 
 		// 時刻が無ければ時刻指定の実行はできない
@@ -623,7 +658,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 					'run_on_weekdays' => null,
 					'run_on_day' => null,
 					'frequency' => 24 * 60 * 60,
-					'next_run_at' => Vtiger_Cron::computeNextDailyRunAt($runAtMinutes),
+					'next_run_at' => Vtiger_Cron::computeNextDailyRunAt((int) $runAtMinutes),
 				);
 			case Vtiger_Cron::SCHEDULE_WEEKLY:
 				return array(
@@ -634,7 +669,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 					// 曜日を複数指定した場合は 1 週間より短い間隔で実行されるが、
 					// frequency は表示や移行前データのための目安なので 1 週間としておく
 					'frequency' => 7 * 24 * 60 * 60,
-					'next_run_at' => Vtiger_Cron::computeNextWeeklyRunAt($runOnWeekdays, $runAtMinutes),
+					'next_run_at' => Vtiger_Cron::computeNextWeeklyRunAt($runOnWeekdays, (int) $runAtMinutes),
 				);
 			case Vtiger_Cron::SCHEDULE_MONTHLY:
 				return array(
@@ -644,11 +679,11 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 					'run_on_day' => $runOnDay,
 					// 月の長さは一定でないため目安の値
 					'frequency' => 30 * 24 * 60 * 60,
-					'next_run_at' => Vtiger_Cron::computeNextMonthlyRunAt($runOnDay, $runAtMinutes),
+					'next_run_at' => Vtiger_Cron::computeNextMonthlyRunAt((int) $runOnDay, (int) $runAtMinutes),
 				);
 		}
 
-		$frequency = intval($this->get('frequency'));
+		$frequency = intval($this->getColumnValue('frequency'));
 		return array(
 			'schedule_type' => Vtiger_Cron::SCHEDULE_INTERVAL,
 			'run_at_minutes' => null,
@@ -677,9 +712,9 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get record instance by using id and moduleName
-	 * @param int $recordId
+	 * @param int|string $recordId
 	 * @param string $qualifiedModuleName
-	 * @return Settings_CronTasks_Record_Model RecordModel
+	 * @return Settings_CronTasks_Record_Model|false RecordModel
 	 */
 	static public function getInstanceById($recordId, $qualifiedModuleName) {
 		$db = PearDatabase::getInstance();
@@ -687,8 +722,11 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 		$result = $db->pquery("SELECT * FROM vtiger_cron_task WHERE id = ?", array($recordId));
 		if ($db->num_rows($result)) {
 			$recordModelClass = Vtiger_Loader::getComponentClassName('Model', 'Record', $qualifiedModuleName);
+			/** @var Settings_CronTasks_Module_Model $moduleModel */
 			$moduleModel = Settings_Vtiger_Module_Model::getInstance($qualifiedModuleName);
+			/** @var array<string, string|null> $rowData num_rows > 0 なので行は必ずある */
 			$rowData = $db->query_result_rowdata($result, 0);
+			/** @var Settings_CronTasks_Record_Model $recordModel */
 			$recordModel = new $recordModelClass();
 			$recordModel->setData($rowData)->setModule($moduleModel);
 			return $recordModel;
@@ -698,7 +736,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 	
     /**
      * @param string $name
-     * @return bool|Settings_CronTasks_Record_Model
+     * @return false|Settings_CronTasks_Record_Model
      */
     public static function getInstanceByName($name) {
         $db = PearDatabase::getInstance();
@@ -706,6 +744,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 		$result = $db->pquery("SELECT * FROM vtiger_cron_task WHERE name = ?", array($name));
 		if ($db->num_rows($result)) {
 			$moduleModel = new Settings_CronTasks_Module_Model();
+			/** @var array<string, string|null> $rowData num_rows > 0 なので行は必ずある */
 			$rowData = $db->query_result_rowdata($result, 0);
 			$recordModel = new self();
 			$recordModel->setData($rowData)->setModule($moduleModel);
@@ -717,7 +756,7 @@ class Settings_CronTasks_Record_Model extends Settings_Vtiger_Record_Model {
 
 		/**
 	 * Function to get the list view actions for the record
-	 * @return array - Associate array of Vtiger_Link_Model instances
+	 * @return list<Vtiger_Link_Model> - Associate array of Vtiger_Link_Model instances
 	 */
 	public function getRecordLinks() {
 

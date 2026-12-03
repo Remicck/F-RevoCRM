@@ -11,14 +11,17 @@
 class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<int|string, Vtiger_Module_Model>|null */
 	public $portalModules;
 
+	/** @var string */
 	var $name = 'CustomerPortal';
+	/** @var string|null vtiger_customerportal_tabs.sequence の最大値（行が無ければ空文字） */
 	var $max_sequence = '';
 
 	/**
 	 * Function to get Current portal user
-	 * @return mixed userId
+	 * @return string|false|null userId
 	 */
 	public function getCurrentPortalUser() {
 		$db = PearDatabase::getInstance();
@@ -32,7 +35,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get current default assignee from portal
-	 * @return int userId
+	 * @return string|false|null userId
 	 */
 	public function getCurrentDefaultAssignee() {
 		$db = PearDatabase::getInstance();
@@ -46,7 +49,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get list of portal modules
-	 * @return array list of portal modules <Vtiger_Module_Model>
+	 * @return array<int|string, Vtiger_Module_Model> list of portal modules <Vtiger_Module_Model>
 	 */
 	public function getModulesList() {
 		if (!$this->portalModules) {
@@ -57,7 +60,9 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 			$result = $db->pquery($query, array());
 			$rows = $db->num_rows($result);
+			$portalModules = array();
 			for ($i = 0; $i < $rows; $i++) {
+				/** @var array<string, string|null> $rowData $i < num_rows なので行は必ずある */
 				$rowData = $db->query_result_rowdata($result, $i);
 				$tabId = $rowData['tabid'];
 
@@ -77,7 +82,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get list of Contact Related Modules LIst
-	 * @return array list of Contact Related Modules <Vtiger_Module_Model>
+	 * @return array<int|string, Vtiger_Module_Model> list of Contact Related Modules <Vtiger_Module_Model>
 	 */
 	public function getContactRelatedModulesList() {
 		$contacModuleModel = Vtiger_Module_Model::getInstance('Contacts');
@@ -100,23 +105,29 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
+		// 以下は Settings_CustomerPortal_Save_Action が画面の入力をそのまま set() した値
 		$defaultAssignee = $this->get('defaultAssignee');
+		/** @var array<string, string> $enableModules モジュール名 => 表示するか */
 		$enableModules = $this->get('enableModules');
+		/** @var array<int|string, array<string, string>> $portalModulesInfo tabid => array('sequence' => 並び順) */
 		$portalModulesInfo = $this->get('moduleSequence');
 		$renewalPeriod = $this->get('support_notification');
 		$announcement = $this->get('announcement');
 		$shortcuts = $this->get('shortcuts');
+		/** @var array<string, string>|null $moduleFieldsInfo モジュール名 => 項目の JSON */
 		$moduleFieldsInfo = $this->get('moduleFieldsInfo');
+		/** @var array<string, string>|null $relatedModuleList モジュール名 => 関連モジュールの JSON */
 		$relatedModuleList = $this->get('relatedModuleList');
 		$charts = $this->get('charts');
 		$widgets = $this->get('widgets');
+		/** @var array<string, string>|null $recordsVisible モジュール名 => all / onlymine */
 		$recordsVisible = $this->get('recordsVisible');
+		/** @var array<string, array<int|string, mixed>>|null $recordPermissions モジュール名 => 権限 */
 		$recordPermissions = $this->get('recordPermissions');
 		foreach ($enableModules as $moduleId => $visibility) {
 			$disable = array(getTabid('Accounts'), getTabid('Contacts'));
 			if (in_array($moduleId, $disable)) {
 				throw new Exception("Trying to access restricted module");
-				exit;
 			}
 			$tabid = getTabid($moduleId);
 			$db->pquery('INSERT INTO vtiger_customerportal_tabs(tabid,visible) VALUES(?,?) ON DUPLICATE KEY UPDATE visible = ?', array($tabid, $visibility, $visibility));
@@ -137,10 +148,13 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 		if (!empty($moduleFieldsInfo)) {
 			foreach ($moduleFieldsInfo as $module => $fields) {
 				$tabid = getTabid($module);
+				/** @var array<string, int|string|bool>|null $currentActiveFields */
 				$currentActiveFields = json_decode($fields, true);
-				foreach ($currentActiveFields as $field => $status) {
-					if (!isFieldActive($module, $field)) {
-						$currentActiveFields[$field] = 0;
+				if (is_array($currentActiveFields)) {
+					foreach ($currentActiveFields as $field => $status) {
+						if (!isFieldActive($module, $field)) {
+							$currentActiveFields[$field] = 0;
+						}
 					}
 				}
 				self::updateFields($tabid, json_encode($currentActiveFields));
@@ -193,12 +207,14 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * @param string $sourceModule
+	 * @return array<string, mixed>
 	 */
 	public function getRelatedModules($sourceModule) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT relatedmodules FROM vtiger_customerportal_relatedmoduleinfo WHERE tabid = ? ', array(getTabid($sourceModule)));
 		$relatedModules = array();
 		if ($db->num_rows($result) > 0) {
+			/** @var array<string, string|null> $row num_rows > 0 なので行は必ずある */
 			$row = $db->fetch_array($result);
 			$relatedModules[$sourceModule] = json_decode(decode_html($row['relatedmodules']), true);
 		}
@@ -222,7 +238,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 				$dashboardInfo['shortcuts'] = decode_html($row['shortcuts']);
 				$dashboardInfo['widgets'] = decode_html($row['widgets']);
 			}
-			$currentWidgets = json_decode($dashboardInfo['widgets'], true);
+			$currentWidgets = json_decode($dashboardInfo['widgets'] ?? '', true);
 			$dashboardInfo['widgets'] = json_encode($currentWidgets);
 			$this->set('dashboardInfo', $dashboardInfo);
 		}
@@ -231,9 +247,11 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * @param int|string $tabId
+	 * @return string|null 項目の JSON。行が無ければ null
 	 */
 	public function getSelectedFields($tabId) {
 		$db = PearDatabase::getInstance();
+		$fieldInfo = null;
 		$result = $db->pquery('SELECT fieldinfo FROM vtiger_customerportal_fields WHERE tabid = ?', array($tabId));
 		if ($db->num_rows($result) > 0) {
 			$fieldInfo = $db->query_result($result, 0, 'fieldinfo');
@@ -243,7 +261,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * @param bool|string $fieldJson
-	 * @param int|string $tabId
+	 * @param int|string|null $tabId
 	 * @return void
 	 */
 	public static function updateFields($tabId, $fieldJson) {
@@ -253,10 +271,11 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * @param int|string $tabId
-	 * @return array<string, int>
+	 * @return array<string, int>|null 行が無ければ null
 	 */
 	public function getRecordVisiblity($tabId) {
 		$db = PearDatabase::getInstance();
+		$visibilityInfo = null;
 		$result = $db->pquery('SELECT records_visible FROM vtiger_customerportal_fields WHERE tabid= ?', array($tabId));
 		if ($db->num_rows($result)) {
 			$visibilityResult = $db->query_result($result, 0, 'records_visible');
@@ -279,10 +298,12 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 	}
 
 	/**
-	 * @param int|string $tabid
+	 * @param int|string|null $tabid
+	 * @return array{create: string|null, edit: string|null}|null 行が無ければ null
 	 */
 	public function getRecordPermissions($tabid) {
 		$db = PearDatabase::getInstance();
+		$permissionInfo = null;
 		$permissionResult = $db->pquery('SELECT createrecord,editrecord FROM vtiger_customerportal_tabs WHERE tabid=?', array($tabid));
 		if ($db->num_rows($permissionResult)) {
 			$createPermission = $db->query_result($permissionResult, 0, 'createrecord');
@@ -298,6 +319,8 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 	//module field name and wether it is editable in CRM or No.,
 
 	/**
+	 * @param bool $crmStatus
+	 * @param Vtiger_Field_Model $value
 	 * @param string $module
 	 * @return int
 	 */

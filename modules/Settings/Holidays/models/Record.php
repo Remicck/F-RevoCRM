@@ -7,22 +7,43 @@ require_once 'modules/Documents/utils/DeadlineCalculator.php';
 
 class Settings_Holidays_Record_Model extends Settings_Vtiger_Record_Model {
 
+	/**
+	 * @return int|string|null
+	 */
 	public function getId() {
-		return $this->get('holidayid');
+		return $this->getFieldValue('holidayid');
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getName() {
-		return $this->get('holiday_name');
+		/** @var string|null $name vtiger_holidays.holiday_name */
+		$name = $this->get('holiday_name');
+		return $name;
+	}
+
+	/**
+	 * 項目の値。DB の行（文字列か NULL）か、getInstanceFromRequest() が設定した画面の入力（文字列）、
+	 * 保存後に設定した ID（整数）が入っている。
+	 *
+	 * @param string $key
+	 * @return string|int|null
+	 */
+	private function getFieldValue($key) {
+		/** @var string|int|null $value */
+		$value = $this->get($key);
+		return $value;
 	}
 
 	/**
 	 * 一覧に表示する値
 	 *
 	 * @param string $key 項目名
-	 * @return string
+	 * @return string|int|null
 	 */
 	public function getDisplayValue($key) {
-		$value = $this->get($key);
+		$value = $this->getFieldValue($key);
 		switch ($key) {
 			case 'holiday_date':
 				// 表示はユーザーの日付フォーマットに合わせる
@@ -41,7 +62,7 @@ class Settings_Holidays_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * 一覧の行に表示する操作リンク
 	 *
-	 * @return array
+	 * @return list<Vtiger_Link_Model>
 	 */
 	public function getRecordLinks() {
 		$editLink = array(
@@ -70,11 +91,11 @@ class Settings_Holidays_Record_Model extends Settings_Vtiger_Record_Model {
 		$db = PearDatabase::getInstance();
 		$qualifiedModule = 'Settings:Holidays';
 
-		$date = trim((string) $this->get('holiday_date'));
-		$name = trim((string) $this->get('holiday_name'));
-		$dayType = (string) $this->get('day_type');
-		$holidayType = (string) $this->get('holiday_type');
-		$description = (string) $this->get('description');
+		$date = trim((string) $this->getFieldValue('holiday_date'));
+		$name = trim((string) $this->getFieldValue('holiday_name'));
+		$dayType = (string) $this->getFieldValue('day_type');
+		$holidayType = (string) $this->getFieldValue('holiday_type');
+		$description = (string) $this->getFieldValue('description');
 
 		// 実在しない日付（2月30日など）は strtotime が翌月へ繰り上げてしまうため、
 		// 書式だけでなく実在するかどうかも確認する
@@ -143,10 +164,11 @@ class Settings_Holidays_Record_Model extends Settings_Vtiger_Record_Model {
 		if ($result === false || $db->num_rows($result) === 0) {
 			return null;
 		}
+		/** @var array<int|string, string|null> $row num_rows > 0 なので行は必ずある */
 		$row = $db->query_result_rowdata($result, 0);
 		$instance = new self();
 		foreach ($row as $key => $value) {
-			$instance->set($key, is_string($value) ? decode_html($value) : $value);
+			$instance->set((string) $key, is_string($value) ? decode_html($value) : $value);
 		}
 		return $instance;
 	}

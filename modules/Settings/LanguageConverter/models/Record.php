@@ -12,20 +12,24 @@
 class Settings_LanguageConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
     // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    /** @var int|string|null */
     public $id;
+    /** @var Settings_Vtiger_Module_Model|null */
     public $module;
 
     /**
      * Function to get Id of this record instance
-     * @return int id
+     * @return int|string|null id
      */
     public function getId() {
-        return $this->get('id');
+        /** @var int|string|null $id vtiger_language_rules.id */
+        $id = $this->get('id');
+        return $id;
     }
 
-    /*
+    /**
      * Function to get Name of this record
-     * @return <String>
+     * @return mixed name は設定していないため実際は null
      */
     public function getName() {
         return $this->get('name');
@@ -41,7 +45,7 @@ class Settings_LanguageConverter_Record_Model extends Settings_Vtiger_Record_Mod
 
     /**
      * Function to set module to this record instance
-     * @param Settings_LanguageConverter_Record_Model $moduleModel
+     * @param Settings_Vtiger_Module_Model $moduleModel
      * @return Settings_LanguageConverter_Record_Model record model
      */
     public function setModule($moduleModel) {
@@ -52,13 +56,16 @@ class Settings_LanguageConverter_Record_Model extends Settings_Vtiger_Record_Mod
     /**
      * Function to get display value of every field from this record
      * @param string $fieldName
-     * @return string
+     * @return string|null
      */
     public function getDisplayValue($fieldName) {
+        /** @var string|null $fieldValue vtiger_language_rules の列の値 */
         $fieldValue = $this->get($fieldName);
         switch ($fieldName) {
         case 'modulename' :
-            $fieldValue = vtranslate($fieldValue,  $this->module->getParentName().':'.$this->module->getName());
+            /** @var Settings_Vtiger_Module_Model $module 一覧（Settings_Vtiger_ListView_Model）が setModule() で設定している */
+            $module = $this->module;
+            $fieldValue = vtranslate($fieldValue,  $module->getParentName().':'.$module->getName());
             break;
         default :
             break;
@@ -86,7 +93,7 @@ class Settings_LanguageConverter_Record_Model extends Settings_Vtiger_Record_Mod
             $record->set("before_string", $adb->query_result($result, 0, "before_string"));
             $record->set("after_string", $adb->query_result($result, 0, "after_string"));
             $record->set("language", $adb->query_result($result, 0, "language"));
-            $record->id = $record->get("id");
+            $record->id = $record->getId();
         }
 
         return $record;
@@ -108,7 +115,7 @@ class Settings_LanguageConverter_Record_Model extends Settings_Vtiger_Record_Mod
     }
 
     /**
-     * @return int
+     * @return int|string|null 保存したルールの ID
      */
     public function save() {
         if(empty($this->id)) {

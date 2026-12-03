@@ -23,7 +23,7 @@ class Settings_EmailTemplates_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function returns all the Email Template Models
-	 * @return array of EmailTemplates_Record_Model>
+	 * @return list<Settings_EmailTemplates_Record_Model>
 	 */
 	function getAll() {
 		$db = PearDatabase::getInstance();
@@ -32,7 +32,9 @@ class Settings_EmailTemplates_Module_Model extends Settings_Vtiger_Module_Model 
 		$emailTemplateModels = array();
 		for($i=0; $i<$db->num_rows($result); $i++) {
 			$emailTemplateModel = Settings_EmailTemplates_Record_Model::getInstance();
-			$emailTemplateModel->setData($db->query_result_rowdata($result, $i));
+			/** @var array<int|string, string|null> $row $i < num_rows なので行は必ずある */
+			$row = $db->query_result_rowdata($result, $i);
+			$emailTemplateModel->setData($row);
 			$emailTemplateModels[] = $emailTemplateModel;
 		}
 

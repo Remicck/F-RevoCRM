@@ -10,6 +10,9 @@
 
 class Settings_Potentials_MappingDetail_View extends Settings_Vtiger_Index_View {
 
+	/**
+	 * @return array<int, array<string, string>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
@@ -32,7 +35,7 @@ class Settings_Potentials_MappingDetail_View extends Settings_Vtiger_Index_View 
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -49,6 +52,9 @@ class Settings_Potentials_MappingDetail_View extends Settings_Vtiger_Index_View 
 		return $headerScriptInstances;
 	}
         
+        /**
+         * @return array<int|string, Vtiger_CssScript_Model>
+         */
         public function getHeaderCss(Vtiger_Request $request) {
             $headerCssInstances = parent::getHeaderCss($request);
             $cssFileNames = array(

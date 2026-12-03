@@ -10,19 +10,24 @@
 
 class Settings_CronTasks_Module_Model extends Settings_Vtiger_Module_Model {
 
+	/** @var string */
 	var $baseTable = 'vtiger_cron_task';
+	/** @var string */
 	var $baseIndex = 'id';
 	// frequency 列は周期だけでなく「毎日 03:30」のような指定も表示するため、
 	// 見出しは「周期」ではなく「実行タイミング」にしている
+	/** @var array<string, string> */
 	var $listFields = array('sequence' => 'Sequence', 'name' => 'Cron Job', 'frequency' => 'LBL_SCHEDULE_TYPE',
 			'retry_timeout' => 'LBL_RETRY_TIMEOUT', 'status' => 'Status',
 			'laststart' => 'Last Start', 'lastend' => 'Last End', 'next_run_at' => 'LBL_NEXT_RUN_AT');
+	/** @var list<string> */
 	var $nameFields = array('');
+	/** @var string */
 	var $name = 'CronTasks';
 
 	/**
 	 * Function to get editable fields from this module
-	 * @return array List of fieldNames
+	 * @return list<string> List of fieldNames
 	 */
 	public function getEditableFieldsList() {
 		return array('frequency', 'status', 'retry_timeout',
@@ -32,7 +37,7 @@ class Settings_CronTasks_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to update sequence of several records
-	 * @param array $sequencesList
+	 * @param array<int|string, int|string> $sequencesList sequence => record id
 	 * @return void
 	 */
 	public function updateSequence($sequencesList) {

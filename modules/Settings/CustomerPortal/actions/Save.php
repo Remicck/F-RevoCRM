@@ -19,6 +19,7 @@ class Settings_CustomerPortal_Save_Action extends Settings_Vtiger_Index_Action {
 		$defaultAssignee = $request->get('defaultAssignee');
 		$response = new Vtiger_Response();
 		if ($defaultAssignee && $enableModules) {
+			/** @var Settings_CustomerPortal_Module_Model $moduleModel */
 			$moduleModel = Settings_CustomerPortal_Module_Model::getInstance($qualifiedModuleName);
 			$moduleModel->set('enableModules', $enableModules);
 			$moduleModel->set('defaultAssignee', $defaultAssignee);

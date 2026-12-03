@@ -18,6 +18,7 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 	 */
 	public function saveMenuStruncture() {
 		$db = PearDatabase::getInstance();
+		/** @var array<int, int|string> $selectedModulesList 並び順 => tabid（Settings_MenuEditor_Save_Action が画面の入力を設定する） */
 		$selectedModulesList = $this->get('selectedModulesList');
 
 		$updateQuery = "UPDATE vtiger_tab SET tabsequence = CASE tabid ";
@@ -33,7 +34,7 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 	/**
 	 * Function to get all the modules which are hidden for an app
 	 * @param string $appName
-	 * @return array $modules
+	 * @return array<string, string|null> $modules
 	 */
 	public static function getHiddenModulesForApp($appName) {
 		$db = PearDatabase::getInstance();
@@ -42,6 +43,7 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 		$count = $db->num_rows($result);
 		if ($count > 0) {
 			for ($i = 0; $i < $count; $i++) {
+				/** @var string $tabid vtiger_app2tab.tabid（vtiger_tab への外部キー） */
 				$tabid = $db->query_result($result, $i, 'tabid');
 				$moduleName = getTabModuleName($tabid);
 				$moduleInstance = Vtiger_Module_Model::getInstance($moduleName);
@@ -54,6 +56,9 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 		return $modules;
 	}
 
+	/**
+	 * @return array<string, array<string, Vtiger_Module_Model>> アプリ名 => モジュール名 => モジュール
+	 */
 	public static function getAllVisibleModules() {
 		$modules = array();
 		$presence = array('0', '2');
@@ -63,6 +68,7 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 		$userPrivModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
 		if ($count > 0) {
 			for ($i = 0; $i < $count; $i++) {
+				/** @var string $tabid vtiger_app2tab.tabid（vtiger_tab への外部キー） */
 				$tabid = $db->query_result($result, $i, 'tabid');
 				$moduleName = getTabModuleName($tabid);
 				$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -86,6 +92,7 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * @param string $moduleName
+	 * @param string $parent
 	 * @return void
 	 */
 	public static function addModuleToApp($moduleName, $parent) {
@@ -103,7 +110,7 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 			$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 			$result = $db->pquery('SELECT * FROM vtiger_app2tab WHERE tabid = ? AND appname = ?', array($moduleModel->getId(), $parent));
 
-			$sequence = self::getMaxSequenceForApp($parent) + 1;
+			$sequence = (int) self::getMaxSequenceForApp($parent) + 1;
 			if ($db->num_rows($result) == 0) {
 				$db->pquery('INSERT INTO vtiger_app2tab(tabid,appname,sequence) VALUES(?,?,?)', array($moduleModel->getId(), $parent, $sequence));
 			}
@@ -112,6 +119,8 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * @param string $moduleName
+	 * @param string $parent
+	 * @param string|false $oldParent
 	 * @return void
 	 */
 	public static function updateModuleApp($moduleName, $parent, $oldParent = false) {
@@ -137,7 +146,7 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 	/**
 	 * Function to get the max sequence number for an app
 	 * @param string $appName
-	 * @return int
+	 * @return int|string|null MAX(sequence)（アプリにモジュールが無ければ null）
 	 */
 	public static function getMaxSequenceForApp($appName) {
 		$db = PearDatabase::getInstance();

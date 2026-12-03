@@ -17,8 +17,11 @@ class Settings_LoginHistory_ListView_Model extends Settings_Vtiger_ListView_Mode
         $db = PearDatabase::getInstance();
         $module = $this->getModule();
 
+		/** @var string|null $search_key 画面から渡された検索対象の列名（ExportData / ListAjax が設定する） */
 		$search_key = $this->get('search_key');
-		$value = Vtiger_Functions::realEscapeString($this->get('search_value'));
+		/** @var string|null $searchValue 画面から渡された検索値 */
+		$searchValue = $this->get('search_value');
+		$value = Vtiger_Functions::realEscapeString((string) $searchValue);
 
 		if(empty($search_key)) {
 			$search_key = 'is_portal';
@@ -39,7 +42,7 @@ class Settings_LoginHistory_ListView_Model extends Settings_Vtiger_ListView_Mode
 				LEFT JOIN vtiger_users ON vtiger_users.user_name = $module->baseTable.user_name";
 		
         $params = array();
-		if(!empty($search_key) && !empty($value)) {
+		if(!empty($value)) {
 			$query .= " WHERE $module->baseTable.$search_key = ?";
             $params[] = $value;
 		}
@@ -59,23 +62,16 @@ class Settings_LoginHistory_ListView_Model extends Settings_Vtiger_ListView_Mode
 	public function getListViewCount() {
 		$db = PearDatabase::getInstance();
 
-		if(empty($search_key)) {
-			$search_key = 'is_portal';
-			$value = 'false';
-		}
-
-		if($value === 'true') {
-			$value = '1';
-		}
+		// 検索条件（search_key / search_value）は参照しておらず、常に is_portal = 'false' で数えている
+		$search_key = 'is_portal';
+		$value = 'false';
 
 		$module = $this->getModule();
 		$listQuery = "SELECT count(*) AS count FROM $module->baseTable LEFT JOIN vtiger_users ON vtiger_users.user_name = $module->baseTable.user_name";
 
 		$params = array();
-		if(!empty($search_key) && !empty($value)) {
-			$listQuery .= " WHERE $module->baseTable.$search_key = ?";
-            $params[] = $value;
-		}
+		$listQuery .= " WHERE $module->baseTable.$search_key = ?";
+		$params[] = $value;
 
 		$listResult = $db->pquery($listQuery, $params);
 		return $db->query_result($listResult, 0, 'count');

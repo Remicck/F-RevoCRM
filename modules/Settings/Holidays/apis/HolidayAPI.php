@@ -30,6 +30,9 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
         return true;
     }
 
+    /**
+     * @return array<int, array<string, string>>
+     */
     public function requiresPermission(Vtiger_Request $request) {
         // 設定機能のため権限判定は checkPermission で管理者チェックのみ行う
         return array();
@@ -37,12 +40,15 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
 
     public function checkPermission(Vtiger_Request $request) {
         $currentUser = Users_Record_Model::getCurrentUserModel();
-        if (empty($currentUser) || !$currentUser->isAdminUser()) {
+        if (!$currentUser->isAdminUser()) {
             throw new AppException(vtranslate('LBL_PERMISSION_DENIED'));
         }
         return true;
     }
 
+    /**
+     * @return Vtiger_Response
+     */
     protected function processApi(Vtiger_Request $request) {
         $mode = $request->get('mode');
         switch ($mode) {
@@ -69,6 +75,8 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * 画面の初期表示に必要な情報（選択肢・週休設定・ラベル）を返す
+     *
+     * @return array<string, mixed>
      */
     private function getInfo() {
         $dayTypes = array();
@@ -80,6 +88,7 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
             $holidayTypes[] = array('value' => $value, 'label' => vtranslate($labelKey, self::QUALIFIED_MODULE));
         }
 
+        $officialCsvUrl = isset($GLOBALS['holidays_official_csv_url']) ? $GLOBALS['holidays_official_csv_url'] : null;
         return array(
             'day_types' => $dayTypes,
             'holiday_types' => $holidayTypes,
@@ -88,8 +97,8 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
             'available_years' => Settings_Holidays_Module_Model::getAvailableYears(),
             'current_year' => (int) date('Y'),
             'supported_from_year' => FR_JapaneseHolidays::SUPPORTED_FROM_YEAR,
-            'official_csv_url' => !empty($GLOBALS['holidays_official_csv_url'])
-                ? (string) $GLOBALS['holidays_official_csv_url'] : FR_JapaneseHolidays::OFFICIAL_CSV_URL,
+            'official_csv_url' => (!empty($officialCsvUrl) && is_scalar($officialCsvUrl))
+                ? (string) $officialCsvUrl : FR_JapaneseHolidays::OFFICIAL_CSV_URL,
             'labels' => $this->getLabels(),
         );
     }
@@ -97,7 +106,7 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
     /**
      * 曜日の表示名（日曜〜土曜）を返す
      *
-     * @return array 添字 0（日曜）〜6（土曜）
+     * @return list<string> 添字 0（日曜）〜6（土曜）
      */
     private function getWeekdayLabels() {
         $keys = array('LBL_WEEKDAY_SUN', 'LBL_WEEKDAY_MON', 'LBL_WEEKDAY_TUE', 'LBL_WEEKDAY_WED',
@@ -111,6 +120,8 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * 画面で使用するラベル（言語ファイルの内容）を返す
+     *
+     * @return array<string, string>
      */
     private function getLabels() {
         $keys = array(
@@ -134,6 +145,8 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * 指定年の休祝日一覧を返す
+     *
+     * @return array<string, mixed>
      */
     private function getList(Vtiger_Request $request) {
         $year = (int) $request->get('year');
@@ -154,6 +167,7 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
         if ($result !== false) {
             $count = $db->num_rows($result);
             for ($i = 0; $i < $count; $i++) {
+                /** @var array<string, string|null> $row $i < num_rows なので行は必ずある */
                 $row = $db->query_result_rowdata($result, $i);
                 $records[] = array(
                     'holidayid' => (int) $row['holidayid'],
@@ -162,7 +176,7 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
                     'day_type' => $row['day_type'],
                     'holiday_type' => $row['holiday_type'],
                     'description' => decode_html((string) $row['description']),
-                    'weekday' => (int) date('w', (int) strtotime($row['holiday_date'])),
+                    'weekday' => (int) date('w', (int) strtotime((string) $row['holiday_date'])),
                 );
             }
         }
@@ -178,18 +192,24 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * 追加・更新
+     *
+     * @return array<string, mixed>
      */
     private function saveRecord(Vtiger_Request $request) {
         $recordModel = Settings_Holidays_Record_Model::getInstanceFromRequest($request);
         $recordId = $recordModel->save();
         $saved = Settings_Holidays_Record_Model::getInstanceById($recordId);
+        if ($saved === null) {
+            throw new Exception(vtranslate('LBL_RECORD_NOT_FOUND', self::QUALIFIED_MODULE));
+        }
+        $description = $saved->get('description');
         return array(
             'holidayid' => $recordId,
             'holiday_date' => $saved->get('holiday_date'),
             'holiday_name' => $saved->get('holiday_name'),
             'day_type' => $saved->get('day_type'),
             'holiday_type' => $saved->get('holiday_type'),
-            'description' => (string) $saved->get('description'),
+            'description' => is_string($description) ? $description : '',
         );
     }
 
@@ -208,6 +228,8 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * 国民の祝日の一括登録
+     *
+     * @return array<string, int>
      */
     private function generate(Vtiger_Request $request) {
         $year = (int) $request->get('year');
@@ -219,11 +241,14 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
      * 週休の曜日を保存する
      *
      * weekly_holidays は 0（日曜）〜6（土曜）のカンマ区切り。空文字なら週休なし。
+     *
+     * @return array{weekly_holidays: list<int>}
      */
     private function saveSettings(Vtiger_Request $request) {
         if (!$request->has('weekly_holidays')) {
             throw new Exception(vtranslate('LBL_INVALID_WEEKLY_HOLIDAY', self::QUALIFIED_MODULE));
         }
+        /** @var array<int|string, string>|string|null $raw 画面の入力（カンマ区切りの文字列か配列） */
         $raw = $request->get('weekly_holidays');
         if (!is_array($raw)) {
             $raw = ((string) $raw === '') ? array() : explode(',', (string) $raw);
@@ -242,6 +267,8 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * 内閣府公表データをURLから取得して取り込む
+     *
+     * @return array<string, mixed>
      */
     private function importFromUrl(Vtiger_Request $request) {
         $content = Settings_Holidays_Module_Model::downloadOfficialCsv();
@@ -250,16 +277,19 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * アップロードされたCSVを取り込む
+     *
+     * @return array<string, mixed>
      */
     private function importFromFile(Vtiger_Request $request) {
         if (!isset($_FILES['csv']) || !is_array($_FILES['csv'])) {
             throw new Exception(vtranslate('LBL_CSV_NOT_UPLOADED', self::QUALIFIED_MODULE));
         }
         $file = $_FILES['csv'];
-        if (isset($file['error']) && (int) $file['error'] !== UPLOAD_ERR_OK) {
+        // PHP は error を整数、tmp_name を文字列で設定する
+        if (isset($file['error']) && $file['error'] !== UPLOAD_ERR_OK) {
             throw new Exception(vtranslate('LBL_CSV_UPLOAD_FAILED', self::QUALIFIED_MODULE));
         }
-        $content = file_get_contents($file['tmp_name']);
+        $content = is_string($file['tmp_name']) ? file_get_contents($file['tmp_name']) : false;
         if ($content === false) {
             throw new Exception(vtranslate('LBL_CSV_UPLOAD_FAILED', self::QUALIFIED_MODULE));
         }
@@ -271,11 +301,11 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
      *
      * @param string $content CSVの内容
      * @param mixed $year 指定された場合はその年のみ取り込む（空なら全期間）
-     * @return array 取り込み結果
+     * @return array<string, mixed> 取り込み結果
      */
     private function importCsvContent($content, $year) {
         $officialHolidays = FR_JapaneseHolidays::parseOfficialCsv($content);
-        $onlyYear = ($year !== null && $year !== '' && (int) $year > 0) ? (int) $year : null;
+        $onlyYear = ($year !== null && $year !== '' && is_scalar($year) && (int) $year > 0) ? (int) $year : null;
 
         if ($onlyYear === null) {
             // 公表データは1955年から収録されているため、既定では前年以降だけを取り込む

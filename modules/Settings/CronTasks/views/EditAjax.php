@@ -35,7 +35,7 @@ class Settings_CronTasks_EditAjax_View extends Settings_Vtiger_IndexAjax_View {
 
 	/**
 	 * 毎週実行するときに選べる曜日。値は PHP の date('w') と同じ 0=日曜 〜 6=土曜。
-	 * @return array
+	 * @return list<array{value: int, label: string}>
 	 */
 	protected function getWeekdayChoices() {
 		return array(
@@ -55,14 +55,14 @@ class Settings_CronTasks_EditAjax_View extends Settings_Vtiger_IndexAjax_View {
 	 * 月末は月の長さが変わっても最後の日に追従する。1〜31 のうちその月に無い日を
 	 * 指定した場合はその月の末日に寄せる（実行しない月を作らないため）。
 	 *
-	 * @return array
+	 * @return list<array{value: int, label: string, text: string}>
 	 */
 	protected function getDayChoices() {
 		$days = array(array('value' => Vtiger_Cron::RUN_ON_LAST_DAY_OF_MONTH,
 				'label' => 'LBL_LAST_DAY_OF_MONTH', 'text' => ''));
 		for ($day = 1; $day <= 31; $day++) {
 			$days[] = array('value' => $day, 'label' => '',
-					'text' => str_replace('%s', $day,
+					'text' => str_replace('%s', (string) $day,
 							vtranslate('LBL_DAY_OF_MONTH_FORMAT', 'Settings:CronTasks')));
 		}
 		return $days;
@@ -70,12 +70,12 @@ class Settings_CronTasks_EditAjax_View extends Settings_Vtiger_IndexAjax_View {
 
 	/**
 	 * 毎日実行する時刻に選べる「時」。
-	 * @return array
+	 * @return list<string>
 	 */
 	protected function getHourChoices() {
 		$hours = array();
 		for ($hour = 0; $hour < 24; $hour++) {
-			$hours[] = str_pad($hour, 2, '0', STR_PAD_LEFT);
+			$hours[] = str_pad((string) $hour, 2, '0', STR_PAD_LEFT);
 		}
 		return $hours;
 	}
@@ -86,17 +86,17 @@ class Settings_CronTasks_EditAjax_View extends Settings_Vtiger_IndexAjax_View {
 	 * 一覧から選ばせるため 5 分刻みに絞る。ただし既に 5 分刻みでない値が
 	 * 設定されている場合は、開いただけで値が変わってしまわないよう候補に含める。
 	 *
-	 * @param Settings_CronTasks_Record_Model $recordModel
-	 * @return array
+	 * @param Settings_CronTasks_Record_Model|false $recordModel
+	 * @return list<string>
 	 */
 	protected function getMinuteChoices($recordModel) {
 		$minutes = array();
 		for ($minute = 0; $minute < 60; $minute += 5) {
-			$minutes[] = str_pad($minute, 2, '0', STR_PAD_LEFT);
+			$minutes[] = str_pad((string) $minute, 2, '0', STR_PAD_LEFT);
 		}
 
 		if ($recordModel !== false && $recordModel->isDailySchedule()) {
-			$current = str_pad($recordModel->getRunAtMinutes() % 60, 2, '0', STR_PAD_LEFT);
+			$current = str_pad((string) ($recordModel->getRunAtMinutes() % 60), 2, '0', STR_PAD_LEFT);
 			if (!in_array($current, $minutes, true)) {
 				$minutes[] = $current;
 				sort($minutes);

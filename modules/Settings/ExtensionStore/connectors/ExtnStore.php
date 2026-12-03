@@ -12,11 +12,18 @@ include_once dirname(__FILE__).'/../libraries/NetClient.php';
 
 class Settings_ExtensionStore_ExtnStore_Connector {
 
+	/** @var string */
 	protected $url;
+	/** @var array<int|string, mixed>|false|null */
 	protected $auth;
+	/** @var string */
 	protected $user_table = 'vtiger_extnstore_users';
+	/** @var string */
 	protected $identifier_name = 'extnstore';
 
+	/**
+	 * @param string $url
+	 */
 	protected function __construct($url) {
 		$this->url = $url;
 	}
@@ -24,8 +31,8 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	/**
 	 * Function to get connector instance either pro or free version
 	 * @staticvar null $singletons
-	 * @param mixed $url
-	 * @return \self
+	 * @param string $url
+	 * @return self
 	 */
 	public static function getInstance($url) {
 		static $singletons = null;
@@ -42,6 +49,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	 * Function to intialize basic auth based on data in database or session
 	 * @global type $currentModule
 	 * Returns: auth
+	 * @return array<int|string, mixed>|false|null
 	 * @throws Exception
 	 */
 	protected function initializeAuth() {
@@ -53,7 +61,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 			$authResult = $db->pquery('SELECT * FROM '.$this->user_table.' ORDER BY deleted LIMIT 1', array());
 			if ($db->num_rows($authResult)) {
 				$this->auth = $db->fetch_array($authResult);
-				if ($this->auth['deleted'] == 1)
+				if (is_array($this->auth) && $this->auth['deleted'] == 1)
 					$this->auth = null;
 			}
 			if (empty($this->auth['password']))
@@ -69,11 +77,11 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to perform client request to get response
-	 * @param mixed $uri
-	 * @param mixed $method
-	 * @param mixed $params
-	 * @param mixed $auth
-	 * @return string response
+	 * @param string $uri
+	 * @param string $method
+	 * @param array<string, mixed>|''|null $params
+	 * @param bool $auth
+	 * @return mixed response
 	 * @throws Exception
 	 */
 	protected function api($uri, $method, $params, $auth) {
@@ -112,10 +120,12 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 		} else {
 			$json = Zend_Json::decode($response);
 			if ($json) {
-				if ($json['success']) {
+				if (is_array($json) && $json['success']) {
 					return $json['result'];
 				} else {
-					throw new Exception($json['error']['message']);
+					$error = is_array($json) ? ($json['error'] ?? null) : null;
+					$message = is_array($error) ? ($error['message'] ?? null) : null;
+					throw new Exception(is_string($message) ? $message : '');
 				}
 			}
 		}
@@ -124,8 +134,8 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get net client instance for free version
-	 * @param mixed $method
-	 * @param mixed $uri
+	 * @param string $method
+	 * @param string $uri
 	 * @return \Settings_ExtensionStore_NetClient
 	 */
 	protected function getNetClientInstance($method, $uri) {
@@ -137,7 +147,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	 * Function to generate suth params for free version
 	 * @param mixed $username
 	 * @param mixed $password
-	 * @return mixed array
+	 * @return array{username: mixed, password: string}
 	 */
 	protected function prepareAuthParams($username, $password) {
 		return array('username' => $username,
@@ -146,7 +156,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get session identifier name
-	 * @return mixed string
+	 * @return string
 	 */
 	public function getSessionIdentifier() {
 		return $this->identifier_name;
@@ -154,7 +164,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get extension table name
-	 * @return mixed string
+	 * @return string
 	 */
 	public function getExtensionTable() {
 		return $this->user_table;
@@ -162,12 +172,15 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get max created on for promotions
-	 * @return array<string, bool|string>
+	 * @return array{success: true, response: mixed}|array{success: false, error: string}
+	 * @param string $type
+	 * @param string $function
+	 * @param string $field
 	 */
-	public function getMaxCreatedOn($type = 'Extension', $function, $field) {
+	public function getMaxCreatedOn($type, $function, $field) {
 		$q = array('type' => $type);
 		try {
-			$response = $this->api('/app/listings', 'GET', $q ? array('q' => Zend_Json::encode($q), 'fn' => $function, 'max' => $field) : null, false);
+			$response = $this->api('/app/listings', 'GET', array('q' => Zend_Json::encode($q), 'fn' => $function, 'max' => $field), false);
 			return array('success' => true, 'response' => $response);
 		} catch (Exception $ex) {
 			return array('success' => false, 'error' => $ex->getMessage());
@@ -178,7 +191,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	 * Function to get basic listings based on type of listing
 	 * @param mixed $id
 	 * @param mixed $type
-	 * @return mixed json reponse
+	 * @return array{success: true, response: mixed}|array{success: false, error: string}
 	 */
 	public function getListings($id = null, $type = 'Extension') {
 		global $vtiger_current_version;
@@ -188,7 +201,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 		}
 
 		try {
-			$response = $this->api('/app/listings', 'GET', $q ? array('q' => Zend_Json::encode($q)) : null, false);
+			$response = $this->api('/app/listings', 'GET', array('q' => Zend_Json::encode($q)), false);
 			return array('success' => true, 'response' => $response);
 		} catch (Exception $ex) {
 			return array('success' => false, 'error' => $ex->getMessage());
@@ -199,7 +212,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	 * Function to get specified listing based on type of listing
 	 * @param mixed $term
 	 * @param mixed $type
-	 * @return mixed json response
+	 * @return array{success: true, response: mixed}|array{success: false, error: string}
 	 */
 	public function findListings($term = null, $type = 'Extension') {
 		$q = array('term' => $term, 'type' => $type);
@@ -213,8 +226,8 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to download listing
-	 * @param mixed $downloadurl
-	 * @return mixed
+	 * @param string $downloadurl
+	 * @return array{success: true, response: mixed}|array{success: false, error: string}
 	 */
 	public function download($downloadurl) {
 		try {
@@ -258,7 +271,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	 * @param mixed $listing
 	 * @param mixed $comment
 	 * @param mixed $rating
-	 * @return mixed json response
+	 * @return array{success: true, result: mixed}|array{success: false, error: string}
 	 */
 	public function postReview($listing, $comment, $rating) {
 		$listing = $listing ? array('listing' => $listing) : null;
@@ -287,8 +300,8 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to verify purchase of extension
-	 * @param $listingName => extension name to verify purchase
-	 * @return array<string, bool|string>|string
+	 * @param string $listingName extension name to verify purchase
+	 * @return mixed
 	 */
 	public function verifyPurchase($listingName) {
 		$q = $listingName ? array('identifier' => $listingName) : null;
@@ -317,7 +330,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	 * @param mixed $expmonth
 	 * @param mixed $expyear
 	 * @param mixed $cvc
-	 * @return mixed json response
+	 * @return array{success: true, result: mixed}|array{success: false, error: string}
 	 */
 	public function createCard($number, $expmonth, $expyear, $cvc) {
 		$cardDetails = array('number' => $number, 'expmonth' => $expmonth, 'expyear' => $expyear, 'cvc' => $cvc);
@@ -336,7 +349,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	 * @param mixed $expyear
 	 * @param mixed $cvc
 	 * @param mixed $customerId
-	 * @return mixed json response
+	 * @return array{success: true, result: mixed}|array{success: false, error: string}
 	 */
 	public function updateCard($number, $expmonth, $expyear, $cvc, $customerId) {
 		$cardDetails = array('number' => $number, 'expmonth' => $expmonth, 'expyear' => $expyear, 'cvc' => $cvc, 'id' => $customerId);
@@ -350,7 +363,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get Customer Card Details
-	 * @param array $cardId
+	 * @param mixed $cardId
 	 * @return mixed array
 	 */
 	public function getCardDetails($cardId) {
@@ -370,16 +383,19 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	 * @param mixed $firstName
 	 * @param mixed $lastName
 	 * @param mixed $companyName
-	 * @return mixed json result
+	 * @return array{success: true, result: mixed}|array{success: false, error: string}
 	 */
 	public function signUp($username, $password, $confirmPassword, $firstName, $lastName, $companyName) {
 		$signupParams = $this->prepareSignUpParams($username, $password, $confirmPassword, $firstName, $lastName, $companyName);
 		try {
-			$this->auth = $this->api('/app/customer', 'POST', $signupParams, false);
+			$auth = $this->api('/app/customer', 'POST', $signupParams, false);
+			$this->auth = is_array($auth) ? $auth : null;
 			if ($this->auth) {
-				$this->persistLogin($this->auth['email'], md5($this->auth['password']), false);
+				/** @var string $authPassword /app/customer の応答の password（文字列） */
+				$authPassword = $this->auth['password'];
+				$this->persistLogin($this->auth['email'], md5($authPassword), false);
 			}
-			return array('success' => true, 'result' => $this->auth);
+			return array('success' => true, 'result' => $auth);
 		} catch (Exception $ex) {
 			return array('success' => false, 'error' => $ex->getMessage());
 		}
@@ -393,7 +409,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	 * @param mixed $firstName
 	 * @param mixed $lastName
 	 * @param mixed $companyName
-	 * @return mixed array
+	 * @return array<string, mixed>
 	 */
 	protected function prepareSignUpParams($username, $password, $confirmPassword, $firstName, $lastName, $companyName) {
 		return array('email' => $username,
@@ -421,7 +437,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	 * Function to persist login based on status of $persistLogin
 	 * @param mixed $userName
 	 * @param mixed $password
-	 * @param mixed $persistLogin
+	 * @param mixed $rememberPassword
 	 * @return void
 	 */
 	protected function persistLogin($userName, $password, $rememberPassword) {
@@ -444,7 +460,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	 * @param mixed $userName
 	 * @param mixed $password
 	 * @param mixed $persistLogin
-	 * @return mixed
+	 * @return array{success: true, result: mixed}|array{success: false, error: string}
 	 */
 	public function login($userName, $password, $persistLogin) {
 		try {
@@ -454,11 +470,12 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 			 **/
 			$_SESSION[$this->identifier_name.'_username'] = $userName;
 			$_SESSION[$this->identifier_name.'_password'] = $password;
-			$this->auth = $this->api('/customer/profile', 'GET', '', true);
+			$auth = $this->api('/customer/profile', 'GET', '', true);
+			$this->auth = is_array($auth) ? $auth : null;
 			if ($this->auth) {
 				$this->persistLogin($this->auth['email'], $this->auth['password'], $persistLogin);
 			}
-			return array('success' => true, 'result' => $this->auth);
+			return array('success' => true, 'result' => $auth);
 		} catch (Exception $ex) {
 			//Should flush credentials from session if login fails
 			$_SESSION[$this->identifier_name.'_username'] = null;
@@ -474,7 +491,8 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	}
 
 	/**
-	 * @return array<string, bool|string>
+	 * @param int|string $customerId
+	 * @return array{success: true, result: mixed}|array{success: false, error: string}
 	 */
 	public function getCustomerDetails($customerId) {
 		try {
@@ -486,7 +504,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	}
 
 	/**
-	 * @return array<string, bool|string>
+	 * @return array{success: true, result: mixed}|array{success: false, error: string}
 	 */
 	public function getNews() {
 		try {
@@ -498,7 +516,8 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	}
 
 	/**
-	 * @return array<string, bool|string>
+	 * @param mixed $emailAddress
+	 * @return array{success: true, result: mixed}|array{success: false, error: string}
 	 */
 	public function forgotPassword($emailAddress) {
 		$params = array('email' => $emailAddress);

@@ -16,16 +16,19 @@ class Settings_LanguageConverter_Module_Model extends Settings_Vtiger_Module_Mod
 	var $nameFields = array('');
 	var $name = 'LanguageConverter';
 
+    /** @var array<string, list<array{id: string|null, before: string, after: string, language: string|null}>> モジュール名（全モジュール共通は common）=> 変換ルール */
     private static $cache = array(
         // = array($moduleName => array('id' => $id, 'before' => $before, 'after' => $after))
     );
+    /** @var bool */
     private static $isLoaded = false;
 
+    /** @var string */
     public static $TABLE_NAME = "vtiger_language_rules";
 
     /**
      * Function to get editable fields from this module
-     * @return array List of fieldNames
+     * @return list<string> List of fieldNames
      */
     public function getEditableFieldsList() {
         return array('modulename', 'before_string', 'after_string');
@@ -55,8 +58,10 @@ class Settings_LanguageConverter_Module_Model extends Settings_Vtiger_Module_Mod
     }
 
     /**
+     * @param string|null $str 翻訳後の文字列（LanguageHandler が未定義の翻訳を読むと null）
      * @param string|null $moduleName
      * @param string $language
+     * @return string|null 変換後の文字列（preg_replace が失敗したときは null）
      */
     public static function convertTranslate($str, $moduleName = null, $language = 'all') {
         if(!self::$isLoaded) {
@@ -70,7 +75,7 @@ class Settings_LanguageConverter_Module_Model extends Settings_Vtiger_Module_Mod
             if($commonLang['language'] != $language && $commonLang['language'] != 'all') {
                 continue;
             }
-            $str = preg_replace('/'.$commonLang['before'].'/', $commonLang['after'], $str);
+            $str = preg_replace('/'.$commonLang['before'].'/', $commonLang['after'], (string) $str);
         }
         // モジュール固有の変換
         if(!empty($moduleName) && !empty(self::$cache[$moduleName])) {
@@ -78,7 +83,7 @@ class Settings_LanguageConverter_Module_Model extends Settings_Vtiger_Module_Mod
                 if($moduleLang['language'] != $language && $moduleLang['language'] != 'all') {
                     continue;
                 }
-                $str = preg_replace('/'.$moduleLang['before'].'/', $moduleLang['after'], $str);
+                $str = preg_replace('/'.$moduleLang['before'].'/', $moduleLang['after'], (string) $str);
             }
         }
         return $str;
@@ -103,8 +108,11 @@ class Settings_LanguageConverter_Module_Model extends Settings_Vtiger_Module_Mod
 
         for($i=0; $i<$adb->num_rows($result); $i++) {
             $id = $adb->query_result($result, $i, 'id');
+            /** @var string $module modulename は NOT NULL */
             $module = $adb->query_result($result, $i, 'modulename');
+            /** @var string $before_string before_string は NOT NULL */
             $before_string = $adb->query_result($result, $i, 'before_string');
+            /** @var string $after_string after_string は NOT NULL */
             $after_string = $adb->query_result($result, $i, 'after_string');
             $language = $adb->query_result($result, $i, 'language');
 
@@ -118,6 +126,9 @@ class Settings_LanguageConverter_Module_Model extends Settings_Vtiger_Module_Mod
         self::$isLoaded = true;
     }
 
+    /**
+     * @return array<string, list<array{id: string|null, before: string, after: string, language: string|null}>>
+     */
     public static function getCache() {
         if(!self::$isLoaded) {
             self::loadAll();

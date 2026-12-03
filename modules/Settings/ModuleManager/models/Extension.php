@@ -13,34 +13,44 @@ vimport('~~/vtlib/Vtiger/Package.php');
 
 class Settings_ModuleManager_Extension_Model extends Vtiger_Base_Model {
 
+	/** @var string|false */
 	STATIC $EXTENSION_LOOKUP_URL = false;
+	/** @var string|false */
 	STATIC $EXTENSION_MANAGER_URL= false;
 
+	/** @var string|null */
 	var $fileName;
 
 	/**
+	 * @param bool $isChild
 	 * @return string
 	 */
 	public static function getUploadDirectory($isChild = false) {
-		$uploadDir .= 'test/vtlib';
+		$uploadDir = 'test/vtlib';
 		if ($isChild) {
 			$uploadDir = '../'.$uploadDir;
 		}
 		return $uploadDir;
 	}
 
+	/**
+	 * @return string|false
+	 */
 	public static function getExtensionsLookUpUrl() {
 		return self::$EXTENSION_LOOKUP_URL;
 	}
 
+	/**
+	 * @return string|false
+	 */
 	public static function getExtensionsManagerUrl() {
 		return self::$EXTENSION_MANAGER_URL;
 	}
 
 	/**
 	 * Function to set id for this instance
-	 * @param int $extensionId
-	 * @return mixed
+	 * @param mixed $extensionId
+	 * @return $this
 	 */
 	public function setId($extensionId) {
 		$this->set('id', $extensionId);
@@ -49,8 +59,8 @@ class Settings_ModuleManager_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to set file name for this instance
-	 * @param mixed $fileName
-	 * @return mixed
+	 * @param string $fileName
+	 * @return $this
 	 */
 	public function setFileName($fileName) {
 		$this->fileName = $fileName;
@@ -59,7 +69,7 @@ class Settings_ModuleManager_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get Id of this instance
-	 * @return int id
+	 * @return mixed id
 	 */
 	public function getId() {
 		return $this->get('id');
@@ -70,12 +80,14 @@ class Settings_ModuleManager_Extension_Model extends Vtiger_Base_Model {
 	 * @return string module name
 	 */
 	public function getName() {
-		return $this->get('name');
+		/** @var string $name name of the extension (XML of the extension list) */
+		$name = $this->get('name');
+		return $name;
 	}
 
 	/**
 	 * Function to get file name of this instance
-	 * @return string file name
+	 * @return string|null file name
 	 */
 	public function getFileName() {
 		return $this->fileName;
@@ -83,7 +95,7 @@ class Settings_ModuleManager_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get package of this instance
-	 * @return Vtiger_Package package object
+	 * @return Vtiger_Package|false package object
 	 */
 	public function getPackage() {
 		$packageModel = new Vtiger_Package();
@@ -160,7 +172,7 @@ class Settings_ModuleManager_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get instance by using XML node
-	 * @param mixed $extensionXMLNode DOM> $extensionXMLNode
+	 * @param SimpleXMLElement $extensionXMLNode DOM> $extensionXMLNode
 	 * @return Settings_ModuleManager_Extension_Model $extensionModel
 	 */
 	public static function getInstanceFromXMLNodeObject($extensionXMLNode) {
@@ -170,7 +182,7 @@ class Settings_ModuleManager_Extension_Model extends Vtiger_Base_Model {
 		foreach($objectProperties as $propertyName => $propertyValue) {
 			$propertyValue = (string)$propertyValue;
 			if ($propertyName === 'description') {
-				$propertyValue = nl2br(str_replace(array('<','>'), array('&lt;', '&gt;'), br2nl(trim($propertyValue))));
+				$propertyValue = nl2br(str_replace(array('<','>'), array('&lt;', '&gt;'), (string) br2nl(trim($propertyValue))));
 			}
 			$extensionModel->set($propertyName, $propertyValue);
 		}
@@ -184,9 +196,9 @@ class Settings_ModuleManager_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get instance by using id
-	 * @param int $extensionId
-	 * @param string $fileName
-	 * @return Settings_ModuleManager_Extension_Model $extension Model
+	 * @param int|string $extensionId
+	 * @param string|false $fileName
+	 * @return Settings_ModuleManager_Extension_Model|false $extension Model
 	 */
 	public static function getInstanceById($extensionId, $fileName = false) {
 		$uploadDir = self::getUploadDirectory();
@@ -219,8 +231,7 @@ class Settings_ModuleManager_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all availible extensions
-	 * @param object $xmlContent
-	 * @return array list of extensions <Settings_ModuleManager_Extension_Model>
+	 * @return array<string, Settings_ModuleManager_Extension_Model> list of extensions <Settings_ModuleManager_Extension_Model>
 	 */
 	public static function getAll() {
 		$extensionModelsList = array();
@@ -229,9 +240,9 @@ class Settings_ModuleManager_Extension_Model extends Vtiger_Base_Model {
 			$clientModel = new Vtiger_Net_Client($extensionLookUpUrl);
 			$xmlContent = $clientModel->doGet();
 
-			if (!$extensionModelsList && $xmlContent && !stripos($xmlContent, "<?xml")) {
+			if ($xmlContent && !stripos($xmlContent, "<?xml")) {
 				$extensionsXML = simplexml_load_string($xmlContent);
-				if ($extensionsXML->extension) {
+				if ($extensionsXML && $extensionsXML->extension) {
 					foreach ($extensionsXML->extension as $extensionXMLNode) {
 						$extensionModelsList[(string) ($extensionXMLNode->id)] = self::getInstanceFromXMLNodeObject($extensionXMLNode);
 					}
@@ -243,13 +254,17 @@ class Settings_ModuleManager_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to download the file of this instance
-	 * @param int $extensionId
+	 * @param int|string $extensionId
 	 * @param string $targetFileName
 	 * @return bool true/false
 	 */
 	public static function download($extensionId, $targetFileName) {
 		$extensions = self::getAll();
-		$downloadURL = $extensions[$extensionId]->get('downloadURL');
+		$extension = $extensions[$extensionId] ?? null;
+		if ($extension === null) {
+			throw new Exception('Extension not found');
+		}
+		$downloadURL = $extension->get('downloadURL');
 
 		if ($downloadURL) {
 			$clientModel = new Vtiger_Net_Client($downloadURL);

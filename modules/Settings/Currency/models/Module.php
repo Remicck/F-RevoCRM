@@ -39,10 +39,13 @@ class Settings_Currency_Module_Model extends Settings_Vtiger_Module_Model{
 	}
     
     /**
+     * @param int|string $oldCurrencyId
+     * @param int|string $newCurrencyId
      * @return null
      */
     public static function tranformCurrency($oldCurrencyId, $newCurrencyId) {
-        return transferCurrency($oldCurrencyId,$newCurrencyId);
+        transferCurrency($oldCurrencyId,$newCurrencyId);
+        return null;
     }
     
     /**
