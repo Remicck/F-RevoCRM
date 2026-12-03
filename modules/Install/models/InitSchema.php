@@ -944,6 +944,7 @@ class Install_InitSchema_Model {
 
 	/**
 	 * Function registers all the event handlers
+	 * @param PearDatabase $adb
 	 * @return void
 	 */
 	static function registerEvents($adb) {

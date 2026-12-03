@@ -47,6 +47,7 @@ class VTWorkflowApplication{
 	}
 	
 	/**
+	 * @param int|string|null $id
 	 * @return string
 	 */
 	function editWorkflowUrl($id=null){
@@ -57,6 +58,7 @@ class VTWorkflowApplication{
 	}
 	
 	/**
+	 * @param int|string $id
 	 * @return string
 	 */
 	function deleteWorkflowUrl($id){
@@ -65,6 +67,7 @@ class VTWorkflowApplication{
 	}
 	
 	/**
+	 * @param int|string|null $id
 	 * @return string
 	 */
 	function editTaskUrl($id=null){
@@ -75,6 +78,7 @@ class VTWorkflowApplication{
 	}
 	
 	/**
+	 * @param int|string $id
 	 * @return string
 	 */
 	function deleteTaskUrl($id){
@@ -90,6 +94,7 @@ class VTWorkflowApplication{
 	}
 
 	/**
+	 * @param string $message
 	 * @return string
 	 */
 	function errorPageUrl($message){

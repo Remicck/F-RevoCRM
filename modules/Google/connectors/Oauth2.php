@@ -53,6 +53,10 @@ class Google_Oauth2_Connector {
     
     const OAUTH2_REVOKE_URI = 'https://accounts.google.com/o/oauth2/revoke';
     
+    /**
+     * @param string $module
+     * @param int|string|bool $userId
+     */
     public function __construct($module,$userId=false) {
 		global $site_URL;
 		$this->source_module = $module;
@@ -183,6 +187,7 @@ class Google_Oauth2_Connector {
     }
     
     /**
+     * @param string $token
      * @return void
      */
     protected function storeToken($token) {
@@ -216,6 +221,7 @@ class Google_Oauth2_Connector {
     }
     
     /**
+     * @param string $token
      * @return void
      */
     protected function setToken($token) {

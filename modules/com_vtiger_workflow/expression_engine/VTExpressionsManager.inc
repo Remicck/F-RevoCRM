@@ -9,6 +9,9 @@
  ******************************************************************************/
 require_once("include/events/SqlResultIterator.inc");
 class VTExpressionsManager{
+	/**
+	 * @param PearDatabase $adb
+	 */
 	function __construct($adb){
 		$this->adb = $adb;
 	}
@@ -31,7 +34,10 @@ class VTExpressionsManager{
 	static function clearCache() {
 		self::$cache = array();
 	}
-	/** END **/
+	/**
+	 * END *
+	 * @param string $moduleName
+	 */
 
 	function fields($moduleName){
 		global $current_user;

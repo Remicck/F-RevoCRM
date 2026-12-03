@@ -15,6 +15,7 @@ class VTSimpleTemplate{
 
 	/**
 	 * @param VTEntityCache|bool $entityCache
+	 * @param int|string $entityId
 	 */
 	function render($entityCache, $entityId){
 		$this->cache = $entityCache;
@@ -131,6 +132,7 @@ class VTSimpleTemplate{
 	}
 
 	/**
+	 * @param string $fieldname
 	 * @return bool
 	 */
 	protected function useValue($data, $fieldname) {
@@ -148,6 +150,9 @@ class VTSimpleTemplate{
 		return Settings_Vtiger_CompanyDetails_Model::getSetting($fieldname);
 	}
 
+	/**
+	 * @param string $fieldname
+	 */
 	function getMetaValue($fieldname){
 		require_once 'config.inc.php';
 		global $site_URL, $PORTAL_URL, $current_user, $HELPDESK_SUPPORT_NAME, $HELPDESK_SUPPORT_EMAIL_ID;

@@ -142,6 +142,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	public function save($request) {
@@ -336,6 +337,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	public function delete($request) {
@@ -382,6 +384,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * フォルダの権限設定を取得する
+	 * @param Vtiger_Request $request
 	 */
 	public function getPermissions($request) {
 		$db = PearDatabase::getInstance();
@@ -435,6 +438,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * フォルダの権限設定を保存する（全件置換方式）
+	 * @param Vtiger_Request $request
 	 */
 	public function savePermissions($request) {
 		$db = PearDatabase::getInstance();
@@ -563,6 +567,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * 権限付与先の候補を取得する（ユーザー/役割/グループ一覧）
+	 * @param Vtiger_Request $request
 	 */
 	public function getPermissionTargets($request) {
 		$db = PearDatabase::getInstance();

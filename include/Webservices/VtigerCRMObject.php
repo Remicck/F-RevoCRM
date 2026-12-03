@@ -70,6 +70,7 @@ class VtigerCRMObject{
 	}
 	
 	/**
+	 * @param string $str
 	 * @return string
 	 */
 	private function titleCase($str){
@@ -99,6 +100,7 @@ class VtigerCRMObject{
 	}
 	
 	/**
+	 * @param string $moduleName
 	 * @return CRMEntity
 	 */
 	private function getModuleClassInstance($moduleName){
@@ -119,6 +121,7 @@ class VtigerCRMObject{
 	}
 	
 	/**
+	 * @param int|string $id
 	 * @return bool
 	 */
 	public function read($id){
@@ -225,6 +228,7 @@ class VtigerCRMObject{
 	}
 	
 	/**
+	 * @param int|string $id
 	 * @return bool
 	 */
 	function exists($id){
@@ -241,6 +245,9 @@ class VtigerCRMObject{
 		return $exists;
 	}
 	
+	/**
+	 * @param int|string $id
+	 */
 	function getSEType($id){
 		global $adb;
 		

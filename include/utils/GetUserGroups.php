@@ -23,6 +23,7 @@ class GetUserGroups {
 	/** to get all the parent vtiger_groups of the specified group
 	 * @params $groupId --> Group Id :: Type Integer
          * @returns updates the parent group in the varibale $parent_groups of the class
+         * @param int|string $userid
          * @return void
          */
 	function getAllUserGroups($userid)

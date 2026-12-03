@@ -89,6 +89,10 @@ class Mobile_API_TestController {
 		return $modules;
 	}
 	
+	/**
+	 * @param string $username
+	 * @param string $password
+	 */
 	function doLogin($username, $password) {
 		$responseJSON = $this->doPost(array(
 				'_operation' => 'login',
@@ -115,6 +119,7 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param string $moduleName
 	 * @return void
 	 */
 	function doFetchModuleFilters($moduleName) {
@@ -162,6 +167,7 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function doListModuleRecords($module) {
@@ -195,6 +201,7 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function doDescribe($module) {
@@ -206,6 +213,8 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param string $module
+	 * @param int|string $record
 	 * @return void
 	 */
 	function doSave($module, $record, $values) {
@@ -221,6 +230,7 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function doSync($module, $page=false, $lastSyncTime = false, $mode='PUBLIC') {
@@ -241,6 +251,7 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function doScanImage($module) {
@@ -253,6 +264,7 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function doFetchRecordsWithGrouping($module, $key, $value) {
@@ -267,6 +279,8 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param string $module
+	 * @param string $query
 	 * @return void
 	 */
 	function doQuery($module, $query, $page=0, $withGrouping = false) {
@@ -282,6 +296,7 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param int|string $record
 	 * @return void
 	 */
 	function doRelatedRecordsWithGrouping($record, $relatedmodule, $page=0) {
@@ -315,6 +330,8 @@ class Mobile_API_TestController {
 	}
 	
 	/**
+	 * @param string $module
+	 * @param int|string $record
 	 * @return void
 	 */
 	function doHistory($module, $record='') {

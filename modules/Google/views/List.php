@@ -114,6 +114,7 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 
 	/**
 	 * Sync Contacts Records 
+	 * @param int|string|bool $userId
 	 * @return array Count of Contacts Records
 	 */
 	public function Contacts($userId = false) {
@@ -138,6 +139,7 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 
 	/**
 	 * Sync Calendar Records 
+	 * @param int|string|bool $userId
 	 * @return array Count of Calendar Records
 	 */
 	public function Calendar($userId = false) {

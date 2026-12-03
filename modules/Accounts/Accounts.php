@@ -116,6 +116,7 @@ class Accounts extends CRMEntity {
 	}
 
 	/** Function to handle module specific operations when saving a entity
+	* @param string $module
 	* @return void
 	*/
 	function save_module($module) {
@@ -125,8 +126,10 @@ class Accounts extends CRMEntity {
 
 	// Mike Crowe Mod --------------------------------------------------------Default ordering for us
 	/** Returns a list of the associated Campaigns
-	 * @param $id -- campaign id :: Type Integer
+	 * @param int|string $id -- campaign id :: Type Integer
 	 * @returns list of campaigns in array format
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_campaigns($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -195,6 +198,9 @@ class Accounts extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_contacts($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -260,6 +266,9 @@ class Accounts extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_purchaseorder($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -319,6 +328,9 @@ class Accounts extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_opportunities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -392,6 +404,9 @@ class Accounts extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -518,6 +533,9 @@ class Accounts extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	* @param int|string $id
+	* @param int|string $cur_tab_id
+	* @param int|string $rel_tab_id
 	* @return array<string, string>
 	*/
 	function get_emails($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -581,6 +599,8 @@ class Accounts extends CRMEntity {
 	* Function to get Account related Quotes
 	* @param  integer   $id      - accountid
 	* returns related Quotes record in array format
+	* @param int|string $cur_tab_id
+	* @param int|string $rel_tab_id
 	* @return array<string, string>
 	*/
 	function get_quotes($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -651,6 +671,8 @@ class Accounts extends CRMEntity {
 	* Function to get Account related Invoices
 	* @param  integer   $id      - accountid
 	* returns related Invoices record in array format
+	* @param int|string $cur_tab_id
+	* @param int|string $rel_tab_id
 	* @return array<string, string>
 	*/
 	function get_invoices($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -722,6 +744,8 @@ class Accounts extends CRMEntity {
 	* Function to get Account related SalesOrder
 	* @param  integer   $id      - accountid
 	* returns related SalesOrder record in array format
+	* @param int|string $cur_tab_id
+	* @param int|string $rel_tab_id
 	* @return array<string, string>
 	*/
 	function get_salesorder($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -793,6 +817,8 @@ class Accounts extends CRMEntity {
 	* Function to get Account related Tickets
 	* @param  integer   $id      - accountid
 	* returns related Ticket record in array format
+	* @param int|string $cur_tab_id
+	* @param int|string $rel_tab_id
 	* @return array<string, string>
 	*/
 	function get_tickets($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -859,6 +885,8 @@ class Accounts extends CRMEntity {
 	* Function to get Account related Products
 	* @param  integer   $id      - accountid
 	* returns related Products record in array format
+	* @param int|string $cur_tab_id
+	* @param int|string $rel_tab_id
 	* @return array<string, string>
 	*/
 	function get_products($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -1057,6 +1085,7 @@ class Accounts extends CRMEntity {
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule){
@@ -1083,6 +1112,9 @@ class Accounts extends CRMEntity {
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
@@ -1338,6 +1370,8 @@ class Accounts extends CRMEntity {
 
 	// Function to unlink the dependent records of the given record by id
 	/**
+	 * @param string $module
+	 * @param int|string $id
 	 * @return void
 	 */
 	function unlinkDependencies($module, $id) {
@@ -1418,6 +1452,9 @@ class Accounts extends CRMEntity {
 
 	// Function to unlink an entity with given Id from another entity
 	/**
+	 * @param int|string $id
+	 * @param string $return_module
+	 * @param int|string $return_id
 	 * @return void
 	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
@@ -1484,6 +1521,9 @@ class Accounts extends CRMEntity {
 
 	/* Function to get attachments in the related list of accounts module */
 	/**
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_attachments($id, $cur_tab_id, $rel_tab_id, $actions = false) {
@@ -1556,6 +1596,9 @@ class Accounts extends CRMEntity {
 	 * These dependent records can be retrieved through this function.
 	 * For eg: A trouble ticket can be related to an Account or a Contact.
 	 * From a given Contact/Account if we need to fetch all such dependent trouble tickets, get_dependents_list function can be used.
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_merged_list($id, $cur_tab_id, $rel_tab_id, $actions = false) {
@@ -1663,6 +1706,9 @@ class Accounts extends CRMEntity {
 	 * Function to handle the related list for the module.
 	 * NOTE: Vtiger_Module::setRelatedList sets reference to this function in vtiger_relatedlists table
 	 * if function name is not explicitly specified.
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_related_list($id, $cur_tab_id, $rel_tab_id, $actions = false) {
@@ -1765,6 +1811,9 @@ class Accounts extends CRMEntity {
 		return $entityIds;
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	function getRelatedPotentialIds($id) {
 		$relatedIds = array();
 		$db = PearDatabase::getInstance();
@@ -1778,6 +1827,9 @@ class Accounts extends CRMEntity {
 		return $relatedIds;
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	function getRelatedTicketIds($id) {
 		$relatedIds = array();
 		$db = PearDatabase::getInstance();

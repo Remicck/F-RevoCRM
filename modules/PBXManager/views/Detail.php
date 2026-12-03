@@ -13,6 +13,7 @@ class PBXManager_Detail_View extends Vtiger_Detail_View{
     /**
      * Overrided to disable Ajax Edit option in Detail View of
      * PBXManager Record
+     * @param Vtiger_Record_Model $recordModel
      * @return bool
      */
     function isAjaxEnabled($recordModel) {

@@ -15,6 +15,9 @@ class Mobile_WS_FilterModel {
 	var $user;
 	protected $customView;
 	
+	/**
+	 * @param string $moduleName
+	 */
 	function __construct($moduleName) {
 		$this->moduleName = $moduleName;
 		$this->customView = new CustomView($moduleName);
@@ -45,6 +48,7 @@ class Mobile_WS_FilterModel {
 	}
 	
 	/**
+	 * @param string $moduleName
 	 * @return Mobile_WS_FilterModel
 	 */
 	static function modelWithId($moduleName, $filterid) {

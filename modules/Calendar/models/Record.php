@@ -58,6 +58,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns recurring information for EditView
+	 * @param Vtiger_Request|bool $request
 	 * @return array - which contains recurring Information
 	 */
 	public function getRecurrenceInformation($request = false) {
@@ -317,6 +318,9 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 
 	// 共同参加者のカレンダーidを取得する関数
 	// deleteInviteeRecord()にて削除するカレンダーが対象
+	/**
+	 * @param int|string $id
+	 */
 	public function getInviteeRecordById($id) {
 		global $adb;
 		

@@ -145,6 +145,7 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param int|string $blockId
 	 * @return Settings_LayoutEditor_Field_Model
 	 */
 	public function addField($fieldType, $blockId, $params) {
@@ -388,6 +389,7 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 
 
 	/**
+	 * @param string $moduleName
 	 * @return Settings_LayoutEditor_Module_Model
 	 */
 	public static function getInstanceByName($moduleName) {
@@ -502,6 +504,7 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param Vtiger_Field_Model $fieldModel
 	 * @return string
 	 */
 	public function getRelationTypeFromRelationField($fieldModel) {

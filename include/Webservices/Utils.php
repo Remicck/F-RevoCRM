@@ -28,6 +28,9 @@ require_once 'include/Webservices/PreserveGlobal.php';
  * @param $id - id of the user
  * returns Array:UserIds userid of all the users in the groups that this user is part of.
  */
+/**
+ * @param int|string $id
+ */
 function vtws_getUsersInTheSameGroup($id){
 	require_once('include/utils/GetGroupUsers.php');
 	require_once('include/utils/GetUserGroups.php');
@@ -115,6 +118,9 @@ function vtws_getWebserviceGroupFromGroups($groups){
 	return $groups;
 }
 
+/**
+ * @param int|string $tabId
+ */
 function vtws_getUserWebservicesGroups($tabId,$user){
 	$groups = vtws_getUserAccessibleGroups($tabId,$user);
 	return vtws_getWebserviceGroupFromGroups($groups);
@@ -134,6 +140,9 @@ function vtws_getId($objId, $elemId){
 	return $objId."x".$elemId;
 }
 
+/**
+ * @param int|string $entityId
+ */
 function getEmailFieldId($meta, $entityId){
 	global $adb;
 	//no email field accessible in the module. since its only association pick up the field any way.
@@ -163,6 +172,9 @@ function vtws_getParameter($parameterArray, $paramName,$default=null){
 	return $param;
 }
 
+/**
+ * @param string $moduleName
+ */
 function vtws_getEntityNameFields($moduleName){
 
 	global $adb;
@@ -224,6 +236,9 @@ function vtws_getModuleInstance($webserviceObject){
 	return CRMEntity::getInstance($moduleName);
 }
 
+/**
+ * @param int|string $ownerId
+ */
 function vtws_isRecordOwnerUser($ownerId){
 	global $adb;
 	
@@ -240,6 +255,9 @@ function vtws_isRecordOwnerUser($ownerId){
 	return $ownedByUser;
 }
 
+/**
+ * @param int|string $ownerId
+ */
 function vtws_isRecordOwnerGroup($ownerId){
 	global $adb;
 
@@ -257,6 +275,7 @@ function vtws_isRecordOwnerGroup($ownerId){
 }
 
 /**
+ * @param int|string $ownerId
  * @return bool|string
  */
 function vtws_getOwnerType($ownerId){
@@ -285,6 +304,7 @@ function vtws_runQueryAsTransaction($query,$params,&$result){
 }
 
 /**
+ * @param int|string $id
  * @return string
  */
 function vtws_getCalendarEntityType($id){
@@ -308,6 +328,8 @@ function vtws_getCalendarEntityType($id){
  * Get the webservice reference Id given the entity's id and it's type name
  */
 /**
+ * @param string $entityName
+ * @param int|string $id
  * @return string
  */
 function vtws_getWebserviceEntityId($entityName, $id){
@@ -317,6 +339,7 @@ function vtws_getWebserviceEntityId($entityName, $id){
 }
 
 /**
+ * @param string $moduleName
  * @return null
  */
 function vtws_addDefaultModuleTypeEntity($moduleName){
@@ -330,6 +353,7 @@ function vtws_addDefaultModuleTypeEntity($moduleName){
 /**
  * @param string $filePath
  * @param string $className
+ * @param string $moduleName
  * @return void
  */
 function vtws_addModuleTypeWebserviceEntity($moduleName,$filePath,$className){
@@ -345,6 +369,7 @@ function vtws_addModuleTypeWebserviceEntity($moduleName,$filePath,$className){
 }
 
 /**
+ * @param string $moduleName
  * @return void
  */
 function vtws_deleteWebserviceEntity($moduleName) {
@@ -404,6 +429,7 @@ function vtws_addActorTypeWebserviceEntityWithoutName($moduleName,$filePath,$cla
  * @param string $fieldNames
  * @param string $indexColumn
  * @param string $tableName
+ * @param int|string $entityId
  * @return void
  */
 function vtws_addActorTypeName($entityId,$fieldNames,$indexColumn,$tableName){
@@ -412,6 +438,9 @@ function vtws_addActorTypeName($entityId,$fieldNames,$indexColumn,$tableName){
 		array($entityId,$fieldNames,$indexColumn,$tableName));
 }
 
+/**
+ * @param int|string $id
+ */
 function vtws_getName($id,$user){
 	global $log,$adb;
 
@@ -435,7 +464,7 @@ function vtws_preserveGlobal($name,$value){
 
 /**
  * Takes the details of a webservices and exposes it over http.
- * @param $name name of the webservice to be added with namespace.
+ * @param string $name name of the webservice to be added with namespace.
  * @param $handlerFilePath file to be include which provides the handler method for the given webservice.
  * @param $handlerMethodName name of the function to the called when this webservice is invoked.
  * @param $requestType type of request that this operation should be, if in doubt give it as GET,
@@ -528,6 +557,7 @@ function vtws_getModuleHandlerFromName($name,$user){
 }
 
 /**
+ * @param int|string $id
  * @return object
  */
 function vtws_getModuleHandlerFromId($id,$user){
@@ -542,6 +572,9 @@ function vtws_getModuleHandlerFromId($id,$user){
 	return $handler;
 }
 
+/**
+ * @param string $fieldname
+ */
 function vtws_CreateCompanyLogoFile($fieldname) {
 	global $root_directory;
 	$uploaddir = $root_directory ."/public/logo/";
@@ -570,6 +603,7 @@ function vtws_CreateCompanyLogoFile($fieldname) {
 
 /**
  * @param list<int|string> $idList
+ * @param string $name
  */
 function vtws_getActorEntityName ($name, $idList) {
 	$db = PearDatabase::getInstance();
@@ -582,6 +616,7 @@ function vtws_getActorEntityName ($name, $idList) {
 
 /**
  * @param list<string>|list<int|string> $idList
+ * @param int|string $entityId
  */
 function vtws_getActorEntityNameById ($entityId, $idList) {
 	$db = PearDatabase::getInstance();
@@ -623,6 +658,7 @@ function vtws_getActorEntityNameById ($entityId, $idList) {
 }
 
 /**
+ * @param string $name
  * @return bool
  */
 function vtws_isRoleBasedPicklist($name) {
@@ -760,6 +796,9 @@ function vtws_saveLeadRelations($leadId, $relatedId, $setype) {
 	return true;
 }
 
+/**
+ * @param int|string $fieldId
+ */
 function vtws_getFieldfromFieldId($fieldId, $fieldObjectList){
 	foreach ($fieldObjectList as $field) {
 		if($fieldId == $field->getFieldId()){
@@ -1347,6 +1386,7 @@ function vtws_transferRelatedPotentialDocuments($entityId, $relatedId) {
 
 /**
  * @param object $entityHandler
+ * @param string $module
  */
 function vtws_validateConvertEntityMandatoryValues($entity, $entityHandler, $module) {
 	$mandatoryFields = $entityHandler->getMeta()->getMandatoryFields();
@@ -1363,6 +1403,10 @@ function vtws_validateConvertEntityMandatoryValues($entity, $entityHandler, $mod
 	return $entity;
 }
 
+/**
+ * @param string $module
+ * @param string $fieldname
+ */
 function vtws_getConvertEntityFieldInfo($module, $fieldname) {
 	global $adb, $log, $current_user;
 	$describe = vtws_describe($module, $current_user);
@@ -1398,6 +1442,7 @@ function vtws_getCompanyId() {
 }
 
 /**
+ * @param int|string $recordId
  * @return bool
  */
 function vtws_recordExists($recordId) {
@@ -1406,6 +1451,7 @@ function vtws_recordExists($recordId) {
 }
 
 /**
+ * @param VtigerWebserviceObject $webserviceObject
  * @return bool
  */
 function vtws_isDuplicatesAllowed($webserviceObject){

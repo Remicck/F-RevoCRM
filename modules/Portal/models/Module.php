@@ -25,6 +25,7 @@ class Portal_Module_Model extends Vtiger_Module_Model {
 	}
     
     /**
+     * @param int|string $recordId
      * @return bool
      */
     public static function savePortalRecord($recordId, $bookmarkName = false, $bookmarkUrl = false) {
@@ -43,6 +44,9 @@ class Portal_Module_Model extends Vtiger_Module_Model {
         return true;
     }
     
+    /**
+     * @param int|string $recordId
+     */
     public static function getPortalRecord($recordId) {
         $db = PearDatabase::getInstance();
         
@@ -55,6 +59,7 @@ class Portal_Module_Model extends Vtiger_Module_Model {
     }
     
     /**
+     * @param int|string $recordId
      * @return void
      */
     public static function deletePortalRecord($recordId) {
@@ -62,6 +67,9 @@ class Portal_Module_Model extends Vtiger_Module_Model {
         $db->pquery('DELETE FROM vtiger_portal WHERE portalid = ?', array($recordId));
     }
     
+    /**
+     * @param int|string $recordId
+     */
     public static function getWebsiteUrl($recordId) {
         $db = PearDatabase::getInstance();
         $result = $db->pquery('SELECT portalurl FROM vtiger_portal WHERE portalid=?', array($recordId));

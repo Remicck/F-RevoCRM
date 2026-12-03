@@ -34,7 +34,7 @@ function getMailServerInfo($user)
 }
 
 /** To get the Role of the specified user
-  * @param $userid -- The user Id:: Type integer
+  * @param int|string $userid -- The user Id:: Type integer
   * @returns  vtiger_roleid :: Type String
  */
 function fetchUserRole($userid)
@@ -53,6 +53,7 @@ function fetchUserRole($userid)
  * This function accepts the user id as arguments and
  * returns the groupids related with the user id
  * as a comma seperated string
+* @param int|string $userid
 * @return string
 */
 function fetchUserGroupids($userid)
@@ -70,7 +71,7 @@ function fetchUserGroupids($userid)
 }
 
 /** Function to get all the vtiger_tab utility action permission for the specified vtiger_profile
-  * @param $profileid -- Profile Id:: Type integer
+  * @param int|string $profileid -- Profile Id:: Type integer
   * @returns  Tab Utility Action Permission Array in the following format:
   * $tabPermission = Array($tabid1=>Array(actionid1=>permission, actionid2=>permission,...,actionidn=>permission),
   *                        $tabid2=>Array(actionid1=>permission, actionid2=>permission,...,actionidn=>permission),
@@ -209,7 +210,7 @@ function getAllDefaultSharingAction()
 }
 
 /** Function to update user to vtiger_role mapping based on the userid
-  * @param $roleid -- Role Id:: Type varchar
+  * @param string $roleid -- Role Id:: Type varchar
   * @param int|string|null $userid User Id:: Type integer
   *
  * @return void
@@ -236,7 +237,7 @@ $log->debug("Entering updateUser2RoleMapping(".$roleid.",".$userid.") method ...
 }
 
 /** Function to get the vtiger_role name from the vtiger_roleid
-  * @param $roleid -- Role Id:: Type varchar
+  * @param string $roleid -- Role Id:: Type varchar
   * @returns $rolename -- Role Name:: Type varchar
   *
  */
@@ -258,6 +259,7 @@ function getRoleName($roleid)
   * @param $recordid -- Record Id:: Type integer
   * @returns yes or no. If Yes means this action is allowed for the currently logged in user. If no means this action is not allowed for the currently logged in user
   *
+ * @param int|string $record_id
  * @return string
  */
 function isPermitted($module,$actionname,$record_id='')
@@ -610,11 +612,12 @@ function isPermitted($module,$actionname,$record_id='')
 }
 
 /** Function to check if the currently logged in user has Read Access due to Sharing for the specified record
-  * @param $module -- Module Name:: Type varchar
+  * @param string $module -- Module Name:: Type varchar
   * @param $actionid -- Action Id:: Type integer
   * @param $recordid -- Record Id:: Type integer
-  * @param $tabid -- Tab Id:: Type integer
+  * @param int|string $tabid -- Tab Id:: Type integer
   * @returns yes or no. If Yes means this action is allowed for the currently logged in user. If no means this action is not allowed for the currently logged in user
+ * @param int|string $record_id
  * @return string
  */
 function isReadPermittedBySharing($module,$tabid,$actionid,$record_id)
@@ -752,11 +755,12 @@ function isReadPermittedBySharing($module,$tabid,$actionid,$record_id)
 
 
 /** Function to check if the currently logged in user has Write Access due to Sharing for the specified record
-  * @param $module -- Module Name:: Type varchar
+  * @param string $module -- Module Name:: Type varchar
   * @param $actionid -- Action Id:: Type integer
   * @param $recordid -- Record Id:: Type integer
-  * @param $tabid -- Tab Id:: Type integer
+  * @param int|string $tabid -- Tab Id:: Type integer
   * @returns yes or no. If Yes means this action is allowed for the currently logged in user. If no means this action is not allowed for the currently logged in user
+ * @param int|string $record_id
  * @return string
  */
 function isReadWritePermittedBySharing($module,$tabid,$actionid,$record_id)
@@ -892,7 +896,7 @@ function isReadWritePermittedBySharing($module,$tabid,$actionid,$record_id)
 }
 
 /** Function to get the Profile Global Information for the specified vtiger_profileid
-  * @param $profileid -- Profile Id:: Type integer
+  * @param int|string $profileid -- Profile Id:: Type integer
   * @returns Profile Gloabal Permission Array in the following format:
   * $profileGloblaPermisson=Array($viewall_actionid=>permission, $editall_actionid=>permission)
  */
@@ -918,7 +922,7 @@ $log->debug("Entering getProfileGlobalPermission(".$profileid.") method ...");
 }
 
 /** Function to get the Profile Tab Permissions for the specified vtiger_profileid
-  * @param $profileid -- Profile Id:: Type integer
+  * @param int|string $profileid -- Profile Id:: Type integer
   * @returns Profile Tabs Permission Array in the following format:
   * $profileTabPermisson=Array($tabid1=>permission, $tabid2=>permission,........., $tabidn=>permission)
  */
@@ -953,7 +957,7 @@ $log->debug("Exiting getProfileTabsPermission method ...");
 
 
 /** Function to get the Profile Action Permissions for the specified vtiger_profileid
-  * @param $profileid -- Profile Id:: Type integer
+  * @param int|string $profileid -- Profile Id:: Type integer
   * @returns Profile Tabs Action Permission Array in the following format:
   *    $tabActionPermission = Array($tabid1=>Array(actionid1=>permission, actionid2=>permission,...,actionidn=>permission),
   *                        $tabid2=>Array(actionid1=>permission, actionid2=>permission,...,actionidn=>permission),
@@ -995,7 +999,7 @@ $log->debug("Exiting getProfileActionPermission method ...");
 
 
 /** Function to get the Standard and Utility Profile Action Permissions for the specified vtiger_profileid
-  * @param $profileid -- Profile Id:: Type integer
+  * @param int|string $profileid -- Profile Id:: Type integer
   * @returns Profile Tabs Action Permission Array in the following format:
   *    $tabActionPermission = Array($tabid1=>Array(actionid1=>permission, actionid2=>permission,...,actionidn=>permission),
   *                        $tabid2=>Array(actionid1=>permission, actionid2=>permission,...,actionidn=>permission),
@@ -1075,7 +1079,7 @@ $log->debug("Entering getAllRoleDetails() method ...");
 }
 
 /** Function to get the vtiger_role information of the specified vtiger_role
-  * @param $roleid -- RoleId :: Type varchar
+  * @param string $roleid -- RoleId :: Type varchar
   * @returns $roleInfoArray-- RoleInfoArray in the following format:
   *       $roleInfo=Array($roleId=>Array($rolename,$parentrole,$roledepth,$immediateParent));
  */
@@ -1106,6 +1110,7 @@ function getRoleInformation($roleid)
   * @param $roleid -- RoleId :: Type varchar
   * @returns $roleUsers-- Role Related User Array in the following format:
   *       $roleUsers=Array($userId1=>$userName,$userId2=>$userName,........,$userIdn=>$userName));
+ * @param string $roleId
  */
 function getRoleUsers($roleId)
 {
@@ -1131,6 +1136,7 @@ function getRoleUsers($roleId)
   * @param $roleid -- RoleId :: Type varchar
   * @returns $roleUserIds-- Role Related User Array in the following format:
   *       $roleUserIds=Array($userId1,$userId2,........,$userIdn);
+ * @param string $roleId
  */
 
 function getRoleUserIds($roleId)
@@ -1156,6 +1162,7 @@ function getRoleUserIds($roleId)
   * @param $roleid -- RoleId :: Type varchar
   * @returns $roleSubUsers-- Role and Subordinates Related Users Array in the following format:
   *       $roleSubUsers=Array($userId1=>$userName,$userId2=>$userName,........,$userIdn=>$userName));
+ * @param string $roleId
  */
 function getRoleAndSubordinateUsers($roleId)
 {
@@ -1182,6 +1189,7 @@ function getRoleAndSubordinateUsers($roleId)
   * @param $roleid -- RoleId :: Type varchar
   * @returns $roleSubInfo-- Role and Subordinates Information array in the following format:
   *       $roleSubInfo=Array($roleId1=>Array($rolename,$parentrole,$roledepth,$immediateParent), $roleId2=>Array($rolename,$parentrole,$roledepth,$immediateParent),.....);
+ * @param string $roleId
  */
 function getRoleAndSubordinatesInformation($roleId)
 {
@@ -1224,6 +1232,7 @@ function getRoleAndSubordinatesInformation($roleId)
   * @param $roleid -- RoleId :: Type varchar
   * @returns $roleSubRoleIds-- Role and Subordinates RoleIds in an Array in the following format:
   *       $roleSubRoleIds=Array($roleId1,$roleId2,........,$roleIdn);
+ * @param string $roleId
  */
 function getRoleAndSubordinatesRoleIds($roleId)
 {
@@ -1463,6 +1472,7 @@ function getDSTableNameForType($typeString)
   *     $userid -- The User Id:: Type Integer
   *This function will return the vtiger_profiles associated to the specified vtiger_users in an Array in the following format:
   *     $userProfileArray=(profileid1,profileid2,profileid3,...,profileidn);
+  * @param int|string $userId
   */
 function getUserProfile($userId)
 {
@@ -1490,6 +1500,7 @@ function getUserProfile($userId)
   * @returns  user global permission  array in the following format:
   *     $gloabalPerrArray=(view all action id=>permission,
 			   edit all action id=>permission)							);
+  * @param int|string $userId
   */
 function getCombinedUserGlobalPermissions($userId)
 {
@@ -1536,6 +1547,7 @@ function getCombinedUserGlobalPermissions($userId)
   * @returns  user global permission  array in the following format:
   *     $tabPerrArray=(tabid1=>permission,
   *			   tabid2=>permission)							);
+  * @param int|string $userId
   */
 function getCombinedUserTabsPermissions($userId)
 {
@@ -1581,6 +1593,7 @@ function getCombinedUserTabsPermissions($userId)
   * @returns  user global permission  array in the following format:
   *     $actionPerrArray=(tabid1=>permission,
   *			   tabid2=>permission);
+ * @param int|string $userId
  */
 function getCombinedUserActionPermissions($userId)
 {
@@ -1637,6 +1650,7 @@ function getCombinedUserActionPermissions($userId)
   * @param $roleid -- The Role Id:: Type varchar
   * @returns  parent vtiger_role array in the following format:
   *     $parentRoleArray=(roleid1,roleid2,.......,roleidn);
+ * @param string $roleId
  * @return list<string>
  */
 function getParentRole($roleId)
@@ -1663,6 +1677,7 @@ function getParentRole($roleId)
   * @param $roleid -- The Role Id:: Type varchar
   * @returns  subordinate vtiger_role array in the following format:
   *     $subordinateRoleArray=(roleid1,roleid2,.......,roleidn);
+ * @param string $roleId
  */
 function getRoleSubordinates($roleId)
 {
@@ -1706,6 +1721,7 @@ function getRoleSubordinates($roleId)
 								|
 						|
 				   vtiger_roleidn=>Array(userid1,userid2,userid3));
+ * @param string $roleId
  */
 function getSubordinateRoleAndUsers($roleId)
 {
@@ -1765,6 +1781,9 @@ function getCurrentUserGroupList($userid = false) {
 	return $grpList;
 }
 
+/**
+ * @param string $module
+ */
 function getWriteSharingGroupsList($module)
 {
 	global $log;
@@ -1815,6 +1834,7 @@ function constructList($array,$data_type)
 }
 
 /**
+ * @param string $module
  * @return string
  */
 function getListViewSecurityParameter($module)
@@ -2023,6 +2043,9 @@ function getListViewSecurityParameter($module)
 	return $sec_query;
 }
 
+/**
+ * @param string $module
+ */
 function get_current_user_access_groups($module)
 {
 	global $log;
@@ -2078,8 +2101,8 @@ function getGrpId($groupname)
 
 /** Function to check permission to access a vtiger_field for a given user
   * @param $fld_module -- Module :: Type String
-  * @param $userid -- User Id :: Type integer
-  * @param $fieldname -- Field Name :: Type varchar
+  * @param int|string $userid -- User Id :: Type integer
+  * @param string $fieldname -- Field Name :: Type varchar
   * @returns $rolename -- Role Name :: Type varchar
   *
  * @return string
@@ -2146,10 +2169,10 @@ function getFieldVisibilityPermission($fld_module, $userid, $fieldname, $accessm
 	}
 
 /** Function to check permission to access the column for a given user
- * @param $userid -- User Id :: Type integer
+ * @param int|string $userid -- User Id :: Type integer
  * @param $tablename -- tablename :: Type String
- * @param $columnname -- columnname :: Type String
- * @param $module -- Module Name :: Type varchar
+ * @param string $columnname -- columnname :: Type String
+ * @param string $module -- Module Name :: Type varchar
  * @return string
  */
 function getColumnVisibilityPermission($userid, $columnname, $module, $accessmode='readonly')
@@ -2300,6 +2323,7 @@ function getSharingModuleList($eliminateModules=false)
 
 
 /**
+ * @param int|string $recordId
  * @return string
  */
 function isCalendarPermittedBySharing($recordId)
@@ -2330,6 +2354,8 @@ function isCalendarPermittedBySharing($recordId)
 }
 
 /**
+ * @param string $module
+ * @param int|string $recordId
  * @return bool
  */
 function isCalendarPermittedForInvitee($module, $recordId)
@@ -2361,6 +2387,7 @@ function isCalendarPermittedForInvitee($module, $recordId)
 }
 
 /**
+ * @param int|string $recordId
  * @return string
  */
 function isToDoPermittedBySharing($recordId) {
@@ -2393,6 +2420,8 @@ function isToDoPermittedBySharing($recordId) {
 /** Function to check if the field is Active
  *  @params  $modulename -- Module Name :: String Type
  *   		 $fieldname  -- Field Name  :: String Type
+ * @param string $modulename
+ * @param string $fieldname
  * @return bool
  */
 function isFieldActive($modulename,$fieldname){

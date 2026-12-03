@@ -221,6 +221,7 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
     }
     
     /**
+     * @param int|string $id
      * @return Settings_Vtiger_TaxRecord_Model
      */
     public static function getInstanceById($id, $type = self::PRODUCT_AND_SERVICE_TAX) {
@@ -242,6 +243,7 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
     }
 	
 	/**
+	 * @param string $label
 	 * @return bool
 	 */
 	public static function checkDuplicate($label, $excludedIds = array(), $type = self::PRODUCT_AND_SERVICE_TAX) {

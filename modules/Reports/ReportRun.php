@@ -33,6 +33,7 @@ class ReportRunQueryDependencyMatrix {
 	protected $computedMatrix = null;
 
 	/**
+	 * @param string $table
 	 * @return void
 	 */
 	function setDependency($table, array $dependents) {
@@ -40,6 +41,7 @@ class ReportRunQueryDependencyMatrix {
 	}
 
 	/**
+	 * @param string $table
 	 * @return void
 	 */
 	function addDependency($table, $dependent) {
@@ -50,6 +52,9 @@ class ReportRunQueryDependencyMatrix {
 		}
 	}
 
+	/**
+	 * @param string $table
+	 */
 	function getDependents($table) {
 		$this->computeDependencies();
 		return isset($this->computedMatrix[$table]) ? $this->computedMatrix[$table] : array();
@@ -97,6 +102,7 @@ class ReportRunQueryPlanner {
 	protected $reportJoinColumn = false;
 
 	/**
+	 * @param string $table
 	 * @return void
 	 */
 	function addTable($table) {
@@ -105,6 +111,7 @@ class ReportRunQueryPlanner {
 	}
 
 	/**
+	 * @param string $table
 	 * @return bool
 	 */
 	function requireTable($table, $dependencies = null) {
@@ -142,6 +149,10 @@ class ReportRunQueryPlanner {
 		return new ReportRunQueryDependencyMatrix();
 	}
 
+	/**
+	 * @param string $query
+	 * @param string|null $module
+	 */
 	function registerTempTable($query, $keyColumns, $module = null) {
 		if ($this->allowTempTables && !$this->disablePlanner) {
 			global $current_user;
@@ -359,6 +370,7 @@ class ReportRun extends CRMEntity {
 	 *  It sets reportid,primarymodule,secondarymodule,reporttype,reportname for the given reportid
 	 *  To ensure single-instance is present for $reportid
 	 *  as we optimize using ReportRunPlanner and setup temporary tables.
+	 * @param int|string $reportid
 	 */
         function __construct($reportid) {
             $oReport = new Reports($reportid);
@@ -372,6 +384,7 @@ class ReportRun extends CRMEntity {
 			$this->queryPlanner->setReportJoinColumn($oReport->joinColumn);
         }
 	/**
+	 * @param int|string $reportid
 	 * @return void
 	 */
 	function ReportRun($reportid) {
@@ -394,6 +407,7 @@ class ReportRun extends CRMEntity {
 	 * 				      	     )
 	 *
 	 * @param string $outputformat
+	 * @param int|string $reportid
 	 */
 	function getQueryColumnsList($reportid, $outputformat = '') {
 		// Have we initialized information already?
@@ -732,6 +746,7 @@ class ReportRun extends CRMEntity {
 	/** Function to get field columns based on profile
 	 *  @ param $module : Type string
 	 *  returns permitted fields in array format
+	 * @param string $module
 	 */
 	function getaccesfield($module) {
 		global $current_user;
@@ -814,6 +829,7 @@ class ReportRun extends CRMEntity {
 	/** Function to get selectedcolumns for the given reportid
 	 *  @ param $reportid : Type Integer
 	 *  returns the query of columnlist for the selected columns
+	 * @param int|string $reportid
 	 * @return string
 	 */
 	function getSelectedColumnsList($reportid) {
@@ -864,6 +880,7 @@ class ReportRun extends CRMEntity {
 	 *  @ param $value : Type String
 	 *  returns the check query for the comparator
 	 * @param string $datatype
+	 * @param string $columnName
 	 * @return string
 	 */
 	function getAdvComparator($comparator, $value, $datatype = "", $columnName = '') {
@@ -1008,6 +1025,7 @@ class ReportRun extends CRMEntity {
 	 * 					      $tablenamen:$columnnamen:$fieldlabeln:$fieldnamen:$typeofdatan=>$tablenamen.$columnnamen filtercriteria
 	 * 				      	     )
 	 *
+	 * @param int|string $reportid
 	 */
 	function getAdvFilterList($reportid, $forClickThrough = false) {
 		global $adb, $log;
@@ -1525,6 +1543,9 @@ class ReportRun extends CRMEntity {
 		return $advfiltersql;
 	}
 
+	/**
+	 * @param int|string $reportid
+	 */
 	function getAdvFilterSql($reportid) {
 		// Have we initialized information already?
 		if ($this->_advfiltersql !== false) {
@@ -1548,6 +1569,7 @@ class ReportRun extends CRMEntity {
 	 * 					      $tablename1:$columnname1:$fieldlabel1:$fieldname1:$typeofdata1=>$tablename1.$columnname1 filtercriteria,
 	 * 				      	     )
 	 *
+	 * @param int|string $reportid
 	 */
 	function getStdFilterList($reportid) {
 		// Have we initialized information already?
@@ -1758,6 +1780,7 @@ class ReportRun extends CRMEntity {
 	/** Function to get standardfilter for the given reportid
 	 *  @ param $reportid : Type Integer
 	 *  returns the query of columnlist for the selected columns
+	 * @param int|string $reportid
 	 * @return string
 	 */
 	function getStandardCriterialSql($reportid) {
@@ -2034,6 +2057,7 @@ class ReportRun extends CRMEntity {
 	 * 				   $tablename1:$columnname1:$fieldlabel1:fieldname1:typeofdata1=>$tablename1:$columnname1 $sorder,
 	 * 				   $tablename2:$columnname2:$fieldlabel2:fieldname2:typeofdata2=>$tablename2:$columnname2 $sorder)
 	 * This function also sets the return value in the class variable $this->groupbylist
+	 * @param int|string $reportid
 	 */
 	function getGroupingList($reportid) {
 		global $adb;
@@ -2139,6 +2163,7 @@ class ReportRun extends CRMEntity {
 	 *  @ param $reportid : type integer
 	 *  this returns the columns query for the sortorder columns
 	 *  this function also sets the return value in the class variable $this->orderbylistsql
+	 * @param int|string $reportid
 	 * @return string
 	 */
 	function getSelectedOrderbyList($reportid) {
@@ -2186,6 +2211,8 @@ class ReportRun extends CRMEntity {
 	 *  @ param $module : type String
 	 *  @ param $secmodule : type String
 	 *  this returns join query for the given secondary module
+	 * @param string $module
+	 * @param string $secmodule
 	 * @return string
 	 */
 	function getRelatedModulesQuery($module, $secmodule) {
@@ -2278,6 +2305,7 @@ class ReportRun extends CRMEntity {
 	 *  @ param $module : type String
 	 *  this returns join query for the given module
 	 * @param string $type
+	 * @param string $module
 	 * @return string
 	 */
 	function getReportsQuery($module, $type = '') {
@@ -3030,6 +3058,7 @@ class ReportRun extends CRMEntity {
 	 * @param string $type
 	 * @param bool $startLimit
 	 * @param bool $endLimit
+	 * @param int|string $reportid
 	 */
 	function sGetSQLforReport($reportid, $filtersql, $type = '', $chartReport = false, $startLimit = false, $endLimit = false) {
 		global $log;
@@ -4063,6 +4092,9 @@ class ReportRun extends CRMEntity {
 	}
 
 	//<<<<<<<new>>>>>>>>>>
+	/**
+	 * @param int|string $reportid
+	 */
 	function getColumnsTotal($reportid) {
 		// Have we initialized it already?
 		if ($this->_columnstotallist !== false) {
@@ -4234,6 +4266,7 @@ class ReportRun extends CRMEntity {
 	/** function to get query for the columns to total for the given reportid
 	 *  @ param $reportid : Type integer
 	 *  This returns columnstoTotal query for the reportid
+	 * @param int|string $reportid
 	 * @return string
 	 */
 	function getColumnsToTotalColumns($reportid) {
@@ -4618,6 +4651,9 @@ class ReportRun extends CRMEntity {
 		fclose($fp);
 	}
 
+	/**
+	 * @param int|string $reportId
+	 */
 	function getGroupByTimeList($reportId) {
 		global $adb;
         // Have we initialized information already?
@@ -4662,6 +4698,7 @@ class ReportRun extends CRMEntity {
 	}
 
 	/**
+	 * @param int|string $reportid
 	 * @return string
 	 */
 	function GetFirstSortByField($reportid) {

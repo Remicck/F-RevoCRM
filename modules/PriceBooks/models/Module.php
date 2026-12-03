@@ -146,6 +146,7 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function returns export query - deprecated
 	 * @param string $where
+	 * @param CRMEntity $focus
 	 * @return string export query
 	 */
 	public function getExportQuery($focus, $query) {

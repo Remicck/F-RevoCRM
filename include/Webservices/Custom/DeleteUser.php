@@ -11,6 +11,7 @@
  require_once("include/events/include.inc");
 /**
  * @author MAK
+ * @param int|string $id
  * @return array<string, string>
  */
 

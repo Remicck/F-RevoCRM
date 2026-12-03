@@ -79,6 +79,7 @@ class Vendors extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function save_module($module)
@@ -87,6 +88,8 @@ class Vendors extends CRMEntity {
 
 	/**	function used to get the list of products which are related to the vendor
 	 *	@param int $id - vendor id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 *	@return array - array which will be returned from the function GetRelatedList
 	 */
 	function get_products($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -146,6 +149,8 @@ class Vendors extends CRMEntity {
 
 	/**	function used to get the list of purchase orders which are related to the vendor
 	 *	@param int $id - vendor id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 *	@return array - array which will be returned from the function GetRelatedList
 	 */
 	function get_purchase_orders($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -235,6 +240,8 @@ class Vendors extends CRMEntity {
 
 	/**	function used to get the list of contacts which are related to the vendor
 	 *	@param int $id - vendor id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 *	@return array - array which will be returned from the function GetRelatedList
 	 */
 	function get_contacts($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -334,6 +341,9 @@ class Vendors extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	* @param int|string $id
+	* @param int|string $cur_tab_id
+	* @param int|string $rel_tab_id
 	* @return array<string, string>
 	*/
 	function get_emails($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -397,6 +407,8 @@ class Vendors extends CRMEntity {
 	 * returns the query string formed on fetching the related data for report for primary module
 	 */
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
 	 * @return string
 	 */
 	function generateReportsQuery($module, $queryPlanner) {
@@ -424,6 +436,9 @@ class Vendors extends CRMEntity {
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule, $queryPlanner, $reportid = false) {
@@ -467,6 +482,7 @@ class Vendors extends CRMEntity {
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule){
@@ -482,6 +498,8 @@ class Vendors extends CRMEntity {
 
 	// Function to unlink all the dependent entities of the given Entity by Id
 	/**
+	 * @param string $module
+	 * @param int|string $id
 	 * @return void
 	 */
 	function unlinkDependencies($module, $id) {
@@ -559,6 +577,9 @@ class Vendors extends CRMEntity {
 
 	// Function to unlink an entity with given Id from another entity
 	/**
+	 * @param int|string $id
+	 * @param string $return_module
+	 * @param int|string $return_id
 	 * @return void
 	 */
 	function unlinkRelationship($id, $return_module, $return_id) {

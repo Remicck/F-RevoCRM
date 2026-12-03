@@ -146,6 +146,7 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 	}
 
 	/**
+	 * @param int|string $recordId
 	 * @return void
 	 */
 	public function updateShowBundlesOption($recordId, $value) {

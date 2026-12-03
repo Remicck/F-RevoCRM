@@ -85,6 +85,10 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 		return $this->getPicklistValues();
 	}
 	
+	/**
+	 * @param int|string|bool $record
+	 * @param bool $removeTags
+	 */
 	public function getDisplayValue($value, $record=false, $recordInstance = false, $removeTags = false) {
 		if ($this->getName() === 'enabled') {
 			$moduleName = 'Settings:Webforms';

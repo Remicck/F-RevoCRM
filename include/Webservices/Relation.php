@@ -8,6 +8,12 @@
  * All Rights Reserved.
  ************************************************************************************/
 
+/**
+ * @param string $module
+ * @param CRMEntity $focus
+ * @param string $query
+ * @param int|string $id
+ */
 function GetRelatedList($module,$relatedmodule,$focus,$query,$button,$returnset,$id='',$edit_val='',$del_val='',$skipActions=false) {
 	return array( 'query' => $query , 'entries' => array() );
 }
@@ -16,6 +22,7 @@ function GetRelatedList($module,$relatedmodule,$focus,$query,$button,$returnset,
  * Function that returns Activity History Query
  * @param string $parentmodule
  * @param string $query
+ * @param int|string $id
  * @return string
  */
 function GetHistory($parentmodule,$query,$id){

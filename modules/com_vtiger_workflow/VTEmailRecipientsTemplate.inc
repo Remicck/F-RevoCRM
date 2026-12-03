@@ -23,6 +23,7 @@ class VTEmailRecipientsTemplate extends VTSimpleTemplate {
 	}
 
 	/**
+	 * @param string $fieldname
 	 * @return bool
 	 */
 	protected function useValue($data, $fieldname) {

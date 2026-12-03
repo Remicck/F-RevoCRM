@@ -9,6 +9,7 @@
  *************************************************************************************/
 	
 	/**
+	 * @param string $username
 	 * @return array<string, int|string>
 	 */
 	function vtws_getchallenge($username){

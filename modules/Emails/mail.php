@@ -29,6 +29,7 @@ require_once 'include/utils/VTCacheUtils.php';
   * @param string $emailid
   * @param string|int $logo
   * @param bool $useGivenFromEmailAddress
+  * @param string $module
   * @return bool|int|string
   */
 function send_mail($module,$to_email,$from_name,$from_email,$subject,$contents,$cc='',$bcc='',$attachment='',$emailid='',$logo='', $useGivenFromEmailAddress=false,$useSignature = 'Yes',$inReplyToMessageId='')
@@ -196,6 +197,7 @@ function addSignature($contents, $fromname, $fromEmail = '') {
   * @param string $attachment
   * @param string $emailid
   * @param int|string $logo
+  * @param string $module
   * @return void
   */
 function setMailerProperties($mail,$subject,$contents,$from_email,$from_name,$to_email,$attachment='',$emailid='',$module='',$logo='')
@@ -468,6 +470,7 @@ function MailSend($mail)
 /**	Function to get the Parent email id from HelpDesk to send the details about the ticket via email
   *	$returnmodule -- Parent module value. Contact or Account for send email about the ticket details
   *	$parentid -- id of the parent ie., contact or vtiger_account
+  * @param int|string $parentid
   */
 function getParentMailId($parentmodule,$parentid)
 {
@@ -644,6 +647,7 @@ function isUserInitiated() {
 
 /**
  * Function to get the group users Email ids
+ * @param int|string $groupId
  */
 function getDefaultAssigneeEmailIds($groupId) {
 	global $adb;

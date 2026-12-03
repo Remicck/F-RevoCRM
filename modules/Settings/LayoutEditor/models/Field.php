@@ -122,6 +122,8 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 	}
 
 	/**
+	 * @param int|string $blockId
+	 * @param string|bool $moduleName
 	 * @return void
 	 */
 	public static function makeFieldActive($fieldIdsList=array(), $blockId, $moduleName = false) {

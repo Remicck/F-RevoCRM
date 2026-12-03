@@ -75,6 +75,7 @@ class Reports_ChartActions_Action extends Vtiger_Action_Controller {
     }
     
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	function unpinChartFromDashboard($request) {

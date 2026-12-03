@@ -794,6 +794,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	}
 	
 	/**
+	 * @param int|string $userId
 	 * @return bool
 	 */
 	public function isFirstTimeLogin($userId) {
@@ -816,6 +817,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * to whom records should be assigned
 	 */
 	/**
+	 * @param int|string $userId
 	 * @return void
 	 */
 	public static function deleteUserPermanently($userId, $newOwnerId) {
@@ -863,6 +865,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to return user object from preference file.
+	 * @param int|string $userId
 	 * @return Users_Record_Model
 	 */
 	public static function getInstanceFromPreferenceFile($userId) {

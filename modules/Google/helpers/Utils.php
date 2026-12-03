@@ -120,6 +120,7 @@ class Google_Utils_Helper {
     }
 
     /**
+     * @param int|string $userId
      * @return bool
      */
     static function hasSettingsForUser($userId,$source_module) {
@@ -155,6 +156,7 @@ class Google_Utils_Helper {
     }
     
     /**
+     * @param string $sourceModule
      * @return void
      */
     static function saveFieldMappings($sourceModule, $fieldMappings) {
@@ -195,6 +197,9 @@ class Google_Utils_Helper {
         }
     }
     
+    /**
+     * @param string $module
+     */
     static function getSyncDirectionForUser($user = false, $module = 'Contacts') {
         if(!$user) $user = Users_Record_Model::getCurrentUserModel();
         if(!Google_Utils_Helper::hasSettingsForUser($user->getId(),$module)) {

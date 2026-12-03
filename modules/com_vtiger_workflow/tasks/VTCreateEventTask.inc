@@ -53,6 +53,7 @@ class VTCreateEventTask extends VTTask{
 	}
 
 	/**
+	 * @param VTEntityData $entityData
 	 * @return void
 	 */
 	public function doTask($entityData){
@@ -264,6 +265,7 @@ class VTCreateEventTask extends VTTask{
 	}
 
 	/**
+	 * @param VTEntityData $entityData
 	 * @return string
 	 */
 	private function calculateDate($entityData, $days, $direction, $datefield){

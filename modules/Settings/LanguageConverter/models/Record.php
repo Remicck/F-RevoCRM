@@ -63,6 +63,7 @@ class Settings_LanguageConverter_Record_Model extends Settings_Vtiger_Record_Mod
     }
 
     /**
+     * @param int|string $id
      * @return Settings_LanguageConverter_Record_Model
      */
     public static function getInstanceById($id) {

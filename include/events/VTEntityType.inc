@@ -11,6 +11,9 @@
 require_once('include/events/SqlResultIterator.inc');
 
 class VTEntityType{
+	/**
+	 * @param PearDatabase $adb
+	 */
 	function __construct($adb, $setype){
 		$this->moduleName=$setype;
 		require_once("modules/".$setype."/".$setype.".php"); 
@@ -42,6 +45,7 @@ class VTEntityType{
 	}
 	
 	/**
+	 * @param string $fieldName
 	 * @return VTFieldType
 	 */
 	function getFieldType($fieldName){

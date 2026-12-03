@@ -260,6 +260,7 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return Inventory_TaxRecord_Model
 	 */
 	public static function getInstanceById($id, $type = self::PRODUCT_AND_SERVICE_TAX) {

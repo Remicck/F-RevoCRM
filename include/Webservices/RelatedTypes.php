@@ -8,6 +8,9 @@
  * All Rights Reserved.
  *************************************************************************************/
 
+/**
+ * @param string $elementType
+ */
 function vtws_relatedtypes($elementType, $user) {
     global $adb, $log;
 

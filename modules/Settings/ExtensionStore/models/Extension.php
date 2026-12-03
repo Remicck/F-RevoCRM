@@ -227,6 +227,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get all availible extensions
 	 * @param object $xmlContent
+	 * @param int|string|null $id
 	 * @return array list of extensions <Settings_ExtensionStore_Extension_Model>
 	 */
 	public function getListings($id = null, $type = 'Extension') {

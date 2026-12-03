@@ -207,6 +207,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	/**
 	 * Function which provides the records for the current view
 	 * @param bool $skipRecords - List of the RecordIds to be skipped
+	 * @param string|bool $module
 	 * @return array List of RecordsIds
 	 */
 	public function getRecordIds($skipRecords=false, $module= false) {
@@ -920,6 +921,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return string
 	 */
 	public static function getCreateViewUrl($moduleName) {

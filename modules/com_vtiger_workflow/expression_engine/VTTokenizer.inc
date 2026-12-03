@@ -8,16 +8,23 @@
  * All Rights Reserved.
  ******************************************************************************/
 class VTExpressionToken{
+	/**
+	 * @param string $label
+	 */
 	function __construct($label){
 		$this->label = $label;
 	}
 }
 
+/**
+ * @param string $token
+ */
 function _vt_processtoken_id($token){
 	return $token;
 }
 
 /**
+ * @param string $token
  * @return VTEXpressionSymbol
  */
 function _vt_processtoken_symbol($token){

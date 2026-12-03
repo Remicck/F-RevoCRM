@@ -77,6 +77,9 @@ class VTWSEntityType{
 	
 	
 	
+	/**
+	 * @param string $fieldName
+	 */
 	function getFieldLabel($fieldName){
 		if(!isset($this->fieldLabels)){
 			$this->getFieldLabels();
@@ -94,6 +97,9 @@ class VTWSEntityType{
 		return $this->fieldLabels;
 	}
 	
+	/**
+	 * @param string $fieldName
+	 */
 	function getFieldType($fieldName){
 		if(!isset($this->fieldTypes[$fieldName])){
 			$fields = $this->description['fields'];

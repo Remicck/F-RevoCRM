@@ -12,6 +12,9 @@ include_once dirname(__FILE__) . '/../api/ws/FetchRecordWithGrouping.php';
 
 class Mobile_UI_SearchConfig extends Mobile_WS_FetchRecordWithGrouping {
 	
+	/**
+	 * @param string $moduleName
+	 */
 	function cachedModule($moduleName) {
 		$modules = $this->sessionGet('_MODULES'); // Should be available post login
 		foreach($modules as $module) {
@@ -22,12 +25,16 @@ class Mobile_UI_SearchConfig extends Mobile_WS_FetchRecordWithGrouping {
 	
 	/**
 	 * @param list<string> $fieldnames
+	 * @param string $module
 	 * @return void
 	 */
 	function cacheSearchFields($module, $fieldnames) {
 		$this->sessionSet("_MODULE.{$module}.SEARCHFIELDS", $fieldnames);
 	}
 	
+	/**
+	 * @param string $module
+	 */
 	function cachedSearchFields($module) {
 		$cachekey = "_MODULE.{$module}.SEARCHFIELDS";
 		return $this->sessionGet($cachekey, array());

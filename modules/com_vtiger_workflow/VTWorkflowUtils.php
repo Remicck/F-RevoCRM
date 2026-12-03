@@ -85,6 +85,7 @@ class VTWorkflowUtils {
 
 	/**
 	 * The the webservice entity type of an EntityData object
+	 * @param VTEntityData $entityData
 	 */
 	function toWSModuleName($entityData) {
 		$moduleName = $entityData->getModuleName();
@@ -101,6 +102,7 @@ class VTWorkflowUtils {
 	/**
 	 * Insert redirection script
 	 * @param string $to
+	 * @param string $message
 	 * @return void
 	 */
 	function redirectTo($to, $message) {
@@ -126,6 +128,7 @@ class VTWorkflowUtils {
 	 */
 
 	/**
+	 * @param string $modulename
 	 * @return bool
 	 */
 	public static function checkModuleWorkflow($modulename) {
@@ -136,6 +139,9 @@ class VTWorkflowUtils {
 		return $result;
 	}
 
+	/**
+	 * @param PearDatabase $adb
+	 */
 	function vtGetModules($adb) {
 		$modules_not_supported = array('Emails', 'PBXManager');
 		$sql = "select distinct vtiger_field.tabid, name

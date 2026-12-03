@@ -15,6 +15,10 @@ class VtigerWebserviceObject{
 	private $handlerPath;
 	private $handlerClass;
 	
+	/**
+	 * @param int|string $entityId
+	 * @param string $entityName
+	 */
 	private function __construct($entityId,$entityName,$handler_path,$handler_class)
 	{
 		$this->id = $entityId;
@@ -30,6 +34,8 @@ class VtigerWebserviceObject{
 	}
 	
 	/**
+	 * @param int|string $entityId
+	 * @param string $entityName
 	 * @return void
 	 */
 	private function VtigerWebserviceObject($entityId,$entityName,$handler_path,$handler_class){
@@ -43,6 +49,8 @@ class VtigerWebserviceObject{
 	private static $_fromNameCache = array();
 		
 	/**
+	 * @param PearDatabase $adb
+	 * @param string $entityName
 	 * @return VtigerWebserviceObject
 	 */
 	static function fromName($adb,$entityName){
@@ -80,6 +88,8 @@ class VtigerWebserviceObject{
 	private static $_fromIdCache = array();	
 	
 	/**
+	 * @param PearDatabase $adb
+	 * @param int|string $entityId
 	 * @return VtigerWebserviceObject
 	 */
 	static function fromId($adb,$entityId){		
@@ -108,6 +118,8 @@ class VtigerWebserviceObject{
 	}
 	
 	/**
+	 * @param PearDatabase $adb
+	 * @param string $query
 	 * @return VtigerWebserviceObject
 	 */
 	static function fromQuery($adb,$query){

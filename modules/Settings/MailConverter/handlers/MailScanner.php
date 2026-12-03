@@ -150,6 +150,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Apply all the rules configured for a mailbox on the mailrecord.
+	 * @param int|string $messageid
 	 */
 	function applyRule($mailscannerrule, $mailrecord, $mailbox, $messageid) {
 		// If no actions are set, don't proceed
@@ -270,6 +271,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Lookup Contact record based on the email given.
+	 * @param string $email
 	 */
 	function LookupContact($email) {
 		global $adb;
@@ -296,6 +298,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Lookup Lead record based on the email given.
+	 * @param string $email
 	 */
 	function LookupLead($email) {
 		global $adb;
@@ -322,6 +325,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Lookup Account record based on the email given.
+	 * @param string $email
 	 */
 	function LookupAccount($email) {
 		global $adb;
@@ -391,6 +395,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Get Account record information based on email.
+	 * @param string $email
 	 */
 	function GetAccountRecord($email, $accountid = false) {
 		require_once('modules/Accounts/Accounts.php');
@@ -415,6 +420,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Get Contact record information based on email.
+	 * @param string $email
 	 */
 	function GetContactRecord($email, $contactid = false) {
 		require_once('modules/Contacts/Contacts.php');
@@ -441,6 +447,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Get Lead record information based on email.
+	 * @param string $email
 	 */
 	function GetLeadRecord($email) {
 		require_once('modules/Leads/Leads.php');

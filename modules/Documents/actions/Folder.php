@@ -54,6 +54,7 @@ class Documents_Folder_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	public function save($request) {
@@ -95,6 +96,7 @@ class Documents_Folder_Action extends Vtiger_Action_Controller {
 
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	public function delete($request) {

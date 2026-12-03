@@ -82,6 +82,8 @@ class CustomerPortal_ForgotPassword extends CustomerPortal_API_Abstract {
 	}
 
 	/**
+	 * @param string $username
+	 * @param string $password
 	 * @return bool
 	 */
 	function authenticatePortalUser($username, $password) {

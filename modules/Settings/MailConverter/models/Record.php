@@ -166,6 +166,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 	 * Encrypt/Decrypt input.
 	 * @access private
 	 * @param bool $encrypt
+	 * @param string $password
 	 * @return bool|string
 	 */
 	function __crypt($password, $encrypt=true) {
@@ -389,10 +390,16 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 
     }
 
+	/**
+	 * @param Vtiger_Field_Model $fieldModel
+	 */
 	public function isFieldEditable($fieldModel) {
 		return $fieldModel->isEditable();
 	}
 
+	/**
+	 * @param string $fieldName
+	 */
 	public function getDisplayValue($fieldName) {
         $value = $this->get($fieldName);
         if($fieldName == 'isvalid') {

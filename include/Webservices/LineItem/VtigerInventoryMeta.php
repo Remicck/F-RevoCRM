@@ -48,6 +48,9 @@ class VtigerInventoryMeta extends VtigerCRMObjectMeta {
 		}
 	}
 
+	/**
+	 * @param string $tableName
+	 */
 	function getFieldArrayFromTaxRow($row, $tableName, $prefix) {
 		$field = array();
 		$field['fieldname'] = $row->taxname;

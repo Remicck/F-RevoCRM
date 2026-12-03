@@ -633,6 +633,7 @@ class Calendar_RepeatEvents {
 	}
     
 	/**
+	 * @param int|string $parentId
 	 * @return void
 	 */
 	static function deleteRepeatEvents($parentId) {

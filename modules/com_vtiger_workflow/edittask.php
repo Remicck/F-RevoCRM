@@ -17,6 +17,7 @@ require_once("VTTaskManager.inc");
 require_once("VTWorkflowManager.inc");
 require_once("VTWorkflowUtils.php");
 	/**
+	 * @param PearDatabase $adb
 	 * @return void
 	 */
 	function vtTaskEdit($adb, $request, $current_language, $app_strings){

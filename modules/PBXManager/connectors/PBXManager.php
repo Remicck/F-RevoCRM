@@ -324,6 +324,7 @@ class PBXManager_PBXManager_Connector {
      * Function to make outbound call 
      * @param string $number (Customer)
      * @param string $recordid
+     * @param int|string $record
      * @return bool
      */
     function call($number, $record) {

@@ -36,6 +36,7 @@ class PBXManager_List_View extends Vtiger_List_View {
 	}
 
 	/**
+	 * @param Vtiger_Module_Model $moduleModel
 	 * @return array<string, bool>
 	 */
 	public function getRecordActionsFromModule($moduleModel) {

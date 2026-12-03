@@ -102,6 +102,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return $this
 	 */
 	public function setModule($moduleName) {
@@ -397,6 +398,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the rules
+	 * @param Vtiger_Module_Model $moduleModel
 	 * @return array - Array of Settings_Groups_Record_Model instances
 	 */
 	public static function getAllByModule($moduleModel) {

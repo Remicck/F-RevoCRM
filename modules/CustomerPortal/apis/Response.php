@@ -14,6 +14,7 @@ class CustomerPortal_API_Response {
 	private $result = NULL;
 
 	/**
+	 * @param string $message
 	 * @return void
 	 */
 	function setError($code, $message) {

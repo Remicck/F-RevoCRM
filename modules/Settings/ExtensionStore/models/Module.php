@@ -22,6 +22,7 @@ class Settings_ExtensionStore_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return Settings_ExtensionStore_Module_Model
 	 */
 	public static function getInstance($moduleName = 'ExtensionStore') {

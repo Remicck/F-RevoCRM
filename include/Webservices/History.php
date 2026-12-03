@@ -182,6 +182,9 @@ function vtws_history($element, $user) {
 // vtws_getWebserviceEntityId - seem to be missing the optimization
 // which could pose performance challenge while gathering the changes made
 // this helper function targets to cache and optimize the transformed values.
+/**
+ * @param int|string $id
+ */
 function vtws_history_entityIdHelper($moduleName, $id) {
 	static $wsEntityIdCache = NULL;
 	if ($wsEntityIdCache === NULL) {

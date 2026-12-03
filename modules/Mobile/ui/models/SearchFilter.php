@@ -58,6 +58,9 @@ class Mobile_UI_SearchFilterModel extends Mobile_WS_SearchFilterModel {
 		return $whereClause;
 	}
 	
+	/**
+	 * @param Vtiger_Paging_Model|bool $pagingModel
+	 */
 	function execute($fieldnames, $pagingModel = false) {
 		$selectClause = sprintf("SELECT %s", implode(',', $fieldnames));
 		$fromClause = sprintf("FROM %s", $this->moduleName);
@@ -71,6 +74,7 @@ class Mobile_UI_SearchFilterModel extends Mobile_WS_SearchFilterModel {
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return Mobile_UI_SearchFilterModel
 	 */
 	static function modelWithCriterias($moduleName, $criterias = false) {

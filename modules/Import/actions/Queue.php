@@ -27,6 +27,7 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	public static function add($request, $user) {
@@ -79,6 +80,7 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 	}
 	
 	/**
+	 * @param int|string $importId
 	 * @return void
 	 */
 	public static function finish($user, $importId) {
@@ -123,6 +125,7 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
+	 * @param int|string $importId
 	 * @return void
 	 */
 	public static function remove($importId, $userid = null) {
@@ -168,6 +171,9 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 		return null;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	public static function getImportInfo($module, $user) {
 		$db = PearDatabase::getInstance();
 
@@ -183,6 +189,9 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 		return null;
 	}
 
+	/**
+	 * @param int|string $importId
+	 */
 	public static function getImportInfoById($importId) {
 		$db = PearDatabase::getInstance();
 
@@ -234,6 +243,7 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
+	 * @param int|string $importId
 	 * @return void
 	 */
 	static function updateStatus($importId, $status) {
@@ -242,6 +252,8 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
+	 * @param int|string $importId
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	static function updateQueueInfo($importId, $request) {
@@ -261,6 +273,9 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 		$db->pquery('UPDATE vtiger_import_queue SET status=?, paging=? WHERE importid=?', array($status, $paging, $importId));
 	}
 
+	/**
+	 * @param int|string $importid
+	 */
 	static function getModulenameByImportid($importid) {
 		$db = PearDatabase::getInstance();
 

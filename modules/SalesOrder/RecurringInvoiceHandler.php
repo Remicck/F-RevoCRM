@@ -16,6 +16,7 @@ class RecurringInvoiceHandler extends VTEventHandler {
 	private $entityData;
 	
 	/**
+	 * @param VTEntityData $entityData
 	 * @return void
 	 */
 	public function handleEvent($handlerType, $entityData) {

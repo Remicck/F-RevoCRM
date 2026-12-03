@@ -12,6 +12,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Detail View url for the record
+	 * @param int|string|bool $parentId
 	 * @return string - Record Detail View Url
 	 */
 	public function getDetailViewUrl($parentId = false) {
@@ -536,6 +537,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		$focus->setEmailAccessCountValue($record);
 	}
 
+	/**
+	 * @param int|string $parentId
+	 */
 	public function getClickCountValue($parentId){
 		$db = PearDatabase::getInstance();
 
@@ -555,6 +559,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		return $db->query_result($result, 0, 'access_count');
 	}
 
+	/**
+	 * @param int|string $parentId
+	 */
 	public static function getTrackingInfo($emailIds,$parentId) {
 		if(!is_array($emailIds)) {
 			$emailIds = array($emailIds);
@@ -591,6 +598,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		return $this->get('email_flag');
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	function getEntityType($id) {
 		$db = PearDatabase::getInstance();
 		$moduleModel = $this->getModule();
@@ -687,6 +697,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Sender Name for the email
+	 * @param string|bool $relatedModule
 	 * @return string Sender Name or Email
 	 */
 	public function getSenderName($relatedModule = false, $relatedRecordId = false) {
@@ -722,6 +733,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * @param string $type
+	 * @param int|string $crmid
 	 */
 	public function convertUrlsToTrackUrls($content, $crmid, $type = 'html') {
 		if ($this->isEmailTrackEnabled()) {
@@ -753,6 +765,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		return $content;
 	}
 
+	/**
+	 * @param int|string $parentId
+	 */
 	public function getTrackUrlForClicks($parentId, $redirectUrl = false, $linkName = false) {
                 $params = array();
                 $recordId = $this->getId();
@@ -768,6 +783,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	 * Function to save email lookup value for searching
 	 * @param mixed $fieldName
 	 * @param mixed $values
+	 * @param int|string $fieldId
 	 * @return void
 	 */
 	function recieveEmailLookup($fieldId, $values) {
@@ -809,6 +825,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return void
 	 */
 	function replaceMergeTags($id) {

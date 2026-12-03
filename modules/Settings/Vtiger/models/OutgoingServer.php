@@ -75,6 +75,9 @@ class Settings_Vtiger_OutgoingServer_Model extends Settings_Vtiger_Systems_Model
         return $this->defaultLoaded;
     }
     
+    /**
+     * @param Vtiger_Request $request
+     */
     public function save($request){
         vimport('~~/modules/Emails/mail.php');
         $currentUser = Users_Record_Model::getCurrentUserModel();

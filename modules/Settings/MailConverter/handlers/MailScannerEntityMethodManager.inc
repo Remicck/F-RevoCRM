@@ -11,6 +11,9 @@
 
 class MailScannerEntityMethodManager {
 	
+	/**
+	 * @param PearDatabase $adb
+	 */
 	function __construct($adb){
 		$this->adb = $adb;
 		 if (!Vtiger_Utils::CheckTable('vtiger_mailscanner_entitymethod')) {
@@ -45,6 +48,7 @@ $adb->pquery('ALTER TABLE `vtiger_mailscanner_actions`
 	
 	
 	/**
+	 * @param string $moduleName
 	 * @return void
 	 */
 	function addEntityMethod($moduleName, $methodName, $functionPath, $functionName){
@@ -56,6 +60,7 @@ $adb->pquery('ALTER TABLE `vtiger_mailscanner_actions`
 	
 	
 	/**
+	 * @param string $moduleName
 	 * @return void
 	 */
 	function executeMethod($moduleName, $methodName,$params){
@@ -76,6 +81,9 @@ $adb->pquery('ALTER TABLE `vtiger_mailscanner_actions`
 	}
 	}
 	
+	/**
+	 * @param string $moduleName
+	 */
 	function methodsForModule($moduleName){
 		$adb = $this->adb;
 		$result = $adb->pquery("select method_name from vtiger_mailscanner_entitymethod where module_name=?", array($moduleName));

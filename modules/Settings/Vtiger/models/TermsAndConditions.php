@@ -54,6 +54,7 @@ class Settings_Vtiger_TermsAndConditions_Model extends Vtiger_Base_Model{
     }
     
     /**
+     * @param string $moduleName
      * @return Settings_Vtiger_TermsAndConditions_Model
      */
     public static function getInstance($moduleName) {

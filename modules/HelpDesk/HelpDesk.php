@@ -117,6 +117,7 @@ class HelpDesk extends CRMEntity {
 
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function save_module($module)
@@ -153,7 +154,7 @@ class HelpDesk extends CRMEntity {
 
 	/** Function to insert values in vtiger_ticketcomments  for the specified tablename and  module
   	  * @param string $table_name -- table name:: Type varchar
-  	  * @param $module -- module:: Type varchar
+  	  * @param string $module -- module:: Type varchar
  	 * @return void
  	 */
 	function insertIntoTicketCommentTable($table_name, $module)
@@ -210,6 +211,8 @@ class HelpDesk extends CRMEntity {
 
 	/** Function to form the query to get the list of activities
      *  @param  int $id - ticket id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 *	@return array - return an array which will be returned from the function GetRelatedList
      **/
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -481,6 +484,7 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 
 	/** Function to get the update ticket history for the specified ticketid
 	  * @param $id -- $ticketid:: Type Integer
+	 * @param CRMEntity $focus
 	 * @return string
 	 */
 	function constructUpdateLog($focus, $mode, $assigned_group_name, $assigntype)
@@ -605,6 +609,9 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule, $queryPlanner, $reportid = false) {
@@ -664,6 +671,7 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule){
@@ -679,6 +687,9 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 
 	// Function to unlink an entity with given Id from another entity
 	/**
+	 * @param int|string $id
+	 * @param string $return_module
+	 * @param int|string $return_id
 	 * @return void
 	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
@@ -708,6 +719,7 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 
 	/**
 	 * @param bool $toOwner
+	 * @param VTEntityData $entityData
 	 * @return string
 	 */
 	public static function getTicketEmailContents($entityData, $toOwner=false) {
@@ -773,6 +785,7 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 	}
 
 	/**
+	 * @param VTEntityData $entityData
 	 * @return string
 	 */
 	public static function getPortalTicketEmailContents($entityData) {
@@ -817,6 +830,9 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 	}
     
     /**
+     * @param int|string $id
+     * @param int|string $cur_tab_id
+     * @param int|string $rel_tab_id
      * @return array<string, string>
      */
     function get_emails($id, $cur_tab_id, $rel_tab_id, $actions=false) {

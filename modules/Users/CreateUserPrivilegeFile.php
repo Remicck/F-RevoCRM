@@ -17,7 +17,7 @@ require_once('include/utils/GetGroupUsers.php');
 
 
 /** Creates a file with all the user, user-role,user-profile, user-groups informations 
-  * @param $userid -- user id:: Type integer
+  * @param int|string $userid -- user id:: Type integer
   * @returns user_privileges_userid file under the user_privileges directory
  * @return void
  */
@@ -108,7 +108,7 @@ function createUserPrivilegesfile($userid)
 }
 
 /** Creates a file with all the organization default sharing permissions and custom sharing permissins specific for the specified user. In this file the information of the other users whose data is shared with the specified user is stored.   
-  * @param $userid -- user id:: Type integer
+  * @param int|string $userid -- user id:: Type integer
   * @returns sharing_privileges_userid file under the user_privileges directory
  * @return void
  */
@@ -404,8 +404,8 @@ if($handle)
 
 /** Gives an array which contains the information for what all roles, groups and user data is to be shared with the spcified user for the specified module 
 
-  * @param $module -- module name:: Type varchar
-  * @param $userid -- user id:: Type integer
+  * @param string $module -- module name:: Type varchar
+  * @param int|string $userid -- user id:: Type integer
   * @param $def_org_share -- default organization sharing permission array:: Type array
   * @param $current_user_roles -- roleid:: Type varchar
   * @param $parent_roles -- parent roles:: Type varchar
@@ -1599,7 +1599,7 @@ function constructTwoDimensionalCharIntSingleValueArray($var)
 
 
 /** Function to populate the read/wirte Sharing permissions data of user/groups for the specified user into the database 
-  * @param $userid -- user id:: Type integer
+  * @param int|string $userid -- user id:: Type integer
  * @return void
  */
 
@@ -1651,9 +1651,9 @@ function populateSharingtmptables($userid)
 }
 
 /** Function to populate the read/wirte Sharing permissions data for the specified user into the database 
-  * @param $userid -- user id:: Type integer
+  * @param int|string $userid -- user id:: Type integer
   * @param string $enttype -- can have the value of User or Group:: Type varchar
-  * @param $module -- module name:: Type varchar
+  * @param string $module -- module name:: Type varchar
   * @param string $pertype -- can have the value of read or write:: Type varchar
   * @param $var_name_arr - Variable to use instead of including the sharing access again
  * @return void
@@ -1752,10 +1752,10 @@ function populateSharingPrivileges($enttype,$userid,$module,$pertype, $var_name_
 
 
 /** Function to populate the read/wirte Sharing permissions related module data for the specified user into the database 
-  * @param $userid -- user id:: Type integer
+  * @param int|string $userid -- user id:: Type integer
   * @param string $enttype -- can have the value of User or Group:: Type varchar
-  * @param $module -- module name:: Type varchar
-  * @param $relmodule -- related module name:: Type varchar
+  * @param string $module -- module name:: Type varchar
+  * @param string $relmodule -- related module name:: Type varchar
   * @param string $pertype -- can have the value of read or write:: Type varchar
   * @param $var_name_arr - Variable to use instead of including the sharing access again
  * @return void

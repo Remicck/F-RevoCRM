@@ -83,6 +83,7 @@ class Emails extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function save_module($module) {
@@ -171,6 +172,7 @@ class Emails extends CRMEntity {
 
 	/**
 	 * @param int|string|null $id
+	 * @param string $module
 	 * @return void
 	 */
 	function insertIntoAttachment($id, $module) {
@@ -232,6 +234,7 @@ class Emails extends CRMEntity {
 
 	/**
 	 * @param int|string|null $id
+	 * @param string $module
 	 * @return bool
 	 */
 	function saveForwardAttachments($id, $module, $file_details) {
@@ -287,6 +290,9 @@ class Emails extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_contacts($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -453,6 +459,7 @@ class Emails extends CRMEntity {
 
 	/**
 	 * Returns a list of the Emails to be exported
+	 * @param string $where
 	 * @return string
 	 */
 	function create_export_query(&$order_by, &$where) {
@@ -521,6 +528,7 @@ class Emails extends CRMEntity {
 
 	/**
 	 * Used to releate email and Users -- Outlook Plugin
+	 * @param int|string $user_id
 	 * @return void
 	 */
 	function set_emails_user_invitee_relationship($email_id, $user_id) {
@@ -533,6 +541,9 @@ class Emails extends CRMEntity {
 
 	// Function to unlink an entity with given Id from another entity
 	/**
+	 * @param int|string $id
+	 * @param string $return_module
+	 * @param int|string $return_id
 	 * @return void
 	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
@@ -572,6 +583,7 @@ class Emails extends CRMEntity {
 
 	/**
 	 * @param string $tableName
+	 * @param int|string $tabId
 	 * @return bool
 	 */
 	protected function setupTemporaryTable($tableName, $tabId, $user, $parentRole, $userGroups) {
@@ -595,6 +607,7 @@ class Emails extends CRMEntity {
 	* returns the array with table names and fieldnames storing relations between module and this module
 	*/
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule) {
@@ -614,6 +627,9 @@ class Emails extends CRMEntity {
 	* returns the query string formed on fetching the related data for report for secondary module
 	*/
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function generateReportsSecQuery($module, $secmodule, $queryPlanner, $reportid = false){
@@ -684,6 +700,7 @@ class Emails extends CRMEntity {
 //added for attach the generated pdf with email
 /**
  * @param int|string|null $id
+ * @param string $module
  * @return bool
  */
 function pdfAttach($obj, $module, $file_name, $id, $filePath = 'storage/') {
@@ -731,6 +748,7 @@ function pdfAttach($obj, $module, $file_name, $id, $filePath = 'storage/') {
 
 //this function check email fields profile permission as well as field access permission
 /**
+ * @param string $fieldname
  * @return string
  */
 function emails_checkFieldVisiblityPermission($fieldname, $mode='readonly') {

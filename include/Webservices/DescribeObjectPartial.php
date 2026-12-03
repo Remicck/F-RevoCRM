@@ -10,6 +10,9 @@
 
 	include_once 'include/Webservices/DescribeObject.php';
 
+	/**
+	 * @param string $elementType
+	 */
 	function vtws_describe_partial($elementType,$user){
 		
 		global $log,$adb;

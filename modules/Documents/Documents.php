@@ -86,6 +86,7 @@ class Documents extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function save_module($module)
@@ -372,6 +373,7 @@ class Documents extends CRMEntity {
 
 	/**
 	 * Function used to get the sort order for Documents listview
+	 * @param int|string $folderId
 	 * @return String $sorder - sort order for a given folder.
 	 */
 	function getSortOrderForFolder($folderId) {
@@ -388,6 +390,7 @@ class Documents extends CRMEntity {
 
 	/**
 	 * Function used to get the order by value for Documents listview
+	 * @param int|string $folderId
 	 * @return String order by column for a given folder.
 	 */
 	function getOrderByForFolder($folderId) {
@@ -443,6 +446,7 @@ class Documents extends CRMEntity {
 	}
 
 	/**
+	 * @param string $query
 	 * @return void
 	 */
 	function del_create_def_folder($query)
@@ -487,6 +491,7 @@ class Documents extends CRMEntity {
 	 * returns the query string formed on fetching the related data for report for primary module
 	 */
 	/**
+	 * @param string $module
 	 * @return string
 	 */
 	function generateReportsQuery($module,$queryplanner){
@@ -525,6 +530,9 @@ class Documents extends CRMEntity {
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false) {
@@ -570,6 +578,7 @@ class Documents extends CRMEntity {
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule){
@@ -579,6 +588,8 @@ class Documents extends CRMEntity {
 
 	// Function to unlink all the dependent entities of the given Entity by Id
 	/**
+	 * @param string $module
+	 * @param int|string $id
 	 * @return void
 	 */
 	function unlinkDependencies($module, $id) {
@@ -602,6 +613,9 @@ class Documents extends CRMEntity {
 
 	// Function to unlink an entity with given Id from another entity
 	/**
+	 * @param int|string $id
+	 * @param string $return_module
+	 * @param int|string $return_id
 	 * @return void
 	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
@@ -659,6 +673,7 @@ class Documents extends CRMEntity {
 
 	/**
 	 * Check the existence of folder by folderid
+	 * @param int|string $folderid
 	 * @return bool
 	 */
 	function isFolderPresent($folderid) {
@@ -670,6 +685,8 @@ class Documents extends CRMEntity {
 
 	/**
 	 * Customizing the restore procedure.
+	 * @param string $modulename
+	 * @param int|string $id
 	 * @return void
 	 */
 	function restore($modulename, $id) {
@@ -700,6 +717,9 @@ class Documents extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
+	 * @param string $fieldname
+	 * @param int|string $srcrecord
 	 * @return string|null
 	 */
 	function getQueryByModuleField($module, $fieldname, $srcrecord, $query) {
@@ -730,6 +750,9 @@ class Documents extends CRMEntity {
 
 	/**
 	 * Function to get query for related list in Documents module
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_related_list($id, $cur_tab_id, $rel_tab_id,$actions = false) {

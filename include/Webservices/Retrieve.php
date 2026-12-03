@@ -8,6 +8,9 @@
  * All Rights Reserved.
  *************************************************************************************/
 	
+	/**
+	 * @param int|string $id
+	 */
 	function vtws_retrieve($id, $user){
 		
 		global $log,$adb;

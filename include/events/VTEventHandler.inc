@@ -9,6 +9,9 @@
  *************************************************************************************/
 
 	abstract class VTEventHandler{
+		/**
+		 * @param string $name
+		 */
 		public abstract function handleEvent($name, $data);
 	}
 ?>

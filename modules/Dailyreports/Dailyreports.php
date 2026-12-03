@@ -133,6 +133,7 @@ class Dailyreports extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function save_module($module) {
@@ -165,6 +166,9 @@ class Dailyreports extends CRMEntity {
 	}
 
 	/**
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {

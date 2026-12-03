@@ -41,6 +41,7 @@ class Settings_LoginHistory_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to retieve display value for a field
 	 * @param string $fieldName - field name for which values need to get
+	 * @param int|string|bool $recordId
 	 * @return string
 	 */
 	public function getDisplayValue($fieldName, $recordId = false) {

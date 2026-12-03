@@ -34,6 +34,9 @@ class Import_Utils_Helper {
 		return self::$supportedDelimiters;
 	}
 
+	/**
+	 * @param string $moduleName
+	 */
 	public static function getAutoMergeTypes($moduleName) {
 		$mergeTypes = array(self::$AUTO_MERGE_IGNORE => 'Skip');
 		if (Users_Privileges_Model::isPermitted($moduleName, 'EditView')) {
@@ -79,6 +82,7 @@ class Import_Utils_Helper {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return object|null
 	 */
 	public static function getFileReader($request, $user) {
@@ -142,6 +146,7 @@ class Import_Utils_Helper {
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return void
 	 */
 	public static function showImportTableBlockedError($moduleName, $user) {
@@ -180,6 +185,9 @@ class Import_Utils_Helper {
 		Import_Queue_Action::removeForUser($user);
 	}
 
+	/**
+	 * @param string $module
+	 */
 	public static function getAssignedToUserList($module) {
 		$cache = Vtiger_Cache::getInstance();
 		if($cache->getUserList($module,$current_user->id)){
@@ -191,6 +199,9 @@ class Import_Utils_Helper {
 		}
 	}
 
+	/**
+	 * @param string $module
+	 */
 	public static function getAssignedToGroupList($module) {
 		$cache = Vtiger_Cache::getInstance();
 		if($cache->getGroupList($module,$current_user->id)){
@@ -203,6 +214,7 @@ class Import_Utils_Helper {
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return bool
 	 */
 	public static function hasAssignPrivilege($moduleName, $assignToUserId) {

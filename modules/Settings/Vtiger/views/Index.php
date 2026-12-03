@@ -167,6 +167,9 @@ class Settings_Vtiger_Index_View extends Vtiger_Basic_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @param string $moduleName
+	 */
 	public static function getSelectedFieldFromModule($menuModels,$moduleName) {
 		if($menuModels) {
 			foreach($menuModels  as $menuModel) {

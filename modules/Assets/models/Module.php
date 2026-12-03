@@ -11,6 +11,8 @@
 class Assets_Module_Model extends Vtiger_Module_Model {
 
 	/**
+	 * @param string $sourceModule
+	 * @param int|string $record
 	 * @return string|null
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {

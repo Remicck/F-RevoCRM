@@ -61,6 +61,7 @@ class PriceBooks_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 	 * @param <array> $request
 	 */
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	function addRelation($request) {

@@ -111,6 +111,7 @@ class ProjectTask extends CRMEntity {
 	}
 
    /**
+    * @param string $module
     * @return void
     */
    function save_module($module) {
@@ -119,6 +120,9 @@ class ProjectTask extends CRMEntity {
 	/**
 	 * Return query to use based on given modulename, fieldname
 	 * Useful to handle specific case handling for Popup
+	 * @param string $module
+	 * @param string $fieldname
+	 * @param int|string $srcrecord
 	 * @return void
 	 */
 	function getQueryByModuleField($module, $fieldname, $srcrecord) {
@@ -127,6 +131,8 @@ class ProjectTask extends CRMEntity {
 
 	/**
 	 * Get list view query (send more WHERE clause condition if required)
+	 * @param string $module
+	 * @param string $where
 	 * @return string
 	 */
 	function getListQuery($module, $where='') {
@@ -184,6 +190,7 @@ class ProjectTask extends CRMEntity {
 
 	/**
 	 * Apply security restriction (sharing privilege) query part for List view.
+	 * @param string $module
 	 * @return string
 	 */
 	function getListViewSecurityParameter($module) {
@@ -230,6 +237,7 @@ class ProjectTask extends CRMEntity {
 
 	/**
 	 * Create query to export the records.
+	 * @param string $where
 	 * @return string
 	 */
 	function create_export_query($where)
@@ -288,6 +296,7 @@ class ProjectTask extends CRMEntity {
 
 	/**
 	 * Function which will give the basic query to find duplicates
+	 * @param string $module
 	 * @return string
 	 */
 	function getDuplicatesQuery($module,$table_cols,$field_values,$ui_type_arr,$select_cols='') {
@@ -432,6 +441,9 @@ class ProjectTask extends CRMEntity {
 	 * Handle getting dependents list information.
 	 * NOTE: This function has been added to CRMEntity (base class).
 	 * You can override the behavior by re-defining it here.
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	//function get_dependents_list($id, $cur_tab_id, $rel_tab_id, $actions=false) { }
@@ -479,6 +491,7 @@ class ProjectTask extends CRMEntity {
 	}
 
 	/**
+	 * @param int|string $recordId
 	 * @return array<string, string>
 	 */
 	function get_emails($recordId, $currentTabId, $relTabId, $actions=false) {

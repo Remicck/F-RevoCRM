@@ -41,6 +41,7 @@ class VTCreateTodoTask extends VTTask{
 	}
 
 	/**
+	 * @param VTEntityData $entityData
 	 * @return void
 	 */
 	public function doTask($entityData){

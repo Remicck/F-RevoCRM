@@ -16,6 +16,7 @@
  * Param $ext_prod_arr - existing vtiger_products
  * Param $module - module name
  * return type void
+ * @param string $module
  * @return void
  */
 
@@ -49,6 +50,7 @@ function updateStk($product_id,$qty,$mode,$ext_prod_arr,$module)
  * Param $module - module name
  * return type void
  * @param float|int $upd_qty
+ * @param string $module
  * @return bool|null
  */
 
@@ -1148,6 +1150,7 @@ function getPriceDetailsForProduct($productid, $unit_price, $available='availabl
 
 /**	Function used to get the base currency used for the given Product
  *	@param int $productid - product id for which we want to get the id of the base currency
+ * @param string $module
  *  @return int $currencyid - id of the base currency for the given product
  */
 function getProductBaseCurrency($productid,$module='Products') {
@@ -1166,6 +1169,7 @@ function getProductBaseCurrency($productid,$module='Products') {
 /**	Function used to get the conversion rate for the product base currency with respect to the CRM base currency
  *	@param int $productid - product id for which we want to get the conversion rate of the base currency
  *  @param string $mode - Mode in which the function is called
+ * @param string $module
  *  @return number $conversion_rate - conversion rate of the base currency for the given product based on the CRM base currency
  */
 function getBaseConversionRateForProduct($productid, $mode='edit', $module='Products') {
@@ -1194,6 +1198,7 @@ function getBaseConversionRateForProduct($productid, $mode='edit', $module='Prod
 /**	Function used to get the prices for the given list of products based in the specified currency
  *	@param int $currencyid - currency id based on which the prices have to be provided
  *	@param array $product_ids - List of product id's for which we want to get the price based on given currency
+ * @param string $module
  *  @return array $prices_list - List of prices for the given list of products based on the given currency in the form of 'product id' mapped to 'price value'
  */
 function getPricesForProducts($currencyid, $product_ids, $module='Products', $skipActualPrice = false) {
@@ -1288,6 +1293,7 @@ function deductProductsFromStock($recordId) {
 
 // Add Products to stock - status changed to cancel or delete the invoice
 /**
+ * @param int|string $recordId
  * @return void
  */
 function addProductsToStock($recordId) {

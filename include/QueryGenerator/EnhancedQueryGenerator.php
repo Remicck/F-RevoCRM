@@ -12,6 +12,9 @@ require_once 'include/QueryGenerator/QueryGenerator.php';
 
 class EnhancedQueryGenerator extends QueryGenerator {
 
+	/**
+	 * @param string $module
+	 */
 	public function __construct($module, $user) {
 		parent::__construct($module, $user);
 		$this->tableIndexList = array();
@@ -211,6 +214,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 	}
 
 	/**
+	 * @param string $name
 	 * @return string
 	 */
 	public function getSQLColumn($name, $fieldObject = false) {

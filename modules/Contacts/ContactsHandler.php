@@ -9,6 +9,7 @@
  *************************************************************************************/
 
 /**
+ * @param VTEntityData $entityData
  * @return void
  */
 function Contacts_sendCustomerPortalLoginDetails($entityData){

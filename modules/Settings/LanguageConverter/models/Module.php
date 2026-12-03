@@ -54,6 +54,10 @@ class Settings_LanguageConverter_Module_Model extends Settings_Vtiger_Module_Mod
            ) AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
     }
 
+    /**
+     * @param string|null $moduleName
+     * @param string $language
+     */
     public static function convertTranslate($str, $moduleName = null, $language = 'all') {
         if(!self::$isLoaded) {
             self::loadAll();

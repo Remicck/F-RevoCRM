@@ -78,6 +78,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return $this
 	 */
 	public function setModule($moduleName) {
@@ -193,6 +194,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return Settings_Workflows_Record_Model
 	 */
 	public static function getCleanInstance($moduleName) {
@@ -242,6 +244,9 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		return $arr[$executionCondition-1];
 	}
 
+	/**
+	 * @param string $module_name
+	 */
 	function getV7executionConditionAsLabel($executionCondition=null, $module_name) {
 		if($executionCondition == null) {
 			$executionCondition = $this->get('execution_condition');
@@ -314,6 +319,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function returns valuetype of the field filter
+	 * @param string $fieldname
 	 * @return string
 	 */
 	function getFieldFilterValueType($fieldname) {
@@ -466,6 +472,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param int|string $record
 	 * @return void
 	 */
 	public static function updateWorkflowStatus($record, $status){

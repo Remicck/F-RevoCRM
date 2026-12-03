@@ -28,6 +28,9 @@ class Products_ExportData_Action extends Vtiger_ExportData_Action {
 		return $this->allRegions;
 	}
 
+	/**
+	 * @param string|null $format
+	 */
 	public function getHeaders($format=null) {
 		if (!$this->headers) {
 			$translatedHeaders = parent::getHeaders($format);
@@ -56,6 +59,9 @@ class Products_ExportData_Action extends Vtiger_ExportData_Action {
 		return $this->headers;
 	}
 
+	/**
+	 * @param string $format
+	 */
 	public function sanitizeValues($arr, $format) {
 		$recordId = $arr['crmid'];
 		$arr = parent::sanitizeValues($arr, $format);

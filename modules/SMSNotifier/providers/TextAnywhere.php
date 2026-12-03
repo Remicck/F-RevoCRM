@@ -111,6 +111,7 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 	}
 
 	/**
+	 * @param string $email
 	 * @return bool
 	 */
 	private function validEmail($email) {

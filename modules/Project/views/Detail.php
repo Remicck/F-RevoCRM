@@ -16,6 +16,9 @@ class Project_Detail_View extends Vtiger_Detail_View {
         $this->exposeMethod('showChart');
 	}
 
+	/**
+	 * @param Vtiger_Request $request
+	 */
 	public function showModuleSummaryView($request) {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();

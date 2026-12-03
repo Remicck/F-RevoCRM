@@ -367,6 +367,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 	 /**
 	 * Function which provides the records for the current view
 	 * @param bool $skipRecords - List of the RecordIds to be skipped
+	 * @param string $module
 	 * @return array List of RecordsIds
 	 */
 	public function getRecordIds($skipRecords=false, $module, $searchParams = array()) {

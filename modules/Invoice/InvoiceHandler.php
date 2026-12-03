@@ -14,6 +14,8 @@ include_once 'include/Webservices/Retrieve.php';
 class InvoiceHandler extends VTEventHandler {
 
     /**
+     * @param string $eventName
+     * @param VTEntityData $entityData
      * @return void
      */
     function handleEvent($eventName, $entityData) {

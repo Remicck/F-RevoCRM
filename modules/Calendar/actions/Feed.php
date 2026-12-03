@@ -104,6 +104,8 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
+	 * @param string $fieldName
+	 * @param string|null $color
 	 * @return void
 	 */
 	protected function pullDetails($start, $end, &$result, $type, $fieldName, $color = null, $textColor = 'white', $conditions = '', $isOwn = '1') {
@@ -265,6 +267,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		return $conditionQuery;
 	}
 
+	/**
+	 * @param int|string $userId
+	 */
 	protected function getGroupsIdsForUsers($userId) {
 		vimport('~~/include/utils/GetUserGroups.php');
 
@@ -294,6 +299,8 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
+	 * @param int|string|bool $userid
+	 * @param string|null $color
 	 * @return void
 	 */
 	protected function pullEvents($start, $end, &$result, $userid = false, $color = null, $textColor = 'white', $isGroupId = false, $conditions = '') {
@@ -490,6 +497,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
+	 * @param string|null $color
 	 * @return void
 	 */
 	protected function pullTasks($start, $end, &$result, $color = null,$textColor = 'white',$userid = null) {

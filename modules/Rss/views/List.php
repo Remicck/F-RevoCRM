@@ -104,6 +104,7 @@ class Rss_List_View extends Vtiger_Index_View {
 
 		/**
 	 * Function to get the list view header
+	 * @param string $module
 	 * @return array - List of Vtiger_Field_Model instances
 	 */
 	public function getListViewRssHeaders($module) {

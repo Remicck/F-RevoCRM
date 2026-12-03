@@ -13,6 +13,9 @@ include_once 'include/Webservices/Query.php';
 
 class Mobile_WS_Query extends Mobile_WS_FetchRecordWithGrouping {
 	
+	/**
+	 * @param int|string $record
+	 */
 	function processQueryResultRecord(&$record, $user) {
 		$this->resolveRecordValues($record, $user);
 		return $record;

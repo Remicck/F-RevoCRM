@@ -48,6 +48,7 @@ class Settings_LayoutEditor_Block_Model extends Vtiger_Block_Model {
     }
 
     /**
+     * @param Vtiger_Module_Model|bool $moduleModel
      * @return void
      */
     public static function updateFieldSequenceNumber($blockFieldSequence, $moduleModel = false) {

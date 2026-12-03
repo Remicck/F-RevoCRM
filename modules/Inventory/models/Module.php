@@ -60,6 +60,7 @@ class Inventory_Module_Model extends Vtiger_Module_Model {
 	 * @param mixed $recordId
 	 * @param string $functionName
 	 * @param Vtiger_Module_Model $relatedModule
+	 * @param int|string $relationId
 	 * @return string
 	 */
 	public function getRelationQuery($recordId, $functionName, $relatedModule, $relationId) {
@@ -103,6 +104,7 @@ class Inventory_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function returns export query
 	 * @param string $where
+	 * @param CRMEntity $focus
 	 * @return string export query
 	 */
 	public function getExportQuery($focus, $query) {

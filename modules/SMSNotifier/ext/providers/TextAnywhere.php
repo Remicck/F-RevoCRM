@@ -103,6 +103,7 @@ class TextAnywhere implements ISMSProvider {
 	}
 
 	/**
+	 * @param string $email
 	 * @return bool
 	 */
 	private function validEmail($email) {

@@ -11,6 +11,8 @@
 class PBXManagerHandler extends VTEventHandler {
 
     /**
+     * @param string $eventName
+     * @param VTEntityData $entityData
      * @return void
      */
     function handleEvent($eventName, $entityData) {
@@ -38,6 +40,8 @@ class PBXManagerHandler extends VTEventHandler {
     }
 
     /**
+     * @param VTEntityData $entityData
+     * @param string $moduleName
      * @return void
      */
     static function handlePhoneLookUpSaveEvent($entityData, $moduleName) {
@@ -61,6 +65,7 @@ class PBXManagerHandler extends VTEventHandler {
     }
     
     /**
+     * @param VTEntityData $entityData
      * @return void
      */
     static function handlePhoneLookupDeleteEvent($entityData){
@@ -70,6 +75,8 @@ class PBXManagerHandler extends VTEventHandler {
     }
     
     /**
+     * @param VTEntityData $entityData
+     * @param string $moduleName
      * @return void
      */
     protected function handlePhoneLookUpRestoreEvent($entityData, $moduleName) {
@@ -99,6 +106,7 @@ class PBXManagerHandler extends VTEventHandler {
 class PBXManagerBatchHandler extends VTEventHandler {
     
     /**
+     * @param string $eventName
      * @return void
      */
     function handleEvent($eventName, $entityDatas) {

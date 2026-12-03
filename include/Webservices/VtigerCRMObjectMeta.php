@@ -21,6 +21,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 	private $hasDeleteAccess;
 	private $assignUsers;
 
+	/**
+	 * @param VtigerWebserviceObject $webserviceObject
+	 */
 	function __construct($webserviceObject,$user)
 	{
 
@@ -52,6 +55,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		$this->tabId = null;
 	}
 	/**
+	 * @param VtigerWebserviceObject $webserviceObject
 	 * @return void
 	 */
 	function VtigerCRMObjectMeta($webserviceObject,$user){
@@ -369,6 +373,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return parent::getEmailFields();
 	}
 
+	/**
+	 * @param string $fieldName
+	 */
 	function getFieldIdFromFieldName($fieldName){
 		if(!$this->meta){
 			$this->retrieveMeta();
@@ -518,6 +525,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 	}
 
 	/**
+	 * @param int|string $recordId
 	 * @return bool
 	 */
 	function exists($recordId){
@@ -596,6 +604,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 	}
 
 	/**
+	 * @param string $tableName
 	 * @return string
 	 */
 	public function getJoinClause($tableName) {

@@ -16,6 +16,12 @@ require_once("include/ListView/ListViewSession.php");
 require_once("include/ListView/RelatedListViewSession.php");
 
 if(!function_exists('GetRelatedList')) {
+	/**
+	 * @param string $module
+	 * @param CRMEntity $focus
+	 * @param string $query
+	 * @param int|string $id
+	 */
 	function GetRelatedList($module,$relatedmodule,$focus,$query,$button,$returnset,$id='',
 			$edit_val='',$del_val='',$skipActions=false) {
 		return GetRelatedListBase($module, $relatedmodule, $focus, $query, $button, $returnset, $id, $edit_val, $del_val, $skipActions);
@@ -24,6 +30,8 @@ if(!function_exists('GetRelatedList')) {
 
 if(!function_exists('GetHistory')) {
 	/**
+	 * @param string $query
+	 * @param int|string $id
 	 * @return null
 	 */
 	function GetHistory($parentmodule,$query,$id) {
@@ -32,13 +40,13 @@ if(!function_exists('GetHistory')) {
 }
 
 /** Function to get related list entries in detailed array format
-  * @param $module -- modulename:: Type string
+  * @param string $module -- modulename:: Type string
   * @param $relatedmodule -- relatedmodule:: Type string
-  * @param $focus -- focus:: Type object
-  * @param $query -- query:: Type string
+  * @param CRMEntity $focus -- focus:: Type object
+  * @param string $query -- query:: Type string
   * @param $button -- buttons:: Type string
   * @param $returnset -- returnset:: Type string
-  * @param $id -- id:: Type string
+  * @param int|string $id -- id:: Type string
   * @param $edit_val -- edit value:: Type string
   * @param $del_val -- delete value:: Type string
   * @returns $related_entries -- related entires:: Type string array
@@ -52,8 +60,8 @@ function GetRelatedListBase($module,$relatedmodule,$focus,$query,$button,$return
 
 /** Function to get related list entries in detailed array format
   * @param $parentmodule -- parentmodulename:: Type string
-  * @param $query -- query:: Type string
-  * @param $id -- id:: Type string
+  * @param string $query -- query:: Type string
+  * @param int|string $id -- id:: Type string
   * @returns $return_data -- return data:: Type string array
   *
   * @return void
@@ -184,6 +192,8 @@ function getPriceBookRelatedProducts($query,$focus,$returnset='')
 }
 
 /**
+ * @param string $fieldname
+ * @param string $module
  * @return string
  */
 function CheckFieldPermission($fieldname,$module) {
@@ -202,6 +212,7 @@ function CheckFieldPermission($fieldname,$module) {
 /**
  * @param string $tablename
  * @param string $columnname
+ * @param string $module
  */
 function CheckColumnPermission($tablename, $columnname, $module)
 {

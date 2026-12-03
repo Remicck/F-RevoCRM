@@ -376,6 +376,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
     * @return null/group instance
     */
    /**
+    * @param string $name
     * @return Settings_Groups_Record_Model|null
     */
    public static function getInstanceByName($name, $excludedRecordId = array()) {

@@ -14,6 +14,9 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     const lookuptableName = 'vtiger_pbxmanager_phonelookup';
     const entitytableName = 'vtiger_crmentity';
     
+    /**
+     * @param string $moduleName
+     */
     static function getCleanInstance($moduleName = ''){
         return new self;
     }
@@ -107,6 +110,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     
     /**
      * To update Assigned to with user who answered the call 
+     * @param int|string $userid
      * @return bool
      */
     public function updateAssignedUser($userid){
@@ -118,6 +122,9 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
         return true;
     }
     
+    /**
+     * @param string|null $module
+     */
     public static function getInstanceById($phonecallsid, $module=null){
         $db = PearDatabase::getInstance();
         $record = new self();
@@ -153,6 +160,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
      * Function to save/update contact/account/lead record in Phonelookup table on every save
      * @param array $details
      * @param bool $new
+     * @param string $fieldName
      * @return bool
      */
     public function receivePhoneLookUpRecord($fieldName, $details, $new){

@@ -27,6 +27,10 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
 		return new SyncServer();
 	}
 
+	 /**
+	  * @param string $module
+	  * @param string $token
+	  */
 	 public function get($module, $token, $user) {
 		$this->syncModule = $module;
         $this->user = $user;

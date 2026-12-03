@@ -31,6 +31,9 @@ class MailManager_Draft_Model {
 		return new MailManager_DraftFolder_Model('Drafts');
 	}
 
+	/**
+	 * @param string $q
+	 */
 	public function searchDraftMails($q, $type, $page, $limit, $folder) {
 		if($type == "all") {
 			$where = $this->constructAllClause($q);
@@ -43,6 +46,7 @@ class MailManager_Draft_Model {
 	}
 
 	/**
+	 * @param string $query
 	 * @return string
 	 */
 	public function constructAllClause($query) {
@@ -120,6 +124,9 @@ class MailManager_Draft_Model {
 		}
 	}
 
+	/**
+	 * @param Vtiger_Request $request
+	 */
 	public function getDraftMail($request) {
 		$db = PearDatabase::getInstance();
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -166,6 +173,7 @@ class MailManager_Draft_Model {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return bool|int|string|null
 	 */
 	public function saveDraft($request) {
@@ -254,6 +262,9 @@ class MailManager_Draft_Model {
 		return $fromEmail;
 	}
 
+	/**
+	 * @param Vtiger_Request $request
+	 */
 	public function saveAttachment($request) {
 		$db = PearDatabase::getInstance();
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -347,6 +358,7 @@ class MailManager_Draft_Model {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return bool
 	 */
 	public function deleteAttachment($request) {

@@ -10,6 +10,9 @@
 require_once("include/events/SqlResultIterator.inc");
 class VTEntityMethodManager{
 	
+	/**
+	 * @param PearDatabase $adb
+	 */
 	function __construct($adb){
 		$this->adb = $adb;
 	}
@@ -31,6 +34,7 @@ class VTEntityMethodManager{
 	
 	
 	/**
+	 * @param VTEntityData $entityData
 	 * @return void
 	 */
 	function executeMethod($entityData, $methodName){
@@ -46,6 +50,9 @@ class VTEntityMethodManager{
 		}
 	}
 	
+	/**
+	 * @param string $moduleName
+	 */
 	function methodsForModule($moduleName){
 		$adb = $this->adb;
 		$result = $adb->pquery("select method_name from com_vtiger_workflowtasks_entitymethod where module_name=?", array($moduleName));

@@ -9,6 +9,9 @@
  *************************************************************************************/
 class Invoice_Save_Action extends Inventory_Save_Action {
 
+	/**
+	 * @param Vtiger_Request $request
+	 */
 	public function saveRecord($request) {
 		$recordId = $request->get('record');
 

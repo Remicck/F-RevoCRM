@@ -56,6 +56,7 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 	}
 
 	/**
+	 * @param int|string $folderId
 	 * @return array<string, array<string, string>>
 	 */
 	public function getListViewHeadersForVtiger7($folderId){

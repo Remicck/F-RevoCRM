@@ -26,6 +26,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return Vtiger_Base_Model
 	 */
 	public function setId($id) {

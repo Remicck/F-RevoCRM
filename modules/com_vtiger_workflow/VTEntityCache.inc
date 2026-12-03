@@ -11,6 +11,9 @@ require_once 'data/VTEntityDelta.php';
 require_once 'includes/runtime/Cache.php';
 
 class VTWorkflowEntity{
+	/**
+	 * @param int|string $id
+	 */
 	function __construct($user, $id){
 		try {
 				$this->moduleName = null;
@@ -90,11 +93,15 @@ class VTWorkflowEntity{
 		return $this->moduleName;
 	}
 
+	/**
+	 * @param string $fieldName
+	 */
 	function get($fieldName){
 		return $this->data[$fieldName];
 	}
 
 	/**
+	 * @param string $fieldName
 	 * @return void
 	 */
 	function set($fieldName, $value){
@@ -134,6 +141,9 @@ class VTEntityCache{
 	}
 
 	static $_vtWorflow_entity_cache = array();
+	/**
+	 * @param int|string $id
+	 */
 	function forId($id){
 		if($this->cache[$id]==null){
 			$entity = VTEntityCache::getCachedEntity($id);
@@ -147,11 +157,15 @@ class VTEntityCache{
 		return $this->cache[$id];
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	public static function getCachedEntity($id) {
 		return self::$_vtWorflow_entity_cache[$id];
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return void
 	 */
 	public static function setCachedEntity($id, $entity) {
@@ -159,6 +173,7 @@ class VTEntityCache{
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return void
 	 */
 	public static function unsetCachedEntity($id) {

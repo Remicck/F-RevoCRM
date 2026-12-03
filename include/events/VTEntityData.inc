@@ -17,9 +17,9 @@ class VTEntityData{
 	/**
 	 * Get an entity data object.
 	 *
-	 * @param $adb Pear database instance.
-	 * @param $entityId The id of the entity to load.
-	 * @param $moduleName - module name of the record.
+	 * @param PearDatabase $adb Pear database instance.
+	 * @param int|string $entityId The id of the entity to load.
+	 * @param string $moduleName - module name of the record.
 	 * @return The new entity data object.
 	 */
 	static function fromEntityId($adb, $entityId, $moduleName=''){
@@ -50,7 +50,7 @@ class VTEntityData{
 
 	/**
 	 * Get an entity data object.
-	 * @param $adb Pear database instance.
+	 * @param PearDatabase $adb Pear database instance.
 	 * @param string $userId The id of the entity to load.
 	 * @return The new entity data object.
 	 */
@@ -144,11 +144,15 @@ class VTEntityData{
 		return $moduleName;
 	}
 
+	/**
+	 * @param string $fieldName
+	 */
 	function get($fieldName){
 		return $this->focus->column_fields[$fieldName];
 	}
 
 	/**
+	 * @param string $fieldName
 	 * @return void
 	 */
 	function set($fieldName, $value){
@@ -188,6 +192,8 @@ class VTEntityData{
 	}
 
 	/**
+	 * @param PearDatabase $db
+	 * @param int|string $entityId
 	 * @return VTEntityData
 	 */
 	public static function getInstanceByDeletedEntityId($db, $entityId, $moduleName = '') {

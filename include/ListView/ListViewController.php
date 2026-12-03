@@ -35,6 +35,7 @@ class ListViewController {
 	protected $headerSortingEnabled;
 	/**
 	 * @param EnhancedQueryGenerator $generator
+	 * @param PearDatabase $db
 	 */
 	public function __construct($db, $user, $generator) {
 		$this->queryGenerator = $generator;
@@ -60,6 +61,7 @@ class ListViewController {
 	}
 
 	/**
+	 * @param string $name
 	 * @return void
 	 */
 	public function setupAccessiblePicklistValueList($name) {
@@ -146,6 +148,9 @@ class ListViewController {
 		return $headerFields;
 	}
 
+	/**
+	 * @param CRMEntity $focus
+	 */
 	function getListViewRecords($focus, $module, $result) {
 		global $listview_max_textlength, $theme, $default_charset;
 

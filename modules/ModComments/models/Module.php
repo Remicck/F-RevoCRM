@@ -61,6 +61,10 @@ class ModComments_Module_Model extends Vtiger_Module_Model{
 		return array();
 	}
 
+	/**
+	 * @param Users_Record_Model $currentUserModel
+	 * @param Vtiger_Request $request
+	 */
 	static function storeRollupSettingsForUser($currentUserModel, $request) {
 		$db = PearDatabase::getInstance();
 		$userid = $currentUserModel->id;
@@ -85,6 +89,10 @@ class ModComments_Module_Model extends Vtiger_Module_Model{
 		return $rollupSettings;
 	}
 
+	/**
+	 * @param Users_Record_Model $currentUserModel
+	 * @param string $modulename
+	 */
 	static function getRollupSettingsForUser($currentUserModel, $modulename) {
 		$db = PearDatabase::getInstance();
 		$userid = $currentUserModel->id;

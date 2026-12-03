@@ -14,6 +14,7 @@ include_once 'include/Webservices/RelatedTypes.php';
 /**
  * @param string|null $filterClause
  * @param string $query
+ * @param int|string $id
  */
 function vtws_query_related($query, $id, $relatedLabel, $user, $filterClause = null) {
     global $log, $adb;

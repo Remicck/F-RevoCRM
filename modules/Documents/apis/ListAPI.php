@@ -399,6 +399,10 @@ class Documents_ListAPI_Api extends Vtiger_Api_Controller {
 		);
 	}
 
+	/**
+	 * @param PearDatabase $db
+	 * @param int|string $recordId
+	 */
 	private function getFileDetailsForRecord($db, $recordId) {
 		$result = $db->pquery(
 			"SELECT vtiger_attachments.attachmentsid, vtiger_attachments.name

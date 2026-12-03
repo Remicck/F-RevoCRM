@@ -73,6 +73,7 @@ class SMSNotifier_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to check if duplicate option is allowed in DetailView
 	 * @param string $action, $recordId 
+	 * @param int|string $recordId
 	 * @return bool 
 	 */
 	public function isDuplicateOptionAllowed($action, $recordId) { 

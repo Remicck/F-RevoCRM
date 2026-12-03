@@ -164,6 +164,7 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 	 * Function to get the instance of the Menu Item model, given item id and Menu instance
 	 * @param string $name
 	 * @param Settings_Vtiger_Menu_Model $menuModel
+	 * @param int|string $id
 	 * @return Settings_Vtiger_MenuItem_Model instance
 	 */
 	public static function getInstanceById($id, $menuModel=false) {

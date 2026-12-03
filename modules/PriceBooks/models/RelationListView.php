@@ -23,6 +23,9 @@ class PriceBooks_RelationListView_Model extends Vtiger_RelationListView_Model {
 		return $headerFields;
 	}
 
+	/**
+	 * @param Vtiger_Paging_Model $pagingModel
+	 */
 	public function getEntries($pagingModel) {
 		$db = PearDatabase::getInstance();
 		$parentModule = $this->getParentRecordModel()->getModule();

@@ -32,6 +32,7 @@ class Users_MultiFactorAuthentication_Helper {
     // 変更しない場合は、'F-RevoCRM:「ユーザー名」
     /**
      * @param bool|string|null $totp_secret
+     * @param string $username
      * @return string
      */
     public static function getQRcodeUrl($username, $totp_secret) {
@@ -104,6 +105,8 @@ class Users_MultiFactorAuthentication_Helper {
     }
 
     /**
+     * @param int|string $userid
+     * @param string $username
      * @return bool|null
      */
     public static function passkeyLoginVerifyKey($challenge, $credential, $userid, $username) {
@@ -202,6 +205,10 @@ class Users_MultiFactorAuthentication_Helper {
         }
     }
 
+    /**
+     * @param int|string $userid
+     * @param string $username
+     */
     public static function passkeyRegisterVerifyKey($challenge,$credential,$userid,$username) {
         global $log;
         $sessionChallengeResult = self::challengeCompare($challenge);
@@ -354,6 +361,8 @@ class Users_MultiFactorAuthentication_Helper {
 
     // $type: totp or passkey
     /**
+     * @param int|string $userid
+     * @param string $username
      * @return void
      */
     public static function LoginProcess($userid, $username, $type){

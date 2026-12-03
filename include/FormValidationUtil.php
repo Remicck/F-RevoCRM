@@ -15,6 +15,7 @@
  */
 /**
  * Get field validation information
+ * @param int|string $tabid
  */
 function getDBValidationData($tablearray, $tabid='') {
 	return Vtiger_Deprecated::getModuleFieldTypeOfDataInfos($tablearray, $tabid);

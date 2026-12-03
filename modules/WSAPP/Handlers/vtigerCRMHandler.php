@@ -28,6 +28,10 @@ class vtigerCRMHandler extends SyncHandler {
 		$this->assignToChangedRecords = array();
 	}
 
+	/**
+	 * @param string $module
+	 * @param string $token
+	 */
 	public function get($module, $token, $user) {
 		$syncModule = $module;
 		$this->user = $user;
@@ -263,6 +267,9 @@ class vtigerCRMHandler extends SyncHandler {
 		return $crmRecords;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	public function translateTheReferenceFieldIdsToName($records, $module, $user) {
 		$db = PearDatabase::getInstance();
 		global $current_user;

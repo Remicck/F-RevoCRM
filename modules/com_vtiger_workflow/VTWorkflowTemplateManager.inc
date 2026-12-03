@@ -9,6 +9,9 @@
  ********************************************************************************/
 
 class VTWorkflowTemplateManager{
+	/**
+	 * @param PearDatabase $adb
+	 */
 	public function __construct($adb){
 		$this->adb = $adb;
 	}
@@ -37,7 +40,7 @@ class VTWorkflowTemplateManager{
 	/**
 	 * Retrieve a template given it's id
 	 *
-	 * @param $templateId The id of the template
+	 * @param int|string $templateId The id of the template
 	 * @return The template object
 	 */
 	public function retrieveTemplate($templateId){
@@ -70,7 +73,7 @@ class VTWorkflowTemplateManager{
 	/**
 	 * Get template objects for a particular module.
 	 *
-	 * @param $moduleName The name of the module
+	 * @param string $moduleName The name of the module
 	 * @return An array containing template objects
 	 */
 	public function getTemplatesForModule($moduleName){
@@ -126,6 +129,7 @@ class VTWorkflowTemplateManager{
 	 * Delete a template
 	 *
 	 * $templateId The id of the template to delete.
+	 * @param int|string $templateId
 	 * @return void
 	 */
 	public function deleteTemplate($templateId){
@@ -162,7 +166,7 @@ class VTWorkflowTemplateManager{
 	/**
 	 * Load templates form a dumped string
 	 *
-	 * @param $str The string dump generated from dumpAllTemplates
+	 * @param string $str The string dump generated from dumpAllTemplates
 	 * @return void
 	 */
 	public function loadTemplates($str){

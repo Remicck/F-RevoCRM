@@ -65,6 +65,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
         $response->emit();
     }
 
+    /**
+     * @param string $moduleName
+     */
     private function getCustomFieldsCount($moduleName) {
         global $adb;
         $query = "SELECT COUNT(generatedtype) AS cf_count  FROM vtiger_field INNER JOIN vtiger_tab ON vtiger_field.tabid = vtiger_tab.tabid WHERE vtiger_tab.name = ? && vtiger_field.generatedtype = 2";
@@ -276,6 +279,10 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
     }
 
     // 削除した項目の場所に空白項目を置き換える
+    /**
+     * @param int|string $blockId
+     * @param string $sourceModule
+     */
     private function replaceBlankColumn($blockId, $sourceModule, $preSequence, $targetTable)
     {
         global $adb;

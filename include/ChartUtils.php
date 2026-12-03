@@ -347,6 +347,9 @@ Class ChartUtils {
 	}
 
 	//Generates Chart Data in form of an array from the Query Result of reports
+	/**
+	 * @param int|string $reportid
+	 */
 	public static function generateChartDataFromReports($queryResult, $groupbyField, $fieldDetails='', $reportid='') {
 		require_once 'modules/Reports/CustomReportUtils.php';
 		require_once('include/Webservices/Utils.php');
@@ -496,6 +499,9 @@ Class ChartUtils {
 		return $ChartDataArray;
 	}
 
+	/**
+	 * @param int|string $reportid
+	 */
 	public static function getReportBarChart($queryResult, $groupbyField, $fieldDetails, $reportid, $charttype='horizontal') {
 		global $theme;
 		$BarChartDetails = self::generateChartDataFromReports($queryResult, $groupbyField, $fieldDetails, $reportid);
@@ -515,6 +521,9 @@ Class ChartUtils {
 		}
 	}
 
+	/**
+	 * @param int|string $reportid
+	 */
 	public static function getReportPieChart($queryResult, $groupbyField, $fieldDetails, $reportid) {
 		global $theme;
 		$PieChartDetails = self::generateChartDataFromReports($queryResult, $groupbyField, $fieldDetails, $reportid);

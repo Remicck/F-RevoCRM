@@ -12,6 +12,7 @@ class CustomerPortal_Utils {
 
 	/**
 	 * @param string $module
+	 * @param int|string $recordId
 	 */
 	static function getImageDetails($recordId, $module) {
 		global $adb;
@@ -80,6 +81,7 @@ class CustomerPortal_Utils {
 	}
 
 	/**
+	 * @param string $module
 	 * @return bool
 	 */
 	public static function isModuleActive($module) {
@@ -130,6 +132,9 @@ class CustomerPortal_Utils {
 		return $record;
 	}
 
+	/**
+	 * @param string $relatedModule
+	 */
 	static function getRelatedModuleLabel($relatedModule, $parentModule = "Contacts") {
 		$relatedModuleLabel = Vtiger_Cache::get('CustomerPortal', $relatedModule.':label');
 
@@ -154,6 +159,7 @@ class CustomerPortal_Utils {
 
 	/**
 	 * @param bool $withPermissions
+	 * @param string $module
 	 */
 	static function getActiveFields($module, $withPermissions = false) {
 		$activeFields = Vtiger_Cache::get('CustomerPortal', 'activeFields'); // need to flush cache when fields updated at CRM settings
@@ -204,6 +210,8 @@ class CustomerPortal_Utils {
 	}
 
 	/**
+	 * @param string $fieldName
+	 * @param string $module
 	 * @return bool|null
 	 */
 	static function isViewable($fieldName, $module) {
@@ -229,6 +237,7 @@ class CustomerPortal_Utils {
 	}
 
 	/**
+	 * @param string $fieldName
 	 * @return bool
 	 */
 	static function isReferenceType($fieldName, $describe) {
@@ -241,6 +250,7 @@ class CustomerPortal_Utils {
 	}
 
 	/**
+	 * @param string $fieldName
 	 * @return bool
 	 */
 	static function isOwnerType($fieldName, $describe) {
@@ -252,6 +262,9 @@ class CustomerPortal_Utils {
 		return false;
 	}
 
+	/**
+	 * @param string $fieldName
+	 */
 	static function getFieldType($fieldName, $describe) {
 		$fields = $describe['fields'];
 
@@ -275,6 +288,9 @@ class CustomerPortal_Utils {
 		return $mandatoryFields;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	static function isModuleRecordCreatable($module) {
 		global $db;
 		$db = PearDatabase::getInstance();
@@ -284,6 +300,9 @@ class CustomerPortal_Utils {
 		return $createPermission;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	static function isModuleRecordEditable($module) {
 		global $db;
 		$db = PearDatabase::getInstance();
@@ -295,6 +314,9 @@ class CustomerPortal_Utils {
 
 	//Function to get all Ids when mode is set to published.
 
+	/**
+	 * @param string $module
+	 */
 	static function getAllRecordIds($module, $current_user) {
 		$relatedIds = array();
 		$sql = sprintf('SELECT id FROM %s;', $module);

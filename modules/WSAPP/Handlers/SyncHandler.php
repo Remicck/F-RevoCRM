@@ -15,6 +15,10 @@ abstract class SyncHandler{
     protected $syncServer;
     protected $syncModule;
 
+    /**
+     * @param string $module
+     * @param string $token
+     */
     abstract function get($module,$token,$user);
     abstract function put($element,$user);
     abstract function map($element,$user);

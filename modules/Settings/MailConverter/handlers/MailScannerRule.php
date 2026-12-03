@@ -51,6 +51,7 @@ class Vtiger_MailScannerRule {
 	/** DEBUG functionality **/
 	var $debug     = false;
     /**
+     * @param string $message
      * @return void
      */
     function log($message) {

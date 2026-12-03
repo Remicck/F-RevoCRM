@@ -48,6 +48,9 @@ class WebserviceField{
 	private $readOnly = 0;
 	private $isunique = 0;
 
+	/**
+	 * @param PearDatabase $adb
+	 */
 	private function __construct($adb,$row){
 		$this->uitype = $row['uitype'];
 		$this->blockId = $row['block'];
@@ -86,6 +89,7 @@ class WebserviceField{
 
 	/**
 	 * @param int $rowNumber
+	 * @param PearDatabase $adb
 	 * @return WebserviceField
 	 */
 	public static function fromQueryResult($adb,$result,$rowNumber){
@@ -93,6 +97,7 @@ class WebserviceField{
 	}
 
 	/**
+	 * @param PearDatabase $adb
 	 * @return WebserviceField
 	 */
 	public static function fromArray($adb,$row){

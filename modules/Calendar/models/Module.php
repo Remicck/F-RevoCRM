@@ -261,6 +261,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get export query
+	 * @param CRMEntity $focus
+	 * @param string $where
 	 * @return string query;
 	 */
 	public function getExportQuery($focus, $where) {
@@ -328,6 +330,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url to view Details for the module
+	 * @param int|string $id
 	 * @return string - url
 	 */
 	public function getDetailViewUrl($id) {
@@ -336,7 +339,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* To get the lists of sharedids
-	* @param $id --  user id
+	* @param int|string $id --  user id
 	* @returns <Array> $sharedids
 	*/
 	public static function getCaledarSharedUsers($id){
@@ -389,7 +392,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* To get the lists of accessible groups
-	* @param $id --  user id
+	* @param int|string $id --  user id
 	* @returns <Array> accessible groups
 	*/
 	public static function getSharedCalendarGroupsList($id) {
@@ -451,7 +454,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* To get the lists of sharedids and colors
-	* @param $id --  user id
+	* @param int|string $id --  user id
 	* @returns <Array> $sharedUsers
 	*/
 	public static function getCalendarViewTypes($id){
@@ -583,6 +586,9 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		return $moduleFieldsList;
 	}
 
+	/**
+	 * @param int|string $userId
+	 */
 	public static function getCalendarViewTypesToAdd($userId) {
 		$calendarViewTypes = self::getCalendarViewTypes($userId);
 		$moduleViewTypes = self::getDateFieldModulesList();
@@ -606,6 +612,9 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		return $moduleViewTypes;
 	}
 
+	/**
+	 * @param int|string $userId
+	 */
 	public static function getVisibleCalendarViewTypes($userId) {
 		$db = PearDatabase::getInstance();
 
@@ -857,6 +866,9 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		return $recentRecords;
 	}
 
+	/**
+	 * @param Vtiger_Paging_Model $pagingModel
+	 */
 	public function getAllTasksbyPriority($conditions = false, $pagingModel) {
 		global $current_user;
 		$db = PearDatabase::getInstance();

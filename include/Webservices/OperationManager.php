@@ -38,6 +38,10 @@
 		private $preLogin;
 		private $operationId;
 		private $operationParams;
+		/**
+		 * @param PearDatabase $adb
+		 * @param string $format
+		 */
 		function __construct($adb,$operationName,$format, $sessionManager)
 		{
 			$this->format = strtolower($format);
@@ -61,6 +65,8 @@
 			$this->fillOperationDetails($operationName);
 		}
 		/**
+		 * @param PearDatabase $adb
+		 * @param string $format
 		 * @return void
 		 */
 		function OperationManager($adb,$operationName,$format, $sessionManager){

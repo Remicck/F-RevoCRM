@@ -188,6 +188,10 @@ class ListViewSession {
 		return $recordNavigationInfo;
 	}
 
+	/**
+	 * @param string $query
+	 * @param int|string $viewid
+	 */
 	function getRequestCurrentPage($currentModule, $query, $viewid, $queryMode = false) {
 		global $list_max_entries_per_page, $adb;
 		$start = 1;
@@ -220,6 +224,7 @@ class ListViewSession {
 
 	/**
 	 * @param string $query
+	 * @param int|string $viewid
 	 * @return void
 	 */
 	public static function setSessionQuery($currentModule,$query,$viewid){

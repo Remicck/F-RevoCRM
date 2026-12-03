@@ -12,6 +12,9 @@
 	 * Create and trigger events in vtiger
 	 */
 	class VTEventsManager{
+		/**
+		 * @param PearDatabase $adb
+		 */
 		function __construct($adb){
 			$this->adb = $adb;
 		}

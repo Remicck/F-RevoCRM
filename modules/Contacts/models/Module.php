@@ -38,6 +38,7 @@ class Contacts_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function returns the Calendar Events for the module
 	 * @param Vtiger_Paging_Model $pagingModel
+	 * @param int|string|bool $recordId
 	 * @return array
 	 */
 	public function getCalendarActivities($mode, $pagingModel, $user, $recordId = false) {
@@ -253,6 +254,7 @@ class Contacts_Module_Model extends Vtiger_Module_Model {
 	 * @param mixed $recordId
 	 * @param string $functionName
 	 * @param Vtiger_Module_Model $relatedModule
+	 * @param int|string $relationId
 	 * @return string
 	 */
 	public function getRelationQuery($recordId, $functionName, $relatedModule, $relationId) {

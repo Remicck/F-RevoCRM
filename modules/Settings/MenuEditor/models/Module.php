@@ -85,6 +85,7 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return void
 	 */
 	public static function addModuleToApp($moduleName, $parent) {
@@ -110,6 +111,7 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return void
 	 */
 	public static function updateModuleApp($moduleName, $parent, $oldParent = false) {

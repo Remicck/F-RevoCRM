@@ -10,6 +10,9 @@
 
 class Project_RecipientPreferences_View extends Vtiger_RecipientPreferences_View {
 
+	/**
+	 * @param string $moduleName
+	 */
 	protected function getEmailFieldsInfo($moduleName) {
 		$parentEmailFieldsInfo = parent::getEmailFieldsInfo($moduleName);
 		$recipientPrefModel = Vtiger_RecipientPreference_Model::getInstance($moduleName);

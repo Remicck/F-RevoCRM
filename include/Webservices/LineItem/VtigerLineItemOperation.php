@@ -34,6 +34,11 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	private $inActiveTaxList = null;
 	private static $parentCache = array();
 
+	/**
+	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param PearDatabase $adb
+	 * @param Logger $log
+	 */
 	public function __construct($webserviceObject,$user,$adb,$log) {
 		$this->user = $user;
 		$this->log = $log;
@@ -50,6 +55,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param string $elementType
 	 * @return float|int
 	 */
 	protected function getNextId($elementType, $element) {
@@ -118,6 +124,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $lineItemList;
 	}
 
+	/**
+	 * @param string $elementType
+	 */
 	public function _create($elementType, $element){
 		$createdElement = parent::create($elementType, $element);
 		$productId = vtws_getIdComponents($element['productid']);
@@ -279,6 +288,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param int|string $parentId
 	 * @return void
 	 */
 	public function cleanLineItemList($parentId){
@@ -374,6 +384,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $element;
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	public function retrieve($id) {
 		$element = parent::retrieve($id);
 		$element['id'] = $id;
@@ -438,6 +451,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $price;
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	private function getLocationById($lineItemList, $id){
 		foreach ($lineItemList as $index=>$lineItem) {
 			if($lineItem['id'] == $id){
@@ -447,6 +463,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return false;
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	public function delete($id){
 		$element = vtws_retrieve($id, $this->user);
 		if(!empty($element['parent_id'])){
@@ -693,6 +712,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param int|string $parentId
 	 * @return void
 	 */
 	private function resetInventoryStockById($parentId){
@@ -703,6 +723,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		}
 	}
 
+	/**
+	 * @param int|string $parentId
+	 */
 	public function getParentById($parentId){
 		if (empty(self::$parentCache[$parentId])) {
 			self::$parentCache[$parentId] = Vtiger_Functions::jsonEncode(vtws_retrieve($parentId, $this->user));
@@ -711,6 +734,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param int|string $parentId
 	 * @return void
 	 */
 	public function setParent($parentId, $parent) {
@@ -728,6 +752,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		self::$lineItemCache[$parentId] = $updatedList;
 	}
 
+	/**
+	 * @param string $elementType
+	 */
 	public function __create($elementType,$element){
 		$element['id'] = $element['parent_id'];
 		unset($element['parent_id']);
@@ -742,6 +769,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $this->element;
 	}
 
+	/**
+	 * @param string $elementType
+	 */
 	public function describe($elementType) {
 		$describe = parent::describe($elementType);
 		foreach ($describe['fields'] as $key => $list){

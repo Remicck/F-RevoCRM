@@ -55,6 +55,9 @@ class Mobile_WS_Utils {
 	
 	static $moduleWSIdCache = array();
 	
+	/**
+	 * @param string $moduleName
+	 */
 	static function getEntityModuleWSId($moduleName) {
 		
 		if (!isset(self::$moduleWSIdCache[$moduleName])) {
@@ -127,6 +130,9 @@ class Mobile_WS_Utils {
 	
 	static $detectFieldnamesToResolveCache = array();
 	
+	/**
+	 * @param string $module
+	 */
 	static function detectFieldnamesToResolve($module) {
 		global $adb;
 		
@@ -220,6 +226,10 @@ class Mobile_WS_Utils {
 		return $options;
 	}
 	
+	/**
+	 * @param string $module
+	 * @param string $fieldname
+	 */
 	static function fixUIType($module, $fieldname, $uitype) {
 		if ($module == 'Contacts' || $module == 'Leads') {
 			if ($fieldname == 'salutationtype') {
@@ -236,6 +246,7 @@ class Mobile_WS_Utils {
 	}
 	
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	static function fixDescribeFieldInfo($module, &$describeInfo) {
@@ -288,6 +299,9 @@ class Mobile_WS_Utils {
 		}
 	}
 	
+	/**
+	 * @param string $sourceModule
+	 */
 	static function getRelatedFunctionHandler($sourceModule, $targetModule) {
 		global $adb;
 		$relationResult = $adb->pquery("SELECT name FROM vtiger_relatedlists WHERE tabid=? and related_tabid=? and presence=0", array(getTabid($sourceModule), getTabid($targetModule)));
@@ -298,6 +312,7 @@ class Mobile_WS_Utils {
 	
 	/**
 	 * Security restriction (sharing privilege) query part
+	 * @param string $module
 	 * @return string
 	 */
 	static function querySecurityFromSuffix($module, $current_user) {

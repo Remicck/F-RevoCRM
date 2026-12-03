@@ -33,6 +33,7 @@ class VTWS_PreserveGlobal{
 	}
 	
 	/**
+	 * @param string $name
 	 * @return void
 	 */
 	static function restore($name){

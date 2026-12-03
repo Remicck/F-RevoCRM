@@ -58,6 +58,7 @@ class Settings_Workflows_TaskType_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param Vtiger_Module_Model $moduleModel
 	 * @return list<Settings_Workflows_TaskType_Model>
 	 */
 	public static function getAllForModule($moduleModel) {

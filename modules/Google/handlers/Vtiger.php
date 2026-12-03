@@ -12,6 +12,9 @@ vimport('~~/modules/WSAPP/Handlers/vtigerCRMHandler.php');
 vimport('~~/include/Webservices/Utils.php');
 class Google_Vtiger_Handler extends vtigerCRMHandler {
 
+	/**
+	 * @param string $module
+	 */
 	public function translateTheReferenceFieldIdsToName($records, $module, $user) {
 		$db = PearDatabase::getInstance();
 		global $current_user;

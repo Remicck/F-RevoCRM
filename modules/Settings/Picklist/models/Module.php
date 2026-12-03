@@ -11,6 +11,7 @@
 class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 
 	/**
+	 * @param string $fieldName
 	 * @return string
 	 */
 	public function getPickListTableName($fieldName) {
@@ -39,6 +40,10 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 		return $fields;
 	}
 
+	/**
+	 * @param Vtiger_Field_Model $fieldModel
+	 * @param string $color
+	 */
 	public function addPickListValues($fieldModel, $newValue, $rolesSelected = array(), $color = '') {
 		$db = PearDatabase::getInstance();
 		$pickListFieldName = $fieldModel->getName();
@@ -83,6 +88,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string $moduleName
+	 * @param int|string $id
+	 * @param string $color
 	 * @return bool
 	 */
 	public function renamePickListValues($pickListFieldName, $oldValue, $newValue, $moduleName, $id, $rolesList = false, $color = '') {
@@ -144,6 +152,7 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return bool
 	 */
 	public function remove($pickListFieldName , $valueToDeleteId, $replaceValueId , $moduleName) {
@@ -395,6 +404,7 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * @param string $mode
+	 * @param string $moduleName
 	 * @return void
 	 */
 	public function handleLabels($moduleName, $newValues, $oldValues, $mode) {
@@ -597,6 +607,8 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param int|string $id
+	 * @param string $color
 	 * @return bool
 	 */
 	public function updatePicklistColor($pickListFieldName, $id, $color = '') {

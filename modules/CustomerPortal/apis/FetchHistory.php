@@ -169,6 +169,7 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	protected function resolveReferences(&$items, $module, $user) {
@@ -224,6 +225,9 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 		}
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	protected function fetchLabelForUserId($id, $user) {
 		$label = trim(vtws_getName($id, $user));
 		return array('value' => $id, 'label' => $label);

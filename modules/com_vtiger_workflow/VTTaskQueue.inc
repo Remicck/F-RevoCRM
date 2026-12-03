@@ -14,6 +14,9 @@
 	 */
 	class VTTaskQueue{
 		
+        /**
+         * @param PearDatabase $adb
+         */
         public function __construct($adb){
 			$this->adb = $adb;
 		}
@@ -21,8 +24,8 @@
 		/**
 		 * Queue a task for execution.
 		 *
-		 * @param $taskId The id of the task to queue
-		 * @param $entityId The id of the crm entity the task is assiciated with.
+		 * @param int|string $taskId The id of the task to queue
+		 * @param int|string $entityId The id of the crm entity the task is assiciated with.
 		 * @param float|int $when The time after which the task should be executed. This is 
 		 *        an optional value with a default value of 0.
 		 * @return bool
@@ -61,6 +64,7 @@
 		}
 
 	/**
+	 * @param int|string $id
 	 * @return bool
 	 */
 	public function checkEntityExists($id) {

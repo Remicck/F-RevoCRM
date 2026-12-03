@@ -14,6 +14,9 @@ class Mobile_WS_SearchFilterModel extends Mobile_WS_FilterModel {
 	
 	protected $criterias;
 	
+	/**
+	 * @param string $moduleName
+	 */
 	function __construct($moduleName) {
 		$this->moduleName = $moduleName;
 	}
@@ -39,6 +42,9 @@ class Mobile_WS_SearchFilterModel extends Mobile_WS_FilterModel {
 		$this->criterias = $criterias;
 	}
 	
+	/**
+	 * @param Vtiger_Paging_Model|bool $pagingModel
+	 */
 	function execute($fieldnames, $pagingModel = false) {
 		
 		$selectClause = sprintf("SELECT %s", implode(',', $fieldnames));
@@ -60,6 +66,7 @@ class Mobile_WS_SearchFilterModel extends Mobile_WS_FilterModel {
 	}
 	
 	/**
+	 * @param string $moduleName
 	 * @return Mobile_WS_SearchFilterModel
 	 */
 	static function modelWithCriterias($moduleName, $criterias = false) {

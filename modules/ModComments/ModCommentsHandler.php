@@ -15,6 +15,7 @@ require_once 'modules/HelpDesk/HelpDesk.php';
 class ModCommentsHandler extends VTEventHandler {
 
 	/**
+	 * @param string $eventName
 	 * @return void
 	 */
 	function handleEvent($eventName, $data) {
@@ -72,6 +73,7 @@ class ModCommentsHandler extends VTEventHandler {
 
 
 /**
+ * @param VTEntityData $entityData
  * @return void
  */
 function CustomerCommentFromPortal($entityData) {

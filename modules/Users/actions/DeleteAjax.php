@@ -30,6 +30,7 @@ class Users_DeleteAjax_Action extends Vtiger_Delete_Action {
 	}
 
     /**
+     * @param int|string $userid
      * @return void
      */
     public function deleteUserCredential($userid, $credentialId) {

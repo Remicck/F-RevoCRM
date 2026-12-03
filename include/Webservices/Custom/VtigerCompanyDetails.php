@@ -15,6 +15,9 @@ require_once 'include/Webservices/VtigerActorOperation.php';
  * @author MAK
  */
 class VtigerCompanyDetails extends VtigerActorOperation {
+	/**
+	 * @param string $elementType
+	 */
 	public function create($elementType, $element) {
 		$db = PearDatabase::getInstance();
         $params = array();
@@ -53,6 +56,9 @@ class VtigerCompanyDetails extends VtigerActorOperation {
 		return parent::revise($element);
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	public function retrieve($id) {
 		$element = parent::retrieve($id);
 		if (empty($element['logo'])) {

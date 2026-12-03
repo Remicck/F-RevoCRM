@@ -18,6 +18,9 @@ class WorkFlowScheduler {
 	private $user;
 	private $db;
 
+	/**
+	 * @param PearDatabase $adb
+	 */
 	public function __construct($adb) {
 		$util = new VTWorkflowUtils();
 		$adminUser = $util->adminUser();
@@ -321,6 +324,7 @@ class WorkFlowScheduler {
 	/**
 	 * Function parse the value based on the condition
 	 * @param array $condition
+	 * @param Vtiger_Field_Model|bool $fieldModel
 	 * @return string
 	 */
 	function _parseValueForDate($condition,$fieldModel = false) {

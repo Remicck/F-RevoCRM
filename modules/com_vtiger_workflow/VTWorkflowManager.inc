@@ -22,6 +22,9 @@ class VTWorkflowManager{
 	static $ON_SCHEDULE=6;
 	static $MANUAL = 7;
 
+	/**
+	 * @param PearDatabase $adb
+	 */
 	function __construct($adb){
 		$this->adb = $adb;
 	}
@@ -122,6 +125,7 @@ class VTWorkflowManager{
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return array<int, Workflow>
 	 */
 	function getWorkflowsForModule($moduleName){
@@ -202,6 +206,7 @@ class VTWorkflowManager{
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return void
 	 */
 	function delete($id){
@@ -213,6 +218,7 @@ class VTWorkflowManager{
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return object
 	 */
 	function newWorkflow($moduleName){
@@ -256,6 +262,7 @@ class VTWorkflowManager{
 	/**
 	 * Import a json encoded string as a workflow object
 	 *
+	 * @param string $str
 	 * @return The Workflow instance representing the imported workflow.
 	 */
 	public function deserializeWorkflow($str){
@@ -329,6 +336,9 @@ class VTWorkflowManager{
 		return $commentSupportedWorkflowModels;
 	}
 
+	/**
+	 * @param string $moduleName
+	 */
 	public function getInventoryWorkflowsSupportingProductQtyUpdate($moduleName) {
 		$db = $this->adb;
 		$cache = Vtiger_Cache::getInstance();
@@ -389,6 +399,7 @@ class Workflow{
 
 	/**
 	 * @param bool|VTEntityCache $entityCache
+	 * @param int|string $id
 	 */
 	function evaluate($entityCache, $id){
 		if($this->test==""){
@@ -434,6 +445,7 @@ class Workflow{
 	}
 
 	/**
+	 * @param VTEntityData $entityData
 	 * @return void
 	 */
 	function performTasks($entityData,$relatedInfo = false) {
@@ -481,6 +493,7 @@ class Workflow{
 	}
 
 	/**
+	 * @param string|null $label
 	 * @return string|null
 	 */
 	function executionConditionAsLabel($label=null){

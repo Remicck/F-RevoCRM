@@ -71,6 +71,8 @@ abstract class CustomerPortal_API_Abstract {
 	}
 
 	/**
+	 * @param string $username
+	 * @param string $password
 	 * @return bool
 	 */
 	function authenticatePortalUser($username, $password) {
@@ -135,6 +137,9 @@ abstract class CustomerPortal_API_Abstract {
 		return $result[0]['account_id'];
 	}
 
+	/**
+	 * @param string $module
+	 */
 	protected function relatedRecordIds($module, $moduleLabel, $parentId = null) {
 		global $adb, $log;
 		$relatedIds = array();
@@ -165,6 +170,7 @@ abstract class CustomerPortal_API_Abstract {
 	}
 
 	/**
+	 * @param int|string $recordId
 	 * @return bool
 	 */
 	protected function isRecordAccessible($recordId, $module = null, $moduleLabel = null) {
@@ -188,6 +194,7 @@ abstract class CustomerPortal_API_Abstract {
 	}
 
 	/**
+	 * @param int|string $recordId
 	 * @return bool
 	 */
 	protected function isFaqPublished($recordId) {

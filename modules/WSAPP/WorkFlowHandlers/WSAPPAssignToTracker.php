@@ -19,6 +19,8 @@ class WSAPPAssignToTracker extends VTEventHandler{
 	}
 
 	/**
+	 * @param string $eventName
+	 * @param VTEntityData $entityData
 	 * @return void
 	 */
 	function handleEvent($eventName, $entityData) {
@@ -51,6 +53,8 @@ class WSAPPAssignToTracker extends VTEventHandler{
 	}
 
 	/**
+	 * @param string $moduleName
+	 * @param int|string $recordId
 	 * @return bool
 	 */
 	function isAssignToChanged($moduleName,$recordId,$user){

@@ -15,6 +15,7 @@
 class VtigerLineItemMeta extends VtigerCRMActorMeta {
 
 	/**
+	 * @param string $tableName
 	 * @return list<WebserviceField>
 	 */
 	protected function getTableFieldList($tableName) {
@@ -56,6 +57,9 @@ class VtigerLineItemMeta extends VtigerCRMActorMeta {
 		return $tableFieldList;
 	}
 
+	/**
+	 * @param string $name
+	 */
 	private function getTaxLabelFromName($name){
 		$db = PearDatabase::getInstance();
 		$sql = 'SELECT * FROM vtiger_inventorytaxinfo WHERE taxname=? AND deleted=0';
@@ -68,6 +72,9 @@ class VtigerLineItemMeta extends VtigerCRMActorMeta {
 		return null;
 	}
 
+	/**
+	 * @param string $tableName
+	 */
 	protected function getFieldArrayFromDBField($dbField, $tableName) {
 		$mandatoryFieldList = array('parent_id', 'productid', 'quantity');
 		$field = array();

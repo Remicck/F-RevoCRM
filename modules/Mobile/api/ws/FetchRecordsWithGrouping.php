@@ -59,6 +59,9 @@ class Mobile_WS_FetchRecordsWithGrouping extends Mobile_WS_FetchRecordWithGroupi
 		return $response;
 	}
 	
+	/**
+	 * @param string $module
+	 */
 	function fetchRecordsWithId($module, $idlist, $user) {
 		if (empty($idlist)) return array();
 		
@@ -75,6 +78,7 @@ class Mobile_WS_FetchRecordsWithGrouping extends Mobile_WS_FetchRecordWithGroupi
 	
 	/**
 	 * @param bool|object $alert
+	 * @param string $module
 	 */
 	function fetchAlertRecords($module, $alert) {		
 		global $adb;

@@ -62,6 +62,7 @@ class Users_ForgotPassword_Action {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	public static function run($request){

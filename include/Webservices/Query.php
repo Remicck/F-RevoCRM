@@ -10,6 +10,9 @@
 
 	require_once("include/Webservices/QueryParser.php");
 	
+	/**
+	 * @param string $query
+	 */
 	function vtws_query($query,$user){
 		
 		static $vtws_query_cache = array();	

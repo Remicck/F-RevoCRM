@@ -11,6 +11,7 @@
 class ModComments_List_View extends Vtiger_List_View {
 
 	/**
+	 * @param string $moduleName
 	 * @return bool
 	 */
 	public function isEditable($moduleName) {
@@ -18,6 +19,7 @@ class ModComments_List_View extends Vtiger_List_View {
 	}
 
 	/**
+	 * @param string $moduleName
 	 * @return bool
 	 */
 	public function isDeletable($moduleName) {

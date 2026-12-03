@@ -46,6 +46,9 @@ class Mobile_WS_TaxByType extends Mobile_WS_Controller{
         return $recordDetails;
     }
     
+    /**
+     * @param int|string $recordId
+     */
     protected function getCharges($recordId) {
 		global $adb;
 		$chargesAndItsTaxes = array();

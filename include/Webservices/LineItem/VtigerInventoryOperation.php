@@ -17,6 +17,9 @@ require_once 'include/Webservices/Utils.php';
 class VtigerInventoryOperation extends VtigerModuleOperation {
 	public static $CREATE_OPERATI0N;
 
+	/**
+	 * @param string $elementType
+	 */
 	public function create($elementType, $element) {
 		self::$CREATE_OPERATI0N = true;
 		$element = $this->sanitizeInventoryForInsert($element);
@@ -177,6 +180,9 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 		return array_merge($element,$parent);
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	public function retrieve($id) {
 		$element = parent::retrieve($id);
 		$chargesElement = $this->getChargesElement($element['id']);
@@ -211,6 +217,9 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 			return $finalDetails;
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	public function delete($id) {
 		$components = vtws_getIdComponents($id);
 		$parentId = $components[1];
@@ -357,6 +366,9 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 	}
 	/* NOTE: Special case to pull the default setting of TermsAndCondition */
 
+	/**
+	 * @param string $elementType
+	 */
 	public function describe($elementType) {
 		$describe = parent::describe($elementType);
 		$tandc = getTermsAndConditions($elementType);

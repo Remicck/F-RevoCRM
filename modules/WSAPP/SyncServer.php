@@ -253,6 +253,7 @@ class SyncServer {
 
 	/**
 	 * Deregister the application
+	 * @param string $name
 	 */
 	function deregister($name, $key, $user) {
 		if (!empty($name) && !empty($key)) {
@@ -389,6 +390,8 @@ class SyncServer {
 
 	/**
 	 * Share the Create/Update/Delete state information
+	 * @param string $module
+	 * @param string $token
 	 */
 	function get($key, $module, $token, $user) {
 		$db = PearDatabase::getInstance();

@@ -9,6 +9,7 @@
  *************************************************************************************/
 	
 	/**
+	 * @param string $username
 	 * @return Users
 	 */
 	function vtws_login($username,$accessKey){
@@ -38,6 +39,9 @@
 		throw new WebServiceException(WebServiceErrorCode::$INVALIDUSERPWD,"Invalid username or password");
 	}
 	
+	/**
+	 * @param int|string $userId
+	 */
 	function vtws_getActiveToken($userId){
 		global $adb;
 		
@@ -51,6 +55,9 @@
 		return null;
 	}
 	
+	/**
+	 * @param int|string $userId
+	 */
 	function vtws_getUserAccessKey($userId){
 		global $adb;
 		

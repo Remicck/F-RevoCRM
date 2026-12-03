@@ -485,6 +485,7 @@ function insertSelectQuery()
  *
  *
  * @param list<string> $columnname
+ * @param int|string $queryid
  * @return void
  */
 
@@ -508,6 +509,8 @@ function insertSelectColumns($queryid,$columnname)
  * @param string $reportname
  * @param string $description
  * @param string $reporttype
+ * @param int|string $queryid
+ * @param int|string $folderid
  * @return void
  */
 
@@ -527,6 +530,7 @@ function insertReports($queryid,$folderid,$reportname,$description,$reporttype)
  *  as arguments and store the informations in vtiger_reportmodules vtiger_table
  * @param string $primarymodule
  * @param string $secondarymodule
+ * @param int|string $queryid
  * @return void
  */
 
@@ -547,6 +551,7 @@ function insertReportModules($queryid,$primarymodule,$secondarymodule)
  *  as arguments and store the informations sort columns and
  *  and sortorder in vtiger_reportsortcol vtiger_table
  * @param list<array<string, string>> $sortlists
+ * @param int|string $queryid
  * @return void
  */
 
@@ -573,6 +578,7 @@ function insertSortColumns($queryid,$sortlists)
  * @param string $datefilter
  * @param string $startdate
  * @param string $enddate
+ * @param int|string $queryid
  * @return void
  */
 
@@ -592,6 +598,7 @@ function insertStdFilter($queryid,$filtercolumn,$datefilter,$startdate,$enddate)
  *  This function accepts queryid,filters
  *  as arguments and store the informations in vtiger_relcriteria vtiger_table
  * @param list<array<string, string>> $filters
+ * @param int|string $queryid
  * @return void
  */
 

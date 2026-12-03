@@ -171,6 +171,9 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 	}
 
 
+        /**
+         * @param string $fieldName
+         */
         public function getOwnerRoleValue(Vtiger_Request $request, $fieldName) {
             $recordId = $request->get('record');
             $moduleName = $request->getModule();

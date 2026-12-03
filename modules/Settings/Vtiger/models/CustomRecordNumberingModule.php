@@ -24,6 +24,7 @@ class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Mo
 	/**
 	 * Function to get Instance of this module
 	 * @param string $moduleName
+	 * @param int|string|bool $tabId
 	 * @return Settings_Vtiger_CustomRecordNumberingModule_Model $moduleModel
 	 */
 	public static function getInstance($moduleName, $tabId = false) {

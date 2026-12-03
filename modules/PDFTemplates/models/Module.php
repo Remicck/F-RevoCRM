@@ -438,6 +438,9 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 		return $customFunctions;
 	}
 
+	/**
+	 * @param string $moduleName
+	 */
 	public function getChildReferenceModules($moduleName)
 	{
 		$returnarray = array();

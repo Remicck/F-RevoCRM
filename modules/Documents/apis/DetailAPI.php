@@ -20,6 +20,9 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 		return $this->sendSuccess($result);
 	}
 
+	/**
+	 * @param int|string $recordId
+	 */
 	private function getDocumentDetail($recordId) {
 		$db = PearDatabase::getInstance();
 
@@ -276,6 +279,7 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * モジュールの日本語ラベルを取得する
+	 * @param string $moduleName
 	 */
 	private function getModuleLabel($moduleName) {
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -288,6 +292,8 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 	/**
 	 * 取引系モジュールのサマリ情報（日付・金額）を取得する
 	 * @param int $crmId
+	 * @param PearDatabase $db
+	 * @param string $moduleName
 	 */
 	private function getTransactionSummary($db, $crmId, $moduleName) {
 		$fieldMap = array(
@@ -342,6 +348,7 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 	 * 階層の深さで打ち切らない。ただし親子関係が循環しているデータでも
 	 * 止まるよう、たどったフォルダを記録して二度目は打ち切る。
 	 * @param int $folderId
+	 * @param PearDatabase $db
 	 */
 	private function getFolderPath($db, $folderId) {
 		$path = array();

@@ -438,6 +438,7 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Create new Email record (and link to given record) including attachements
+	 * @param string $module
 	 * @return int|string|null
 	 */
 	function __CreateNewEmail($mailrecord, $module, $linkfocus) {

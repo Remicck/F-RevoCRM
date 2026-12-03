@@ -152,6 +152,7 @@
 	}
 
 	/**
+	 * @param string $color
 	 * @return string
 	 */
 	static function getGanttStatusCss($status, $color) {
@@ -161,6 +162,7 @@
 	}
 
 	/**
+	 * @param string $color
 	 * @return string
 	 */
 	static function getGanttSvgStatusCss($status, $color) {

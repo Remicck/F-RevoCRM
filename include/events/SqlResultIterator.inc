@@ -13,6 +13,9 @@
 		private $adb;
 		private $pos;
 
+		/**
+		 * @param PearDatabase $adb
+		 */
 		function __construct($adb, $result){
 			$this->result = $result;
 			$this->adb = $adb;

@@ -17,6 +17,7 @@ require_once 'includes/runtime/Cache.php';
  * @ param $fld_module
  * It gets the picklist details array for the given module in the given format
  * $fieldlist = Array(Array('fieldlabel'=>$fieldlabel,'generatedtype'=>$generatedtype,'columnname'=>$columnname,'fieldname'=>$fieldname,'value'=>picklistvalues))
+ * @param string $roleid
  */
 function getUserFldArray($fld_module,$roleid){
 	global $adb, $log;

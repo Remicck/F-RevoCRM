@@ -27,6 +27,11 @@ require_once 'modules/Emails/mail.php';
  */
 class VtigerTaxOperation  extends VtigerActorOperation {
 
+	/**
+	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param PearDatabase $adb
+	 * @param Logger $log
+	 */
 	public function __construct($webserviceObject, $user, $adb, $log) {
 		parent::__construct($webserviceObject,$user,$adb,$log);
 		$this->entityTableName = $this->getActorTables();
@@ -37,6 +42,9 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 		$this->moduleFields = null;
 	}
 
+	/**
+	 * @param string $elementType
+	 */
 	public function create($elementType, $taxElement) {
 		$element = $this->restrictFields($taxElement);
 
@@ -70,6 +78,7 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return array<string, string>
 	 */
 	public function delete($id) {
@@ -147,6 +156,9 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 		return 'tax1';
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	public function retrieve($id) {
 		$element = parent::retrieve($id);
 

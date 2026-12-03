@@ -207,6 +207,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 
 	/**
 	 * @param list<string> $columnname
+	 * @param int|string $queryid
 	 * @return void
 	 */
 	public static function insertSelectColumns($queryid, $columnname) {
@@ -222,6 +223,8 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	 * @param string $reportname
 	 * @param string $description
 	 * @param string $reporttype
+	 * @param int|string $queryid
+	 * @param int|string $folderid
 	 * @return void
 	 */
 	public static function insertReports($queryid, $folderid, $reportname, $description, $reporttype) {
@@ -235,6 +238,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	/**
 	 * @param string $primarymodule
 	 * @param string $secondarymodule
+	 * @param int|string $queryid
 	 * @return void
 	 */
 	public static function insertReportModules($queryid, $primarymodule, $secondarymodule) {
@@ -246,6 +250,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 
 	/**
 	 * @param list<array<string, string>> $filters
+	 * @param int|string $queryid
 	 * @return void
 	 */
 	public static function insertAdvFilter($queryid, $filters) {

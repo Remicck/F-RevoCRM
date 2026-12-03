@@ -137,6 +137,7 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 	 * @param mixed $recordId
 	 * @param string $functionName
 	 * @param Vtiger_Module_Model $relatedModule
+	 * @param int|string $relationId
 	 * @return string
 	 */
 	public function getRelationQuery($recordId, $functionName, $relatedModule, $relationId) {

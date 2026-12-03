@@ -185,6 +185,9 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 		return $exportQuery;
 	}
 
+	/**
+	 * @param string $moduleName
+	 */
 	public function moduleFieldInstances($moduleName) {
 		$skippedFields = array('contact_id', 'duration_hours', 'duration_minutes', 'recurringtype', 'reminder_time');
 
@@ -204,6 +207,9 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 		return $moduleFields;
 	}
 
+	/**
+	 * @param string|null $format
+	 */
 	public function sanitizeValues($arr, $format=null) {
 		$activityId = $arr['activityid'];
 		$sanitizeValues = parent::sanitizeValues($arr,$format);
@@ -267,6 +273,9 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 		return $sanitizeValues;
 	}
 
+	/**
+	 * @param string|null $format
+	 */
 	public function getHeaders($format=null) {
 		$translatedHeaders = array_unique(parent::getHeaders($format));
 		$moduleModel = Vtiger_Module_Model::getInstance('Calendar');

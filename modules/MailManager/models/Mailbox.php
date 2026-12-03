@@ -67,6 +67,7 @@ class MailManager_Mailbox_Model {
 	}
 
 	/**
+	 * @param string $username
 	 * @return void
 	 */
 	public function setUsername($username) {
@@ -82,6 +83,7 @@ class MailManager_Mailbox_Model {
 	}
 
 	/**
+	 * @param string $password
 	 * @return void
 	 */
 	public function setPassword($password) {

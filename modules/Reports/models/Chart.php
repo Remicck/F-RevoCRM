@@ -32,6 +32,7 @@ class Reports_Chart_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return void
 	 */
 	function setId($id) {

@@ -13,6 +13,9 @@
  */
 class Import_HistoryView_Model extends Vtiger_Base_Model {
 
+    /**
+     * @param int|string $tabid
+     */
     public static function getImportHistory($user, $tabid) {
         $db = PearDatabase::getInstance();
 		// システム管理者の場合は全ユーザーの履歴を表示
@@ -51,6 +54,10 @@ class Import_HistoryView_Model extends Vtiger_Base_Model {
 		return null;
     }
 
+	/**
+	 * @param int|string $importid
+	 * @param string $moduleName
+	 */
 	private static function getImportStatusCount($importid,$user,$moduleName='') {
 		$db = PearDatabase::getInstance();
 		$tableName = Import_Utils_Helper::getDbTableName($user,$importid);
@@ -91,12 +98,17 @@ class Import_HistoryView_Model extends Vtiger_Base_Model {
 	}	
 
     /**
+     * @param int|string $importid
+     * @param int|string $userid
      * @return string
      */
     private static function getHistoryLink($importid, $userid){
 		return "index.php?module=Import&action=ExportHistory&importid={$importid}&userid={$userid}";			
 	}	
 
+	/**
+	 * @param int|string $importid
+	 */
 	private static function getImportStartTime($importid){
 		$db = PearDatabase::getInstance();
 		$query = 'SELECT time_start FROM vtiger_import_queue WHERE importid = ?';
@@ -107,6 +119,9 @@ class Import_HistoryView_Model extends Vtiger_Base_Model {
 		return null;
 	}
 	
+	/**
+	 * @param int|string $importid
+	 */
 	private static function getUsernameByImportid($importid){
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT userid FROM vtiger_import_queue WHERE importid = ?', array($importid));

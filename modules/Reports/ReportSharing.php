@@ -90,6 +90,7 @@ $report_std_filter->display('ReportSharing.tpl');
 /** Function to get visible criteria for a report
  *  This function accepts The reportid as an argument
  *  It returns a array of selected option of sharing along with other options
+ * @param int|string $recordid
  */
 function getVisibleCriteria($recordid='')
 {
@@ -142,6 +143,7 @@ function getVisibleCriteria($recordid='')
 }
 
 /**
+ * @param int|string $recordid
  * @return list<array<string, string>>
  */
 function getShareInfo($recordid=''){

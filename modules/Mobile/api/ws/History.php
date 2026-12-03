@@ -56,6 +56,9 @@ class Mobile_WS_History extends Mobile_WS_FetchRecord {
 		}
 	}
 	
+	/**
+	 * @param int|string $id
+	 */
 	protected function fetchResolvedValueForId($id, $user) {
 		$label = $this->fetchRecordLabelForId($id, $user);
 		return array('value' => $id, 'label'=>$label);

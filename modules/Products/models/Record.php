@@ -59,6 +59,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get values of more currencies listprice
+	 * @param int|string $id
 	 * @return array of listprice values
 	 */
 	static function getListPriceValues($id) {
@@ -442,6 +443,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Static Function to get the list of records matching the search key
 	 * @param string $searchKey
+	 * @param string|bool $module
 	 * @return array - List of Vtiger_Record_Model or Module Specific Record Model instances
 	 */
 	public static function getSearchResult($searchKey, $module=false) {

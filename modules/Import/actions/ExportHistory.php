@@ -50,6 +50,7 @@ class Import_ExportHistory_Action extends Vtiger_Action_Controller {
 
     /**
      * @param string $tableName
+     * @param string $moduleName
      */
     public function getHeaders($tableName, $moduleName) {
         $db = PearDatabase::getInstance();        

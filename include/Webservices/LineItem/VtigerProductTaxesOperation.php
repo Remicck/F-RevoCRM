@@ -14,6 +14,9 @@ require_once 'include/Webservices/VtigerActorOperation.php';
  * Description of VtigerProductTaxesOperation
  */
 class VtigerProductTaxesOperation extends VtigerActorOperation {
+	/**
+	 * @param string $elementType
+	 */
 	public function create($elementType, $element) {
 		$db = PearDatabase::getInstance();
 		$sql = 'SELECT * FROM vtiger_producttaxrel WHERE productid =? AND taxid=?';

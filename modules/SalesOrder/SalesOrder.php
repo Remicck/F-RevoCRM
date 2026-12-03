@@ -119,6 +119,7 @@ class SalesOrder extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function save_module($module)
@@ -150,6 +151,9 @@ class SalesOrder extends CRMEntity {
 	/** Function to get activities associated with the Sales Order
 	 *  This function accepts the id as arguments and execute the MySQL query using the id
 	 *  and sends the query and the id as arguments to renderRelatedActivities() method
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -200,6 +204,7 @@ class SalesOrder extends CRMEntity {
 	/** Function to get the activities history associated with the Sales Order
 	 *  This function accepts the id as arguments and execute the MySQL query using the id
 	 *  and sends the query and the id as arguments to renderRelatedHistory() method
+	 * @param int|string $id
 	 * @return string
 	 */
 	function get_history($id)
@@ -234,6 +239,7 @@ class SalesOrder extends CRMEntity {
 	/** Function to get the invoices associated with the Sales Order
 	 *  This function accepts the id as arguments and execute the MySQL query using the id
 	 *  and sends the query and the id as arguments to renderRelatedInvoices() method.
+	 * @param int|string $id
 	 * @return array<string, string>
 	 */
 	function get_invoices($id)
@@ -271,7 +277,7 @@ class SalesOrder extends CRMEntity {
 	}
 
 	/**	Function used to get the Status history of the Sales Order
-	 *	@param $id - salesorder id
+	 *	@param int|string $id - salesorder id
 	 *	@return mixed $return_data - array with header and the entries in format Array('header'=>$header,'entries'=>$entries_list) where as $header and $entries_list are arrays which contains header values and all column values of all entries
 	 */
 	function get_sostatushistory($id)
@@ -337,6 +343,9 @@ class SalesOrder extends CRMEntity {
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
@@ -416,6 +425,7 @@ class SalesOrder extends CRMEntity {
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule){
@@ -429,6 +439,9 @@ class SalesOrder extends CRMEntity {
 
 	// Function to unlink an entity with given Id from another entity
 	/**
+	 * @param int|string $id
+	 * @param string $return_module
+	 * @param int|string $return_id
 	 * @return void
 	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
@@ -465,6 +478,9 @@ class SalesOrder extends CRMEntity {
 	}
 
 	/**
+	 * @param string $table_name
+	 * @param string $module
+	 * @param int|string $fileid
 	 * @return void
 	 */
 	function insertIntoEntityTable($table_name, $module, $fileid = '')  {

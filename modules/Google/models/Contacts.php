@@ -153,6 +153,9 @@ class Google_Contacts_Model extends WSAPP_SyncRecordModel {
         return $this->data['entity']['gd$organization'][0]['gd$orgTitle']['$t'];
     }
     
+    /**
+     * @param int|string $userId
+     */
     function getAccountName($userId) {
         $description = false;
         $orgName = $this->data['entity']['gd$organization'][0]['gd$orgName']['$t'];

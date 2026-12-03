@@ -136,6 +136,7 @@ class Activity extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function save_module($module)
@@ -351,7 +352,7 @@ class Activity extends CRMEntity {
 
 	/** Function to insert values in vtiger_activity_remainder table for the specified module,
 	  * @param string $table_name -- table name:: Type varchar
-	  * @param $module -- module:: Type varchar
+	  * @param string $module -- module:: Type varchar
 	 * @param string|float|int $recurid
 	 * @return void
 	 */
@@ -476,7 +477,7 @@ function insertIntoRecurringTable(& $recurObj)
 
 	/** Function to insert values in vtiger_invitees table for the specified module,tablename ,invitees_array
 	  * @param $table_name -- table name:: Type varchar
-	  * @param $module -- module:: Type varchar
+	  * @param string $module -- module:: Type varchar
 	  * @param $invitees_array Array
 	 * @return void
 	 */
@@ -630,7 +631,7 @@ function insertIntoRecurringTable(& $recurObj)
 
 
 	/** Function to insert values in vtiger_salesmanactivityrel table for the specified module
-	  * @param $module -- module:: Type varchar
+	  * @param string $module -- module:: Type varchar
 	 * @return void
 	 */
 
@@ -668,6 +669,8 @@ function insertIntoRecurringTable(& $recurObj)
 }
 
 	/**
+	 * @param string $module
+	 * @param int|string $id
 	 * @return void
 	 */
 	function restore($module, $id) {
@@ -680,6 +683,7 @@ function insertIntoRecurringTable(& $recurObj)
 
 	/**
 	 * @param string $module
+	 * @param int|string $id
 	 * @return void
 	 */
 	public function restoreCalenderEvent($module, $id)
@@ -711,6 +715,7 @@ function insertIntoRecurringTable(& $recurObj)
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return void
 	 */
 	public function restoreInviteeInformation($id) 
@@ -788,6 +793,8 @@ function insertIntoRecurringTable(& $recurObj)
 	 * Function to get Activity related Contacts
 	 * @param  integer   $id      - activityid
 	 * returns related Contacts record in array format
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_contacts($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -861,6 +868,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * Function to get activities for given criteria
 	 * @param string $criteria - query string
 	 * returns  activity records in array format($list) or null value
+		 * @param string $where
 		 * @return list<$this>|null
 		 */
 	function get_full_list($criteria='', $where='') { 
@@ -917,6 +925,9 @@ function insertIntoRecurringTable(& $recurObj)
 	  return $row["count(*)"];
 	}
 
+	/**
+	 * @param string $user_name
+	 */
 	function get_calendars($user_name,$from_index,$offset)
 	{
 		global $log;
@@ -1182,6 +1193,8 @@ function insertIntoRecurringTable(& $recurObj)
 
 	// Function to unlink all the dependent entities of the given Entity by Id
 	/**
+	 * @param string $module
+	 * @param int|string $id
 	 * @return void
 	 */
 	function unlinkDependencies($module, $id) {
@@ -1201,6 +1214,9 @@ function insertIntoRecurringTable(& $recurObj)
 
 	// Function to unlink an entity with given Id from another entity
 	/**
+	 * @param int|string $id
+	 * @param string $return_module
+	 * @param int|string $return_id
 	 * @return void
 	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
@@ -1251,6 +1267,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule){
@@ -1271,6 +1288,9 @@ function insertIntoRecurringTable(& $recurObj)
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
@@ -1416,6 +1436,8 @@ function insertIntoRecurringTable(& $recurObj)
 	}
 
 	/**
+	 * @param string $tableName
+	 * @param int|string $tabId
 	 * @return bool
 	 */
 	protected function setupTemporaryTableForEvents($tableName, $tabId, $user, $parentRole, $userGroups) {
@@ -1445,6 +1467,8 @@ function insertIntoRecurringTable(& $recurObj)
 	}
 
 	/**
+	 * @param string $tableName
+	 * @param int|string $tabId
 	 * @return bool|null
 	 */
 	protected function setupTemporaryTableForTask($tableName, $tabId, $user, $parentRole, $userGroups, $sharingPermission) {
@@ -1571,6 +1595,7 @@ function insertIntoRecurringTable(& $recurObj)
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	public function updateLastActionDate($module) {
@@ -1662,6 +1687,7 @@ function insertIntoRecurringTable(& $recurObj)
 
 	#関連IDから最終活動日を得る
 	/**
+	 * @param string $moduleName
 	 * @return string|null
 	 */
 	public function getParentLastActionDate($parent_id, $moduleName) {

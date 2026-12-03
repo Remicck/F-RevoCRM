@@ -27,8 +27,8 @@ require_once('include/utils/UserInfoUtil.php');
 require_once('include/Zend/Json.php');
 
 /** Function to get the list query for a module
- * @param $module -- module name:: Type string
- * @param $where -- where:: Type string
+ * @param string $module -- module name:: Type string
+ * @param string $where -- where:: Type string
  * @returns $query -- query:: Type query
  */
 function getListQuery($module, $where = '') {
@@ -572,6 +572,7 @@ function setSessionVar($lv_array, $noofrows, $max_ent, $module = '', $related = 
  * @param string $url_qry
  * @param string $module
  * @param string $related_module
+ * @param int|string $recordid
  * @return string|null
  */
 function getRelatedTableHeaderNavigation($navigation_array, $url_qry, $module, $related_module, $recordid) {
@@ -643,6 +644,8 @@ function getRelatedTableHeaderNavigation($navigation_array, $url_qry, $module, $
 /* Function to get the Entity Id of a given Entity Name */
 
 /**
+ * @param string $module
+ * @param string $entityName
  * @return int
  */
 function getEntityId($module, $entityName) {
@@ -665,6 +668,7 @@ function getEntityId($module, $entityName) {
 
 // カラム名から関連項目を取得
 /**
+ * @param string $module
  * @return int
  */
 function getEntityIdByColumns($module, $referenceValueList, $cache) {
@@ -694,6 +698,9 @@ function decode_emptyspace_html($str){
 	
 }
 
+/**
+ * @param string $str
+ */
 function decode_html($str) {
 	global $default_charset;
 	// Direct Popup action or Ajax Popup action should be treated the same.
@@ -703,6 +710,9 @@ function decode_html($str) {
 		return html_entity_decode($str, ENT_QUOTES, $default_charset);
 }
 
+/**
+ * @param string $str
+ */
 function popup_decode_html($str) {
 	global $default_charset;
 	$slashes_str = popup_from_html($str);
@@ -798,12 +808,17 @@ function getRecordRangeMessage($listResult, $limitStartRecord, $totalRows = '') 
 	return $recordListRangeMsg;
 }
 
+/**
+ * @param string $query
+ * @param string $module
+ */
 function listQueryNonAdminChange($query, $module, $scope = '') {
 	$instance = CRMEntity::getInstance($module);
 	return $instance->listQueryNonAdminChange($query, $scope);
 }
 
 /**
+ * @param string $str
  * @return int
  */
 function html_strlen($str) {
@@ -812,6 +827,7 @@ function html_strlen($str) {
 }
 
 /**
+ * @param string $str
  * @return string
  */
 function html_substr($str, $start, $length = NULL) {

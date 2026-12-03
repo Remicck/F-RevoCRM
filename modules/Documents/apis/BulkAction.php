@@ -188,6 +188,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * ドキュメントのフォルダIDを返す
+	 * @param int|string $recordId
 	 * @return int
 	 */
 	private function getFolderIdOf($recordId) {
@@ -203,6 +204,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 	 * 削除できるか（フォルダを変更できて、削除権限がある）
 	 *
 	 * 参照のみのフォルダに入っているドキュメントは削除させない。
+	 * @param int|string $recordId
 	 * @return bool
 	 */
 	private function canDelete($recordId) {
@@ -214,6 +216,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 	 * 編集できるか（フォルダを変更できて、編集権限がある）
 	 *
 	 * 参照のみのフォルダに入っているドキュメントは移動もさせない。
+	 * @param int|string $recordId
 	 * @return bool
 	 */
 	private function canEdit($recordId) {

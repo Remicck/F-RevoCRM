@@ -10,6 +10,8 @@
 class Google_Module_Model extends Vtiger_Module_Model {
     
     /**
+     * @param string $module
+     * @param int|string $id
      * @return void
      */
     public static function removeSync($module, $id) {

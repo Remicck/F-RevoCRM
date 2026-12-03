@@ -109,6 +109,7 @@ class Reports extends CRMEntity{
 	/** Function to set primodule,secmodule,reporttype,reportname,reportdescription,folderid for given vtiger_reportid
 	 *  This function accepts the vtiger_reportid as argument
 	 *  It sets primodule,secmodule,reporttype,reportname,reportdescription,folderid for the given vtiger_reportid
+	 * @param int|string $reportid
 	 */
         function __construct($reportid="") {
             global $adb,$current_user,$theme,$mod_strings;
@@ -193,6 +194,7 @@ class Reports extends CRMEntity{
             }
         }
 	/**
+	 * @param int|string $reportid
 	 * @return void
 	 */
 	function Reports($reportid="")
@@ -202,6 +204,7 @@ class Reports extends CRMEntity{
 
 	// Update the module list for listing columns for report creation.
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function updateModuleList($module) {
@@ -671,6 +674,7 @@ class Reports extends CRMEntity{
 	 *  This function sets the primary module columns for the given Report
 	 *  It accepts the Primary module as the argument and set the vtiger_fields of the module
 	 *  to the varialbe pri_module_columnslist and returns true if sucess
+	 * @param string $module
 	 * @return bool
 	 */
 
@@ -706,6 +710,7 @@ class Reports extends CRMEntity{
 	 *  This function sets the secondary module columns for the given module
 	 *  It accepts the module as the argument and set the vtiger_fields of the module
 	 *  to the varialbe sec_module_columnslist and returns true if sucess
+	 * @param string $module
 	 * @return bool
 	 */
 
@@ -779,6 +784,7 @@ class Reports extends CRMEntity{
 	 *  Array module_columnlist[ vtiger_fieldtablename:fieldcolname:module_fieldlabel1:fieldname:fieldtypeofdata]=fieldlabel
 	 * @param list<int|string> $block
 	 * @param bool $group_res_by_block
+	 * @param string $module
 	 */
 
 	function getColumnsListbyBlock($module,$block,$group_res_by_block=false)
@@ -902,6 +908,10 @@ class Reports extends CRMEntity{
 		return $module_columnlist;
 	}
 
+	/**
+	 * @param string $module
+	 * @param int|string $blockid
+	 */
 	function fixGetColumnsListbyBlockForInventory($module, $blockid, &$module_columnlist) {
 		global $log;
 
@@ -937,6 +947,7 @@ class Reports extends CRMEntity{
 	 *  This function gets the standard filter vtiger_fields for the given vtiger_report
 	 *  and set the values to the corresponding variables
 	 *  It accepts the repordid as argument
+	 * @param int|string $reportid
 	 * @return void
 	 */
 
@@ -1001,6 +1012,7 @@ class Reports extends CRMEntity{
 	 *  This function returns the selected standard filter criteria
 	 *  which is selected for vtiger_reports as an array
 	 *  Array stdcriteria_list[fieldtablename:fieldcolname:module_fieldlabel1]=fieldlabel
+	 * @param string $module
 	 */
 
 	function getStdCriteriaByModule($module)
@@ -1368,6 +1380,9 @@ function getEscapedColumns($selectedfields)
 		}
 		return $querycolumn;
 	}
+	/**
+	 * @param string $module
+	 */
 	function getaccesfield($module)
 	{
 		global $current_user;
@@ -1411,6 +1426,7 @@ function getEscapedColumns($selectedfields)
 	 *  This function accepts the vtiger_reportid as variable,sets the variable ascdescorder[] to the sort order and
 	 *  returns the array array_list which has the column responsible for the grouping
 	 *  Array array_list[0]=columnname
+	 * @param int|string $reportid
 	 */
 
 
@@ -1443,6 +1459,7 @@ function getEscapedColumns($selectedfields)
 	 *  This function accepts the vtiger_reportid as the argument and get the selected columns
 	 *  for the given vtiger_reportid and it forms a combo lists and returns
 	 *  HTML of the combo values
+	 * @param int|string $reportid
 	 * @return string
 	 */
 
@@ -1635,6 +1652,7 @@ function getEscapedColumns($selectedfields)
 	 *  This function gets columns to total vtiger_field
 	 *  and generated the html for that vtiger_fields
 	 *  It returns the HTML of the vtiger_fields along with the check boxes
+	 * @param string $primarymodule
 	 * @return list<list<array<int|string, list<string>|string>>>
 	 */
 
@@ -1657,6 +1675,8 @@ function getEscapedColumns($selectedfields)
 	 *  This function gets selected columns of total vtiger_field
 	 *  and generated the html for that vtiger_fields
 	 *  It returns the HTML of the vtiger_fields along with the check boxes
+	 * @param string $primarymodule
+	 * @param int|string $reportid
 	 * @return list<list<array<int|string, list<string>|string>>>
 	 */
 
@@ -1700,6 +1720,7 @@ function getEscapedColumns($selectedfields)
 	 *  This function formulates the HTML format of the
 	 *  vtiger_fields along with four checkboxes
 	 *  It returns the HTML of the vtiger_fields along with the check boxes
+	 * @param string $module
 	 * @return list<array<int|string, list<string>|string>>
 	 */
 
@@ -1876,6 +1897,7 @@ function getEscapedColumns($selectedfields)
 /** Function to get the primary module list in vtiger_reports
  *  This function generates the list of primary modules in vtiger_reports
  *  and returns an array of permitted modules
+ * @param CRMEntity $focus
  */
 
 function getReportsModuleList($focus)
@@ -1897,6 +1919,8 @@ function getReportsModuleList($focus)
 /** Function to get the Related module list in vtiger_reports
  *  This function generates the list of secondary modules in vtiger_reports
  *  and returns the related module as an Array
+ * @param string $module
+ * @param CRMEntity $focus
  */
 
 function getReportRelatedModules($module,$focus)
@@ -1922,6 +1946,7 @@ function getReportRelatedModules($module,$focus)
 }
 
 /**
+ * @param int|string $reportid
  * @return void
  */
 function updateAdvancedCriteria($reportid, $advft_criteria, $advft_criteria_groups) {

@@ -108,6 +108,7 @@ class Assets extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function save_module($module){
@@ -117,6 +118,9 @@ class Assets extends CRMEntity {
 	/**
 	 * Return query to use based on given modulename, fieldname
 	 * Useful to handle specific case handling for Popup
+	 * @param string $module
+	 * @param string $fieldname
+	 * @param int|string $srcrecord
 	 * @return void
 	 */
 	function getQueryByModuleField($module, $fieldname, $srcrecord) {
@@ -125,6 +129,8 @@ class Assets extends CRMEntity {
 
 	/**
 	 * Get list view query.
+	 * @param string $module
+	 * @param string $where
 	 * @return string
 	 */
 	function getListQuery($module, $where='') {
@@ -169,6 +175,7 @@ class Assets extends CRMEntity {
 
 	/**
 	 * Apply security restriction (sharing privilege) query part for List view.
+	 * @param string $module
 	 * @return string
 	 */
 	function getListViewSecurityParameter($module) {
@@ -215,6 +222,7 @@ class Assets extends CRMEntity {
 
 	/**
 	 * Create query to export the records.
+	 * @param string $where
 	 * @return string
 	 */
 	function create_export_query($where)
@@ -266,6 +274,7 @@ class Assets extends CRMEntity {
 
 	/**
 	 * Function which will give the basic query to find duplicates
+	 * @param string $module
 	 * @return string
 	 */
 	function getDuplicatesQuery($module,$table_cols,$field_values,$ui_type_arr,$select_cols='') {
@@ -328,6 +337,8 @@ class Assets extends CRMEntity {
 	 * Handle getting related list information.
 	 * NOTE: This function has been added to CRMEntity (base class).
 	 * You can override the behavior by re-defining it here.
+	 * @param string $module
+	 * @param int|string $id
 	 * @return void
 	 */
 	//function get_related_list($id, $cur_tab_id, $rel_tab_id, $actions=false) { }

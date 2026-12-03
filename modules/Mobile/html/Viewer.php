@@ -36,6 +36,9 @@ class Mobile_HTML_Viewer extends Vtiger_Viewer{
 		return $this->_smarty;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	function process($module, $view) {
 		$smarty = $this->viewController();
 	
@@ -82,6 +85,7 @@ class Mobile_HTML_Viewer extends Vtiger_Viewer{
 }
 
 /**
+ * @param string $module
  * @return string
  */
 function mobile_templatepath($template, $module) {

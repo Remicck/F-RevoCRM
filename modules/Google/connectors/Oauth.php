@@ -40,6 +40,9 @@ class Google_Oauth_Connector {
         'callbackUrl' => '' // Will be updated at runtime if not specified.
     );
 
+    /**
+     * @param int|string|bool $userId
+     */
     function __construct($callbackUrl, $userId = false) {
 //		if (empty($this->_oauthOptions['callbackUrl'])) {
 //			$this->_oauthOptions['callbackUrl'] = $this->getCurrentUrl();

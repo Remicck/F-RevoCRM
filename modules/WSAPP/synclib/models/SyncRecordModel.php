@@ -25,6 +25,7 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 	}
 	
 	/**
+	 * @param int|string $id
 	 * @return $this
 	 */
 	public function setId($id){

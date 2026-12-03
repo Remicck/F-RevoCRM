@@ -72,6 +72,10 @@ class Portal_ListView_Model extends Vtiger_ListView_Model {
         return $query;
     }
 
+    /**
+     * @param int|string $record
+     * @param Vtiger_Paging_Model $pagingModel
+     */
     public function calculatePageRange($record, $pagingModel) {
         $pageLimit = $pagingModel->getPageLimit();
         $page = $pagingModel->get('page');

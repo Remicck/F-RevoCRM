@@ -17,6 +17,9 @@ class Import_FileReader_Reader {
 	var $request;
 	var $moduleModel;
 
+	/**
+	 * @param Vtiger_Request $request
+	 */
 	public function  __construct($request, $user) {
 		$this->request = $request;
 		$this->user = $user;

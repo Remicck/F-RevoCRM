@@ -19,6 +19,9 @@ class PDFTemplates_Field_Model extends Vtiger_Field_Model {
 		return true;
 	}
 
+	/**
+	 * @param Vtiger_Module_Model $moduleModel
+	 */
 	public static function getAllForModule($moduleModel){
 		if(empty(self::$allFields)) {
 			$fieldsList = array();

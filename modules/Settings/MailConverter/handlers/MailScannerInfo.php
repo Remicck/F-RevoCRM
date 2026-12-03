@@ -63,6 +63,7 @@ class Vtiger_MailScannerInfo {
 	 * Encrypt/Decrypt input.
 	 * @access private
 	 * @param bool $encrypt
+	 * @param string $password
 	 * @return bool|string
 	 */
 	function __crypt($password, $encrypt=true) {

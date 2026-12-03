@@ -23,6 +23,7 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param string $name
 	 * @return $this
 	 */
 	public function setModule($name) {
@@ -32,6 +33,7 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param string $module
 	 * @return $this
 	 */
 	public function setModuleFromInstance($module) {
@@ -176,6 +178,7 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the instance of Settings module model
+	 * @param string $name
 	 * @return Settings_Vtiger_Module_Model instance
 	 */
 	public static function getInstance($name = 'Settings:Vtiger') {

@@ -120,6 +120,7 @@ class SMSNotifierBase extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function save_module($module) {
@@ -128,6 +129,9 @@ class SMSNotifierBase extends CRMEntity {
 	/**
 	 * Return query to use based on given modulename, fieldname
 	 * Useful to handle specific case handling for Popup
+	 * @param string $module
+	 * @param string $fieldname
+	 * @param int|string $srcrecord
 	 * @return void
 	 */
 	function getQueryByModuleField($module, $fieldname, $srcrecord) {
@@ -136,6 +140,7 @@ class SMSNotifierBase extends CRMEntity {
 
 	/**
 	 * Get list view query (send more WHERE clause condition if required)
+	 * @param string $module
 	 * @return string
 	 */
 	function getListQuery($module, $usewhere=false) {
@@ -184,6 +189,7 @@ class SMSNotifierBase extends CRMEntity {
 
 	/**
 	 * Apply security restriction (sharing privilege) query part for List view.
+	 * @param string $module
 	 * @return string
 	 */
 	function getListViewSecurityParameter($module) {
@@ -230,6 +236,7 @@ class SMSNotifierBase extends CRMEntity {
 
 	/**
 	 * Create query to export the records.
+	 * @param string $where
 	 * @return string
 	 */
 	function create_export_query($where)
@@ -299,6 +306,7 @@ class SMSNotifierBase extends CRMEntity {
 	
 	/** 
 	 * Function which will give the basic query to find duplicates
+	 * @param string $module
 	 * @return string
 	 */
 	function getDuplicatesQuery($module,$table_cols,$field_values,$ui_type_arr,$select_cols='') {

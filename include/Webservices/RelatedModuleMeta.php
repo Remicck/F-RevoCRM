@@ -22,6 +22,10 @@ class RelatedModuleMeta {
 	private $PRODUCTINVOICEREL = 3;
 	private $PRODUCTPURCHASEORDERREL = 4;
 	
+	/**
+	 * @param string $module
+	 * @param string $relatedModule
+	 */
 	private function  __construct($module, $relatedModule) {
 		$this->module = $module;
 		$this->relatedModule = $relatedModule;
@@ -64,6 +68,7 @@ class RelatedModuleMeta {
 	}
 
 	/**
+	 * @param int|string $relationId
 	 * @return array<string, string>|null
 	 */
 	private function getRelationMetaInfo($relationId) {

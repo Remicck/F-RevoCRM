@@ -11,6 +11,7 @@
 class PriceBooks_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return Vtiger_Record_Model
 	 */
 	public function saveRecord($request) {

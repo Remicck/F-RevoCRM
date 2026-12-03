@@ -12,6 +12,7 @@
 class Encryption 
 {
  	/**
+ 	 * @param string $message
  	 * @return string
  	 */
  	function encrypt($message)
@@ -63,6 +64,7 @@ class Encryption
 	}
 
  	/**
+ 	 * @param string $message
  	 * @return bool|string
  	 */
  	function decrypt($message)

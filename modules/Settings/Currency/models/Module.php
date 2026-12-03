@@ -46,6 +46,7 @@ class Settings_Currency_Module_Model extends Settings_Vtiger_Module_Model{
     }
     
     /**
+     * @param int|string $recordId
      * @return void
      */
     public static function delete($recordId) {

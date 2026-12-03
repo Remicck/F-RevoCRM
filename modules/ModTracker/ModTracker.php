@@ -25,6 +25,8 @@ class ModTracker {
     
 	/* Entry point will invoke this function no need to act on */
 	/**
+	 * @param int|string $user_id
+	 * @param int|string $id
 	 * @return void
 	 */
 	function track_view($user_id, $current_module,$id='') {}
@@ -353,6 +355,9 @@ class ModTracker {
     }
 
 
+    /**
+     * @param int|string $crmid
+     */
     static function getRecordFieldChanges($crmid, $time, $decodeHTML = false) {
         global $adb;
 
@@ -390,6 +395,7 @@ class ModTracker {
 	}
 
     /**
+     * @param string $sourceModule
      * @return void
      */
     static function trackRelation($sourceModule, $sourceId, $targetModule, $targetId, $type) {
@@ -405,6 +411,7 @@ class ModTracker {
     }
     
     /**
+     * @param string $sourceModule
      * @return void
      */
     static function linkRelation($sourceModule, $sourceId, $targetModule, $targetId) {
@@ -414,6 +421,7 @@ class ModTracker {
      /**
       * @param int $sourceId
       * @param int $targetId
+      * @param string $sourceModule
       * @return void
       */
      static function unLinkRelation($sourceModule, $sourceId, $targetModule, $targetId) {

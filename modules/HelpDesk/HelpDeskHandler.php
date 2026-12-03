@@ -13,6 +13,8 @@ require_once 'modules/Emails/mail.php';
 class HelpDeskHandler extends VTEventHandler {
 
 	/**
+	 * @param string $eventName
+	 * @param VTEntityData $entityData
 	 * @return void
 	 */
 	function handleEvent($eventName, $entityData) {
@@ -29,6 +31,7 @@ class HelpDeskHandler extends VTEventHandler {
 }
 
 /**
+ * @param VTEntityData $entityData
  * @return void
  */
 function HelpDesk_nofifyOnPortalTicketCreation($entityData) {
@@ -70,6 +73,7 @@ function HelpDesk_nofifyOnPortalTicketCreation($entityData) {
 }
 
 /**
+ * @param VTEntityData $entityData
  * @return void
  */
 function HelpDesk_notifyOnPortalTicketComment($entityData) {
@@ -121,6 +125,7 @@ function HelpDesk_notifyOnPortalTicketComment($entityData) {
 }
 
 /**
+ * @param VTEntityData $entityData
  * @return void
  */
 function HelpDesk_notifyParentOnTicketChange($entityData) {
@@ -189,6 +194,7 @@ function HelpDesk_notifyParentOnTicketChange($entityData) {
 }
 
 /**
+ * @param VTEntityData $entityData
  * @return void
  */
 function HelpDesk_notifyOwnerOnTicketChange($entityData) {

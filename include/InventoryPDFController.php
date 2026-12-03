@@ -24,6 +24,9 @@ class Vtiger_InventoryPDFController {
 	protected $moduleName;
 	protected $focus = null;
 
+	/**
+	 * @param string $module
+	 */
 	function __construct($module) {
 		$this->moduleName = $module;
 	}
@@ -465,6 +468,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param string|bool $module
+	 * @param int|string $id
 	 */
 	function resolveReferenceLabel($id, $module=false) {
 		if(empty($id)) {
@@ -506,6 +510,8 @@ class Vtiger_InventoryPDFController {
 	}
 
 	/**
+	 * @param int|string $recordId
+	 * @param string $moduleName
 	 * @return string
 	 */
 	public static function getMergedDescription($template, $recordId, $moduleName, $startcount = false, $limitcount = false)
@@ -530,6 +536,7 @@ class Vtiger_InventoryPDFController {
 
 	// 子モジュールの値反映
 	/**
+	 * @param int|string $recordId
 	 * @return string
 	 */
 	private static function getMergedChildDescription($template, $recordId, $startcount, $limitcount)
@@ -617,6 +624,7 @@ class Vtiger_InventoryPDFController {
 	 * @param string $parentModuleName
 	 * @param string $childModuleReferenceColumn
 	 * @param string $looplimit
+	 * @param int|string $recordId
 	 */
 	private static function getChildReferenceRecordIdForPDF($match, $loopcount, $childModuleName, $parentModuleName, $childModuleReferenceColumn, $recordId, $looplimit, $startcount, $limitcount)
 	{
@@ -640,6 +648,7 @@ class Vtiger_InventoryPDFController {
 	 * @param string $childModuleName
 	 * @param string $parentModuleName
 	 * @param string $childModuleReferenceColumn
+	 * @param int|string $recordId
 	 */
 	public static function getChildReferenceRecordCountForPDF($match, $loopcount, $childModuleName, $parentModuleName, $childModuleReferenceColumn, $recordId)
 	{
@@ -662,6 +671,7 @@ class Vtiger_InventoryPDFController {
 	 * @param string $childModuleName
 	 * @param string $childModuleReferenceColumn
 	 * @param string $looplimit
+	 * @param int|string $recordId
 	 */
 	private static function getChildReferenceRecordIdWithConditions($parentModuleName, $childConditions, $childModuleName, $childModuleReferenceColumn, $recordId, $looplimit, $startcount, $limitcount)
 	{
@@ -740,6 +750,7 @@ class Vtiger_InventoryPDFController {
 	 * @param string $parentModuleName
 	 * @param string $childModuleName
 	 * @param string $childModuleReferenceColumn
+	 * @param int|string $recordId
 	 */
 	private static function getChildReferenceRecordCountWithConditions($parentModuleName, $childConditions, $childModuleName, $childModuleReferenceColumn, $recordId)
 	{
@@ -803,6 +814,8 @@ class Vtiger_InventoryPDFController {
 	// 製品サービスの値反映
 	/**
 	 * @param string $template
+	 * @param string $moduleName
+	 * @param int|string $recordId
 	 * @return string
 	 */
 	private static function getMergedProductsDescription($template, $moduleName, $recordId)
@@ -1080,6 +1093,8 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param string $template
+	 * @param int|string $recordId
+	 * @param string $moduleName
 	 * @return string
 	 */
 	public static function applyingAggrFunctions($template, $recordId, $moduleName)
@@ -1131,6 +1146,8 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param string $template
+	 * @param int|string $recordId
+	 * @param string $moduleName
 	 * @return string
 	 */
 	public static function applyingFunctions($template, $recordId, $moduleName)
@@ -1350,6 +1367,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param list<string> $matchingvaluearray
+	 * @param int|string $recordId
 	 */
 	private static function customFunction_aggset_sum($matchingvaluearray, $recordId)
 	{
@@ -1365,6 +1383,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param list<string> $matchingvaluearray
+	 * @param int|string $recordId
 	 */
 	private static function customFunction_aggset_average($matchingvaluearray, $recordId)
 	{
@@ -1380,6 +1399,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param list<string> $matchingvaluearray
+	 * @param int|string $recordId
 	 */
 	private static function customFunction_aggset_min($matchingvaluearray, $recordId)
 	{
@@ -1395,6 +1415,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param list<string> $matchingvaluearray
+	 * @param int|string $recordId
 	 */
 	private static function customFunction_aggset_max($matchingvaluearray, $recordId)
 	{
@@ -1411,6 +1432,7 @@ class Vtiger_InventoryPDFController {
 	/**
 	 * @param float $ifjoincount
 	 * @param list<string> $matchingvaluearray
+	 * @param int|string $recordId
 	 */
 	private static function getChildReferenceRecordIdForAggrFunction($ifjoincount, $matchingvaluearray, $recordId){
 		$childMouleWhereQuery = "";
@@ -1622,6 +1644,7 @@ class Vtiger_InventoryPDFController {
 	}
 
 	/**
+	 * @param int|string $recordId
 	 * @return float|int
 	 */
 	public static function checkLoopPerPageCount($template, $recordId)

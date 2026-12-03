@@ -56,6 +56,9 @@ class QueryGenerator {
 	 * Import Feature
 	 */
 	protected $ignoreComma;
+	/**
+	 * @param string $module
+	 */
 	public function __construct($module, $user) {
 		$db = PearDatabase::getInstance();
 		$this->module = $module;
@@ -131,6 +134,7 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param string $fieldName
 	 * @return void
 	 */
 	public function addWhereField($fieldName) {
@@ -141,6 +145,9 @@ class QueryGenerator {
 		return $this->ownerFields;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	public function getModuleNameFields($module) {
 		return $this->moduleNameFields[$module];
 	}
@@ -394,6 +401,7 @@ class QueryGenerator {
 
 	/**
 	 * @param WebserviceField|bool $fieldObj
+	 * @param string $name
 	 * @return string
 	 */
 	public function getSQLColumn($name, $fieldObj=false) {
@@ -1311,6 +1319,7 @@ class QueryGenerator {
 	 * @param string|bool $newGroup
 	 * @param string|null $newGroupType
 	 * @param bool $ignoreComma
+	 * @param string $fieldname
 	 * @return void
 	 */
 	public function addCondition($fieldname,$value,$operator,$glue= null,$newGroup = false,
@@ -1352,6 +1361,8 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param string $relatedModule
+	 * @param string $fieldName
 	 * @return void
 	 */
 	public function addReferenceModuleFieldCondition($relatedModule, $referenceField, $fieldName, $value, $SQLOperator, $glue=null) {
@@ -1364,6 +1375,9 @@ class QueryGenerator {
 			'SQLOperator'=>$SQLOperator);
 	}
 
+	/**
+	 * @param string $fieldname
+	 */
 	protected function getConditionalArray($fieldname,$value,$operator) {
 		if(is_string($value)) {
 			$value = trim($value);

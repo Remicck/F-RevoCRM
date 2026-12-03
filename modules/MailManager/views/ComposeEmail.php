@@ -15,6 +15,7 @@ class MailManager_ComposeEmail_View extends Vtiger_ComposeEmail_View {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	public function composeMailData($request) {

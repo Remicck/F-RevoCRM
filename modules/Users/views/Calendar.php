@@ -189,6 +189,7 @@ class Users_Calendar_View extends Vtiger_Detail_View {
 	}
 	
 	/**
+	 * @param Vtiger_Viewer $viewer
 	 * @return void
 	 */
 	public function initializeView($viewer,Vtiger_Request $request){

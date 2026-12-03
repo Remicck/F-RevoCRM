@@ -203,7 +203,7 @@ class Vtiger_MailBox {
 
 	/**
 	 * Fetch the email based on the messageid.
-	 * @param $messageid messageid of the email
+	 * @param int|string $messageid messageid of the email
 	 * @param $fetchbody set to false to defer fetching the body, (default: true)
 	 * @return Vtiger_MailRecord
 	 */
@@ -213,6 +213,7 @@ class Vtiger_MailBox {
 
 	/**
 	 * Mark the message in the mailbox.
+	 * @param int|string $messageid
 	 * @return void
 	 */
 	function markMessage($messageid) {

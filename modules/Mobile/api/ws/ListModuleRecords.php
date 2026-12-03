@@ -22,6 +22,7 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 	}
 	
 	/**
+	 * @param string $module
 	 * @return Mobile_WS_SearchFilterModel
 	 */
 	function getSearchFilterModel($module, $search) {
@@ -131,6 +132,7 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 	}
 
 	/**
+	 * @param Vtiger_Paging_Model|bool $pagingModel
 	 * @return Mobile_API_Response
 	 */
 	function processSearchRecordLabelForCalendar(Mobile_API_Request $request, $pagingModel = false) {
@@ -167,6 +169,7 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 	/**
 	 * @param string $module
 	 * @param bool $filterOrAlertInstance
+	 * @param Vtiger_Paging_Model|bool $pagingModel
 	 */
 	function fetchRecordLabelsForModule($module, $user, $morefields=array(), $filterOrAlertInstance=false, $pagingModel = false) {
 		if($this->isCalendarModule($module)) {
@@ -190,6 +193,7 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 	/**
 	 * @param string $module
 	 * @param bool|Mobile_WS_SearchFilterModel $filterOrAlertInstance
+	 * @param Vtiger_Paging_Model $pagingModel
 	 */
 	function queryToSelectFilteredRecords($module, $fieldnames, $filterOrAlertInstance, $pagingModel) {
 		

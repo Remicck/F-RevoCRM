@@ -11,6 +11,7 @@
 class Contacts_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	function getParentRecordInfo($request) {

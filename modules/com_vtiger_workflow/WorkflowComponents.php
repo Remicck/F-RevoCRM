@@ -15,6 +15,7 @@ require_once("include/Zend/Json.php");
 require_once 'modules/com_vtiger_workflow/expression_engine/VTExpressionsManager.inc';
 
 /**
+ * @param PearDatabase $adb
  * @return void
  */
 function vtJsonFields($adb, $request) {
@@ -25,6 +26,7 @@ function vtJsonFields($adb, $request) {
 }
 
 /**
+ * @param PearDatabase $adb
  * @return void
  */
 function vtJsonFunctions($adb) {
@@ -34,6 +36,7 @@ function vtJsonFunctions($adb) {
 }
 
 /**
+ * @param PearDatabase $adb
  * @return void
  */
 function vtJsonDependentModules($adb, $request) {
@@ -82,6 +85,7 @@ function vtJsonDependentModules($adb, $request) {
 }
 
 /**
+ * @param PearDatabase $adb
  * @return void
  */
 function vtJsonOwnersList($adb) {

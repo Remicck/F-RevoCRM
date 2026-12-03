@@ -101,6 +101,9 @@ class Import_Map_Model extends Vtiger_Base_Model {
 		}
 	}
 
+	/**
+	 * @param string $moduleName
+	 */
 	public static function getAllByModule($moduleName) {
 		global $current_user;
 		$db = PearDatabase::getInstance();

@@ -123,6 +123,9 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 		return $mailBox;
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	public static function getScannedFolders($id) {
 		$folders = array();
 		$db = PearDatabase::getInstance();
@@ -134,6 +137,9 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 		return $folders;
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	public static function getFolders($id) {
 		include_once 'modules/Settings/MailConverter/handlers/MailScannerInfo.php';
 		include_once 'modules/Settings/MailConverter/handlers/MailBox.php';
@@ -162,6 +168,9 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 		return false;
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	public static function getScannerName($id) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery("SELECT scannername FROM vtiger_mailscanner WHERE scannerid=?", array($id));

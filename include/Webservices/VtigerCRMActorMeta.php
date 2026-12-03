@@ -13,6 +13,11 @@ class VtigerCRMActorMeta extends EntityMeta {
 	protected static $fieldTypeMapping = array();
 	protected static $referenceTypeMapping = array();
 	
+	/**
+	 * @param string $tableName
+	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param PearDatabase $adb
+	 */
 	function __construct($tableName,$webserviceObject,$adb,$user)
 	{
 		parent::__construct($webserviceObject,$user);
@@ -25,6 +30,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		$this->defaultTableList = array();
 	}
 	/**
+	 * @param string $tableName
+	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param PearDatabase $adb
 	 * @return void
 	 */
 	function VtigerCRMActorMeta($tableName,$webserviceObject,$adb,$user){
@@ -65,6 +73,7 @@ class VtigerCRMActorMeta extends EntityMeta {
 	}
 	
 	/**
+	 * @param string $tableName
 	 * @return list<WebserviceField>
 	 */
 	protected function getTableFieldList($tableName){
@@ -96,6 +105,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		return $tableFieldList;
 	}
 	
+	/**
+	 * @param string $tableName
+	 */
 	protected function getFieldArrayFromDBField($dbField,$tableName){
 		$field = array();
 		$field['fieldname'] = $dbField->name;
@@ -124,6 +136,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		return $field;
 	}
 	
+	/**
+	 * @param string $tableName
+	 */
 	protected function getReferenceList($dbField, $tableName){
 		static $referenceList = array();
 		if(isset($referenceList[$dbField->name])){
@@ -153,6 +168,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		return $referenceTypes;
 	}
 	
+	/**
+	 * @param string $tableName
+	 */
 	protected function getFieldType($dbField,$tableName){
 		
 		if(isset(VtigerCRMActorMeta::$fieldTypeMapping[$tableName][$dbField->name])){

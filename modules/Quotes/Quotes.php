@@ -185,6 +185,8 @@ class Quotes extends CRMEntity {
 
 	/**	function used to get the list of activities which are related to the Quotes
 	 *	@param int $id - quote id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 *	@return array - return an array which will be returned from the function GetRelatedList
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -289,7 +291,7 @@ class Quotes extends CRMEntity {
 
 
 	/**	Function used to get the Quote Stage history of the Quotes
-	 *	@param $id - quote id
+	 *	@param int|string $id - quote id
 	 *	@return mixed $return_data - array with header and the entries in format Array('header'=>$header,'entries'=>$entries_list) where as $header and $entries_list are arrays which contains header values and all column values of all entries
 	 */
 	function get_quotestagehistory($id)
@@ -349,6 +351,9 @@ class Quotes extends CRMEntity {
 	}
 
 	// Function to get column name - Overriding function of base class
+	/**
+	 * @param string $fieldname
+	 */
 	function get_column_value($columname, $fldvalue, $fieldname, $uitype, $datatype='') {
 		if ($columname == 'potentialid' || $columname == 'contactid') {
 			if ($fldvalue == '') return null;
@@ -363,6 +368,9 @@ class Quotes extends CRMEntity {
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
@@ -439,6 +447,7 @@ class Quotes extends CRMEntity {
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule){
@@ -455,6 +464,9 @@ class Quotes extends CRMEntity {
 
 	// Function to unlink an entity with given Id from another entity
 	/**
+	 * @param int|string $id
+	 * @param string $return_module
+	 * @param int|string $return_id
 	 * @return void
 	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
@@ -481,6 +493,9 @@ class Quotes extends CRMEntity {
 	}
 
 	/**
+	 * @param string $table_name
+	 * @param string $module
+	 * @param int|string $fileid
 	 * @return void
 	 */
 	function insertIntoEntityTable($table_name, $module, $fileid = '')  {

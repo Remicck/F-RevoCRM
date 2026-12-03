@@ -139,6 +139,8 @@ class CRMEntity {
 	}
 
 	/**
+	 * @param string $module
+	 * @param int|string $fileid
 	 * @return void
 	 */
 	function saveentity($module, $fileid = '') {
@@ -305,6 +307,7 @@ class CRMEntity {
 
 	/** Function to insert values in the vtiger_crmentity for the specified module
 	 * @param $module -- module:: Type varchar
+	 * @param int|string $fileid
 	 * @return void
 	 */
 	function insertIntoCrmEntity($module, $fileid = '') {
@@ -450,7 +453,8 @@ class CRMEntity {
 
 	/** Function to insert values in the specifed table for the specified module
 	 * @param $table_name -- table name:: Type varchar
-	 * @param $module -- module:: Type varchar
+	 * @param string $module -- module:: Type varchar
+	 * @param int|string $fileid
 	 * @return void
 	 */
 	function insertIntoEntityTable($table_name, $module, $fileid = '') {
@@ -817,6 +821,7 @@ class CRMEntity {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function insertTags_atImportMode($module){
@@ -1091,6 +1096,8 @@ class CRMEntity {
 
 	/** Function to saves the values in all the tables mentioned in the class variable $tab_name for the specified module
 	 * @param $module -- module:: Type varchar
+	 * @param string $module_name
+	 * @param int|string $fileid
 	 * @return void
 	 */
 	function save($module_name, $fileid = '') {
@@ -1124,6 +1131,9 @@ class CRMEntity {
 		}
 	}
 
+	/**
+	 * @param string $query
+	 */
 	function process_list_query($query, $row_offset, $limit = -1, $max_per_page = -1) {
 		global $list_max_entries_per_page;
 		$this->log->debug("process_list_query: " . $query);
@@ -1183,6 +1193,7 @@ class CRMEntity {
 	}
 
 	/**
+	 * @param string $query
 	 * @return list<static>|null
 	 */
 	function process_full_list_query($query) {
@@ -1225,6 +1236,7 @@ class CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param int|string $id
 	 * @return void
 	 */
 	function mark_deleted($id) {
@@ -1237,6 +1249,7 @@ class CRMEntity {
 	}
 
 	/**
+	 * @param bool $encode
 	 * @return $this|null
 	 */
 	function retrieve_by_string_fields($fields_array, $encode = true) {
@@ -1279,6 +1292,7 @@ class CRMEntity {
 	/**
 	 * Function to check if the custom vtiger_field vtiger_table exists
 	 * return true or false
+	 * @param string $tablename
 	 * @return bool
 	 */
 	function checkIfCustomTableExists($tablename) {
@@ -1297,6 +1311,8 @@ class CRMEntity {
 	/**
 	 * function to construct the query to fetch the custom vtiger_fields
 	 * return the query to fetch the custom vtiger_fields
+	 * @param string $tablename
+	 * @param string $module
 	 * @return string
 	 */
 	function constructCustomQueryAddendum($tablename, $module) {
@@ -1327,6 +1343,7 @@ class CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param string $where
 	 * @return list<static>|null
 	 */
 	function get_full_list($order_by = "", $where = "") {
@@ -1341,6 +1358,8 @@ class CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param int|string $user_id
+	 * @param int|string $id
 	 * @return void
 	 */
 	function track_view($user_id, $current_module, $id = '') {
@@ -1352,9 +1371,9 @@ class CRMEntity {
 
 	/**
 	 * Function to get the column value of a field when the field value is empty ''
-	 * @param $columnname -- Column name for the field
+	 * @param string $columnname -- Column name for the field
 	 * @param $fldvalue -- Input value for the field taken from the User
-	 * @param $fieldname -- Name of the Field
+	 * @param string $fieldname -- Name of the Field
 	 * @param $uitype -- UI type of the field
 	 * @return Column value of the field.
 	 */
@@ -1415,6 +1434,7 @@ class CRMEntity {
 
 	/**
 	 * Function to initialize the importable fields array, based on the User's accessibility to the fields
+	 * @param string $module
 	 * @return void
 	 */
 	function initImportableFields($module) {
@@ -1470,6 +1490,8 @@ class CRMEntity {
 
 	/**
 	 * Function to delete an entity with given Id
+	 * @param string $module
+	 * @param int|string $id
 	 * @return void
 	 */
 	function trash($module, $id) {
@@ -1503,6 +1525,8 @@ class CRMEntity {
 
 	/**
 	 * Function to unlink all the dependent entities of the given Entity by Id
+	 * @param string $module
+	 * @param int|string $id
 	 * @return void
 	 */
 	function unlinkDependencies($module, $id) {
@@ -1540,6 +1564,9 @@ class CRMEntity {
 
 	/**
 	 * Function to unlink an entity with given Id from another entity
+	 * @param int|string $id
+	 * @param string $return_module
+	 * @param int|string $return_id
 	 * @return void
 	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
@@ -1570,8 +1597,9 @@ class CRMEntity {
 	}
 
 	/** Function to restore a deleted record of specified module with given crmid
-	 * @param $module -- module name:: Type varchar
+	 * @param string $module -- module name:: Type varchar
 	 * @param $entity_ids -- list of crmids :: Array
+	 * @param int|string $id
 	 * @return void
 	 */
 	function restore($module, $id) {
@@ -1611,6 +1639,8 @@ class CRMEntity {
 
 	/**
 	 * Function to restore all the related records of a given record by id
+	 * @param string $module
+	 * @param int|string $record
 	 * @return void
 	 */
 	function restoreRelatedRecords($module, $record) {
@@ -1650,6 +1680,7 @@ class CRMEntity {
 
 	/**
 	 * Function to initialize the sortby fields array
+	 * @param string $module
 	 * @return void
 	 */
 	function initSortByField($module) {
@@ -1695,6 +1726,7 @@ class CRMEntity {
 	 * @param string $mode
 	 * @param string $req_str
 	 * @param string $req_no
+	 * @param string $module
 	 */
 	function setModuleSeqNumber($mode, $module, $req_str = '', $req_no = '') {
 		global $adb;
@@ -1738,6 +1770,7 @@ class CRMEntity {
 
 	/* Function to check if module sequence numbering is configured for the given module or not */
 	/**
+	 * @param string $module
 	 * @return bool
 	 */
 	function isModuleSequenceConfigured($module) {
@@ -1751,6 +1784,9 @@ class CRMEntity {
 
 	/* Function to get the next module sequence number for a given module */
 
+	/**
+	 * @param string $module
+	 */
 	function getModuleSeqInfo($module) {
 		global $adb;
 		$check = $adb->pquery("select cur_id,prefix from vtiger_modentity_num where semodule=? and active = 1", array($module));
@@ -1783,6 +1819,9 @@ class CRMEntity {
 
 	// END
 
+	/**
+	 * @param string $module
+	 */
 	function updateMissingSeqNumber($module) {
 		global $log, $adb;
 		$log->debug("Entered updateMissingSeqNumber function");
@@ -1857,6 +1896,9 @@ class CRMEntity {
 	/* Generic function to get attachments in the related list of a given module */
 
 	/**
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_attachments($id, $cur_tab_id, $rel_tab_id, $actions = false) {
@@ -1976,6 +2018,7 @@ class CRMEntity {
 	}
 
 	/**
+	 * @param int|string $userid
 	 * @return void
 	 */
 	function markAsViewed($userid) {
@@ -2045,6 +2088,9 @@ class CRMEntity {
 	 * Default (generic) function to handle the related list for the module.
 	 * NOTE: Vtiger_Module::setRelatedList sets reference to this function in vtiger_relatedlists table
 	 * if function name is not explicitly specified.
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_related_list($id, $cur_tab_id, $rel_tab_id, $actions = false) {
@@ -2129,6 +2175,9 @@ class CRMEntity {
 
 	// フィールドからの関連
 	/**
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_fieldrelated_list($id, $cur_tab_id, $rel_tab_id, $actions = false) {
@@ -2211,6 +2260,10 @@ class CRMEntity {
 	 * These dependent records can be retrieved through this function.
 	 * For eg: A trouble ticket can be related to an Account or a Contact.
 	 * From a given Contact/Account if we need to fetch all such dependent trouble tickets, get_dependents_list function can be used.
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
+	 * @param int|string $relationId
 	 * @return array<string, string>
 	 */
 	function get_dependents_list($id, $cur_tab_id, $rel_tab_id, $relationId) {
@@ -2367,6 +2420,8 @@ class CRMEntity {
 	 */
 
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
 	 * @return string
 	 */
 	function generateReportsQuery($module, $queryPlanner) {
@@ -2485,6 +2540,9 @@ class CRMEntity {
 
 	/**
 	 * @param string $secmodule
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function generateReportsSecQuery($module, $secmodule,$queryPlanner, $reportid = false) {
@@ -2608,6 +2666,8 @@ class CRMEntity {
 	}
 
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
 	 * @return string
 	 */
 	function getReportsUiType10Query($module, $queryPlanner){
@@ -2711,6 +2771,7 @@ class CRMEntity {
 	 */
 
 	/**
+	 * @param string $module
 	 * @return string
 	 */
 	function getListViewSecurityParameter($module) {
@@ -2750,6 +2811,9 @@ class CRMEntity {
 	 * @param string $table_name
 	 * @param string $column_name
 	 * @param string $secmodule
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function getRelationQuery($module, $secmodule, $table_name, $column_name, $queryPlanner, $reportid = false) {
@@ -3213,6 +3277,7 @@ class CRMEntity {
 	 * @param mixed $parentRole
 	 * @param mixed $userGroups
 	 * @param string $tableName
+	 * @param int|string $tabId
 	 * @return bool
 	 */
 	protected function setupTemporaryTable($tableName, $tabId, $user, $parentRole, $userGroups) {
@@ -3289,6 +3354,7 @@ class CRMEntity {
 	 */
 
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule) {
@@ -3310,6 +3376,8 @@ class CRMEntity {
 
 	/**
 	 * Function to track when a new record is linked to a given record
+	 * @param string $module
+	 * @param int|string $crmid
 	 * @return void
 	 */
 	function trackLinkedInfo($module, $crmid, $with_module, $with_crmid) {
@@ -3386,6 +3454,7 @@ class CRMEntity {
 	 * Function to track when a record is unlinked to a given record
 	 * @param int $crmid
 	 * @param int $with_crmid
+	 * @param string $module
 	 * @return void
 	 */
 	function trackUnLinkedInfo($module, $crmid, $with_module, $with_crmid) {
@@ -3476,6 +3545,9 @@ class CRMEntity {
 
 	/**
 	 * Function to get relation query for get_activities
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -3528,6 +3600,8 @@ class CRMEntity {
 	 * 基本情報をvtiger_crmentityから各テーブルのカラムにコピーする
 	 * @params $modulename モジュール名、未指定の場合は全モジュール
 	 * @params $id レコードID、未指定の場合は全レコード
+	 * @param string|null $modulename
+	 * @param int|string|null $id
 	 * @return void
 	 */
 	public static function updateBasicInformation($modulename = null, $id = null, $ignoreModules = array()) {

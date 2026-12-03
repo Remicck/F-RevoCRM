@@ -62,6 +62,8 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Customize the display value for detail view.
+	 * @param int|string|bool $record
+	 * @param bool $removeTags
 	 */
 	public function getDisplayValue($value, $record = false, $recordInstance = false, $removeTags = false) {
 		if ($recordInstance) {

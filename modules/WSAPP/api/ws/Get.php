@@ -11,6 +11,10 @@
 require_once 'include/Webservices/GetUpdates.php';
 require_once 'modules/WSAPP/Utils.php';
 
+/**
+ * @param string $module
+ * @param string $token
+ */
 function wsapp_get ($key, $module, $token, $user) {
     $name = wsapp_getApplicationName($key);
     if ($name) {

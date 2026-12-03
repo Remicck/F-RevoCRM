@@ -13,6 +13,8 @@ class Documents_Text_UIType extends Vtiger_Text_UIType {
 	/**
 	 * Function to get the Display Value, for the current field type with given DB Insert Value
 	 * @param object $value
+	 * @param int|string|bool $record
+	 * @param bool $removeTags
 	 * @return object
 	 */
 	public function getDisplayValue($value, $record=false, $recordInstance=false,$removeTags = false) {

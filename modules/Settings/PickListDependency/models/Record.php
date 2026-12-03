@@ -82,6 +82,9 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 		return $this->mapping;
 	}
 
+	/**
+	 * @param string $fieldName
+	 */
 	private function getPickListValues($fieldName) {
 		$sourceModule = $this->get('sourceModule');
 		//Need to decode the picklist values twice which are saved from old ui
@@ -190,6 +193,7 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 	}
 
 	/**
+	 * @param string $module
 	 * @return Settings_PickListDependency_Record_Model
 	 */
 	public static function getInstanceWith($module, $sourceField, $targetField) {

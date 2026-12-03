@@ -31,6 +31,8 @@ class VTScheduledReport extends Reports {
 
 	/**
 	 * @param Users $user
+	 * @param PearDatabase $adb
+	 * @param int|string $reportid
 	 */
 	public function  __construct($adb, $user, $reportid="") {
 		$this->db	= $adb;
@@ -366,6 +368,7 @@ class VTScheduledReport extends Reports {
 
 	/**
 	 * @param Users $user
+	 * @param PearDatabase $adb
 	 * @return list<VTScheduledReport>
 	 */
 	public static function getScheduledReports($adb, $user) {
@@ -395,6 +398,7 @@ class VTScheduledReport extends Reports {
 	}
 
 	/**
+	 * @param PearDatabase $adb
 	 * @return void
 	 */
 	public static function runScheduledReports($adb) {

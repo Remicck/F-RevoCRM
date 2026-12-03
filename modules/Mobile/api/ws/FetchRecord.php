@@ -15,6 +15,9 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 	
 	protected $resolvedValueCache = array();
 	
+	/**
+	 * @param int|string $recordid
+	 */
 	protected function detectModuleName($recordid) {
 		if($this->module === false) {
 			$this->module = Mobile_WS_Utils::detectModulenameFromRecordId($recordid);
@@ -78,6 +81,9 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 		}
 	}
 	
+	/**
+	 * @param int|string $id
+	 */
 	function fetchRecordLabelForId($id, $user) {
 		$value = null;
 		

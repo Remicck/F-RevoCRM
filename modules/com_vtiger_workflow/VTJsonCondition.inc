@@ -16,6 +16,7 @@ class VTJsonCondition {
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return bool
 	 */
 	function evaluate($condition, $entityCache, $id) {
@@ -127,6 +128,7 @@ class VTJsonCondition {
 	}
 
 	/**
+	 * @param string $str
 	 * @return bool
 	 */
 	function startsWith($str, $subStr) {
@@ -140,6 +142,7 @@ class VTJsonCondition {
 	}
 
 	/**
+	 * @param string $str
 	 * @return bool
 	 */
 	function endsWith($str, $subStr) {
@@ -165,6 +168,7 @@ class VTJsonCondition {
 	}
 
 	/**
+	 * @param VTEntityData $entityData
 	 * @return bool|int
 	 */
 	function checkCondition($entityData, $cond, $referredEntityData=null) {

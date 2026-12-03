@@ -620,6 +620,7 @@ class VTUpdateFieldsTask extends VTTask {
 	/**
 	 * @param string $referenceField
 	 * @param string $related_module
+	 * @param string $moduleName
 	 */
 	public function getChildReferenceRecordId($moduleName, $referenceField, $related_module, $parentRecordId){
 		global $currentModule, $adb;

@@ -33,6 +33,9 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 		return $this->_cachedDescribeInfo;
 	}
 	
+	/**
+	 * @param string $fieldname
+	 */
 	protected function cachedDescribeFieldInfo($fieldname) {
 		if ($this->_cachedDescribeFieldInfo !== false) {
 			if(isset($this->_cachedDescribeFieldInfo[$fieldname])) {
@@ -43,6 +46,7 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 	}
 	
 	/**
+	 * @param string $module
 	 * @return list<string>
 	 */
 	protected function cachedEntityFieldnames($module) {
@@ -119,6 +123,7 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 	
 	/**
 	 * @param bool|int $isTemplateRecord
+	 * @param string $module
 	 */
 	protected function transformRecordWithGrouping($resultRecord, $module, $isTemplateRecord=false) {
 		$current_user = $this->getActiveUser();

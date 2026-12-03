@@ -52,6 +52,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return void
 	 */
 	function setId($id) {
@@ -59,6 +60,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param string $name
 	 * @return void
 	 */
 	function setName($name) {
@@ -66,6 +68,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function setTargetModule($module) {
@@ -229,6 +232,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param string $name
 	 * @return string
 	 */
 	function generatePublicId($name) {
@@ -352,6 +356,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param string $fieldname
 	 * @return bool
 	 */
 	static function isWebformField($webformid, $fieldname) {
@@ -363,6 +368,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param string $fieldname
 	 * @return bool
 	 */
 	static function isCustomField($fieldname) {
@@ -372,6 +378,9 @@ class Webforms_Model {
 		return false;
 	}
 
+	/**
+	 * @param string $fieldname
+	 */
 	static function isRequired($webformid, $fieldname) {
 		global $adb;
 		$sql = "SELECT required FROM vtiger_webforms_field where webformid=? AND fieldname=?";
@@ -384,6 +393,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param string $fieldname
 	 * @return bool|list<string>
 	 */
 	static function retrieveDefaultValue($webformid, $fieldname) {
@@ -405,6 +415,7 @@ class Webforms_Model {
 	}
 
 	/**
+	 * @param string $name
 	 * @return bool
 	 */
 	static function existWebformWithName($name) {

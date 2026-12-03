@@ -13,6 +13,11 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 	protected $isEntity = true;
 	protected $partialDescribeFields = null;
 	
+	/**
+	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param PearDatabase $adb
+	 * @param Logger $log
+	 */
 	public function __construct($webserviceObject,$user,$adb,$log)
 	{
 		parent::__construct($webserviceObject,$user,$adb,$log);
@@ -20,6 +25,9 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		$this->tabId = $this->meta->getTabId();
 	}
 	/**
+	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param PearDatabase $adb
+	 * @param Logger $log
 	 * @return void
 	 */
 	public function VtigerModuleOperation($webserviceObject,$user,$adb,$log){
@@ -36,6 +44,9 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		return WebserviceEntityOperation::$metaCache[$this->webserviceObject->getEntityName()][$this->user->id];
 	}
 	
+	/**
+	 * @param string $elementType
+	 */
 	public function create($elementType,$element){
 		$crmObject = new VtigerCRMObject($elementType, false);
 		
@@ -66,6 +77,9 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		return DataTransform::filterAndSanitize($crmObject->getFields(),$this->meta);
 	}
 	
+	/**
+	 * @param int|string $id
+	 */
 	public function retrieve($id){
 		
 		$ids = vtws_getIdComponents($id);
@@ -82,6 +96,10 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		return DataTransform::filterAndSanitize($crmObject->getFields(),$this->meta);
 	}
 	
+    /**
+     * @param int|string $id
+     * @param string $relatedModule
+     */
     public function relatedIds($id, $relatedModule, $relatedLabel, $relatedHandler=null) {
 		$ids = vtws_getIdComponents($id);
         $sourceModule = $this->webserviceObject->getEntityName();		
@@ -157,6 +175,7 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return array<string, string>
 	 */
 	public function delete($id){
@@ -174,6 +193,9 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		return array("status"=>"successful");
 	}
 	
+	/**
+	 * @param string $q
+	 */
 	public function query($q){
 		
 		$parser = new Parser($this->user, $q);
@@ -225,6 +247,9 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		return $newOutput;
 	}
 	
+	/**
+	 * @param string $elementType
+	 */
 	public function describe($elementType){
 		$app_strings = VTWS_PreserveGlobal::getGlobal('app_strings');
 		$current_user = vtws_preserveGlobal('current_user',$this->user);;
@@ -249,6 +274,7 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 	}
 	
 	/**
+	 * @param string $elementType
 	 * @return null
 	 */
 	public function describePartial($elementType, $fields=null) {
@@ -315,6 +341,9 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		return $this->meta;
 	}
 	
+	/**
+	 * @param string $fieldName
+	 */
 	function getField($fieldName){
 		$moduleFields = $this->meta->getModuleFields();
 		return $this->getDescribeFieldArray($moduleFields[$fieldName]);
@@ -323,6 +352,7 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
     /**
      * Function to get the file content
      * @param mixed $id
+     * @param string $elementType
      * @return mixed
      * @throws WebServiceException
      */

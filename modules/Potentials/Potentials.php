@@ -105,6 +105,7 @@ class Potentials extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function save_module($module)
@@ -114,6 +115,7 @@ class Potentials extends CRMEntity {
 	/** Function to create list query
 	* @param mixed $order_by reference variable - where condition is passed when the query is executed
 	* Returns Query.
+	* @param string $where
 	* @return string
 	*/
 	function create_list_query($order_by, $where)
@@ -199,6 +201,9 @@ class Potentials extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_contacts($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -267,6 +272,9 @@ class Potentials extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param int|string $id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -337,6 +345,8 @@ class Potentials extends CRMEntity {
 	 * Function to get Contact related Products
 	 * @param  integer   $id  - contactid
 	 * returns related Products record in array format
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_products($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -396,7 +406,7 @@ class Potentials extends CRMEntity {
 	}
 
 	/**	Function used to get the Sales Stage history of the Potential
-	 *	@param $id - potentialid
+	 *	@param int|string $id - potentialid
 	 *	return $return_data - array with header and the entries in format Array('header'=>$header,'entries'=>$entries_list) where as $header and $entries_list are array which contains all the column values of an row
 	 */
 	function get_stage_history($id)
@@ -489,6 +499,8 @@ class Potentials extends CRMEntity {
 	  * Function to get Potential related Quotes
 	  * @param  integer   $id  - potentialid
 	  * returns related Quotes record in array format
+	  * @param int|string $cur_tab_id
+	  * @param int|string $rel_tab_id
 	  * @return array<string, string>
 	  */
 	function get_quotes($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -549,6 +561,8 @@ class Potentials extends CRMEntity {
 	 * Function to get Potential related SalesOrder
  	 * @param  integer   $id  - potentialid
 	 * returns related SalesOrder record in array format
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_salesorder($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -661,6 +675,9 @@ class Potentials extends CRMEntity {
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
@@ -715,6 +732,7 @@ class Potentials extends CRMEntity {
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule){
@@ -733,6 +751,8 @@ class Potentials extends CRMEntity {
 
 	// Function to unlink all the dependent entities of the given Entity by Id
 	/**
+	 * @param string $module
+	 * @param int|string $id
 	 * @return void
 	 */
 	function unlinkDependencies($module, $id) {
@@ -756,6 +776,9 @@ class Potentials extends CRMEntity {
 
 	// Function to unlink an entity with given Id from another entity
 	/**
+	 * @param int|string $id
+	 * @param string $return_module
+	 * @param int|string $return_id
 	 * @return void
 	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
@@ -815,6 +838,9 @@ class Potentials extends CRMEntity {
 	}
     
     /**
+     * @param int|string $id
+     * @param int|string $cur_tab_id
+     * @param int|string $rel_tab_id
      * @return array<string, string>
      */
     function get_emails($id, $cur_tab_id, $rel_tab_id, $actions=false) {

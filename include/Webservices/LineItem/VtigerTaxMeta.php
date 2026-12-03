@@ -14,6 +14,7 @@
  */
 class VtigerTaxMeta extends VtigerCRMActorMeta {
 	/**
+	 * @param string $tableName
 	 * @return list<WebserviceField>
 	 */
 	protected function getTableFieldList($tableName) {

@@ -16,6 +16,9 @@ class VTCacheUtils {
 
 	/** Tab information caching */
 	static $_tabidinfo_cache = array();
+	/**
+	 * @param string $module
+	 */
 	static function lookupTabid($module) {
 		$flip_cache = array_flip(self::$_tabidinfo_cache);
 
@@ -25,6 +28,9 @@ class VTCacheUtils {
 		return false;
 	}
 
+	/**
+	 * @param int|string $tabid
+	 */
 	static function lookupModulename($tabid) {
 		if(isset(self::$_tabidinfo_cache[$tabid])) {
 			return self::$_tabidinfo_cache[$tabid];
@@ -33,6 +39,8 @@ class VTCacheUtils {
 	}
 
 	/**
+	 * @param int|string $tabid
+	 * @param string $module
 	 * @return void
 	 */
 	static function updateTabidInfo($tabid, $module) {
@@ -57,6 +65,7 @@ class VTCacheUtils {
 	static $_blocklabel_cache = array();
 	/**
 	 * @param int $id
+	 * @param string $label
 	 * @return void
 	 */
 	static function updateBlockLabelWithId($label, $id) {
@@ -75,6 +84,12 @@ class VTCacheUtils {
 	/** Field information caching */
 	static $_fieldinfo_cache = array();
 	/**
+	 * @param int|string $tabid
+	 * @param string $fieldname
+	 * @param int|string $fieldid
+	 * @param string $fieldlabel
+	 * @param string $columnname
+	 * @param string $tablename
 	 * @return void
 	 */
 	static function updateFieldInfo($tabid, $fieldname, $fieldid, $fieldlabel,
@@ -93,6 +108,10 @@ class VTCacheUtils {
 		);
         Vtiger_Cache::set('fieldInfo', $tabid, self::$_fieldinfo_cache[$tabid]);
 	}
+	/**
+	 * @param int|string $tabid
+	 * @param string $fieldname
+	 */
 	static function lookupFieldInfo($tabid, $fieldname) {
         $fieldInfo = Vtiger_Cache::get('fieldInfo', $tabid);
         if($fieldInfo && isset($fieldInfo[$fieldname])){
@@ -121,6 +140,7 @@ class VTCacheUtils {
     static $lookupModuleFieldInfo = array();
 	/**
 	 * @param list<string> $presencein
+	 * @param string $module
 	 */
 	static function lookupFieldInfo_Module($module, $presencein = array('0', '2')) {
 		$tabid = getTabid($module);
@@ -175,6 +195,10 @@ class VTCacheUtils {
 		return $modulefields;
 	}
 
+	/**
+	 * @param int|string $tabid
+	 * @param string $columnname
+	 */
 	static function lookupFieldInfoByColumn($tabid, $columnname) {
 
         if(isset(self::$_fieldinfo_cache[$tabid])) {
@@ -212,12 +236,16 @@ class VTCacheUtils {
 	/** Entityname information */
 	static $_module_entityname_cache = array();
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	static function updateEntityNameInfo($module, $data) {
 		self::$_module_entityname_cache[$module] = $data;
         Vtiger_Cache::set('EntityInfo', $module, self::$_module_entityname_cache[$module]);
 	}
+	/**
+	 * @param string $module
+	 */
 	static function lookupEntityNameInfo($module) {
         $entityNames = Vtiger_Cache::get('EntityInfo', $module);
         if($entityNames){
@@ -231,11 +259,15 @@ class VTCacheUtils {
 	/** Module active column fields caching */
 	static $_module_columnfields_cache = array();
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	static function updateModuleColumnFields($module, $column_fields) {
 		self::$_module_columnfields_cache[$module] = $column_fields;
 	}
+	/**
+	 * @param string $module
+	 */
 	static function lookupModuleColumnFields($module) {
 		if(isset(self::$_module_columnfields_cache[$module])) {
 			return self::$_module_columnfields_cache[$module];
@@ -245,6 +277,9 @@ class VTCacheUtils {
 
 	/** User currency id caching */
 	static $_usercurrencyid_cache = array();
+	/**
+	 * @param int|string $userid
+	 */
 	static function lookupUserCurrenyId($userid) {
 		global $current_user;
 		if(isset($current_user) && $current_user->id == $userid) {
@@ -260,6 +295,7 @@ class VTCacheUtils {
 		return false;
 	}
 	/**
+	 * @param int|string $userid
 	 * @return void
 	 */
 	static function updateUserCurrencyId($userid, $currencyid) {
@@ -277,6 +313,7 @@ class VTCacheUtils {
 		return false;
 	}
 	/**
+	 * @param string $name
 	 * @return void
 	 */
 	static function updateCurrencyInfo($currencyid, $name, $code, $symbol, $rate) {
@@ -293,11 +330,16 @@ class VTCacheUtils {
 	/** ProfileId information caching */
 	static $_userprofileid_cache = array();
 	/**
+	 * @param int|string $userid
+	 * @param int|string $profileid
 	 * @return void
 	 */
 	static function updateUserProfileId($userid, $profileid) {
 		self::$_userprofileid_cache[$userid] = $profileid;
 	}
+	/**
+	 * @param int|string $userid
+	 */
 	static function lookupUserProfileId($userid) {
 		if(isset(self::$_userprofileid_cache[$userid])) {
 			return self::$_userprofileid_cache[$userid];
@@ -307,6 +349,10 @@ class VTCacheUtils {
 
 	/** Profile2Field information caching */
 	static $_profile2fieldpermissionlist_cache = array();
+	/**
+	 * @param string $module
+	 * @param int|string $profileid
+	 */
 	static function lookupProfile2FieldPermissionList($module, $profileid) {
 		$pro2fld_perm = self::$_profile2fieldpermissionlist_cache;
 		if(isset($pro2fld_perm[$module]) && isset($pro2fld_perm[$module][$profileid])) {
@@ -315,6 +361,8 @@ class VTCacheUtils {
 		return false;
 	}
 	/**
+	 * @param string $module
+	 * @param int|string $profileid
 	 * @return void
 	 */
 	static function updateProfile2FieldPermissionList($module, $profileid, $value) {
@@ -323,6 +371,9 @@ class VTCacheUtils {
 
 	/** Role information */
 	static $_subroles_roleid_cache = array();
+	/**
+	 * @param string $roleid
+	 */
 	static function lookupRoleSubordinates($roleid) {
 		if(isset(self::$_subroles_roleid_cache[$roleid])) {
 			return self::$_subroles_roleid_cache[$roleid];
@@ -330,12 +381,14 @@ class VTCacheUtils {
 		return false;
 	}
 	/**
+	 * @param string $roleid
 	 * @return void
 	 */
 	static function updateRoleSubordinates($roleid, $roles) {
 		self::$_subroles_roleid_cache[$roleid] = $roles;
 	}
 	/**
+	 * @param string|bool $roleid
 	 * @return void
 	 */
 	static function clearRoleSubordinates($roleid = false) {
@@ -348,6 +401,9 @@ class VTCacheUtils {
 	
 	/** Record Owner Id */
 	static $_record_ownerid_cache = array();
+	/**
+	 * @param int|string $record
+	 */
 	static function lookupRecordOwner($record) {
 		if(isset(self::$_record_ownerid_cache[$record])) {
 			return self::$_record_ownerid_cache[$record];
@@ -356,6 +412,8 @@ class VTCacheUtils {
 	}
 	
 	/**
+	 * @param int|string $record
+	 * @param int|string $ownerId
 	 * @return void
 	 */
 	static function updateRecordOwner($record, $ownerId) {
@@ -365,6 +423,9 @@ class VTCacheUtils {
 	
 	/** Record Owner Type */
 	static $_record_ownertype_cache = array();
+	/**
+	 * @param int|string $ownerId
+	 */
 	static function lookupOwnerType($ownerId) {
 		if(isset(self::$_record_ownertype_cache[$ownerId])) {
 			return self::$_record_ownertype_cache[$ownerId];
@@ -373,6 +434,7 @@ class VTCacheUtils {
 	}
 	
 	/**
+	 * @param int|string $ownerId
 	 * @return void
 	 */
 	static function updateOwnerType($ownerId, $count) {
@@ -398,6 +460,10 @@ class VTCacheUtils {
 
 	/** Report module information based on used. */
 	static $_reportmodule_infoperuser_cache = array();
+	/**
+	 * @param int|string $userid
+	 * @param int|string $reportid
+	 */
 	static function lookupReport_Info($userid, $reportid) {
 
 		if(isset(self::$_reportmodule_infoperuser_cache[$userid])) {
@@ -408,6 +474,10 @@ class VTCacheUtils {
 		return false;
 	}
 	/**
+	 * @param int|string $userid
+	 * @param int|string $reportid
+	 * @param string $primarymodule
+	 * @param int|string $folderid
 	 * @return void
 	 */
 	static function updateReport_Info($userid, $reportid, $primarymodule, $secondarymodules, $reporttype,
@@ -432,6 +502,9 @@ class VTCacheUtils {
 
 	/** Report module sub-ordinate users information. */
 	static $_reportmodule_subordinateuserid_cache = array();
+	/**
+	 * @param int|string $reportid
+	 */
 	static function lookupReport_SubordinateUsers($reportid) {
 		if(isset(self::$_reportmodule_subordinateuserid_cache[$reportid])) {
 			return self::$_reportmodule_subordinateuserid_cache[$reportid];
@@ -439,6 +512,7 @@ class VTCacheUtils {
 		return false;
 	}
 	/**
+	 * @param int|string $reportid
 	 * @return void
 	 */
 	static function updateReport_SubordinateUsers($reportid, $userids) {
@@ -449,6 +523,7 @@ class VTCacheUtils {
 	static $_reportmodule_scheduledinfoperuser_cache = array();
 	/**
 	 * @param int|string $reportid
+	 * @param int|string $userid
 	 */
 	static function lookupReport_ScheduledInfo($userid, $reportid) {
 
@@ -462,6 +537,7 @@ class VTCacheUtils {
 	/**
 	 * @param int|string $reportid
 	 * @param bool $isScheduled
+	 * @param int|string $userid
 	 * @return void
 	 */
 	static function updateReport_ScheduledInfo($userid, $reportid, $isScheduled, $scheduledFormat, $scheduledInterval, $scheduledRecipients, $scheduledTime) {
@@ -482,6 +558,7 @@ class VTCacheUtils {
 
     static $_outgoingMailFromEmailAddress;
     /**
+     * @param string $email
      * @return void
      */
     public static function setOutgoingMailFromEmailAddress($email) {
@@ -524,6 +601,7 @@ class VTCacheUtils {
 
 	/**
 	 * @param string $module
+	 * @param string $label
 	 * @return void
 	 */
 	public static function setReportFieldByLabel($module, $label, $fieldInfo) {
@@ -532,6 +610,9 @@ class VTCacheUtils {
     
     /** Record group Id */
 	static $_record_groupid_cache = array();
+	/**
+	 * @param int|string $record
+	 */
 	static function lookupRecordGroup($record) {
 		if(isset(self::$_record_groupid_cache[$record])) {
 			return self::$_record_groupid_cache[$record];
@@ -540,6 +621,8 @@ class VTCacheUtils {
 	}
 	
 	/**
+	 * @param int|string $record
+	 * @param int|string $groupId
 	 * @return void
 	 */
 	static function updateRecordGroup($record, $groupId) {

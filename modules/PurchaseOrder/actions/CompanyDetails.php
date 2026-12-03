@@ -47,6 +47,7 @@ class PurchaseOrder_CompanyDetails_Action extends Vtiger_Action_Controller {
 	}
 
     /**
+     * @param Vtiger_Request $request
      * @return void
      */
     function getCompanyDetails($request){
@@ -64,6 +65,7 @@ class PurchaseOrder_CompanyDetails_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	function getAddressDetails($request){

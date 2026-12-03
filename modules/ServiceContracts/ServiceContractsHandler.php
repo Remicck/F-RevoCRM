@@ -11,6 +11,8 @@
 class ServiceContractsHandler extends VTEventHandler {
 
 	/**
+	 * @param string $eventName
+	 * @param VTEntityData $entityData
 	 * @return void
 	 */
 	function handleEvent($eventName, $entityData) {

@@ -147,6 +147,7 @@ class iCalendar_component {
     }
 
     /**
+     * @param string $name
      * @return void
      */
     function get_property_list($name) {

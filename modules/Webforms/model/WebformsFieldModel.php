@@ -19,6 +19,7 @@ class Webforms_Field_Model {
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return void
 	 */
 	function setId($id) {
@@ -33,6 +34,7 @@ class Webforms_Field_Model {
 	}
 
 	/**
+	 * @param string $fieldname
 	 * @return void
 	 */
 	function setFieldName($fieldname) {
@@ -40,6 +42,7 @@ class Webforms_Field_Model {
 	}
 
 	/**
+	 * @param string $fieldname
 	 * @return void
 	 */
 	function setNeutralizedField($fieldname, $fieldlabel=false) {
@@ -107,6 +110,9 @@ class Webforms_Field_Model {
 		return $this->data["required"];
 	}
 
+	/**
+	 * @param string $fieldname
+	 */
 	static function retrieveNeutralizedField($webformid, $fieldname) {
 		global $adb;
 		$sql = "SELECT neutralizedfield FROM vtiger_webforms_field WHERE webformid=? and fieldname=?";

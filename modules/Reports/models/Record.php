@@ -1451,6 +1451,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	}
     
     /**
+     * @param int|string $recordId
      * @return bool
      */
     public static function isReportExists($recordId) {

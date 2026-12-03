@@ -57,6 +57,7 @@ class Settings_PBXManager_Record_Model extends Settings_Vtiger_Record_Model {
     }
     
     /**
+     * @param int|string $recordId
      * @return bool|Settings_PBXManager_Record_Model
      */
     public static function getInstanceById($recordId, $qualifiedModuleName) {

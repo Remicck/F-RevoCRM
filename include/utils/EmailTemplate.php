@@ -31,6 +31,10 @@ class EmailTemplate {
 	protected $multiRefIds = array();
 	public $removeTags = false;
 
+	/**
+	 * @param string $module
+	 * @param int|string $recordId
+	 */
 	public function __construct($module, $description, $recordId, $user) {
 		$this->module = $module;
 		$this->recordId = $recordId;
@@ -63,6 +67,9 @@ class EmailTemplate {
         }
 	}
 
+	/**
+	 * @param string $module
+	 */
 	private function getTemplateVariableListForModule($module) {
 		return $this->templateFields[strtolower($module)];
 	}
@@ -347,6 +354,7 @@ s								 */
 	}
 
 	/**
+	 * @param string $module
 	 * @return bool
 	 */
 	public function isModuleActive($module) {

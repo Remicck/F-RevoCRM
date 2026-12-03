@@ -12,6 +12,7 @@ class PriceBooks_ExportData_Action extends Vtiger_ExportData_Action {
 	/**
 	 * this function takes in an array of values for an user and sanitizes it for export
 	 * @param array $arr - the array of values
+	 * @param string $format
 	 */
 	function sanitizeValues($arr, $format) {
 		$db = PearDatabase::getInstance();
@@ -69,6 +70,9 @@ class PriceBooks_ExportData_Action extends Vtiger_ExportData_Action {
 		return $arr;
 	}
 
+	/**
+	 * @param string|null $format
+	 */
 	public function getHeaders($format=null) {
 		if (!$this->headers) {
 			$translatedHeaders = parent::getHeaders($format);

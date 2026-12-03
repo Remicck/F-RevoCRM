@@ -278,11 +278,15 @@ class ExportUtils{
 	var $fieldsArr = array();
 	var $picklistValues = array();
 	
+	/**
+	 * @param string $module
+	 */
 	function __construct($module, $fields_array)
 	{
 		self::__init($module, $fields_array);
 	}
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function ExportUtils($module, $fields_array){
@@ -294,6 +298,7 @@ class ExportUtils{
 	
 	
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function __init($module, $fields_array){
@@ -358,6 +363,7 @@ class ExportUtils{
 	
 	/**
 	 * this function takes in a module name and returns the field information for it
+	 * @param string $module
 	 */
 	static function getInformationArray($module){
 		require_once 'include/utils/utils.php';

@@ -136,6 +136,9 @@
 			HTTP_Session2::set($var_name, $var_value);
 		}
 		
+		/**
+		 * @param string $name
+		 */
 		function get($name){
 			//echo "<br> getting for: ",$name," :value: ",HTTP_Session2::get($name);
 			return HTTP_Session2::get($name);

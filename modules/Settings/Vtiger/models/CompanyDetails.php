@@ -153,6 +153,7 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get the instance of Company details module model
+	 * @param string $name
 	 * @return mixed $moduleModel
 	 */
 	public static function getInstance($name = '') {

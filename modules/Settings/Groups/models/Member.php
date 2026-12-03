@@ -90,6 +90,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return list<string>
 	 */
 	public static function getIdComponentsFromQualifiedId($id) {
@@ -98,6 +99,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 
 	/**
 	 * @param string $type
+	 * @param int|string $id
 	 * @return string
 	 */
 	public static function getQualifiedId($type, $id) {

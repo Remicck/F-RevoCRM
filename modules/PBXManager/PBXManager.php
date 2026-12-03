@@ -127,6 +127,7 @@ class PBXManager extends CRMEntity {
     
     
     /** Function to handle module specific operations when saving a entity
+	* @param string $module
 	* @return void
 	*/
 	function save_module($module){

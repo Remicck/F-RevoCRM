@@ -465,6 +465,9 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	 * Helper function to scan for relations
 	 */
 	protected $wsDescribeCache = array();
+	/**
+	 * @param string $module
+	 */
 	public function ws_describe($module) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		if (!isset($this->wsDescribeCache[$module])) {

@@ -8,6 +8,9 @@
  * All Rights Reserved.
  ************************************************************************************ */
 
+/**
+ * @param string $elementType
+ */
 function vtws_create($elementType, $element, $user) {
 	global $adb, $app_strings, $log;
 

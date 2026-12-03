@@ -43,6 +43,7 @@ class RelatedListViewSession {
 	}
 
 	/**
+	 * @param int|string $relationId
 	 * @return void
 	 */
 	public static function addRelatedModuleToSession($relationId, $header) {
@@ -53,6 +54,7 @@ class RelatedListViewSession {
 	}
 
 	/**
+	 * @param int|string $relationId
 	 * @return void
 	 */
 	public static function removeRelatedModuleFromSession($relationId, $header) {
@@ -78,6 +80,7 @@ class RelatedListViewSession {
 
 	/**
 	 * @param float $start
+	 * @param int|string $relationId
 	 * @return void
 	 */
 	public static function saveRelatedModuleStartPage($relationId, $start) {
@@ -86,6 +89,9 @@ class RelatedListViewSession {
 		$_SESSION['rlvs'][$currentModule][$relationId]['start'] = $start;
 	}
 
+	/**
+	 * @param int|string $relationId
+	 */
 	public static function getCurrentPage($relationId) {
 		global $currentModule;
 
@@ -112,6 +118,7 @@ class RelatedListViewSession {
 
 	/**
 	 * @param string $query
+	 * @param int|string $relationId
 	 */
 	public static function getRequestCurrentPage($relationId, $query) {
 		global $list_max_entries_per_page, $adb;

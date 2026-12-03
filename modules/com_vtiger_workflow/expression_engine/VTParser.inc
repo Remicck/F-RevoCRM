@@ -92,6 +92,7 @@ class VTExpressionParser{
 
 	/**
 	 * @param string $sym
+	 * @param string $token
 	 * @return bool
 	 */
 	function checkSymbol($token, $sym){

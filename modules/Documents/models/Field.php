@@ -13,6 +13,8 @@ class Documents_Field_Model extends Vtiger_Field_Model {
 	/**
 	 * Function to retieve display value for a value
 	 * @param string $value - value which need to be converted to display value
+	 * @param int|string|bool $record
+	 * @param bool $removeTags
 	 * @return string - converted display value
 	 */
 	public function getDisplayValue($value, $record=false, $recordInstance = false, $removeTags = false) {

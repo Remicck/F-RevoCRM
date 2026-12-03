@@ -57,7 +57,7 @@ class Appointment
 	}
 	
 	/** To get the events of the specified user and shared events
-	  * @param $userid -- The user Id:: Type integer
+	  * @param int|string $userid -- The user Id:: Type integer
           * @param $from_datetime -- The start date Obj :: Type Array
           * @param $to_datetime -- The end date Obj :: Type Array
           * @param $view -- The calendar view :: Type String

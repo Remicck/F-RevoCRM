@@ -8,6 +8,9 @@
  * All Rights Reserved.
  *************************************************************************************/
 	
+	/**
+	 * @param int|string $id
+	 */
 	function vtws_delete($id,$user){
 		global $log,$adb;
 		$webserviceObject = VtigerWebserviceObject::fromId($adb,$id);

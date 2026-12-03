@@ -48,6 +48,8 @@ class VTEntityDelta extends VTEventHandler {
 	}
 
 	/**
+	 * @param string $moduleName
+	 * @param int|string $recordId
 	 * @return void
 	 */
 	function fetchEntity($moduleName, $recordId) {
@@ -65,6 +67,8 @@ class VTEntityDelta extends VTEventHandler {
 	}
 
 	/**
+	 * @param string $moduleName
+	 * @param int|string $recordId
 	 * @return void
 	 */
 	function computeDelta($moduleName, $recordId) {
@@ -102,6 +106,8 @@ class VTEntityDelta extends VTEventHandler {
 
 	/**
 	 * @param bool $forceFetch
+	 * @param string $moduleName
+	 * @param int|string $recordId
 	 */
 	function getEntityDelta($moduleName, $recordId, $forceFetch=false) {
 		if($forceFetch) {
@@ -111,10 +117,19 @@ class VTEntityDelta extends VTEventHandler {
 		return self::$entityDelta[$moduleName][$recordId];
 	}
 
+	/**
+	 * @param string $moduleName
+	 * @param int|string $recordId
+	 */
 	function setEntityDelta($moduleName, $recordId, $entityDelta) {
 		return self::$entityDelta[$moduleName][$recordId] = $entityDelta;
 	}
 
+	/**
+	 * @param string $moduleName
+	 * @param int|string $recordId
+	 * @param string $fieldName
+	 */
 	function getOldValue($moduleName, $recordId, $fieldName) {
 		$entityDelta = self::$entityDelta[$moduleName][$recordId];
 		return $entityDelta[$fieldName]['oldValue'];
@@ -122,20 +137,34 @@ class VTEntityDelta extends VTEventHandler {
 
 	/**
 	 * @param string $fieldName
+	 * @param string $moduleName
+	 * @param int|string $recordId
 	 */
 	function getCurrentValue($moduleName, $recordId, $fieldName) {
 		$entityDelta = self::$entityDelta[$moduleName][$recordId];
 		return $entityDelta[$fieldName]['currentValue'];
 	}
 
+	/**
+	 * @param string $moduleName
+	 * @param int|string $recordId
+	 */
 	function getOldEntity($moduleName, $recordId) {
 		return self::$oldEntity[$moduleName][$recordId];
 	}
 
+	/**
+	 * @param string $moduleName
+	 * @param int|string $recordId
+	 */
 	function getNewEntity($moduleName, $recordId) {
 		return self::$newEntity[$moduleName][$recordId];
 	}
 	
+	/**
+	 * @param string $moduleName
+	 * @param int|string $recordId
+	 */
 	function setNewEntity($moduleName, $recordId, $newEntity) {
 		if(!array_key_exists($moduleName, self::$newEntity) && !array_key_exists($recordId, self::$newEntity[$moduleName])) {
 			self::$newEntity[$moduleName][$recordId."_org"] = $newEntity;
@@ -144,6 +173,8 @@ class VTEntityDelta extends VTEventHandler {
 	}
 
 	/**
+	 * @param string $moduleName
+	 * @param string $fieldName
 	 * @return bool
 	 */
 	function hasChanged($moduleName, $recordId, $fieldName, $fieldValue = NULL, $isCheckOrg = false) {
@@ -178,6 +209,8 @@ class VTEntityDelta extends VTEventHandler {
 	}
 
 	/**
+	 * @param string $moduleName
+	 * @param string $fieldName
 	 * @return bool
 	 */
 	function hasChangedWithPostTranslatedWording($moduleName, $recordId, $fieldName, $fieldValue = NULL, $isCheckOrg = false){

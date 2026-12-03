@@ -267,6 +267,9 @@ class WSAPP_VtigerConnector extends WSAPP_BaseConnector {
 		return $syncTrackerRecordList;
 	}
 
+	/**
+	 * @param string $moduleName
+	 */
 	public function fillMandatoryEmptyFields($moduleName, $recordLists, $user) {
 		$handler = vtws_getModuleHandlerFromName($moduleName, $user);
 		$meta = $handler->getMeta();

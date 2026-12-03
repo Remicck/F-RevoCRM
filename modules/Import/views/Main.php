@@ -22,12 +22,16 @@ class Import_Main_View extends Vtiger_View_Controller{
 		return;
 	}
 
+	/**
+	 * @param Vtiger_Request $request
+	 */
 	public function  __construct($request, $user) {
 		$this->request = $request;
 		$this->user = $user;
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	public static function import($request, $user) {
@@ -257,6 +261,7 @@ class Import_Main_View extends Vtiger_View_Controller{
 	}
 
 	/**
+	 * @param int|string $importId
 	 * @return void
 	 */
 	public function updateQueueData($importId) {
@@ -285,6 +290,7 @@ class Import_Main_View extends Vtiger_View_Controller{
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	public static function deleteMap($request) {
@@ -302,6 +308,7 @@ class Import_Main_View extends Vtiger_View_Controller{
 	}
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	static function updateMap($request) {

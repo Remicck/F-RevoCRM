@@ -82,6 +82,7 @@ class Campaigns extends CRMEntity {
 	}
 
 	/** Function to handle module specific operations when saving a entity
+	* @param string $module
 	* @return void
 	*/
 	function save_module($module)
@@ -93,6 +94,8 @@ class Campaigns extends CRMEntity {
 	 * Function to get Campaign related Accouts
 	 * @param  integer   $id      - campaignid
 	 * returns related Accounts record in array format
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_accounts($id, $cur_tab_id, $rel_tab_id, $actions = false) {
@@ -192,6 +195,8 @@ class Campaigns extends CRMEntity {
 	 * Function to get Campaign related Contacts
 	 * @param  integer   $id      - campaignid
 	 * returns related Contacts record in array format
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 */
 	function get_contacts($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule;
@@ -291,6 +296,8 @@ class Campaigns extends CRMEntity {
 	 * Function to get Campaign related Leads
 	 * @param  integer   $id      - campaignid
 	 * returns related Leads record in array format
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 */
 	function get_leads($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view, $currentModule;
@@ -386,6 +393,8 @@ class Campaigns extends CRMEntity {
 	 * Function to get Campaign related Potentials
 	 * @param  integer   $id      - campaignid
 	 * returns related potentials record in array format
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_opportunities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -447,6 +456,8 @@ class Campaigns extends CRMEntity {
 	 * Function to get Campaign related Activities
 	 * @param  integer   $id      - campaignid
 	 * returns related activities record in array format
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -572,6 +583,9 @@ class Campaigns extends CRMEntity {
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
@@ -620,6 +634,7 @@ class Campaigns extends CRMEntity {
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule){
@@ -637,6 +652,9 @@ class Campaigns extends CRMEntity {
 
 	// Function to unlink an entity with given Id from another entity
 	/**
+	 * @param int|string $id
+	 * @param string $return_module
+	 * @param int|string $return_id
 	 * @return void
 	 */
 	function unlinkRelationship($id, $return_module, $return_id) {

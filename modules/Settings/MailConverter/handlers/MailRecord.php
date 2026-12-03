@@ -83,6 +83,7 @@ class Vtiger_MailRecord {
 
 	/**
 	 * Constructor.
+	 * @param int|string $messageid
 	 */
 	function __construct($imap, $messageid, $fetchbody=true) {
 		$this->__parseHeader($imap, $messageid);
@@ -120,6 +121,7 @@ class Vtiger_MailRecord {
 
 	/**
 	 * Fetch the mail body from server.
+	 * @param int|string $messageid
 	 * @return void
 	 */
 	function fetchBody($imap, $messageid) {
@@ -218,6 +220,7 @@ class Vtiger_MailRecord {
 	/**
 	 * Parse header of the email.
 	 * @access private
+	 * @param int|string $messageid
 	 * @return void
 	 */
 	function __parseHeader($imap, $messageid) {
@@ -242,6 +245,7 @@ class Vtiger_MailRecord {
 	}
 	// Modified: http://in2.php.net/manual/en/function.imap-fetchstructure.php#85685
 	/**
+	 * @param int|string $messageid
 	 * @return void
 	 */
 	function __parseBody($imap, $messageid) {
@@ -289,6 +293,7 @@ class Vtiger_MailRecord {
 	// Modified: http://in2.php.net/manual/en/function.imap-fetchstructure.php#85685	
 	/**
 	 * @param float|int|string $partno
+	 * @param int|string $messageid
 	 * @return void
 	 */
 	function __getpart($imap, $messageid, $p, $partno) {

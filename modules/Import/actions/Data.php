@@ -946,6 +946,10 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 	 * @parms $user <User Record Model> Current Users
 	 * @returns <Array> Import Records with the list of skipped records and failed records
 	 */
+	/**
+	 * @param string $moduleName
+	 * @param int|string $importid
+	 */
 	public static function getImportDetails($user, $moduleName, $importid) {
 		$adb = PearDatabase::getInstance();
 		$tableName = Import_Utils_Helper::getDbTableName($user, $importid);

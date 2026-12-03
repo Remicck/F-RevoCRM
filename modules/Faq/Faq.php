@@ -96,6 +96,7 @@ class Faq extends CRMEntity {
 	/**
 	 * コメントブロック廃止により保存処理は不要になったが、data/CRMEntity.php の save() から
 	 * 呼ばれるため空実装で残している（削除すると保存時に Fatal error になる）。
+	 * @param string $module
 	 * @return void
 	 */
 	function save_module($module) {}
@@ -106,6 +107,8 @@ class Faq extends CRMEntity {
 	 * returns the query string formed on fetching the related data for report for primary module
 	 */
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
 	 * @return string
 	 */
 	function generateReportsQuery($module, $queryPlanner) {
@@ -131,6 +134,7 @@ class Faq extends CRMEntity {
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule){

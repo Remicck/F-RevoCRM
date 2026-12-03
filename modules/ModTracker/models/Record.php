@@ -54,6 +54,8 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param int|string $id
+	 * @param string $moduleName
 	 * @return void
 	 */
 	function setParent($id, $moduleName) {
@@ -180,6 +182,9 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 		return $relationInstance;
 	}
         
+	/**
+	 * @param int|string $recordId
+	 */
 	public static function getTotalRecordCount($recordId) {
     	$db = PearDatabase::getInstance();
         $result = $db->pquery("SELECT COUNT(*) AS count FROM vtiger_modtracker_basic WHERE crmid = ?", array($recordId));

@@ -148,11 +148,13 @@ class PearDatabase{
      */
     function setDatabaseType($type){ $this->dbType = $type; }
     /**
+     * @param string $name
      * @return void
      */
     function setUserName($name){ $this->userName = $name; }
 
     /**
+     * @param string $name
      * @return void
      */
     function setOption($name, $value){
@@ -165,6 +167,7 @@ class PearDatabase{
      */
     function setUserPassword($pass){ $this->userPassword = $pass; }
     /**
+     * @param PearDatabase $db
      * @return void
      */
     function setDatabaseName($db){ $this->dbName = $db;	}
@@ -259,6 +262,7 @@ class PearDatabase{
 	/**
 	 * @param float $startat
 	 * @param float $endat
+	 * @param string $sql
 	 * @return void
 	 */
 	function logSqlTiming($startat, $endat, $sql, $params=false) {
@@ -361,6 +365,7 @@ class PearDatabase{
     /**
      * @param bool $dieOnError
      * @param string $msg
+     * @param string $sql
      */
     function query($sql, $dieOnError=false, $msg='')
     {
@@ -476,6 +481,10 @@ class PearDatabase{
 	return null;
     }
 
+    /**
+     * @param string $tablename
+     * @param int|string $id
+     */
     function updateBlob($tablename, $colname, $id, $data)
     {
 	$this->println("updateBlob t=".$tablename." c=".$colname." id=".$id);
@@ -490,6 +499,10 @@ class PearDatabase{
 	return $result;
     }
 
+    /**
+     * @param string $tablename
+     * @param int|string $id
+     */
     function updateBlobFile($tablename, $colname, $id, $filename)
     {
 	$this->println("updateBlobFile t=".$tablename." c=".$colname." id=".$id." f=".$filename);
@@ -508,6 +521,7 @@ class PearDatabase{
      * @param float|int $start
      * @param bool $dieOnError
      * @param string $msg
+     * @param string $sql
      */
     function limitQuery($sql,$start,$count, $dieOnError=false, $msg='')
     {
@@ -526,6 +540,9 @@ class PearDatabase{
 	return $result;
     }
 
+    /**
+     * @param string $sql
+     */
     function getOne($sql, $dieOnError=false, $msg='')
     {
 	$this->println("ADODB getOne sql=".$sql);
@@ -625,6 +642,9 @@ class PearDatabase{
     ## adds new functions to the PearDatabase class to come around the whole
     ## broken query_result() idea
     ## Code-Contribution given by weigelt@metux.de - Starts
+    /**
+     * @param string $query
+     */
     function run_query_record_html($query) {
 	    if (!is_array($rec = $this->run_query_record($query)))
 	    	return $rec;
@@ -653,6 +673,7 @@ class PearDatabase{
     }
 
     /**
+     * @param string $table
      * @return string
      */
     function sql_insert_data($table, $data) {
@@ -673,6 +694,7 @@ class PearDatabase{
     }
 
     /**
+     * @param string $table
      * @return void
      */
     function run_insert_data($table,$data) {
@@ -681,6 +703,9 @@ class PearDatabase{
 	    $this->query("commit;");
     }
 
+    /**
+     * @param string $query
+     */
     function run_query_record($query) {
 	    $result = $this->query($query);
 	    if (!$result)
@@ -692,6 +717,9 @@ class PearDatabase{
 	    return $rowdata;
     }
 
+    /**
+     * @param string $query
+     */
     function run_query_allrecords($query) {
 	    $result = $this->query($query);
 	    $records = array();
@@ -701,6 +729,9 @@ class PearDatabase{
 	    return $records;
     }
 
+    /**
+     * @param string $query
+     */
     function run_query_field($query,$field='') {
 	    $rowdata = $this->run_query_record($query);
 	    if(isset($field) && $field != '')
@@ -710,6 +741,7 @@ class PearDatabase{
     }
 
     /**
+     * @param string $query
      * @return void
      */
     function run_query_list($query,$field){
@@ -718,6 +750,9 @@ class PearDatabase{
 			$list[] = $cur[$field];
     }
 
+    /**
+     * @param string $query
+     */
     function run_query_field_html($query,$field){
 	    return to_html($this->run_query_field($query,$field));
     }
@@ -844,6 +879,7 @@ class PearDatabase{
      * @param string $sql
      * @param bool $dieOnError
      * @param string $msg
+     * @param bool $encode
      */
     function requireSingleResult($sql, $dieOnError=false,$msg='', $encode=true) {
 		$result = $this->query($sql, $dieOnError, $msg);
@@ -859,6 +895,7 @@ class PearDatabase{
     /**
      * @param string $sql
      * @param bool $dieOnError
+     * @param bool $encode
      */
     function requirePsSingleResult($sql, $params, $dieOnError=false,$msg='', $encode=true) {
 		$result = $this->pquery($sql, $params, $dieOnError, $msg);
@@ -869,6 +906,9 @@ class PearDatabase{
 		return '';
     }
 
+    /**
+     * @param bool $encode
+     */
     function fetchByAssoc(&$result, $rowNum = -1, $encode=true) {
 		if($result->EOF) {
 		    $this->println("ADODB fetchByAssoc return null");
@@ -895,6 +935,9 @@ class PearDatabase{
 		return $row;
     }
 
+    /**
+     * @param bool $encode
+     */
     function getNextRow(&$result, $encode=true){
 		global $log;
 		$log->info('getNextRow');
@@ -907,6 +950,9 @@ class PearDatabase{
 		return null;
     }
 
+    /**
+     * @param bool $encode
+     */
     function fetch_row(&$result, $encode=true) {
 		return $this->getNextRow($result);
     }
@@ -968,6 +1014,7 @@ class PearDatabase{
 
 	/**
 	 * Constructor
+	 * @param string $username
 	 */
     function __construct($dbtype='',$host='',$dbname='',$username='',$passwd='') {
 		global $currentModule;
@@ -987,6 +1034,7 @@ class PearDatabase{
     }
 
     /**
+     * @param string $username
      * @return void
      */
     function resetSettings($dbtype,$host,$dbname,$username,$passwd){
@@ -1074,6 +1122,9 @@ class PearDatabase{
 		return $result;
     }
 
+    /**
+     * @param string $tablename
+     */
     function createTable($tablename, $flds) {
 		$this->println("ADODB createTable table=".$tablename." flds=".$flds);
 		$this->checkConnection();
@@ -1084,6 +1135,9 @@ class PearDatabase{
 		return $result;
     }
 
+    /**
+     * @param string $tablename
+     */
     function alterTable($tablename, $flds, $oper) {
 		$this->println("ADODB alterTableTable table=".$tablename." flds=".$flds." oper=".$oper);
 		$this->checkConnection();
@@ -1179,6 +1233,9 @@ class PearDatabase{
     }
 
 	//To get a function name with respect to the database type which escapes strings in given text
+	/**
+	 * @param string $str
+	 */
 	function sql_escape_string($str)
 	{
 		if($this->isMySql()){

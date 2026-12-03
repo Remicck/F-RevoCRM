@@ -12,6 +12,9 @@ include_once dirname(__FILE__) . '/models/SearchFilter.php';
 
 class Mobile_UI_ListModuleRecords extends Mobile_WS_ListModuleRecords {
 	
+	/**
+	 * @param string $moduleName
+	 */
 	function cachedModule($moduleName) {
 		$modules = $this->sessionGet('_MODULES'); // Should be available post login
 		foreach($modules as $module) {
@@ -29,13 +32,17 @@ class Mobile_UI_ListModuleRecords extends Mobile_WS_ListModuleRecords {
 		return $pagingModel;
 	}
 	
-	/** For search capability */
+	/**
+	 * For search capability
+	 * @param string $module
+	 */
 	function cachedSearchFields($module) {
 		$cachekey = "_MODULE.{$module}.SEARCHFIELDS";
 		return $this->sessionGet($cachekey, false);
 	}
 	
 	/**
+	 * @param string $module
 	 * @return bool|Mobile_UI_SearchFilterModel
 	 */
 	function getSearchFilterModel($module, $search) {

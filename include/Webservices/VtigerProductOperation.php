@@ -15,6 +15,9 @@ class VtigerProductOperation extends VtigerModuleOperation {
 
 	private static $currencyWsId = null;
 
+	/**
+	 * @param string $elementType
+	 */
 	public function create($elementType, $element) {
 		$element = $this->sanitizeTaxes($element);
 		$element = $this->sanitizeCurrency($element, 'Create');
@@ -51,6 +54,9 @@ class VtigerProductOperation extends VtigerModuleOperation {
 		return array_merge($element, $currencyTaxElement);
 	}
 
+	/**
+	 * @param string $elementType
+	 */
 	public function describe($elementType) {
 		$describe = parent::describe($elementType);
 		$taxes = array();
@@ -145,6 +151,9 @@ class VtigerProductOperation extends VtigerModuleOperation {
 		return $element;
 	}
 
+	/**
+	 * @param string $entityName
+	 */
 	Public function retrieveTaxesAndCurrency($wsId, $entityName) {
 		$db = PearDatabase::getInstance();
 		$newElement = array();

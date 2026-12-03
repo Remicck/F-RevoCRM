@@ -23,18 +23,27 @@ function mobile_ws_alertDetailsWithMessage($alertid, $user) {
 	return Mobile_WS_API::process($request, $user, 'Mobile_WS_AlertDetailsWithMessage', 'ws/AlertDetailsWithMessage.php');
 }
 
+/**
+ * @param string $module
+ */
 function mobile_ws_fetchModuleFilters($module, $user) {
 	$request = new Mobile_API_Request();
 	$request->set('module', $module);
 	return Mobile_WS_API::process($request, $user, 'Mobile_WS_FetchModuleFilters', 'ws/FetchModuleFilters.php');
 }
 
+/**
+ * @param int|string $record
+ */
 function mobile_ws_fetchRecord($record, $user) {
 	$request = new Mobile_API_Request();
 	$request->set('record', $record);
 	return Mobile_WS_API::process($request, $user, 'Mobile_WS_FetchRecord', 'ws/FetchRecord.php');
 }
 
+/**
+ * @param int|string $record
+ */
 function mobile_ws_fetchRecordWithGrouping($record, $user) {
 	$request = new Mobile_API_Request();
 	$request->set('record', $record);
@@ -52,6 +61,10 @@ function mobile_ws_listModuleRecords($elements, $user) {
 	return Mobile_WS_API::process($request, $user, 'Mobile_WS_ListModuleRecords', 'ws/ListModuleRecords.php');
 }
 
+/**
+ * @param string $module
+ * @param int|string $record
+ */
 function mobile_ws_saveRecord($module, $record, $values, $user) {
 	$request = new Mobile_API_Request();
 	$request->set('module', $module);
@@ -60,6 +73,9 @@ function mobile_ws_saveRecord($module, $record, $values, $user) {
 	return Mobile_WS_API::process($request, $user, 'Mobile_WS_SaveRecord', 'ws/SaveRecord.php');
 }
 
+/**
+ * @param string $module
+ */
 function mobile_ws_syncModuleRecords($module, $syncToken, $page, $user) {
 	$request = new Mobile_API_Request();
 	$request->set('module', $module);
@@ -68,6 +84,10 @@ function mobile_ws_syncModuleRecords($module, $syncToken, $page, $user) {
 	return Mobile_WS_API::process($request, $user, 'Mobile_WS_SyncModuleRecords', 'ws/SyncModuleRecords.php');
 }
 
+/**
+ * @param string $module
+ * @param string $query
+ */
 function mobile_ws_query($module, $query, $page, $user) {
 	$request = new Mobile_API_Request();
 	$request->set('module', $module);
@@ -76,6 +96,10 @@ function mobile_ws_query($module, $query, $page, $user) {
 	return Mobile_WS_API::process($request, $user, 'Mobile_WS_Query', 'ws/Query.php');
 }
 
+/**
+ * @param string $module
+ * @param string $query
+ */
 function mobile_ws_queryWithGrouping($module, $query, $page, $user) {
 	$request = new Mobile_API_Request();
 	$request->set('module', $module);

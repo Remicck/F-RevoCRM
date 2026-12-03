@@ -140,6 +140,7 @@ class PopulateComboValues
 		$log->debug("Exiting create_tables () method ...");
 	}
 	/**
+	 * @param string $tableName
 	 * @return void
 	 */
 	function insertNonPicklistValues($values, $tableName)

@@ -30,6 +30,7 @@ require_once 'modules/PickList/DependentPickListUtils.php';
 * Param $so_focus - Sales order focus
 * Param $soid - sales order id
 * Return type is an object array
+* @param CRMEntity $focus
 */
 
 function getConvertSoToInvoice($focus,$so_focus,$soid)
@@ -83,6 +84,7 @@ function getConvertSoToInvoice($focus,$so_focus,$soid)
 * Param $seid - sales entity id
 * Return type is an object array
 * @param CRMEntity|object $focus
+* @param string $module
 */
 function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = false)
 {

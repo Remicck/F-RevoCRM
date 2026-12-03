@@ -107,6 +107,7 @@ class Users_Privileges_Model extends Users_Record_Model {
 	/**
 	 * Static Function to get the instance of the User Privileges model, given the User id
 	 * @param int|float $userId
+	 * @param string|null $module
 	 * @return Users_Privilege_Model object
 	 */
 	public static function getInstanceById($userId, $module = NULL) {

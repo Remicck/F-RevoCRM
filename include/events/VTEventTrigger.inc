@@ -46,6 +46,7 @@
 			}
 		}
 		/**
+		 * @param string|bool $name
 		 * @return bool
 		 */
 		static function isCached($name = false) {
@@ -71,6 +72,9 @@
 				unset(self::$cache[$name]);
 			}
 		}
+		/**
+		 * @param string $name
+		 */
 		static function lookupCache($name) {
 			if(self::isCached($name)) {
 				return self::$cache[$name];
@@ -80,6 +84,10 @@
 			return false;
 		}
 
+		/**
+		 * @param PearDatabase $adb
+		 * @param string|bool $name
+		 */
 		static function getActiveEventInfos($adb, $name = false) {
 			$params = array();
 			$query = "SELECT * FROM vtiger_eventhandlers WHERE is_active=true";
@@ -115,6 +123,7 @@
 		/**
 		 * END *
 		 * @param string $name
+		 * @param PearDatabase $adb
 		 */
 
 		function __construct($adb, $name){
@@ -181,6 +190,7 @@
 
 		/**
 		 * @param string $triggerName
+		 * @param PearDatabase $adb
 		 * @return VTBatchEventTrigger|VTEventTrigger
 		 */
 		public static function getInstance($adb, $triggerName) {

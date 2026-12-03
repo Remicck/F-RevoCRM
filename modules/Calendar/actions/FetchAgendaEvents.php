@@ -105,6 +105,9 @@ class Calendar_FetchAgendaEvents_Action extends Vtiger_BasicAjax_Action {
 		return date("Y-m-d H:i:s", $futureDate);
 	}
 
+	/**
+	 * @param int|string $userId
+	 */
 	protected function getGroupsIdsForUsers($userId) {
 		vimport('~~/include/utils/GetUserGroups.php');
 

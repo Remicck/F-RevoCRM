@@ -19,6 +19,10 @@ Class OutlookHandler extends SyncHandler {
         $this->key = $appkey;
     }
 
+    /**
+     * @param string $module
+     * @param string $token
+     */
     public function get($module,$token,$user){
         $this->syncModule = $module;
         $this->user = $user;
@@ -60,6 +64,9 @@ Class OutlookHandler extends SyncHandler {
         return $nativeFormatRecordList;
     }
 
+    /**
+     * @param string $module
+     */
     private function convertRecordToSyncFormat($module,$record){
         if($module == 'Events' || $module =='Calendar'){
             $startTime = $record['start_time'];
@@ -83,6 +90,9 @@ Class OutlookHandler extends SyncHandler {
         return $record;
     }
 
+    /**
+     * @param string $module
+     */
     private function convertRecordToNativeFormat($module, $record){
         if($module == 'Events'){
             $record['start_time'] = $record['date_start']." ".$record['time_start'];

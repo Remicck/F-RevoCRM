@@ -89,6 +89,7 @@ class Products_Module_Model extends Vtiger_Module_Model {
 	 * @param string $searchValue - Search value
 	 * @param int $parentId - parent recordId
 	 * @param string $parentModule - parent module name
+	 * @param string|bool $relatedModule
 	 * @return array of Vtiger_Record_Model>
 	 */
 	public function searchRecord($searchValue, $parentId=false, $parentModule=false, $relatedModule=false) {
@@ -126,6 +127,7 @@ class Products_Module_Model extends Vtiger_Module_Model {
     /**
 	 * Function returns export query which included currency_id field
 	 * @param string $where
+	 * @param CRMEntity $focus
 	 * @return string export query
 	 */
 	public function getExportQuery($focus, $query) {

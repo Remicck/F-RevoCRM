@@ -268,7 +268,9 @@ function get_group_array($add_blank=true, $status="Active", $assigned_user="",$p
  * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc.
  * All Rights Reserved.
  * Contributor(s): ______________________________________..
- * If you are using the current language, do not call this function unless you are loading it for the first time */
+ * * If you are using the current language, do not call this function unless you are loading it for the first time
+ * @param string $language
+ */
 
 function return_app_list_strings_language($language) {
 	return Vtiger_Deprecated::return_app_list_strings_language($language);
@@ -276,6 +278,7 @@ function return_app_list_strings_language($language) {
 
 /**
  * Retrieve the app_currency_strings for the required language.
+ * @param string $language
  */
 function return_app_currency_strings_language($language) {
 	return Vtiger_Deprecated::return_app_list_strings_language($language);
@@ -285,7 +288,9 @@ function return_app_currency_strings_language($language) {
  * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc.
  * All Rights Reserved.
  * Contributor(s): ______________________________________..
- * If you are using the current language, do not call this function unless you are loading it for the first time */
+ * * If you are using the current language, do not call this function unless you are loading it for the first time
+ * @param string $language
+ */
 function return_application_language($language) {
 	return Vtiger_Deprecated::return_app_list_strings_language($language);
 	}
@@ -294,7 +299,10 @@ function return_application_language($language) {
  * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc.
  * All Rights Reserved.
  * Contributor(s): ______________________________________..
- * If you are in the current module, do not call this function unless you are loading it for the first time */
+ * * If you are in the current module, do not call this function unless you are loading it for the first time
+ * @param string $language
+ * @param string $module
+ */
 function return_module_language($language, $module) {
 	return Vtiger_Deprecated::getModuleTranslationStrings($language, $module);
 }
@@ -302,6 +310,10 @@ function return_module_language($language, $module) {
 /*This function returns the mod_strings for the current language and the specified module
 */
 
+/**
+ * @param string $language
+ * @param string $module
+ */
 function return_specified_module_language($language, $module) {
 	return Vtiger_Deprecated::return_app_list_strings_language($language, $module);
 }
@@ -358,7 +370,7 @@ decide_to_html();
 
 /** Function to convert the given string to html
   * @param $string -- string:: Type string
-  * @param $encode -- boolean:: Type boolean
+  * @param bool $encode -- boolean:: Type boolean
     * @returns $string -- string:: Type string
        */
 function to_html($string, $encode=true) {
@@ -383,7 +395,7 @@ function to_html($string, $encode=true) {
 }
 
 /** Function to get the tablabel for a given id
-  * @param $tabid -- tab id:: Type integer
+  * @param int|string $tabid -- tab id:: Type integer
   * @returns $string -- string:: Type string
 */
 
@@ -409,7 +421,7 @@ function getTabname($tabid)
 }
 
 /** Function to get the tab module name for a given id
-  * @param $tabid -- tab id:: Type integer
+  * @param int|string $tabid -- tab id:: Type integer
     * @returns $string -- string:: Type string
       *
        */
@@ -420,7 +432,7 @@ function getTabModuleName($tabid)
 }
 
 /** Function to get column fields for a given module
-  * @param $module -- module:: Type string
+  * @param string $module -- module:: Type string
     * @returns $column_fld -- column field :: Type array
       *
        */
@@ -495,7 +507,7 @@ function getColumnFields($module)
 }
 
 /** Function to get a users's mail id
-  * @param $userid -- userid :: Type integer
+  * @param int|string $userid -- userid :: Type integer
     * @returns $email -- email :: Type string
       *
        */
@@ -518,7 +530,7 @@ function getUserEmail($userid)
 }
 
 /** Function to get a userid for outlook
-  * @param $username -- username :: Type string
+  * @param string $username -- username :: Type string
     * @returns $user_id -- user id :: Type integer
        */
 
@@ -613,7 +625,7 @@ function getActionname($actionid)
 }
 
 /** Function to get a user id or group id for a given entity
-  * @param $record -- entity id :: Type integer
+  * @param int|string $record -- entity id :: Type integer
     * @returns $ownerArr -- owner id :: Type array
        */
 
@@ -660,7 +672,7 @@ function getRecordOwnerId($record)
 }
 
 /** Function to insert value to profile2field table
-  * @param $profileid -- profileid :: Type integer
+  * @param int|string $profileid -- profileid :: Type integer
        * @return void
        */
 
@@ -860,9 +872,9 @@ function getTableNameForField($module,$fieldname)
 }
 
 /** Function to get parent record owner
-  * @param $tabid -- tabid :: Type integer
+  * @param int|string $tabid -- tabid :: Type integer
   * @param $parModId -- parent module id :: Type integer
-  * @param $record_id -- record id :: Type integer
+  * @param int|string $record_id -- record id :: Type integer
   * @returns $parentRecOwner -- parentRecOwner:: Type integer
   */
 
@@ -884,7 +896,7 @@ function getParentRecordOwner($tabid,$parModId,$record_id)
         }
 
 /** Function to get potential related accounts
-  * @param $record_id -- record id :: Type integer
+  * @param int|string $record_id -- record id :: Type integer
   * @returns $accountid -- accountid:: Type integer
   */
 
@@ -901,7 +913,7 @@ function getPotentialsRelatedAccounts($record_id)
 }
 
 /** Function to get email related accounts
-  * @param $record_id -- record id :: Type integer
+  * @param int|string $record_id -- record id :: Type integer
   * @returns $accountid -- accountid:: Type integer
   */
 function getEmailsRelatedAccounts($record_id)
@@ -916,7 +928,7 @@ function getEmailsRelatedAccounts($record_id)
 	return $accountid;
 }
 /** Function to get email related Leads
-  * @param $record_id -- record id :: Type integer
+  * @param int|string $record_id -- record id :: Type integer
   * @returns $leadid -- leadid:: Type integer
   */
 
@@ -933,7 +945,7 @@ function getEmailsRelatedLeads($record_id)
 }
 
 /** Function to get HelpDesk related Accounts
-  * @param $record_id -- record id :: Type integer
+  * @param int|string $record_id -- record id :: Type integer
   * @returns $accountid -- accountid:: Type integer
   */
 
@@ -950,7 +962,7 @@ function getHelpDeskRelatedAccounts($record_id)
 }
 
 /** Function to get Quotes related Accounts
-  * @param $record_id -- record id :: Type integer
+  * @param int|string $record_id -- record id :: Type integer
   * @returns $accountid -- accountid:: Type integer
   */
 
@@ -967,7 +979,7 @@ function getQuotesRelatedAccounts($record_id)
 }
 
 /** Function to get Quotes related Potentials
-  * @param $record_id -- record id :: Type integer
+  * @param int|string $record_id -- record id :: Type integer
   * @returns $potid -- potid:: Type integer
   */
 
@@ -984,7 +996,7 @@ function getQuotesRelatedPotentials($record_id)
 }
 
 /** Function to get Quotes related Potentials
-  * @param $record_id -- record id :: Type integer
+  * @param int|string $record_id -- record id :: Type integer
   * @returns $accountid -- accountid:: Type integer
   */
 
@@ -1001,7 +1013,7 @@ function getSalesOrderRelatedAccounts($record_id)
 }
 
 /** Function to get SalesOrder related Potentials
-  * @param $record_id -- record id :: Type integer
+  * @param int|string $record_id -- record id :: Type integer
   * @returns $potid -- potid:: Type integer
   */
 
@@ -1017,7 +1029,7 @@ function getSalesOrderRelatedPotentials($record_id)
         return $potid;
 }
 /** Function to get SalesOrder related Quotes
-  * @param $record_id -- record id :: Type integer
+  * @param int|string $record_id -- record id :: Type integer
   * @returns $qtid -- qtid:: Type integer
   */
 
@@ -1034,7 +1046,7 @@ function getSalesOrderRelatedQuotes($record_id)
 }
 
 /** Function to get Invoice related Accounts
-  * @param $record_id -- record id :: Type integer
+  * @param int|string $record_id -- record id :: Type integer
   * @returns $accountid -- accountid:: Type integer
   */
 
@@ -1050,7 +1062,7 @@ function getInvoiceRelatedAccounts($record_id)
         return $accountid;
 }
 /** Function to get Invoice related SalesOrder
-  * @param $record_id -- record id :: Type integer
+  * @param int|string $record_id -- record id :: Type integer
   * @returns $soid -- soid:: Type integer
   */
 
@@ -1354,6 +1366,7 @@ function getMigrationCharsetFlag() {
 
 /**
  * Function to get on clause criteria for duplicate check queries
+ * @param string $module
  * @return string
  */
 function get_on_clause($field_list,$uitype_arr,$module)
@@ -1634,6 +1647,7 @@ function addToCallHistory($userExtension, $callfrom, $callto, $status, $adb, $us
  * */
 /**
  * @param string $secmodule
+ * @param string $module
  */
 function getRelationTables($module,$secmodule){
 	global $adb;
@@ -1678,6 +1692,10 @@ function getRelationTables($module,$secmodule){
  * This function returns no value but handles the delete functionality of each entity.
  * Input Parameter are $module - module name, $return_module - return module name, $focus - module object, $record - entity id, $return_id - return entity id.
   * @param string $record
+  * @param string $module
+  * @param string $return_module
+  * @param CRMEntity $focus
+  * @param int|string $return_id
   * @return void
   */
 function DeleteEntity($module,$return_module,$focus,$record,$return_id) {
@@ -1696,6 +1714,7 @@ function DeleteEntity($module,$return_module,$focus,$record,$return_id) {
 /**
  * Function to related two records of different entity types
   * @param CRMEntity $focus
+  * @param string $sourceModule
   * @return void
   */
 function relateEntities($focus, $sourceModule, $sourceRecordId, $destinationModule, $destinationRecordIds) {
@@ -1826,6 +1845,7 @@ function installVtlibModuleWithoutFiles($packagename, $packagepath, $customized=
  */
 /**
  * @param string $packagepath
+ * @param string $module
  * @return void
  */
 function updateVtlibModule($module, $packagepath) {
@@ -1916,6 +1936,9 @@ function columnExists($columnName, $tableName){
 }
 
 /* To get modules list for which work flow and field formulas is permitted*/
+/**
+ * @param PearDatabase $adb
+ */
 function com_vtGetModules($adb) {
 	$sql="select distinct vtiger_field.tabid, name
 		from vtiger_field
@@ -2062,7 +2085,7 @@ function sanitizeUploadFileName($fileName, $badFileExtensions) {
 		}
 
 /** Function to get the tab meta information for a given id
-  * @param $tabId -- tab id :: Type integer
+  * @param int|string $tabId -- tab id :: Type integer
   * @returns $tabInfo -- array of preference name to preference value :: Type array
   * @return void
   */
@@ -2219,6 +2242,7 @@ function getInventoryModules() {
  * @param - $packagepath - Complete path to the zip file of the Module
  */
 /**
+ * @param string $module
  * @return void
  */
 function initUpdateVtlibModule($module, $packagepath) {
@@ -2465,6 +2489,7 @@ function dateDiff($d1, $d2){
 
 /**
  * @param string $moduleName
+ * @param int|string $viewid
  * @return string
  */
 function getExportRecordIds($moduleName, $viewid, $input) {
@@ -2593,7 +2618,7 @@ function escapeSlashes($value) {
 }
 
 /** Function to get a user id or group id for a given entity
- *  @param $record -- entity id :: Type integer
+ *  @param int|string $record -- entity id :: Type integer
  *  @returns reports to id <int>
  */
 function getRecordOwnerReportsToId($record) {
@@ -2654,7 +2679,7 @@ function getCurrentWeekRange($date) {
 
 /**
  * Function to get a group id for a given entity
- * @param $record -- entity id :: Type integer
+ * @param int|string $record -- entity id :: Type integer
  * @returns group id <int>
  */
 function getRecordGroupId($record) {
@@ -2677,6 +2702,8 @@ function getRecordGroupId($record) {
 
 /**
  * Function to delete record from $_SESSION[$moduleName.'_DetailView_Navigation'.$cvId]
+ * @param int|string $recordId
+ * @param string $moduleName
  * @return void
  */
 function deleteRecordFromDetailViewNavigationRecords($recordId, $cvId, $moduleName) {
@@ -2692,6 +2719,7 @@ function deleteRecordFromDetailViewNavigationRecords($recordId, $cvId, $moduleNa
 
 /**
  * @param Users_Record_Model|string $userModel
+ * @param string $moduleName
  * @return void
  */
 function sendMailToUserOnDuplicationPrevention($moduleName, $fieldData, $mailBody, $userModel = '') {
@@ -2759,6 +2787,7 @@ function sendMailToUserOnDuplicationPrevention($moduleName, $fieldData, $mailBod
 }
 
 /**
+ * @param string $moduleName
  * @return string
  */
 function getDuplicatesPreventionMessage($moduleName, $duplicateRecordsList) {

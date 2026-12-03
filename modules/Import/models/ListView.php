@@ -34,6 +34,7 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
+	 * @param int|string|null $importid
 	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel,$importid = null) {
@@ -167,6 +168,9 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 		return $instance->set('module', $moduleModel)->set('query_generator', $queryGenerator)->set('listview_controller', $controller);
 	}
 
+	/**
+	 * @param int|string|null $importid
+	 */
 	public function getLastImportedRecord($importid = null) {
 		$db = PearDatabase::getInstance();
 

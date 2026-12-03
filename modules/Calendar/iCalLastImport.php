@@ -19,6 +19,7 @@ class iCalLastImport {
 	}
 
 	/**
+	 * @param int|string $userId
 	 * @return void
 	 */
 	function clearRecords($userId) {
@@ -63,6 +64,10 @@ class iCalLastImport {
 				array($fieldValues));
 	}
 
+	/**
+	 * @param string $moduleName
+	 * @param int|string $userId
+	 */
 	function undo($moduleName, $userId) {
 		$adb = PearDatabase::getInstance();
 		if(Vtiger_Utils::CheckTable($this->tableName)) {

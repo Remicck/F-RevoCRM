@@ -53,7 +53,7 @@ class CustomView extends CRMEntity {
 
 	/** This function sets the currentuser id to the class variable smownerid,
 	 * modulename to the class variable customviewmodule
-	 * @param $module -- The module Name:: Type String(optional)
+	 * @param string $module -- The module Name:: Type String(optional)
 	 * @returns  nothing
 	 */
         function __construct($module = "") {
@@ -68,6 +68,7 @@ class CustomView extends CRMEntity {
             }
         }   
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function CustomView($module = "") {
@@ -90,7 +91,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** To get the customViewId of the specified module
-	 * @param $module -- The module Name:: Type String
+	 * @param string $module -- The module Name:: Type String
 	 * @returns  customViewId :: Type Integer
 	 */
 	function getViewId($module) {
@@ -144,6 +145,7 @@ class CustomView extends CRMEntity {
 
 	/**
 	 * @param string $viewname
+	 * @param string $module
 	 */
 	function getViewIdByName($viewname, $module) {
 		global $adb;
@@ -160,7 +162,7 @@ class CustomView extends CRMEntity {
 
 	// return type array
 	/** to get the details of a customview
-	 * @param $cvid :: Type Integer
+	 * @param int|string $cvid :: Type Integer
 	 * @returns  $customviewlist Array in the following format
 	 * $customviewlist = Array('viewname'=>value,
 	 * 'setdefault'=>defaultchk,
@@ -201,7 +203,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the customviewCombo for the class variable customviewmodule
-	 * @param $viewid :: Type Integer
+	 * @param int|string $viewid :: Type Integer
 	 * $viewid will make the corresponding selected
 	 * @returns  $customviewCombo :: Type String
 	 * @param bool $markselected
@@ -286,7 +288,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the getColumnsListbyBlock for the given module and Block
-	 * @param $module :: Type String
+	 * @param string $module :: Type String
 	 * @param $block :: Type Integer
 	 * @returns  $columnlist Array in the format
 	 * $columnlist = Array ($fieldlabel =>'$fieldtablename:$fieldcolname:$fieldname:$module_$fieldlabel1:$fieldtypeofdata',
@@ -396,7 +398,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the getModuleColumnsList for the given module
-	 * @param $module :: Type String
+	 * @param string $module :: Type String
 	 * @returns  $ret_module_list Array in the following format
 	 * $ret_module_list =
 	  Array ('module' =>
@@ -427,7 +429,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the getModuleColumnsList for the given customview
-	 * @param $cvid :: Type Integer
+	 * @param int|string $cvid :: Type Integer
 	 * @returns  $columnlist Array in the following format
 	 * $columnlist = Array( $columnindex => $columnname,
 	 * 			 $columnindex1 => $columnname1,
@@ -452,7 +454,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the standard filter fields or the given module
-	 * @param $module :: Type String
+	 * @param string $module :: Type String
 	 * @returns  $stdcriteria_list Array in the following format
 	 * $stdcriteria_list = Array( $tablename:$columnname:$fieldname:$module_$fieldlabel => $fieldlabel,
 	 * 			 $tablename1:$columnname1:$fieldname1:$module_$fieldlabel1 => $fieldlabel1,
@@ -855,7 +857,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the standard filter for the given customview Id
-	 * @param $cvid :: Type Integer
+	 * @param int|string $cvid :: Type Integer
 	 * @returns  $stdfilterlist Array in the following format
 	 * $stdfilterlist = Array( 'columnname' =>  $tablename:$columnname:$fieldname:$module_$fieldlabel,'stdfilter'=>$stdfilter,'startdate'=>$startdate,'enddate'=>$enddate)
 	 */
@@ -909,7 +911,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the Advanced filter for the given customview Id
-	 * @param $cvid :: Type Integer
+	 * @param int|string $cvid :: Type Integer
 	 * @returns  $advfilterlist Array
 	 */
 	function getAdvFilterByCvid($cvid) {
@@ -1081,7 +1083,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the customview Columnlist Query for the given customview Id
-	 * @param $cvid :: Type Integer
+	 * @param int|string $cvid :: Type Integer
 	 * @returns  $getCvColumnList as a string
 	 * This function will return the columns for the given customfield in comma seperated values in the format
 	 * $tablename.$columnname,$tablename1.$columnname1, ------ $tablenamen.$columnnamen
@@ -1134,7 +1136,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the customview stdFilter Query for the given customview Id
-	 * @param $cvid :: Type Integer
+	 * @param int|string $cvid :: Type Integer
 	 * @returns  $stdfiltersql as a string
 	 * This function will return the standard filter criteria for the given customfield
 	 *
@@ -1216,7 +1218,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the customview AdvancedFilter Query for the given customview Id
-	 * @param $cvid :: Type Integer
+	 * @param int|string $cvid :: Type Integer
 	 * @returns  $advfiltersql as a string
 	 * This function will return the advanced filter criteria for the given customfield
 	 *
@@ -1823,9 +1825,9 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the customview query for the given customview
-	 * @param $viewid (custom view id):: type Integer
+	 * @param int|string $viewid (custom view id):: type Integer
 	 * @param $listquery (List View Query):: type string
-	 * @param $module (Module Name):: type string
+	 * @param string $module (Module Name):: type string
 	 * @returns  $query
 	 * @return string
 	 */
@@ -1870,9 +1872,9 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the Key Metrics for the home page query for the given customview  to find the no of records
-	 * @param $viewid (custom view id):: type Integer
+	 * @param int|string $viewid (custom view id):: type Integer
 	 * @param $listquery (List View Query):: type string
-	 * @param $module (Module Name):: type string
+	 * @param string $module (Module Name):: type string
 	 * @returns  $query
 	 * @return string
 	 */
@@ -1902,6 +1904,7 @@ class CustomView extends CRMEntity {
 	  'module'=>$module,
 	  'content'=>$content,
 	  'cvid'=>$custom view id)
+	 * @param int|string $cvid
 	 */
 	function getCustomActionDetails($cvid) {
 		global $adb;
@@ -1979,6 +1982,9 @@ class CustomView extends CRMEntity {
 	 * @return Array
 	 */
 	protected static $cvStatusAndUser = array();
+	/**
+	 * @param int|string $viewid
+	 */
 	function getStatusAndUserid($viewid) {
 		global $adb;
 
@@ -1999,6 +2005,8 @@ class CustomView extends CRMEntity {
 	//Function to check if the current user is able to see the customView
 	/**
 	 * @param string $action
+	 * @param int|string $record_id
+	 * @param string $module
 	 * @return string
 	 */
 	function isPermittedCustomView($record_id, $action, $module) {
@@ -2190,6 +2198,7 @@ class CustomView extends CRMEntity {
 
 	/**
 	 * This Function checks if the list is shared.
+	 * @param int|string $record_id
 	 * @return bool true or false
 	 */
 	function isPermittedSharedList($record_id) {

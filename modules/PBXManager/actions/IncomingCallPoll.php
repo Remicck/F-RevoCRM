@@ -155,6 +155,7 @@ class PBXManager_IncomingCallPoll_Action extends Vtiger_Action_Controller{
     }
     
     /**
+     * @param Vtiger_Request $request
      * @return void
      */
     public function getCallStatus($request){

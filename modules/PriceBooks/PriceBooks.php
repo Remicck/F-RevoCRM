@@ -69,6 +69,7 @@ class PriceBooks extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function save_module($module)
@@ -110,6 +111,8 @@ class PriceBooks extends CRMEntity {
 
 	/**	function used to get the products which are related to the pricebook
 	 *	@param int $id - pricebook id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
          *      @return array - return an array which will be returned from the function getPriceBookRelatedProducts
         **/
 	function get_pricebook_products($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -163,6 +166,8 @@ class PriceBooks extends CRMEntity {
 
 	/**	function used to get the services which are related to the pricebook
 	 *	@param int $id - pricebook id
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
          *      @return array - return an array which will be returned from the function getPriceBookRelatedServices
         **/
 	function get_pricebook_services($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -259,6 +264,7 @@ class PriceBooks extends CRMEntity {
 	 * returns the query string formed on fetching the related data for report for primary module
 	 */
 	/**
+	 * @param string $module
 	 * @return string
 	 */
 	function generateReportsQuery($module,$queryplanner){
@@ -302,6 +308,9 @@ class PriceBooks extends CRMEntity {
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false) {
@@ -350,6 +359,7 @@ class PriceBooks extends CRMEntity {
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule){
@@ -569,6 +579,7 @@ class PriceBooks extends CRMEntity {
 	}
 
 	/**
+	 * @param string $tableName
 	 * @return string
 	 */
 	function getGroupQuery($tableName){

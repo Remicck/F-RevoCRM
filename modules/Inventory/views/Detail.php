@@ -40,6 +40,9 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 		echo parent::showDetailViewByMode($request);
 	}
 
+	/**
+	 * @param Vtiger_Request $request
+	 */
 	function showModuleBasicView($request) {
 		$requestMode = $request->get('requestMode');
 		if($requestMode == 'full') {
@@ -48,6 +51,9 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 		echo parent::showModuleBasicView($request);
 	}
 
+	/**
+	 * @param Vtiger_Request $request
+	 */
 	function showModuleSummaryView($request) {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();

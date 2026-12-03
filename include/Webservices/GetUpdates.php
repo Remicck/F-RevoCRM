@@ -15,6 +15,7 @@ require_once 'include/Webservices/DescribeObject.php';
 
 	/**
 	 * @param string $syncType
+	 * @param string $elementType
 	 */
 	function vtws_sync($modifiedTime,$elementType,$syncType,$user){
 		global $adb, $recordString,$modifiedTimeString;
@@ -290,6 +291,7 @@ require_once 'include/Webservices/DescribeObject.php';
 	}
 
 	/**
+	 * @param string $elementType
 	 * @return string
 	 */
 	function getSyncQueryBaseTable($elementType){
@@ -304,6 +306,7 @@ require_once 'include/Webservices/DescribeObject.php';
 	}
 
 	/**
+	 * @param string $elementType
 	 * @return string
 	 */
 	function getCalendarTypeCondition($elementType){
@@ -315,6 +318,7 @@ require_once 'include/Webservices/DescribeObject.php';
 	}
     
     /**
+     * @param string $module
      * @return list<int|string>
      */
     function getSelectClauseFields($module,$moduleMeta,$user){

@@ -27,6 +27,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 	/**
 	 * Function to get the Id
+	 * @param int|string $id
 	 * @return int|float Profile Id
 	 */
 	protected function setId($id) {
@@ -134,6 +135,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param string $module
 	 * @return bool
 	 */
 	public function hasModulePermission($module) {
@@ -147,6 +149,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param string $module
 	 * @return bool
 	 */
 	public function hasModuleActionPermission($module, $action) {
@@ -176,6 +179,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param string $module
 	 * @return bool
 	 */
 	public function hasModuleFieldPermission($module, $field) {
@@ -189,6 +193,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param string $module
 	 * @return bool
 	 */
 	public function hasModuleFieldWritePermission($module, $field) {
@@ -205,6 +210,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param string $module
 	 * @return int
 	 */
 	public function getModuleFieldPermissionValue($module, $field) {
@@ -219,6 +225,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param string $module
 	 * @return bool
 	 */
 	public function isModuleFieldLocked($module, $field) {
@@ -246,6 +253,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return $moduleModel;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	public function getProfileTabFieldModel($module, $field) {
 		$profileTabModel = $this->getProfileTabModel($module);
 		$fieldId = false;
@@ -284,6 +294,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return $this->profile_tab_permissions;
 	}
 
+	/**
+	 * @param int|string $tabId
+	 */
 	public function getProfileTabFieldPermissions($tabId) {
 		$db = PearDatabase::getInstance();
 
@@ -519,6 +532,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param Vtiger_Module_Model $moduleModel
 	 * @return void
 	 */
 	protected function saveModulePermissions($moduleModel, $permissions) {

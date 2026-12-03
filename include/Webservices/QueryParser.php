@@ -19,6 +19,9 @@
 		private $hasError ;
 		private $error ;
 		private $user; 
+		/**
+		 * @param string $q
+		 */
 		function __construct($user, $q)
 		{
 			$this->query = $q;
@@ -28,6 +31,7 @@
 		}
 
 		/**
+		 * @param string $q
 		 * @return void
 		 */
 		function Parser($user, $q){

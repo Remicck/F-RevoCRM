@@ -160,6 +160,7 @@ class Contacts extends CRMEntity {
 	/** Function to get the number of Contacts assigned to a particular User.
 	*  @param varchar $user name - Assigned to User
 	*  Returns the count of contacts assigned to user.
+	* @param string $user_name
 	*/
 	function getCount($user_name)
 	{
@@ -313,6 +314,9 @@ class Contacts extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	* @param int|string $id
+	* @param int|string $cur_tab_id
+	* @param int|string $rel_tab_id
 	* @return array<string, string>
 	*/
 	function get_opportunities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -385,6 +389,9 @@ class Contacts extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	* @param int|string $id
+	* @param int|string $cur_tab_id
+	* @param int|string $rel_tab_id
 	* @return array<string, string>
 	*/
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -490,6 +497,8 @@ class Contacts extends CRMEntity {
 	* Function to get Contact related Tickets.
 	* @param  integer   $id      - contactid
 	* returns related Ticket records in array format
+	* @param int|string $cur_tab_id
+	* @param int|string $rel_tab_id
 	* @return array<string, string>
 	*/
 	function get_tickets($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -549,6 +558,8 @@ class Contacts extends CRMEntity {
 	  * Function to get Contact related Quotes
 	  * @param  integer   $id  - contactid
 	  * returns related Quotes record in array format
+	  * @param int|string $cur_tab_id
+	  * @param int|string $rel_tab_id
 	  * @return array<string, string>
 	  */
 	 function get_quotes($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -598,6 +609,8 @@ class Contacts extends CRMEntity {
 	 * Function to get Contact related SalesOrder
  	 * @param  integer   $id  - contactid
 	 * returns related SalesOrder record in array format
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	 function get_salesorder($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -647,6 +660,8 @@ class Contacts extends CRMEntity {
 	 * Function to get Contact related Products
 	 * @param  integer   $id  - contactid
 	 * returns related Products record in array format
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	 function get_products($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -712,6 +727,8 @@ class Contacts extends CRMEntity {
 	 * Function to get Contact related PurchaseOrder
  	 * @param  integer   $id  - contactid
 	 * returns related PurchaseOrder record in array format
+	 * @param int|string $cur_tab_id
+	 * @param int|string $rel_tab_id
 	 * @return array<string, string>
 	 */
 	 function get_purchase_orders($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -762,6 +779,9 @@ class Contacts extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	* @param int|string $id
+	* @param int|string $cur_tab_id
+	* @param int|string $rel_tab_id
 	* @return array<string, string>
 	*/
 	function get_emails($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -817,8 +837,10 @@ class Contacts extends CRMEntity {
 	}
 
 	/** Returns a list of the associated Campaigns
-	  * @param $id -- campaign id :: Type Integer
+	  * @param int|string $id -- campaign id :: Type Integer
 	  * @returns list of campaigns in array format
+	  * @param int|string $cur_tab_id
+	  * @param int|string $rel_tab_id
 	  * @return array<string, string>
 	  */
 
@@ -879,6 +901,8 @@ class Contacts extends CRMEntity {
 	* Function to get Contact related Invoices
 	* @param  integer   $id      - contactid
 	* returns related Invoices record in array format
+	* @param int|string $cur_tab_id
+	* @param int|string $rel_tab_id
 	* @return array<string, string>
 	*/
 	function get_invoices($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -952,6 +976,8 @@ class Contacts extends CRMEntity {
 	* Function to get Contact related vendors.
 	* @param  integer   $id      - contactid
 	* returns related vendor records in array format
+	* @param int|string $cur_tab_id
+	* @param int|string $rel_tab_id
 	* @return array<string, string>
 	*/
 	function get_vendors($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -1197,6 +1223,7 @@ function get_contactsforol($user_name)
 
 
 	/** Function to handle module specific operations when saving a entity
+	* @param string $module
 	* @return void
 	*/
 	function save_module($module)
@@ -1319,6 +1346,9 @@ function get_contactsforol($user_name)
 	 * returns the query string formed on fetching the related data for report for secondary module
 	 */
 	/**
+	 * @param string $module
+	 * @param ReportRunQueryPlanner $queryPlanner
+	 * @param int|string|bool $reportid
 	 * @return string
 	 */
 	function generateReportsSecQuery($module,$secmodule,$queryPlanner, $reportid = false){
@@ -1383,6 +1413,7 @@ function get_contactsforol($user_name)
 	 * returns the array with table names and fieldnames storing relations between module and this module
 	 */
 	/**
+	 * @param string $secmodule
 	 * @return array<string, list<string>|string>
 	 */
 	function setRelationTables($secmodule){
@@ -1405,6 +1436,8 @@ function get_contactsforol($user_name)
 
 	// Function to unlink all the dependent entities of the given Entity by Id
 	/**
+	 * @param string $module
+	 * @param int|string $id
 	 * @return void
 	 */
 	function unlinkDependencies($module, $id) {
@@ -1496,6 +1529,9 @@ function get_contactsforol($user_name)
 
 	// Function to unlink an entity with given Id from another entity
 	/**
+	 * @param int|string $id
+	 * @param string $return_module
+	 * @param int|string $return_id
 	 * @return void
 	 */
 	function unlinkRelationship($id, $return_module, $return_id) {
@@ -1534,6 +1570,8 @@ function get_contactsforol($user_name)
 	//type argument included when when addin customizable tempalte for sending portal login details
 	/**
 	 * @param string $type
+	 * @param VTEntityData $entityData
+	 * @param string $password
 	 */
 	public static function getPortalEmailContents($entityData, $password, $type='') {
         require_once 'config.inc.php';
@@ -1613,6 +1651,9 @@ function get_contactsforol($user_name)
 		return $list_buttons;
 	}
     
+    /**
+     * @param int|string $id
+     */
     function getRelatedPotentialIds($id) {
         $relatedIds = array();
         $db = PearDatabase::getInstance();
@@ -1628,6 +1669,9 @@ function get_contactsforol($user_name)
         return $relatedIds;
     }
     
+    /**
+     * @param int|string $id
+     */
     function getRelatedTicketIds($id) {
         $relatedIds = array();
         $db = PearDatabase::getInstance();

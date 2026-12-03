@@ -16,6 +16,11 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	protected $element;
 	protected $id;
 	
+	/**
+	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param PearDatabase $adb
+	 * @param Logger $log
+	 */
 	public function  __construct($webserviceObject,$user,$adb,$log){
 		parent::__construct($webserviceObject,$user,$adb,$log);
 		$this->entityTableName = $this->getActorTables();
@@ -61,6 +66,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return $this->meta;
 	}
 
+	/**
+	 * @param string $elementType
+	 */
 	protected function getNextId($elementType,$element){
 		if(strcasecmp($elementType,'Groups') === 0){
 			$tableName="vtiger_users";
@@ -79,6 +87,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	}
 
 	/**
+	 * @param string $elementType
 	 * @return bool
 	 */
 	public function __create($elementType,$element){
@@ -98,6 +107,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return $transactionSuccessful;
 	}
 
+	/**
+	 * @param string $elementType
+	 */
 	public function create($elementType,$element){
 		$element = DataTransform::sanitizeForInsert($element,$this->meta);
 
@@ -151,6 +163,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return false;
 	}
 	
+	/**
+	 * @param int|string $id
+	 */
 	public function retrieve($id){
 
 		$ids = vtws_getIdComponents($id);
@@ -250,6 +265,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return array<string, string>
 	 */
 	public function delete($id){
@@ -265,6 +281,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return array("status"=>"successful");
 	}
 	
+	/**
+	 * @param string $elementType
+	 */
 	public function describe($elementType){
 		
 		$app_strings = VTWS_PreserveGlobal::getGlobal('app_strings');
@@ -324,6 +343,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		}
 		return $describeArray;
 	}
+	/**
+	 * @param string $q
+	 */
 	public function query($q){
 
 		$parser = new Parser($this->user, $q);

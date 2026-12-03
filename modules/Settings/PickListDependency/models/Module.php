@@ -38,6 +38,9 @@ class Settings_PickListDependency_Module_Model extends Settings_Vtiger_Module_Mo
 		return false;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	public static function getAvailablePicklists($module) {
 		return Vtiger_DependencyPicklist::getAvailablePicklists($module);
 	}

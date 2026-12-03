@@ -91,6 +91,7 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 	 * Function to get the instance of Custom View module, given custom view id
 	 * @param int $cvId
 	 * @param string|null $module
+	 * @param int|string $templateId
 	 * @return CustomView_Record_Model instance, if exists. Null otherwise
 	 */
 	public static function getInstanceById($templateId, $module=null) {
@@ -106,6 +107,9 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 		throw new Exception(vtranslate('LBL_RECORD_DELETE', 'Vtiger'), 1);
 	}
     
+    /**
+     * @param string $moduleName
+     */
     public static function getAllForPDFTask($moduleName) {
         $db = PearDatabase::getInstance();
 		$sql = 'SELECT templateid, templatename, body, deleted FROM vtiger_pdftemplates WHERE module = ? ORDER BY templateid DESC';

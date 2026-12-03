@@ -120,6 +120,7 @@ class SMSNotifier extends SMSNotifierBase {
 	}
 
 	/**
+	 * @param int|string $id
 	 * @return string
 	 */
 	protected function isUserOrGroup($id) {
@@ -205,6 +206,9 @@ class SMSNotifier extends SMSNotifierBase {
 		}
 	}
 
+	/**
+	 * @param int|string $record
+	 */
 	static function smsquery($record) {
 		global $adb;
 		$results = array();
@@ -242,6 +246,9 @@ class SMSNotifier extends SMSNotifierBase {
 		return $results;
 	}
 
+	/**
+	 * @param string $message
+	 */
 	static function fireSendSMS($message, $tonumbers) {
 		global $log;
 		$provider = SMSNotifierManager::getActiveProviderInstance();
@@ -298,6 +305,9 @@ class SMSNotifierManager {
 		return false;
 	}
 
+	/**
+	 * @param int|string $id
+	 */
 	static function listConfiguredServer($id) {
 		global $adb;
 		$result = $adb->pquery("SELECT * FROM vtiger_smsnotifier_servers WHERE id=?", array($id));
@@ -318,6 +328,7 @@ class SMSNotifierManager {
 		return $servers;
 	}
 	/**
+	 * @param int|string $id
 	 * @return void
 	 */
 	static function updateConfiguredServer($id, $frmvalues) {
@@ -351,6 +362,7 @@ class SMSNotifierManager {
 		}
 	}
 	/**
+	 * @param int|string $id
 	 * @return void
 	 */
 	static function deleteConfiguredServer($id) {

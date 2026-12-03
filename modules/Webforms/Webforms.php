@@ -18,6 +18,7 @@ class Webforms {
 	protected static $moduleDescribeCache = array();
 
 	/**
+	 * @param string $moduleName
 	 * @return void
 	 */
 	function vtlib_handler($moduleName, $eventType) {
@@ -95,6 +96,9 @@ class Webforms {
 		exit;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	static function getModuleDescribe($module) {
 		if (!isset(self::$moduleDescribeCache[$module])) {
 			global $adb, $log, $current_user;
@@ -105,6 +109,7 @@ class Webforms {
 
 	/**
 	 * @param string $module
+	 * @param string $fieldname
 	 */
 	static function getFieldInfo($module, $fieldname) {
 		$describe = self::getModuleDescribe($module);
@@ -116,6 +121,9 @@ class Webforms {
 		return false;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	static function getFieldInfos($module) {
 		$describe = self::getModuleDescribe($module);
 		foreach ($describe['fields'] as $index => $fieldInfo) {

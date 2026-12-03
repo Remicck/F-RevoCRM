@@ -73,6 +73,7 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get Display Value
 	 * @param mixed $value
+	 * @param int|string|bool $record
 	 * @return string
 	 */
 	public function getDisplayValue($value, $record=false) {

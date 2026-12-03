@@ -205,7 +205,7 @@ class Users extends CRMEntity {
 	// Mike Crowe Mod --------------------------------------------------------
 
 	/** Function to set the user preferences in the session
-	 * @param $name -- name:: Type varchar
+	 * @param string $name -- name:: Type varchar
 	 * @param $value -- value:: Type varchar
 	 *
 	 * @return void
@@ -566,7 +566,7 @@ class Users extends CRMEntity {
 
 
 	/** gives the user id for the specified user name
-	 * @param $user_name -- user name:: Type varchar
+	 * @param string $user_name -- user name:: Type varchar
 	 * @returns user id
 	 */
 
@@ -658,7 +658,7 @@ class Users extends CRMEntity {
 
 
 	/** Function to get the current user information from the user_privileges file
-	 * @param $userid -- user id:: Type integer
+	 * @param int|string $userid -- user id:: Type integer
 	 * @returns user info in $this->column_fields array:: Type array
 	 *
 	 * @return $this
@@ -677,8 +677,9 @@ class Users extends CRMEntity {
 	}
 
 	/** Function to save the user information into the database
-	 * @param $module -- module name:: Type varchar
+	 * @param string $module -- module name:: Type varchar
 	 *
+	 * @param int|string $fileid
 	 * @return void
 	 */
 	function saveentity($module, $fileid='') {
@@ -772,7 +773,8 @@ class Users extends CRMEntity {
 
 	/** Function to insert values in the specifed table for the specified module
 	 * @param string $table_name -- table name:: Type varchar
-	 * @param $module -- module:: Type varchar
+	 * @param string $module -- module:: Type varchar
+	 * @param int|string $fileid
 	 * @return void
 	 */
 	function insertIntoEntityTable($table_name, $module, $fileid='') {
@@ -963,7 +965,7 @@ class Users extends CRMEntity {
 
 	/** Function to insert values into the attachment table
 	 * @param int|string|null $id -- entity id:: Type integer
-	 * @param $module -- module:: Type varchar
+	 * @param string $module -- module:: Type varchar
 	 * @return void
 	 */
 	function insertIntoAttachment($id,$module) {
@@ -1131,6 +1133,8 @@ class Users extends CRMEntity {
 	/** Function to save the user information into the database
 	 * @param $module -- module name:: Type varchar
 	 *
+	 * @param string $module_name
+	 * @param int|string $fileid
 	 * @return void
 	 */
 	function save($module_name, $fileid='') {
@@ -1166,7 +1170,7 @@ class Users extends CRMEntity {
 
 	/**
 	 * gives the order in which the modules have to be displayed in the home page for the specified user id
-	 * @param $id -- user id:: Type integer
+	 * @param int|string $id -- user id:: Type integer
 	 * @returns the customized home page order in $return_array
 	 */
 	function getHomeStuffOrder($id) {
@@ -1391,6 +1395,8 @@ class Users extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param int|string $user_id
+	 * @param int|string $id
 	 * @return void
 	 */
 	function track_view($user_id, $current_module,$id='') {
@@ -1405,6 +1411,7 @@ class Users extends CRMEntity {
 	 * @param $column_name -- Column name
 	 * @param $input_value -- Input value for the column taken from the User
 	 * @param string $datatype
+	 * @param string $fieldname
 	 * @return Column value of the field.
 	 */
 	function get_column_value($columname, $fldvalue, $fieldname, $uitype, $datatype='') {
@@ -1434,6 +1441,7 @@ class Users extends CRMEntity {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	function initSortByField($module) {
@@ -1472,6 +1480,8 @@ class Users extends CRMEntity {
 
 	/**
 	 * Function to delete an entity with given Id
+	 * @param string $module
+	 * @param int|string $id
 	 * @return void
 	 */
 	function trash($module, $id) {
@@ -1736,6 +1746,7 @@ class Users extends CRMEntity {
 	* Function to transfer CRM owner
 	*/
    /**
+    * @param int|string $recordId
     * @return bool
     */
    function transferOwnership($recordId) {
@@ -2029,6 +2040,7 @@ class Users_CRMSetup {
 
 	/**
 	 * Function to get user setup status
+	 * @param int|string $id
 	 * @return mixed -is First User or not
 	 */
 	public static function insertEntryIntoCRMSetup($id) {

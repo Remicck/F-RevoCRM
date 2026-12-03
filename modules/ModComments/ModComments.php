@@ -46,6 +46,7 @@ class ModComments extends ModCommentsCore {
 
 	/**
 	 * Get widget instance by name
+	 * @param string $name
 	 */
 	static function getWidget($name) {
 		if ($name == 'DetailViewBlockCommentWidget' &&

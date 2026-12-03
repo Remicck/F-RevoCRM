@@ -600,6 +600,8 @@ class Install_Utils_Model {
 	 * Register installed user detail to inform about product updates and news.
 	 */
 	/**
+	 * @param string $name
+	 * @param string $email
 	 * @return void
 	 */
 	public static function registerUser($name, $email, $industry) {

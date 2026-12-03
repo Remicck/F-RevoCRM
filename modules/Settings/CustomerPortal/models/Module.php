@@ -188,6 +188,9 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 		}
 	}
 
+	/**
+	 * @param string $sourceModule
+	 */
 	public function getRelatedModules($sourceModule) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT relatedmodules FROM vtiger_customerportal_relatedmoduleinfo WHERE tabid = ? ', array(getTabid($sourceModule)));
@@ -223,6 +226,9 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 		return $this;
 	}
 
+	/**
+	 * @param int|string $tabId
+	 */
 	public function getSelectedFields($tabId) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT fieldinfo FROM vtiger_customerportal_fields WHERE tabid = ?', array($tabId));
@@ -234,6 +240,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * @param bool|string $fieldJson
+	 * @param int|string $tabId
 	 * @return void
 	 */
 	public static function updateFields($tabId, $fieldJson) {
@@ -242,6 +249,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 	}
 
 	/**
+	 * @param int|string $tabId
 	 * @return array<string, int>
 	 */
 	public function getRecordVisiblity($tabId) {
@@ -267,6 +275,9 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 		return $visibilityInfo;
 	}
 
+	/**
+	 * @param int|string $tabid
+	 */
 	public function getRecordPermissions($tabid) {
 		$db = PearDatabase::getInstance();
 		$permissionResult = $db->pquery('SELECT createrecord,editrecord FROM vtiger_customerportal_tabs WHERE tabid=?', array($tabid));
@@ -284,6 +295,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 	//module field name and wether it is editable in CRM or No.,
 
 	/**
+	 * @param string $module
 	 * @return int
 	 */
 	public static function isFieldCustomerPortalEditable($crmStatus, $value, $module) {

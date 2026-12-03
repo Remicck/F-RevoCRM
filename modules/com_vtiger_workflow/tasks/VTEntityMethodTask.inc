@@ -17,6 +17,7 @@ class VTEntityMethodTask extends VTTask{
 	 */
 	public function getFieldNames(){return array('methodName');}
 	/**
+	 * @param VTEntityData $entityData
 	 * @return void
 	 */
 	public function doTask($entityData){

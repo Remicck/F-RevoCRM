@@ -292,6 +292,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 		return $response;
 	}
 
+	/**
+	 * @param string $query
+	 */
 	function getContactListFeed($query) {
 		$feed = $this->fetchContactsFeed($query);
 		$decoded_feed = json_decode($feed,true);
@@ -408,6 +411,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	}
 
 	/**
+	 * @param string $str
 	 * @return string
 	 */
 	public function mbEncode($str) {

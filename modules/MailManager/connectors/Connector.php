@@ -71,8 +71,8 @@ class MailManager_Connector_Connector {
 	/**
 	 * Opens up imap connection to the specified url
 	 * @param string $url String - mail server url
-	 * @param $username String  - user name of the mail box
-	 * @param $password String  - pass word of the mail box
+	 * @param string $username String  - user name of the mail box
+	 * @param string $password String  - pass word of the mail box
 	 * @param string|bool $baseUrl Optional - url of the mailserver excluding folder name.
 	 *	This is used to fetch the folders of the mail box
 	 */

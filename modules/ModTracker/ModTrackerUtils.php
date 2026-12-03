@@ -6,6 +6,7 @@ class ModTrackerUtils
 {
 	/**
 	 * @param string $status
+	 * @param int|string $tabid
 	 * @return void
 	 */
 	static function modTrac_changeModuleVisibility($tabid,$status) {

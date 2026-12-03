@@ -152,6 +152,8 @@ class Users_Field_Model extends Vtiger_Field_Model {
 	/**
 	 * Function to retieve display value for a value
 	 * @param string $value - value which need to be converted to display value
+	 * @param int|string|bool $recordId
+	 * @param bool $removeTags
 	 * @return string - converted display value
 	 */
 	public function getDisplayValue($value, $recordId = false,$recordInstance=false, $removeTags = false) {

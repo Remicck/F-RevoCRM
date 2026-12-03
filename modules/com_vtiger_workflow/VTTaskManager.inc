@@ -12,6 +12,9 @@
 	 * Functionality to save and retrieve Tasks from the database.
 	 */
 	class VTTaskManager{
+		/**
+		 * @param PearDatabase $adb
+		 */
 		function __construct($adb){
 			$this->adb = $adb;
 		}
@@ -45,6 +48,7 @@
 		}
 
 		/**
+		 * @param int|string $taskId
 		 * @return void
 		 */
 		public function deleteTask($taskId){
@@ -55,6 +59,7 @@
 
 		/**
 		 * Create a new class instance
+		 * @param int|string $workflowId
 		 * @return object
 		 */
 		public function createTask($taskType, $workflowId) {
@@ -72,7 +77,7 @@
 		/**
 		 * Retrieve a task from the database
 		 *
-		 * @param $taskId The id of the task to retrieve.
+		 * @param int|string $taskId The id of the task to retrieve.
 		 * @return VTTask The retrieved task.
 		 */
 		public function retrieveTask($taskId){
@@ -88,6 +93,7 @@
 
 		/**
 		 *
+		 * @param int|string $workflowId
 		 */
 		public function getTasksForWorkflow($workflowId){
 			$adb = $this->adb;
@@ -100,6 +106,7 @@
 
 		/**
 		 *
+		 * @param string $str
 		 */
 		public function unserializeTask($str){
 			$this->requireTask(self::taskName($str));
@@ -154,6 +161,7 @@
 
 		/**
 		 * @param VTTaskType $taskTypeInstance
+		 * @param string $moduleName
 		 */
 		public function retrieveTemplatePath($moduleName, $taskTypeInstance) {
 			$taskTemplatePath = $taskTypeInstance->get('templatepath');
@@ -307,6 +315,9 @@ class VTTaskType {
 
 	}
 
+	/**
+	 * @param string $moduleName
+	 */
 	public static function getAll($moduleName='') {
 		$adb = PearDatabase::getInstance();
 		$referenceModules = false;

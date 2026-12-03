@@ -35,6 +35,9 @@ abstract class EntityMeta{
 	protected $blankFields;
 	protected $moduleFields = null;
 	
+	/**
+	 * @param VtigerWebserviceObject $webserviceObject
+	 */
 	protected function __construct($webserviceObject,$user)
     {
         $this->webserviceObject = $webserviceObject;
@@ -44,6 +47,7 @@ abstract class EntityMeta{
 		$this->user = $user;
     }
 	/**
+	 * @param VtigerWebserviceObject $webserviceObject
 	 * @return void
 	 */
 	protected function EntityMeta($webserviceObject,$user){
@@ -302,6 +306,9 @@ abstract class EntityMeta{
 	abstract function hasWriteAccess();
 	abstract function getEntityName();
 	abstract function getEntityId();
+	/**
+	 * @param int|string $recordId
+	 */
 	abstract function exists($recordId);
 	abstract function getObjectEntityName($webserviceId);
 	abstract public function getNameFields();

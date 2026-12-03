@@ -83,6 +83,9 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
     }
    
     
+    /**
+     * @param string $module
+     */
     public function translateTheReferenceFieldIdsToName($records, $module, $user) {
         $db = PearDatabase::getInstance();
         global $current_user;

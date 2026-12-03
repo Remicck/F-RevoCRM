@@ -11,6 +11,7 @@
 class CustomerPortal_Settings_Utils {
 
 	/**
+	 * @param string $module
 	 * @return string
 	 */
 	static function getDefaultMode($module) {

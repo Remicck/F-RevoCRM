@@ -13,6 +13,9 @@ require_once 'modules/PickList/PickListUtils.php';
 
 class Vtiger_DependencyPicklist {
 
+	/**
+	 * @param string $module
+	 */
 	static function getDependentPicklistFields($module='') {
 		global $adb;
 
@@ -50,6 +53,9 @@ class Vtiger_DependencyPicklist {
 		return $dependentPicklists;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	static function getAvailablePicklists($module) {
 		global $adb, $log;
 		$tabId = getTabid($module);
@@ -72,6 +78,7 @@ class Vtiger_DependencyPicklist {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	static function savePickListDependencies($module, $dependencyMap) {
@@ -116,6 +123,7 @@ class Vtiger_DependencyPicklist {
 	}
 
 	/**
+	 * @param string $module
 	 * @return void
 	 */
 	static function deletePickListDependencies($module, $sourceField, $targetField) {
@@ -127,6 +135,9 @@ class Vtiger_DependencyPicklist {
 				array($tabId, $sourceField, $targetField));
 	}
 
+	/**
+	 * @param string $module
+	 */
 	static function getPickListDependency($module, $sourceField, $targetField) {
 		global $adb;
 
@@ -157,6 +168,9 @@ class Vtiger_DependencyPicklist {
 		return $dependencyMap;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	static function getPicklistDependencyDatasource($module) {
 		global $adb;
 
@@ -198,6 +212,7 @@ class Vtiger_DependencyPicklist {
 	}
 
 	/**
+	 * @param string $module
 	 * @return string
 	 */
 	static function getJSPicklistDependencyDatasource($module) {
@@ -206,6 +221,7 @@ class Vtiger_DependencyPicklist {
 	}
 
 	/**
+	 * @param string $module
 	 * @return bool
 	 */
 	static function checkCyclicDependency($module, $sourceField, $targetField) {
@@ -244,6 +260,9 @@ class Vtiger_DependencyPicklist {
 		return $modules;
 	}
     
+    /**
+     * @param string $module
+     */
     static function getPicklistSourceField($module, $sourceField, $targetField) {
         $adb = PearDatabase::getInstance();
 

@@ -42,6 +42,7 @@ function vtiger_imageurl($imagename, $themename) {
 
 /**
  * Get module name by id.
+ * @param int|string $tabid
  */
 function vtlib_getModuleNameById($tabid) {
 	global $adb;
@@ -97,6 +98,7 @@ function vtlib_prefetchModuleActiveInfo($force = true) {
 
 /**
  * Check if module is set active (or enabled)
+ * @param string $module
  * @return bool
  */
 function vtlib_isModuleActive($module) {
@@ -262,6 +264,7 @@ function vtlib_toggleLanguageAccess($langprefix, $enable_disable) {
 
 /**
  * Get help information set for the module fields.
+ * @param string $module
  */
 function vtlib_getFieldHelpInfo($module) {
 	global $adb;
@@ -282,6 +285,7 @@ function vtlib_getFieldHelpInfo($module) {
 
 /**
  * Setup mandatory (requried) module variable values in the module class.
+ * @param CRMEntity $focus
  * @return void
  */
 function vtlib_setup_modulevars($module, $focus) {
@@ -294,6 +298,7 @@ function vtlib_setup_modulevars($module, $focus) {
 }
 /**
  * @param string $varname
+ * @param string $module
  * @return array<int|string, list<string>|string>|bool|string|null
  */
 function __vtlib_get_modulevar_value($module, $varname) {
@@ -613,6 +618,7 @@ function vtlib_getPicklistValues($field_columnname) {
 
 /**
  * Check for custom module by its name.
+ * @param string $moduleName
  * @return bool
  */
 function vtlib_isCustomModule($moduleName) {
@@ -892,6 +898,7 @@ function vtlib_process_widget($widgetLinkInfo, $context = false) {
 }
 
 /**
+ * @param string $modulename
  * @return string
  */
 function vtlib_module_icon($modulename){
@@ -977,6 +984,7 @@ if (!function_exists('split')) {
 
 /**
  * @param bool $ignore_case
+ * @param string $str
  * @return bool|int
  */
 function php7_compat_ereg($pattern, $str, $ignore_case=false) {
@@ -996,6 +1004,9 @@ function php7_compat_ereg($pattern, $str, $ignore_case=false) {
 /**
  * @return bool|int
  */
+/**
+ * @param string $str
+ */
 if (!function_exists('ereg')) { function ereg($pattern, $str) { return php7_compat_ereg($pattern, $str); } }
 /**
  * @return bool|int
@@ -1008,6 +1019,9 @@ if (!function_exists('ereg')) { function ereg($pattern, $str) { return php7_comp
  */
 /**
  * @return bool|int
+ */
+/**
+ * @param string $str
  */
 if (!function_exists('eregi')) { function eregi($pattern, $str) { return php7_compat_ereg($pattern, $str, true); } }
 

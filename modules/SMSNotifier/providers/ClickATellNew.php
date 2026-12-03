@@ -196,6 +196,7 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 	}
 	
 	/**
+	 * @param Vtiger_Request $request
 	 * @return bool
 	 */
 	function validateRequest($request) {

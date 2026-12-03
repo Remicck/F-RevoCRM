@@ -32,6 +32,9 @@ class Mobile_WS_FetchModuleFilters extends Mobile_WS_Controller {
 		return $response;
 	}
 
+	/**
+	 * @param string $moduleName
+	 */
 	protected function getModuleFilters($moduleName, $user) {
 		
 		$filters = array();
