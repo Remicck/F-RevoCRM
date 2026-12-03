@@ -22,6 +22,10 @@ require_once $projectRoot . '/include/utils/CommonUtils.php';
 require_once $projectRoot . '/vtlib/Vtiger/Cron.php';
 require_once $projectRoot . '/include/utils/CronDispatcher.php';
 
+// $argv / $argc がグローバルに用意されるかは PHP の設定（register_argc_argv）に左右されるため、
+// 常に用意される $_SERVER['argv'] から読む。
+$argv = $_SERVER['argv'] ?? [];
+$argc = count($argv);
 if ($argc < 3) {
     fwrite(STDERR, "usage: claim_worker.php <task-name> <start-at> [host-name]\n");
     exit(2);

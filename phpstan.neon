@@ -7,8 +7,42 @@
 # All Rights Reserved.
 # ***********************************************************************************
 
+# 既存コードの指摘は phpstan-baseline.neon に記録して許容し、新しく増えた指摘だけを CI で落とす。
+# 型を付けて指摘を直したら `composer phpstan:baseline` で baseline を作り直す（件数は減る一方にする）。
+# baseline は数 MB あり、NEON 形式だと読み込みに 128M 以上のメモリを使うため PHP 形式にしている。
+includes:
+    - phpstan-baseline.php
+
 parameters:
     level: 9                             # 0から9まで
+    # 解析の基準にする PHP バージョン。composer.json の config.platform.php（依存解決の基準）に合わせる。
+    # 実行する PHP（開発コンテナは 8.5、CI は 8.3）によって結果が変わらないよう固定する。
+    phpVersion: 80300
+    # ワークフロー（modules/com_vtiger_workflow）やイベント（include/events）は .inc 拡張子の PHP で書かれている。
+    fileExtensions:
+        - php
+        - inc
+    # `composer phpstan` で引数なしに解析する範囲（CI はこれを使う）。
+    # `composer phpstan -- <path>` とパスを渡した場合はそのパスだけを解析する。
+    paths:
+        - modules
+        - include
+        - includes
+        - vtlib
+        - tests
+    # 同梱の外部ライブラリは解析しない（直す対象ではないため）。クラスの探索には scanDirectories で使う。
+    excludePaths:
+        analyse:
+            - include/Zend
+            - include/recaptcha
+            - include/simplehtmldom
+            - vtlib/thirdparty
+            - modules/MailManager/third-party
+            - modules/Mobile/third-party
+            - modules/Settings/ExtensionStore/libraries
+            # 継承元の SimplePie（vtlib/thirdparty/parser/feed/simplepie.inc）が PHP 8 では構文エラーで
+            # 読み込めず、クラスを解決できない。どこからも使われておらず、コア（vtlib）のため改変もしない。
+            - vtlib/Vtiger/Feed/Parser.php
     # クラス・関数を「ファイルを読むだけで」見つけるための探索先。
     # これが無いと PHPStan は実行時の自動読み込み（Vtiger_Loader::autoLoad）でクラスを探し、
     # アプリのファイルを実際に include して先頭の処理まで実行してしまい、解析が落ちる。
@@ -18,6 +52,17 @@ parameters:
         - includes
         - vtlib
         - libraries
+    ignoreErrors:
+        # '/(?<=' . preg_quote('$loop-limit-', '/') . ')...' のように preg_quote() で組み立てた後読みを、
+        # PHPStan は「任意長の後読み（無効な正規表現）」と誤判定する。実際の正規表現は固定長で有効。
+        # メッセージ本文は PCRE のバージョン（＝実行する PHP）で変わるため、識別子で除外する。
+        # （paths でまとめると、一部のファイルだけ解析したときに「一致しなかった」と報告されるため 1 件ずつ書く）
+        -
+            identifier: regexp.pattern
+            path: include/InventoryPDFController.php
+        -
+            identifier: regexp.pattern
+            path: modules/Vtiger/helpers/PDF.php
     bootstrapFiles:
         - phpstan-bootstrap.php
         - vtlib/Vtiger/Utils.php

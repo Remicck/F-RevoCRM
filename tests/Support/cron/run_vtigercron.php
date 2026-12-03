@@ -31,7 +31,9 @@ putenv('FREVOCRM_TEST_PHP=' . PHP_BINARY);
 
 // vtigercron.php は array_slice($argv, 1) で引数を読むため、
 // 実行時と同じく先頭にスクリプト名を置いた形へ組み立て直す。
-$argv = array_merge([$projectRoot . '/vtigercron.php'], array_slice($argv, 1));
+// $argv がグローバルに用意されるかは PHP の設定（register_argc_argv）に左右されるため、
+// 常に用意される $_SERVER['argv'] から読む。
+$argv = array_merge([$projectRoot . '/vtigercron.php'], array_slice($_SERVER['argv'] ?? [], 1));
 $argc = count($argv);
 $_SERVER['argv'] = $argv;
 $_SERVER['argc'] = $argc;
