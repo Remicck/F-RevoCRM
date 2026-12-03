@@ -10,20 +10,36 @@
 
 class Install_ConfigFileUtils_Model {
 
+	/** @var string|null */
 	private $rootDirectory;
+	/** @var string|null */
 	private $dbHostname;
+	/** @var string|null */
 	private $dbPort;
+	/** @var string|null */
 	private $dbUsername;
+	/** @var string|null */
 	private $dbPassword;
+	/** @var string|null */
 	private $dbName;
+	/** @var string|null */
 	private $dbType;
+	/** @var string|null */
 	private $siteUrl;
+	/** @var string|null */
 	private $cacheDir;
+	/** @var string */
 	private $vtCharset = 'UTF-8';
+	/** @var string */
 	private $vtDefaultLanguage = 'en_us';
+	/** @var string|null */
 	private $currencyName;
+	/** @var string|null */
 	private $adminEmail;
 
+        /**
+         * @param array<string, string> $configFileParameters インストーラが $_SESSION['config_file_info'] に貯めたフォームの値
+         */
         function __construct($configFileParameters) {
             if (isset($configFileParameters['root_directory'])){
                 $this->rootDirectory = $configFileParameters['root_directory'];
@@ -53,6 +69,7 @@ class Install_ConfigFileUtils_Model {
             $this->cacheDir = 'cache/';
         }   
 	/**
+	 * @param array<string, string> $configFileParameters
 	 * @return void
 	 */
 	function Install_ConfigFileUtils_Model($configFileParameters) {
@@ -60,12 +77,14 @@ class Install_ConfigFileUtils_Model {
 	}
 
 	/**
+	 * @param string|null $dbType
 	 * @return string|null
 	 */
 	static function getDbDefaultPort($dbType) {
 		if(Install_Utils_Model::isMySQL($dbType)) {
 			return "3306";
 		}
+		return null;
 	}
 
 	/**
@@ -81,21 +100,21 @@ class Install_ConfigFileUtils_Model {
 	      	$includeHandle = fopen($includeFilename, "w");
 			if($includeHandle) {
 			   	while (!feof($templateHandle)) {
-	  				$buffer = fgets($templateHandle);
+	  				$buffer = (string)fgets($templateHandle);
 
 		 			/* replace _DBC_ variable */
-		  			$buffer = str_replace( "_DBC_SERVER_", $this->dbHostname, $buffer);
-		  			$buffer = str_replace( "_DBC_PORT_", $this->dbPort, $buffer);
-		  			$buffer = str_replace( "_DBC_USER_", $this->dbUsername, $buffer);
-		  			$buffer = str_replace( "_DBC_PASS_", $this->dbPassword, $buffer);
-		  			$buffer = str_replace( "_DBC_NAME_", $this->dbName, $buffer);
-		  			$buffer = str_replace( "_DBC_TYPE_", $this->dbType, $buffer);
+		  			$buffer = str_replace( "_DBC_SERVER_", (string)$this->dbHostname, $buffer);
+		  			$buffer = str_replace( "_DBC_PORT_", (string)$this->dbPort, $buffer);
+		  			$buffer = str_replace( "_DBC_USER_", (string)$this->dbUsername, $buffer);
+		  			$buffer = str_replace( "_DBC_PASS_", (string)$this->dbPassword, $buffer);
+		  			$buffer = str_replace( "_DBC_NAME_", (string)$this->dbName, $buffer);
+		  			$buffer = str_replace( "_DBC_TYPE_", (string)$this->dbType, $buffer);
 
-		  			$buffer = str_replace( "_SITE_URL_", $this->siteUrl, $buffer);
+		  			$buffer = str_replace( "_SITE_URL_", (string)$this->siteUrl, $buffer);
 
 		  			/* replace dir variable */
-		  			$buffer = str_replace( "_VT_ROOTDIR_", $this->rootDirectory, $buffer);
-		  			$buffer = str_replace( "_VT_CACHEDIR_", $this->cacheDir, $buffer);
+		  			$buffer = str_replace( "_VT_ROOTDIR_", (string)$this->rootDirectory, $buffer);
+		  			$buffer = str_replace( "_VT_CACHEDIR_", (string)$this->cacheDir, $buffer);
 		  			$buffer = str_replace( "_VT_TMPDIR_", $this->cacheDir."images/", $buffer);
 		  			$buffer = str_replace( "_VT_UPLOADDIR_", $this->cacheDir."upload/", $buffer);
 			      	$buffer = str_replace( "_DB_STAT_", "true", $buffer);
@@ -107,13 +126,13 @@ class Install_ConfigFileUtils_Model {
 					$buffer = str_replace( "_VT_DEFAULT_LANGUAGE_", $this->vtDefaultLanguage, $buffer);
 
 			      	/* replace master currency variable */
-		  			$buffer = str_replace( "_MASTER_CURRENCY_", $this->currencyName, $buffer);
+		  			$buffer = str_replace( "_MASTER_CURRENCY_", (string)$this->currencyName, $buffer);
 
 			      	/* replace the application unique key variable */
-		      		$buffer = str_replace( "_VT_APP_UNIQKEY_", md5(sprintf("%d%s", (time() + rand(1,9999999)), md5($this->rootDirectory))) , $buffer);
+		      		$buffer = str_replace( "_VT_APP_UNIQKEY_", md5(sprintf("%d%s", (time() + rand(1,9999999)), md5((string)$this->rootDirectory))) , $buffer);
 
 					/* replace support email variable */
-					$buffer = str_replace( "_USER_SUPPORT_EMAIL_", $this->adminEmail, $buffer);
+					$buffer = str_replace( "_USER_SUPPORT_EMAIL_", (string)$this->adminEmail, $buffer);
 
 		      		fwrite($includeHandle, $buffer);
 	      		}
@@ -263,7 +282,7 @@ ini_set('memory_limit','64M');
 \$disable_stats_tracking = false;
 
 // Generating Unique Application Key
-\$application_unique_key = '".md5(time() + rand(1,9999999) + md5($this->rootDirectory)) ."';
+\$application_unique_key = '".md5(sprintf("%d%s", (time() + rand(1,9999999)), md5((string)$this->rootDirectory))) ."';
 
 // trim descriptions, titles in listviews to this value
 \$listview_max_textlength = 40;

@@ -25,6 +25,7 @@ class Migration_Extract_Action extends Vtiger_Action_Controller {
 		$userName = $request->get('username');
 		$password = $request->get('password');
 
+		/** @var Users $user */
 		$user = CRMEntity::getInstance('Users');
 		$user->column_fields['user_name'] = $userName;
 		if ($user->doLogin($password)) {

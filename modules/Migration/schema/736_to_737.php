@@ -51,7 +51,7 @@ if (defined('VTIGER_UPGRADE')) {
     $columnName = "reducedtaxrate";
     if(!in_array($columnName,$columns)) {
         // $db->query('ALTER TABLE vtiger_products ADD COLUMN reducedtaxrate int(1) NOT NULL default 0', array());
-        $db->query('ALTER TABLE vtiger_inventoryproductrel ADD COLUMN reducedtaxrate int(1) NOT NULL default 0', array());
+        $db->query('ALTER TABLE vtiger_inventoryproductrel ADD COLUMN reducedtaxrate int(1) NOT NULL default 0');
 
     }
 

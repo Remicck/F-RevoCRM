@@ -27,6 +27,9 @@ if(!function_exists('imap_open')) {
 
 /**
  * Helper function for triggering the scan.
+ * @param Vtiger_MailScannerInfo $scannerinfo
+ * @param bool $debug
+ * @return void
  */
 function service_MailScanner_performScanNow($scannerinfo, $debug) {
 	/** If the scanner is not enabled, stop. */

@@ -12,7 +12,7 @@ class Install_Utils_Model {
 
 	/**
 	 * variable has all the files and folder that should be writable
-	 * @var array
+	 * @var array<string, string>
 	 */
 	public static $writableFilesAndFolders = array (
 		'Configuration File' => './config.inc.php',
@@ -37,7 +37,7 @@ class Install_Utils_Model {
 
 	/**
 	 * Function returns all the files and folder that are not writable
-	 * @return array
+	 * @return array<string, string>
 	 */
 	public static function getFailedPermissionsFiles() {
 		$writableFilesAndFolders = self::$writableFilesAndFolders;
@@ -53,19 +53,19 @@ class Install_Utils_Model {
 
 	/**
 	 * Function returns the php.ini file settings required for installing vtigerCRM
-	 * @return array
+	 * @return array<string, string|false>
 	 */
 	static function getCurrentDirectiveValue() {
 		$directiveValues = array();
-		if (ini_get('safe_mode') == '1' || stripos(ini_get('safe_mode'), 'On') > -1)
+		if (ini_get('safe_mode') == '1' || stripos((string)ini_get('safe_mode'), 'On') > -1)
 			$directiveValues['safe_mode'] = 'On';
 		/* if (ini_get('display_errors') != '1' || stripos(ini_get('display_errors'), 'Off') > -1)
 			$directiveValues['display_errors'] = 'Off'; */
-		if (ini_get('display_errors') == '1' || stripos(ini_get('display_errors'), 'On') > -1)
+		if (ini_get('display_errors') == '1' || stripos((string)ini_get('display_errors'), 'On') > -1)
             $directiveValues['display_errors'] = 'On';
-		if (ini_get('file_uploads') != '1' || stripos(ini_get('file_uploads'), 'Off') > -1)
+		if (ini_get('file_uploads') != '1' || stripos((string)ini_get('file_uploads'), 'Off') > -1)
 			$directiveValues['file_uploads'] = 'Off';
-		if (ini_get('register_globals') == '1' || stripos(ini_get('register_globals'), 'On') > -1)
+		if (ini_get('register_globals') == '1' || stripos((string)ini_get('register_globals'), 'On') > -1)
 			$directiveValues['register_globals'] = 'On';
 		if (ini_get(('output_buffering') < '4096' && ini_get('output_buffering') != '0') || stripos(ini_get('output_buffering'), 'Off') > -1)
 			$directiveValues['output_buffering'] = 'Off';
@@ -77,9 +77,9 @@ class Install_Utils_Model {
 			$errorReportingValue = E_WARNING & ~E_NOTICE & ~E_DEPRECATED & ~$_e_strict;
 		if (ini_get('error_reporting') != $errorReportingValue)
 			$directiveValues['error_reporting'] = 'NOT RECOMMENDED';
-		if (ini_get('log_errors') == '1' || stripos(ini_get('log_errors'), 'On') > -1)
+		if (ini_get('log_errors') == '1' || stripos((string)ini_get('log_errors'), 'On') > -1)
 			$directiveValues['log_errors'] = 'On';
-		if (ini_get('short_open_tag') == '1' || stripos(ini_get('short_open_tag'), 'On') > -1)
+		if (ini_get('short_open_tag') == '1' || stripos((string)ini_get('short_open_tag'), 'On') > -1)
 			$directiveValues['short_open_tag'] = 'On';
 
 		return $directiveValues;
@@ -87,7 +87,7 @@ class Install_Utils_Model {
 
 	/**
 	 * Variable has the recommended php settings for smooth running of vtigerCRM
-	 * @var array
+	 * @var array<string, string>
 	 */
 	public static $recommendedDirectives = array (
 		'safe_mode' => 'Off',
@@ -104,7 +104,7 @@ class Install_Utils_Model {
 
 	/**
 	 * Returns the recommended php settings for vtigerCRM
-	 * @return mixed
+	 * @return array<string, string>
 	 */
 	public static function getRecommendedDirectives(){
 		if (PHP_VERSION_ID < 80400) {
@@ -117,7 +117,7 @@ class Install_Utils_Model {
 
 	/**
 	 * Function checks for vtigerCRM installation prerequisites
-	 * @return array
+	 * @return array<string, array{0: string|bool, 1: string|bool, 2: bool}>
 	 */
 	public static function getSystemPreInstallParameters() {
 		$preInstallConfig = array();
@@ -154,7 +154,7 @@ class Install_Utils_Model {
 	
 	/**
 	 * Function that provides default configuration based on installer setup
-	 * @return array
+	 * @return array<string, mixed>
 	 */
 	public static function getDefaultPreInstallParameters() {
 		include 'config.db.php';
@@ -197,13 +197,12 @@ class Install_Utils_Model {
 		if(empty($parameters['db_name']) && !empty($_ENV['FREVOCRM_INSTALLER_DB_NAME'])){
 			$parameters['db_name'] = $_ENV['FREVOCRM_INSTALLER_DB_NAME'];
 		}
-		if(empty($parameters['db_root_user']) && !empty($_ENV['FREVOCRM_INSTALLER_DB_ROOT_USER'])){
+		// db_root_user・db_root_password はここまでで入れていないので、環境変数だけを見る
+		if(!empty($_ENV['FREVOCRM_INSTALLER_DB_ROOT_USER'])){
 			$parameters['db_root_user'] = $_ENV['FREVOCRM_INSTALLER_DB_ROOT_USER'];
-			if(!empty($parameters['db_root_user'])){
-				$parameters['is_create_new_db'] = 'checked="checked"';
-			}
+			$parameters['is_create_new_db'] = 'checked="checked"';
 		}
-		if(empty($parameters['db_root_password']) && !empty($_ENV['FREVOCRM_INSTALLER_DB_ROOT_PASSWORD'])){
+		if(!empty($_ENV['FREVOCRM_INSTALLER_DB_ROOT_PASSWORD'])){
 			$parameters['db_root_password'] = $_ENV['FREVOCRM_INSTALLER_DB_ROOT_PASSWORD'];
 		}
 		
@@ -301,10 +300,11 @@ class Install_Utils_Model {
 
 	/**
 	 * Returns list of currencies
-	 * @return array
+	 * @return array<string, array{0: string, 1: string}>
 	 */
 	public static function getCurrencyList() {
 		require_once 'modules/Utilities/Currencies.php';
+		/** @var array<string, array{0: string, 1: string}> $currencies */
 		return $currencies;
 	}
 
@@ -313,7 +313,7 @@ class Install_Utils_Model {
 	 * Returns an array with the list of languages which are available in source
 	 * Note: the DB has not been initialized at this point, so we have to look at
 	 * the contents of the `languages/` directory.
-	 * @return array
+	 * @return array<string, string>
 	 */
 	public static function getLanguageList() {
 		$languageFolder = 'languages/';
@@ -337,16 +337,16 @@ class Install_Utils_Model {
 
 	/**
 	 * Function checks if its mysql type
-	 * @param mixed $dbType
-	 * @return mixed
+	 * @param string|null $dbType
+	 * @return bool
 	 */
 	static function isMySQL($dbType) {
-		return (stripos($dbType ,'mysql') === 0);
+		return (stripos((string)$dbType ,'mysql') === 0);
 	}
 
 	/**
 	 * Function returns mysql version
-	 * @param mixed $serverInfo
+	 * @param array<mixed>|string $serverInfo ADOConnection::ServerInfo() の戻り値（version キーを持つ配列）
 	 * @return mixed
 	 */
 	public static function getMySQLVersion($serverInfo) {
@@ -361,7 +361,7 @@ class Install_Utils_Model {
 
 	/**
 	 * Function to check sql_mode configuration
-	 * @param ADOConnection|bool $conn DbConnection
+	 * @param ADOConnection $conn DbConnection
 	 * @return bool
 	 */
 	public static function isMySQLSqlModeFriendly($conn) {
@@ -385,11 +385,11 @@ class Install_Utils_Model {
 	 * @param string $db_username
 	 * @param string $db_password
 	 * @param string $db_name
-	 * @param string $create_db
-	 * @param string $create_utf8_db
+	 * @param bool|string $create_db
+	 * @param bool|string $create_utf8_db
 	 * @param string $root_user
 	 * @param string $root_password
-	 * @return array
+	 * @return array{db_utf8_support: bool, flag: bool, error_msg?: string, error_msg_info?: string}
 	 */
 	public static function checkDbConnection($db_type, $db_hostname, $db_username, $db_password, $db_name, $create_db=false, $create_utf8_db=true, $root_user='', $root_password='') {
 		$dbCheckResult = array();
@@ -410,7 +410,7 @@ class Install_Utils_Model {
 			
 			$conn = NewADOConnection($db_type);
 			$db_type_status = true;
-			if(@$conn->Connect($db_hostname,$db_username,$db_password)) {
+			if($conn && @$conn->Connect($db_hostname,$db_username,$db_password)) {
 				$db_server_status = true;
 				$serverInfo = $conn->ServerInfo();
 				if(self::isMySQL($db_type)) {
@@ -421,7 +421,7 @@ class Install_Utils_Model {
 				if($create_db && $db_sqlmode_support) {
 					// drop the current database if it exists
 					$dropdb_conn = NewADOConnection($db_type);
-					if(@$dropdb_conn->Connect($db_hostname, $root_user, $root_password, $db_name)) {
+					if($dropdb_conn && @$dropdb_conn->Connect($db_hostname, $root_user, $root_password, $db_name)) {
 						$query = "DROP DATABASE ".$db_name;
 						$dropdb_conn->Execute($query);
 						$dropdb_conn->Close();
@@ -430,7 +430,7 @@ class Install_Utils_Model {
 					// create the new database
 					$db_creation_failed = true;
 					$createdb_conn = NewADOConnection($db_type);
-					if(@$createdb_conn->Connect($db_hostname, $root_user, $root_password)) {
+					if($createdb_conn && @$createdb_conn->Connect($db_hostname, $root_user, $root_password)) {
 						$createdb_conn->Execute("SET SESSION sql_mode = 'NO_ENGINE_SUBSTITUTION'"); /* force friendly mode */
 						$query = "CREATE DATABASE ".$db_name;
 						if($create_utf8_db == 'true') {
@@ -464,7 +464,7 @@ class Install_Utils_Model {
 			$error_msg_info = getTranslatedString('MSG_LIST_REASONS', 'Install').':<br>
 					-  '.getTranslatedString('MSG_DB_PARAMETERS_INVALID', 'Install').'
 					-  '.getTranslatedString('MSG_DB_USER_NOT_AUTHORIZED', 'Install');
-		} elseif(self::isMySQL($db_type) && version_compare($mysql_server_version,4.1,'<')) {
+		} elseif(self::isMySQL($db_type) && version_compare($mysql_server_version,'4.1','<')) {
 			$error_msg = $mysql_server_version.' -> '.getTranslatedString('ERR_INVALID_MYSQL_VERSION', 'Install');
 		} elseif(!$db_sqlmode_support) {
 			$error_msg = getTranslatedString('ERR_DB_SQLMODE_NOTFRIENDLY', 'Install');
@@ -527,22 +527,22 @@ class Install_Utils_Model {
 	 * @return void
 	 */
 	public static function initSchemas() {
-		installVtlibModuleWithoutFiles('Import', 'packages/vtiger/mandatory/Import.zip', false, false);
-		installVtlibModuleWithoutFiles('ModTracker', 'packages/vtiger/mandatory/ModTracker.zip', false, false);
-		installVtlibModuleWithoutFiles('MailManager', 'packages/vtiger/mandatory/MailManager.zip', false, false);
-		installVtlibModuleWithoutFiles('WSAPP', 'packages/vtiger/mandatory/WSAPP.zip', false, false);
-		installVtlibModuleWithoutFiles('ServiceContracts', "packages/vtiger/mandatory/ServiceContracts.zip", false, false);
-		installVtlibModuleWithoutFiles('Services', "packages/vtiger/mandatory/Services.zip", false, false);
-		installVtlibModuleWithoutFiles('Mobile', 'packages/vtiger/mandatory/Mobile.zip', false, false);
-		installVtlibModuleWithoutFiles('ModComments', "packages/vtiger/optional/ModComments.zip", false, false);
-		installVtlibModuleWithoutFiles('RecycleBin', 'packages/vtiger/optional/RecycleBin.zip', false, false);
-		installVtlibModuleWithoutFiles('ProjectMilestone', "packages/vtiger/optional/Projects/ProjectMilestone.zip", false, false);
-		installVtlibModuleWithoutFiles('ProjectTask', "packages/vtiger/optional/Projects/ProjectTask.zip", false, false);
-		installVtlibModuleWithoutFiles('Project', "packages/vtiger/optional/Projects/Project.zip", false, false);
-		installVtlibModuleWithoutFiles('SMSNotifier', "packages/vtiger/optional/SMSNotifier.zip", false, false);
-		installVtlibModuleWithoutFiles('Assets', 'packages/vtiger/optional/Assets.zip', false, false);
-		installVtlibModuleWithoutFiles("Webforms","packages/vtiger/optional/Webforms.zip", false, false);
-		installVtlibModuleWithoutFiles('CustomerPortal', 'packages/vtiger/optional/CustomerPortal.zip', false, false);
+		installVtlibModuleWithoutFiles('Import', 'packages/vtiger/mandatory/Import.zip', false);
+		installVtlibModuleWithoutFiles('ModTracker', 'packages/vtiger/mandatory/ModTracker.zip', false);
+		installVtlibModuleWithoutFiles('MailManager', 'packages/vtiger/mandatory/MailManager.zip', false);
+		installVtlibModuleWithoutFiles('WSAPP', 'packages/vtiger/mandatory/WSAPP.zip', false);
+		installVtlibModuleWithoutFiles('ServiceContracts', "packages/vtiger/mandatory/ServiceContracts.zip", false);
+		installVtlibModuleWithoutFiles('Services', "packages/vtiger/mandatory/Services.zip", false);
+		installVtlibModuleWithoutFiles('Mobile', 'packages/vtiger/mandatory/Mobile.zip', false);
+		installVtlibModuleWithoutFiles('ModComments', "packages/vtiger/optional/ModComments.zip", false);
+		installVtlibModuleWithoutFiles('RecycleBin', 'packages/vtiger/optional/RecycleBin.zip', false);
+		installVtlibModuleWithoutFiles('ProjectMilestone', "packages/vtiger/optional/Projects/ProjectMilestone.zip", false);
+		installVtlibModuleWithoutFiles('ProjectTask', "packages/vtiger/optional/Projects/ProjectTask.zip", false);
+		installVtlibModuleWithoutFiles('Project', "packages/vtiger/optional/Projects/Project.zip", false);
+		installVtlibModuleWithoutFiles('SMSNotifier', "packages/vtiger/optional/SMSNotifier.zip", false);
+		installVtlibModuleWithoutFiles('Assets', 'packages/vtiger/optional/Assets.zip', false);
+		installVtlibModuleWithoutFiles("Webforms","packages/vtiger/optional/Webforms.zip", false);
+		installVtlibModuleWithoutFiles('CustomerPortal', 'packages/vtiger/optional/CustomerPortal.zip', false);
 	}
 
 /*
@@ -602,6 +602,7 @@ class Install_Utils_Model {
 	/**
 	 * @param string $name
 	 * @param string $email
+	 * @param mixed $industry
 	 * @return void
 	 */
 	public static function registerUser($name, $email, $industry) {

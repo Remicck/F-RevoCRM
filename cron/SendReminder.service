@@ -128,7 +128,7 @@ if($adb->num_rows($result) >= 1)
 			{
 				while($user_result_row = $adb->fetch_array($user_result))
 				{
-					if($user_result_row['email1']!='' || $user_result_row['email1'] !=NULL)
+					if($user_result_row['email1']!='')
 					{
 						$to_addr[$user_result_row['smid']] = $user_result_row['email1'];
 					}
@@ -140,6 +140,7 @@ if($adb->num_rows($result) >= 1)
 			if (!in_array($ownerId, $invitedUsersList)) {
 				$ownerId = $invitedUsersList[0];
 			}
+			/** @var Users $ownerFocus */
 			$ownerFocus = CRMEntity::getInstance('Users');
 			$ownerFocus->retrieve_entity_info($ownerId, 'Users');
 			$ownerTimeZone = getTranslatedString($ownerFocus->column_fields['time_zone'], 'Users');
@@ -224,6 +225,14 @@ if($adb->num_rows($result) >= 1)
 	$mail_server_username as string - sendmail server username
 	$mail_server_password as string - sendmail server password
 
+ * @param array<int|string, string|null> $to
+ * @param string $from
+ * @param string $subject
+ * @param string $contents
+ * @param mixed $mail_server 使わない（関数内で vtiger_systems から読み直す）
+ * @param mixed $mail_server_username 使わない（同上）
+ * @param mixed $mail_server_password 使わない（同上）
+ * @return void
 */
 function send_email($to,$from,$subject,$contents,$mail_server,$mail_server_username,$mail_server_password)
 {
@@ -286,6 +295,8 @@ function send_email($to,$from,$subject,$contents,$mail_server,$mail_server_usern
 /**
  This function is used to get the Parent type and its Name
  It takes the input integer - crmid and returns the parent type and its name as string.
+ * @param int|string $value
+ * @return string
 */
 function getParentInfo($value)
 {

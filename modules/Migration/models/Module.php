@@ -11,6 +11,9 @@
 
 class Migration_Module_Model extends Vtiger_Module_Model {
 	
+	/**
+	 * @return string|null vtiger_version.current_version（行が無いときは未定義の変数を返す＝null）
+	 */
 	public function getDBVersion(){
 		$db = PearDatabase::getInstance();
 		
@@ -27,7 +30,7 @@ class Migration_Module_Model extends Vtiger_Module_Model {
 	 * @return Migration_Module_Model
 	 */
 	public static function getInstance($value=null) {
-		return new self($value);
+		return new self();
 	}
 	
 	/**
@@ -68,8 +71,13 @@ class Migration_Module_Model extends Vtiger_Module_Model {
 		return $versions;
 	}
 	
+	/**
+	 * @return string vtigerversion.php の $vtiger_current_version
+	 */
 	public function getLatestSourceVersion(){
-		return vglobal('vtiger_current_version');
+		/** @var string $version vtigerversion.php で文字列として定義される */
+		$version = vglobal('vtiger_current_version');
+		return $version;
 	}
 	
 	/**
@@ -92,7 +100,7 @@ class Migration_Module_Model extends Vtiger_Module_Model {
 		perform_post_migration_activities();
 		
 		//rename the migration file and folder
-		$renamefile = uniqid(rand(), true);
+		$renamefile = uniqid((string)rand(), true);
 				
 		if(!@rename("migrate/", $renamefile."migrate/")) {
 			if (@copy ("migrate/", $renamefile."migrate/")) {

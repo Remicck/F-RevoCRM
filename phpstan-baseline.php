@@ -8,50 +8,38 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/cron/intimateTaskStatus.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function sendmail\\(\\) has parameter \\$contents with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$address of method PHPMailer\\:\\:addAddress\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/cron/send_mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function sendmail\\(\\) has parameter \\$from with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$address of method PHPMailer\\:\\:addReplyTo\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/cron/send_mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function sendmail\\(\\) has parameter \\$mail_server with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Property PHPMailer\\:\\:\\$From \\(string\\) does not accept string\\|null\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/cron/send_mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function sendmail\\(\\) has parameter \\$mail_server_password with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Property PHPMailer\\:\\:\\$FromName \\(string\\) does not accept string\\|null\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/cron/send_mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function sendmail\\(\\) has parameter \\$mail_server_username with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Property PHPMailer\\:\\:\\$Host \\(string\\) does not accept string\\|null\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/cron/send_mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function sendmail\\(\\) has parameter \\$smtp_auth with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/cron/send_mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendmail\\(\\) has parameter \\$subject with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/cron/send_mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendmail\\(\\) has parameter \\$to with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Property PHPMailer\\:\\:\\$Username \\(string\\) does not accept string\\|null\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/cron/send_mail.php',
 ];
@@ -12098,212 +12086,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between int\\<2, max\\> and non\\-falsy\\-string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_ConfigFileUtils_Model\\:\\:Install_ConfigFileUtils_Model\\(\\) has parameter \\$configFileParameters with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_ConfigFileUtils_Model\\:\\:__construct\\(\\) has parameter \\$configFileParameters with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_ConfigFileUtils_Model\\:\\:getDbDefaultPort\\(\\) has parameter \\$dbType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_ConfigFileUtils_Model\\:\\:getDbDefaultPort\\(\\) should return string\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_ConfigFileUtils_Model\\:\\:\\$adminEmail has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_ConfigFileUtils_Model\\:\\:\\$cacheDir has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_ConfigFileUtils_Model\\:\\:\\$currencyName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_ConfigFileUtils_Model\\:\\:\\$dbHostname has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_ConfigFileUtils_Model\\:\\:\\$dbName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_ConfigFileUtils_Model\\:\\:\\$dbPassword has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_ConfigFileUtils_Model\\:\\:\\$dbPort has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_ConfigFileUtils_Model\\:\\:\\$dbType has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_ConfigFileUtils_Model\\:\\:\\$dbUsername has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_ConfigFileUtils_Model\\:\\:\\$rootDirectory has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_ConfigFileUtils_Model\\:\\:\\$siteUrl has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_ConfigFileUtils_Model\\:\\:\\$vtCharset has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_ConfigFileUtils_Model\\:\\:\\$vtDefaultLanguage has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/ConfigFileUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property VTTask\\:\\:\\$content\\.$#',
+	'message' => '#^Access to an undefined property VTEmailTask\\:\\:\\$methodName\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property VTTask\\:\\:\\$methodName\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property VTTask\\:\\:\\$recepient\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property VTTask\\:\\:\\$subject\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Workflow\\:\\:\\$summary\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:execute\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'admin_email\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'currency_code\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'currency_name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'currency_symbol\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'dateformat\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'default_language\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'firstname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'lastname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'password\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'timezone\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
 ];
@@ -12332,68 +12122,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$workflowId of method VTTaskManager\\:\\:createTask\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 6,
 	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$dieOnError of method PearDatabase\\:\\:pquery\\(\\) expects bool, array given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between mixed and \' \\-\\> \' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method Close\\(\\) on ADOConnection\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method Connect\\(\\) on ADOConnection\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method Execute\\(\\) on ADOConnection\\|bool\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method Execute\\(\\) on ADOConnection\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method ServerInfo\\(\\) on ADOConnection\\|false\\.$#',
-	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Install/models/Utils.php',
 ];
@@ -12410,97 +12146,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Install/models/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#6 \\$create_db \\(false\\) of method Install_Utils_Model\\:\\:checkDbConnection\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#7 \\$create_utf8_db \\(true\\) of method Install_Utils_Model\\:\\:checkDbConnection\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function installVtlibModuleWithoutFiles invoked with 4 parameters, 2\\-3 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 16,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Utils_Model\\:\\:checkDbConnection\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Utils_Model\\:\\:getCurrencyList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Utils_Model\\:\\:getCurrentDirectiveValue\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Utils_Model\\:\\:getDefaultPreInstallParameters\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Utils_Model\\:\\:getFailedPermissionsFiles\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Utils_Model\\:\\:getLanguageList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Utils_Model\\:\\:getSystemPreInstallParameters\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Utils_Model\\:\\:registerUser\\(\\) has parameter \\$industry with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'db_root_password\' on array\\{db_hostname\\: \'\', db_username\\: mixed, db_password\\: mixed, db_name\\: mixed, admin_name\\: \'admin\', admin_lastname\\: mixed, admin_password\\: \'\', admin_email\\: \'\'\\}\\|array\\{db_hostname\\: non\\-falsy\\-string, db_username\\: mixed, db_password\\: mixed, db_name\\: mixed, admin_name\\: \'admin\', admin_lastname\\: mixed, admin_password\\: mixed, admin_email\\: mixed, \\.\\.\\.\\}\\|array\\{db_hostname\\: string, db_username\\: mixed, db_password\\: mixed, db_name\\: mixed, admin_name\\: \'admin\', admin_lastname\\: mixed, admin_password\\: mixed, admin_email\\: mixed, \\.\\.\\.\\} in empty\\(\\) does not exist\\.$#',
-	'identifier' => 'empty.offset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'db_root_user\' on array\\{db_hostname\\: \'\', db_username\\: mixed, db_password\\: mixed, db_name\\: mixed, admin_name\\: \'admin\', admin_lastname\\: mixed, admin_password\\: \'\', admin_email\\: \'\', \\.\\.\\.\\}\\|array\\{db_hostname\\: non\\-falsy\\-string, db_username\\: mixed, db_password\\: mixed, db_name\\: mixed, admin_name\\: \'admin\', admin_lastname\\: mixed, admin_password\\: mixed, admin_email\\: mixed, \\.\\.\\.\\} in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.offset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'db_root_user\' on array\\{db_hostname\\: \'\', db_username\\: mixed, db_password\\: mixed, db_name\\: mixed, admin_name\\: \'admin\', admin_lastname\\: mixed, admin_password\\: \'\', admin_email\\: \'\'\\}\\|array\\{db_hostname\\: non\\-falsy\\-string, db_username\\: mixed, db_password\\: mixed, db_name\\: mixed, admin_name\\: \'admin\', admin_lastname\\: mixed, admin_password\\: mixed, admin_email\\: mixed, \\.\\.\\.\\} in empty\\(\\) does not exist\\.$#',
-	'identifier' => 'empty.offset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$dir_handle of function readdir expects resource\\|null, resource\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function stripos expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Install/models/Utils.php',
@@ -12508,7 +12154,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$haystack of function stripos expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 7,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Install/models/Utils.php',
 ];
 $ignoreErrors[] = [
@@ -12530,38 +12176,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Install/models/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$version2 of function version_compare expects string, float given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_Utils_Model\\:\\:\\$recommendedDirectives type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_Utils_Model\\:\\:\\$writableFilesAndFolders type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Result of && is always false\\.$#',
 	'identifier' => 'booleanAnd.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$currencies might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Install/models/Utils.php',
 ];
@@ -12620,36 +12236,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Install/views/Index.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'db_hostname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'db_name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'db_password\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'db_type\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'db_username\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'default_language\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 4,
@@ -12676,84 +12262,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class Install_Utils_Model referenced with incorrect case\\: Install_Utils_model\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Index_view\\:\\:Step7\\(\\) should return Vtiger_Response\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Index_view\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Index_view\\:\\:getHeaderScripts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Index_view\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Index_view\\:\\:process\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Index_view\\:\\:retrieveConfiguredAppUniqueKey\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Install_Index_view\\:\\:validateRequest\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#6 \\$create_db of static method Install_Utils_Model\\:\\:checkDbConnection\\(\\) expects string, bool given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#7 \\$create_utf8_db of static method Install_Utils_Model\\:\\:checkDbConnection\\(\\) expects string, true given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_Index_view\\:\\:\\$debug has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Install_Index_view\\:\\:\\$viewer has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$application_unique_key might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Install/views/Index.php',
 ];
@@ -13994,70 +13502,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:doLogin\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/actions/Extract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieve_user_id\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/actions/Extract.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class Migration_Module_Model constructor invoked with 1 parameter, 0 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Module_Model\\:\\:getDBVersion\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Module_Model\\:\\:getLatestSourceVersion\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$prefix of function uniqid expects string, int\\<0, max\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$currentVersion might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property VTTask\\:\\:\\$content\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property VTTask\\:\\:\\$methodName\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property VTTask\\:\\:\\$recepient\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property VTTask\\:\\:\\$subject\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\+" between string\\|null and 1 results in an error\\.$#',
@@ -14099,24 +13547,6 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$test on Workflow\\|null\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 4,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function installVtlibModuleWithoutFiles invoked with 4 parameters, 2\\-3 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateVtlibModuleWithoutFiles invoked with 3 parameters, 2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 14,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addActorTypeWebserviceEntityWithName invoked with 5 parameters, 4 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
 ];
 $ignoreErrors[] = [
@@ -14199,12 +13629,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$workflow of method VTWorkflowManager\\:\\:save\\(\\) expects Workflow, Workflow\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
@@ -14348,30 +13772,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Expression "\\$value" on a separate line does not do anything\\.$#',
-	'identifier' => 'expr.resultUnused',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function installVtlibModule invoked with 4 parameters, 2\\-3 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function installVtlibModuleWithoutFiles invoked with 4 parameters, 2\\-3 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateVtlibModuleWithoutFiles invoked with 3 parameters, 2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 16,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
@@ -14393,12 +13793,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$object of function get_object_vars expects object, Workflow\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$prefix of function uniqid expects string, int\\<0, max\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
 ];
 $ignoreErrors[] = [
@@ -14500,12 +13894,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'synctrackerid\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/610_to_620.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateVtlibModuleWithoutFiles invoked with 3 parameters, 2 required\\.$#',
-	'identifier' => 'arguments.count',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/610_to_620.php',
 ];
@@ -14648,18 +14036,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Class Vtiger_Field referenced with incorrect case\\: vtiger_field\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class Zend_Json referenced with incorrect case\\: ZEND_JSON\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 3,
@@ -14754,12 +14130,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateVtlibModuleWithoutFiles invoked with 3 parameters, 2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/700_to_701.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
@@ -14888,12 +14258,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/736_to_737.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$dieOnError of method PearDatabase\\:\\:query\\(\\) expects bool, array given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/736_to_737.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int, string\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -14906,12 +14270,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/736_to_7381.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$dieOnError of method PearDatabase\\:\\:query\\(\\) expects bool, array given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/736_to_7381.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int, string\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -14920,12 +14278,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Field\\:\\:\\$diplaytype\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/738_to_7381.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$dieOnError of method PearDatabase\\:\\:query\\(\\) expects bool, array given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/738_to_7381.php',
 ];
@@ -14960,30 +14312,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/views/Index.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'\\<table class\\=…\' and array\\<string\\>\\|int\\|string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'modules/Migration…\' and array\\<string\\>\\|int\\|string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and array\\<string\\>\\|int\\|string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:execute\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'fieldname\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -15014,86 +14342,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/views/Index.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Expression "\\$value" on a separate line does not do anything\\.$#',
-	'identifier' => 'expr.resultUnused',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between 1 and 1 will always evaluate to true\\.$#',
-	'identifier' => 'equal.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:ExecuteQuery\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:ExecuteQuery\\(\\) has parameter \\$params with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:executeSingleFRMigration\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:getHeaderScripts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:insertSelectQuery\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Migration_Index_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string1 of function strcasecmp expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of \\|\\| is always true\\.$#',
-	'identifier' => 'booleanOr.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$reach might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/views/Index.php',
 ];

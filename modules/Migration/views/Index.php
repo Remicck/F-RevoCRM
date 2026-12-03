@@ -65,6 +65,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 
 
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
@@ -83,6 +84,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		$viewer->view('MigrationPostProcess.tpl', $moduleName);
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = array();
 		$cssFileNames = array(
@@ -96,6 +100,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		return $headerCssInstances;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = array();
 		$moduleName = $request->getModule();
@@ -118,12 +125,13 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		$migrationModuleModel = Migration_Module_Model::getInstance();
 
 		$getAllowedMigrationVersions = $migrationModuleModel->getAllowedMigrationVersions();
-		$getDBVersion = str_replace(array('.', ' '),'', $migrationModuleModel->getDBVersion());
+		$getDBVersion = str_replace(array('.', ' '),'', (string)$migrationModuleModel->getDBVersion());
 		$getLatestSourceVersion = str_replace(array('.', ' '),'', $migrationModuleModel->getLatestSourceVersion());
 		$migrateVersions = array();
+		$reach = 0;
 		foreach($getAllowedMigrationVersions as $getAllowedMigrationVersion) {
 			foreach($getAllowedMigrationVersion as $version => $label) {
-				if(strcasecmp($version, $getDBVersion) == 0 || $reach == 1) {
+				if(strcasecmp((string)$version, $getDBVersion) == 0 || $reach == 1) {
 					$reach = 1;
 					$migrateVersions[] = $version;
 				}
@@ -180,6 +188,8 @@ class Migration_Index_View extends Vtiger_View_Controller {
 
 	/**
 	 * @param string $query
+	 * @param array<mixed> $params
+	 * @return ADORecordSet|ADORecordSet_empty|false
 	 */
 	public static function ExecuteQuery($query, $params){
 		$adb = PearDatabase::getInstance();
@@ -195,6 +205,9 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		return $status;
 	}
 
+	/**
+	 * @return int|false vtiger_selectquery で採番した ID（採番できないときは false）
+	 */
 	public static function insertSelectQuery() {
 		global $adb;
 		$genQueryId = $adb->getUniqueID("vtiger_selectquery");
@@ -207,7 +220,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 
 	/**
 	 * @param list<string> $columnname
-	 * @param int|string $queryid
+	 * @param int|string|false $queryid 採番できなかったときは false（!= "" の判定で何もしない）
 	 * @return void
 	 */
 	public static function insertSelectColumns($queryid, $columnname) {
@@ -223,7 +236,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	 * @param string $reportname
 	 * @param string $description
 	 * @param string $reporttype
-	 * @param int|string $queryid
+	 * @param int|string|false $queryid 採番できなかったときは false（!= "" の判定で何もしない）
 	 * @param int|string $folderid
 	 * @return void
 	 */
@@ -238,7 +251,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	/**
 	 * @param string $primarymodule
 	 * @param string $secondarymodule
-	 * @param int|string $queryid
+	 * @param int|string|false $queryid 採番できなかったときは false（!= "" の判定で何もしない）
 	 * @return void
 	 */
 	public static function insertReportModules($queryid, $primarymodule, $secondarymodule) {
@@ -250,7 +263,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 
 	/**
 	 * @param list<array<string, string>> $filters
-	 * @param int|string $queryid
+	 * @param int|string|false $queryid 採番できなかったときは false（!= "" の判定で何もしない）
 	 * @return void
 	 */
 	public static function insertAdvFilter($queryid, $filters) {
@@ -268,8 +281,8 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	
 		/**
 	 * Function to transform workflow filter of old look in to new look
-	 * @param mixed $conditions
-	 * @return mixed
+	 * @param mixed $conditions com_vtiger_workflows.test を Zend_Json::decode() した値
+	 * @return list<array<string, mixed>>
 	 */
 	public static function transformAdvanceFilterToWorkFlowFilter($conditions) {
 		$wfCondition = array();
@@ -305,7 +318,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 				switch ($value) {
 					case 'false:boolean'	: $value = 0;	break;
 					case 'true:boolean'		: $value = 1;	break;
-					default					: $value;		break;
+					default					: break;
 				}
 
 				$wfCondition[] = array(
@@ -415,6 +428,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 		}
 		
 		try {
+			/** @var FRMigrationClass $migration クラス名は extends FRMigrationClass の行から取っている */
 			$migration = new $className();
 
 			echo '<tr><td><span>';
@@ -439,7 +453,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	 * @return string|null クラス名、見つからない場合はnull
 	 */
 	protected function extractClassNameFromFRMigrationFile($filePath) {
-		$content = file_get_contents($filePath);
+		$content = (string)file_get_contents($filePath);
 		
 		// クラス定義を検索（クラス名はMigrationで始まる）
 		if (preg_match('/class\s+(Migration[a-zA-Z0-9_]+)\s+extends\s+FRMigrationClass/', $content, $matches)) {

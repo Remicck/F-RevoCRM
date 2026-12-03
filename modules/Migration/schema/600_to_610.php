@@ -15,25 +15,25 @@ include_once 'include/utils/utils.php';
 
 if(defined('VTIGER_UPGRADE')) {
         //Collating all module package updates here
-	updateVtlibModuleWithoutFiles('Import', 'packages/vtiger/mandatory/Import.zip', false);
-        updateVtlibModuleWithoutFiles('PBXManager', 'packages/vtiger/mandatory/PBXManager.zip', false);
-	updateVtlibModuleWithoutFiles('MailManager', 'packages/vtiger/mandatory/MailManager.zip', false);
-	updateVtlibModuleWithoutFiles('Mobile', 'packages/vtiger/mandatory/Mobile.zip', false);
-        updateVtlibModuleWithoutFiles('ModTracker', 'packages/vtiger/mandatory/ModTracker.zip', false);
-        updateVtlibModuleWithoutFiles('ServiceContracts', 'packages/vtiger/mandatory/ServiceContracts.zip', false);
-        updateVtlibModuleWithoutFiles('Services', 'packages/vtiger/mandatory/Services.zip', false);
-	updateVtlibModuleWithoutFiles('WSAPP', 'packages/vtiger/mandatory/WSAPP.zip', false);
+	updateVtlibModuleWithoutFiles('Import', 'packages/vtiger/mandatory/Import.zip');
+        updateVtlibModuleWithoutFiles('PBXManager', 'packages/vtiger/mandatory/PBXManager.zip');
+	updateVtlibModuleWithoutFiles('MailManager', 'packages/vtiger/mandatory/MailManager.zip');
+	updateVtlibModuleWithoutFiles('Mobile', 'packages/vtiger/mandatory/Mobile.zip');
+        updateVtlibModuleWithoutFiles('ModTracker', 'packages/vtiger/mandatory/ModTracker.zip');
+        updateVtlibModuleWithoutFiles('ServiceContracts', 'packages/vtiger/mandatory/ServiceContracts.zip');
+        updateVtlibModuleWithoutFiles('Services', 'packages/vtiger/mandatory/Services.zip');
+	updateVtlibModuleWithoutFiles('WSAPP', 'packages/vtiger/mandatory/WSAPP.zip');
         // updateVtlibModuleWithoutFiles('Arabic_ar_ae', 'packages/vtiger/optional/Arabic_ar_ae.zip', false);
-        updateVtlibModuleWithoutFiles('Assets', 'packages/vtiger/optional/Assets.zip', false);
-        updateVtlibModuleWithoutFiles('EmailTemplates', 'packages/vtiger/optional/EmailTemplates.zip', false);
-        updateVtlibModuleWithoutFiles('Google', 'packages/vtiger/optional/Google.zip', false);
-        updateVtlibModuleWithoutFiles('ModComments', 'packages/vtiger/optional/ModComments.zip', false);
-        updateVtlibModuleWithoutFiles('Projects', 'packages/vtiger/optional/Projects.zip', false);
-	updateVtlibModuleWithoutFiles('RecycleBin', 'packages/vtiger/optional/RecycleBin.zip', false);
-	updateVtlibModuleWithoutFiles('SMSNotifier', "packages/vtiger/optional/SMSNotifier.zip", false);
+        updateVtlibModuleWithoutFiles('Assets', 'packages/vtiger/optional/Assets.zip');
+        updateVtlibModuleWithoutFiles('EmailTemplates', 'packages/vtiger/optional/EmailTemplates.zip');
+        updateVtlibModuleWithoutFiles('Google', 'packages/vtiger/optional/Google.zip');
+        updateVtlibModuleWithoutFiles('ModComments', 'packages/vtiger/optional/ModComments.zip');
+        updateVtlibModuleWithoutFiles('Projects', 'packages/vtiger/optional/Projects.zip');
+	updateVtlibModuleWithoutFiles('RecycleBin', 'packages/vtiger/optional/RecycleBin.zip');
+	updateVtlibModuleWithoutFiles('SMSNotifier', "packages/vtiger/optional/SMSNotifier.zip");
         // updateVtlibModule("Sweden_sv_se","packages/vtiger/optional/Sweden_sv_se.zip");
-	updateVtlibModuleWithoutFiles("Webforms","packages/vtiger/optional/Webforms.zip", false);
-        installVtlibModuleWithoutFiles('ExtensionStore', 'packages/vtiger/marketplace/ExtensionStore.zip', false, false);
+	updateVtlibModuleWithoutFiles("Webforms","packages/vtiger/optional/Webforms.zip");
+        installVtlibModuleWithoutFiles('ExtensionStore', 'packages/vtiger/marketplace/ExtensionStore.zip', false);
 }
 if(defined('INSTALLATION_MODE')) {
 		// Set of task to be taken care while specifically in installation mode.
@@ -223,7 +223,7 @@ for($i=0; $i<$numOfRows; $i++) {
                                             switch ($value) {
                                                     case 'false:boolean'	: $value = 0;	break;
                                                     case 'true:boolean'		: $value = 1;	break;
-                                                    default                     : $value;	break;
+                                                    default                     : break;
                                             }
 
                                             $oldCondtions[] = array(
@@ -318,7 +318,7 @@ for($i=0; $i<$numOfRows; $i++) {
                                             switch ($value) {
                                                     case 'false:boolean'	: $value = 0;	break;
                                                     case 'true:boolean'		: $value = 1;	break;
-                                                    default                     : $value;	break;
+                                                    default                     : break;
                                             }
 
                                             $oldCondtions[] = array(
@@ -508,7 +508,7 @@ for($i=0; $i<$numOfRows; $i++) {
                                             switch ($value) {
                                                     case 'false:boolean'	: $value = 0;	break;
                                                     case 'true:boolean'		: $value = 1;	break;
-                                                    default                     : $value;	break;
+                                                    default                     : break;
                                             }
 
                                             $oldCondtions[] = array(
@@ -1247,7 +1247,7 @@ if(!defined('INSTALLATION_MODE')) {
     $moduleInstance = Vtiger_Module_Model::getInstance('PBXManager');
     if(!$moduleInstance){ 
        echo '<br>Installing PBX Manager starts<br>'; 
-       installVtlibModule('PBXManager', 'packages/vtiger/mandatory/PBXManager.zip', false, false); 
+       installVtlibModule('PBXManager', 'packages/vtiger/mandatory/PBXManager.zip', false); 
     }else{ 
         $result = $adb->pquery('SELECT server, port FROM vtiger_asterisk', array());
         $server = $adb->query_result($result, 0, 'server');
@@ -1263,7 +1263,7 @@ if(!defined('INSTALLATION_MODE')) {
                 $fieldValue = "http://" . $server . ":";
             }
             if ($field == "vtigersecretkey") {
-                $fieldValue = uniqid(rand());
+                $fieldValue = uniqid((string)rand());
             }
             $recordModel->set($field, $fieldValue);
         }

@@ -27,7 +27,16 @@ require("class.phpmailer.php");
 require_once 'include/utils/CommonUtils.php';
 
 /**
+ * 呼び出し元（cron/intimateTaskStatus.php）は DB の行（fetch_array）の値をそのまま渡す。
+ * @param string|null $to
+ * @param string|null $from
+ * @param string $subject
+ * @param string $contents
+ * @param string|null $mail_server
+ * @param string|null $mail_server_username
+ * @param mixed $mail_server_password Vtiger_Functions::fromProtectedText() の戻り値
  * @param string $filename
+ * @param string|null $smtp_auth
  * @return void
  */
 function sendmail($to,$from,$subject,$contents,$mail_server,$mail_server_username,$mail_server_password,$filename,$smtp_auth='')

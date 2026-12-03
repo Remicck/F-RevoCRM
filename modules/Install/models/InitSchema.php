@@ -72,9 +72,11 @@ class Install_InitSchema_Model {
 		$adb->getUniqueID("vtiger_seactivityrel");
 		$adb->getUniqueID("vtiger_freetags");
 
-		$currencyName = $_SESSION['config_file_info']['currency_name'];
-		$currencyCode = $_SESSION['config_file_info']['currency_code'];
-		$currencySymbol = $_SESSION['config_file_info']['currency_symbol'];
+		/** @var array<string, string> $configFileInfo インストーラの各ステップで $_SESSION に貯めたフォームの値 */
+		$configFileInfo = $_SESSION['config_file_info'];
+		$currencyName = $configFileInfo['currency_name'];
+		$currencyCode = $configFileInfo['currency_code'];
+		$currencySymbol = $configFileInfo['currency_symbol'];
 		$adb->pquery("INSERT INTO vtiger_currency_info VALUES (?,?,?,?,?,?,?,?)", array($adb->getUniqueID("vtiger_currency_info"),
 					$currencyName,$currencyCode,$currencySymbol,1,'Active','-11','0'));
 
@@ -101,8 +103,8 @@ class Install_InitSchema_Model {
 				if (strlen($oldVersion."") < 3) $oldVersion .= "0";
 				if (strlen($newVersion."") < 3) $newVersion .= "0";
 
-				$oldVersion = str_replace(array('.', ' '), '', $oldVersion);
-				$newVersion = str_replace(array('.', ' '), '', $newVersion);
+				$oldVersion = str_replace(array('.', ' '), '', (string)$oldVersion);
+				$newVersion = str_replace(array('.', ' '), '', (string)$newVersion);
 				$filename =  "modules/Migration/schema/".$oldVersion."_to_".$newVersion.".php";
 				
 				if(is_file($filename)) {
@@ -822,13 +824,15 @@ class Install_InitSchema_Model {
 		 // Invalidate any cached information
     	VTCacheUtils::clearRoleSubordinates();
 
-		$adminPassword = $_SESSION['config_file_info']['password'];
-		$userDateFormat = $_SESSION['config_file_info']['dateformat'];
-		$userTimeZone = $_SESSION['config_file_info']['timezone'];
+		/** @var array<string, string> $configFileInfo インストーラの各ステップで $_SESSION に貯めたフォームの値 */
+		$configFileInfo = $_SESSION['config_file_info'];
+		$adminPassword = $configFileInfo['password'];
+		$userDateFormat = $configFileInfo['dateformat'];
+		$userTimeZone = $configFileInfo['timezone'];
 		//Fix for http://trac.vtiger.com/cgi-bin/trac.cgi/ticket/7974
-        $userFirstName = $_SESSION['config_file_info']['firstname']; 
-        $userLastName = $_SESSION['config_file_info']['lastname']; 
-        $userLanguage = $_SESSION['config_file_info']['default_language'];
+        $userFirstName = $configFileInfo['firstname']; 
+        $userLastName = $configFileInfo['lastname']; 
+        $userLanguage = $configFileInfo['default_language'];
         // create default admin user
     	$user = CRMEntity::getInstance('Users');
 		//Fix for http://trac.vtiger.com/cgi-bin/trac.cgi/ticket/7974
@@ -857,7 +861,7 @@ class Install_InitSchema_Model {
 		$user->column_fields["activity_view"] = 'This Week';
 		$user->column_fields["lead_view"] = 'Today';
 
-		$adminEmail = $_SESSION['config_file_info']['admin_email'];
+		$adminEmail = $configFileInfo['admin_email'];
 		if($adminEmail == '') $adminEmail ="admin@vtigeruser.com";
 		$user->column_fields["email1"] = $adminEmail;
 		$roleQuery = "SELECT roleid FROM vtiger_role WHERE rolename='CEO'";
@@ -888,7 +892,7 @@ class Install_InitSchema_Model {
 		$adb->pquery("INSERT INTO vtiger_group2rs VALUES ('".$groupId3."','H".$roleId3."')", array());
 
 		// Setting user group relation for admin user
-	 	$adb->pquery("INSERT INTO vtiger_users2group VALUES (?,?)", array($groupId2, $adminUserId), array());
+	 	$adb->pquery("INSERT INTO vtiger_users2group VALUES (?,?)", array($groupId2, $adminUserId));
 
 		//Creating the flat files for admin user
 		createUserPrivilegesfile($adminUserId);
@@ -1040,6 +1044,7 @@ class Install_InitSchema_Model {
 		$vtWorkFlow->save($invWorkFlow);
 
 		$tm = new VTTaskManager($adb);
+		/** @var VTEntityMethodTask $task */
 		$task = $tm->createTask('VTEntityMethodTask', $invWorkFlow->id);
 		$task->active=true;
 		$task->methodName = "UpdateInventory";
@@ -1080,6 +1085,7 @@ class Install_InitSchema_Model {
 		$vtcWorkFlow->save($conWorkFlow);
 		$id1=$conWorkFlow->id;
 		$tm = new VTTaskManager($adb);
+		/** @var VTEmailTask $task */
 		$task = $tm->createTask('VTEmailTask',$conWorkFlow->id);
 		$task->active=true;
 		$task->methodName = "NotifyOwner";
@@ -1107,6 +1113,7 @@ class Install_InitSchema_Model {
 		$id1=$conpuWorkFlow->id;
 
                 $taskManager = new VTTaskManager($adb);
+                /** @var VTEntityMethodTask $task */
                 $task = $taskManager->createTask('VTEntityMethodTask', $id1);
 		$task->active = true;
 		$task->summary = 'Email Customer Portal Login Details';
@@ -1150,6 +1157,7 @@ class Install_InitSchema_Model {
 		$workflowManager->save($contactWorkFlow);
 
 		$tm = new VTTaskManager($adb);
+		/** @var VTEmailTask $task */
 		$task = $tm->createTask('VTEmailTask',$contactWorkFlow->id);
 
 		$task->active=true;
@@ -1222,6 +1230,7 @@ class Install_InitSchema_Model {
 		$eventsWorkflow->defaultworkflow = 1;
 		$workflowManager->save($eventsWorkflow);
 
+		/** @var VTEmailTask $task */
 		$task = $taskManager->createTask('VTEmailTask', $eventsWorkflow->id);
 		$task->active = true;
 		$task->summary = 'LBL_ACTIVITY_NOTIFICATION_EMAIL';
@@ -1238,6 +1247,7 @@ class Install_InitSchema_Model {
 		$calendarWorkflow->defaultworkflow = 1;
 		$workflowManager->save($calendarWorkflow);
 
+		/** @var VTEmailTask $task */
 		$task = $taskManager->createTask('VTEmailTask', $calendarWorkflow->id);
 		$task->active = true;
 		$task->summary = 'LBL_TODO_NOTIFICATION_EMAIL';
@@ -1416,6 +1426,7 @@ class Install_InitSchema_Model {
 		}
 		
 		try {
+			/** @var FRMigrationClass $migration クラス名は extends FRMigrationClass の行から取っている */
 			$migration = new $className();
 			return $migration->execute();
 		} catch (Exception $e) {
@@ -1432,7 +1443,7 @@ class Install_InitSchema_Model {
 	 * @return string|null クラス名、見つからない場合はnull
 	 */
 	private static function extractClassNameFromFRMigrationFile($filePath) {
-		$content = file_get_contents($filePath);
+		$content = (string)file_get_contents($filePath);
 		
 		// クラス定義を検索（クラス名はMigrationで始まる）
 		if (preg_match('/class\s+(Migration[a-zA-Z0-9_]+)\s+extends\s+FRMigrationClass/', $content, $matches)) {

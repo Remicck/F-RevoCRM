@@ -10,7 +10,9 @@
 
 class Install_Index_view extends Vtiger_View_Controller {
 
+	/** @var bool */
 	protected $debug = false;
+	/** @var Vtiger_Viewer|null */
 	protected $viewer = null;
 
 	/**
@@ -53,6 +55,7 @@ class Install_Index_view extends Vtiger_View_Controller {
 	}
 
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
@@ -79,6 +82,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 		$viewer->view('InstallPreProcess.tpl', $moduleName);
 	}
 
+	/**
+	 * @return mixed Step* の戻り値（Step7 は Vtiger_Response|null、ほかは null）
+	 */
 	public function process(Vtiger_Request $request) {
 		global $default_charset;$default_charset='UTF-8';
 		$mode = $request->getMode();
@@ -105,7 +111,7 @@ class Install_Index_view extends Vtiger_View_Controller {
 		$moduleName = $request->getModule();
 		$viewer->assign('CURRENT_LANGUAGE', vglobal('default_language'));
 		$viewer->assign('LANGUAGE_STRINGS', $this->getJSLanguageStrings($request));
-		$viewer->assign('LANGUAGES', Install_Utils_model::getLanguageList());
+		$viewer->assign('LANGUAGES', Install_Utils_Model::getLanguageList());
 		$viewer->view('Step1.tpl', $moduleName);
 	}
 
@@ -251,6 +257,7 @@ class Install_Index_view extends Vtiger_View_Controller {
 			}
 
 			// Create configuration file
+			/** @var array<string, string> $configParams インストーラの各ステップで $_SESSION に貯めたフォームの値 */
 			$configParams = $_SESSION['config_file_info'];
 			$configFile = new Install_ConfigFileUtils_Model($configParams);
 			$configFile->createConfigFile();
@@ -281,6 +288,7 @@ class Install_Index_view extends Vtiger_View_Controller {
 
 			$viewer->assign('LANGUAGE_STRINGS', $this->getJSLanguageStrings($request));
 			$viewer->view('Step7.tpl', $moduleName);
+			return null;
 		}else{
 			$response = new Vtiger_Response();
 			$response->setResult(vtranslate('THIS_INSTANCE_IS_ALREADY_INSTALLED', $moduleName));
@@ -289,11 +297,18 @@ class Install_Index_view extends Vtiger_View_Controller {
 	}
 
 	// Helper function as configuration file is still not loaded.
+	/**
+	 * @return string
+	 */
 	protected function retrieveConfiguredAppUniqueKey() {
 		include 'config.inc.php';
+		/** @var string $application_unique_key config.inc.php で定義される */
 		return $application_unique_key;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$parentCSSScripts = parent::getHeaderCss($request);
@@ -305,6 +320,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 		return $headerCSSScriptInstances;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$parentScripts = parent::getHeaderScripts($request);
@@ -316,6 +334,9 @@ class Install_Index_view extends Vtiger_View_Controller {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function validateRequest(Vtiger_Request $request) { 
 		return $request->validateWriteAccess(true); 
 	}

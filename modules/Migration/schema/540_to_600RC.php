@@ -17,22 +17,22 @@ vimport('~~modules/Users/Users.php');
 
 if(defined('VTIGER_UPGRADE')) {
 	//Collating all module package updates here
-	updateVtlibModuleWithoutFiles('Import', 'packages/vtiger/mandatory/Import.zip', false);
-	updateVtlibModuleWithoutFiles('MailManager', 'packages/vtiger/mandatory/MailManager.zip', false);
-	updateVtlibModuleWithoutFiles('Mobile', 'packages/vtiger/mandatory/Mobile.zip', false);
-	updateVtlibModuleWithoutFiles('ModTracker', 'packages/vtiger/mandatory/ModTracker.zip', false);
-	updateVtlibModuleWithoutFiles('Services', "packages/vtiger/mandatory/Services.zip", false);
-	updateVtlibModuleWithoutFiles('ServiceContracts', "packages/vtiger/mandatory/ServiceContracts.zip", false);
-	updateVtlibModuleWithoutFiles('WSAPP', 'packages/vtiger/mandatory/WSAPP.zip', false);
-	updateVtlibModuleWithoutFiles('Assets', 'packages/vtiger/optional/Assets.zip', false);
-	updateVtlibModuleWithoutFiles('CustomerPortal', 'packages/vtiger/optional/CustomerPortal.zip', false);
-	updateVtlibModuleWithoutFiles('ModComments', "packages/vtiger/optional/ModComments.zip", false);
-	updateVtlibModuleWithoutFiles('Projects', "packages/vtiger/optional/Projects.zip", false);
-	updateVtlibModuleWithoutFiles('RecycleBin', 'packages/vtiger/optional/RecycleBin.zip', false);
-	updateVtlibModuleWithoutFiles('SMSNotifier', "packages/vtiger/optional/SMSNotifier.zip", false);
-	updateVtlibModuleWithoutFiles("Webforms","packages/vtiger/optional/Webforms.zip", false);
-	installVtlibModuleWithoutFiles('Google', 'packages/vtiger/optional/Google.zip', false, false);
-	installVtlibModuleWithoutFiles('EmailTemplates', 'packages/vtiger/optional/EmailTemplates.zip', false, false);
+	updateVtlibModuleWithoutFiles('Import', 'packages/vtiger/mandatory/Import.zip');
+	updateVtlibModuleWithoutFiles('MailManager', 'packages/vtiger/mandatory/MailManager.zip');
+	updateVtlibModuleWithoutFiles('Mobile', 'packages/vtiger/mandatory/Mobile.zip');
+	updateVtlibModuleWithoutFiles('ModTracker', 'packages/vtiger/mandatory/ModTracker.zip');
+	updateVtlibModuleWithoutFiles('Services', "packages/vtiger/mandatory/Services.zip");
+	updateVtlibModuleWithoutFiles('ServiceContracts', "packages/vtiger/mandatory/ServiceContracts.zip");
+	updateVtlibModuleWithoutFiles('WSAPP', 'packages/vtiger/mandatory/WSAPP.zip');
+	updateVtlibModuleWithoutFiles('Assets', 'packages/vtiger/optional/Assets.zip');
+	updateVtlibModuleWithoutFiles('CustomerPortal', 'packages/vtiger/optional/CustomerPortal.zip');
+	updateVtlibModuleWithoutFiles('ModComments', "packages/vtiger/optional/ModComments.zip");
+	updateVtlibModuleWithoutFiles('Projects', "packages/vtiger/optional/Projects.zip");
+	updateVtlibModuleWithoutFiles('RecycleBin', 'packages/vtiger/optional/RecycleBin.zip');
+	updateVtlibModuleWithoutFiles('SMSNotifier', "packages/vtiger/optional/SMSNotifier.zip");
+	updateVtlibModuleWithoutFiles("Webforms","packages/vtiger/optional/Webforms.zip");
+	installVtlibModuleWithoutFiles('Google', 'packages/vtiger/optional/Google.zip', false);
+	installVtlibModuleWithoutFiles('EmailTemplates', 'packages/vtiger/optional/EmailTemplates.zip', false);
 
 	// updated language packs.
 
@@ -140,6 +140,7 @@ $potentailsWorkFlow->executionCondition = VTWorkflowManager::$ON_EVERY_SAVE;
 $potentailsWorkFlow->defaultworkflow = 1;
 $workflowManager->save($potentailsWorkFlow);
 
+/** @var VTUpdateFieldsTask $task */
 $task = $taskManager->createTask('VTUpdateFieldsTask', $potentailsWorkFlow->id);
 $task->active = true;
 $task->summary = 'LBL_UPDATE_ESTIMATED_AMOUNT';
@@ -396,7 +397,7 @@ Migration_Index_View::ExecuteQuery('UPDATE vtiger_field SET block=? where tabid=
 
 vtws_addActorTypeWebserviceEntityWithName('Tax',
 		'include/Webservices/LineItem/VtigerTaxOperation.php',
-		'VtigerTaxOperation', array('fieldNames'=>'taxlabel', 'indexField'=>'taxid', 'tableName'=>'vtiger_inventorytaxinfo'), true);
+		'VtigerTaxOperation', array('fieldNames'=>'taxlabel', 'indexField'=>'taxid', 'tableName'=>'vtiger_inventorytaxinfo'));
 
 $webserviceObject = VtigerWebserviceObject::fromName($adb,'Tax');
 Migration_Index_View::ExecuteQuery("INSERT INTO vtiger_ws_entity_tables(webservice_entity_id,table_name) VALUES (?,?)",array($webserviceObject->getEntityId(),'vtiger_inventorytaxinfo'));
@@ -529,6 +530,7 @@ $eventsWorkflow->executionCondition = VTWorkflowManager::$ON_EVERY_SAVE;
 $eventsWorkflow->defaultworkflow = 1;
 $workflowManager->save($eventsWorkflow);
 
+/** @var VTEmailTask $task */
 $task = $taskManager->createTask('VTEmailTask', $eventsWorkflow->id);
 $task->active = true;
 $task->summary = 'Send Notification Email to Record Owner';
@@ -557,6 +559,7 @@ $calendarWorkflow->executionCondition = VTWorkflowManager::$ON_EVERY_SAVE;
 $calendarWorkflow->defaultworkflow = 1;
 $workflowManager->save($calendarWorkflow);
 
+/** @var VTEmailTask $task */
 $task = $taskManager->createTask('VTEmailTask', $calendarWorkflow->id);
 $task->active = true;
 $task->summary = 'Send Notification Email to Record Owner';
@@ -727,12 +730,14 @@ $commentsWorkflow->executionCondition = VTWorkflowManager::$ON_FIRST_SAVE;
 $commentsWorkflow->defaultworkflow = 1;
 $workflowManager->save($commentsWorkflow);
 
+/** @var VTEntityMethodTask $task */
 $task = $taskManager->createTask('VTEntityMethodTask', $commentsWorkflow->id);
 $task->active = true;
 $task->summary = 'Customer commented from Portal';
 $task->methodName = "CustomerCommentFromPortal";
 $taskManager->saveTask($task);
 
+/** @var VTEntityMethodTask $task1 */
 $task1 = $taskManager->createTask('VTEntityMethodTask', $commentsWorkflow->id);
 $task1->active = true;
 $task1->summary = 'Notify Customer when commenting on a Ticket';
@@ -1196,6 +1201,7 @@ $poWorkFlow->executionCondition = 3;
 $vtWorkFlow->save($poWorkFlow);
 
 $tm = new VTTaskManager($adb);
+/** @var VTEntityMethodTask $task */
 $task = $tm->createTask('VTEntityMethodTask', $poWorkFlow->id);
 $task->active = true;
 $task->summary = 'LBL_UPDATE_INVENTORY_PRODUCTS';
