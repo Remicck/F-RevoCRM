@@ -26,16 +26,24 @@ class ListViewController {
 	 * @var PearDatabase
 	 */
 	protected $db;
+	/** @var array<string, array<int|string, string|null>> 参照項目名 => レコード ID => 名前 */
 	protected $nameList;
+	/** @var array<int|string, string> レコード ID => モジュール名 */
 	protected $typeList;
+	/** @var array<string, array<int|string, string|null>> 担当者項目名 => ID => 名前 */
 	protected $ownerNameList;
+	/** @var Users */
 	protected $user;
+	/** @var array<string, mixed> 項目名 => getAllPickListValues() の結果 */
 	protected $picklistValueMap;
+	/** @var array<string, bool> 項目名 => ロールごとの選択肢か */
 	protected $picklistRoleMap;
+	/** @var bool */
 	protected $headerSortingEnabled;
 	/**
 	 * @param EnhancedQueryGenerator $generator
 	 * @param PearDatabase $db
+	 * @param Users $user
 	 */
 	public function __construct($db, $user, $generator) {
 		$this->queryGenerator = $generator;
@@ -49,11 +57,15 @@ class ListViewController {
 		$this->headerSortingEnabled = true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isHeaderSortingEnabled() {
 		return $this->headerSortingEnabled;
 	}
 
 	/**
+	 * @param bool $enabled
 	 * @return void
 	 */
 	public function setHeaderSorting($enabled) {
@@ -73,6 +85,8 @@ class ListViewController {
 	}
 
 	/**
+	 * @param WebserviceField $field
+	 * @param ADORecordSet|ADORecordSet_empty|false $result
 	 * @return void
 	 */
 	public function fetchNameList($field, $result) {
@@ -135,6 +149,9 @@ class ListViewController {
 		}
 	}
 
+	/**
+	 * @return array<string, WebserviceField>
+	 */
 	public function getListViewHeaderFields() {
 		$meta = $this->queryGenerator->getMeta($this->queryGenerator->getModule());
 		$moduleFields = $this->queryGenerator->getModuleFields();
@@ -150,11 +167,15 @@ class ListViewController {
 
 	/**
 	 * @param CRMEntity $focus
+	 * @param string $module
+	 * @param ADORecordSet|ADORecordSet_empty|false $result
+	 * @return array<int|string, array<string, mixed>> レコード ID => 項目名 => 表示値
 	 */
 	function getListViewRecords($focus, $module, $result) {
 		global $listview_max_textlength, $theme, $default_charset;
 
 		require('user_privileges/user_privileges_'.$this->user->id.'.php');
+		/** @var bool $is_admin */
 		$fields = $this->queryGenerator->getFields();
 		$meta = $this->queryGenerator->getMeta($this->queryGenerator->getModule());
 		$baseModule = $module;

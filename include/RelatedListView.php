@@ -22,6 +22,12 @@ if(!function_exists('GetRelatedList')) {
 	 * @param string $query
 	 * @param int|string $id
 	 * @return array<string, string>
+	 * @param string $relatedmodule
+	 * @param string $button
+	 * @param string $returnset
+	 * @param string $edit_val
+	 * @param string $del_val
+	 * @param bool $skipActions
 	 */
 	function GetRelatedList($module,$relatedmodule,$focus,$query,$button,$returnset,$id='',
 			$edit_val='',$del_val='',$skipActions=false) {
@@ -34,9 +40,11 @@ if(!function_exists('GetHistory')) {
 	 * @param string $query
 	 * @param int|string $id
 	 * @return null
+	 * @param string $parentmodule
 	 */
 	function GetHistory($parentmodule,$query,$id) {
-		return GetHistoryBase($parentmodule,$query,$id);
+		GetHistoryBase($parentmodule,$query,$id);
+		return null;
 	}
 }
 
@@ -53,6 +61,12 @@ if(!function_exists('GetHistory')) {
   * @returns $related_entries -- related entires:: Type string array
   *
   * @return array<string, string>
+ * @param string $relatedmodule
+ * @param string $button
+ * @param string $returnset
+ * @param string $edit_val
+ * @param string $del_val
+ * @param bool $skipActions
   */
 
 function GetRelatedListBase($module,$relatedmodule,$focus,$query,$button,$returnset,$id='',$edit_val='',$del_val='',$skipActions=false)
@@ -67,6 +81,7 @@ function GetRelatedListBase($module,$relatedmodule,$focus,$query,$button,$return
   * @returns $return_data -- return data:: Type string array
   *
   * @return void
+ * @param string $parentmodule
   */
 
 function GetHistoryBase($parentmodule,$query,$id)
@@ -80,6 +95,10 @@ function GetHistoryBase($parentmodule,$query,$id)
  *	@param object $focus - PriceBook object which contains all the information of the current PriceBook
  *	@param string $returnset - return_module, return_action and return_id which are sequenced with & to pass to the URL which is optional
  *	return array $return_data which will be formed like array('header'=>$header,'entries'=>$entries_list) where as $header contains all the header columns and $entries_list will contain all the Product entries
+ * @param string $query
+ * @param PriceBooks $focus
+ * @param string $returnset
+ * @return array{header: list<string>, entries: list<list<string|int|float|null>>, navigation: list<mixed>}
  */
 function getPriceBookRelatedProducts($query,$focus,$returnset='')
 {
@@ -215,6 +234,7 @@ function CheckFieldPermission($fieldname,$module) {
  * @param string $tablename
  * @param string $columnname
  * @param string $module
+ * @return string "true" か "false"
  */
 function CheckColumnPermission($tablename, $columnname, $module)
 {

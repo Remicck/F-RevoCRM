@@ -20,6 +20,11 @@ Class ChartUtils {
 	 * @param string $height
 	 * @param bool $cachedFileName
 	 * @param string $color
+	 * @param array<int, string|null> $xaxisData
+	 * @param array<int, string|null> $yaxisData
+	 * @param string $charttype
+	 * @param list<string>|false $target
+	 * @return mixed Image_Graph::done() の結果（Image_Graph はこのリポジトリに無い）
 	 */
 	public static function getBarChart($xaxisData, $yaxisData, $title='', $width='', $height='', $charttype='vertical', $cachedFileName=false, $target=false, $color='') {
 
@@ -216,6 +221,10 @@ Class ChartUtils {
 	 * @param string $charttype
 	 * @param bool $cachedFileName
 	 * @param string $color
+	 * @param array<int, string|null> $xaxisData
+	 * @param array<int, string|null> $yaxisData
+	 * @param list<string>|false $target
+	 * @return mixed Image_Graph::done() の結果（Image_Graph はこのリポジトリに無い）。値の合計が 0 なら null
 	 */
 	public static function getPieChart($xaxisData, $yaxisData, $title='', $width='', $height='', $charttype='vertical', $cachedFileName=false, $target=false, $color='') {
 
@@ -349,6 +358,10 @@ Class ChartUtils {
 	//Generates Chart Data in form of an array from the Query Result of reports
 	/**
 	 * @param int|string $reportid
+	 * @param ADORecordSet|ADORecordSet_empty|false $queryResult
+	 * @param string $groupbyField
+	 * @param string $fieldDetails
+	 * @return array{error?: string, xaxisData?: array<int, string|null>, yaxisData?: array<int, string|null>, targetLink?: list<string>}
 	 */
 	public static function generateChartDataFromReports($queryResult, $groupbyField, $fieldDetails='', $reportid='') {
 		require_once 'modules/Reports/CustomReportUtils.php';
@@ -501,6 +514,11 @@ Class ChartUtils {
 
 	/**
 	 * @param int|string $reportid
+	 * @param ADORecordSet|ADORecordSet_empty|false $queryResult
+	 * @param string $groupbyField
+	 * @param string $fieldDetails
+	 * @param string $charttype
+	 * @return mixed エラーの HTML か getBarChart() の結果
 	 */
 	public static function getReportBarChart($queryResult, $groupbyField, $fieldDetails, $reportid, $charttype='horizontal') {
 		global $theme;
@@ -523,6 +541,10 @@ Class ChartUtils {
 
 	/**
 	 * @param int|string $reportid
+	 * @param ADORecordSet|ADORecordSet_empty|false $queryResult
+	 * @param string $groupbyField
+	 * @param string $fieldDetails
+	 * @return mixed エラーの HTML か getPieChart() の結果
 	 */
 	public static function getReportPieChart($queryResult, $groupbyField, $fieldDetails, $reportid) {
 		global $theme;

@@ -10,9 +10,14 @@
 
 	class VTEventCondition{
 		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		/** @var mixed test() に渡されたデータ（VTEntityData など） */
 		public $data;
+		/** @var list<list<string|null>|string|VTEventConditionSymbol|null>|null 条件式の構文木。条件が空なら null */
 		public $expr;
 
+		/**
+		 * @param string|null $expr
+		 */
 		function __construct($expr){
 			if($expr!=''){
 				$parser = $this->getParser($expr);
@@ -23,6 +28,10 @@
 		}
 		
 		
+		/**
+		 * @param mixed $obj
+		 * @return mixed 条件が無ければ true、あれば式の評価結果
+		 */
 		function test($obj){
 			$this->data = $obj;
 			if($this->expr==null){
@@ -33,6 +42,7 @@
 		}
 		
 		/**
+		 * @param string $expr
 		 * @return VTEventConditionParserParser
 		 */
 		private function getParser($expr){
@@ -44,6 +54,10 @@
 		}
 		
 		
+		/**
+		 * @param list<list<string|null>|string|VTEventConditionSymbol|null>|list<string|null>|string|VTEventConditionSymbol|null $expr
+		 * @return mixed
+		 */
 		private function evaluate($expr){
 			if(is_array($expr)){
 				$oper = $expr[0];
@@ -76,6 +90,11 @@
 			}
 		}
 		
+		/**
+		 * @param mixed $obj 配列、または get<Field>() を持つオブジェクト
+		 * @param string $field
+		 * @return mixed
+		 */
 		private function get($obj, $field){
 			if(is_array($obj)){
 				return $obj[$field];

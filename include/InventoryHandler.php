@@ -10,6 +10,7 @@
 
 /**
  * @return void
+ * @param VTEntityData $entity
  */
 function handleInventoryProductRel($entity){
 	require_once("include/utils/InventoryUtils.php");

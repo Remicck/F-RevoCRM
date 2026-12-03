@@ -8,13 +8,20 @@
  * All Rights Reserved.
  *************************************************************************************/
 
+	/**
+	 * @implements Iterator<int, SqlResultIteratorRow>
+	 */
 	class SqlResultIterator implements Iterator{
+		/** @var ADORecordSet|ADORecordSet_empty|false */
 		private $result;
+		/** @var PearDatabase */
 		private $adb;
+		/** @var int */
 		private $pos;
 
 		/**
 		 * @param PearDatabase $adb
+		 * @param ADORecordSet|ADORecordSet_empty|false $result PearDatabase::pquery() などの結果
 		 */
 		function __construct($adb, $result){
 			$this->result = $result;
@@ -22,22 +29,34 @@
 			$this->pos = 0;
 		}
 
+		/**
+		 * @return void
+		 */
 		#[\ReturnTypeWillChange]
 		public function rewind(){
 			$this->pos = 0;
 		}
 
+		/**
+		 * @return bool
+		 */
 		#[\ReturnTypeWillChange]
 		function valid(){
 			$adb = $this->adb;
 			return $this->pos < $adb->num_rows($this->result);
 		}
 
+		/**
+		 * @return void
+		 */
 		#[\ReturnTypeWillChange]
 		public function next(){
 			$this->pos+=1;
 		}
 
+		/**
+		 * @return SqlResultIteratorRow
+		 */
 		#[\ReturnTypeWillChange]
 		public function current(){
 			$adb = $this->adb;
@@ -45,6 +64,9 @@
 			return new SqlResultIteratorRow($data);
 		}
 
+		/**
+		 * @return int
+		 */
 		#[\ReturnTypeWillChange]
 		public function key(){
 			return $this->pos;
@@ -58,6 +80,8 @@
 		 * 
 		 * $copyFields specify which fields of the result to copy to the array. 
 		 * If not specified the function will return values for all the fields.
+		 * @param array<int|string>|null $copyFields
+		 * @return list<array<int|string, string|null>>
 		 */
 		function toArray($copyFields=null){
 			$adb = $this->adb;
@@ -81,21 +105,32 @@
 				$arr[]=$rowArr;
 			}
 			return $arr;
-			$this->rewind();
 		}
 	}
 	
 	class SqlResultIteratorRow{
+		/** @var array<int|string, string|null>|false PearDatabase::raw_query_result_rowdata() の結果。行が無いときは false */
 		public $data;
 
+		/**
+		 * @param array<int|string, string|null>|false $data
+		 */
 		function __construct($data){
 			$this->data = $data;
 		}
 		
+		/**
+		 * @param int|string $column
+		 * @return string|null
+		 */
 		function get($column){
 			return $this->data[$column];
 		}
 		
+		/**
+		 * @param string $column
+		 * @return string|null
+		 */
 		function __get($column){
 			return $this->get($column);
 		}

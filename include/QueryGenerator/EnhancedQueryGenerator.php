@@ -13,11 +13,14 @@ require_once 'include/QueryGenerator/QueryGenerator.php';
 class EnhancedQueryGenerator extends QueryGenerator {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, WebserviceField>|null 参照先モジュールの項目も含めた項目（getModuleFields() で作る） */
 	public $moduleFields;
+	/** @var array<string, string|null> テーブル名 => 主キー列 */
 	public $tableIndexList;
 
 	/**
 	 * @param string $module
+	 * @param Users $user
 	 */
 	public function __construct($module, $user) {
 		parent::__construct($module, $user);
@@ -29,6 +32,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 	}
 
 	/**
+	 * @param array<string, string|null>|null $tablesList
 	 * @return void
 	 */
 	function addTableIndexList($tablesList) {
@@ -37,10 +41,16 @@ class EnhancedQueryGenerator extends QueryGenerator {
 		}
 	}
 
+	/**
+	 * @return array<string, string|null>
+	 */
 	function getTableIndexList() {
 		return $this->tableIndexList;
 	}
 
+	/**
+	 * @return array<string, WebserviceField>
+	 */
 	public function getModuleFields() {
 		if ($this->moduleFields == null) {
 			$moduleFields = parent::getModuleFields();
@@ -93,6 +103,8 @@ class EnhancedQueryGenerator extends QueryGenerator {
 	}
 
 	/**
+	 * @param array<int|string, array{columns: array<int|string, array<string, mixed>>, condition?: string|null}> $advFilterList
+	 * @param string $glue
 	 * @return void
 	 */
 	public function parseAdvFilterList($advFilterList, $glue = '') {
@@ -298,6 +310,9 @@ class EnhancedQueryGenerator extends QueryGenerator {
 		return $this->columns;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getFromClause() {
 		global $current_user;
 		if ($this->query || $this->fromClause) {
@@ -612,6 +627,9 @@ class EnhancedQueryGenerator extends QueryGenerator {
 		return $sql;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getWhereClause() {
 		global $current_user;
 		if ($this->query || $this->whereClause) {
@@ -949,7 +967,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 	 * @param int $value - date value
 	 * @param string $type - date type D or DT
 	 * @param bool $queryGenerator - for querygenerator the format is different
-	 * @return array with comparator and calculated date values
+	 * @return array{comparator: string, date: string|array{string, string}}|'' with comparator and calculated date values
 	 */
 	static function getSpecialDateConditionValue($comparator, $value, $type, $queryGenerator = false) {
 		switch ($comparator) {

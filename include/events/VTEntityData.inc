@@ -13,14 +13,22 @@
  */
 class VTEntityData{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int|string|null */
 	public $entityId;
+	/** @var array<string, mixed> リード変換で作られたレコードの ID（モジュール名 => ID） */
 	public $entityIds;
+	/** @var CRMEntity */
 	public $focus;
+	/** @var string|null */
 	public $moduleName;
+	/** @var string|null 変更前のチケットのステータス（ServiceContractsHandler が設定） */
 	public $oldStatus;
+	/** @var string|null 変更前のサービス契約の追跡単位（ServiceContractsHandler が設定） */
 	public $oldTrackingUnit;
+	/** @var mixed リード変換の要素（$element['transferRelatedRecordsTo']）をそのまま入れる */
 	public $transferRelatedRecordsTo;
 
+	/** @var bool */
 	public $isNew = false;
 
 	/**
@@ -85,7 +93,7 @@ class VTEntityData{
 	/**
 	 * Get an entity data object from a crmentity object
 	 *
-	 * @param $crmEntity The CRMEntity instance.
+	 * @param CRMEntity $crmEntity The CRMEntity instance.
 	 * Returns: The new entity data object.
 	 * @return VTEntityData
 	 */
@@ -112,6 +120,7 @@ class VTEntityData{
 	 * Get the data from the entity object as an array.
 	 *
 	 * Returns: An array representation of the module data.
+	 * @return TrackableObject|array<string, mixed>
 	 */
 	function getData(){
 		return $this->focus->column_fields;
@@ -121,6 +130,7 @@ class VTEntityData{
 	 * Get the entity id.
 	 *
 	 * Returns: The entity id.
+	 * @return int|string|null
 	 */
 	function getId(){
 		return $this->focus->id;
@@ -130,7 +140,7 @@ class VTEntityData{
 	 * Get the name of the module represented by the entity data object.
 	 *
 	 * Returns: The module name.
-	 * @return bool|string
+	 * @return string
 	 */
 	function getModuleName(){
 		$className =  get_class($this->focus);
@@ -159,6 +169,7 @@ class VTEntityData{
 
 	/**
 	 * @param string $fieldName
+	 * @return mixed
 	 */
 	function get($fieldName){
 		return $this->focus->column_fields[$fieldName];
@@ -166,6 +177,7 @@ class VTEntityData{
 
 	/**
 	 * @param string $fieldName
+	 * @param mixed $value
 	 * @return void
 	 */
 	function set($fieldName, $value){
@@ -175,7 +187,7 @@ class VTEntityData{
 	/**
 	 * Check whether the object is stored on the database.
 	 * 
-	 * @return True if the object is saved false otherwiser.
+	 * @return bool True if the object is saved false otherwiser.
 	 */
 	function isSaved(){
 		return isset($this->focus->id);
@@ -185,7 +197,7 @@ class VTEntityData{
 	/**
 	* Check wether the obkect is new.
 	* 
-	* @return True if the object is new, false otherwise.
+	* @return bool True if the object is new, false otherwise.
 	*/
 	function isNew(){
 		return $this->isNew;
@@ -193,7 +205,7 @@ class VTEntityData{
 
 	/**
 	 * Returns the label of the record
-	 * @return bool
+	 * @return mixed column_fields の label（無ければ vtiger_crmentity.label）
 	 */
 	function getName() {
 		if ($this->focus->column_fields['label']) {

@@ -9,22 +9,30 @@
  *************************************************************************************/
 	require_once 'include/events/VTBatchEventTrigger.inc';
 	require_once("include/events/SqlResultIterator.inc");
+	/**
+	 * @phpstan-type EventInfo array{condition: string|null, handler_class: string|null, handler_path: string|null, dependent_on: string|null}
+	 */
 	class VTEventTrigger{
 
 		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		/** @var PearDatabase */
 		public $adb;
+		/** @var string */
 		public $name;
 
 		/* EventTrigger cache management */
+		/** @var array<string, list<EventInfo>|null> イベント名 => ハンドラ情報 */
 		private static $cache = array();
+		/** @var string */
 		private static $cacheLookupType = '';
 
+		/** @var list<string> */
 		private static $mandatoryEventClass = array('VTEntityDelta', 'ModTrackerHandler', 'PBXManagerBatchHandler');
 
 		const CACHE_LOOKUP_TYPE_ALL = 'ALL';
 
 		/**
-		 * @param object|bool $name
+		 * @param string|list<string>|false $name イベント名（複数可）。false なら全イベント
 		 * @param bool $force
 		 * @return void
 		 */
@@ -50,7 +58,7 @@
 			}
 		}
 		/**
-		 * @param string|bool $name
+		 * @param string|false $name
 		 * @return bool
 		 */
 		static function isCached($name = false) {
@@ -65,7 +73,7 @@
 			return false;
 		}
 		/**
-		 * @param object|bool $name
+		 * @param string|false $name
 		 * @return void
 		 */
 		static function clearCache($name = false) {
@@ -78,6 +86,7 @@
 		}
 		/**
 		 * @param string $name
+		 * @return list<EventInfo>|null|false キャッシュに無いときは false
 		 */
 		static function lookupCache($name) {
 			if(self::isCached($name)) {
@@ -90,7 +99,8 @@
 
 		/**
 		 * @param PearDatabase $adb
-		 * @param string|bool $name
+		 * @param string|list<string>|false $name
+		 * @return ($name is false ? array<string, list<EventInfo>> : list<EventInfo>|null) イベント名を指定したときはそのイベントのハンドラ情報（無ければ null）
 		 */
 		static function getActiveEventInfos($adb, $name = false) {
 			$params = array();
@@ -136,6 +146,7 @@
 		}
 
 		/**
+		 * @param mixed $data イベントハンドラに渡すデータ（VTEntityData など）
 		 * @return void
 		 */
 		function trigger($data){

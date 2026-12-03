@@ -11,6 +11,8 @@
 	abstract class VTEventHandler{
 		/**
 		 * @param string $name
+		 * @param mixed $data イベントごとに異なる（VTEntityData・VTBatchData・配列など）
+		 * @return void
 		 */
 		public abstract function handleEvent($name, $data);
 	}

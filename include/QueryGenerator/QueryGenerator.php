@@ -21,14 +21,22 @@ require_once 'include/Webservices/RelatedModuleMeta.php';
  */
 class QueryGenerator {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<int, array{relatedModule: string, referenceField: string, fieldName: string, value: mixed, SQLOperator: string}>|null 参照先モジュールの項目の条件（条件番号 => 条件） */
 	public $referenceModuleField;
 
+	/** @var string */
 	protected $module;
+	/** @var array<int|string, string>|false|null CustomView::getColumnsListByCvid() の結果 */
 	protected $customViewColumnList;
+	/** @var array<string, mixed>|null CustomView::getStdFilterByCvid() の結果 */
 	protected $stdFilterList;
+	/** @var array<int, array{name: string, value: mixed, operator: string}>|null 条件番号 => 条件。clearConditionals() で null になる */
 	protected $conditionals;
+	/** @var array<int, array{relatedModule: string, column: string, value: string, SQLOperator: string}> */
 	protected $manyToManyRelatedModuleConditions;
+	/** @var string */
 	protected $groupType;
+	/** @var list<string>|null clearConditionals() で null になる */
 	protected $whereFields;
 	/**
 	 * @var VtigerCRMObjectMeta
@@ -38,29 +46,48 @@ class QueryGenerator {
 	 * @var Users
 	 */
 	protected $user;
+	/** @var array<int, array{columns: array<int, array{columnname: string, comparator: string, value: string, column_condition: string|null}>, condition: string|null}>|null CustomView::getAdvFilterByCvid() の結果 */
 	protected $advFilterList;
+	/** @var array<int, string> 選択する項目名（array_intersect() で詰め直さないため list とは限らない） */
 	protected $fields;
+	/** @var array<string, EntityMeta> モジュール名 => メタ情報 */
 	protected $referenceModuleMetaInfo;
+	/** @var array<string, string> モジュール名 => 名前項目（カンマ区切りの列名） */
 	protected $moduleNameFields;
+	/** @var array<string, list<string>> 参照項目名 => 参照先モジュール名 */
 	protected $referenceFieldInfoList;
+	/** @var list<string> */
 	protected $referenceFieldList;
+	/** @var list<string> */
 	protected $ownerFields;
+	/** @var string|null */
 	protected $columns;
+	/** @var string|null */
 	protected $fromClause;
+	/** @var string|null */
 	protected $whereClause;
+	/** @var string|null */
 	protected $query;
+	/** @var string|null 条件番号とグループ・結合子を並べた文字列。clearConditionals() で null になる */
 	protected $groupInfo;
+	/** @var int */
 	public $conditionInstanceCount;
+	/** @var string|null */
 	protected $conditionalWhere;
+	/** @var string */
 	public static $AND = 'AND';
+	/** @var string */
 	public static $OR = 'OR';
+	/** @var list<string> */
 	protected $customViewFields;
 	/**
 	 * Import Feature
+	 * @var bool
 	 */
 	protected $ignoreComma;
 	/**
 	 * @param string $module
+	 * @param Users $user
 	 */
 	public function __construct($module, $user) {
 		$db = PearDatabase::getInstance();
@@ -118,20 +145,30 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param array<int, string> $fields
 	 * @return void
 	 */
 	public function setFields($fields) {
 		$this->fields = $fields;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public function getCustomViewFields() {
 		return $this->customViewFields;
 	}
 
+	/**
+	 * @return array<int, string>
+	 */
 	public function getFields() {
 		return $this->fields;
 	}
 
+	/**
+	 * @return list<string>|null
+	 */
 	public function getWhereFields() {
 		return $this->whereFields;
 	}
@@ -144,29 +181,45 @@ class QueryGenerator {
 		$this->whereFields[] = $fieldName;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public function getOwnerFieldList() {
 		return $this->ownerFields;
 	}
 
 	/**
 	 * @param string $module
+	 * @return string
 	 */
 	public function getModuleNameFields($module) {
 		return $this->moduleNameFields[$module];
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public function getReferenceFieldList() {
 		return $this->referenceFieldList;
 	}
 
+	/**
+	 * @return array<string, list<string>>
+	 */
 	public function getReferenceFieldInfoList() {
 		return $this->referenceFieldInfoList;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getModule () {
 		return $this->module;
 	}
 
+	/**
+	 * @return array<string, WebserviceField>
+	 */
 	public function getModuleFields() {
 		$moduleFields = $this->meta->getModuleFields();
 
@@ -179,10 +232,16 @@ class QueryGenerator {
 		return $moduleFields;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getConditionalWhere() {
 		return $this->conditionalWhere;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getDefaultCustomViewQuery() {
 		$customView = new CustomView($this->module);
 		$viewId = $customView->getViewId($this->module);
@@ -199,6 +258,7 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param int|string $viewId
 	 * @return void
 	 */
 	public function initForCustomViewById($viewId) {
@@ -261,6 +321,8 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param array<int|string, array{columns: array<int|string, array<string, mixed>>, condition?: string|null}> $advFilterList
+	 * @param string $glue
 	 * @return void
 	 */
 	public function parseAdvFilterList($advFilterList, $glue=''){
@@ -368,11 +430,18 @@ class QueryGenerator {
 		}
 	}
 
+	/**
+	 * @param int|string $viewId
+	 * @return string|null
+	 */
 	public function getCustomViewQueryById($viewId) {
 		$this->initForCustomViewById($viewId);
 		return $this->getQuery();
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getQuery() {
 		if(empty($this->query)) {
 			$conditionedReferenceFields = array();
@@ -456,6 +525,9 @@ class QueryGenerator {
 		return $this->columns;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getFromClause() {
 		global $current_user;
 		if(!empty($this->query) || !empty($this->fromClause)) {
@@ -701,6 +773,9 @@ class QueryGenerator {
 		return $sql;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getWhereClause() {
 		global $current_user;
 		if(!empty($this->query) || !empty($this->whereClause)) {
@@ -1244,6 +1319,11 @@ class QueryGenerator {
 		return $sql;
 	}
 
+	/**
+	 * @param array<int, string> $fieldSqlList 条件番号 => SQL
+	 * @param string|null $groupSql
+	 * @return string|null
+	 */
 	protected function makeGroupSqlReplacements($fieldSqlList, $groupSql) {
 		$pos = 0;
 		$nextOffset = 0;
@@ -1260,6 +1340,7 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param string $operator
 	 * @return bool
 	 */
 	protected function isRelativeSearchOperators($operator) {
@@ -1267,6 +1348,7 @@ class QueryGenerator {
 		return in_array($operator, $nonDaySearchOperators);
 	}
 	/**
+	 * @param string|false $type
 	 * @return bool
 	 */
 	protected function isNumericType($type) {
@@ -1274,6 +1356,7 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param string|false $type
 	 * @return bool
 	 */
 	protected function isStringType($type) {
@@ -1281,6 +1364,7 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param string|false $type
 	 * @return bool
 	 */
 	protected function isDateType($type) {
@@ -1289,7 +1373,9 @@ class QueryGenerator {
 
 	/**
 	 * @param string $name
+	 * @param string $value
 	 * @param bool $first
+	 * @return string
 	 */
 	public function fixDateTimeValue($name, $value, $first = true) {
 		$moduleFields = $this->getModuleFields();
@@ -1323,6 +1409,8 @@ class QueryGenerator {
 	 * @param string|null $newGroupType
 	 * @param bool $ignoreComma
 	 * @param string $fieldname
+	 * @param mixed $value 値（文字列・配列など）
+	 * @param string $operator
 	 * @return void
 	 */
 	public function addCondition($fieldname,$value,$operator,$glue= null,$newGroup = false,
@@ -1365,7 +1453,11 @@ class QueryGenerator {
 
 	/**
 	 * @param string $relatedModule
+	 * @param string $referenceField
 	 * @param string $fieldName
+	 * @param mixed $value
+	 * @param string $SQLOperator
+	 * @param string|null $glue
 	 * @return void
 	 */
 	public function addReferenceModuleFieldCondition($relatedModule, $referenceField, $fieldName, $value, $SQLOperator, $glue=null) {
@@ -1380,6 +1472,9 @@ class QueryGenerator {
 
 	/**
 	 * @param string $fieldname
+	 * @param mixed $value
+	 * @param string $operator
+	 * @return array{name: string, value: mixed, operator: string}
 	 */
 	protected function getConditionalArray($fieldname,$value,$operator) {
 		if(is_string($value)) {
@@ -1391,6 +1486,7 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param string $groupType
 	 * @return void
 	 */
 	public function startGroup($groupType) {
@@ -1405,6 +1501,7 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param string $glue
 	 * @return void
 	 */
 	public function addConditionGlue($glue) {
@@ -1412,6 +1509,7 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param array<string, mixed> $input 検索条件（$_REQUEST 相当）
 	 * @return void
 	 */
 	public function addUserSearchConditions($input) {
@@ -1556,7 +1654,7 @@ class QueryGenerator {
 	}
 
 	/**
-	 * @return array<string, list<array<string, string>>>
+	 * @return array{conditions: list<array{fieldname: string, value: mixed, operator: string}>, relatedConditions: list<array{relatedModule: string, conditionModule: string, finalValue: mixed, SQLOperator: string}>}
 	 */
 	public function getDashBoardConditionList() {
 		if(isset($_REQUEST['leadsource'])) {
@@ -1642,6 +1740,9 @@ class QueryGenerator {
 	}
 
 	/**
+	 * @param string $type
+	 * @param mixed $value
+	 * @param string $operator
 	 * @return void
 	 */
 	public function initForGlobalSearchByType($type, $value, $operator='s') {

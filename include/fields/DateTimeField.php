@@ -12,11 +12,16 @@ require_once 'include/utils/utils.php';
 class DateTimeField {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var null 使っていない（常に null） */
 	public $date;
+	/** @var null 使っていない（常に null） */
 	public $time;
 
+	/** @var string|null */
 	static protected $databaseTimeZone = null;
+	/** @var mixed コンストラクタに渡された日時（文字列のはず） */
 	protected $datetime;
+	/** @var array<string, array<string, DateTime>> */
 	private static $cache = array();
 
 	/**
@@ -67,6 +72,7 @@ class DateTimeField {
 	}
 
 	/**
+	 * @param Users|null $user
 	 * @return string
 	 */
 	public function getDisplayDateTimeValue ($user = null) {
@@ -74,6 +80,7 @@ class DateTimeField {
 	}
 
     /**
+     * @param Users|null $user
      * @return string
      */
     public function getFullcalenderDateTimevalue ($user = null) {
@@ -159,8 +166,8 @@ class DateTimeField {
 
 	/**
 	 *
-	 * @param Mixed $date
-	 * @return Array
+	 * @param mixed $date 日時の文字列、または explode(' ') 済みの配列
+	 * @return array<mixed>
 	 */
 	public static function convertToInternalFormat($date) {
 		if(!is_array($date)) {
@@ -315,6 +322,7 @@ class DateTimeField {
 	 * This function returns the date in user specified format.
 	 * @global type $log
 	 * @global Users $current_user
+	 * @param Users|null $user
 	 * @return string
 	 */
 	function getDisplayDate( $user = null ) {
@@ -333,6 +341,7 @@ class DateTimeField {
 	}
 
 	/**
+	 * @param Users|null $user
 	 * @return string
 	 */
 	function getDisplayTime( $user = null ) {
@@ -344,6 +353,7 @@ class DateTimeField {
 		return $time;
 	}
 	/**
+	 * @param Users|null $user
 	 * @return string
 	 */
 	function getDisplayTimeWithoutSec( $user = null ) {
@@ -356,6 +366,7 @@ class DateTimeField {
 	}
     
      /**
+      * @param Users|null $user
       * @return string
       */
      function getFullcalenderTime( $user = null ) {
@@ -367,6 +378,9 @@ class DateTimeField {
         return $time;
 	}
 
+	/**
+	 * @return string
+	 */
 	static function getDBTimeZone() {
 		if(empty(self::$databaseTimeZone)) {
 			$defaultTimeZone = date_default_timezone_get();
@@ -378,6 +392,10 @@ class DateTimeField {
 		return self::$databaseTimeZone;
 	}
 
+	/**
+	 * @param Users|null $user
+	 * @return string
+	 */
 	static function getPHPDateFormat( $user = null) {
 		global $current_user;
 		if(empty($user)) {
@@ -386,6 +404,11 @@ class DateTimeField {
 		return str_replace(array('yyyy', 'mm','dd'), array('Y', 'm', 'd'), $user->date_format);
 	}
 
+	/**
+	 * @param mixed $value
+	 * @param Users|null $user
+	 * @return mixed
+	 */
 	private static function sanitizeDate($value, $user) {
 		global $current_user;
 		if(empty($user)) {

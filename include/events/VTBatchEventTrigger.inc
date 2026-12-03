@@ -11,10 +11,13 @@
 class VTBatchEventTrigger extends VTEventTrigger{
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var PearDatabase */
 	public $adb;
+	/** @var string */
 	public $name;
 
 	/**
+	 * @param mixed $data イベントハンドラに渡すデータ（VTBatchData など）
 	 * @return void
 	 */
 	function trigger($data){

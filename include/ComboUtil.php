@@ -13,6 +13,8 @@ require_once('include/database/PearDatabase.php');
 /** Function to  returns the combo field values in array format
   * @param $combofieldNames -- combofieldNames:: Type string array
   * @returns $comboFieldArray -- comboFieldArray:: Type string array
+ * @param array<string, string> $combofieldNames ピックリストのテーブル名（列名）=> 結果の配列のキー
+ * @return array<string, array<string, string>>
  */
 function getComboArray($combofieldNames)
 {
@@ -54,6 +56,9 @@ function getComboArray($combofieldNames)
 	$log->debug("Exiting getComboArray method ...");
 	return $comboFieldArray;	
 }
+/**
+ * @return int|false
+ */
 function getUniquePicklistID()
 {
 	global $adb;

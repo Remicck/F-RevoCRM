@@ -12,12 +12,16 @@ require_once('include/events/SqlResultIterator.inc');
 
 class VTEntityType{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var PearDatabase */
 	public $adb;
+	/** @var string */
 	public $moduleName;
+	/** @var string|null vtiger_tab.tabid */
 	public $tabId;
 
 	/**
 	 * @param PearDatabase $adb
+	 * @param string $setype
 	 */
 	function __construct($adb, $setype){
 		$this->moduleName=$setype;
@@ -29,20 +33,29 @@ class VTEntityType{
 		$this->adb = $adb;
 	}
 	
+	/**
+	 * @return string|null
+	 */
 	function getTabId(){
 		return $this->tabId;
 	}
 	
+	/**
+	 * @return string
+	 */
 	function getModuleName(){
 		return $this->moduleName;
 	}
 
+	/**
+	 * @return list<string|null>
+	 */
 	function getFieldNames(){
 		$adb = $this->adb;
 		$arr = array();
 		$result = $adb->pquery("select fieldname from vtiger_field where tabid=? and vtiger_field.presence in (0,2)", 
 			array($this->getTabId()));
-		$it = new SQLResultIterator($adb, $result);
+		$it = new SqlResultIterator($adb, $result);
 		foreach($it as $row){
 			$arr[] = $row->fieldname;
 		}
@@ -70,6 +83,9 @@ class VTEntityType{
 		return $fieldType;
 	}
 	
+	/**
+	 * @return array<string, VTFieldType>
+	 */
 	function getFieldTypes(){
 		$adb = $this->adb;
 		$fieldNames = $this->getFieldNames();
@@ -85,9 +101,14 @@ class VTEntityType{
 
 class VTFieldType{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $relatedTo;
+	/** @var string|null */
 	public $type;
 
+	/**
+	 * @return array<string, mixed>
+	 */
 	function toArray(){
 		$ro = new ReflectionObject($this);
 		$props = $ro->getProperties();

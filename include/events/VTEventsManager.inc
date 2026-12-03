@@ -13,6 +13,7 @@
 	 */
 	class VTEventsManager{
 		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		/** @var PearDatabase */
 		public $adb;
 
 		/**
@@ -49,7 +50,7 @@
 		/**
 		 * Initialize Event Trigger Cache for the required event types.
 		 *
-		 * @param Object $for Optional String or Array of event_names for initializing.
+		 * @param string|list<string>|false $for Optional String or Array of event_names for initializing.
 		 * @param bool $force Optional Force the initialization of cache?
 		 * @return void
 		 */
@@ -60,7 +61,7 @@
 		/**
 		 * Clear the Event Trigger Cache
 		 *
-		 * @param Object $forEvent
+		 * @param string|false $forEvent
 		 * @return void
 		 */
 		function clearTriggerCache($forEvent = false) {
@@ -127,6 +128,7 @@
 		 *
 		 * @param string $triggerName The name of the event.
 		 * Returns: The trigger object for the event.
+		 * @param mixed $data イベントハンドラに渡すデータ（VTEntityData など）
 		 * @return void
 		 */
 		function triggerEvent($triggerName, $data){
@@ -136,7 +138,7 @@
 		/**
 		 * Set the module the handler belongs to
 		 *
-		 * @param moduleName $moduleName - The name of the module
+		 * @param string $moduleName - The name of the module
 		 * @param mixed $handlerClass handlerClass - The name of the handler class
 		 * @return void
 		 */
@@ -155,7 +157,8 @@
 		/**
 		 * List handler classes for a module
 		 *
-		 * @param moduleName $moduleName - The name of the module
+		 * @param string $moduleName - The name of the module
+		 * @return list<string|null>
 		 */
 		function listHandlersForModule($moduleName){
 		  $adb = $this->adb;
@@ -172,6 +175,7 @@
 		 * List active events.
 		 *
 		 * Returns: A list of registered events.
+		 * @return list<array{eventName: string|null, handlerPath: string|null, handlerClass: string|null, condition: string|null, isActive: string|null}>
 		 */
 		function listActiveEventHandlers(){
 			$adb = $this->adb;
@@ -180,6 +184,9 @@
 			return $this->listEventHandlers($result);
 		}
 
+		/**
+		 * @return list<array{eventName: string|null, handlerPath: string|null, handlerClass: string|null, condition: string|null, isActive: string|null}>
+		 */
 		function listAllEventHandlers(){
 			$adb = $this->adb;
 			$result = $adb->pquery("select * from vtiger_eventhandlers", array());
@@ -187,9 +194,13 @@
 
 		}
 
+		/**
+		 * @param ADORecordSet|ADORecordSet_empty|false $result
+		 * @return list<array{eventName: string|null, handlerPath: string|null, handlerClass: string|null, condition: string|null, isActive: string|null}>
+		 */
 		private function listEventHandlers($result){
 			$adb = $this->adb;
-			$it = new SQLResultIterator($adb, $result);
+			$it = new SqlResultIterator($adb, $result);
 			$out = array();
 			foreach($it as $row){
 				$el = array();

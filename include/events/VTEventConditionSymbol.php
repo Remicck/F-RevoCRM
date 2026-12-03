@@ -10,6 +10,7 @@
 
 	class VTEventConditionSymbol{
 		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+		/** @var string */
 		public $name;
 
 		/**

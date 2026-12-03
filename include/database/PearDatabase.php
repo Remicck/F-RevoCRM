@@ -23,14 +23,23 @@ $logsqltm = Logger::getLogger('SQLTIME');
 // See function convertPS2Sql in PearDatabase below
 class PreparedQMark2SqlValue {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int */
 	public $ctr;
+	/** @var array<mixed> */
 	public $vals;
 
 	// Constructor
+	/**
+	 * @param array<mixed> $vals
+	 */
 	function __construct($vals){
         $this->ctr = 0;
         $this->vals = $vals;
     }
+    /**
+     * @param array<int|string, string> $matches
+     * @return mixed
+     */
     function call($matches){
             /**
              * If ? is found as expected in regex used in function convert2sql
@@ -53,9 +62,14 @@ class PreparedQMark2SqlValue {
 class PerformancePrefs {
 	/**
 	 * Get performance parameter configured value or default one
+	 * @template T
+	 * @param string $key
+	 * @param T $defvalue
+	 * @return scalar|T
 	 */
 	static function get($key, $defvalue=false) {
 		global $PERFORMANCE_CONFIG;
+		/** @var array<string, scalar>|null $PERFORMANCE_CONFIG config.performance.php で定義（値は bool・int） */
 		if(isset($PERFORMANCE_CONFIG)){
 			if(isset($PERFORMANCE_CONFIG[$key])) {
 				return $PERFORMANCE_CONFIG[$key];
@@ -67,12 +81,15 @@ class PerformancePrefs {
 	 * Get boolean value
 	 * @param string $key
 	 * @param bool $defvalue
+	 * @return scalar config.performance.php の値をそのまま返す（bool に変換しない）
 	 */
 	static function getBoolean($key, $defvalue=false) {
 		return self::get($key, $defvalue);
 	}
 	/**
 	 * Get Integer value
+	 * @param string $key
+	 * @param int|false $defvalue
 	 * @return int
 	 */
 	static function getInteger($key, $defvalue=false) {
@@ -81,32 +98,48 @@ class PerformancePrefs {
 }
 
 class PearDatabase{
+    /** @var ADOConnection|false|null ADONewConnection() は失敗すると false を返す。disconnect() で unset される */
     var $database = null;
+    /** @var bool */
     var $dieOnError = false;
+    /** @var string|null */
     var $dbType = null;
+    /** @var string|null */
     var $dbHostName = null;
+    /** @var string|null */
     var $dbName = null;
+    /** @var array<string, mixed>|null */
     var $dbOptions = null;
+    /** @var string|null */
     var $userName=null;
+    /** @var string|null */
     var $userPassword=null;
+    /** @var int */
     var $query_time = 0;
+    /** @var Logger|null */
     var $log = null;
+    /** @var int */
     var $lastmysqlrow = -1;
+    /** @var bool */
     var $enableSQLlog = false;
+    /** @var bool */
     var $continueInstallOnError = true;
 
     // If you want to avoid executing PreparedStatement, set this to true
     // PreparedStatement will be converted to normal SQL statement for execution
+	/** @var bool */
 	var $avoidPreparedSql = false;
 
 	/**
 	 * Performance tunning parameters (can be configured through performance.prefs.php)
 	 * See the constructor for initialization
+	 * @var scalar config.performance.php の DB_DEFAULT_CHARSET_UTF8 の値（PerformancePrefs::getBoolean() は変換しない）
 	 */
 	var $isdb_default_utf8_charset = false;
 
 	/**
 	 * Manage instance usage of this class
+	 * @return PearDatabase
 	 */
 	static function &getInstance() {
 		global $adb, $log;
@@ -121,7 +154,7 @@ class PearDatabase{
     /**
      * @return bool
      */
-    function isMySQL() { return (stripos($this->dbType ,'mysql') === 0);}
+    function isMySQL() { return (stripos((string) $this->dbType ,'mysql') === 0);}
     /**
      * @return bool
      */
@@ -131,6 +164,11 @@ class PearDatabase{
      */
     function isPostgres() { return $this->dbType=='pgsql'; }
 
+    /**
+     * @template T of array<mixed>|scalar|null
+     * @param T $msg
+     * @return T
+     */
     function println($msg)
     {
 		require_once('include/logging.php');
@@ -144,21 +182,24 @@ class PearDatabase{
     }
 
     /**
+     * @param bool $value
      * @return void
      */
     function setDieOnError($value){	 $this->dieOnError = $value; }
     /**
+     * @param string|null $type
      * @return void
      */
     function setDatabaseType($type){ $this->dbType = $type; }
     /**
-     * @param string $name
+     * @param string|null $name
      * @return void
      */
     function setUserName($name){ $this->userName = $name; }
 
     /**
      * @param string $name
+     * @param mixed $value
      * @return void
      */
     function setOption($name, $value){
@@ -167,15 +208,17 @@ class PearDatabase{
     }
 
     /**
+     * @param string|null $pass
      * @return void
      */
     function setUserPassword($pass){ $this->userPassword = $pass; }
     /**
-     * @param PearDatabase $db
+     * @param string|null $db
      * @return void
      */
     function setDatabaseName($db){ $this->dbName = $db;	}
     /**
+     * @param string|null $host
      * @return void
      */
     function setDatabaseHost($host){ $this->dbHostName = $host;	}
@@ -192,15 +235,7 @@ class PearDatabase{
 	 */
 	function startTransaction() {
 		/* Restore php_mysql based behavior */
-		if (true) { 
-			if ($this->database) $this->database->Execute('SET AUTOCOMMIT=1'); 
-			return; 
-		}
-
-	    if($this->isPostgres()) return;
-		$this->checkConnection();
-		$this->println("TRANS Started");
-		$this->database->StartTrans();
+		if ($this->database) $this->database->Execute('SET AUTOCOMMIT=1'); 
     }
 
 	/**
@@ -208,20 +243,16 @@ class PearDatabase{
 	 */
 	function completeTransaction() {
 		/* Restore php_mysql based behaviour */	
-		if (true) return;
-
-	    if($this->isPostgres()) return;
-		if($this->database->HasFailedTrans()) $this->println("TRANS  Rolled Back");
-		else $this->println("TRANS  Commited");
-
-		$this->database->CompleteTrans();
-		$this->println("TRANS  Completed");
     }
 
+    /**
+     * @return bool
+     */
     function hasFailedTransaction(){ return $this->database->HasFailedTrans();   }
 
     /**
      * @param string $msg
+     * @param bool $dieOnError
      * @return bool
      */
     function checkError($msg='', $dieOnError=false) {
@@ -242,10 +273,15 @@ class PearDatabase{
 		return false;
     }
 
+    /**
+     * @param array<int|string, string|null>|false|null $arr
+     * @return ($arr is array ? array<int|string, string|null> : ($arr is false ? false : null))
+     */
     function change_key_case($arr) {
 		return is_array($arr)?array_change_key_case($arr):$arr;
     }
 
+    /** @var mixed 未使用 */
     var $req_flist;
     /**
      * @return void
@@ -262,11 +298,13 @@ class PearDatabase{
     }
 
 	/* SQLTime logging */
+	/** @var int|false getUniqueID() で採番したログ ID。未採番のときは false */
 	protected $logSqlTimingID = false;
 	/**
 	 * @param float $startat
 	 * @param float $endat
-	 * @param string $sql
+	 * @param string|null $sql
+	 * @param array<mixed>|false|null $params
 	 * @return void
 	 */
 	function logSqlTiming($startat, $endat, $sql, $params=false) {
@@ -283,8 +321,9 @@ class PearDatabase{
 			$type = (php_sapi_name() == 'cli') ? 'CLI' : 'REQ';
 			$data = '';
 			if (isset($_SERVER['REQUEST_METHOD'])) {
+				/** @var string $uri */
 				$uri  = $_SERVER['REQUEST_URI'];
-				$qmarkIndex = strpos($_SERVER['REQUEST_URI'], '?');
+				$qmarkIndex = strpos($uri, '?');
 				if ($qmarkIndex !== false) $uri = substr($uri, 0, $qmarkIndex);
 				$data = $uri . '?'. http_build_query($_SERVER['REQUEST_METHOD'] == 'GET'? $_GET:$_POST);
 			} else if ($argv) {
@@ -295,7 +334,7 @@ class PearDatabase{
 		}
 
 		$type = 'SQL';
-		$data = trim($sql);
+		$data = trim((string) $sql);
 		if (is_array($params) && !empty($params)) {
 			$data .= "\n[" . implode(",", $params) . "]";
 		}
@@ -349,13 +388,14 @@ class PearDatabase{
 	 * INSERT INTO TABLE1 VALUES (c,d);
 	 *
 	 * like: INSERT INTO TABLE1 VALUES (a,b), (c,d)
+	 * @param string $prefixsql
+	 * @param array<string>|string $valuearray
 	 * @return void
 	 */
 	function query_batch($prefixsql, $valuearray) {
 		if(PerformancePrefs::getBoolean('ALLOW_SQL_QUERY_BATCH')) {
 			$sql = $prefixsql;
-			$suffixsql = $valuearray;
-			if(!is_array($valuearray)) $suffixsql = implode(',', $valuearray);
+			$suffixsql = is_array($valuearray) ? implode(',', $valuearray) : $valuearray;
 			$this->query($prefixsql . $suffixsql);
 		} else {
 			if(is_array($valuearray) && !empty($valuearray)) {
@@ -370,6 +410,7 @@ class PearDatabase{
      * @param bool $dieOnError
      * @param string $msg
      * @param string $sql
+     * @return ADORecordSet|ADORecordSet_empty|false SELECT 以外（INSERT・UPDATE など）は ADORecordSet_empty、失敗すると false
      */
     function query($sql, $dieOnError=false, $msg='')
     {
@@ -381,6 +422,7 @@ class PearDatabase{
 	$this->executeSetNamesUTF8SQL();
 
 	$sql_start_time = microtime(true);
+	/** @var ADORecordSet|ADORecordSet_empty|false $result ADOConnection::_Execute() は SELECT 以外で ADORecordSet_empty を返す（PHPDoc は ADORecordSet|bool） */
 	$result = & $this->database->Execute($sql);
 	$this->logSqlTiming($sql_start_time, microtime(true), $sql);
 
@@ -393,13 +435,16 @@ class PearDatabase{
 
 	/**
 	 * Convert PreparedStatement to SQL statement
+	 * @param string $ps
+	 * @param array<mixed>|null $vals
+	 * @return string|null preg_replace_callback() が失敗すると null
 	 */
 	function convert2Sql($ps, $vals) {
 		if(empty($vals)) { return $ps; }
 		// TODO: Checks need to be added array out of bounds situations
 		for($index = 0; $index < count($vals); $index++) {
             // Package import pushes data after XML parsing, so type-cast it
-            if(is_a($vals[$index], 'SimpleXMLElement')) {
+            if($vals[$index] instanceof SimpleXMLElement) {
                 $vals[$index] = (string) $vals[$index];
             }
 			if(is_string($vals[$index])) {
@@ -425,7 +470,11 @@ class PearDatabase{
    	* @param $msg -- Error message on query execution failure
    	*/
 	/**
+	 * @param string $sql
+	 * @param array<mixed>|null $params 入れ子の配列も可（flatten_array() で平らにする）
 	 * @param bool $dieOnError
+	 * @param string $msg
+	 * @return ADORecordSet|ADORecordSet_empty|false SELECT 以外（INSERT・UPDATE など）は ADORecordSet_empty、失敗すると false
 	 */
 	function pquery($sql, $params=array(), $dieOnError=false, $msg='') {
 		global $log, $default_charset;
@@ -442,8 +491,10 @@ class PearDatabase{
 
 		if($this->avoidPreparedSql || empty($params)) {
 			$sql = $this->convert2Sql($sql, $params);
+			/** @var ADORecordSet|ADORecordSet_empty|false $result ADOConnection::_Execute() は SELECT 以外で ADORecordSet_empty を返す（PHPDoc は ADORecordSet|bool） */
 			$result = $this->database->Execute($sql);
 		} else {
+			/** @var ADORecordSet|ADORecordSet_empty|false $result ADOConnection::_Execute() は SELECT 以外で ADORecordSet_empty を返す（PHPDoc は ADORecordSet|bool） */
 			$result = $this->database->Execute($sql, $params);
 		}
 		$sql_end_time = microtime(true);
@@ -460,10 +511,13 @@ class PearDatabase{
 	 * Example:
 	 * $input = array(10, 20, array(30, 40), array('key1' => '50', 'key2'=>array(60), 70));
 	 * returns array(10, 20, 30, 40, 50, 60, 70);
+	 * @param array<mixed>|null $input
+	 * @param array<mixed>|null $output
+	 * @return ($output is array ? array<mixed> : array<mixed>|null) $input と $output がともに空のときは null
 	 */
 	function flatten_array($input, $output=null) {
-		if($input == null) return null;
-		if($output == null) $output = array();
+		if($input == null) return $output;
+		if($output === null) $output = array();
 		foreach($input as $value) {
 			if(is_array($value)) {
 				$output = $this->flatten_array($value, $output);
@@ -475,6 +529,7 @@ class PearDatabase{
 	}
 
     /**
+     * @param bool $is_string
      * @return string|null
      */
     function getEmptyBlob($is_string=true)
@@ -487,7 +542,10 @@ class PearDatabase{
 
     /**
      * @param string $tablename
-     * @param int|string $id
+     * @param string $colname
+     * @param int|string $id 更新対象の行を指す WHERE 句（例: "attachmentsid=1"）
+     * @param string $data
+     * @return mixed ADOConnection::UpdateBlob() の戻り値（実行結果）
      */
     function updateBlob($tablename, $colname, $id, $data)
     {
@@ -505,7 +563,10 @@ class PearDatabase{
 
     /**
      * @param string $tablename
-     * @param int|string $id
+     * @param string $colname
+     * @param int|string $id 更新対象の行を指す WHERE 句
+     * @param string $filename
+     * @return mixed ADOConnection::UpdateBlobFile() の戻り値（実行結果）
      */
     function updateBlobFile($tablename, $colname, $id, $filename)
     {
@@ -522,10 +583,12 @@ class PearDatabase{
     }
 
     /**
-     * @param float|int $start
+     * @param float|int|string $start
+     * @param int|string $count
      * @param bool $dieOnError
      * @param string $msg
      * @param string $sql
+     * @return ADORecordSet|ADORecordSet_empty|false
      */
     function limitQuery($sql,$start,$count, $dieOnError=false, $msg='')
     {
@@ -537,6 +600,7 @@ class PearDatabase{
 	$this->executeSetNamesUTF8SQL();
 
 	$sql_start_time = microtime(true);
+	/** @var ADORecordSet|ADORecordSet_empty|false $result 内部で Execute() するため失敗すると false（PHPDoc は ADORecordSet） */
 	$result =& $this->database->SelectLimit($sql,$count,$start);
 	$this->logSqlTiming($sql_start_time, microtime(true), "$sql LIMIT $count, $start");
 
@@ -546,6 +610,9 @@ class PearDatabase{
 
     /**
      * @param string $sql
+     * @param bool $dieOnError
+     * @param string $msg
+     * @return string|false|null 1 行目の 1 列目の値。行が無いときは false（ADOConnection::GetOne()）
      */
     function getOne($sql, $dieOnError=false, $msg='')
     {
@@ -555,6 +622,7 @@ class PearDatabase{
 	$this->executeSetNamesUTF8SQL();
 
 	$sql_start_time = microtime(true);
+	/** @var string|false|null $result mysqli は値を文字列（NULL は null）で返す。行が無いときは false */
 	$result =& $this->database->GetOne($sql);
 	$this->logSqlTiming($sql_start_time, microtime(true), "$sql GetONE");
 
@@ -562,6 +630,11 @@ class PearDatabase{
 	return $result;
     }
 
+    /**
+     * @template TResult of ADORecordSet|ADORecordSet_empty|false|null
+     * @param TResult $result
+     * @return list<ADOFieldObject>|0
+     */
     function getFieldsDefinition(&$result)
     {
 	//$this->println("ADODB getFieldsArray");
@@ -588,6 +661,11 @@ class PearDatabase{
 	return $field_array;
     }
 
+    /**
+     * @template TResult of ADORecordSet|ADORecordSet_empty|false|null
+     * @param TResult $result
+     * @return list<string>|0
+     */
     function getFieldsArray(&$result)
     {
 	//$this->println("ADODB getFieldsArray");
@@ -614,6 +692,11 @@ class PearDatabase{
 	return $field_array;
     }
 
+    /**
+     * @template TResult of ADORecordSet|ADORecordSet_empty|false|''|null
+     * @param TResult $result
+     * @return int|null 結果が空（false など）のときは未定義の変数を返すため null
+     */
     function getRowCount(&$result){
 		global $log;
 		if(isset($result) && !empty($result))
@@ -622,21 +705,37 @@ class PearDatabase{
     }
 
     /* ADODB newly added. replacement for mysql_num_rows */
+    /**
+     * @template TResult of ADORecordSet|ADORecordSet_empty|false|''|null
+     * @param TResult $result
+     * @return int|null 結果が空（false など）のときは null
+     */
     function num_rows(&$result) {
 		return $this->getRowCount($result);
     }
 
     /* ADODB newly added. replacement form mysql_num_fields */
+    /**
+     * @template TResult of ADORecordSet|ADORecordSet_empty|false
+     * @param TResult $result
+     * @return int
+     */
     function num_fields(&$result) {
 		return $result->FieldCount();
     }
 
     /* ADODB newly added. replacement for mysql_fetch_array() */
+    /**
+     * @template TResult of ADORecordSet|ADORecordSet_empty|false|null
+     * @param TResult $result
+     * @return array<int|string, string|null>|false|null 行が無いときは null
+     */
     function fetch_array(&$result) {
 		if(!$result || $result->EOF) {
 		    //$this->println("ADODB fetch_array return null");
 		    return NULL;
 		}
+		/** @var array<int|string, string|null>|false $arr mysqli は値を文字列（NULL は null）で返す */
 		$arr = $result->FetchRow();
         if(is_array($arr))
 			$arr = array_map('to_html', $arr);
@@ -648,6 +747,7 @@ class PearDatabase{
     ## Code-Contribution given by weigelt@metux.de - Starts
     /**
      * @param string $query
+     * @return array<int|string, string|null>|false|null
      */
     function run_query_record_html($query) {
 	    if (!is_array($rec = $this->run_query_record($query)))
@@ -657,6 +757,10 @@ class PearDatabase{
 	    return $r;
     }
 
+    /**
+     * @param mixed $data 値、または array{type: string, value: mixed}
+     * @return string
+     */
     function sql_quote($data) {
 		if (is_array($data)) {
 			switch($cur = $data['type']) {
@@ -665,10 +769,8 @@ class PearDatabase{
 			case 'integer':
 			case 'oid':
 				return $this->quote($data['value']);
-				break;
 			case 'timestamp':
 				return $this->formatDate($data['value']);
-				break;
 			default:
 				throw new Exception("unhandled type: ".serialize($cur));
 			}
@@ -678,6 +780,7 @@ class PearDatabase{
 
     /**
      * @param string $table
+     * @param mixed $data 配列でなければ例外
      * @return string
      */
     function sql_insert_data($table, $data) {
@@ -685,7 +788,7 @@ class PearDatabase{
 			throw new Exception("missing table name");
 		if (!is_array($data))
 			throw new Exception("data must be an array");
-		if (!count($table))
+		if (!count($data))
 	    	throw new Exception("no data given");
 
 		$sql_fields = '';
@@ -699,6 +802,7 @@ class PearDatabase{
 
     /**
      * @param string $table
+     * @param array<string, mixed> $data
      * @return void
      */
     function run_insert_data($table,$data) {
@@ -709,13 +813,13 @@ class PearDatabase{
 
     /**
      * @param string $query
+     * @return array<int|string, string|null>|false|null
      */
     function run_query_record($query) {
 	    $result = $this->query($query);
 	    if (!$result)
-	    	return;
-	    if (!is_object($result))
-	    	throw new Exception("query \"$query\" failed: ".serialize($result));
+	    	return null;
+	    /** @var array<int|string, string|null>|false $res mysqli は値を文字列（NULL は null）で返す */
 	    $res = $result->FetchRow();
 	    $rowdata = $this->change_key_case($res);
 	    return $rowdata;
@@ -723,22 +827,28 @@ class PearDatabase{
 
     /**
      * @param string $query
+     * @return array<int, array<int|string, string|null>|false|null>
      */
     function run_query_allrecords($query) {
 	    $result = $this->query($query);
 	    $records = array();
 	    $sz = $this->num_rows($result);
-	    for ($i=0; $i<$sz; $i++)
-			$records[$i] = $this->change_key_case($result->FetchRow());
+	    for ($i=0; $i<$sz; $i++) {
+		    /** @var array<int|string, string|null>|false $row mysqli は値を文字列（NULL は null）で返す */
+		    $row = $result->FetchRow();
+			$records[$i] = $this->change_key_case($row);
+	    }
 	    return $records;
     }
 
     /**
      * @param string $query
+     * @param int|string $field
+     * @return string|null
      */
     function run_query_field($query,$field='') {
 	    $rowdata = $this->run_query_record($query);
-	    if(isset($field) && $field != '')
+	    if($field != '')
 	    	return $rowdata[$field];
 	    else
 	    	return array_shift($rowdata);
@@ -746,6 +856,7 @@ class PearDatabase{
 
     /**
      * @param string $query
+     * @param int|string $field
      * @return void
      */
     function run_query_list($query,$field){
@@ -756,17 +867,26 @@ class PearDatabase{
 
     /**
      * @param string $query
+     * @param int|string $field
+     * @return string|null
      */
     function run_query_field_html($query,$field){
 	    return to_html($this->run_query_field($query,$field));
     }
 
+    /**
+     * @param ADORecordSet|ADORecordSet_empty $result
+     * @return array<int|string, string|null>|false
+     */
     function result_get_next_record($result){
-	    return $this->change_key_case($result->FetchRow());
+	    /** @var array<int|string, string|null>|false $row mysqli は値を文字列（NULL は null）で返す */
+	    $row = $result->FetchRow();
+	    return $this->change_key_case($row);
     }
 
     // create an IN expression from an array/list
     /**
+     * @param mixed $a 配列でなければ例外
      * @return string
      */
     function sql_expr_datalist($a) {
@@ -775,6 +895,7 @@ class PearDatabase{
 	    if (!count($a))
 	    	throw new Exception("empty arrays not allowed");
 
+	    $l = '';
 	    foreach($a as $walk => $cur)
 	    	$l .= ($l?',':'').$this->quote($cur);
 	    return ' ( '.$l.' ) ';
@@ -782,6 +903,8 @@ class PearDatabase{
 
     // create an IN expression from an record list, take $field within each record
     /**
+     * @param mixed $a レコード（配列）の配列。配列でなければ例外
+     * @param int|string $field
      * @return string
      */
     function sql_expr_datalist_from_records($a,$field) {
@@ -792,6 +915,7 @@ class PearDatabase{
 	    if (!count($a))
 	    	throw new Exception("empty arrays not allowed");
 
+	    $l = '';
 	    foreach($a as $walk => $cur)
 	    	$l .= ($l?',':'').$this->quote($cur[$field]);
 
@@ -799,6 +923,7 @@ class PearDatabase{
     }
 
     /**
+     * @param array<string> $list
      * @return string
      */
     function sql_concat($list) {
@@ -817,13 +942,19 @@ class PearDatabase{
 
     /* ADODB newly added. replacement for mysql_result() */
     /**
-     * @param int $row
+     * @template TResult of ADORecordSet|ADORecordSet_empty|false|''|null
+     * @param TResult $result
+     * @param int|string $row
+     * @param int|string $col
+     * @return string|null
      */
     function query_result(&$result, $row, $col=0) {
 		if (!is_object($result))
 	                throw new Exception("result is not an object");
 		$result->Move($row);
-		$rowdata = $this->change_key_case($result->FetchRow());
+		/** @var array<int|string, string|null>|false $fetched mysqli は値を文字列（NULL は null）で返す */
+		$fetched = $result->FetchRow();
+		$rowdata = $this->change_key_case($fetched);
 		if (!$rowdata) return null;
 		//$this->println($rowdata);
 		//Commented strip_selected_tags and added to_html function for HTML tags vulnerability
@@ -834,13 +965,18 @@ class PearDatabase{
 
 	// Function to get particular row from the query result
 	/**
-	 * @param int $row
+	 * @template TResult of ADORecordSet|ADORecordSet_empty|false|''|null
+	 * @param TResult $result
+	 * @param int|string $row
+	 * @return array<int|string, string|null>|false 行が無いときは false
 	 */
 	function query_result_rowdata(&$result, $row=0) {
 		if (!is_object($result))
                 throw new Exception("result is not an object");
 		$result->Move($row);
-		$rowdata = $this->change_key_case($result->FetchRow());
+		/** @var array<int|string, string|null>|false $fetched mysqli は値を文字列（NULL は null）で返す */
+		$fetched = $result->FetchRow();
+		$rowdata = $this->change_key_case($fetched);
 
 		foreach($rowdata as $col => $coldata) {
 			if($col != 'fieldlabel')
@@ -857,20 +993,27 @@ class PearDatabase{
 	 * The case of all the field names is converted to lower case.
 	 * as with the other methods.
 	 *
-	 * @param &$result The query result to fetch from.
-	 * @param int $row The row number to fetch. It's default value is 0
-	 *
+	 * @template TResult of ADORecordSet|ADORecordSet_empty|false|''|null
+	 * @param TResult $result
+	 * @param int|string $row The row number to fetch. It's default value is 0
+	 * @return array<int|string, string|null>|false 行が無いときは false
 	 */
 	function raw_query_result_rowdata(&$result, $row=0) {
 		if (!is_object($result))
                 throw new Exception("result is not an object");
 		$result->Move($row);
-		$rowdata = $this->change_key_case($result->FetchRow());
+		/** @var array<int|string, string|null>|false $fetched mysqli は値を文字列（NULL は null）で返す */
+		$fetched = $result->FetchRow();
+		$rowdata = $this->change_key_case($fetched);
 		return $rowdata;
 	}
 
 
 
+    /**
+     * @param mixed $result 使っていない（直前の更新の件数を接続から取る）
+     * @return int|false
+     */
     function getAffectedRowCount(&$result){
 		global $log;
 		$log->debug('getAffectedRowCount');
@@ -884,6 +1027,7 @@ class PearDatabase{
      * @param bool $dieOnError
      * @param string $msg
      * @param bool $encode
+     * @return ADORecordSet|ADORecordSet_empty|false|'' ちょうど 1 行でなければ ''
      */
     function requireSingleResult($sql, $dieOnError=false,$msg='', $encode=true) {
 		$result = $this->query($sql, $dieOnError, $msg);
@@ -898,8 +1042,11 @@ class PearDatabase{
 
     /**
      * @param string $sql
+     * @param array<mixed>|null $params pquery() と同じ
      * @param bool $dieOnError
+     * @param string $msg
      * @param bool $encode
+     * @return ADORecordSet|ADORecordSet_empty|false|'' ちょうど 1 行でなければ ''
      */
     function requirePsSingleResult($sql, $params, $dieOnError=false,$msg='', $encode=true) {
 		$result = $this->pquery($sql, $params, $dieOnError, $msg);
@@ -911,7 +1058,11 @@ class PearDatabase{
     }
 
     /**
+     * @template TResult of ADORecordSet|ADORecordSet_empty|false
+     * @param TResult $result
+     * @param int $rowNum
      * @param bool $encode
+     * @return array<int|string, string|null>|false|null 行が無いときは null
      */
     function fetchByAssoc(&$result, $rowNum = -1, $encode=true) {
 		if($result->EOF) {
@@ -919,7 +1070,9 @@ class PearDatabase{
 		    return NULL;
 		}
 		if(isset($result) && $rowNum < 0) {
-		    $row = $this->change_key_case($result->GetRowAssoc(false));
+		    /** @var array<int|string, string|null>|false $assoc mysqli は値を文字列（NULL は null）で返す */
+		    $assoc = $result->GetRowAssoc(false);
+		    $row = $this->change_key_case($assoc);
 		    $result->MoveNext();
 		    if($encode&& is_array($row))
 				return array_map('to_html', $row);
@@ -930,7 +1083,9 @@ class PearDatabase{
 		    $result->Move($rowNum);
 		}
 		$this->lastmysqlrow = $rowNum;
-		$row = $this->change_key_case($result->GetRowAssoc(false));
+		/** @var array<int|string, string|null>|false $assoc mysqli は値を文字列（NULL は null）で返す */
+		$assoc = $result->GetRowAssoc(false);
+		$row = $this->change_key_case($assoc);
 		$result->MoveNext();
 		$this->println($row);
 
@@ -940,14 +1095,19 @@ class PearDatabase{
     }
 
     /**
+     * @template TResult of ADORecordSet|ADORecordSet_empty|false|null
+     * @param TResult $result
      * @param bool $encode
+     * @return array<int|string, string|null>|false|null
      */
     function getNextRow(&$result, $encode=true){
 		global $log;
 		$log->info('getNextRow');
 		if(isset($result)){
-	    	$row = $this->change_key_case($result->FetchRow());
-		    if($row && $encode&& is_array($row))
+	    	/** @var array<int|string, string|null>|false $fetched mysqli は値を文字列（NULL は null）で返す */
+	    	$fetched = $result->FetchRow();
+	    	$row = $this->change_key_case($fetched);
+		    if($row && $encode)
 				return array_map('to_html', $row);
 	    	return $row;
 		}
@@ -955,16 +1115,28 @@ class PearDatabase{
     }
 
     /**
-     * @param bool $encode
+     * @template TResult of ADORecordSet|ADORecordSet_empty|false|null
+     * @param TResult $result
+     * @param bool $encode 使っていない（常に getNextRow() の既定の true）
+     * @return array<int|string, string|null>|false|null
      */
     function fetch_row(&$result, $encode=true) {
 		return $this->getNextRow($result);
     }
 
+    /**
+     * @template TResult of ADORecordSet
+     * @param TResult $result
+     * @param int $col
+     * @return ADOFieldObject|false
+     */
     function field_name(&$result, $col) {
 		return $result->FetchField($col);
     }
 
+    /**
+     * @return int
+     */
     function getQueryTime(){
 		return $this->query_time;
     }
@@ -1018,7 +1190,11 @@ class PearDatabase{
 
 	/**
 	 * Constructor
+	 * @param string $dbtype
+	 * @param string $host
+	 * @param string $dbname
 	 * @param string $username
+	 * @param string $passwd
 	 */
     function __construct($dbtype='',$host='',$dbname='',$username='',$passwd='') {
 		global $currentModule;
@@ -1038,7 +1214,11 @@ class PearDatabase{
     }
 
     /**
+     * @param string $dbtype
+     * @param string $host
+     * @param string $dbname
      * @param string $username
+     * @param string $passwd
      * @return void
      */
     function resetSettings($dbtype,$host,$dbname,$username,$passwd){
@@ -1048,7 +1228,7 @@ class PearDatabase{
 			return;
 		}
 
-		if($host == '' && $dbconfig) {
+		if($host == '') {
 		    $this->disconnect();
 		    $this->setDatabaseType($dbconfig['db_type']);
 	    	$this->setUserName($dbconfig['db_username']);
@@ -1068,6 +1248,10 @@ class PearDatabase{
 		}
     }
 
+    /**
+     * @param mixed $string
+     * @return string
+     */
     function quote($string){
 		return $this->database->qstr($string);
     }
@@ -1091,6 +1275,7 @@ class PearDatabase{
     }
 
     /**
+     * @param bool|int $value
      * @return void
      */
     function setDebug($value) {
@@ -1098,10 +1283,19 @@ class PearDatabase{
     }
 
     // ADODB newly added methods
+    /**
+     * @param string $schemaFile
+     * @param string|false $dbHostName
+     * @param string|false $userName
+     * @param string|false $userPassword
+     * @param string|false $dbName
+     * @param string|false $dbType
+     * @return mixed adoSchema::ExecuteSchema() の戻り値
+     */
     function createTables($schemaFile, $dbHostName=false, $userName=false, $userPassword=false, $dbName=false, $dbType=false) {
 		$this->println("ADODB createTables ".$schemaFile);
 		if($dbHostName!=false) $this->dbHostName=$dbHostName;
-		if($userName!=false) $this->userName=$userPassword;
+		if($userName!=false) $this->userName=$userName;
 		if($userPassword!=false) $this->userPassword=$userPassword;
 		if($dbName!=false) $this->dbName=$dbName;
 		if($dbType!=false) $this->dbType=$dbType;
@@ -1128,6 +1322,8 @@ class PearDatabase{
 
     /**
      * @param string $tablename
+     * @param string $flds
+     * @return int ADODB_DataDict::ExecuteSQLArray() の戻り値（0: 失敗, 1: 一部失敗, 2: 成功）
      */
     function createTable($tablename, $flds) {
 		$this->println("ADODB createTable table=".$tablename." flds=".$flds);
@@ -1141,6 +1337,9 @@ class PearDatabase{
 
     /**
      * @param string $tablename
+     * @param string $flds
+     * @param string $oper 'Add_Column' または 'Delete_Column'
+     * @return int ADODB_DataDict::ExecuteSQLArray() の戻り値（0: 失敗, 1: 一部失敗, 2: 成功）
      */
     function alterTable($tablename, $flds, $oper) {
 		$this->println("ADODB alterTableTable table=".$tablename." flds=".$flds." oper=".$oper);
@@ -1163,6 +1362,7 @@ class PearDatabase{
 
     /**
      * @param string $tablename
+     * @return array<int, string>|null 列が取れないときは未定義の変数を返すため null
      */
     function getColumnNames($tablename) {
 		$this->println("ADODB getColumnNames table=".$tablename);
@@ -1182,6 +1382,7 @@ class PearDatabase{
      * @param string $tablename
      * @param string $fldname
      * @param string $str
+     * @return string
      */
     function formatString($tablename,$fldname, $str) {
 		$this->checkConnection();
@@ -1204,7 +1405,9 @@ class PearDatabase{
     }
 
     /**
+     * @param mixed $datetime 日時の文字列・UNIX 時刻・DateTime など（ADOConnection::DBTimeStamp() が解釈する）
      * @param bool $strip_quotes
+     * @return string
      */
     function formatDate($datetime, $strip_quotes=false) {
 		$this->checkConnection();
@@ -1217,6 +1420,10 @@ class PearDatabase{
 		return $date;
     }
 
+    /**
+     * @param string $datecolname
+     * @return string
+     */
     function getDBDateString($datecolname) {
 		$this->checkConnection();
 		$db = &$this->database;
@@ -1224,11 +1431,18 @@ class PearDatabase{
 		return $datestr;
     }
 
+    /**
+     * @param string $seqname
+     * @return int|false 採番できないときは false（ADODB_mysqli::GenID()）
+     */
     function getUniqueID($seqname) {
 		$this->checkConnection();
 		return $this->database->GenID($seqname."_seq",1);
 	}
 
+    /**
+     * @return array<int, string>|false
+     */
     function get_tables() {
 		$this->checkConnection();
 		$result = & $this->database->MetaTables('TABLES');
@@ -1239,6 +1453,7 @@ class PearDatabase{
 	//To get a function name with respect to the database type which escapes strings in given text
 	/**
 	 * @param string $str
+	 * @return string
 	 */
 	function sql_escape_string($str)
 	{
@@ -1251,6 +1466,10 @@ class PearDatabase{
 	}
 
 	// Function to get the last insert id based on the type of database
+	/**
+	 * @param string $seqname
+	 * @return int|string|false|null
+	 */
 	function getLastInsertID($seqname = '') {
 		if($this->isPostgres()) {
 			$result = pg_query("SELECT currval('".$seqname."_seq')");
@@ -1266,6 +1485,10 @@ class PearDatabase{
 	}
 
 	// Function to escape the special characters in database name based on database type.
+	/**
+	 * @param string $dbName
+	 * @return string|null
+	 */
 	function escapeDbName($dbName='') {
 		if ($dbName == '')  $dbName = $this->dbName;
 		if($this->isMySql()) {
@@ -1285,6 +1508,7 @@ class PearDatabase{
 		$db_character_set = null;
 		$db_collation_type = null;
 		while(!$dbvarRS->EOF) {
+			/** @var array<int|string, string|null> $arr EOF でなければ行がある */
 			$arr = $dbvarRS->FetchRow();
 			$arr = array_change_key_case($arr);
 			switch($arr['variable_name']) {
@@ -1297,6 +1521,9 @@ class PearDatabase{
 		return (stristr($db_character_set, 'utf8') && stristr($db_collation_type, 'utf8'));
 	}
 
+	/**
+	 * @return string|null
+	 */
 	function get_db_charset() {
 		global $db_type;
 		if($db_type == 'pgsql')
@@ -1304,6 +1531,7 @@ class PearDatabase{
 		$dbvarRS = $this->database->query("show variables like '%_database' ");
 		$db_character_set = null;
 		while(!$dbvarRS->EOF) {
+			/** @var array<int|string, string|null> $arr EOF でなければ行がある */
 			$arr = $dbvarRS->FetchRow();
 			$arr = array_change_key_case($arr);
 			if($arr['variable_name'] == 'character_set_database') {

@@ -10,6 +10,9 @@
 
 // $ANTLR 3.1 VTEventConditionParser.g 2009-01-23 20:13:11
       
+/**
+ * @return array<string, mixed> DFA の遷移表（DFA::unpackEncodedString() で展開したもの）
+ */
 function VTEventConditionParserLexer_DFA9_static(){
     $eotS =
         "\x5\xff\x1\x8\x1\xc\x4\xff\x1\xe\x3\xff";
@@ -63,6 +66,9 @@ $VTEventConditionParserLexer_DFA9 = VTEventConditionParserLexer_DFA9_static();
 
 class VTEventConditionParserLexer_DFA9 extends DFA {
 
+    /**
+     * @param VTEventConditionParserLexer $recognizer
+     */
     public function __construct($recognizer) {
         global $VTEventConditionParserLexer_DFA9;
         $DFA = $VTEventConditionParserLexer_DFA9;
@@ -87,26 +93,43 @@ class VTEventConditionParserLexer_DFA9 extends DFA {
 
 class VTEventConditionParserLexer extends AntlrLexer {
     // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    /** @var VTEventConditionParserLexer_DFA9 */
     public $dfa9;
+    /** @var RecognizerSharedState */
     public $state;
 
+    /** @var int */
     static $INTEGER=8;
+    /** @var int */
     static $T__16=16;
+    /** @var int */
     static $IN=5;
+    /** @var int */
     static $T__15=15;
+    /** @var int */
     static $SYMBOL=4;
+    /** @var int */
     static $T__14=14;
+    /** @var int */
     static $LETTER=9;
+    /** @var int */
     static $T__13=13;
+    /** @var int */
     static $WHITESPACE=12;
+    /** @var int */
     static $DIGIT=7;
+    /** @var int */
     static $DOT=10;
+    /** @var int */
     static $EOF=-1;
+    /** @var int */
     static $ELEMENT_ID=11;
+    /** @var int */
     static $STRING=6;
 
         /**
-         * @return void
+         * @param Exception $e
+         * @return never
          */
         public function reportError($e) {
             print_r($e);
@@ -119,6 +142,7 @@ class VTEventConditionParserLexer extends AntlrLexer {
 
     /**
      * @param ANTLRStringStream $input
+     * @param RecognizerSharedState|null $state
      */
     function __construct($input, $state=null){
         parent::__construct($input,$state);

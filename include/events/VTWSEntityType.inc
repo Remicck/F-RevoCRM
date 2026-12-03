@@ -27,15 +27,27 @@ require_once 'include/Webservices/VtigerWebserviceObject.php';
 class VTWSEntityType{
 	
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var PearDatabase|null 代入していない */
 	public $adb;
+	/** @var array<string, mixed> vtws_describe() の結果 */
 	public $description;
+	/** @var string */
 	public $entityTypeName;
+	/** @var array<string, string>|null */
 	public $fieldLabels;
+	/** @var list<string>|null */
 	public $fieldNames;
+	/** @var array<string, VTWSFieldType>|null */
 	public $fieldTypes;
+	/** @var string|null 代入していない */
 	public $moduleName;
+	/** @var string|null */
 	public $tabId;
 
+	/**
+	 * @param string $entityTypeName
+	 * @param Users $user
+	 */
 	function __construct($entityTypeName, $user){
 		$describeResult = vtws_describe($entityTypeName, $user);
 		//print_r($describeResult);
@@ -44,9 +56,10 @@ class VTWSEntityType{
 	}
 	
 	/**
+	 * @param string $entityTypeName
 	 * @return VTWSEntityType
 	 */
-	function usingGlobalCurrentUser($entityTypeName){
+	static function usingGlobalCurrentUser($entityTypeName){
 		global $current_user;
 		return new VTWSEntityType($entityTypeName, $current_user);
 		
@@ -54,11 +67,16 @@ class VTWSEntityType{
 	}
 	
 	/**
+	 * @param string $entityTypeName
+	 * @param Users $user
 	 * @return VTWSEntityType
 	 */
-	function forUser($entityTypeName, $user){
+	static function forUser($entityTypeName, $user){
 		return new VTWSEntityType($entityTypeName, $user);
 	}
+	/**
+	 * @return string|null
+	 */
 	function getTabId(){
 		global $adb;
 		if(!isset($this->tabId)){
@@ -69,12 +87,19 @@ class VTWSEntityType{
 		return $this->tabId;
 	}
 	
+	/**
+	 * @return string|null
+	 */
 	function getModuleName(){
 		return $this->moduleName;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	function getFieldNames(){
 		if(!isset($this->fieldNames)){
+			/** @var list<array{name: string, label: string, type: array{name: string, refersTo?: list<string>, picklistValues?: list<array<string, mixed>>}}> $fields vtws_describe() の fields */
 			$fields = $this->description['fields'];
 			$arr = array();
 			foreach($fields as $field){
@@ -89,6 +114,7 @@ class VTWSEntityType{
 	
 	/**
 	 * @param string $fieldName
+	 * @return string
 	 */
 	function getFieldLabel($fieldName){
 		if(!isset($this->fieldLabels)){
@@ -97,8 +123,12 @@ class VTWSEntityType{
 		return $this->fieldLabels[$fieldName];
 	}
 	
+	/**
+	 * @return array<string, string>|null
+	 */
 	function getFieldLabels(){
 		if(!isset($this->fieldLabels)){
+			/** @var list<array{name: string, label: string, type: array{name: string, refersTo?: list<string>, picklistValues?: list<array<string, mixed>>}}> $fields vtws_describe() の fields */
 			$fields = $this->description['fields'];
 			foreach($fields as $field){
 				$this->fieldLabels[$field['name']] = $field['label'];
@@ -109,9 +139,11 @@ class VTWSEntityType{
 	
 	/**
 	 * @param string $fieldName
+	 * @return VTWSFieldType
 	 */
 	function getFieldType($fieldName){
 		if(!isset($this->fieldTypes[$fieldName])){
+			/** @var list<array{name: string, label: string, type: array{name: string, refersTo?: list<string>, picklistValues?: list<array<string, mixed>>}}> $fields vtws_describe() の fields */
 			$fields = $this->description['fields'];
 			foreach($fields as $field){
 				if($field['name']==$fieldName){
@@ -201,6 +233,9 @@ class VTWSEntityType{
 		return $this->fieldTypes[$fieldName];
 	}
 	
+	/**
+	 * @return array<string, VTWSFieldType>
+	 */
 	function getFieldTypes(){
 		$adb = $this->adb;
 		$fieldNames = $this->getFieldNames();
@@ -217,11 +252,18 @@ class VTWSEntityType{
 
 class VTWSFieldType{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $format;
+	/** @var list<string>|null 参照先のモジュール名 */
 	public $relatedTo;
+	/** @var string|null */
 	public $type;
+	/** @var list<array<string, mixed>>|null 選択肢 */
 	public $values;
 
+	/**
+	 * @return array<string, mixed>
+	 */
 	function toArray(){
 		$ro = new ReflectionObject($this);
 		$props = $ro->getProperties();

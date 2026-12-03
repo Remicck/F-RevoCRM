@@ -14,11 +14,17 @@ require_once('modules/CustomView/CustomView.php');
 
 class ListViewSession {
 
+	/** @var string|null */
 	var $module = null;
+	/** @var null 使っていない */
 	var $viewname = null;
+	/** @var int|null */
 	var $start = null;
+	/** @var string|null 並び順（ASC / DESC） */
 	var $sorder = null;
+	/** @var string|null */
 	var $sortby = null;
+	/** @var null 使っていない */
 	var $page_view = null;
 
 /**initializes ListViewSession
@@ -45,6 +51,11 @@ class ListViewSession {
         self::__construct();
 	}
 
+	/**
+	 * @param string $currentModule
+	 * @param int|string $viewId
+	 * @return mixed セッションに保存した開始ページ（無ければ 1）
+	 */
 	public static function getCurrentPage($currentModule,$viewId){
 		if(!empty($_SESSION['lvs'][$currentModule][$viewId]['start'])){
 			return $_SESSION['lvs'][$currentModule][$viewId]['start'];
@@ -63,10 +74,14 @@ class ListViewSession {
 		if($start < 1){
 			$start = 1;
 		}
-		$start = ceil($start);
+		$start = ceil((float) $start);
 		return $start;
 	}
 
+	/**
+	 * @param int|string $currentRecordId
+	 * @return mixed 開始ページ => レコード ID の一覧（セッションの JSON を復元したものを含む）
+	 */
 	public static function getListViewNavigation($currentRecordId){
 		global $currentModule,$current_user,$adb,$log,$list_max_entries_per_page;
 		Zend_Json::$useBuiltinEncoderDecoder = true;
@@ -189,8 +204,11 @@ class ListViewSession {
 	}
 
 	/**
+	 * @param string $currentModule
 	 * @param string $query
 	 * @param int|string $viewid
+	 * @param bool $queryMode
+	 * @return mixed
 	 */
 	function getRequestCurrentPage($currentModule, $query, $viewid, $queryMode = false) {
 		global $list_max_entries_per_page, $adb;
@@ -212,7 +230,7 @@ class ListViewSession {
 			}elseif($start < 1){
 				$start = 1;
 			}
-			$start = ceil($start);
+			$start = ceil((float) $start);
 		}else if(!empty($_SESSION['lvs'][$currentModule][$viewid]['start'])){
 			$start = $_SESSION['lvs'][$currentModule][$viewid]['start'];
 		}
@@ -223,6 +241,7 @@ class ListViewSession {
 	}
 
 	/**
+	 * @param string $currentModule
 	 * @param string $query
 	 * @param int|string $viewid
 	 * @return void
@@ -237,6 +256,7 @@ class ListViewSession {
 	}
 
 	/**
+	 * @param string $currentModule
 	 * @return bool
 	 */
 	function hasViewChanged($currentModule) {
@@ -259,7 +279,7 @@ class ListViewSession {
 	/**
 	 * Function that reads current module filter
 	 * @param string $module - module name
-	 * @return int
+	 * @return mixed セッションに保存したフィルタ ID（無ければ null）
 	 */
 	public static function getCurrentView($module) {
 		if(!empty($_SESSION['lvs'][$module]['viewname'])) {

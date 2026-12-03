@@ -18,10 +18,15 @@ require_once('include/ListView/ListViewSession.php');
  */
 class RelatedListViewSession {
 
+	/** @var string|null */
 	var $module = null;
+	/** @var int|null */
 	var $start = null;
+	/** @var null 使っていない */
 	var $sorder = null;
+	/** @var null 使っていない */
 	var $sortby = null;
+	/** @var null 使っていない */
 	var $page_view = null;
 	
 	function __construct()
@@ -44,6 +49,7 @@ class RelatedListViewSession {
 
 	/**
 	 * @param int|string $relationId
+	 * @param mixed $header
 	 * @return void
 	 */
 	public static function addRelatedModuleToSession($relationId, $header) {
@@ -55,6 +61,7 @@ class RelatedListViewSession {
 
 	/**
 	 * @param int|string $relationId
+	 * @param mixed $header 使っていない
 	 * @return void
 	 */
 	public static function removeRelatedModuleFromSession($relationId, $header) {
@@ -63,6 +70,9 @@ class RelatedListViewSession {
 		unset($_SESSION['relatedlist'][$currentModule][$relationId]);
 	}
 
+	/**
+	 * @return list<mixed>
+	 */
 	public static function getRelatedModulesFromSession() {
 		global $currentModule;
 
@@ -91,6 +101,7 @@ class RelatedListViewSession {
 
 	/**
 	 * @param int|string $relationId
+	 * @return mixed セッションに保存した開始ページ（無ければ 1）
 	 */
 	public static function getCurrentPage($relationId) {
 		global $currentModule;
@@ -112,13 +123,14 @@ class RelatedListViewSession {
 		if($start < 1){
 			$start = 1;
 		}
-		$start = ceil($start);
+		$start = ceil((float) $start);
 		return $start;
 	}
 
 	/**
 	 * @param string $query
 	 * @param int|string $relationId
+	 * @return mixed
 	 */
 	public static function getRequestCurrentPage($relationId, $query) {
 		global $list_max_entries_per_page, $adb;
@@ -138,7 +150,7 @@ class RelatedListViewSession {
 			}elseif($start < 1){
 				$start = 1;
 			}
-			$start = ceil($start);
+			$start = ceil((float) $start);
 		}else {
 			$start = RelatedListViewSession::getCurrentPage($relationId);
 		}

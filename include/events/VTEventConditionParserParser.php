@@ -12,42 +12,72 @@
 
 class VTEventConditionParserParser extends AntlrParser {
     // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    /** @var RecognizerSharedState */
     public $state;
 
+    /** @var list<string> */
     public static $tokenNames = array(
         "<invalid>", "<EOR>", "<DOWN>", "<UP>", "SYMBOL", "IN", "STRING", "DIGIT", "INTEGER", "LETTER", "DOT", "ELEMENT_ID", "WHITESPACE", "'=='", "'['", "','", "']'"
     );
+    /** @var int */
     public $INTEGER=8;
+    /** @var int */
     public $T__16=16;
+    /** @var int */
     public $IN=5;
+    /** @var int */
     public $T__15=15;
+    /** @var int */
     public $SYMBOL=4;
+    /** @var int */
     public $LETTER=9;
+    /** @var int */
     public $T__14=14;
+    /** @var int */
     public $T__13=13;
+    /** @var int */
     public $WHITESPACE=12;
+    /** @var int */
     public $DIGIT=7;
+    /** @var int */
     public $DOT=10;
+    /** @var int */
     public $EOF=-1;
+    /** @var int */
     public $ELEMENT_ID=11;
+    /** @var int */
     public $STRING=6;
 
     // delegates
     // delegators
     
+    /** @var Set */
     static $FOLLOW_comparision_in_statement57;
+    /** @var Set */
     static $FOLLOW_inclause_in_statement63;
+    /** @var Set */
     static $FOLLOW_SYMBOL_in_comparision78;
+    /** @var Set */
     static $FOLLOW_13_in_comparision80;
+    /** @var Set */
     static $FOLLOW_value_in_comparision84;
+    /** @var Set */
     static $FOLLOW_SYMBOL_in_inclause101;
+    /** @var Set */
     static $FOLLOW_IN_in_inclause103;
+    /** @var Set */
     static $FOLLOW_listelement_in_inclause107;
+    /** @var Set */
     static $FOLLOW_14_in_listelement122;
+    /** @var Set */
     static $FOLLOW_value_in_listelement126;
+    /** @var Set */
     static $FOLLOW_15_in_listelement137;
+    /** @var Set */
     static $FOLLOW_value_in_listelement141;
+    /** @var Set */
     static $FOLLOW_16_in_listelement147;
+    /** @var Set */
     static $FOLLOW_STRING_in_value162;
 
     
@@ -55,6 +85,7 @@ class VTEventConditionParserParser extends AntlrParser {
 
         /**
          * @param CommonTokenStream $input
+         * @param RecognizerSharedState|null $state
          */
         public function __construct($input, $state = null) {
             if($state==null){
@@ -67,6 +98,9 @@ class VTEventConditionParserParser extends AntlrParser {
         }
         
 
+    /**
+     * @return list<string>
+     */
     public function getTokenNames() { return VTEventConditionParserParser::$tokenNames; }
     /**
      * @return string
@@ -75,13 +109,19 @@ class VTEventConditionParserParser extends AntlrParser {
 
      
     	/**
-    	 * @return void
+    	 * @param IntStream $input
+    	 * @param int $ttype
+    	 * @param Set|null $follow
+    	 * @return never
     	 */
     	protected function mismatch($input, $ttype, $follow){ 
     		throw new MismatchedTokenException($ttype, $input); 
     	}
     	/**
-    	 * @return void
+    	 * @param IntStream $input
+    	 * @param Exception $e
+    	 * @param Set|null $follow
+    	 * @return never
     	 */
     	public function recoverFromMismatchedSet($input, $e, $follow){ 
     		throw $e;
@@ -193,7 +233,7 @@ class VTEventConditionParserParser extends AntlrParser {
             $this->state->_fsp--;
             if ($this->state->failed) return $result;
             if ( $this->state->backtracking==0 ) {
-              $result=array('==', new VTEventConditionSymbol(($lhs!=null?$lhs->getText():null)), $rhs); echo $value;
+              $result=array('==', new VTEventConditionSymbol(($lhs!=null?$lhs->getText():null)), $rhs);
             }
 
             }

@@ -20,14 +20,16 @@ require_once('include/ComboUtil.php');
  */
 class PopulateComboValues
 {
+	/** @var mixed 使っていない */
 	var $app_list_strings;
 
 
 	/** 
 	 * To populate the default combo values for the combo vtiger_tables
-	 * @param $values -- values:: Type string array
-	 * @param $tableName -- tablename:: Type string 
 	 * @return void
+	 * @param array<int|string, string> $values
+	 * @param string|null $tableName
+	 * @param int|false $picklistid
 	 */
 	function insertComboValues($values, $tableName,$picklistid)
 	{
@@ -140,8 +142,9 @@ class PopulateComboValues
 		$log->debug("Exiting create_tables () method ...");
 	}
 	/**
-	 * @param string $tableName
 	 * @return void
+	 * @param array<int|string, string> $values
+	 * @param string|null $tableName
 	 */
 	function insertNonPicklistValues($values, $tableName)
 	{

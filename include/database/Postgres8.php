@@ -24,7 +24,7 @@ function fixPostgresQuery($query,$log,$debug)
 {
     // First select the query fields from the remaining query
     $queryFields = substr($query, strlen('SELECT'), stripos($query,'FROM')-strlen('SELECT'));
-    $queryRecord = substr($query, stripos($query,'FROM'), strlen($query));
+    $queryRecord = substr($query, (int) stripos($query,'FROM'), strlen($query));
     $groupClause = "";
     $orderClause = "";
 
@@ -88,7 +88,7 @@ function fixPostgresQuery($query,$log,$debug)
 /**
  * @param string $fieldlist
  * @param Logger $log
- * @return bool|float|int|string|null
+ * @return string
  */
 function expandStar($fieldlist,$log)
 {

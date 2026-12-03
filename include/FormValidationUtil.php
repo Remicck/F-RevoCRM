@@ -16,6 +16,8 @@
 /**
  * Get field validation information
  * @param int|string $tabid
+ * @param mixed $tablearray 使われない（Vtiger_Deprecated::getModuleFieldTypeOfDataInfos() は tabid だけを見る）
+ * @return array<string, array<string, string>> 項目名 => [ラベル => typeofdata]
  */
 function getDBValidationData($tablearray, $tabid='') {
 	return Vtiger_Deprecated::getModuleFieldTypeOfDataInfos($tablearray, $tabid);
