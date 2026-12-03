@@ -3,12 +3,18 @@ require_once('include/utils/utils.php');
 
 class iCalendar_component {
     // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    /** @var array<string, array{component: string|list<string>, type?: string, function?: string}> */
     public $mapping_arr;
 
+    /** @var string|null */
     var $name             = NULL;
+    /** @var array<string, list<iCalendar_property>>|null */
     var $properties       = NULL;
+    /** @var array<string, list<iCalendar_component>>|null */
     var $components       = NULL;
+    /** @var array<string, int>|null */
     var $valid_properties = NULL;
+    /** @var list<string>|null */
     var $valid_components = NULL;
 
     function __construct()
@@ -29,17 +35,23 @@ class iCalendar_component {
         // Initialize the components array
         if(empty($this->components)) {
             $this->components = array();
-            foreach($this->valid_components as $name) {
+            foreach($this->valid_components ?? array() as $name) {
                 $this->components[$name] = array();
             }
         }
     }
 
+    /**
+     * @return string|null
+     */
     function get_name() {
         return $this->name;
     }
 
     /**
+     * @param string $name
+     * @param string|int|null $value
+     * @param array<string, string|list<string>>|null $parameters
      * @return bool
      */
     function add_property($name, $value = NULL, $parameters = NULL) {
@@ -64,6 +76,7 @@ class iCalendar_component {
         }
         else {
             $classname = 'iCalendar_property_'.strtolower(str_replace('-', '_', $name));
+            /** @var iCalendar_property $property */
             $property = new $classname;
         }
         // If $value is NULL, then this property must define a default value.
@@ -76,7 +89,7 @@ class iCalendar_component {
 
         // Set this property's parent component to ourselves, because some
         // properties behave differently according to what component they apply to.
-        $property->set_parent_component($this->name);
+        $property->set_parent_component((string) $this->name);
 
         // Set parameters before value; this helps with some properties which
         // accept a VALUE parameter, and thus change their default value type.
@@ -126,7 +139,7 @@ class iCalendar_component {
     }
 
     /**
-     * @param iCalendar_timezone|iCalendar_alarm|iCalendar_event|iCalendar_todo $component
+     * @param mixed $component
      * @return bool
      */
     function add_component($component) {
@@ -139,7 +152,7 @@ class iCalendar_component {
         $name = $component->get_name();
 
         // Only valid components as specified by this component are allowed
-        if(!in_array($name, $this->valid_components)) {
+        if(!in_array($name, $this->valid_components ?? array())) {
             return false;
         }
 
@@ -179,9 +192,10 @@ class iCalendar_component {
         }
         // Finally, check the valid property list for any mandatory properties
         // that have not been set and do not have a default value
-        foreach($this->valid_properties as $property => $propdata) {
+        foreach($this->valid_properties ?? array() as $property => $propdata) {
             if(($propdata & RFC2445_REQUIRED) && empty($this->properties[$property])) {
                 $classname = 'iCalendar_property_'.strtolower(str_replace('-', '_', $property));
+                /** @var iCalendar_property $object */
                 $object    = new $classname;
                 if($object->default_value() === NULL) {
                     return false;
@@ -204,7 +218,7 @@ class iCalendar_component {
 
         // Maybe the object is valid, but there are some required properties that
         // have not been given explicit values. In that case, set them to defaults.
-        foreach($this->valid_properties as $property => $propdata) {
+        foreach($this->valid_properties ?? array() as $property => $propdata) {
             if(($propdata & RFC2445_REQUIRED) && empty($this->properties[$property])) {
                 $this->add_property($property);
             }
@@ -236,6 +250,7 @@ class iCalendar_component {
     }
 
     /**
+     * @param array<string, string|int> $activity
      * @return bool
      */
     function assign_values($activity) {
@@ -259,6 +274,7 @@ class iCalendar_component {
 
 	/**
 	 * @param array<string, array<string, string>|string> $ical_activity
+	 * @return array<string, string|int|float>
 	 */
 	function generateArray($ical_activity){
 		global $current_user;
@@ -270,18 +286,21 @@ class iCalendar_component {
 			$modtype = 'Calendar';
 		}
 		foreach($this->mapping_arr as $key=>$comp){
-			$type = $comp['type'];
+			$type = $comp['type'] ?? null;
 			$component = $comp['component'];
 			if(!is_array($component)){
 				if($type!='user'){
+					// 配列になるのは VALARM だけで、$key は mapping_arr のキーなので文字列
+					/** @var string $icalValue */
+					$icalValue = $ical_activity[$key];
 					if(isset($this->field_mapping_arr[$component])){
 						if(getFieldVisibilityPermission($modtype,$current_user->id,$this->field_mapping_arr[$component])=='0')
-							$activity[$this->field_mapping_arr[$component]] = $ical_activity[$key];
+							$activity[$this->field_mapping_arr[$component]] = $icalValue;
 						else
 							$activity[$this->field_mapping_arr[$component]] = '';
 					} else {
 						if(getFieldVisibilityPermission($modtype,$current_user->id,$component)=='0')
-							$activity[$component] = $ical_activity[$key];
+							$activity[$component] = $icalValue;
 						else
 							$activity[$component] = '';
 					}
@@ -291,16 +310,21 @@ class iCalendar_component {
                 if($key == 'DTSTAMP' && in_array('DTSTART;VALUE=DATE', array_keys($ical_activity))) {
                     continue;
                 }
+                // 配列になるのは VALARM（BEGIN:VALARM 〜 END:VALARM）だけで、$key は mapping_arr のキーなので文字列
                 if(in_array($key, $dateTimeMap)) {
                     if(in_array($key, array_keys($ical_activity))) {
+                        /** @var string $temp */
                         $temp = $ical_activity[$key];
                     } else {
 						continue;
 					}
                 } else {
+					/** @var string $temp */
 					$temp = $ical_activity[$key];
 				}
 				$count = 0;
+				// 元は未定義のまま $values[$count] を読んでいた（null）。空配列でも読み出し結果は null で同じ
+				$values = array();
 				if($type == 'string'){
 					$values = explode('\\,',$temp);
 				} else if($type == 'datetime' && !empty($temp)){
@@ -331,7 +355,9 @@ class iCalendar_component {
 		if($activitytype=='VEVENT'){
 			$activity['activitytype'] = 'Meeting';
 			if(!empty($ical_activity['VALARM'])){
-				$temp = str_replace("P",'',$ical_activity['VALARM']['TRIGGER']);
+				/** @var array<string, string> $valarm BEGIN:VALARM の中身 */
+				$valarm = $ical_activity['VALARM'];
+				$temp = str_replace("P",'',$valarm['TRIGGER']);
                 //if there is negative value then ignore it because in vtiger even though its negative or postiview we 
                 //make reminder to be before the event
                 $temp = str_replace("-",'',$temp);
@@ -348,10 +374,10 @@ class iCalendar_component {
                     $duration = intval($durationValue);
                     switch($duration_type){
                         case 'W' : 
-                                    $reminder_time += 24*24*60*$durationValue;
+                                    $reminder_time += 24*24*60*(is_numeric($durationValue) ? $durationValue : $duration);
                                     break;
                         case 'D' :
-                                    $reminder_time += 24*60*$durationValue;
+                                    $reminder_time += 24*60*(is_numeric($durationValue) ? $durationValue : $duration);
                                     break;
                         case 'T' : 
                                     //Skip this symbol since its just indicates the start of time component
@@ -373,10 +399,11 @@ class iCalendar_component {
 	}
 
 	/**
+	 * @param string $date
 	 * @return list<string>
 	 */
 	function strtodatetime($date){
-		$date = preg_replace('/[A-Za-z_]*/', '', $date);
+		$date = (string) preg_replace('/[A-Za-z_]*/', '', $date);
 		$year = substr($date,0,4);
 		$month = substr($date,4,2);
 		$day = substr($date,6,2);
@@ -390,6 +417,7 @@ class iCalendar_component {
 }
 
 class iCalendar extends iCalendar_component {
+    /** @var string|null */
     var $name = 'VCALENDAR';
 
     /**
@@ -416,8 +444,11 @@ class iCalendar extends iCalendar_component {
 
 class iCalendar_event extends iCalendar_component {
 
+    /** @var string|null */
     var $name       = 'VEVENT';
+    /** @var array<string, list<iCalendar_property>>|null */
     var $properties;
+    /** @var array<string, array{component: string|list<string>, type?: string, function?: string}> */
     var $mapping_arr = array(
     	'UID'			=>	array('component'=>'id','type'=>'string'),
     	'CLASS'			=>	array('component'=>'visibility','type'=>'string'),
@@ -434,6 +465,7 @@ class iCalendar_event extends iCalendar_component {
         'DTSTART;VALUE=DATE' => array('component'=>array('date_start','time_start'),'type'=>'date'),
         'DTEND;VALUE=DATE' => array('component'=>array('due_date','time_end'),'type'=>'date')
     );
+    /** @var array<string, string> */
     var $field_mapping_arr = array(
     	'priority'=>'taskpriority'
     );
@@ -517,6 +549,8 @@ class iCalendar_event extends iCalendar_component {
     }
 
     /**
+
+     * @param array<string, string|int> $activity
      * @return bool
      */
     function iCalendar_event_dtstamp($activity){
@@ -526,36 +560,42 @@ class iCalendar_event extends iCalendar_component {
     }
 
    /**
+
+    * @param array<string, string|int> $activity
     * @return bool
     */
    function iCalendar_event_dtstart($activity){
-   		$time = str_replace(':','',$activity['time_start']);
+   		$time = str_replace(':','', (string) $activity['time_start']);
    		if(strlen($time)<6){
    			while((6-strlen($time)) > 0 ){
    				$time .= '0';
    			}
    		}
-    	$components = str_replace('-', '', $activity['date_start']).'T'. $time . 'Z';
+    	$components = str_replace('-', '', (string) $activity['date_start']).'T'. $time . 'Z';
 		$this->add_property("DTSTART",$components);
     	return true;
     }
 
    /**
+
+    * @param array<string, string|int> $activity
     * @return bool
     */
    function iCalendar_event_dtend($activity){
-   		$time = str_replace(':','',$activity['time_end']);
+   		$time = str_replace(':','', (string) $activity['time_end']);
    		if(strlen($time)<6){
    			while((6-strlen($time)) > 0 ){
    				$time .= '0';
    			}
    		}
-    	$components = str_replace('-', '', $activity['due_date']).'T'. $time . 'Z';
+    	$components = str_replace('-', '', (string) $activity['due_date']).'T'. $time . 'Z';
 		$this->add_property("DTEND",$components);
     	return true;
     }
 
 	/**
+
+	 * @param array<string, string|int> $activity
 	 * @return bool
 	 */
 	function iCalendar_event_attendee($activity){
@@ -576,8 +616,11 @@ class iCalendar_event extends iCalendar_component {
 }
 
 class iCalendar_todo extends iCalendar_component {
+    /** @var string|null */
     var $name       = 'VTODO';
+    /** @var array<string, list<iCalendar_property>>|null */
     var $properties;
+    /** @var array<string, array{component: string|list<string>, type?: string, function?: string}> */
     var $mapping_arr = array(
     	'DESCRIPTION'	=>	array('component'=>'description','type'=>'string'),
     	'DTSTAMP'		=>	array('component'=>array('date_start','time_start'),'function'=>'iCalendar_event_dtstamp','type'=>'datetime'),
@@ -588,6 +631,7 @@ class iCalendar_todo extends iCalendar_component {
     	'PRIORITY'		=>	array('component'=>'priority','type'=>'string'),
     	'RESOURCES'		=>	array('component'=>array('status'),'type'=>'string'),
     );
+    /** @var array<string, string> */
     var $field_mapping_arr = array(
     	'status'=>'taskstatus',
     	'priority'=>'taskpriority'
@@ -641,6 +685,7 @@ class iCalendar_todo extends iCalendar_component {
         // and 'duration' MUST NOT occur in the same 'eventprop'
     }
     /**
+     * @param array<string, string|int> $activity
      * @return bool
      */
     function iCalendar_event_dtstamp($activity){
@@ -650,25 +695,29 @@ class iCalendar_todo extends iCalendar_component {
     }
 
    /**
+
+    * @param array<string, string|int> $activity
     * @return bool
     */
    function iCalendar_event_dtstart($activity){
-   		$time = str_replace(':','',$activity['time_start']);
+   		$time = str_replace(':','', (string) $activity['time_start']);
    		if(strlen($time)<6){
    			while((6-strlen($time)) > 0 ){
    				$time .= '0';
    			}
    		}
-    	$components = str_replace('-', '', $activity['date_start']).'T'. $time . 'Z';
+    	$components = str_replace('-', '', (string) $activity['date_start']).'T'. $time . 'Z';
 		$this->add_property("DTSTART",$components);
     	return true;
     }
 
    /**
+
+    * @param array<string, string|int> $activity
     * @return bool
     */
    function iCalendar_event_dtend($activity){
-    	$components = str_replace('-', '', $activity['due_date']).'T000000Z';
+    	$components = str_replace('-', '', (string) $activity['due_date']).'T000000Z';
 		$this->add_property("DUE",$components);
     	return true;
     }
@@ -683,8 +732,11 @@ class iCalendar_freebusy extends iCalendar_component {
 }
 
 class iCalendar_alarm extends iCalendar_component {
+    /** @var string|null */
     var $name='VALARM';
+    /** @var array<string, list<iCalendar_property>>|null */
     var $properties;
+    /** @var array<string, array{component: string|list<string>, type?: string, function?: string}> */
     var $mapping_arr = array(
     	'TRIGGER'	=>	array('component'=>'reminder_time', 'function'=>'iCalendar_event_trigger'),
     );
@@ -707,12 +759,14 @@ class iCalendar_alarm extends iCalendar_component {
     }
 
    /**
+
+    * @param array<string, string|int> $activity
     * @return bool
     */
    function iCalendar_event_trigger($activity){
     	$reminder_time = $activity['reminder_time'];
     	if($reminder_time>60){
-    		$reminder_time = round($reminder_time/60);
+    		$reminder_time = round((float) $reminder_time/60);
     		$reminder = $reminder_time.'H';
     	}else {
     		$reminder = $reminder_time.'M';
@@ -725,7 +779,9 @@ class iCalendar_alarm extends iCalendar_component {
 }
 
 class iCalendar_timezone extends iCalendar_component {
+    /** @var string|null */
     var $name       = 'VTIMEZONE';
+    /** @var array<string, list<iCalendar_property>>|null */
     var $properties;
 
     /**

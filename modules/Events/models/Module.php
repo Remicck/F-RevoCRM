@@ -32,7 +32,7 @@ class Events_Module_Model extends Calendar_Module_Model {
 
 	/**
 	 * Function to retrieve name fields of a module
-	 * @return array - array which contains fields which together construct name fields
+	 * @return list<string> - array which contains fields which together construct name fields
 	 */
 	public function getNameFields(){
         $nameFieldObject = Vtiger_Cache::get('EntityField',$this->getName());
@@ -41,6 +41,8 @@ class Events_Module_Model extends Calendar_Module_Model {
 			$this->nameFields = explode(',', $nameFieldObject->fieldname);
 		} else {
 			$adb = PearDatabase::getInstance();
+			// 名前フィールドの定義が無いときは、元も未定義の変数（null）をキャッシュしていた
+			$fieldNames = null;
 
 			$query = "SELECT fieldname, tablename, entityidfield FROM vtiger_entityname WHERE tabid = ?";
 			$result = $adb->pquery($query, array(getTabid('Calendar')));
@@ -48,6 +50,7 @@ class Events_Module_Model extends Calendar_Module_Model {
 			if($result){
 				$rowCount = $adb->num_rows($result);
 				if($rowCount > 0){
+					/** @var string $fieldNames */
 					$fieldNames = $adb->query_result($result,0,'fieldname');
 					$this->nameFields = explode(',', $fieldNames);
 				}

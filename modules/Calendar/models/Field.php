@@ -15,7 +15,7 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function returns special validator for fields
-	 * @return array
+	 * @return array<int, array<string, mixed>> name => バリデーター名, params => 追加の引数
 	 */
 	function getValidator() {
 		$validator = array();
@@ -38,7 +38,8 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 													'params' => array('date_start'));
 									array_push($validator, $funcName);
 									break;
-			default				:	$validator = parent::getValidator();
+			default				:	/** @var array<int, array<string, mixed>> $validator */
+									$validator = parent::getValidator();
 									break;
 		}
 		return $validator;
@@ -62,8 +63,11 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Customize the display value for detail view.
+	 * @param string|null $value
 	 * @param int|string|bool $record
+	 * @param Vtiger_Record_Model|false $recordInstance
 	 * @param bool $removeTags
+	 * @return mixed
 	 */
 	public function getDisplayValue($value, $record = false, $recordInstance = false, $removeTags = false) {
 		if ($recordInstance) {
@@ -95,7 +99,8 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 	/**
 	 * Function to get Edit view display value
 	 * @param string $value Data base value
-	 * @return string value
+	 * @param array<string, Vtiger_Field_Model>|false $blockfields
+	 * @return mixed value
 	 */
 	public function getEditViewDisplayValue($value, $blockfields = FALSE) {
 		$fieldName = $this->getName();
@@ -105,7 +110,9 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 				$dateField = ($fieldName == 'time_start' ? $blockfields['date_start'] : $blockfields['due_date']);
 				$value = $dateField->get('fieldvalue')." ".$value;
 			}
-			return $this->getUITypeModel()->getDisplayTimeDifferenceValue($fieldName, $value);
+			/** @var Calendar_Time_UIType $timeUIType time_start・time_end は時刻の UI タイプ */
+			$timeUIType = $this->getUITypeModel();
+			return $timeUIType->getDisplayTimeDifferenceValue($fieldName, $value);
 		}
 
 		//Set the start date and end date
@@ -114,6 +121,7 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 				return DateTimeField::convertToUserFormat(date('Y-m-d'));
 			} elseif ($fieldName === 'due_date') {
 				$currentUser = Users_Record_Model::getCurrentUserModel();
+				/** @var string $minutes 所要時間（分） */
 				$minutes = $currentUser->get('callduration');
 				return DateTimeField::convertToUserFormat(date('Y-m-d', (int) strtotime("+$minutes minutes")));
 			}
@@ -123,8 +131,7 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 	
 	/**
      * Function which will give the picklist values for a recurrence field
-     * @param mixed $fieldName -- string
-     * @return mixed -- array of values
+     * @return array<string, string>|null -- array of values（選択肢が無ければ null）
      */
     public static function getReccurencePicklistValues() {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -135,6 +142,8 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 		}else{
 			$picklistValues = Vtiger_Util_Helper::getPickListValues('recurringtype');
 		}
+		// 選択肢が無いときは、元も未定義の変数（null）を返していた
+		$fieldPickListValues = null;
 		foreach($picklistValues as $value) {
 			$fieldPickListValues[$value] = vtranslate($value,'Events');
 		}
@@ -143,10 +152,11 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 	
 	/**
 	 * Function to get the advanced filter option names by Field type
-	 * @return array
+	 * @return array<string, list<string>> フィールドの型 => 使える演算子
 	 */
 	public static function getAdvancedFilterOpsByFieldType() {
 		
+		/** @var array<string, list<string>> $filterOpsByFieldType */
 		$filterOpsByFieldType = parent::getAdvancedFilterOpsByFieldType();
 		$filterOpsByFieldType['O'] = array('e','n');
 		

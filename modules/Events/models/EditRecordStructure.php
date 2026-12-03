@@ -12,6 +12,9 @@
  * Events Edit View Record Structure Model
  */
 class Events_EditRecordStructure_Model extends Calendar_EditRecordStructure_Model {
+    /**
+     * @return array<string, array<string, Vtiger_Field_Model>>
+     */
     public function getStructure() {
         
         $values = parent::getStructure();

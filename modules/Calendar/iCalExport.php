@@ -13,6 +13,7 @@ include('modules/Calendar/iCal/iCalendar_parameters.php');
 //               AND (( eventstatus != 'Held' AND eventstatus != 'Not Held' ) OR eventstatus IS NULL )";
 
 global $current_user,$adb,$default_timezone;
+/** @var string $filename */
 $filename = $_REQUEST['filename'];
 $ical_query = "select vtiger_activity.*,vtiger_crmentity.description,vtiger_activity_reminder.reminder_time from vtiger_activity inner join vtiger_crmentity on vtiger_activity.activityid = vtiger_crmentity.crmid " .
 	" LEFT JOIN vtiger_activity_reminder ON vtiger_activity_reminder.activity_id=vtiger_activity.activityid AND vtiger_activity_reminder.recurringid=0" .
@@ -56,10 +57,13 @@ foreach($event_fields as $key=>$val){
 }
 
 $tz = new iCalendar_timezone;
+// split() は区切り文字が正しい正規表現なら false を返さない
 if(!empty($default_timezone)){
+	/** @var list<string> $tzid */
 	$tzid = split('/',$default_timezone);
 } else {
 	$default_timezone = date_default_timezone_get();
+	/** @var list<string> $tzid */
 	$tzid = split('/',$default_timezone);
 }
 

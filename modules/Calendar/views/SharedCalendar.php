@@ -26,6 +26,9 @@ class Calendar_SharedCalendar_View extends Calendar_Calendar_View {
 		$viewer->view('SharedCalendarView.tpl', $request->getModule());
 	}
 	
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$jsFileNames = array(
@@ -38,6 +41,9 @@ class Calendar_SharedCalendar_View extends Calendar_Calendar_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$cssFileNames = array(

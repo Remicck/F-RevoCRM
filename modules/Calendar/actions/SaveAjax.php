@@ -14,7 +14,7 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 		$moduleName = $request->getModule();
 		$record = $request->get('record');
 		
-		parent::checkPermission($request);
+		$permitted = parent::checkPermission($request);
 		if ($record) {
 			$activityModulesList = array('Calendar', 'Events','ProjectTask');
 			$recordEntityName = getSalesEntityType($record);
@@ -23,6 +23,8 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 				throw new AppException(vtranslate('LBL_PERMISSION_DENIED'));
 			}
 		}
+		// 元は何も返していなかった（呼び出し元は戻り値を使っていない）
+		return $permitted;
 	}
 
 	/**
@@ -60,7 +62,9 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 						$dateTimeComponents = explode(' ',$userDateTimeString);
 						$dateComponent = $dateTimeComponents[0];
 						//Conveting the date format in to Y-m-d . since full calendar expects in the same format
-						$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $user->get('date_format'));
+						/** @var string $userDateFormat */
+						$userDateFormat = $user->get('date_format');
+						$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $userDateFormat);
 						$result[$fieldName]['calendar_display_value'] = $dataBaseDateFormatedString.' '. $dateTimeComponents[1];
 						$displayValue = $fieldModel->getDisplayValue($fieldValue);
 					} else if($fieldName == 'due_date') {
@@ -73,7 +77,9 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 						$dateTimeComponents = explode(' ',$userDateTimeString);
 						$dateComponent = $dateTimeComponents[0];
 						//Conveting the date format in to Y-m-d . since full calendar expects in the same format
-						$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $user->get('date_format'));
+						/** @var string $userDateFormat */
+						$userDateFormat = $user->get('date_format');
+						$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $userDateFormat);
 						$result[$fieldName]['calendar_display_value']   =  $dataBaseDateFormatedString.' '. $dateTimeComponents[1];
 						$displayValue = $fieldModel->getDisplayValue($fieldValue);
 					}
@@ -106,8 +112,10 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 					$currentUser = Users_Record_Model::getCurrentUserModel();
 					$activityType = $recordModel->get('activitytype');
 					if($activityType == 'Call') {
+						/** @var string $minutes 所要時間（分） */
 						$minutes = $currentUser->get('callduration');
 					} else {
+						/** @var string $minutes 所要時間（分） */
 						$minutes = $currentUser->get('othereventduration');
 					}
 					$dueDateTime = date('Y-m-d H:i:s', (int) strtotime("$startDateTime+$minutes minutes"));
@@ -239,6 +247,8 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 	/**
 	 * Helper API. See #1301 on code.vtiger.com
 	 * *
+	 * @param string|null $date
+	 * @param string|null $time
 	 * @return string
 	 */
 	public function getFormattedDateTime($date, $time) {

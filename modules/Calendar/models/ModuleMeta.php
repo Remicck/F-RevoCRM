@@ -10,6 +10,9 @@
 
 class Calendar_ModuleMeta_Model extends Vtiger_ModuleMeta_Model {
 
+	/**
+	 * @return array<string, WebserviceField>
+	 */
 	public function getMergableFields() {
 		$mergableFields = array();
 		$fieldLabels = array();
@@ -44,6 +47,9 @@ class Calendar_ModuleMeta_Model extends Vtiger_ModuleMeta_Model {
 		return $mergableFields;
 	}
 
+	/**
+	 * @return array<string, WebserviceField>
+	 */
 	public function getImportableFields() {
 		$importableFields = array();
 		$fieldLabels = array();

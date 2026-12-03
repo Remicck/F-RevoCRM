@@ -22,6 +22,7 @@ class Calendar_GetRecord_Api extends Vtiger_GetRecord_Api {
      *
      * 親クラスの requiresPermission は使用せず、
      * checkPermission で独自の権限チェックを行う。
+     * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
      */
     function requiresPermission(Vtiger_Request $request) {
         // 空の配列を返す（権限チェックはcheckPermissionで独自に行う）
@@ -76,6 +77,7 @@ class Calendar_GetRecord_Api extends Vtiger_GetRecord_Api {
      * API処理
      *
      * Events の場合は招待者情報を追加してレスポンスを返す
+     * @return Vtiger_Response
      */
     protected function processApi(Vtiger_Request $request) {
         $recordId = $request->get('record');

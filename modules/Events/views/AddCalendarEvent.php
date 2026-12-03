@@ -18,9 +18,12 @@ class Events_AddCalendarEvent_View extends Vtiger_QuickCreateAjax_View {
 
 		$recordId = $request->get('record');
 		$mode = $request->get('mode');
+		// このビューは Events モジュールのもの
 		if ($mode === 'edit' && $recordId) {
+			/** @var Events_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 		} else {
+			/** @var Events_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 		}
 

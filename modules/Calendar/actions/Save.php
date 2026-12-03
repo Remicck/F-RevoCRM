@@ -13,7 +13,7 @@ class Calendar_Save_Action extends Vtiger_Save_Action {
 	public function checkPermission(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$record = $request->get('record');
-		parent::checkPermission($request);
+		$permitted = parent::checkPermission($request);
 		if ($record) {
 			$activityModulesList = array('Calendar', 'Events');
 			$recordEntityName = getSalesEntityType($record);
@@ -22,6 +22,8 @@ class Calendar_Save_Action extends Vtiger_Save_Action {
 				throw new AppException(vtranslate('LBL_PERMISSION_DENIED'));
 			}
 		}
+		// 元は何も返していなかった（呼び出し元は戻り値を使っていない）
+		return $permitted;
 	}
 
 	/**
@@ -31,9 +33,11 @@ class Calendar_Save_Action extends Vtiger_Save_Action {
 		try {
 			$recordModel = $this->saveRecord($request);
 
+			/** @var string $refererUrl */
 			$refererUrl  = $_SERVER['HTTP_REFERER'];
 			$parsedurl = parse_url($refererUrl);
-			$searchParams = explode('&', $parsedurl['query']);
+			// URL が壊れている・query が無いときは、元も null を explode() して [''] になっていた
+			$searchParams = explode('&', is_array($parsedurl) ? ($parsedurl['query'] ?? '') : '');
 			foreach ($searchParams as $searchParam){
 				$explodedParams = explode('=', $searchParam);
 				$parsedParams[$explodedParams[0]] =$explodedParams[1];
@@ -55,6 +59,7 @@ class Calendar_Save_Action extends Vtiger_Save_Action {
 				//TODO : Url should load the related list instead of detail view of record
 				$loadUrl = $parentRecordModel->getDetailViewUrl();
 			} else if ($request->get('returnToList')) {
+				/** @var Calendar_Module_Model $moduleModel */
 				$moduleModel = $recordModel->getModule();
 				$listViewUrl = $moduleModel->getListViewUrl();
 
@@ -111,7 +116,7 @@ class Calendar_Save_Action extends Vtiger_Save_Action {
 	/**
 	 * Function to save record
 	 * @param Vtiger_Request $request - values of the record
-	 * @return mixed - record Model of saved record
+	 * @return Calendar_Record_Model - record Model of saved record
 	 */
 	public function saveRecord($request) {
 		$recordModel = $this->getRecordModelFromRequest($request);
@@ -135,7 +140,7 @@ class Calendar_Save_Action extends Vtiger_Save_Action {
 	/**
 	 * Function to get the record model based on the request parameters
 	 * @param Vtiger_Request $request
-	 * @return Vtiger_Record_Model or Module specific Record Model instance
+	 * @return Calendar_Record_Model or Module specific Record Model instance
 	 */
 	protected function getRecordModelFromRequest(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -143,7 +148,9 @@ class Calendar_Save_Action extends Vtiger_Save_Action {
 
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 
+		// モジュールは Calendar か Events（checkPermission() で確認済み）
 		if(!empty($recordId)) {
+			/** @var Calendar_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 			$modelData = $recordModel->getData();
 			$recordModel->set('id', $recordId);
@@ -151,6 +158,7 @@ class Calendar_Save_Action extends Vtiger_Save_Action {
             //Due to dependencies on the activity_reminder api in Activity.php(5.x)
             $_REQUEST['mode'] = 'edit';
 		} else {
+			/** @var Calendar_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 			$modelData = $recordModel->getData();
 			$recordModel->set('mode', '');

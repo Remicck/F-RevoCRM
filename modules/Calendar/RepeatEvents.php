@@ -14,18 +14,25 @@
  */
 class Calendar_RepeatEvents {
 	
+	/** @var bool|null */
 	public static $recurringDataChanged;
+	/** @var bool|null */
 	public static $recurringTypeChanged;
 
 	/**
 	 * Get timing using YYYY-MM-DD HH:MM:SS input string.
+	 * @param string $fulldateString
 	 * @return bool|int
 	 */
 	static function mktime($fulldateString) {
+		// split() は区切り文字が正しい正規表現なら false を返さない
+		/** @var list<string> $splitpart */
 		$splitpart = self::splittime($fulldateString);
+		/** @var list<string> $datepart */
 		$datepart = split('-', $splitpart[0]);
+		/** @var list<string> $timepart */
 		$timepart = split(':', $splitpart[1]);
-		return mktime($timepart[0], $timepart[1], 0, $datepart[1], $datepart[2], $datepart[0]);
+		return mktime((int) $timepart[0], (int) $timepart[1], 0, (int) $datepart[1], (int) $datepart[2], (int) $datepart[0]);
 	}
 	/**
 	 * Increment the time by interval and return value in YYYY-MM-DD HH:MM format.
@@ -34,10 +41,11 @@ class Calendar_RepeatEvents {
 	 * @return string
 	 */
 	static function nexttime($basetiming, $interval) {
-		return date('Y-m-d H:i', (int) strtotime($interval, $basetiming));
+		return date('Y-m-d H:i', (int) strtotime($interval, (int) $basetiming));
 	}
 	/**
 	 * Based on user time format convert the YYYY-MM-DD HH:MM value.
+	 * @param string $timeInYMDHIS
 	 * @return string
 	 */
 	static function formattime($timeInYMDHIS) {
@@ -56,16 +64,23 @@ class Calendar_RepeatEvents {
 			case 'mm-dd-yyyy': $format_string = 'm-d-Y H:i'; break;
 			case 'yyyy-mm-dd': $format_string = 'Y-m-d H:i'; break;
 		}
-		return date($format_string, self::mktime($timeInYMDHIS));
+		return date($format_string, (int) self::mktime($timeInYMDHIS));
 	}
 	/**
 	 * Split full timing into date and time part.
+	 * @param string $fulltiming
+	 * @return list<string>|false
 	 */
 	static function splittime($fulltiming) {
 		return split(' ', $fulltiming);
 	}
 	/**
 	 * Calculate the time interval to create repeated event entries.
+	 * @param string $type
+	 * @param int|string $frequency
+	 * @param RecurringType $recurringInfo
+	 * @param string $start_date
+	 * @param string $limit_date
 	 * @return list<float|int>
 	 */
 	static function getRepeatInterval($type, $frequency, $recurringInfo, $start_date, $limit_date) {
@@ -101,11 +116,11 @@ class Calendar_RepeatEvents {
 					++$count;
 					$interval = $count;
 					$new_timing = self::mktime(self::nexttime($starting, "+$interval days"));
-					$new_timing_dayofweek = date('N', $new_timing);
+					$new_timing_dayofweek = date('N', (int) $new_timing);
 					if($new_timing > $limiting) {
 						break;
 					}
-					if(in_array($new_timing_dayofweek-1, $recurringInfo->dayofweek_to_rpt)) {
+					if(in_array((int) $new_timing_dayofweek-1, $recurringInfo->dayofweek_to_rpt)) {
 						$repeatInterval[] = $interval;
 					}
 				}
@@ -151,8 +166,7 @@ class Calendar_RepeatEvents {
 	 * 呼び出し側でも系列の各回に対する編集・削除権限は確認していない。
 	 *
 	 * @param int|string $recordId
-	 * Returns: array{parentId: (int | null), recordId: (int | null), records: list<int>}
-	 * @return array<string, int|list<int>|null>
+	 * @return array{parentId: int|null, recordId: int|null, records: list<int>}
 	 */
 	static function resolveSeries($recordId) {
 		$adb = PearDatabase::getInstance();
@@ -200,7 +214,7 @@ class Calendar_RepeatEvents {
 	 *
 	 * @param array<string, mixed>|null $oldData 保存前のフィールド値
 	 * @param array<string, mixed> $newData 保存後のフィールド値
-	 * Returns: array<string, array{oldValue: mixed, currentValue: mixed}>
+	 * @return array<string, array{oldValue: mixed, currentValue: mixed}>
 	 */
 	static function computeDeltaFromSnapshot($oldData, $newData) {
 		$delta = array();
@@ -261,7 +275,7 @@ class Calendar_RepeatEvents {
 	 *
 	 * @param int|string $recordId
 	 * @param array<string, mixed>|null $preSaveData
-	 * Returns: array<string, array{oldValue: mixed, currentValue: mixed}>
+	 * @return array<string, array{oldValue: mixed, currentValue: mixed}>
 	 */
 	private static function resolveEntityDelta($recordId, $preSaveData) {
 		if (is_array($preSaveData)) {
@@ -356,6 +370,7 @@ class Calendar_RepeatEvents {
 	 *
 	 * @param array<mixed, mixed>|null $preSaveData 保存前スナップショット。null なら VTEntityDelta にフォールバックする
 	 * @param CRMEntity $focus
+	 * @param RecurringType|null $recurObj 通常は作られている。$_REQUEST の繰り返し指定と食い違うと null のこともある
 	 * @return void
 	 */
 	static function repeat($focus, $recurObj, $preSaveData = null) {
@@ -366,6 +381,7 @@ class Calendar_RepeatEvents {
 		$base_focus = CRMEntity::getInstance('Events');
 		$base_focus->column_fields = $focus->column_fields;
 		$base_focus->id = $focus->id;
+		/** @var int|string $parentId */
 		$parentId = $focus->column_fields['id'];
 		
 		$delta = self::resolveEntityDelta($parentId, $preSaveData);
@@ -423,9 +439,12 @@ class Calendar_RepeatEvents {
 				}
 				$childRecords = array_slice($childRecords, $parentKey[0]);
 			}
+			/** @var string $eventStartDate */
 			$eventStartDate = $focus->column_fields['date_start'];
-			$interval = strtotime($focus->column_fields['due_date']) - 
-						strtotime($focus->column_fields['date_start']);
+			/** @var string $eventDueDate */
+			$eventDueDate = $focus->column_fields['due_date'];
+			$interval = strtotime($eventDueDate) - 
+						strtotime($eventStartDate);
 			$i = 0;
 			// 編集した回そのものは保存済み。future では更新済み扱いにして削除対象に回さない。
 			// all は系列の 1 回目から回を割り当て直すため、繰り返しの範囲外になった回は
@@ -475,11 +494,8 @@ class Calendar_RepeatEvents {
 							}
 						}
 						$recordModel->set('id', $recordId);
-						if($numberOfRepeats > 10 && $index > 10) {
-							unset($recordModel['sendnotification']);
-						}
 						$updatedRecords[] = $recordId;
-						$recordModel->save('Calendar');
+						$recordModel->save();
 						if(self::$recurringTypeChanged) {
 							$adb->pquery("INSERT INTO vtiger_activity_recurring_info VALUES (?,?)", array($parentRecurringId, $recordId));
 						}
@@ -502,11 +518,8 @@ class Calendar_RepeatEvents {
 						}
 						$recordModel->set('id', $recordId);
 
-						if($numberOfRepeats > 10 && $index > 10) {
-							unset($recordModel['sendnotification']);
-						}
 						$updatedRecords[] = $recordId;
-						$recordModel->save('Calendar');
+						$recordModel->save();
 					}
 
 				} else if(empty($recordId) && !empty($startDate) && self::$recurringDataChanged) {
@@ -537,6 +550,8 @@ class Calendar_RepeatEvents {
 	/**
 	 * @param int|null|bool $parentId
 	 * @param CRMEntity $focus
+	 * @param RecurringType $recurObj
+	 * @param list<string> $recurringDates
 	 * @return void
 	 */
 	static function createRecurringEvents($focus, $recurObj, $recurringDates, $parentId = false) {
@@ -549,9 +564,12 @@ class Calendar_RepeatEvents {
 			$parentId = $focus->column_fields['id'];
 		}
 
+		/** @var string $eventStartDate */
 		$eventStartDate = $focus->column_fields['date_start'];
-		$interval = strtotime($focus->column_fields['due_date']) - 
-				strtotime($focus->column_fields['date_start']);
+		/** @var string $eventDueDate */
+		$eventDueDate = $focus->column_fields['due_date'];
+		$interval = strtotime($eventDueDate) - 
+				strtotime($eventStartDate);
 		
 		foreach ($recurringDates as $index => $startDate) {
 			if($index == 0 && $eventStartDate == $startDate) {
@@ -583,9 +601,6 @@ class Calendar_RepeatEvents {
 					$new_focus->column_fields[$key]         = $value;
 				}
 			}
-			if($numberOfRepeats > 10 && $index > 10) {
-				unset($new_focus->column_fields['sendnotification']);
-			}
 			$new_focus->save('Calendar');
 			$record = $new_focus->id;
 			
@@ -599,14 +614,17 @@ class Calendar_RepeatEvents {
 	 *
 	 * @param array<mixed, mixed>|null $preSaveData 保存前スナップショット。repeat() へそのまま渡す
 	 * @param CRMEntity $focus
+	 * @param RecurringType|false|null $recurObjDb
 	 * @return void
 	 */
 	static function repeatFromRequest($focus, $recurObjDb = false, $preSaveData = null) {
 		global $log, $default_charset, $current_user;
 		$adb = PearDatabase::getInstance();
+		/** @var RecurringType|null $recurObj */
 		$recurObj = getrecurringObjValue();
 		self::$recurringDataChanged = self::checkRecurringDataChanged($recurObj, $recurObjDb);
-		if(!empty($recurObjDb) && self::$recurringDataChanged && $recurObj->recur_type != $recurObjDb->recur_type) {
+		// 繰り返しをやめた（$recurObj が null の）ときも、元はプロパティを null として比較していた
+		if(!empty($recurObjDb) && self::$recurringDataChanged && $recurObj?->recur_type != $recurObjDb->recur_type) {
 			self::$recurringTypeChanged = true;
 		} else {
 			self::$recurringTypeChanged = false;
@@ -621,6 +639,7 @@ class Calendar_RepeatEvents {
 				}
 			}
 			
+			/** @var int|string $originalRecordId */
 			$originalRecordId = $focus->column_fields['id'];
 			//If recurring Enabled, insert the entry only once for parent also
 			if(empty($recurObjDb) && self::$recurringDataChanged) {
@@ -629,7 +648,9 @@ class Calendar_RepeatEvents {
 			self::repeat($focus, $recurObj, $preSaveData);
 		} else if(empty($recurObj) && self::$recurringDataChanged) {
 			//If recurring info unchecked, should delete all the events in the series
-			self::deleteRepeatEvents($focus->column_fields['id']);
+			/** @var int|string $focusId */
+			$focusId = $focus->column_fields['id'];
+			self::deleteRepeatEvents($focusId);
 		}
 	}
     
@@ -642,12 +663,16 @@ class Calendar_RepeatEvents {
 		$recordModel = Vtiger_Record_Model::getCleanInstance('Events');
 		$recordModel->set('id', $parentId);
 		$recurringRecordsList = $recordModel->getRecurringRecordsList();
+		// 系列が無いときは元も未定義の変数（null）のまま使っていた
+		$parentRecurringId = null;
+		$childRecords = array();
 		foreach($recurringRecordsList as $parent=>$childs) {
 			$parentRecurringId = $parent;
 			$childRecords = $childs;
 		}
 		foreach($childRecords as $record) {
-			$recordModel = Vtiger_Record_Model::getInstanceById($record, $moduleName);
+			// $moduleName は未定義（null）で、既定値の null と同じ
+			$recordModel = Vtiger_Record_Model::getInstanceById($record);
 			$adb->pquery("DELETE FROM vtiger_activity_recurring_info WHERE activityid=? AND recurrenceid=?", array($parentRecurringId, $record));
 			if($record == $parentId) {
 				continue;
@@ -657,13 +682,17 @@ class Calendar_RepeatEvents {
 	}
 	
     /**
+     * @param RecurringType|null $recurObjRequest
+     * @param RecurringType|false|null $recurObjDb
      * @return bool
      */
     static function checkRecurringDataChanged($recurObjRequest, $recurObjDb) {
-        if(($recurObjRequest->recur_type == $recurObjDb->recur_type) && ($recurObjRequest->recur_freq == $recurObjDb->recur_freq)
-                && ($recurObjRequest->recurringdates[0] == $recurObjDb->recurringdates[0]) && ($recurObjRequest->recurringenddate == $recurObjDb->recurringenddate)
-                && ($recurObjRequest->dayofweek_to_rpt == $recurObjDb->dayofweek_to_rpt) && ($recurObjRequest->repeat_monthby == $recurObjDb->repeat_monthby)
-                && ($recurObjRequest->rptmonth_datevalue == $recurObjDb->rptmonth_datevalue) && ($recurObjRequest->rptmonth_daytype == $recurObjDb->rptmonth_daytype)) {
+        // 繰り返しが無い（null・false の）ときは、元もプロパティを null として比較していた
+        $recurObjDb = $recurObjDb ?: null;
+        if(($recurObjRequest?->recur_type == $recurObjDb?->recur_type) && ($recurObjRequest?->recur_freq == $recurObjDb?->recur_freq)
+                && ($recurObjRequest?->recurringdates[0] == $recurObjDb?->recurringdates[0]) && ($recurObjRequest?->recurringenddate == $recurObjDb?->recurringenddate)
+                && ($recurObjRequest?->dayofweek_to_rpt == $recurObjDb?->dayofweek_to_rpt) && ($recurObjRequest?->repeat_monthby == $recurObjDb?->repeat_monthby)
+                && ($recurObjRequest?->rptmonth_datevalue == $recurObjDb?->rptmonth_datevalue) && ($recurObjRequest?->rptmonth_daytype == $recurObjDb?->rptmonth_daytype)) {
             return false;
         } else {
             return true;

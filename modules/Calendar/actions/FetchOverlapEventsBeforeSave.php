@@ -66,7 +66,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	 * ユーザが所属しているグループのユーザを取得
 	 * 
 	 * @param string $groupId
-	 * @return array
+	 * @return list<int|string|null>
 	 */
 	private function getGroupUsers(string $groupId) :array
 	{
@@ -81,7 +81,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	 * ユーザが所属しているグループの取得
 	 * 
 	 * @param string $userId
-	 * @return array
+	 * @return list<string|null>
 	 */
 	private function getUserGroups(string $userId) :array
 	{
@@ -97,7 +97,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	 * formからの入力を優先する 
 	 * 
 	 * @param Vtiger_Request $request
-	 * @return array
+	 * @return array<int, int|string|null> ユーザー・グループの ID
 	 */
 	private function getTargetUserIds(Vtiger_Request $request) :array
 	{
@@ -115,6 +115,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 		
 		// ドラッグアンドドロップなどマウス操作のみの入力
 		if((empty($ownerId) || empty($invitiesIds)) && !empty($recordId)) {
+			/** @var Events_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId, 'Events');
 			
 			$ownerId     = !empty($ownerId) 
@@ -131,9 +132,11 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 						: $this->getUserGroups($ownerId);
 		
 		// 参加者の各ユーザーが所属するグループのIDを取得する
+		/** @var list<int|string> $invitiesIds 画面からはユーザー ID の配列、レコードからは getInvities() の値 */
 		$invitiesOrGroupIds = [];
 		foreach($invitiesIds as $id) {
-			$invitiesOrGroupIds = array_merge($invitiesOrGroupIds, $this->getUserGroups($id));
+			// 引数は string 型宣言なので、元も int は文字列に変換されていた
+			$invitiesOrGroupIds = array_merge($invitiesOrGroupIds, $this->getUserGroups((string) $id));
 		}
 		
 		return array_unique(array_merge($invitiesIds, $userOrGroupIds, $invitiesOrGroupIds, [$ownerId]));
@@ -169,7 +172,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	 * Formからの繰り返し活動の設定を取得
 	 * 
 	 * @param Vtiger_Request $request
-	 * @return array
+	 * @return list<string> 繰り返しの各回の開始日（Y-m-d）
 	 */
 	private function getRecurringTypeFromRequest(Vtiger_Request $request) :array
 	{
@@ -267,14 +270,14 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 		}
 
 		$recurringType = RecurringType::fromUserRequest($recurringData);
-		return $recurringType->recurringdates ?? [];
+		return $recurringType->recurringdates;
 	}
 	
 	/**
 	 * DBからの繰り返し活動の設定を取得
 	 * 
 	 * @param Vtiger_Request $request
-	 * @return array
+	 * @return list<string> 繰り返しの各回の開始日（Y-m-d）
 	 */
 	private function getRecurringTypeFromDB(Vtiger_Request $request) :array
 	{
@@ -348,7 +351,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 			}
 			
 			$recurringType  = RecurringType::fromDBRequest($recurringDataRow);
-			$recurringDates = $recurringType->recurringdates ?? [];
+			$recurringDates = $recurringType->recurringdates;
 			
 			if(count($recurringDates) > self::RECURRING_DATE_LIMIT) {
 				$recurringDates = array_slice($recurringDates, 0, self::RECURRING_DATE_LIMIT);
@@ -362,7 +365,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	 * 繰り返し活動の日付を取得
 	 * 
 	 * @param Vtiger_Request $request
-	 * @return array
+	 * @return list<string> 繰り返しの各回の開始日（Y-m-d）
 	 */
 	private function getRecurringType(Vtiger_Request $request) :array
 	{
@@ -389,7 +392,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	 * @param string $startDateTime
 	 * @param string $endDateTime
 	 * @param string $allDayFlg
-	 * @return array
+	 * @return array{start: string, end: string}
 	 */
 	private function getDateTimeValues(
 		string $startDateTime, 
@@ -415,10 +418,10 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	 * 
 	 * @param string $start
 	 * @param string $end
-	 * @param array $checkOverlapUserIds
+	 * @param array<int, int|string|null> $checkOverlapUserIds
 	 * @param string $recordId
 	 * @param bool $isReccurring
-	 * @return array 
+	 * @return array<int|string, list<mixed>> invitee_parentid => 重なる活動の ID
 	 */
 	private function fetchOverlapEventIds(
 		string $start, 
@@ -528,6 +531,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 		if($num_rows > 0) {
 			for($i = 0; $i < $num_rows; $i++) {
 				$id = $db->query_result($queryResult, $i, 'activityid');
+				/** @var string $parrnetId */
 				$parrnetId = $db->query_result($queryResult, $i, 'invitee_parentid');
 
 				$overlapEventIds[$parrnetId][] = $id;
@@ -541,9 +545,9 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	 * 活動期間が重なる活動を取得する
 	 * 
 	 * @param Vtiger_Request $request
-	 * @param array $checkOverlapUserIds
-	 * @param array $recurringDays
-	 * @return array 
+	 * @param array<int, int|string|null> $checkOverlapUserIds
+	 * @param list<string> $recurringDays
+	 * @return array<int|string, list<mixed>> invitee_parentid => 重なる活動の ID
 	 */
 	private function getOverlapEventIds(
 		Vtiger_Request $request, 
@@ -592,9 +596,9 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	/**
 	 * 重複している活動のユーザを取得
 	 * 
-	 * @param array $overlapEvents
-	 * @param array $checkOverlapUserIds
-	 * @return array
+	 * @param array<int|string, list<mixed>> $overlapEvents
+	 * @param array<int, int|string|null> $checkOverlapUserIds
+	 * @return array<int|string, string> ユーザー ID => 名前
 	 */
 	private function getOverlapEventUserNames(array $overlapEvents, array $checkOverlapUserIds) :array
 	{
@@ -640,7 +644,8 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	/**
 	 * 重複している活動のメッセージをHTML形式で作成
 	 * 
-	 * @param array $overlapEvents
+	 * @param array<int|string, list<mixed>> $overlapEvents
+	 * @param array<int|string, string> $overlapEventUsers
 	 * @return string
 	 */
 	private function buildOverlapMessageHTML(array $overlapEvents, array $overlapEventUsers) :string
@@ -671,6 +676,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 					continue;
 				}
 				
+				/** @var Events_Record_Model $recordModel */
 				$recordModel   = Vtiger_Record_Model::getInstanceById($id, 'Events');
 				$startDateTime = new DateTime($recordModel->get('date_start').' '.$recordModel->get('time_start'));
 				$endDateTime   = new DateTime($recordModel->get('due_date').' '.$recordModel->get('time_end'));

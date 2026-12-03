@@ -12,9 +12,10 @@ class Calendar_DetailView_Model extends Vtiger_DetailView_Model {
 
 	/**
 	 * Function to get the detail view related links
-	 * @return array - list of links parameters
+	 * @return list<array<string, string>> - list of links parameters
 	 */
 	public function getDetailViewRelatedLinks() {
+		/** @var Calendar_Record_Model $recordModel */
 		$recordModel = $this->getRecord();
         $moduleName = $recordModel->getType();
 		$relatedLinks = array();

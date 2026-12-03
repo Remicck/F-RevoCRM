@@ -31,6 +31,7 @@ class Calendar_MassDelete_Action extends Vtiger_MassDelete_Action {
 				continue;
 			}
 			if(Users_Privileges_Model::isPermitted($moduleName, 'Delete', $recordId)) {
+				/** @var Calendar_Record_Model $recordModel */
 				$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleModel);
 				$parentRecurringId = $recordModel->getParentRecurringRecord();
 				$adb->pquery('DELETE FROM vtiger_activity_recurring_info WHERE activityid=? AND recurrenceid=?', array($parentRecurringId, $recordId));

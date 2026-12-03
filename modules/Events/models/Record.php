@@ -13,6 +13,7 @@
  */
 class Events_Record_Model extends Calendar_Record_Model {
     
+    /** @var array<int|string, string>|null 参加者のユーザー ID => 返答状況（vtiger_invitees.status） */
     protected $inviteesDetails;
     
     /**
@@ -43,6 +44,9 @@ class Events_Record_Model extends Calendar_Record_Model {
 
     }
 
+    /**
+     * @return list<string> 関連する顧客担当者の ID
+     */
     public function getRelatedToContactIdList() {
         $adb = PearDatabase::getInstance();
         $query = 'SELECT vtiger_cntactivityrel.contactid, vtiger_cntactivityrel.activityid, vtiger_crmentity.deleted FROM vtiger_cntactivityrel LEFT JOIN vtiger_crmentity ON vtiger_cntactivityrel.contactid = vtiger_crmentity.crmid WHERE vtiger_cntactivityrel.activityid=? AND vtiger_crmentity.deleted = 0';
@@ -51,12 +55,16 @@ class Events_Record_Model extends Calendar_Record_Model {
 
         $contactIdList = array();
         for($i=0; $i<$num_rows; $i++) {
+            /** @var array<string, string> $row */
             $row = $adb->fetchByAssoc($result, $i);
-            $contactIdList[$i] = $row['contactid'];
+            $contactIdList[] = $row['contactid'];
         }
         return $contactIdList;
     }
 
+    /**
+     * @return list<array{name: string, id: string}>
+     */
     public function getRelatedContactInfo() {
         $contactIdList = $this->getRelatedToContactIdList();
         $relatedContactInfo = array();
@@ -68,6 +76,7 @@ class Events_Record_Model extends Calendar_Record_Model {
      
      /**
       * @param list<string> $eventIds
+      * @return array<string, list<array{name: string, email: string, id: string}>> 活動 ID => 関連する顧客担当者
       */
      public function getRelatedContactInfoFromIds($eventIds){
          $adb = PearDatabase::getInstance();
@@ -78,6 +87,7 @@ class Events_Record_Model extends Calendar_Record_Model {
 
         $contactInfo = array();
         for($i=0; $i<$num_rows; $i++) {
+            /** @var array<string, string> $row */
             $row = $adb->fetchByAssoc($result, $i);
             $contactInfo[$row['id']][] = array('name' => Vtiger_Util_Helper::toSafeHTML(Vtiger_Util_Helper::getRecordName($row['contactid'])),
                                     'email' => $row['email'], 'id' => $row['contactid']);
@@ -87,8 +97,8 @@ class Events_Record_Model extends Calendar_Record_Model {
      
      /**
       * Funtion to get inviteed details for the event
-      * @param int $userId
-      * @return array - list with invitees and status details
+      * @param int|string|false $userId
+      * @return array<int|string, string> - list with invitees and status details
       */
      public function getInviteesDetails($userId=FALSE) {
          if(!$this->inviteesDetails || $userId) {
@@ -104,7 +114,11 @@ class Events_Record_Model extends Calendar_Record_Model {
 
             $num_rows = $adb->num_rows($result);
             for($i=0; $i<$num_rows; $i++) {
-                $inviteesDetails[$adb->query_result($result, $i,'inviteeid')] = $adb->query_result($result, $i,'status');
+                /** @var string $inviteeId */
+                $inviteeId = $adb->query_result($result, $i,'inviteeid');
+                /** @var string $inviteeStatus */
+                $inviteeStatus = $adb->query_result($result, $i,'status');
+                $inviteesDetails[$inviteeId] = $inviteeStatus;
             }
             
             if(!$userId) {
@@ -112,12 +126,13 @@ class Events_Record_Model extends Calendar_Record_Model {
             }
             return $inviteesDetails;
          }
-         return $this->inviteesDetails;
+         // 上の if を通らないのは、参加者情報を読み込み済み（空でない配列）のとき
+         return $this->inviteesDetails ?? array();
      }
      
      /**
       * Function to get list of invitees id's
-      * @return array - List of invitees id's
+      * @return list<int|string> - List of invitees id's
       */
      public function getInvities() {
          return array_keys($this->getInviteesDetails());
@@ -133,9 +148,9 @@ class Events_Record_Model extends Calendar_Record_Model {
       * (modules/Calendar/Activity.php の save_module)。
       * 既にこの活動の参加者になっている利用者は、候補の範囲外でも必ず候補に含める。
       *
-      * @param array $accessibleUsers - 割り当て可能なユーザー (ID => 表示名)
-      * @param array $accessibleGroups - 割り当て可能なグループ (ID => 表示名)
-      * @return array - $accessibleUsers に、候補から漏れていた参加者を足したもの
+      * @param array<int|string, string> $accessibleUsers - 割り当て可能なユーザー (ID => 表示名)
+      * @param array<int|string, string> $accessibleGroups - 割り当て可能なグループ (ID => 表示名)
+      * @return array<int|string, string> - $accessibleUsers に、候補から漏れていた参加者を足したもの
       */
      public function getInviteeOptions($accessibleUsers, $accessibleGroups = array()) {
          if (!$this->getId()) {
@@ -160,8 +175,8 @@ class Events_Record_Model extends Calendar_Record_Model {
      
      /**
       * Function to update invitation status
-      * @param int $activityId
-      * @param int $userId
+      * @param int|string $activityId
+      * @param int|string $userId
       * @param string $status
       * @return void
       */
@@ -172,6 +187,10 @@ class Events_Record_Model extends Calendar_Record_Model {
          $this->inviteesDetails = NULL;
      }
 
+     /**
+      * 招待メールに差し込む活動の情報
+      * @return array<string, mixed>
+      */
      public function getInviteUserMailData() {
             $adb = PearDatabase::getInstance();
 

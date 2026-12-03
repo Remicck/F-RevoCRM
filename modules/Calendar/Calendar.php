@@ -13,25 +13,41 @@ require_once('modules/Calendar/Date.php');
 class Calendar 
 {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<int, list<string>>|null */
 	public $month_day_slices;
+	/** @var array<string, Layout>|null */
 	public $year_array;
 
+	/** @var string */
 	var $view='day';
+	/** @var vt_DateTime */
 	var $date_time;
+	/** @var int */
 	var $hour_format = 12;
+	/** @var array<string, Layout>|null */
 	var $day_slice;
+	/** @var array<string, Layout>|null */
 	var $week_slice;
+	/** @var array<string, Layout>|null */
 	var $week_array;
+	/** @var array<string, Layout>|null */
 	var $month_array;
+	/** @var array<int|string, string> */
 	var $week_hour_slices = Array();
+	/** @var array<int|string, string> */
 	var $slices = Array();
 	/* for dayview */
+	/** @var int */
 	var $day_start_hour=0;
+	/** @var int */
 	var $day_end_hour=23;
+	/** @var array<int|string, mixed> */
 	var $sharedusers=Array();
-	/*
-	constructor
-	*/
+	/**
+	 * constructor
+	 * @param string $view
+	 * @param array<string, int|string|null> $data
+	 */
         function __construct($view='',$data=Array())
         {
             $this->view = $view;
@@ -40,6 +56,8 @@ class Calendar
         }
 	//var $groupTable = Array('vtiger_activitygrouprelation','activityid');
 	/**
+	 * @param string $view
+	 * @param array<string, int|string|null> $data
 	 * @return void
 	 */
 	function Calendar($view='',$data=Array())
@@ -65,6 +83,7 @@ class Calendar
 			case 'year':
 				return "YEAR";
 		}
+		return null;
 	}
 
 	/**
@@ -145,10 +164,13 @@ class Calendar
 	/**
 	 * Function to get date info depends on calendarview
 	 * @param  string   $type  - string 'increment' or 'decrment'
+	 * @return string
 	 */
 
 	function get_datechange_info($type)
 	{
+		// next・prev 以外は元も未定義（null）のまま渡していた
+		$mode = '';
 		if($type == 'next')
 			$mode = 'increment';	
 		if($type == 'prev')
@@ -175,7 +197,7 @@ class Calendar
 	
 	/**
 	 * Function to get activities
-	 * @param  array $current_user  - user data
+	 * @param  Users $current_user  - user data
 	 * @param  string $free_busy    - 
 	 * @return void
 	 */
@@ -184,7 +206,7 @@ class Calendar
 		if(isset($current_user->start_hour) && $current_user->start_hour !='')
 		{
 			list($sthour,$stmin)= explode(":",$current_user->start_hour);
-			$hr = $sthour+0;
+			$hr = (int) $sthour;
 			$this->day_start_hour=$hr;
 		}	
 		else
@@ -194,7 +216,7 @@ class Calendar
 		if(isset($current_user->end_hour) && $current_user->end_hour !='')
 		{
 			list($endhour,$endmin)=explode(":",$current_user->end_hour);
-			$endhour = $endhour+0;
+			$endhour = (int) $endhour;
 			$this->day_end_hour=$endhour;
 		}
 		else
@@ -206,7 +228,7 @@ class Calendar
 			$end_datetime = $this->date_time->getThisweekDaysbyIndex(7);
         } elseif($this->view == 'month') {
 			$start_datetime = $this->date_time->getThismonthDaysbyIndex(0);
-			$end_datetime = $this->date_time->getThismonthDaysbyIndex($this->date_time->daysinmonth-1);
+			$end_datetime = $this->date_time->getThismonthDaysbyIndex((int) $this->date_time->daysinmonth-1);
 		} elseif($this->view == 'year'){
 			$start_datetime = $this->date_time->getThisyearMonthsbyIndex(0);
 			$end_datetime = $this->date_time->get_first_day_of_changed_year('increment');
@@ -260,15 +282,19 @@ class Calendar
 
 class Layout
 {
+	/** @var string */
 	var $view = 'day';
+	/** @var vt_DateTime */
 	var $start_time;
+    /** @var vt_DateTime|null */
     var $end_time;
+	/** @var list<Appointment> */
 	var $activities = Array();
 	
 	/**
 	* Constructor for Layout class
 	* @param  string   $view - calendarview
-	* @param  string   $time - time string 
+	* @param  vt_DateTime   $time - time string 
 	*/
         function __construct($view,$time)
         {
@@ -285,6 +311,8 @@ class Layout
             }
         }
 	/**
+	 * @param string $view
+	 * @param vt_DateTime $time
 	 * @return void
 	 */
 	function Layout($view,$time)
@@ -295,6 +323,7 @@ class Layout
 	/**
 	* Function to get view 
 	* return currentview
+	* @return string
 	*/
 
 	function getView()
@@ -305,8 +334,8 @@ class Layout
 
 /**
  * this function returns the days in a month in an array format
- * @param object $date_time - the date time object for the current month
- * @return array $result - the array containing current months days information
+ * @param vt_DateTime $date_time - the date time object for the current month
+ * @return array{month_array: array<string, Layout>, slices: list<string>, date_time: vt_DateTime} $result - the array containing current months days information
  */
 function getCalendarDaysInMonth($date_time){
 	global $current_user;
@@ -317,7 +346,7 @@ function getCalendarDaysInMonth($date_time){
 	$firstday_of_month = $date_time->getThisMonthsDayByIndex(0);
 	$fdom = $firstday_of_month;
 	
-	$num_of_prev_days = ($fdom->dayofweek+7)%7-1;
+	$num_of_prev_days = ((int) $fdom->dayofweek+7)%7-1;
 	for($i=-$num_of_prev_days;$i<42;$i++){
 		$pd = $date_time->getThisMonthsDayByIndex($i);
 		

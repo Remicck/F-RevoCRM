@@ -12,6 +12,9 @@
 // user continue working with Calendar when dropping from Event View.
 class Events_Calendar_View extends Vtiger_Index_View {
 	
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'custom_module', 'action' => 'DetailView');
@@ -25,6 +28,7 @@ class Events_Calendar_View extends Vtiger_Index_View {
 	
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {}
 	/**

@@ -28,6 +28,7 @@ class Calendar_Detail_View extends Vtiger_Detail_View {
 
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);
@@ -35,6 +36,7 @@ class Calendar_Detail_View extends Vtiger_Detail_View {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();
 		if(!empty($recordId)){
+			/** @var Calendar_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId);
 			$activityType = $recordModel->getType();
 			if($activityType == 'Events')
@@ -123,6 +125,7 @@ class Calendar_Detail_View extends Vtiger_Detail_View {
 		$moduleName = $request->getModule();
 
 		if(!empty($recordId)){
+			/** @var Calendar_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId);
 			$activityType = $recordModel->getType();
 			if($activityType == 'Events')
@@ -130,12 +133,14 @@ class Calendar_Detail_View extends Vtiger_Detail_View {
 		}
 
 		$detailViewModel = Vtiger_DetailView_Model::getInstance($moduleName, $recordId);
+		/** @var Calendar_Record_Model $recordModel */
 		$recordModel = $detailViewModel->getRecord();
 		$recordStrucure = Vtiger_RecordStructure_Model::getInstanceFromRecordModel($recordModel, Vtiger_RecordStructure_Model::RECORD_STRUCTURE_MODE_DETAIL);
 		$structuredValues = $recordStrucure->getStructure();
 		$moduleModel = $recordModel->getModule();
 
 		if ($moduleName == 'Events'){
+			/** @var Events_Record_Model $recordModel */
 			$relatedContacts = $recordModel->getRelatedContactInfo();
 			foreach($relatedContacts as $index=>$contactInfo) {
 				$contactRecordModel = Vtiger_Record_Model::getCleanInstance('Contacts');
@@ -163,6 +168,7 @@ class Calendar_Detail_View extends Vtiger_Detail_View {
 		$viewer->assign('PICKIST_DEPENDENCY_DATASOURCE', Vtiger_Functions::jsonEncode($picklistDependencyDatasource));
 
 		if($moduleName=='Events') {
+			/** @var Events_Record_Model $recordModel */
 			$currentUser = Users_Record_Model::getCurrentUserModel();
 			// 割り当て可能ユーザーの範囲外にいる参加者も表示できるよう候補に足す
 			$accessibleUsers = $recordModel->getInviteeOptions(
@@ -186,7 +192,8 @@ class Calendar_Detail_View extends Vtiger_Detail_View {
 
 	/**
 	 * Function shows basic detail for the record
-	 * @param mixed $request
+	 * @param Vtiger_Request $request
+	 * @return mixed
 	 */
 	function showModuleBasicView($request) {
 		return $this->showModuleDetailView($request);

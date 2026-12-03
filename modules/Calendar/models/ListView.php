@@ -13,22 +13,26 @@
  */
 class Calendar_ListView_Model extends Vtiger_ListView_Model {
 
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function getBasicLinks() {
 		$basicLinks = array();
+		/** @var Calendar_Module_Model $moduleModel */
 		$moduleModel = $this->getModule();
 		$createPermission = Users_Privileges_Model::isPermitted($moduleModel->getName(), 'CreateView');
 		if($createPermission) {
 			$basicLinks[] = array(
 					'linktype' => 'LISTVIEWBASIC',
 					'linklabel' => 'LBL_ADD_TASK',
-					'linkurl' => $this->getModule()->getCreateTaskRecordUrl(),
+					'linkurl' => $moduleModel->getCreateTaskRecordUrl(),
 					'linkicon' => ''
 			);
 
 			$basicLinks[] = array(
 					'linktype' => 'LISTVIEWBASIC',
 					'linklabel' => 'LBL_ADD_EVENT',
-					'linkurl' => $this->getModule()->getCreateEventRecordUrl(),
+					'linkurl' => $moduleModel->getCreateEventRecordUrl(),
 					'linkicon' => ''
 			);
 		}
@@ -39,6 +43,9 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
 	/*
 	 * Function to give advance links of a module
 	 *	@RETURN array of advanced links
+	 */
+	/**
+	 * @return list<array<string, string>>
 	 */
 	public function getAdvancedLinks(){
 		$moduleModel = $this->getModule();
@@ -71,6 +78,7 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
 	 * @return string query
 	 */
 	function getQuery() {
+		/** @var QueryGenerator $queryGenerator */
 		$queryGenerator = $this->get('query_generator');
 		// Added to remove emails from the calendar list
 		$queryGenerator->addCondition('activitytype','Emails','n','AND');
@@ -82,8 +90,8 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of Mass actions for the module
-	 * @param array $linkParams
-	 * @return array - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
 	 */
 	public function getListViewMassActions($linkParams) {
 		$currentUserModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
@@ -120,9 +128,10 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
     
     /**
 	 * Function to get the list view header
-	 * @return array - List of Vtiger_Field_Model instances
+	 * @return array<string, Vtiger_Field_Model> - List of Vtiger_Field_Model instances
 	 */
 	public function getListViewHeaders() {
+        /** @var ListViewController $listViewContoller */
         $listViewContoller = $this->get('listview_controller');
         $module = $this->getModule();
         $moduleName = $module->get('name');
@@ -137,7 +146,7 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
             if($webserviceField->getDisplayType() == '6') continue;
 			// check if the field is reference field
 			preg_match('/(\w+) ; \((\w+)\) (\w+)/', $fieldName, $matches);
-			if(php7_count($matches) > 0) {
+			if(count($matches) > 0) {
 				list($full, $referenceParentField, $referenceModule, $referenceFieldName) = $matches;
 				$referenceModuleModel = Vtiger_Module_Model::getInstance($referenceModule);
 				$referenceFieldModel = Vtiger_Field_Model::getInstance($referenceFieldName, $referenceModuleModel);
@@ -168,7 +177,7 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
     /**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array<int|string, Vtiger_Record_Model> - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel) {
 		$db = PearDatabase::getInstance();
@@ -179,8 +188,11 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		require('user_privileges/user_privileges_'.$currentUser->id.'.php');
 		require('user_privileges/sharing_privileges_'.$currentUser->id.'.php');
+		/** @var array<int, int> $profileGlobalPermission */
 		
+		/** @var QueryGenerator $queryGenerator */
 		$queryGenerator = $this->get('query_generator');
+		/** @var ListViewController $listViewContoller */
 		$listViewContoller = $this->get('listview_controller');
 		$listViewFields = array('visibility','assigned_user_id');
 		

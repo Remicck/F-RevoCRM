@@ -67,7 +67,7 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 	/**
 	 * Function that create the exported file
 	 * @param Vtiger_Request $request
-	 * @param array $result
+	 * @param ADORecordSet $result
 	 * @param Vtiger_Module_Model $moduleModel
 	 * @return void
 	 */
@@ -82,6 +82,7 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 		header("Content-Disposition: attachment; filename={$fileName}.ics");
 
 		$timeZone = new iCalendar_timezone;
+		/** @var list<string> $timeZoneId split() は区切り文字が正しい正規表現なら false を返さない */
 		$timeZoneId = split('/', date_default_timezone_get());
 
 		if(!empty($timeZoneId[1])) {
@@ -103,10 +104,12 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 		$myiCal->add_component($timeZone);
 
 		while (!$result->EOF) {
+			/** @var array<string, string> $eventFields EOF でなければ現在の行 */
 			$eventFields = $result->fields;
 			$id = $eventFields['activityid'];
 			$type = $eventFields['activitytype'];
 			if($type != 'Task') {
+				/** @var array<string, string|int> $temp Calendar_Module_Model::setEventFieldsForExport() で入れたフィールド名 => 権限 */
 				$temp = $moduleModel->get('eventFields');
 				foreach($temp as $fieldName => $access) {
 					/* Priority property of ical is Integer
@@ -133,6 +136,7 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 				$iCalAlarm->assign_values($temp);
 				$iCalTask->add_component($iCalAlarm);
 			} else {
+				/** @var array<string, string|int> $temp Calendar_Module_Model::setTodoFieldsForExport() で入れたフィールド名 => 権限 */
 				$temp = $moduleModel->get('todoFields');
 				foreach($temp as $fieldName => $access) {
 					if($fieldName == 'priority'){
@@ -163,18 +167,25 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 	public function getExportQuery(Vtiger_Request $request) {
 		$query = parent::getExportQuery($request);
 
+		// preg_split() はパターンが正しければ false を返さない
+		/** @var list<string> $queryComponents */
 		$queryComponents = preg_split('/ FROM /i', $query);
+		// FROM が 1 つでないときは、元も未定義の変数（null）を preg_split() に渡して '' として扱っていた
+		$exportQuery = '';
 		if (php7_count($queryComponents) == 2) {
 			$exportQuery = "$queryComponents[0], vtiger_activity.activityid FROM $queryComponents[1]";
 		}
 
+		/** @var list<string> $queryComponents */
 		$queryComponents = preg_split('/ WHERE /i', $exportQuery);
 		$exportQuery = "$queryComponents[0] WHERE vtiger_activity.activitytype != 'Emails' AND $queryComponents[1]";
 
 		$orderByComponents = preg_split('/ ORDER BY /i', $exportQuery);
 		if (php7_count($orderByComponents) == 1) {
 			$limitQuery = '';
-			list($exportQuery, $limitQuery) = preg_split('/ LIMIT /i', $exportQuery);
+			/** @var list<string> $limitComponents */
+			$limitComponents = preg_split('/ LIMIT /i', $exportQuery);
+			list($exportQuery, $limitQuery) = $limitComponents;
 			$exportQuery = "$exportQuery ORDER BY str_to_date(concat(date_start,time_start),'%Y-%m-%d %H:%i:%s') DESC";
 
 			if ($limitQuery) {
@@ -187,6 +198,7 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 
 	/**
 	 * @param string $moduleName
+	 * @return array<string, Vtiger_Field_Model>
 	 */
 	public function moduleFieldInstances($moduleName) {
 		$skippedFields = array('contact_id', 'duration_hours', 'duration_minutes', 'recurringtype', 'reminder_time');
@@ -208,10 +220,14 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 	}
 
 	/**
+	 * @param array<string, mixed> $arr エクスポートする 1 行（列名 => 値）
 	 * @param string|null $format
+	 * @return array<string, mixed>
 	 */
 	public function sanitizeValues($arr, $format=null) {
+		/** @var int|string $activityId */
 		$activityId = $arr['activityid'];
+		/** @var array<string, string> $sanitizeValues */
 		$sanitizeValues = parent::sanitizeValues($arr,$format);
 
 		$startDateParts = explode(' ', $sanitizeValues['date_start']);
@@ -225,6 +241,7 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 		$sanitizeValues['activitytype'] = $arr['activitytype'];
 
 		$moduleModel = Vtiger_Module_Model::getInstance('Events');
+		/** @var Calendar_Record_Model $recordModel */
 		$recordModel = Vtiger_Record_Model::getInstanceById($activityId, $moduleModel);
 		$db = PearDatabase::getInstance();
 
@@ -275,6 +292,7 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 
 	/**
 	 * @param string|null $format
+	 * @return array<int, string>
 	 */
 	public function getHeaders($format=null) {
 		$translatedHeaders = array_unique(parent::getHeaders($format));

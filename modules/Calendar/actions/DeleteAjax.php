@@ -10,6 +10,9 @@
 
 class Calendar_DeleteAjax_Action extends Vtiger_DeleteAjax_Action {
 	
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$moduleParameter = $request->get('sourceModule');
@@ -46,6 +49,7 @@ class Calendar_DeleteAjax_Action extends Vtiger_DeleteAjax_Action {
 		$recordId = $request->get('record');
 		$recurringEditMode = $request->get('recurringEditMode');
 		
+		/** @var Calendar_Record_Model $recordModel */
 		$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 		$recordModel->set('recurringEditMode', $recurringEditMode);
 		if($request->get('calendarType') == 'SharedCalendar'){ // 共有カレンダーの場合, 共同参加者の予定もJavaScript側にて削除する

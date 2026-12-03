@@ -20,7 +20,7 @@ Class Calendar_Edit_View extends Vtiger_Edit_View {
 		$moduleName = $request->getModule();
 		$record = $request->get('record');
 
-		parent::checkPermission($request);
+		$permitted = parent::checkPermission($request);
 		if ($record) {
 			$activityModulesList = array('Calendar', 'Events');
 			$recordEntityName = getSalesEntityType($record);
@@ -29,6 +29,8 @@ Class Calendar_Edit_View extends Vtiger_Edit_View {
 				throw new AppException(vtranslate('LBL_PERMISSION_DENIED'));
 			}
 		}
+		// 元は何も返していなかった（呼び出し元は戻り値を使っていない）
+		return $permitted;
 	}
 
 	/**
@@ -39,6 +41,8 @@ Class Calendar_Edit_View extends Vtiger_Edit_View {
 
 		$recordId = $request->get('record');
 		if(!empty($recordId)) {
+			// checkPermission() で Calendar・Events のレコードだと確認済み
+			/** @var Calendar_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId);
 			$mode = $recordModel->getType();
 			$viewer = $this->getViewer ($request);
@@ -63,14 +67,18 @@ Class Calendar_Edit_View extends Vtiger_Edit_View {
 		$viewer = $this->getViewer ($request);
 		$record = $request->get('record');
 
+		// $moduleName は Events（process() から呼ばれる）
 		 if(!empty($record) && $request->get('isDuplicate') == true) {
+			/** @var Events_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($record, $moduleName);
 			$viewer->assign('MODE', '');
 		}else if(!empty($record)) {
+			/** @var Events_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($record, $moduleName);
 			$viewer->assign('MODE', 'edit');
 			$viewer->assign('RECORD_ID', $record);
 		} else {
+			/** @var Events_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 			$viewer->assign('MODE', '');
 		}
@@ -136,6 +144,8 @@ Class Calendar_Edit_View extends Vtiger_Edit_View {
 		$followUpStatus = $request->get('followup');
 		$eventStatus = $request->get('eventstatus');
 
+		// リクエストに無いときは、元も未定義の変数（null）をテンプレートに渡していた
+		$followUpDate = $followUpTime = null;
 		if(!empty($requestFollowUpDate)){
 			$followUpDate = $requestFollowUpDate;
 		}

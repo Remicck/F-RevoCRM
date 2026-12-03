@@ -13,12 +13,10 @@
  */
 class Calendar_DetailRecordStructure_Model extends Vtiger_DetailRecordStructure_Model {
     
-    private $picklistValueMap = array();
-    private $picklistRoleMap = array();
 
 	/**
 	 * Function to get the values in stuctured format
-	 * @return array - values in structure array('block'=>array(fieldinfo));
+	 * @return array<string, array<string, Vtiger_Field_Model>> - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
         $currentUsersModel = Users_Record_Model::getCurrentUserModel();

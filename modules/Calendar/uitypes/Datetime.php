@@ -11,7 +11,10 @@
 class Calendar_Datetime_UIType extends Vtiger_Datetime_UIType {
 	
 	/**
+	 * @param string $value
 	 * @param int|string|bool $record
+	 * @param Vtiger_Record_Model|false $recordInstance
+	 * @return string
 	 */
 	public function getDisplayValue($value, $record=false, $recordInstance=false) {
 		//Since date_start and due_date fields of calendar can have time appended or removed
@@ -23,6 +26,7 @@ class Calendar_Datetime_UIType extends Vtiger_Datetime_UIType {
 	}
 
 	/**
+	 * @param string $value
 	 * @return bool
 	 */
 	public function hasTimeComponent($value) {

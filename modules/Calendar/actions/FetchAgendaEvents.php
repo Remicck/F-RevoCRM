@@ -18,6 +18,7 @@ class Calendar_FetchAgendaEvents_Action extends Vtiger_BasicAjax_Action {
 	public function process(Vtiger_Request $request) {
 		$result = array();
 		$start = $request->get('startDate');
+		/** @var numeric-string $noOfDays 画面（JS）が送る日数 */
 		$noOfDays = $request->get('numOfDays');
 		$dbStartDateOject = DateTimeField::convertToDBTimeZone($start);
 		$dbStartDateTime = $dbStartDateOject->format('Y-m-d H:i:s');
@@ -97,17 +98,20 @@ class Calendar_FetchAgendaEvents_Action extends Vtiger_BasicAjax_Action {
 
 	/**
 	 * @param string $datetime
+	 * @param int|float|numeric-string $daysToAdd
 	 * @return string
 	 */
 	public function addDays($datetime, $daysToAdd) {
 		$datetime = strtotime($datetime);
 		$secondsDelta = 24 * 60 * 60 * $daysToAdd;
 		$futureDate = $datetime + $secondsDelta;
-		return date("Y-m-d H:i:s", $futureDate);
+		// date() も小数部を切り捨てて int にしていた
+		return date("Y-m-d H:i:s", (int) $futureDate);
 	}
 
 	/**
 	 * @param int|string $userId
+	 * @return list<string|null>
 	 */
 	protected function getGroupsIdsForUsers($userId) {
 		vimport('~~/include/utils/GetUserGroups.php');

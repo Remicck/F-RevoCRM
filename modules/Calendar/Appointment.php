@@ -16,34 +16,62 @@ require_once('modules/Calendar/Activity.php');
 class Appointment
 {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $duration_minute;
 
+	/** @var vt_DateTime|null */
 	var $start_time;
+	/** @var vt_DateTime|null */
 	var $end_time;
+	/** @var string|null */
 	var $subject;
+	/** @var array<int, string> */
 	var $participant;
+	/** @var array<int, string> */
 	var $participant_state;
+	/** @var string|null */
 	var $contact_name;
+	/** @var string|null */
 	var $account_id;
+	/** @var string|null */
 	var $account_name;
+	/** @var string|null */
 	var $creatorid;
+	/** @var string|null */
 	var $creator;
+	/** @var string|null */
 	var $owner;
+	/** @var string|null */
 	var $ownerid;
+	/** @var string|null */
 	var $assignedto;
+	/** @var string|null */
 	var $eventstatus;
+	/** @var string|null */
 	var $priority;
+	/** @var string|null */
 	var $activity_type;
+	/** @var string|null */
 	var $description;
+	/** @var string|null */
 	var $record;
+	/** @var string|null */
 	var $temphour;
+	/** @var string|null */
 	var $tempmin;
+	/** @var string|null */
 	var $image_name;
+	/** @var mixed */
 	var $formatted_datetime;
+	/** @var string|null */
 	var $duration_min;
+	/** @var string|null */
 	var $duration_hour;
+	/** @var bool */
 	var $shared = false;
+	/** @var string|null */
 	var $recurring;
+	/** @var string|null */
 	var $dur_hour;
         function __construct()
         {
@@ -61,9 +89,9 @@ class Appointment
 	
 	/** To get the events of the specified user and shared events
 	  * @param int|string $userid -- The user Id:: Type integer
-          * @param $from_datetime -- The start date Obj :: Type Array
-          * @param $to_datetime -- The end date Obj :: Type Array
-          * @param $view -- The calendar view :: Type String
+          * @param vt_DateTime $from_datetime -- The start date Obj :: Type Array
+          * @param vt_DateTime $to_datetime -- The end date Obj :: Type Array
+          * @param string $view -- The calendar view :: Type String
 	  * @returns $list :: Type Array
 	 * @return list<Appointment>
 	 */
@@ -73,6 +101,11 @@ class Appointment
 		global $current_user,$adb;
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+		/**
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 * @var array<int, int> $defaultOrgSharingPermission
+		 */
 		$and = "AND (
 					(
 						(
@@ -212,8 +245,8 @@ class Appointment
 
 
 	/** To read and set the events value in Appointment Obj
-          * @param $act_array -- The vtiger_activity array :: Type Array
-          * @param $view -- The calendar view :: Type String
+          * @param array<string, string> $act_array -- The vtiger_activity array :: Type Array
+          * @param string $view -- The calendar view :: Type String
          * @return void
          */
 	function readResult($act_array, $view)
@@ -298,8 +331,8 @@ class Appointment
 }
 
 /** To two array values
-  * @param $a -- The vtiger_activity array :: Type Array
-  * @param $b -- The vtiger_activity array :: Type Array
+  * @param Appointment $a -- The vtiger_activity array :: Type Array
+  * @param Appointment $b -- The vtiger_activity array :: Type Array
   * @returns value 0 or 1 or -1 depends on comparision result
  * @return int
  */
@@ -313,9 +346,13 @@ function compare($a,$b)
 }
 /**
  * @param string $fldname
+ * @param string $exist_val
+ * @return string
  */
 function getRoleBasesdPickList($fldname,$exist_val)
 {
+	// 権限の確認をしない分岐では元も未定義（null）のまま比較していた
+	$num_val = 0;
 	global $adb,$app_strings,$current_user;
 	$is_Admin = $current_user->is_admin;
 		if($is_Admin == 'off' && $fldname != '')

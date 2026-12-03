@@ -92,6 +92,7 @@ class Calendar_Import_View extends Vtiger_Import_View {
 						$activityFieldsList['eventstatus'] = 'Held';
 				}
 
+				/** @var Calendar_Record_Model $recordModel */
 				$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 				$recordModel->setData($activityFieldsList);
 				$recordModel->set('assigned_user_id', $userId);

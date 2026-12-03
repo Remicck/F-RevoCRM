@@ -12,6 +12,7 @@ class Calendar_Calendar_View extends Vtiger_Index_View {
 
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 		$viewer = $this->getViewer($request);
@@ -35,6 +36,9 @@ class Calendar_Calendar_View extends Vtiger_Index_View {
 		return 'CalendarViewPreProcess.tpl';
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$jsFileNames = array(
@@ -50,6 +54,9 @@ class Calendar_Calendar_View extends Vtiger_Index_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 
@@ -66,7 +73,7 @@ class Calendar_Calendar_View extends Vtiger_Index_View {
 	}
 
 	/**
-	 * @return null
+	 * @return void
 	 */
 	public function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
@@ -76,7 +83,9 @@ class Calendar_Calendar_View extends Vtiger_Index_View {
 		$viewer = $this->getViewer($request);
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		if($request->getMode() == 'Settings'){
-			return $this->getCalendarSettings($request);
+			// getCalendarSettings() は何も返さない（元も null を返していた）
+			$this->getCalendarSettings($request);
+			return;
 		}
 		$viewer->assign('CURRENT_USER', $currentUserModel);
 		$viewer->assign('IS_CREATE_PERMITTED', isPermitted('Calendar', 'CreateView'));

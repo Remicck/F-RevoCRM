@@ -25,12 +25,13 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to insert details about reminder in to Database
-	 * @param string $reminderSent
-	 * @param int $recurId
+	 * @param int|string $reminderSent 0 または 1
+	 * @param int|string $recurId
 	 * @param string $reminderMode like edit/delete
 	 * @return void
 	 */
 	public function setActivityReminder($reminderSent = 0, $recurId = '', $reminderMode = '') {
+		/** @var Activity $moduleInstance */
 		$moduleInstance = CRMEntity::getInstance($this->getModuleName());
 		$moduleInstance->activity_reminder($this->getId(), $this->get('reminder_time'), $reminderSent, $recurId, $reminderMode);
 	}
@@ -59,15 +60,17 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function returns recurring information for EditView
 	 * @param Vtiger_Request|bool $request
-	 * @return array - which contains recurring Information
+	 * @return array<string, mixed> - which contains recurring Information
 	 */
 	public function getRecurrenceInformation($request = false) {
 		$recurringObject = $this->getRecurringObject();
 
-		if ($request && !$request->get('id') && $request->get('repeat_frequency')) {
+		// true を渡すと元も get() の呼び出しで Error になっていた
+		if ($request instanceof Vtiger_Request && !$request->get('id') && $request->get('repeat_frequency')) {
 			$recurringObject = getrecurringObjValue();
 		}
 
+		$recurringData = array();
 		if ($recurringObject) {
 			$recurringData['recurringcheck'] = 'Yes';
 			$recurringData['repeat_frequency'] = $recurringObject->getRecurringFrequency();
@@ -110,6 +113,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to delete the current Record Model
+	 * @return list<int|string> 削除したレコードの ID
 	 */
 	public function delete() {
 		$adb = PearDatabase::getInstance();
@@ -117,6 +121,9 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 		$deletedRecords = array();
 		if(!empty($recurringEditMode) && $recurringEditMode != 'current') {
 			$recurringRecordsList = $this->getRecurringRecordsList();
+			// getRecurringRecordsList() は必ず 1 件の要素を返す
+			$parentRecurringId = null;
+			$childRecords = array();
 			foreach($recurringRecordsList as $parent=>$childs) {
 				$parentRecurringId = $parent;
 				$childRecords = $childs;
@@ -126,6 +133,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 				$childRecords = array_slice($childRecords, $parentKey[0]);
 			}
 			foreach($childRecords as $record) {
+				/** @var Calendar_Record_Model $recordModel */
 				$recordModel = $this->getInstanceById($record, $this->getModuleName());
 				$adb->pquery("DELETE FROM vtiger_activity_recurring_info WHERE activityid=? AND recurrenceid=?", array($parentRecurringId, $record));
 				$inviteeDeletedRecords = $recordModel->deleteInviteeRecord();
@@ -148,10 +156,11 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get recurring information for the current record in detail view
-	 * @return array - which contains Recurring Information
+	 * @return array<string, mixed> - which contains Recurring Information
 	 */
 	public function getRecurringDetails() {
 		$recurringObject = $this->getRecurringObject();
+		$recurringEndDate = null;
 		if ($recurringObject) {
 			$recurringInfoDisplayData = $recurringObject->getDisplayRecurringInfo();
 			$recurringInfoDisplayData['recurringcheck_raw'] = 'Yes';
@@ -170,7 +179,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the recurring object
-	 * @return Object - recurring object
+	 * @return RecurringType|false - recurring object
 	 */
 	public function getRecurringObject() {
 		$db = PearDatabase::getInstance();
@@ -186,6 +195,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function updates the Calendar Reminder popup's status
+	 * @param int $status
 	 * @return void
 	 */
 	public function updateReminderStatus($status=1) {
@@ -195,6 +205,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * Function to get parent recurring event Id
+	 * @return string|null
 	 */
 	public function getParentRecurringRecord() {
 		$adb = PearDatabase::getInstance();
@@ -206,6 +217,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get recurring records list
+	 * @return array<int|string, list<string|null>> 系列の親 ID => 系列の回の ID（系列が無いと親 ID は空文字になる）
 	 */
 	public function getRecurringRecordsList() {
 		$adb = PearDatabase::getInstance();
@@ -213,16 +225,20 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 		$recordId = $this->getId();
 		$result = $adb->pquery("SELECT * FROM vtiger_activity_recurring_info WHERE activityid=? OR activityid = (SELECT activityid FROM vtiger_activity_recurring_info WHERE recurrenceid=?)", array($recordId, $recordId));
 		$noofrows = $adb->num_rows($result);
+		/** @var string|null $parentRecurringId */
 		$parentRecurringId = $adb->query_result($result, 0,"activityid");
 		$childRecords = array();
 		for($i=0; $i<$noofrows; $i++) {
-			$childRecords[] = $adb->query_result($result, $i,"recurrenceid");
+			/** @var string|null $childRecord */
+			$childRecord = $adb->query_result($result, $i,"recurrenceid");
+			$childRecords[] = $childRecord;
 		}
 		$recurringRecordsList[$parentRecurringId] = $childRecords;
 		return $recurringRecordsList;
 	}
 	/**
 	 * 繰り返し予定の send_mail を系列全体に同期する
+	 * @param int|string $sendMailValue 0 または 1
 	 * @return void
 	 */
 	public function syncRecurringSendMail($sendMailValue) {
@@ -242,10 +258,10 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 		// 繰り返し系列の全レコードIDを取得
 		$recurringRecordsList = $this->getRecurringRecordsList();
 		$seriesRecordIds = array();
-		if (!empty($recurringRecordsList) && is_array($recurringRecordsList)) {
+		if (!empty($recurringRecordsList)) {
 			foreach ($recurringRecordsList as $parent => $childs) {
 				$seriesRecordIds[] = $parent;
-				if (!empty($childs) && is_array($childs)) {
+				if (!empty($childs)) {
 					foreach ($childs as $childId) {
 						$seriesRecordIds[] = $childId;
 					}
@@ -286,6 +302,9 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 		return false;
 	}
 	
+	/**
+	 * @return list<mixed> 削除した招待コピーの活動 ID
+	 */
 	public function deleteInviteeRecord() {
 		global $adb;
 		$deletedRecords = array();
@@ -320,6 +339,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 	// deleteInviteeRecord()にて削除するカレンダーが対象
 	/**
 	 * @param int|string $id
+	 * @return list<mixed>
 	 */
 	public function getInviteeRecordById($id) {
 		global $adb;
@@ -342,6 +362,9 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 		return $recordids;
 	}
 
+	/**
+	 * @return mixed false か、vtiger_activity.allday の値
+	 */
 	public function isAllDay() {
 		global $adb;
 		$isAllDay = false;

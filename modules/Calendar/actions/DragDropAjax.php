@@ -34,8 +34,12 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 		$moduleName = $request->getModule();
 		$activityType = $request->get('activitytype');
 		$recordId = $request->get('id');
+		// カレンダー画面（JS）が数値を送ってくる
+		/** @var numeric-string $dayDelta */
 		$dayDelta = $request->get('dayDelta');
+		/** @var numeric-string $minuteDelta */
 		$minuteDelta = $request->get('minuteDelta');
+		/** @var numeric-string|null $secondsDelta */
 		$secondsDelta = $request->get('secondsDelta',NULL);
 		$recurringEditMode = $request->get('recurringEditMode');
 		$is_allday = $request->get('allday');
@@ -51,6 +55,7 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 				$response->setResult($result);
 			} else {
 				$result = array('ispermitted'=>true,'error'=>false);
+				/** @var Calendar_Record_Model $record */
 				$record = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 				$record->set('mode','edit');
 
@@ -77,6 +82,8 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 
 				if(!empty($recurringEditMode) && $recurringEditMode != 'current') {
 					$recurringRecordsList = $record->getRecurringRecordsList();
+					// getRecurringRecordsList() は必ず 1 件の要素を返す
+					$childRecords = array();
 					foreach($recurringRecordsList as $parent=>$childs) {
 						$parentRecurringId = $parent;
 						$childRecords = $childs;
@@ -86,6 +93,7 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 						$childRecords = array_slice($childRecords, $parentKey[0]);
 					}
 					foreach($childRecords as $childId) {
+						/** @var Calendar_Record_Model $recordModel */
 						$recordModel = Vtiger_Record_Model::getInstanceById($childId, 'Events');
 						$recordModel->set('mode','edit');
 
@@ -146,7 +154,7 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 	}
 
 	/**
-	 * @param Vtiger_Record_Model $recordModel
+	 * @param Calendar_Record_Model $recordModel
 	 * @return void
 	 */
 	function setRecurrenceInfo($recordModel) {
@@ -193,8 +201,12 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 		$moduleName = $request->getModule();
 		$activityType = $request->get('activitytype');
 		$recordId = $request->get('id');
+		// カレンダー画面（JS）が数値を送ってくる
+		/** @var numeric-string $dayDelta */
 		$dayDelta = $request->get('dayDelta');
+		/** @var numeric-string $minuteDelta */
 		$minuteDelta = $request->get('minuteDelta');
+		/** @var numeric-string|null $secondsDelta */
 		$secondsDelta = $request->get('secondsDelta');
 		$recurringEditMode = $request->get('recurringEditMode');
 		$is_allday = $request->get('allday');
@@ -210,6 +222,7 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 				$response->setResult($result);
 			} else {
 				$result = array('ispermitted'=>true);
+				/** @var Calendar_Record_Model $record */
 				$record = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 				$record->set('mode','edit');
 
@@ -238,6 +251,8 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 
 				if (!empty($recurringEditMode) && $recurringEditMode != 'current') {
 					$recurringRecordsList = $record->getRecurringRecordsList();
+					// getRecurringRecordsList() は必ず 1 件の要素を返す
+					$childRecords = array();
 					foreach ($recurringRecordsList as $parent => $childs) {
 						$parentRecurringId = $parent;
 						$childRecords = $childs;
@@ -247,6 +262,7 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 						$childRecords = array_slice($childRecords, $parentKey[0]);
 					}
 					foreach ($childRecords as $childId) {
+						/** @var Calendar_Record_Model $recordModel */
 						$recordModel = Vtiger_Record_Model::getInstanceById($childId, 'Events');
 						$recordModel->set('mode', 'edit');
 
@@ -325,6 +341,9 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 	 */
 	/**
 	 * @param string $datetime
+	 * @param int|float|numeric-string $daysToAdd
+	 * @param int|float|numeric-string $minutesToAdd
+	 * @param int|float|numeric-string|null $secondsDelta
 	 * @return string
 	 */
 	public function changeDateTime($datetime,$daysToAdd,$minutesToAdd,$secondsDelta=NULL){
@@ -333,7 +352,8 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 			$secondsDelta = (60*$minutesToAdd)+(24*60*60*$daysToAdd);
 		}
 		$futureDate = $datetime+$secondsDelta;
-		$formatDate = date("Y-m-d H:i:s", $futureDate);
+		// date() も小数部を切り捨てて int にしていた
+		$formatDate = date("Y-m-d H:i:s", (int) $futureDate);
 		return $formatDate;
 	}
 

@@ -14,7 +14,7 @@ class Calendar_SaveFollowupAjax_Action extends Calendar_SaveAjax_Action {
 		$moduleName = $request->getModule();
 		$record = $request->get('record');
 
-		parent::checkPermission($request);
+		$permitted = parent::checkPermission($request);
 
 		if ($record) {
 			$activityModulesList = array('Calendar', 'Events','ProjectTask');
@@ -23,6 +23,8 @@ class Calendar_SaveFollowupAjax_Action extends Calendar_SaveAjax_Action {
 				throw new AppException(vtranslate('LBL_PERMISSION_DENIED'));
 			}
 		}
+		// 元は何も返していなかった（呼び出し元は戻り値を使っていない）
+		return $permitted;
 	}
 
     function __construct() {
@@ -111,6 +113,7 @@ class Calendar_SaveFollowupAjax_Action extends Calendar_SaveAjax_Action {
 			$response->setResult($result);
 			$response->emit();
 		}else{
+			/** @var Calendar_Record_Model $recordModel モジュールは Calendar か Events */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId,$moduleName);
 			$recordModel->set('mode','edit');
 			$activityType = $recordModel->get('activitytype');
@@ -152,7 +155,7 @@ class Calendar_SaveFollowupAjax_Action extends Calendar_SaveAjax_Action {
     }
 	
 	/**
-	 * @param Vtiger_Record_Model $recordModel
+	 * @param Calendar_Record_Model $recordModel
 	 * @return void
 	 */
 	function setRecurrenceInfo($recordModel) {

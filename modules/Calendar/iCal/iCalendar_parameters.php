@@ -17,6 +17,7 @@ class iCalendar_parameter {
     }
 
     /**
+     * @param string $parameter
      * @return string|null
      */
     function default_value($parameter) {
@@ -34,6 +35,8 @@ class iCalendar_parameter {
 
     /**
      * @param string $parameter
+     * @param iCalendar_property $parent_property
+     * @param string $value
      * @return bool|int|null
      */
     function is_valid_value(&$parent_property, $parameter, $value) {
@@ -42,7 +45,6 @@ class iCalendar_parameter {
             case 'ALTREP':
             case 'DIR':
                 return rfc2445_is_valid_value($value, RFC2445_TYPE_URI);
-            break;
 
             // These must be CAL-ADDRESS, which is equivalent to URI
             case 'DELEGATED-FROM':
@@ -50,28 +52,23 @@ class iCalendar_parameter {
             case 'MEMBER':
             case 'SENT-BY':
                 return rfc2445_is_valid_value($value, RFC2445_TYPE_CAL_ADDRESS);
-            break;
 
             // These are textual parameters, so the MUST NOT contain double quotes
             case 'CN':
                 return (strpos($value, '"') === false);
-            break;
 
             // These have enumerated legal values
             case 'CUTYPE':
                 $value = strtoupper($value);
                 return ($value == 'INDIVIDUAL' || $value == 'GROUP' || $value == 'RESOURCE' || $value == 'ROOM' || $value == 'UNKNOWN' || rfc2445_is_xname($value));
-            break;
 
             case 'ENCODING':
                 $value = strtoupper($value);
                 return ($value == '8BIT' || $value == 'BASE64' || rfc2445_is_xname($value));
-            break;
 
             case 'FBTYPE':
                 $value = strtoupper($value);
                 return ($value == 'FREE' || $value == 'BUSY' || $value == 'BUSY-UNAVAILABLE' || $value == 'BUSY-TENTATIVE' || rfc2445_is_xname($value));
-            break;
 
             case 'FMTTYPE':
                 $fmttypes = array(
@@ -113,7 +110,6 @@ class iCalendar_parameter {
                     return false;
                 }
                 return true;
-            break;
 
             case 'LANGUAGE':
                 $value = strtoupper($value);
@@ -127,7 +123,6 @@ class iCalendar_parameter {
                     }
                 }
                 return true;
-            break;
 
             case 'PARTSTAT':
                 $value = strtoupper($value);
@@ -135,49 +130,39 @@ class iCalendar_parameter {
                     case 'VEVENT':
                         return ($value == 'NEEDS-ACTION' || $value == 'ACCEPTED' || $value == 'DECLINED' || $value == 'TENTATIVE'
                                 || $value == 'DELEGATED' || rfc2445_is_xname($value));
-                    break;
                     case 'VTODO':
                         return ($value == 'NEEDS-ACTION' || $value == 'ACCEPTED' || $value == 'DECLINED' || $value == 'TENTATIVE'
                                 || $value == 'DELEGATED' || $value == 'COMPLETED' || $value == 'IN-PROCESS' || rfc2445_is_xname($value));
-                    break;
                     case 'VJOURNAL':
                         return ($value == 'NEEDS-ACTION' || $value == 'ACCEPTED' || $value == 'DECLINED' || rfc2445_is_xname($value));
-                    break;
                 }
                 return false;
-            break;
 
             case 'RANGE':
                 $value = strtoupper($value);
                 return ($value == 'THISANDPRIOR' || $value == 'THISANDFUTURE');
-            break;
 
             case 'RELATED':
                 $value = strtoupper($value);
                 return ($value == 'START' || $value == 'END');
-            break;
 
             case 'RELTYPE':
                 $value = strtoupper($value);
                 return ($value == 'PARENT' || $value == 'CHILD' || $value == 'SIBLING' || rfc2445_is_xname($value));
-            break;
 
             case 'ROLE':
                 $value = strtoupper($value);
                 return ($value == 'CHAIR' || $value == 'REQ-PARTICIPANT' || $value == 'OPT-PARTICIPANT' || $value == 'NON-PARTICIPANT' || rfc2445_is_xname($value));
-            break;
 
             case 'RSVP':
                 $value = strtoupper($value);
                 return ($value == 'TRUE' || $value == 'FALSE');
-            break;
 
             case 'TZID':
                 if(empty($value)) {
                     return false;
                 }
                 return (strcspn($value, '";:,') == strlen($value));
-            break;
 
             case 'VALUE':
                 $value = strtoupper($value);
@@ -185,12 +170,14 @@ class iCalendar_parameter {
                         $value == 'DATE-TIME' || $value == 'DURATION'   || $value == 'FLOAT'       || $value == 'INTEGER' ||
                         $value == 'PERIOD'    || $value == 'RECUR'      || $value == 'TEXT'        || $value == 'TIME'    ||
                         $value == 'URI'       || $value == 'UTC-OFFSET' || rfc2445_is_xname($value));
-            break;
         }
+        return null;
     }
 
     /**
      * @param string $parameter
+     * @param string $value
+     * @return string|null
      */
     function do_value_formatting($parameter, $value) {
         switch($parameter) {
@@ -202,13 +189,11 @@ class iCalendar_parameter {
             case 'MEMBER':
             case 'SENT-BY':
                 return '"'.$value.'"';
-            break;
 
             // Textual parameter types must be double quoted if they contain COLON, SEMICOLON
             // or COMMA. Quoting always sounds easier and standards-conformant though.
             case 'CN':
                 return '"'.$value.'"';
-            break;
 
             // Parameters with enumerated legal values, just make them all caps
             case 'CUTYPE':
@@ -224,16 +209,17 @@ class iCalendar_parameter {
             case 'RSVP':
             case 'VALUE':
                 return strtoupper($value);
-            break;
 
             // Parameters we shouldn't be messing with
             case 'TZID':
                 return $value;
-            break;
         }
+        return null;
     }
 
     /**
+     * @param string $parameter
+     * @param string $value
      * @return void
      */
     function undo_value_formatting($parameter, $value) {

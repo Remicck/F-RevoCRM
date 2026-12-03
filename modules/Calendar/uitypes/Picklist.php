@@ -12,6 +12,9 @@
 class Calendar_Picklist_UIType extends Vtiger_Picklist_UIType {
     
     
+    /**
+     * @return string
+     */
     public function getListSearchTemplateName() {
         
         $fieldName = $this->get('field')->get('name');

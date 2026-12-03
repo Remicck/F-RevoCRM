@@ -79,6 +79,7 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 
 	/**
 	 * @param bool $fetch
+	 * @return mixed $fetch が true なら HTML
 	 */
 	public function getContentsOfPriority(Vtiger_Request $request, $fetch = false) {
 		$moduleName = $request->getModule();
@@ -104,6 +105,9 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 		return $viewer->view('TaskManagementContents.tpl', $moduleName, $fetch);
 	}
 
+	/**
+	 * @return array<int|string, string> 優先度 => 色
+	 */
 	public function generateColors(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$module = Vtiger_Module_Model::getInstance($moduleName);
@@ -116,12 +120,14 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 				$colors[$key] = $this->getColor($key);
 			}
 		} else {
+			/** @var array<int|string, string> $colors 画面から送られた優先度 => 色 */
 			$colors = $request->get('colors');
 		}
 		return $colors;
 	}
 
 	/**
+	 * @param int|string $priority
 	 * @return string
 	 */
 	public function getColor($priority) {
@@ -137,6 +143,7 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 	}
 
 	/**
+	 * @param array<string, string|list<string>> $filters
 	 * @return void
 	 */
 	protected function setFiltersInSession($filters) {
@@ -149,7 +156,11 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 		$_SESSION['task_filters'] = $filters;
 	}
 
+	/**
+	 * @return array<string, string|list<string>>
+	 */
 	protected function getFiltersFromSession() {
+		/** @var array<string, string|list<string>>|null $filters */
 		$filters = $_SESSION['task_filters'];
 		if (!isset($filters)) {
 			$filters = array('status' => array(), 'date' => 'all', 'assigned_user_id' => array());
@@ -159,10 +170,13 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 
 	/**
 	 * @param Vtiger_Paging_Model $pagingModel
+	 * @return array<int|string, array<int|string, Vtiger_Record_Model>>
 	 */
 	public function filterRecords(Vtiger_Request $request, $pagingModel) {
 		$moduleName = $request->getModule();
+		/** @var Calendar_Module_Model $moduleModel */
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
+		/** @var array<string, string|list<string>> $filters 絞り込み（date・status・assigned_user_id など） */
 		$filters = $request->get('filters');
 		$this->setFiltersInSession($filters);
 		$conditions = array();
@@ -190,8 +204,12 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 									break;
 
 					case 'range' :	$conditions[$name] = array();
-									$startDate = new DateTimeField($filters['startRange'].' 00:00:00');
-									$endDate = new DateTimeField($filters['endRange'].' 23:59:59');
+									/** @var string $startRange */
+									$startRange = $filters['startRange'];
+									/** @var string $endRange */
+									$endRange = $filters['endRange'];
+									$startDate = new DateTimeField($startRange.' 00:00:00');
+									$endDate = new DateTimeField($endRange.' 23:59:59');
 
 									$conditions[$name]['comparator'] = 'bw';
 									$conditions[$name]['fieldName'] = 'due_date';

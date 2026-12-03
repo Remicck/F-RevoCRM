@@ -10,6 +10,9 @@
 
 class Calendar_QuickCreateAjax_View extends Vtiger_QuickCreateAjax_View {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$record = $request->get('record');
@@ -33,6 +36,7 @@ class Calendar_QuickCreateAjax_View extends Vtiger_QuickCreateAjax_View {
 		foreach($moduleList as $module) {
 			$info = array();
 
+			/** @var Calendar_Record_Model $recordModel Calendar か Events */
 			$recordModel = Vtiger_Record_Model::getCleanInstance($module);
 
 			//To enable popup edit support from calendar views
@@ -40,6 +44,7 @@ class Calendar_QuickCreateAjax_View extends Vtiger_QuickCreateAjax_View {
 				$recordId = $request->get('record','');
 				$mode = $request->get('mode');
 				if($mode === 'edit' && !empty($recordId)) {
+					/** @var Calendar_Record_Model $recordModel */
 					$recordModel = Vtiger_Record_Model::getInstanceById($recordId,$moduleName);
 					$viewer = $this->getViewer ($request);
 					$viewer->assign('IS_ALLDAY', $recordModel->isAllDay());
@@ -76,6 +81,7 @@ class Calendar_QuickCreateAjax_View extends Vtiger_QuickCreateAjax_View {
 			$picklistDependencyDatasource[$module] = Vtiger_DependencyPicklist::getPicklistDependencyDatasource($module);
 		}
 
+		/** @var Events_Record_Model $recordModel ループの最後が Events なので Events のレコード */
 		$existingRelatedContacts = $recordModel->getRelatedContactInfo();
 
 		//To add contact ids that is there in the request . Happens in gotoFull form mode of quick create

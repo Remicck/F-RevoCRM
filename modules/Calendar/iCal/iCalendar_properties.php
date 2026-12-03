@@ -2,18 +2,26 @@
 
 class iCalendar_property {
     // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    /** @var string */
     public $name;
+    /** @var int|null */
     public $val_type;
 
     // Properties can have parameters, but cannot have other properties or components
 
+    /** @var string|null */
     var $parent_component = NULL;
+    /** @var string|int|null */
     var $value            = NULL;
+    /** @var array<string, string|list<string>>|null */
     var $parameters       = NULL;
+    /** @var array<string, int>|null */
     var $valid_parameters = NULL;
 
     // These are common for 95% of properties, so define them here and override as necessary
+    /** @var bool */
     var $val_multi        = false;
+    /** @var string|int|null */
     var $val_default      = NULL;
 
     /**
@@ -30,24 +38,26 @@ class iCalendar_property {
     // If some property needs extra care with its parameters, override this
     // IMPORTANT: the parameter name MUST BE CAPITALIZED!
     /**
+     * @param string|list<string> $value
      * @param string $parameter
      * @return bool|int|null
      */
     function is_valid_parameter($parameter, $value) {
 
+        $iCalendarParameter = new iCalendar_parameter();
         if(is_array($value)) {
-            if(!iCalendar_parameter::multiple_values_allowed($parameter)) {
+            if(!$iCalendarParameter->multiple_values_allowed($parameter)) {
                 return false;
             }
             foreach($value as $item) {
-                if(!iCalendar_parameter::is_valid_value($this, $parameter, $item)) {
+                if(!$iCalendarParameter->is_valid_value($this, $parameter, $item)) {
                     return false;
                 }
             }
             return true;
         }
 
-        return iCalendar_parameter::is_valid_value($this, $parameter, $value);
+        return $iCalendarParameter->is_valid_value($this, $parameter, $value);
     }
 
     /**
@@ -60,6 +70,7 @@ class iCalendar_property {
     // If some property is very picky about its values, it should do the work itself
     // Only data type validation is done here
     /**
+     * @param string|int|list<string|int> $value
      * @return bool|int
      */
     function is_valid_value($value) {
@@ -79,11 +90,15 @@ class iCalendar_property {
         return rfc2445_is_valid_value($value, $this->val_type);
     }
 
+    /**
+     * @return string|int|null
+     */
     function default_value() {
         return $this->val_default;
     }
 
     /**
+     * @param string $componentname
      * @return bool
      */
     function set_parent_component($componentname) {
@@ -96,6 +111,7 @@ class iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function set_value($value) {
@@ -116,12 +132,17 @@ class iCalendar_property {
         return false;
     }
 
+    /**
+     * @return string|list<string>
+     */
     function get_value() {
         // First of all, assume that we have multiple values
-        $valarray = explode('\\,', $this->value);
+        $valarray = explode('\\,', (string) $this->value);
 
         // Undo transparent formatting
-        $replace_function = create_function('$a', 'return rfc2445_undo_value_formatting($a, '.$this->val_type.');');
+        // create_function() は PHP 8 で削除されたため、同じ処理をクロージャで書いた
+        $val_type = $this->val_type;
+        $replace_function = function($a) use ($val_type) { return rfc2445_undo_value_formatting($a, $val_type); };
 //        $replace_function = function($a) { return rfc2445_undo_value_formatting($a, '.$this->val_type.'); };
 
         $valarray = array_map($replace_function, $valarray);
@@ -137,6 +158,8 @@ class iCalendar_property {
     }
 
     /**
+     * @param string $name
+     * @param string|list<string> $value
      * @return bool
      */
     function set_parameter($name, $value) {
@@ -159,28 +182,36 @@ class iCalendar_property {
             return false;
         }
 
+        // is_valid_parameter() を通った引数名は、すべて do_value_formatting() で文字列が返る
+        $iCalendarParameter = new iCalendar_parameter();
         if(is_array($value)) {
             foreach($value as $key => $element) {
-                $value[$key] = iCalendar_parameter::do_value_formatting($name, $element);
+                $value[$key] = (string) $iCalendarParameter->do_value_formatting($name, $element);
             }
         }
         else {
-            $value = iCalendar_parameter::do_value_formatting($name, $value);
+            $value = (string) $iCalendarParameter->do_value_formatting($name, $value);
         }
 
         $this->parameters[$name] = $value;
 
         // Special case: if we just changed the VALUE parameter, reflect this
         // in the object's status so that it only accepts correct type values
-        if($name == 'VALUE') {
+        if($name == 'VALUE' && is_string($value)) {
             // TODO: what if this invalidates an already-set value?
-            $this->val_type = constant('RFC2445_TYPE_'.str_replace('-', '_', $value));
+            /** @var int $val_type RFC2445_TYPE_* の定数 */
+            $val_type = constant('RFC2445_TYPE_'.str_replace('-', '_', $value));
+            $this->val_type = $val_type;
         }
 
         return true;
 
     }
 
+    /**
+     * @param string $name
+     * @return string|list<string>|null
+     */
     function get_parameter($name) {
 
         // Uppercase
@@ -236,7 +267,9 @@ class iCalendar_property {
 
 class iCalendar_property_calscale extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'CALSCALE';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -249,6 +282,7 @@ class iCalendar_property_calscale extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
@@ -259,7 +293,9 @@ class iCalendar_property_calscale extends iCalendar_property {
 
 class iCalendar_property_method extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'METHOD';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -272,6 +308,7 @@ class iCalendar_property_method extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
@@ -284,8 +321,11 @@ class iCalendar_property_method extends iCalendar_property {
 
 class iCalendar_property_prodid extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'PRODID';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
+    /** @var string|int|null */
     var $val_default = NULL;
 
     /**
@@ -302,8 +342,11 @@ class iCalendar_property_prodid extends iCalendar_property {
 
 class iCalendar_property_version extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'VERSION';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
+    /** @var string|int|null */
     var $val_default = '2.0';
 
     /**
@@ -316,6 +359,7 @@ class iCalendar_property_version extends iCalendar_property {
     }
 
     /**
+     * @param string|int|float|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
@@ -329,7 +373,9 @@ class iCalendar_property_version extends iCalendar_property {
 
 class iCalendar_property_attach extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'ATTACH';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_URI;
 
     /**
@@ -359,6 +405,8 @@ class iCalendar_property_attach extends iCalendar_property {
     }
 
     /**
+     * @param string $parameter
+     * @param string|list<string> $value
      * @return bool
      */
     function is_valid_parameter($parameter, $value) {
@@ -369,11 +417,12 @@ class iCalendar_property_attach extends iCalendar_property {
             return false;
         }
 
-        if($parameter === 'ENCODING' && strtoupper($value) != 'BASE64') {
+        // 配列は parent::is_valid_parameter() で false になっている（ENCODING・VALUE は複数値不可）
+        if($parameter === 'ENCODING' && (is_array($value) || strtoupper($value) != 'BASE64')) {
             return false;
         }
 
-        if($parameter === 'VALUE' && strtoupper($value) != 'BINARY') {
+        if($parameter === 'VALUE' && (is_array($value) || strtoupper($value) != 'BINARY')) {
             return false;
         }
 
@@ -383,8 +432,11 @@ class iCalendar_property_attach extends iCalendar_property {
 
 class iCalendar_property_categories extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'CATEGORIES';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
+    /** @var bool */
     var $val_multi   = true;
 
     /**
@@ -400,8 +452,11 @@ class iCalendar_property_categories extends iCalendar_property {
 
 class iCalendar_property_class extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'CLASS';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
+    /** @var string|int|null */
     var $val_default = 'PUBLIC';
 	
     /**
@@ -413,10 +468,15 @@ class iCalendar_property_class extends iCalendar_property {
         );
     }
 	/**
+	 * @param string|int|list<string|int> $value
 	 * @return bool
 	 */
 	function is_valid_value($value) {
-     	$value = strtoupper($value);
+        // 配列は strtoupper() で TypeError になっていた
+        if(is_array($value)) {
+            return false;
+        }
+     	$value = strtoupper((string) $value);
        // If this is not an xname, it is case-sensitive
         return ($value === 'PUBLIC' || $value === 'PRIVATE' || $value === 'CONFIDENTIAL' || rfc2445_is_xname(strtoupper($value)));
     }
@@ -424,7 +484,9 @@ class iCalendar_property_class extends iCalendar_property {
 
 class iCalendar_property_comment extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'COMMENT';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -441,7 +503,9 @@ class iCalendar_property_comment extends iCalendar_property {
 
 class iCalendar_property_description extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'DESCRIPTION';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -458,7 +522,9 @@ class iCalendar_property_description extends iCalendar_property {
 
 class iCalendar_property_geo extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'GEO';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -473,6 +539,7 @@ class iCalendar_property_geo extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
@@ -490,12 +557,14 @@ class iCalendar_property_geo extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function set_value($value) {
         // Must override this, otherwise the semicolon separating
         // the two floats would get auto-quoted, which is illegal
-        if($this->is_valid_value($value)) {
+        // 文字列以外は is_valid_value() が false を返す
+        if(is_string($value) && $this->is_valid_value($value)) {
             $this->value = $value;
             return true;
         }
@@ -507,7 +576,9 @@ class iCalendar_property_geo extends iCalendar_property {
 
 class iCalendar_property_location extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'LOCATION';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -524,7 +595,9 @@ class iCalendar_property_location extends iCalendar_property {
 
 class iCalendar_property_percent_complete extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'PERCENT-COMPLETE';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_INTEGER;
 
     /**
@@ -537,6 +610,7 @@ class iCalendar_property_percent_complete extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
@@ -552,7 +626,9 @@ class iCalendar_property_percent_complete extends iCalendar_property {
 
 class iCalendar_property_priority extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'PRIORITY';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -565,6 +641,7 @@ class iCalendar_property_priority extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
@@ -580,8 +657,11 @@ class iCalendar_property_priority extends iCalendar_property {
 
 class iCalendar_property_resources extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'RESOURCES';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
+    /** @var bool */
     var $val_multi   = true;
 
     /**
@@ -598,7 +678,9 @@ class iCalendar_property_resources extends iCalendar_property {
 
 class iCalendar_property_status extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'STATUS';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -631,7 +713,9 @@ class iCalendar_property_status extends iCalendar_property {
 
 class iCalendar_property_summary extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'SUMMARY';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -651,7 +735,9 @@ class iCalendar_property_summary extends iCalendar_property {
 
 class iCalendar_property_completed extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'COMPLETED';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_DATE_TIME;
 
     /**
@@ -664,20 +750,23 @@ class iCalendar_property_completed extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
-        if(!parent::is_valid_value($value)) {
+        if(!parent::is_valid_value($value) || is_array($value)) {
             return false;
         }
         // Time MUST be in UTC format
-        return(substr($value, -1) == 'Z');
+        return(substr((string) $value, -1) == 'Z');
     }
 }
 
 class iCalendar_property_dtend extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'DTEND';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_DATE_TIME;
 
     /**
@@ -692,15 +781,16 @@ class iCalendar_property_dtend extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
-        if(!parent::is_valid_value($value)) {
+        if(!parent::is_valid_value($value) || is_array($value)) {
             return false;
         }
 
         // If present in a FREEBUSY component, must be in UTC format
-        if($this->parent_component == 'VFREEBUSY' && substr($value, -1) != 'Z') {
+        if($this->parent_component == 'VFREEBUSY' && substr((string) $value, -1) != 'Z') {
             return false;
         }
 
@@ -709,6 +799,8 @@ class iCalendar_property_dtend extends iCalendar_property {
     }
 
     /**
+     * @param string $parameter
+     * @param string|list<string> $value
      * @return bool
      */
     function is_valid_parameter($parameter, $value) {
@@ -728,7 +820,9 @@ class iCalendar_property_dtend extends iCalendar_property {
 
 class iCalendar_property_due extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'DUE';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_DATE_TIME;
 
     /**
@@ -743,15 +837,16 @@ class iCalendar_property_due extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
-        if(!parent::is_valid_value($value)) {
+        if(!parent::is_valid_value($value) || is_array($value)) {
             return false;
         }
 
         // If present in a FREEBUSY component, must be in UTC format
-        if($this->parent_component == 'VFREEBUSY' && substr($value, -1) != 'Z') {
+        if($this->parent_component == 'VFREEBUSY' && substr((string) $value, -1) != 'Z') {
             return false;
         }
 
@@ -760,6 +855,8 @@ class iCalendar_property_due extends iCalendar_property {
     }
 
     /**
+     * @param string $parameter
+     * @param string|list<string> $value
      * @return bool
      */
     function is_valid_parameter($parameter, $value) {
@@ -779,7 +876,9 @@ class iCalendar_property_due extends iCalendar_property {
 
 class iCalendar_property_dtstart extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'DTSTART';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_DATE_TIME;
 
     /**
@@ -796,14 +895,15 @@ class iCalendar_property_dtstart extends iCalendar_property {
     // TODO: unimplemented stuff when parent is a VTIMEZONE component
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
-        if(!parent::is_valid_value($value)) {
+        if(!parent::is_valid_value($value) || is_array($value)) {
             return false;
         }
         // If present in a FREEBUSY component, must be in UTC format
-        if($this->parent_component == 'VFREEBUSY' && substr($value, -1) != 'Z') {
+        if($this->parent_component == 'VFREEBUSY' && substr((string) $value, -1) != 'Z') {
             return false;
         }
 
@@ -811,6 +911,8 @@ class iCalendar_property_dtstart extends iCalendar_property {
     }
 
     /**
+     * @param string $parameter
+     * @param string|list<string> $value
      * @return bool
      */
     function is_valid_parameter($parameter, $value) {
@@ -829,7 +931,9 @@ class iCalendar_property_dtstart extends iCalendar_property {
 
 class iCalendar_property_duration extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'DURATION';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_DURATION;
 
     /**
@@ -842,10 +946,12 @@ class iCalendar_property_duration extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
-        if(!parent::is_valid_value($value)) {
+        // DURATION 型は文字列以外を parent::is_valid_value() で false にしている
+        if(!parent::is_valid_value($value) || !is_string($value)) {
             return false;
         }
 
@@ -856,8 +962,11 @@ class iCalendar_property_duration extends iCalendar_property {
 
 class iCalendar_property_freebusy extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'FREEBUSY';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_PERIOD;
+    /** @var bool */
     var $val_multi   = true;
 
     /**
@@ -871,19 +980,22 @@ class iCalendar_property_freebusy extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
-        if(!parent::is_valid_value($value)) {
+        // 配列（複数値）は strpos() で TypeError になっていた
+        if(!parent::is_valid_value($value) || is_array($value)) {
             return false;
         }
 
-        $pos = strpos($value, '/'); // We know there's only one / in there
-        if($value[pos - 1] != 'Z') {
+        $value = (string) $value;
+        $pos = (int) strpos($value, '/'); // We know there's only one / in there
+        if($value[$pos - 1] != 'Z') {
             // Start time MUST be in UTC
             return false;
         }
-        if($value[pos + 1] != 'P' && $value[-1] != 'Z') {
+        if($value[$pos + 1] != 'P' && $value[-1] != 'Z') {
             // If the second part is not a period, it MUST be in UTC
             return false;
         }
@@ -896,8 +1008,11 @@ class iCalendar_property_freebusy extends iCalendar_property {
 
 class iCalendar_property_transp extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'TRANSP';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
+    /** @var string|int|null */
     var $val_default = 'OPAQUE';
 
     /**
@@ -910,6 +1025,7 @@ class iCalendar_property_transp extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
@@ -925,7 +1041,9 @@ class iCalendar_property_transp extends iCalendar_property {
 
 class iCalendar_property_attendee extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'ATTENDEE';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_CAL_ADDRESS;
 
     // TODO: MUST NOT be specified when the calendar object has METHOD=PUBLISH
@@ -952,6 +1070,7 @@ class iCalendar_property_attendee extends iCalendar_property {
     }
 
     /**
+     * @param string $componentname
      * @return bool
      */
     function set_parent_component($componentname) {
@@ -974,7 +1093,9 @@ class iCalendar_property_attendee extends iCalendar_property {
 
 class iCalendar_property_contact extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'CONTACT';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -991,7 +1112,9 @@ class iCalendar_property_contact extends iCalendar_property {
 
 class iCalendar_property_organizer extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'ORGANIZER';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_CAL_ADDRESS;
 
     /**
@@ -1034,7 +1157,9 @@ class iCalendar_property_recurrence_id extends iCalendar_property {
    recurrence set.
 */
 
+    /** @var string */
     var $name        = 'RECURRENCE-ID';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_DATE_TIME;
 
     /**
@@ -1050,6 +1175,8 @@ class iCalendar_property_recurrence_id extends iCalendar_property {
     }
 
     /**
+     * @param string $parameter
+     * @param string|list<string> $value
      * @return bool
      */
     function is_valid_parameter($parameter, $value) {
@@ -1070,7 +1197,9 @@ class iCalendar_property_recurrence_id extends iCalendar_property {
 
 class iCalendar_property_related_to extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'RELATED-TO';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     // TODO: the value of this property must reference another component's UID
@@ -1088,7 +1217,9 @@ class iCalendar_property_related_to extends iCalendar_property {
 
 class iCalendar_property_url extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'URL';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_URI;
 
     /**
@@ -1103,7 +1234,9 @@ class iCalendar_property_url extends iCalendar_property {
 
 class iCalendar_property_uid extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'UID';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -1126,8 +1259,11 @@ class iCalendar_property_uid extends iCalendar_property {
 
 class iCalendar_property_exdate extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'EXDATE';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_DATE_TIME;
+    /** @var bool */
     var $val_multi   = true;
 
     /**
@@ -1142,6 +1278,8 @@ class iCalendar_property_exdate extends iCalendar_property {
     }
 
     /**
+     * @param string $parameter
+     * @param string|list<string> $value
      * @return bool
      */
     function is_valid_parameter($parameter, $value) {
@@ -1162,7 +1300,9 @@ class iCalendar_property_exdate extends iCalendar_property {
 
 class iCalendar_property_exrule extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'EXRULE';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_RECUR;
 
     /**
@@ -1177,8 +1317,11 @@ class iCalendar_property_exrule extends iCalendar_property {
 
 class iCalendar_property_rdate extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'RDATE';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_DATE_TIME;
+    /** @var bool */
     var $val_multi   = true;
 
     /**
@@ -1193,6 +1336,8 @@ class iCalendar_property_rdate extends iCalendar_property {
     }
 
     /**
+     * @param string $parameter
+     * @param string|list<string> $value
      * @return bool
      */
     function is_valid_parameter($parameter, $value) {
@@ -1213,7 +1358,9 @@ class iCalendar_property_rdate extends iCalendar_property {
 
 class iCalendar_property_rrule extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'RRULE';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_RECUR;
 
     /**
@@ -1233,7 +1380,9 @@ class iCalendar_property_rrule extends iCalendar_property {
 
 class iCalendar_property_created extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'CREATED';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_DATE_TIME;
 
     /**
@@ -1246,20 +1395,23 @@ class iCalendar_property_created extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
-        if(!parent::is_valid_value($value)) {
+        if(!parent::is_valid_value($value) || is_array($value)) {
             return false;
         }
         // Time MUST be in UTC format
-        return(substr($value, -1) == 'Z');
+        return(substr((string) $value, -1) == 'Z');
     }
 }
 
 class iCalendar_property_dtstamp extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'DTSTAMP';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_DATE_TIME;
 
     /**
@@ -1272,19 +1424,22 @@ class iCalendar_property_dtstamp extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
-        if(!parent::is_valid_value($value)) {
+        if(!parent::is_valid_value($value) || is_array($value)) {
             return false;
         }
         // Time MUST be in UTC format
-        return(substr($value, -1) == 'Z');
+        return(substr((string) $value, -1) == 'Z');
     }
 }
 
 class iCalendar_property_last_modified extends iCalendar_property {
+    /** @var string */
     var $name        = 'LAST-MODIFIED';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_DATE_TIME;
 
     /**
@@ -1297,21 +1452,25 @@ class iCalendar_property_last_modified extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
-        if(!parent::is_valid_value($value)) {
+        if(!parent::is_valid_value($value) || is_array($value)) {
             return false;
         }
         // Time MUST be in UTC format
-        return(substr($value, -1) == 'Z');
+        return(substr((string) $value, -1) == 'Z');
     }
 }
 
 class iCalendar_property_sequence extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'SEQUENCE';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_INTEGER;
+    /** @var string|int|null */
     var $val_default = 0;
 
     /**
@@ -1324,6 +1483,7 @@ class iCalendar_property_sequence extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
@@ -1340,7 +1500,9 @@ class iCalendar_property_sequence extends iCalendar_property {
 
 class iCalendar_property_x extends iCalendar_property {
 
+    /** @var string */
     var $name        = RFC2445_XNAME;
+    /** @var int|null */
     var $val_type    = NULL;
 
     /**
@@ -1377,7 +1539,9 @@ class iCalendar_property_request_status extends iCalendar_property {
     // cannot be used in this case. As an exception, the value passed
     // to this property MUST be already escaped.
 
+    /** @var string */
     var $name        = 'REQUEST-STATUS';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -1391,6 +1555,7 @@ class iCalendar_property_request_status extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function is_valid_value($value) {
@@ -1495,11 +1660,13 @@ class iCalendar_property_request_status extends iCalendar_property {
     }
 
     /**
+     * @param string|int|list<string|int> $value
      * @return bool
      */
     function set_value($value) {
         // Must override this, otherwise the value would be quoted again
-        if($this->is_valid_value($value)) {
+        // 文字列以外は is_valid_value() が false を返す
+        if(is_string($value) && $this->is_valid_value($value)) {
             $this->value = $value;
             return true;
         }
@@ -1511,7 +1678,9 @@ class iCalendar_property_request_status extends iCalendar_property {
 
 class iCalendar_property_trigger extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'TRIGGER';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -1526,7 +1695,9 @@ class iCalendar_property_trigger extends iCalendar_property {
 
 class iCalendar_property_action extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'ACTION';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -1542,7 +1713,9 @@ class iCalendar_property_action extends iCalendar_property {
 
 class iCalendar_property_x_wr_alarmuid extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'X_WR_ALARMUID';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -1557,7 +1730,9 @@ class iCalendar_property_x_wr_alarmuid extends iCalendar_property {
 
 class iCalendar_property_tzoffsetto extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'TZOFFSETTO';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**
@@ -1572,7 +1747,9 @@ class iCalendar_property_tzoffsetto extends iCalendar_property {
 
 class iCalendar_property_daylightc extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'DAYLIGHTC';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_INTEGER;
 
     /**
@@ -1587,7 +1764,9 @@ class iCalendar_property_daylightc extends iCalendar_property {
 
 class iCalendar_property_standardc extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'STANDARDC';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_INTEGER;
 
     /**
@@ -1602,7 +1781,9 @@ class iCalendar_property_standardc extends iCalendar_property {
 
 class iCalendar_property_tzid extends iCalendar_property {
 
+    /** @var string */
     var $name        = 'TZID';
+    /** @var int|null */
     var $val_type    = RFC2445_TYPE_TEXT;
 
     /**

@@ -33,6 +33,7 @@ class Activity extends CRMEntity {
 	var $db;
 	var $table_name = "vtiger_activity";
 	var $table_index= 'activityid';
+	/** @var string */
 	var $reminder_table = 'vtiger_activity_reminder';
 	var $tab_name = Array('vtiger_crmentity','vtiger_activity','vtiger_activitycf');
 
@@ -42,6 +43,7 @@ class Activity extends CRMEntity {
 	var $sortby_fields = Array('subject','due_date','date_start','smownerid','activitytype','lastname');	//Sorting is added for due date and start date
 
 	// This is used to retrieve related vtiger_fields from form posts.
+	/** @var list<string> */
 	var $additional_column_fields = Array('assigned_user_name', 'assigned_user_id', 'contactname', 'contact_phone', 'contact_email', 'parent_name');
 
 	/**
@@ -65,6 +67,7 @@ class Activity extends CRMEntity {
 	   'Contact Name'=>Array('contactdetails'=>'lastname')
 	   );
 
+	   /** @var list<string> */
 	   var $range_fields = Array(
 		'name',
 		'date_modified',
@@ -102,6 +105,7 @@ class Activity extends CRMEntity {
 
 	// Used when enabling/disabling the mandatory fields for the module.
 	// Refers to vtiger_field.fieldname values.
+	/** @var list<string> */
 	var $mandatory_fields = Array('createdtime', 'modifiedtime', 'subject', 'assigned_user_id','date_start','due_date','eventstatus','taskstatus','activitytype','reminder_time','recurringtype');
 
 	//Added these variables which are used as default order by and sortorder in ListView
@@ -116,6 +120,7 @@ class Activity extends CRMEntity {
 	var $is_allday = null;
 
 	// 招待書にコピーしないフィールドの一覧を定義（更新時のみ）
+	/** @var list<string> */
 	var $notCopyFields = array(
 		'id',
 		'selectedusers',
@@ -154,10 +159,15 @@ class Activity extends CRMEntity {
 		$this->setAllDay();
 
 		// 参加者情報をまとめる
+		// else 側（DB から読む場合）では元から未定義（null）のまま比較していた
+		$smownerid = null;
 		if(empty($this->invitee_array) && array_key_exists('inviteesid', $_REQUEST)) {// カレンダーからの遷移の場合
+			/** @var string $selected_users_string ; 区切りのユーザー ID */
 			$selected_users_string =  $_REQUEST['inviteesid'];
 			$this->invitee_array = explode(';',$selected_users_string);
+			/** @var int|string $smownerid */
 			$smownerid = $this->column_fields['assigned_user_id'];
+			/** @var int|string $request_assigned_user_id */
 			$request_assigned_user_id = $_REQUEST['assigned_user_id'];
 			if(!in_array($smownerid, $this->invitee_array)) {
 				$this->invitee_array[] = $smownerid;
@@ -173,8 +183,12 @@ class Activity extends CRMEntity {
 				}
 			}
 		} else if(empty($this->invitee_array) && php7_count($_REQUEST['selectedusers']) > 0){// 概要欄や関連からの遷移の場合
-			$this->invitee_array = $_REQUEST['selectedusers'];
+			/** @var array<int, int|string> $selectedusers */
+			$selectedusers = $_REQUEST['selectedusers'];
+			$this->invitee_array = $selectedusers;
+			/** @var int|string $smownerid */
 			$smownerid = $this->column_fields['assigned_user_id'];
+			/** @var int|string $request_assigned_user_id */
 			$request_assigned_user_id = $_REQUEST['assigned_user_id'];
 			if(!in_array($smownerid, $this->invitee_array)) {
 				$this->invitee_array[] = $smownerid;
@@ -197,7 +211,7 @@ class Activity extends CRMEntity {
 		$database_smownerid = $this->getBeforeAssignedUserID();
 		if ( $database_smownerid > 0 && $smownerid != $database_smownerid ) {
 			//削除してつめる
-			$this->invitee_array = array_diff($this->invitee_array, array($database_smownerid));
+			$this->invitee_array = array_diff($this->invitee_array ?? array(), array($database_smownerid));
 			$this->invitee_array = array_values($this->invitee_array);
 		}
 
@@ -219,7 +233,9 @@ class Activity extends CRMEntity {
 		if(empty($_REQUEST['isDragDrop'])){
 			if(isset($_REQUEST['contactidlist']) && $_REQUEST['contactidlist'] != '') {
 				$adb->pquery( 'DELETE from vtiger_cntactivityrel WHERE activityid = ?', array($recordId));
-				$contactIdsList = explode (';', $_REQUEST['contactidlist']);
+				/** @var string $contactidlist ; 区切りの顧客担当者 ID */
+				$contactidlist = $_REQUEST['contactidlist'];
+				$contactIdsList = explode (';', $contactidlist);
 				$count = php7_count($contactIdsList);
 				$params=array();
 				$sql = 'INSERT INTO vtiger_cntactivityrel VALUES ';
@@ -248,7 +264,8 @@ class Activity extends CRMEntity {
 		}
 
 		$recur_type='';
-		if(($recur_type == "--None--" || $recur_type == '') && $this->mode == "edit")
+		// $recur_type は直前で '' にしているので、条件は常に mode が edit かどうかだけ
+		if($this->mode == "edit")
 		{
 			$sql = 'delete  from vtiger_recurringevents where activityid=?';
 			$adb->pquery($sql, array($this->id));
@@ -257,7 +274,10 @@ class Activity extends CRMEntity {
 		//Insert into vtiger_recurring event table
 		if(isset($this->column_fields['recurringtype']) && $this->column_fields['recurringtype']!='' && $this->column_fields['recurringtype']!='--None--')
 		{
-			$recur_type = trim($this->column_fields['recurringtype']);
+			/** @var string $recurringtype */
+			$recurringtype = $this->column_fields['recurringtype'];
+			$recur_type = trim($recurringtype);
+			/** @var RecurringType|null $recur_data */
 			$recur_data = getrecurringObjValue();
 			if(is_object($recur_data))
 					$this->insertIntoRecurringTable($recur_data);
@@ -266,18 +286,23 @@ class Activity extends CRMEntity {
 		//Insert into vtiger_activity_remainder table
 		$this->insertIntoReminderTable('vtiger_activity_reminder',$module,"");
 
+		// 参加者情報は上の 3 つの分岐のどれでも配列になっている
 		//Handling for invitees
-		$this->insertIntoInviteeTable($module, $this->invitee_array);
+		$this->insertIntoInviteeTable($module, $this->invitee_array ?? array());
 
 		//Inserting into sales man activity rel
-		$this->insertIntoSmActivityRel($module, $this->invitee_array);
+		$this->insertIntoSmActivityRel($module, $this->invitee_array ?? array());
 
 		$this->insertIntoActivityReminderPopup($module);
 
 		// Handling for duration hours and duration minutes fields
+		/** @var string $startDate */
 		$startDate = $this->column_fields['date_start'];
+		/** @var string $endDate */
 		$endDate = $this->column_fields['due_date'];
+		/** @var string $startTime */
 		$startTime = $this->column_fields['time_start'];
+		/** @var string $endTime */
 		$endTime = $this->column_fields['time_end'];
 		$startDateTime = $startDate.' '.$startTime;
 		if($endTime) {
@@ -305,7 +330,7 @@ class Activity extends CRMEntity {
 	}
 
 	/** Function to insert values in vtiger_activity_reminder_popup table for the specified module
-	  * @param string $cbmodule -- module:: Type varchar
+	  * @param string|null $cbmodule -- module:: Type varchar
 	 * @return void
 	 */
 	function insertIntoActivityReminderPopup($cbmodule) {
@@ -315,7 +340,10 @@ class Activity extends CRMEntity {
 		$cbrecord = $this->id;
 		unset($_SESSION['next_reminder_time']);
 		if(isset($cbmodule) && isset($cbrecord)) {
-			$cbdate = getValidDBInsertDateValue($this->column_fields['date_start']);
+			/** @var string $date_start */
+			$date_start = $this->column_fields['date_start'];
+			$cbdate = getValidDBInsertDateValue($date_start);
+			/** @var string $cbtime */
 			$cbtime = $this->column_fields['time_start'];
 
 			$reminder_query = "SELECT reminderid FROM vtiger_activity_reminder_popup WHERE recordid = ?";
@@ -341,6 +369,8 @@ class Activity extends CRMEntity {
 				$status = 1;
 			}
 
+			$callback_query = null;
+			$callback_params = array();
 			if(isset($reminderid)) {
 				$callback_query = "UPDATE vtiger_activity_reminder_popup set status = ?, date_start = ?, time_start = ? WHERE reminderid = ?";
 				$callback_params = array($status, $cbdate, $cbtime, $reminderid);
@@ -368,11 +398,18 @@ class Activity extends CRMEntity {
 		{
 			unset($_SESSION['next_reminder_time']);
 			$log->debug("set reminder is set");
-			$rem_days = $_REQUEST['remdays'];
+			// 画面の選択肢は整数だけ（数値でない値は元のコードでも計算で TypeError になっていた）
+			/** @var string $request_remdays */
+			$request_remdays = $_REQUEST['remdays'];
+			$rem_days = (int) $request_remdays;
 			$log->debug("rem_days is ".$rem_days);
-			$rem_hrs = $_REQUEST['remhrs'];
+			/** @var string $request_remhrs */
+			$request_remhrs = $_REQUEST['remhrs'];
+			$rem_hrs = (int) $request_remhrs;
 			$log->debug("rem_hrs is ".$rem_hrs);
-			$rem_min = $_REQUEST['remmin'];
+			/** @var string $request_remmin */
+			$request_remmin = $_REQUEST['remmin'];
+			$rem_min = (int) $request_remmin;
 			$log->debug("rem_minutes is ".$rem_min);
 			$reminder_time = $rem_days * 24 * 60 + $rem_hrs * 60 + $rem_min;
 			$log->debug("reminder_time is ".$reminder_time);
@@ -401,7 +438,7 @@ class Activity extends CRMEntity {
 
 	// Code included by Jaguar - starts
 	/** Function to insert values in vtiger_recurringevents table for the specified tablename,module
-	  * @param $recurObj -- Recurring Object:: Type varchar
+	  * @param RecurringType $recurObj -- Recurring Object:: Type varchar
 	 * @return void
 	 */
 function insertIntoRecurringTable(& $recurObj)
@@ -409,6 +446,8 @@ function insertIntoRecurringTable(& $recurObj)
 	global $log,$adb;
 	$st_date = $recurObj->startdate->get_DB_formatted_date();
 	$end_date = $recurObj->enddate->get_DB_formatted_date();
+	// 未定義のまま使っていた箇所がある（null として扱われていた）
+	$recurringenddate = null;
 	if(!empty($recurObj->recurringenddate)){
 		$recurringenddate = $recurObj->recurringenddate->get_DB_formatted_date();
 	}
@@ -422,6 +461,7 @@ function insertIntoRecurringTable(& $recurObj)
 		$sql='select min(recurringdate) AS min_date,max(recurringdate) AS max_date, recurringtype, activityid from vtiger_recurringevents where activityid=? group by activityid, recurringtype';
 		$result = $adb->pquery($sql, array($activity_id));
 		$noofrows = $adb->num_rows($result);
+		$recur_type_b4_edit = $date_start_b4edit = $end_date_b4edit = null;
 		for($i=0; $i<$noofrows; $i++)
 		{
 			$recur_type_b4_edit = $adb->query_result($result,$i,"recurringtype");
@@ -473,7 +513,8 @@ function insertIntoRecurringTable(& $recurObj)
 		$adb->pquery($recurring_insert, $rec_params);
 		unset($_SESSION['next_reminder_time']);
 		if($_REQUEST['set_reminder'] == 'Yes') {
-			$this->insertIntoReminderTable("vtiger_activity_reminder",$module,$current_id,'');
+			// $module は未定義（null）でログ出力にしか使わないため ''、余分な第 4 引数は受け取られていなかった
+			$this->insertIntoReminderTable("vtiger_activity_reminder",'',$current_id);
 		}
 	}
 }
@@ -482,14 +523,19 @@ function insertIntoRecurringTable(& $recurObj)
 	/** Function to insert values in vtiger_invitees table for the specified module,tablename ,invitees_array
 	  * @param $table_name -- table name:: Type varchar
 	  * @param string $module -- module:: Type varchar
-	  * @param $invitees_array Array
+	  * @param array<int, int|string> $invitees_array
 	 * @return void
 	 */
 	function insertIntoInviteeTable($module,$invitees_array)
 	{
 		global $log,$adb;
+		/**
+		 * @var array<int|string, list<int|string>>|null $activityarray
+		 * @var array<int|string, array<int, string>|null>|null $global_workflow_skip_field_array
+		 */
 		global $activityarray, $global_workflow_skip_field_array;// $activityarray：ワークフロー実行済みの活動IDを格納。$global_workflow_skip_field_array：ワークフローで更新済みのフィールド名を格納。
-		$log->debug("Entering insertIntoInviteeTable(".$module.",".$invitees_array.") method ...");
+		// 配列を文字列にすると 'Array' になる（元のログ出力と同じ）
+		$log->debug("Entering insertIntoInviteeTable(".$module.",Array) method ...");
 
 		// 一度更新された招待活動の場合は、処理を行わない。
 		if($this->is_not_invitees_update) {
@@ -529,11 +575,13 @@ function insertIntoRecurringTable(& $recurObj)
 			", array($this->invitee_parentid));
 
 			for($i=0; $i<$adb->num_rows($result); $i++) {
+				/** @var int|string $activityid */
 				$activityid = $adb->query_result($result, $i, "activityid");
+				/** @var int|string $smownerid */
 				$smownerid = $adb->query_result($result, $i, "smownerid");
 
 				// ワークフローで更新した項目を取得しておく。
-				if(is_array($global_workflow_skip_field_array[$activityid])){
+				if(is_array($global_workflow_skip_field_array[$activityid] ?? null)){
 					$global_workflow_skip_field_array[$activityid] = array_unique(array_merge($global_workflow_skip_field_array[$activityid], $this->workflow_skip_field_array));
 				}else{
 					$global_workflow_skip_field_array[$activityid] = $this->workflow_skip_field_array;
@@ -621,7 +669,7 @@ function insertIntoRecurringTable(& $recurObj)
 					$activityarray[$this->workflow_task_id][] = $inviteRecord->getId();
 				}
 				// ワークフローで更新した項目を取得しておく。
-				if(is_array($global_workflow_skip_field_array[$inviteRecord->getId()])){
+				if(is_array($global_workflow_skip_field_array[$inviteRecord->getId()] ?? null)){
 					$global_workflow_skip_field_array[$inviteRecord->getId()] = array_unique(array_merge($global_workflow_skip_field_array[$inviteRecord->getId()], $this->workflow_skip_field_array));
 				}else{
 					$global_workflow_skip_field_array[$inviteRecord->getId()] = $this->workflow_skip_field_array;
@@ -636,6 +684,7 @@ function insertIntoRecurringTable(& $recurObj)
 
 	/** Function to insert values in vtiger_salesmanactivityrel table for the specified module
 	  * @param string $module -- module:: Type varchar
+	 * @param array<int, int|string> $invitees_array
 	 * @return void
 	 */
 
@@ -653,7 +702,7 @@ function insertIntoRecurringTable(& $recurObj)
 		$sql_qry = "insert into vtiger_salesmanactivityrel (smid,activityid) values(?,?)";
 			$adb->pquery($sql_qry, array($this->column_fields['assigned_user_id'], $this->id));
 
-		if(isset($invitees_array) && php7_count($invitees_array) > 0)
+		if(php7_count($invitees_array) > 0)
 		{
 			// $selected_users_string =  $_REQUEST['inviteesid'];
 			// $invitees_array = explode(';',$selected_users_string);
@@ -754,15 +803,21 @@ function insertIntoRecurringTable(& $recurObj)
 	/**
 	 * Function to get sort order
 	 * return string  $sorder    - sortorder string either 'ASC' or 'DESC'
+	 * @return string
 	 */
 	function getSortOrder()
 	{
 		global $log;
 		$log->debug("Entering getSortOrder() method ...");
-		if(isset($_REQUEST['sorder']))
-			$sorder = $this->db->sql_escape_string($_REQUEST['sorder']);
-		else
-			$sorder = (($_SESSION['ACTIVITIES_SORT_ORDER'] != '')?($_SESSION['ACTIVITIES_SORT_ORDER']):($this->default_sort_order));
+		if(isset($_REQUEST['sorder'])) {
+			/** @var string $requestSortOrder */
+			$requestSortOrder = $_REQUEST['sorder'];
+			$sorder = $this->db->sql_escape_string($requestSortOrder);
+		} else {
+			/** @var string $sessionSortOrder */
+			$sessionSortOrder = $_SESSION['ACTIVITIES_SORT_ORDER'];
+			$sorder = (($sessionSortOrder != '')?($sessionSortOrder):($this->default_sort_order));
+		}
 		$log->debug("Exiting getSortOrder method ...");
 		return $sorder;
 	}
@@ -770,6 +825,7 @@ function insertIntoRecurringTable(& $recurObj)
 	/**
 	 * Function to get order by
 	 * return string  $order_by    - fieldname(eg: 'subject')
+	 * @return string
 	 */
 	function getOrderBy()
 	{
@@ -781,10 +837,15 @@ function insertIntoRecurringTable(& $recurObj)
 			$use_default_order_by = $this->default_order_by;
 		}
 
-		if (isset($_REQUEST['order_by']))
-			$order_by = $this->db->sql_escape_string($_REQUEST['order_by']);
-		else
-			$order_by = (($_SESSION['ACTIVITIES_ORDER_BY'] != '')?($_SESSION['ACTIVITIES_ORDER_BY']):($use_default_order_by));
+		if (isset($_REQUEST['order_by'])) {
+			/** @var string $requestOrderBy */
+			$requestOrderBy = $_REQUEST['order_by'];
+			$order_by = $this->db->sql_escape_string($requestOrderBy);
+		} else {
+			/** @var string $sessionOrderBy */
+			$sessionOrderBy = $_SESSION['ACTIVITIES_ORDER_BY'];
+			$order_by = (($sessionOrderBy != '')?($sessionOrderBy):($use_default_order_by));
+		}
 		$log->debug("Exiting getOrderBy method ...");
 		return $order_by;
 	}
@@ -799,6 +860,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * returns related Contacts record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
+	 * @param string|list<string>|false $actions
 	 * @return array<string, string>
 	 */
 	function get_contacts($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -808,6 +870,7 @@ function insertIntoRecurringTable(& $recurObj)
 
 		$related_module = vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
 		vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -916,6 +979,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * Function to get meeting count
 	 * @param  string   $user_name        - User Name
 	 * return  integer  $row["count(*)"]  - count
+	 * @return int|string|null
 	 */
 	function getCount_Meeting($user_name)
 	{
@@ -931,6 +995,9 @@ function insertIntoRecurringTable(& $recurObj)
 
 	/**
 	 * @param string $user_name
+	 * @param int|string $from_index
+	 * @param int|string $offset
+	 * @return array{list: list<array<string, mixed>>, row_count: int, next_offset: null, previous_offset: null}
 	 */
 	function get_calendars($user_name,$from_index,$offset)
 	{
@@ -945,6 +1012,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * Function to get task count
 	 * @param  string   $user_name        - User Name
 	 * return  integer  $row["count(*)"]  - count
+	 * @return int|string|null
 	 */
 	function getCount($user_name)
 	{
@@ -965,6 +1033,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * @param  string   $from_index       - query string
 	 * @param  string   $offset           - query string
 	 * returns tasks in array format
+	 * @return array{list: list<array<string, mixed>>, row_count: int, next_offset: null, previous_offset: null}
 	 */
 	function get_tasks($user_name,$from_index,$offset)
 	{
@@ -980,6 +1049,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * Function to process the activity list query
 	 * @param  string   $query     - query string
 	 * return  array    $response  - activity lists
+	 * @return array{list: list<array<string, mixed>>, row_count: int, next_offset: null, previous_offset: null}
 	 */
 	function process_list_query1($query)
 	{
@@ -1011,7 +1081,7 @@ function insertIntoRecurringTable(& $recurObj)
 					}
 				}
 
-				$task[contact_name] = return_name($row, 'cfn', 'cln');
+				$task['contact_name'] = return_name($row, 'cfn', 'cln');
 
 					$list[] = $task;
 				}
@@ -1020,8 +1090,9 @@ function insertIntoRecurringTable(& $recurObj)
 		$response = Array();
 		$response['list'] = $list;
 		$response['row_count'] = $rows_found;
-		$response['next_offset'] = $next_offset;
-		$response['previous_offset'] = $previous_offset;
+		// 元は未定義の変数（null）を入れていた
+		$response['next_offset'] = null;
+		$response['previous_offset'] = null;
 
 
 	$log->debug("Exiting process_list_query1 method ...");
@@ -1030,14 +1101,14 @@ function insertIntoRecurringTable(& $recurObj)
 
 		/**
 	 * Function to get reminder for activity
-	 * @param int $activity_id - activity id
-	 * @param  string    $reminder_time   - reminder time
-	 * @param int $reminder_sent - 0 or 1
-	 * @param int $recurid - recuring eventid
+	 * @param int|string|null $activity_id - activity id
+	 * @param string|int $reminder_time   - reminder time
+	 * @param int|string $reminder_sent - 0 or 1
+	 * @param int|float|string $recurid - recuring eventid
 	 * @param  string    $remindermode    - string like 'edit'
 	 * @return void
 	 */
-	function activity_reminder($activity_id,$reminder_time,$reminder_sent=0,$recurid,$remindermode='')
+	function activity_reminder($activity_id,$reminder_time,$reminder_sent,$recurid,$remindermode='')
 	{
 		global $log;
 		$log->debug("Entering vtiger_activity_reminder(".$activity_id.",".$reminder_time.",".$reminder_sent.",".$recurid.",".$remindermode.") method ...");
@@ -1046,6 +1117,8 @@ function insertIntoRecurringTable(& $recurObj)
 		$result_exist = $this->db->pquery($query_exist, array($activity_id));
 		$num_rows = $this->db->num_rows($result_exist);
 
+		$query = '';
+		$params = array();
 		if ($num_rows > 0) {
 			if($remindermode == '' || $remindermode == 'edit'){
 				$query = "UPDATE ".$this->reminder_table." SET";
@@ -1085,6 +1158,10 @@ function insertIntoRecurringTable(& $recurObj)
 		$current_user->retrieve_entity_info($user_id, 'Users');
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+		/**
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 */
 
 		if($is_admin == true || $profileGlobalPermission[1] == 0 || $profileGlobalPermission[2] == 0)
 		{
@@ -1101,6 +1178,8 @@ function insertIntoRecurringTable(& $recurObj)
 		}
 	}
 	$result1 = $adb->pquery($sql1,$params1);
+	// 0 件のとき未定義のまま array_chunk() に渡して TypeError になっていた
+	$permitted_lists = array();
 	for($i=0;$i < $adb->num_rows($result1);$i++)
 	{
 		$permitted_lists[] = $adb->query_result($result1,$i,'tablename');
@@ -1145,6 +1224,10 @@ function insertIntoRecurringTable(& $recurObj)
 		$current_user->retrieve_entity_info($user_id, 'Users');
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+		/**
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 */
 
 		if($is_admin == true || $profileGlobalPermission[1] == 0 || $profileGlobalPermission[2] == 0)
 		{
@@ -1161,6 +1244,8 @@ function insertIntoRecurringTable(& $recurObj)
 			}
 		}
 		$result1 = $adb->pquery($sql1, $params1);
+		// 0 件のとき未定義のまま array_chunk() に渡して TypeError になっていた
+		$permitted_lists = array();
 		for($i=0;$i < $adb->num_rows($result1);$i++)
 		{
 			$permitted_lists[] = $adb->query_result($result1,$i,'tablename');
@@ -1249,7 +1334,7 @@ function insertIntoRecurringTable(& $recurObj)
 	/**
 	 * this function sets the status flag of activity to true or false depending on the status passed to it
 	 * @param string $status - the status of the activity flag to set
-	 * @return mixed :: true if successful; false otherwise
+	 * @return bool true if successful; false otherwise
 	 */
 	function setActivityReminder($status){
 		global $adb;
@@ -1425,12 +1510,12 @@ function insertIntoRecurringTable(& $recurObj)
 
 	/**
 	 * To get non admin access query for Reports generation
-	 * @param mixed $tableName
-	 * @param mixed $tabId
-	 * @param mixed $user
-	 * @param mixed $parent_roles
-	 * @param mixed $groups
-	 * @return mixed $query
+	 * @param string $tableName
+	 * @param int|string $tabId
+	 * @param Users $user
+	 * @param string $parent_roles
+	 * @param array<int, int|string> $groups
+	 * @return string $query
 	 */
 	public function getReportsNonAdminAccessControlQuery($tableName, $tabId, $user, $parent_roles,$groups){
 		$sharedUsers = $this->getListViewAccessibleUsers($user->id);
@@ -1442,6 +1527,9 @@ function insertIntoRecurringTable(& $recurObj)
 	/**
 	 * @param string $tableName
 	 * @param int|string $tabId
+	 * @param Users $user
+	 * @param string $parentRole
+	 * @param array<int, int|string> $userGroups
 	 * @return bool
 	 */
 	protected function setupTemporaryTableForEvents($tableName, $tabId, $user, $parentRole, $userGroups) {
@@ -1473,6 +1561,10 @@ function insertIntoRecurringTable(& $recurObj)
 	/**
 	 * @param string $tableName
 	 * @param int|string $tabId
+	 * @param Users $user
+	 * @param string $parentRole
+	 * @param array<int, int|string> $userGroups
+	 * @param int|string $sharingPermission
 	 * @return bool|null
 	 */
 	protected function setupTemporaryTableForTask($tableName, $tabId, $user, $parentRole, $userGroups, $sharingPermission) {
@@ -1506,9 +1598,11 @@ function insertIntoRecurringTable(& $recurObj)
 				return true;
 			}
 		}
+		return null;
 	}
 
 	/**
+	 * @param int|string|null $sharedid
 	 * @return string
 	 */
 	protected function getListViewAccessibleUsers($sharedid) {
@@ -1533,6 +1627,7 @@ function insertIntoRecurringTable(& $recurObj)
 	/**
 	 * 非管理者ユーザーの権限に基づくアクセス制御SQLを生成する。
 	 * ※ vt_tmp系のCalendar共有判定は一時的に無効化中。今後、カレンダー設定の選択ユーザー表示仕様に合わせて見直す予定。
+	* @param string $scope
 	* @return string
 	*/
 	public function buildWhereClauseConditionForCalendar($scope = '') {
@@ -1567,6 +1662,9 @@ function insertIntoRecurringTable(& $recurObj)
 		$adb->pquery("UPDATE vtiger_activity SET invitee_parentid = ? WHERE activityid = ?", array($this->invitee_parentid, $this->id));
 	}
 
+	/**
+	 * @return array<int, int|string>
+	 */
 	public function loadInvitees() {
 		global $adb;
 
@@ -1620,6 +1718,7 @@ function insertIntoRecurringTable(& $recurObj)
 			$recordContactModel->getEntity()->saveentity($module, $contactid);
 		}
 
+		/** @var int|string $parent_id */
 		$parent_id = $this->column_fields["parent_id"];
 		if ($parent_id > 0) {
 			$recordParentModel = Vtiger_Record_Model::getInstanceById($parent_id);
@@ -1644,6 +1743,7 @@ function insertIntoRecurringTable(& $recurObj)
 		}
 
 		#顧客企業は関連の顧客担当者・案件の活動も含んで処理する
+		/** @var int|string $accountid */
 		foreach($accountids as $accountid) {
 				$accountRecordModel = Vtiger_Record_Model::getInstanceById($accountid);
 				$relatedContactsIdList = $this->getAccountsRelatedIdList($accountid, "Contacts");
@@ -1678,9 +1778,10 @@ function insertIntoRecurringTable(& $recurObj)
 					} elseif (strtotime($accountLastActionDate) >= strtotime($parentLastActionDate)) {
 						$accountRecordModel->set('last_action_date', $accountLastActionDate);
 					} 
-				} elseif (isset($parentLastActionDate) && is_null($accountLastActionDate)) {
+				// 上の条件で両方そろっている場合は除いているので、片方だけ値がある場合
+				} elseif (isset($parentLastActionDate)) {
 					$accountRecordModel->set('last_action_date', $parentLastActionDate);
-				} elseif (isset($accountLastActionDate) && is_null($parentLastActionDate)) {
+				} elseif (isset($accountLastActionDate)) {
 					$accountRecordModel->set('last_action_date', $accountLastActionDate);
 				} else {
 					$accountRecordModel->set('last_action_date', null);
@@ -1691,6 +1792,7 @@ function insertIntoRecurringTable(& $recurObj)
 
 	#関連IDから最終活動日を得る
 	/**
+	 * @param int|string $parent_id
 	 * @param string $moduleName
 	 * @return string|null
 	 */
@@ -1719,7 +1821,9 @@ function insertIntoRecurringTable(& $recurObj)
 
 	#顧客企業の関連ID(顧客担当者・案件)の配列を得る
 	/**
+	 * @param int|string $accountid
 	 * @param string $moduleName
+	 * @return list<int|string>
 	 */
 	public function getAccountsRelatedIdList($accountid, $moduleName) {
 		global $adb;
@@ -1746,8 +1850,9 @@ function insertIntoRecurringTable(& $recurObj)
 
 	#関連IDの配列から最終活動日を得る
 	/**
+	 * @param list<int|string> $parentIdList
 	 * @param string $moduleName
-	 * @return int|string|null
+	 * @return string|null
 	 */
 	public function getLastActionDateFromList($parentIdList, $moduleName) {
 		$parentLastActionDateList = array();
@@ -1768,10 +1873,14 @@ function insertIntoRecurringTable(& $recurObj)
 		if (empty($last_action_date)) {
 			return null;
 		}
-		return $last_action_date[0];
+		// キーは Y-m-d 形式の日付（数値にならない）なので文字列のまま
+		return (string) $last_action_date[0];
 	}
 	
 
+	/**
+	 * @return int|string 変更前の担当者 ID（無ければ 0）
+	 */
 	function getBeforeAssignedUserID() {
 		// VTEntityDelta は通常 ModTracker のイベントハンドラ経由で読み込まれるが、
 		// iCal インポート等(VTIGER_BULK_SAVE_MODE でハンドラが動かない経路)では
@@ -1781,7 +1890,9 @@ function insertIntoRecurringTable(& $recurObj)
 		$delta = $vtEntityDelta->getEntityDelta('Events', $this->id, true);
 		if(!is_array($delta))						{	return 0;	}
 		if ( empty($delta['assigned_user_id']) )	{	return 0;	}
-		return $delta['assigned_user_id']['oldValue'];
+		/** @var array{oldValue: int|string, currentValue: int|string} $assignedUserDelta */
+		$assignedUserDelta = $delta['assigned_user_id'];
+		return $assignedUserDelta['oldValue'];
 	}
 
 }

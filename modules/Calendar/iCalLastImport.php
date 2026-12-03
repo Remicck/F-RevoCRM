@@ -11,8 +11,11 @@ require_once 'vtlib/Vtiger/Utils.php';
 
 class iCalLastImport {
 
+	/** @var string */
 	var $tableName = 'vtiger_ical_import';
+	/** @var list<string> */
 	var $fields = array('id', 'userid', 'entitytype', 'crmid');
+	/** @var array<string, int|string> 列名 => 値 */
 	var $fieldData = array();
 	
 	function  __construct() {
@@ -30,6 +33,7 @@ class iCalLastImport {
 	}
 
 	/**
+	 * @param array<string, int|string> $data 列名 => 値
 	 * @return void
 	 */
 	function setFields($data) {
@@ -67,6 +71,7 @@ class iCalLastImport {
 	/**
 	 * @param string $moduleName
 	 * @param int|string $userId
+	 * @return mixed 取り消した件数（ADOdb の Affected_Rows() の値）。表が無ければ null
 	 */
 	function undo($moduleName, $userId) {
 		$adb = PearDatabase::getInstance();
@@ -77,6 +82,7 @@ class iCalLastImport {
 			CRMEntity::updateBasicInformation($moduleName);
 			return $adb->getAffectedRowCount($result);
 		}
+		return null;
 	}
 }
 ?>

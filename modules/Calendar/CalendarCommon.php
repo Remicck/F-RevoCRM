@@ -11,13 +11,16 @@
 
 /**
  * To get the lists of vtiger_users id who shared their calendar with specified user
- * @param $sharedid -- The shared user id :: Type integer
+ * @param int|string $sharedid -- The shared user id :: Type integer
  * @returns $shared_ids -- a comma seperated vtiger_users id  :: Type string
- * @return string
+ * @return string|null 共有しているユーザーがいなければ null
  */
 function getSharedCalendarId($sharedid)
 {
 	global $adb;
+	// 0 件のときは元も未定義の変数（null）を返していた
+	$shared_ids = null;
+	$userid = array();
 	$query = "SELECT * from vtiger_sharedcalendar where sharedid=?";
 	$result = $adb->pquery($query, array($sharedid));
 	if($adb->num_rows($result)!=0)
@@ -31,11 +34,11 @@ function getSharedCalendarId($sharedid)
 
 /**
  * To get hour,minute and format
- * @param $starttime -- The date&time :: Type string
- * @param $endtime -- The date&time :: Type string
+ * @param string $starttime -- The date&time :: Type string
+ * @param string $endtime -- The date&time :: Type string
  * @param string $format -- The format :: Type string
  * @returns $timearr :: Type Array
-* @return array<string, string>|null
+* @return ($format is '24'|'12'|'am/pm' ? array{starthour: string, startmin: string, startfmt: string, endhour: string, endmin: string, endfmt: string} : null)
 */
 function getaddEventPopupTime($starttime,$endtime,$format)
 {
@@ -44,13 +47,13 @@ function getaddEventPopupTime($starttime,$endtime,$format)
 	list($edhr,$edmin)  = explode(":",$endtime);
 	if($format == 'am/pm' || $format == '12')
 	{
-		$hr = $sthr+0;
+		$hr = (int) $sthr;
 		$timearr['startfmt'] = ($hr >= 12) ? "pm" : "am";
 		if($hr == 0) $hr = 12;
 		$timearr['starthour'] = twoDigit(($hr>12)?($hr-12):$hr);
 		$timearr['startmin']  = $stmin;
 
-		$edhr = $edhr+0;
+		$edhr = (int) $edhr;
 		$timearr['endfmt'] = ($edhr >= 12) ? "pm" : "am";
 		if($edhr == 0) $edhr = 12;
 		$timearr['endhour'] = twoDigit(($edhr>12)?($edhr-12):$edhr);
@@ -67,6 +70,7 @@ function getaddEventPopupTime($starttime,$endtime,$format)
 		$timearr['endfmt']    = '';
 		return $timearr;
 	}
+	return null;
 }
 
 /**
@@ -92,13 +96,14 @@ function getAcceptInvitationUrl($user_id,$eventRecordModel) {
  * Function to add accept event tracking link
  * @param string $body - email body 
  * @param int $user_id - userId
- * @param Events_Record_Model $recordModel
+ * @param Events_Record_Model|null $recordModel
  * @return string - updated body with accept tracking link
  */
 function addAcceptEventLink($body,$user_id,$recordModel) {
     if(!$recordModel) {
         return $body;
     }
+    /** @var string $acceptInvitationUrl */
     $acceptInvitationUrl = getAcceptInvitationUrl($user_id,$recordModel);
     if(strpos($body,'$AcceptTrackingUrl')) {
         return str_replace('$AcceptTrackingUrl',$acceptInvitationUrl,$body);
@@ -106,27 +111,37 @@ function addAcceptEventLink($body,$user_id,$recordModel) {
     //$AcceptTrackingUrl not found in body of template
     $acceptLink = '<div class="invitationresponse"><a href="' . 
             $acceptInvitationUrl. '" target="_blank">'.vtranslate("Accept - Add Event to F-RevoCRM Calendar", 'Calendar').'</a></div>';
-    return substr_replace($body, $acceptLink, strpos($body, '</body>'), 0);
+    // </body> が無いとき strpos() は false で、元も 0 として扱われていた
+    return substr_replace($body, $acceptLink, (int) strpos($body, '</body>'), 0);
 }
 
 /**
  * Function to get the vtiger_activity details for mail body
- * @param   string   $description       - activity description
+ * @param   array<string, mixed>   $description       - activity description（Events_Record_Model::getInviteUserMailData() の値）
  * @param   string   $from              - to differenciate from notification to invitation.
  * return   string   $list              - HTML in string format
  * @param string $user_id
  * @param Vtiger_Record_Model|bool $recordModel
+ * @return string
  */
 function getActivityDetails($description,$user_id,$from='',$recordModel=false) {
     global $log,$current_user;
 	require_once 'include/utils/utils.php';
-	$log->debug("Entering getActivityDetails(".$description.") method ...");
+	// 配列を文字列にすると 'Array' になる（元のログ出力と同じ）
+	$log->debug("Entering getActivityDetails(Array) method ...");
 
 	// Show the start date and end date in the users date format and in his time zone
+	/** @var Users $inviteeUser */
 	$inviteeUser = CRMEntity::getInstance('Users');
 	$inviteeUser->retrieveCurrentUserInfoFromFile($user_id);
-	$startDate = new DateTimeField($description['st_date_time']);
-	$endDate = new DateTimeField($description['end_date_time']);
+	/** @var string $stDateTime */
+	$stDateTime = $description['st_date_time'];
+	/** @var string $endDateTime */
+	$endDateTime = $description['end_date_time'];
+	/** @var string $contactName */
+	$contactName = $description['contact_name'];
+	$startDate = new DateTimeField($stDateTime);
+	$endDate = new DateTimeField($endDateTime);
 	$current_username = getUserFullName($current_user->id);
 	$name = getUserFullName($user_id);
 	
@@ -139,7 +154,7 @@ function getActivityDetails($description,$user_id,$from='',$recordModel=false) {
 	$list = str_replace('$invitee_name$', $name, $list);
 	$list = str_replace('$events-date_start$',$startDate->getDisplayDateTimeValue($inviteeUser) .' '.vtranslate($inviteeUser->time_zone, 'Users'),$list);
 	$list = str_replace('$events-due_date$',$endDate->getDisplayDateTimeValue($inviteeUser).' '.vtranslate($inviteeUser->time_zone, 'Users'),$list);
-	$list = str_replace('$events-contactid$',$description['contact_name'],$list);
+	$list = str_replace('$events-contactid$',$contactName,$list);
 	$list = str_replace('$current_user_name$',$current_username,$list);
 
     $log->debug("Exiting getActivityDetails method ...");
@@ -147,10 +162,11 @@ function getActivityDetails($description,$user_id,$from='',$recordModel=false) {
 }
 
 /**
+ * @param int|string $no
  * @return string
  */
 function twoDigit( $no ){
-	if($no < 10 && strlen(trim($no)) < 2) return "0".$no;
+	if($no < 10 && strlen(trim((string) $no)) < 2) return "0".$no;
 	else return "".$no;
 }
 
@@ -158,6 +174,7 @@ function twoDigit( $no ){
  * @param string $inviteesid
  * @param string $mode
  * @param Vtiger_Record_Model $recordModel
+ * @param array<string, mixed> $desc Events_Record_Model::getInviteUserMailData() の値
  * @return void
  */
 function sendInvitation($inviteesid,$mode,$recordModel,$desc) {
@@ -198,10 +215,14 @@ function sendInvitation($inviteesid,$mode,$recordModel,$desc) {
 /**
  * Function returns the id of the User selected by current user in the picklist of the ListView or Calendar view of Current User
  * return String -  Id of the user that the current user has selected
+ * @return int|string
  */
 function calendarview_getSelectedUserId() {
 	global $current_user, $default_charset;
-	$only_for_user = htmlspecialchars(strip_tags(vtlib_purifyForSql($_REQUEST['onlyforuser'])),ENT_QUOTES,$default_charset);
+	/** @var string $onlyforuser */
+	$onlyforuser = $_REQUEST['onlyforuser'];
+	// vtlib_purifyForSql() が false のとき、元も strip_tags() で '' になっていた
+	$only_for_user = htmlspecialchars(strip_tags((string) vtlib_purifyForSql($onlyforuser)),ENT_QUOTES,$default_charset);
 	if($only_for_user == '') $only_for_user = $current_user->id;
 	return $only_for_user;
 }
@@ -238,28 +259,49 @@ function calendarview_getSelectedUserFilterQuerySuffix() {
  * @return filename as event name
  */
 /**
+ * @param array<string, mixed> $record Events_Record_Model::getInviteUserMailData() の値
  * @param string $inviteeid
  * @return string
  */
 function generateIcsAttachment($record, $inviteeid) {
-    $fileName = str_replace(' ', '_', decode_html($record['subject']));
+    /** @var string $subject */
+    $subject = $record['subject'];
+    /** @var string $stDateTime */
+    $stDateTime = $record['st_date_time'];
+    /** @var string $endDateTime */
+    $endDateTime = $record['end_date_time'];
+    /** @var string $description */
+    $description = $record['description'];
+    /** @var string $location */
+    $location = $record['location'];
+    /** @var int|string $assignedUserId */
     $assignedUserId = $record['user_id'];
+    $fileName = str_replace(' ', '_', decode_html($subject));
     $userModel = Users_Record_Model::getInstanceById($assignedUserId, 'Users');
     $inviteeUserModel = Users_Record_Model::getInstanceById($inviteeid, 'Users');
+		/** @var string $firstName */
 		$firstName = $userModel->getEntity()->column_fields['first_name'];
+    /** @var string $lastName */
     $lastName = $userModel->getEntity()->column_fields['last_name'];
+    /** @var string $email */
     $email = $userModel->getEntity()->column_fields['email1'];
+    /** @var string $time_zone */
     $time_zone = $inviteeUserModel->getEntity()->column_fields['time_zone'];
 
 		// ユーザーのTIMEZONEを取る
+		/** @var Users $inviteeUser */
 		$inviteeUser = CRMEntity::getInstance('Users');
 		$inviteeUser->retrieveCurrentUserInfoFromFile($inviteeid);
 
-		$stDatetime = date_format(DateTimeField::convertToUserTimeZone($record['st_date_time'], $inviteeUser), "Y/m/d H:i:s");
-		$endDatetime = date_format(DateTimeField::convertToUserTimeZone($record['end_date_time'], $inviteeUser), "Y/m/d H:i:s");
+		$stDatetime = date_format(DateTimeField::convertToUserTimeZone($stDateTime, $inviteeUser), "Y/m/d H:i:s");
+		$endDatetime = date_format(DateTimeField::convertToUserTimeZone($endDateTime, $inviteeUser), "Y/m/d H:i:s");
 		$sanitizedFileName = preg_replace('/[\/\\\\]/', '_', $fileName);
 		$ics_filename = 'test/upload/'.$sanitizedFileName.'_'.$inviteeid.'.ics';
     $fp = fopen($ics_filename, "w");
+    if ($fp === false) {
+        // 元のコードでも、開けなかったときは fwrite() に false を渡して TypeError になっていた
+        throw new TypeError('Cannot open '.$ics_filename);
+    }
 
 		// TZ OFFSETを設定
 		if(empty($time_zone)) {
@@ -268,7 +310,7 @@ function generateIcsAttachment($record, $inviteeid) {
     $userTz = new DateTime(date('Y/m/d H:i:s', (int) strtotime($stDatetime)), new DateTimeZone($time_zone));
 		$userOffset = $userTz->getOffset() / 3600;
 		$code = ($userOffset < 0) ? "-" : "+";
-		$userOffset = str_pad(str_replace("-" , "", $userOffset), 2, 0, STR_PAD_LEFT);
+		$userOffset = str_pad(str_replace("-" , "", (string) $userOffset), 2, '0', STR_PAD_LEFT);
 
     // add timezone
 	fwrite($fp, "BEGIN:VCALENDAR\n");
@@ -286,8 +328,8 @@ function generateIcsAttachment($record, $inviteeid) {
     fwrite($fp, "DTSTART;TZID=".$time_zone.":".date('Ymd\THis', (int) strtotime($stDatetime))."\n");
     fwrite($fp, "DTEND;TZID=".$time_zone.":".date('Ymd\THis', (int) strtotime($endDatetime))."\n");
     fwrite($fp, "DTSTAMP;TZID=".$time_zone.":".date('Ymd\THis')."\n");
-    fwrite($fp, "DESCRIPTION:".$record['description']."\nLOCATION:".$record['location']."\n");
-    fwrite($fp, "STATUS:CONFIRMED\nSUMMARY:".$record['subject']."\nEND:VEVENT\nEND:VCALENDAR");
+    fwrite($fp, "DESCRIPTION:".$description."\nLOCATION:".$location."\n");
+    fwrite($fp, "STATUS:CONFIRMED\nSUMMARY:".$subject."\nEND:VEVENT\nEND:VCALENDAR");
     fclose($fp);
     
     return $ics_filename;
@@ -295,8 +337,8 @@ function generateIcsAttachment($record, $inviteeid) {
 
 /**
  * 参加者情報を再度作成する
- * @param $activityId
- * @param $inviteeParentId
+ * @param int|string $activityId
+ * @param int|string $inviteeParentId
  * @param bool $isRestore
  * @return void
  */

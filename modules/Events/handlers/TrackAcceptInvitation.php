@@ -11,6 +11,7 @@
 class Events_TrackAcceptInvitation_Handler {
 
 	/**
+	 * @param array{eventId: int|string, userId: int|string} $data 短縮 URL に保存した handler_data
 	 * @return void
 	 */
 	function acceptInvitation($data) {
@@ -18,6 +19,7 @@ class Events_TrackAcceptInvitation_Handler {
 		$eventId = $data['eventId'];
 		$userId = $data['userId'];
 		$current_user = Users_Privileges_Model::getInstanceById($userId);
+		/** @var Events_Record_Model $recordModel */
 		$recordModel = Events_Record_Model::getInstanceById($eventId, 'Events');
 		$inviteeDetails = $recordModel->getInviteesDetails($userId);
 		if ($inviteeDetails[$userId] !== 'accepted') {

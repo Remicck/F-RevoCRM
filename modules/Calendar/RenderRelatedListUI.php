@@ -32,8 +32,6 @@ require_once('include/utils/UserInfoUtil.php');
                 $time_hrs = $time[0];
                 $mins = ($time_mins + $duration_minutes) % 60;
                 $hrs_min = floor(($time_mins + $duration_minutes) / 60);
-                if(!isset($hrs))
-                        $hrs=0;
 		$hrs = $duration_hours + $hrs_min + $time_hrs;
 		if($hrs<10)
 			$hrs=$hrs;

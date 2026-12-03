@@ -15,6 +15,9 @@ class Calendar_ActivityReminder_Action extends Vtiger_Action_Controller{
 		$this->exposeMethod('postpone');
 	}
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 
@@ -56,6 +59,8 @@ class Calendar_ActivityReminder_Action extends Vtiger_Action_Controller{
 	 */
 	function getReminders(Vtiger_Request $request) {
 		$recordModels = Calendar_Module_Model::getCalendarReminder();
+		// リマインダーが無いときは、元も未定義の変数（null）を結果にしていた
+		$records = null;
 		foreach($recordModels as $record) {
 			$records[] = $record->getDisplayableValues();
 			$record->updateReminderStatus();
@@ -72,6 +77,7 @@ class Calendar_ActivityReminder_Action extends Vtiger_Action_Controller{
 	function postpone(Vtiger_Request $request) {
 			$recordId = $request->get('record');
 			$module = $request->getModule();
+			/** @var Calendar_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $module);
 			$recordModel->updateReminderStatus(0);
 		}

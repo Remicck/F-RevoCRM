@@ -12,7 +12,7 @@ class Calendar_FilterRecordStructure_Model extends Vtiger_FilterRecordStructure_
 
 	/**
 	 * Function to get the fields & reference fields in stuctured format
-	 * @return array - values in structure array('block'=>array(fieldinfo));
+	 * @return array<string, array<string, Vtiger_Field_Model>> - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
 		if (!empty($this->structuredValues)) {
@@ -30,6 +30,7 @@ class Calendar_FilterRecordStructure_Model extends Vtiger_FilterRecordStructure_
 			$fieldModelList = $blockModel->getFields();
 			if ($fieldModelList) {
 				$values[vtranslate($blockLabel, $baseModuleName)] = array();
+				/** @var Vtiger_Field_Model $fieldModel */
 				foreach ($fieldModelList as $fieldName => $fieldModel) {
 					if ($fieldModel->isViewableInFilterView() && $fieldName !== 'eventstatus') {
 						$newFieldModel = clone $fieldModel;
@@ -53,6 +54,7 @@ class Calendar_FilterRecordStructure_Model extends Vtiger_FilterRecordStructure_
             $fieldModelList = $blockModel->getFields();
             if ($fieldModelList) {
                 $values[vtranslate($blockLabel, 'Events')] = array();
+                /** @var Vtiger_Field_Model $fieldModel */
                 foreach ($fieldModelList as $fieldName => $fieldModel) {
                     if ($fieldModel->isViewableInFilterView()) {
 						if($fieldName === 'eventstatus' && $taskstatusFieldModel) {
@@ -98,6 +100,7 @@ class Calendar_FilterRecordStructure_Model extends Vtiger_FilterRecordStructure_
 
 							$values[$newblockLabel] = array();
 							$fieldModel = $fieldName = null;
+							/** @var Vtiger_Field_Model $fieldModel */
 							foreach ($fieldModelList as $fieldName => $fieldModel) {
 								if ($fieldModel->isViewableInFilterView() && $fieldModel->getDisplayType() != '5') {
 									$newFieldModel = clone $fieldModel;

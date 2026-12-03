@@ -11,8 +11,11 @@
 vimport ('~~/include/Webservices/Query.php');
 
 class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
+	/** @var array<int|string, string> ユーザー ID => 表示名 */
 	private $cacheUser = array();
+	/** @var array<int|string, string> レコード ID => ラベル */
 	private $cacheParent = array();
+	/** @var array<int|string, string> */
 	private $cacheModule = array();
 
 	/**
@@ -60,21 +63,33 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
+	 * @param array<string, mixed> $request リクエストの値（mapping 以外は文字列）
 	 * @return bool|string
 	 */
 	public function _process($request) {
 		try {
+			/** @var string $start */
 			$start = $request['start'];
+			/** @var string $end */
 			$end = $request['end'];
+			/** @var string $type */
 			$type = $request['type'];
+			/** @var string $userid */
 			$userid = $request['userid'];
+			/** @var string|null $color */
 			$color = $request['color'];
+			/** @var string $textColor */
 			$textColor = $request['textColor'];
 			$targetModule = $request['targetModule'];
+			/** @var string $fieldName */
 			$fieldName = $request['fieldname'];
+			/** @var string|bool $isGroupId */
 			$isGroupId = $request['group'];
+			/** @var array<int|string, string> $mapping ユーザー ID => 背景色,文字色,グループかどうか */
 			$mapping = $request['mapping'];
+			/** @var string $conditions */
 			$conditions = $request['conditions'];
+			/** @var string $isOwn */
 			$isOwn = $request['is_own'];
 			$result = array();
 			switch ($type) {
@@ -99,16 +114,22 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		}
 	}
 
-	private function valForSql($value) {
-		return Vtiger_Util_Helper::validateStringForSql($value);
-	}
-
 	/**
+	 * @param string $start
+	 * @param string $end
+	 * @param list<array<string, mixed>> $result
+	 * @param string $type
 	 * @param string $fieldName
 	 * @param string|null $color
+	 * @param string $textColor
+	 * @param string $conditions
+	 * @param string $isOwn
 	 * @return void
 	 */
 	protected function pullDetails($start, $end, &$result, $type, $fieldName, $color = null, $textColor = 'white', $conditions = '', $isOwn = '1') {
+		// 誕生日（birthday）のときだけ下で値が入る
+		$year = $endDateYear = null;
+		$startDateComponents = array();
 		$moduleModel = Vtiger_Module_Model::getInstance($type);
 		$nameFields = $moduleModel->getNameFields();
 		foreach($nameFields as $i => $nameField) {
@@ -149,7 +170,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 			}
 		} else {
 			if($fieldName == 'birthday') {
+				/** @var list<string> $startDateComponents Y-m-d を分けたもの */
 				$startDateComponents = split('-', $start);
+				/** @var list<string> $endDateComponents */
 				$endDateComponents = split('-', $end);
 
 				$year = $startDateComponents[0];
@@ -184,7 +207,10 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 
 
 				if(!empty($conditions)) {
-					$conditions = Zend_Json::decode(Zend_Json::decode($conditions));
+					/** @var string $decodedConditions conditions は「JSON 文字列」をさらに JSON にしたもの */
+					$decodedConditions = Zend_Json::decode($conditions);
+					/** @var array<string, string> $conditions */
+					$conditions = Zend_Json::decode($decodedConditions);
 					$query .=  'AND '.$this->generateCalendarViewConditionQuery($conditions);
 				}
 
@@ -200,6 +226,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 				}
 			}
 		}
+		/** @var array<string, string> $record */
 		foreach ($records as $record) {
 			$item = array();
 			list ($modid, $crmid) = vtws_getIdComponents($record['id']);
@@ -223,7 +250,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 				if($recordDateTime->format('m') < $startDateComponents[1]) { 
 						$calendarYear = $endDateYear; 
 				} 
-				$recordDateTime->setDate($calendarYear, $recordDateTime->format('m'), $recordDateTime->format('d'));
+				$recordDateTime->setDate((int) $calendarYear, (int) $recordDateTime->format('m'), (int) $recordDateTime->format('d'));
 				$item['start'] = $recordDateTime->format('Y-m-d');
 			}
 			if($type == 'ProjectTask'&& $record['projecttaskstatus']!=null){
@@ -242,7 +269,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 			$item['sourceModule'] = $moduleModel->getName();
 			$item['fieldName'] = $fieldName;
 			$item['conditions'] = '';
-			$item['end'] = date('Y-m-d', (int) strtotime(($item['end'] ?: $item['start']).' +1day'));
+			$item['end'] = date('Y-m-d', (int) strtotime((($item['end'] ?? null) ?: $item['start']).' +1day'));
                         if(!empty($conditions)) {
                             $item['conditions'] = Zend_Json::encode(Zend_Json::encode($conditions));
                         }
@@ -251,6 +278,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
+	 * @param array<string, string> $conditions
 	 * @return string
 	 */
 	protected function generateCalendarViewConditionQuery($conditions) {
@@ -269,6 +297,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 
 	/**
 	 * @param int|string $userId
+	 * @return list<string|null>
 	 */
 	protected function getGroupsIdsForUsers($userId) {
 		vimport('~~/include/utils/GetUserGroups.php');
@@ -281,6 +310,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 	/**
 	 * @param string $query
 	 * @param bool $onlymine
+	 * @return list<array<string, mixed>>
 	 */
 	protected function queryForRecords($query, $onlymine=true) {
 		$user = Users_Record_Model::getCurrentUserModel();
@@ -299,8 +329,14 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
+	 * @param string $start
+	 * @param string $end
+	 * @param list<array<string, mixed>> $result
 	 * @param int|string|bool $userid
 	 * @param string|null $color
+	 * @param string $textColor
+	 * @param string|bool $isGroupId
+	 * @param string $conditions
 	 * @return void
 	 */
 	protected function pullEvents($start, $end, &$result, $userid = false, $color = null, $textColor = 'white', $isGroupId = false, $conditions = '') {
@@ -315,6 +351,12 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		$groupsIds = Vtiger_Util_Helper::getGroupsIdsForUsers($currentUser->getId());
 		require('user_privileges/user_privileges_'.$currentUser->id.'.php');
 		require('user_privileges/sharing_privileges_'.$currentUser->id.'.php');
+		/** @var array<int, int> $profileGlobalPermission */
+
+		// 他人の非公開の予定を「Busy」と表示するときのユーザー名。取得処理がコメントアウトされていて、元から未定義（null）だった
+		$userName = '';
+		// 元から未定義（null）のまま className に入れていた
+		$cssClass = null;
 
 		$moduleModel = Vtiger_Module_Model::getInstance('Events');
 		// if($userid && !$isGroupId){
@@ -337,7 +379,10 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 			$query.= "vtiger_activity.eventstatus != 'HELD' AND ";
 
 		if(!empty($conditions)) {
-			$conditions = Zend_Json::decode(Zend_Json::decode($conditions));
+			/** @var string $decodedConditions conditions は「JSON 文字列」をさらに JSON にしたもの */
+			$decodedConditions = Zend_Json::decode($conditions);
+			/** @var array<string, string> $conditions */
+			$conditions = Zend_Json::decode($decodedConditions);
 			$query .=  $this->generateCalendarViewConditionQuery($conditions).'AND ';
 		}
 		
@@ -359,13 +404,13 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 
 		while($record = $db->fetchByAssoc($queryResult)){
 			if(!array_key_exists($record['smownerid'], $this->cacheUser)) {
-				$this->cacheUser[$record['smownerid']] = Vtiger_functions::getUserRecordLabel($record['smownerid']);
+				$this->cacheUser[$record['smownerid']] = Vtiger_Functions::getUserRecordLabel($record['smownerid']);
 			}
 			if(!array_key_exists($record['smcreatorid'], $this->cacheUser)) {
-				$this->cacheUser[$record['smcreatorid']] = Vtiger_functions::getUserRecordLabel($record['smcreatorid']);
+				$this->cacheUser[$record['smcreatorid']] = Vtiger_Functions::getUserRecordLabel($record['smcreatorid']);
 			}
 			if(!array_key_exists($record['modifiedby'], $this->cacheUser)) {
-				$this->cacheUser[$record['modifiedby']] = Vtiger_functions::getUserRecordLabel($record['modifiedby']);
+				$this->cacheUser[$record['modifiedby']] = Vtiger_Functions::getUserRecordLabel($record['modifiedby']);
 			}
 			$item = array();
 			$crmid = $record['activityid'];
@@ -411,7 +456,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 			$dateTimeComponents = explode(' ',$userDateTimeString);
 			$dateComponent = $dateTimeComponents[0];
 			//Conveting the date format in to Y-m-d.since full calendar expects in the same format
-			$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $currentUser->get('date_format'));
+			/** @var string $userDateFormat */
+			$userDateFormat = $currentUser->get('date_format');
+			$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $userDateFormat);
 			$item['start'] = $dataBaseDateFormatedString.' '. $dateTimeComponents[1];
 
 			$dateTimeFieldInstance = new DateTimeField($record['due_date'].' '.$record['time_end']);
@@ -419,7 +466,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 			$dateTimeComponents = explode(' ',$userDateTimeString);
 			$dateComponent = $dateTimeComponents[0];
 			//Conveting the date format in to Y-m-d.since full calendar expects in the same format
-			$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $currentUser->get('date_format'));
+			/** @var string $userDateFormat */
+			$userDateFormat = $currentUser->get('date_format');
+			$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $userDateFormat);
 			$item['end']   =  $dataBaseDateFormatedString.' '. $dateTimeComponents[1];
 
 			$item['className'] = $cssClass;
@@ -450,8 +499,8 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 			$item['modifiedby_field_label'] = vtranslate('Last Modified By', 'Events');
 			if(!empty($record['crmid'])) {
 				if(!array_key_exists($record['crmid'], $this->cacheParent)) {
-					$this->cacheParent[$record['crmid']] = Vtiger_functions::getCRMRecordLabel($record['crmid']);
-					$this->cacheModule[$record['related_module']] = Vtiger_functions::getCRMRecordType($record['crmid']);
+					$this->cacheParent[$record['crmid']] = Vtiger_Functions::getCRMRecordLabel($record['crmid']);
+					$this->cacheModule[$record['related_module']] = Vtiger_Functions::getCRMRecordType($record['crmid']);
 				}
 				$item['parent_id'] = $this->cacheParent[$record['crmid']];
 				$item['related_id'] = $record['crmid'];
@@ -484,6 +533,10 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
+	 * @param string $start
+	 * @param string $end
+	 * @param array<int|string, list<array<string, mixed>>> $result
+	 * @param array<int|string, string> $data ユーザー ID => 背景色,文字色,グループかどうか
 	 * @return void
 	 */
 	protected function pullMultipleEvents($start, $end, &$result, $data) {
@@ -497,7 +550,12 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
+	 * @param string $start
+	 * @param string $end
+	 * @param list<array<string, mixed>> $result
 	 * @param string|null $color
+	 * @param string $textColor
+	 * @param int|string|null $userid
 	 * @return void
 	 */
 	protected function pullTasks($start, $end, &$result, $color = null,$textColor = 'white',$userid = null) {
@@ -518,6 +576,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		$groupsIds = Vtiger_Util_Helper::getGroupsIdsForUsers($currentUser->getId());
 		require('user_privileges/user_privileges_'.$currentUser->id.'.php');
 		require('user_privileges/sharing_privileges_'.$currentUser->id.'.php');
+		/** @var array<int, int> $profileGlobalPermission */
 
 		$query.= " AND vtiger_activity.activitytype = 'Task' AND ";
 		$hideCompleted = $currentUser->get('hidecompletedevents');
@@ -532,7 +591,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 
 		while($record = $db->fetchByAssoc($queryResult)){
 			if(!array_key_exists($record['smownerid'], $this->cacheUser)) {
-				$this->cacheUser[$record['smownerid']] = Vtiger_functions::getUserRecordLabel($record['smownerid']);
+				$this->cacheUser[$record['smownerid']] = Vtiger_Functions::getUserRecordLabel($record['smownerid']);
 			}
 
 			$item = array();
@@ -551,6 +610,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 				$recordHidden = false;
 			}
 
+			/** @var string $taskpriority */
 			$taskpriority = $record['priority'];
 			if (!empty($taskpriority)) {
 				$taskpriority = '('.decode_html(vtranslate($taskpriority, 'Calendar')).') ';
@@ -575,7 +635,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 			$dateTimeComponents = explode(' ',$userDateTimeString);
 			$dateComponent = $dateTimeComponents[0];
 			//Conveting the date format in to Y-m-d.since full calendar expects in the same format
-			$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $user->get('date_format'));
+			/** @var string $userDateFormat */
+			$userDateFormat = $user->get('date_format');
+			$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $userDateFormat);
 			$item['start'] = $dataBaseDateFormatedString.' '. $dateTimeComponents[1];
 
 			$dueDate = new DateTime($record['due_date'].' '.$record['time_end']);
@@ -585,7 +647,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 			$dateTimeComponents = explode(' ',$userDateTimeString);
 			$dateComponent = $dateTimeComponents[0];
 			//Conveting the date format in to Y-m-d.since full calendar expects in the same format
-			$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $user->get('date_format'));
+			/** @var string $userDateFormat */
+			$userDateFormat = $user->get('date_format');
+			$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $userDateFormat);
 			$item['end']   = $dataBaseDateFormatedString.' '. $dateTimeComponents[1];
 
 			$item['color'] = $color;
@@ -600,7 +664,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 			}
 
 			if(!empty($record['parent_id'])) {
-				$item['parent_id'] = Vtiger_functions::getCRMRecordLabel($record['parent_id']);
+				$item['parent_id'] = Vtiger_Functions::getCRMRecordLabel($record['parent_id']);
 			} else {
 				$item['parent_id'] = '';
 			}
@@ -629,6 +693,10 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		}
 	}
 
+	/**
+	 * @param int|string $activityid
+	 * @return array<int|string, string> ユーザー ID => 名前
+	 */
 	private function getInviteeNames($activityid) {
 		global $adb;
 

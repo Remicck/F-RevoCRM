@@ -10316,12 +10316,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$check of class vt_DateTime constructor expects string, true given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 8,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$month of method DateTime\\:\\:setDate\\(\\) expects int, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 9,
@@ -10858,12 +10852,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$sec_query might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$shared_ids in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/UserInfoUtil.php',
 ];
@@ -13676,416 +13664,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Assets/views/Detail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\*" between mixed and 24 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\*" between mixed and 60 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between \\(float\\|int\\) and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'rem_days is \' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'rem_hrs is \' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'rem_minutes is \' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \' \\+1days\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_null\\(\\) with null will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access an offset on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'oldValue\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Comparison operation "\\>" between Value and 0 results in an error\\.$#',
 	'identifier' => 'greater.invalid',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Constant contact_name not found\\.$#',
-	'identifier' => 'constant.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Deprecated in PHP 8\\.0\\: Required parameter \\$recurid follows optional parameter \\$reminder_sent\\.$#',
-	'identifier' => 'parameter.requiredAfterOptional',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between \'\' and \'\' will always evaluate to true\\.$#',
-	'identifier' => 'equal.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between \'\' and \'\\-\\-None\\-\\-\' will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:buildWhereClauseConditionForCalendar\\(\\) has parameter \\$scope with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:getAccountsRelatedIdList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:getAccountsRelatedIdList\\(\\) has parameter \\$accountid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:getBeforeAssignedUserID\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:getCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:getCount_Meeting\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:getLastActionDateFromList\\(\\) has parameter \\$parentIdList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:getListViewAccessibleUsers\\(\\) has parameter \\$sharedid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:getOrderBy\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:getParentLastActionDate\\(\\) has parameter \\$parent_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:getSortOrder\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:get_calendars\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:get_calendars\\(\\) has parameter \\$from_index with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:get_calendars\\(\\) has parameter \\$offset with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:get_contacts\\(\\) has parameter \\$actions with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:get_tasks\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:insertIntoInviteeTable\\(\\) has parameter \\$invitees_array with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:insertIntoRecurringTable\\(\\) has parameter \\$recurObj with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:insertIntoReminderTable\\(\\) invoked with 4 parameters, 3 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:insertIntoSmActivityRel\\(\\) has parameter \\$invitees_array with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:loadInvitees\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:process_list_query1\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:setActivityReminder\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:setupTemporaryTableForEvents\\(\\) has parameter \\$parentRole with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:setupTemporaryTableForEvents\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:setupTemporaryTableForEvents\\(\\) has parameter \\$userGroups with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:setupTemporaryTableForTask\\(\\) has parameter \\$parentRole with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:setupTemporaryTableForTask\\(\\) has parameter \\$sharingPermission with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:setupTemporaryTableForTask\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:setupTemporaryTableForTask\\(\\) has parameter \\$userGroups with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:setupTemporaryTableForTask\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return contains unresolvable type\\.$#',
-	'identifier' => 'return.unresolvableType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$activity_id of method Activity\\:\\:activity_reminder\\(\\) expects int, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$datetime of function strtotime expects string, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$groupid of method GetGroupUsers\\:\\:getAllUsersInGroup\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of method PearDatabase\\:\\:sql_escape_string\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function trim expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tableName of method Activity\\:\\:setupTemporaryTableForEvents\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$fileid of method CRMEntity\\:\\:saveentity\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$focus of function vtlib_setup_modulevars expects CRMEntity, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$recordId of method VTEntityDelta\\:\\:getEntityDelta\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$reminder_time of method Activity\\:\\:activity_reminder\\(\\) expects string, \\(float\\|int\\) given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$tabId of method Activity\\:\\:setupTemporaryTableForEvents\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$recurid of method Activity\\:\\:activity_reminder\\(\\) expects int, float\\|int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$tableName \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$additional_column_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
@@ -14126,30 +13712,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$mandatory_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$notCopyFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$range_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$reminder_table has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Activity\\:\\:\\$workflow_skip_field_array has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -14162,106 +13724,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Result of \\|\\| is always true\\.$#',
-	'identifier' => 'booleanOr.alwaysTrue',
+	'message' => '#^Access to an undefined property vt_DateTime\\:\\:\\$min\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between int and \'\' will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$module$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$next_offset$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$previous_offset$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$callback_params might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$callback_query might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$cbmodule in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$date_start_b4edit might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$end_date_b4edit might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$params might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$permitted_lists might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$recur_type_b4_edit might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$recurringenddate might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$smownerid might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
+	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\-" between 24 and string results in an error\\.$#',
@@ -14282,242 +13748,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function compare\\(\\) has parameter \\$a with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function compare\\(\\) has parameter \\$b with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Cannot access property \\$ts on vt_DateTime\\|null\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function getCalendarViewSecurityParameter not found\\.$#',
 	'identifier' => 'function.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRoleBasesdPickList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRoleBasesdPickList\\(\\) has parameter \\$exist_val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Appointment\\:\\:readAppointment\\(\\) has parameter \\$from_datetime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Appointment\\:\\:readAppointment\\(\\) has parameter \\$to_datetime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Appointment\\:\\:readAppointment\\(\\) has parameter \\$view with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Appointment\\:\\:readResult\\(\\) has parameter \\$act_array with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Appointment\\:\\:readResult\\(\\) has parameter \\$view with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$check of class vt_DateTime constructor expects string, true given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$account_id has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$account_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$activity_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$assignedto has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$contact_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$creator has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$creatorid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$description has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$dur_hour has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$duration_hour has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$duration_min has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$duration_minute has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$end_time has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$eventstatus has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$formatted_datetime has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$image_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$owner has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$ownerid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$participant has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$participant_state has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$priority has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$record has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$recurring has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$shared has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$start_time has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$subject has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$temphour has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Appointment\\:\\:\\$tempmin has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$defaultOrgSharingPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
 ];
@@ -14528,260 +13766,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$num_val might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$start_timestamp might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$daysinmonth\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
+	'message' => '#^Offset mixed might not exist on array\\<string, Layout\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 8,
 	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between string and 0 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getThisMonthsDayByIndex\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$end_hour on array\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on array\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$start_hour on array\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getDayendtime\\(\\) on string\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getHourendtime\\(\\) on string\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getMonthendtime\\(\\) on string\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCalendarDaysInMonth\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar\\:\\:Calendar\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar\\:\\:Calendar\\(\\) has parameter \\$view with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar\\:\\:__construct\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar\\:\\:__construct\\(\\) has parameter \\$view with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar\\:\\:add_Activities\\(\\) has parameter \\$current_user with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar\\:\\:getCalendarView\\(\\) should return string\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar\\:\\:get_datechange_info\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Layout\\:\\:Layout\\(\\) has parameter \\$time with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Layout\\:\\:Layout\\(\\) has parameter \\$view with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Layout\\:\\:getView\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$check of class vt_DateTime constructor expects string, true given\\.$#',
+	'message' => '#^Parameter \\#1 \\$userid of method Appointment\\:\\:readAppointment\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$date_time has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 12,
 	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$day_end_hour has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$day_slice has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$day_start_hour has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$hour_format has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$month_array has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$month_day_slices has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$sharedusers has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$slices has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$view has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$week_array has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$week_hour_slices has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$week_slice has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar\\:\\:\\$year_array has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Layout\\:\\:\\$activities has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Layout\\:\\:\\$end_time has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Layout\\:\\:\\$start_time has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Layout\\:\\:\\$view has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property Calendar\\:\\:\\$slices \\(array\\<int\\|string, string\\>\\) does not accept array\\<int\\|string, string\\|null\\>\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
 ];
@@ -14792,464 +13802,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$mode might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between string and 0 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'\\<div class\\=…\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'ORGANIZER;CN\\=\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'test/upload/\' and array\\<string\\>\\|string\\|null results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:retrieveCurrentUserInfoFromFile\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function calendarview_getSelectedUserId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Function getActivityDetails\\(\\) should return string but returns array\\<string\\>\\|string\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function generateIcsAttachment\\(\\) has parameter \\$record with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getActivityDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSharedCalendarId\\(\\) has parameter \\$sharedid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getaddEventPopupTime\\(\\) has parameter \\$endtime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getaddEventPopupTime\\(\\) has parameter \\$starttime with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getaddEventPopupTime\\(\\) should return array\\<string, string\\>\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function reCreateInviteesRecord\\(\\) has parameter \\$activityId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function reCreateInviteesRecord\\(\\) has parameter \\$inviteeParentId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function sendInvitation\\(\\) has parameter \\$desc with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function twoDigit\\(\\) has parameter \\$no with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always false\\.$#',
-	'identifier' => 'booleanNot.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'contact_name\' does not exist on string\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'end_date_time\' does not exist on string\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'st_date_time\' does not exist on string\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$stream of function fclose expects resource, resource\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$stream of function fwrite expects resource, resource\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 16,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function vtlib_purifyForSql expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$replace of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of static method DateTimeField\\:\\:convertToUserTimeZone\\(\\) expects Users\\|null, CRMEntity given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$offset of function substr_replace expects array\\|int, int\\<0, max\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$pad_string of function str_pad expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$shared_ids might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$userid might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\-" between string and 1 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:__construct\\(\\) has parameter \\$timearr with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:__construct\\(\\) with return type void returns null but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:getDaysInMonth\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:getMonth\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:getYear\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:get_Date\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:get_formatted_date\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:getdayofWeek\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:getdayofWeek_inshort\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:getmonthName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:getmonthName_inshort\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:vt_DateTime\\(\\) has parameter \\$check with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:vt_DateTime\\(\\) has parameter \\$timearr with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$day$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$month$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$year$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$ts of method vt_DateTime\\:\\:setDateTime\\(\\) expects int, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$ts of method vt_DateTime\\:\\:setDateTime\\(\\) expects int, null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$check of class vt_DateTime constructor expects string, true given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 12,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$day has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$dayofweek has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$dayofweek_inlong has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$dayofweek_inshort has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$dayofyear has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$daysinmonth has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$daysinyear has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$format has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$hour has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$minute has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$month has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$month_inlong has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$month_inshort has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$offset has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$second has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$ts has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$ts_def has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$tz has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$week has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$year has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$z_day has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$z_hour has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property vt_DateTime\\:\\:\\$z_month has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$arr$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$timearr in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
+	'message' => '#^Method vt_DateTime\\:\\:get_formatted_date\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Date.php',
 ];
@@ -15266,10 +13832,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/RenderRelatedListUI.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$hrs in isset\\(\\) is never defined\\.$#',
-	'identifier' => 'isset.variable',
+	'message' => '#^Binary operation "\\*" between int\\<1, max\\> and int\\|string results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RenderRelatedListUI.php',
+	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRecurringRecordsList\\(\\)\\.$#',
@@ -15278,181 +13844,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'sendnotification\' on Vtiger_Record_Model\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on int\\<min, \\-1\\>\\|int\\<1, max\\>\\|non\\-empty\\-list\\<int\\>\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:checkRecurringDataChanged\\(\\) has parameter \\$recurObjDb with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot access property \\$recur_freq on RecurringType\\|null\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:checkRecurringDataChanged\\(\\) has parameter \\$recurObjRequest with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot access property \\$recur_type on RecurringType\\|null\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:computeDeltaFromSnapshot\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access property \\$recurringdates on RecurringType\\|null\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:createRecurringEvents\\(\\) has parameter \\$recurObj with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:createRecurringEvents\\(\\) has parameter \\$recurringDates with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:formattime\\(\\) has parameter \\$timeInYMDHIS with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:getRepeatInterval\\(\\) has parameter \\$frequency with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:getRepeatInterval\\(\\) has parameter \\$limit_date with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:getRepeatInterval\\(\\) has parameter \\$recurringInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:getRepeatInterval\\(\\) has parameter \\$start_date with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:getRepeatInterval\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:mktime\\(\\) has parameter \\$fulldateString with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:repeat\\(\\) has parameter \\$recurObj with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:repeatFromRequest\\(\\) has parameter \\$recurObjDb with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:resolveEntityDelta\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:splittime\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_RepeatEvents\\:\\:splittime\\(\\) has parameter \\$fulltiming with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Record_Model\\:\\:save\\(\\) invoked with 1 parameter, 0 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_keys expects array, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|list\\<int\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_slice expects array, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|list\\<int\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$datetime of function strtotime expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$parentId of static method Calendar_RepeatEvents\\:\\:deleteRepeatEvents\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of static method Calendar_RepeatEvents\\:\\:resolveEntityDelta\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of static method Calendar_RepeatEvents\\:\\:resolveSeries\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|list\\<int\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$baseTimestamp of function strtotime expects int\\|null, bool\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, bool\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$parentId of static method Calendar_RepeatEvents\\:\\:createRecurringEvents\\(\\) expects bool\\|int\\|null, int\\|list\\<int\\>\\|null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$recurObj of static method Calendar_RepeatEvents\\:\\:createRecurringEvents\\(\\) expects RecurringType, RecurringType\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
@@ -15460,73 +13870,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property CRMEntity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept TrackableObject\\.$#',
 	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar_RepeatEvents\\:\\:\\$recurringDataChanged has no type specified\\.$#',
-	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar_RepeatEvents\\:\\:\\$recurringTypeChanged has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$moduleName$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$childRecords might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$numberOfRepeats might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$parentRecurringId might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:updateReminderStatus\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ActivityReminder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_ActivityReminder_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ActivityReminder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$records might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ActivityReminder.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/actions/CalendarActions.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_CalendarActions_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/CalendarActions.php',
 ];
 $ignoreErrors[] = [
@@ -15536,446 +13886,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/CalendarActions.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_CalendarUserActions_Action\\:\\:addCalendarView\\(\\) should return Vtiger_Response but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/CalendarUserActions.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_CalendarUserActions_Action\\:\\:addUserCalendar\\(\\) should return Vtiger_Response but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/CalendarUserActions.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_CalendarUserActions_Action\\:\\:checkDuplicateView\\(\\) should return Vtiger_Response but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/CalendarUserActions.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_CalendarUserActions_Action\\:\\:deleteCalendarView\\(\\) should return Vtiger_Response but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/CalendarUserActions.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_CalendarUserActions_Action\\:\\:deleteUserCalendar\\(\\) should return Vtiger_Response but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/CalendarUserActions.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_CalendarUserActions_Action\\:\\:getUserList\\(\\) should return Vtiger_Response but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/CalendarUserActions.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_CalendarUserActions_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/CalendarUserActions.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getInviteeRecordById\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/DeleteAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_DeleteAjax_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/DeleteAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRecurrenceInformation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRecurringRecordsList\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:isAllDay\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_DragDropAjax_Action\\:\\:changeDateTime\\(\\) has parameter \\$daysToAdd with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_DragDropAjax_Action\\:\\:changeDateTime\\(\\) has parameter \\$minutesToAdd with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_DragDropAjax_Action\\:\\:changeDateTime\\(\\) has parameter \\$secondsDelta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$offset of function array_slice expects int, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$date of method Calendar_SaveAjax_Action\\:\\:getFormattedDateTime\\(\\) expects string\\|null, Value given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 13,
 	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$childRecords might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 6,
+	'message' => '#^Parameter \\#2 \\$time of method Calendar_SaveAjax_Action\\:\\:getFormattedDateTime\\(\\) expects string\\|null, Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 13,
 	'path' => __DIR__ . '/modules/Calendar/actions/DragDropAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and 0\\|0\\.0\\|array\\{\\}\\|string\\|false\\|null results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getType\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on non\\-empty\\-list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on non\\-empty\\-list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$EOF on array\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$fields on array\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method MoveNext\\(\\) on array\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot use array destructuring on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonArray',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_ExportData_Action\\:\\:getHeaders\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_ExportData_Action\\:\\:moduleFieldInstances\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_ExportData_Action\\:\\:outputIcal\\(\\) has parameter \\$result with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_ExportData_Action\\:\\:sanitizeValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_ExportData_Action\\:\\:sanitizeValues\\(\\) has parameter \\$arr with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$exportQuery might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class Vtiger_Functions referenced with incorrect case\\: Vtiger_functions\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 7,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:_process\\(\\) has parameter \\$request with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Method Calendar_Feed_Action\\:\\:queryForRecords\\(\\) should return list\\<array\\<string, mixed\\>\\> but returns list\\<array\\<string, mixed\\>\\>\\|string\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:generateCalendarViewConditionQuery\\(\\) has parameter \\$conditions with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:getGroupsIdsForUsers\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:getInviteeNames\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:getInviteeNames\\(\\) has parameter \\$activityid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullDetails\\(\\) has parameter \\$conditions with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullDetails\\(\\) has parameter \\$end with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullDetails\\(\\) has parameter \\$isOwn with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullDetails\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullDetails\\(\\) has parameter \\$start with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullDetails\\(\\) has parameter \\$textColor with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullDetails\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullEvents\\(\\) has parameter \\$conditions with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullEvents\\(\\) has parameter \\$end with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullEvents\\(\\) has parameter \\$isGroupId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullEvents\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullEvents\\(\\) has parameter \\$start with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullEvents\\(\\) has parameter \\$textColor with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullMultipleEvents\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullMultipleEvents\\(\\) has parameter \\$end with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullMultipleEvents\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullMultipleEvents\\(\\) has parameter \\$start with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullTasks\\(\\) has parameter \\$end with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullTasks\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullTasks\\(\\) has parameter \\$start with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullTasks\\(\\) has parameter \\$textColor with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:pullTasks\\(\\) has parameter \\$userid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:queryForRecords\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:valForSql\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:valForSql\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Feed_Action\\:\\:valForSql\\(\\) is unused\\.$#',
-	'identifier' => 'method.unused',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'end\' might not exist on array\\{id\\: string, title\\: mixed, start\\: mixed, end\\?\\: mixed, status\\: mixed, url\\: string, color\\: string\\|null, textColor\\: mixed, \\.\\.\\.\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$value of static method Vtiger_Functions\\:\\:realEscapeString\\(\\) expects type, string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$month of method DateTime\\:\\:setDate\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$day of method DateTime\\:\\:setDate\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar_Feed_Action\\:\\:\\$cacheModule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar_Feed_Action\\:\\:\\$cacheParent has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar_Feed_Action\\:\\:\\$cacheUser has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$cssClass might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$endDateYear might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
 ];
@@ -15986,158 +13916,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$startDateComponents might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$userName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$year might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchAgendaEvents_Action\\:\\:addDays\\(\\) has parameter \\$daysToAdd with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchAgendaEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchAgendaEvents_Action\\:\\:getGroupsIdsForUsers\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchAgendaEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getInvities\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:isAllDay\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:buildOverlapMessageHTML\\(\\) has parameter \\$overlapEventUsers with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:buildOverlapMessageHTML\\(\\) has parameter \\$overlapEvents with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:fetchOverlapEventIds\\(\\) has parameter \\$checkOverlapUserIds with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:fetchOverlapEventIds\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getDateTimeValues\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getGroupUsers\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getNextRecurringDates\\(\\) should return string but returns string\\|Value\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getOverlapEventIds\\(\\) has parameter \\$checkOverlapUserIds with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getOverlapEventIds\\(\\) has parameter \\$recurringDays with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getOverlapEventIds\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getOverlapEventUserNames\\(\\) has parameter \\$checkOverlapUserIds with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getOverlapEventUserNames\\(\\) has parameter \\$overlapEvents with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getOverlapEventUserNames\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getRecurringType\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getRecurringTypeFromDB\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getRecurringTypeFromRequest\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getTargetUserIds\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FetchOverlapEventsBeforeSave_Action\\:\\:getUserGroups\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Parameter \\#1 \\$array of function array_flip expects array\\<int\\|string\\>, array\\<int, int\\|string\\|null\\> given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
 ];
@@ -16160,44 +13946,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getParentRecurringRecord\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/MassDelete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'query\' on array\\{scheme\\?\\: string, host\\?\\: string, port\\?\\: int\\<0, 65535\\>, user\\?\\: string, pass\\?\\: string, path\\?\\: string, query\\?\\: string, fragment\\?\\: string\\}\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Save.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/actions/Save.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_Save_Action\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 2,
+	'message' => '#^Parameter \\#1 \\$currentUserId of method Calendar_Module_Model\\:\\:getSharedType\\(\\) expects int\\|string, Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/Save.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$url of function parse_url expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$id of static method Calendar_Module_Model\\:\\:getCaledarSharedUsers\\(\\) expects int\\|string, Value given\\.$#',
 	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/actions/Save.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Strict comparison using \\=\\=\\= between Value and \'Private\' will always evaluate to false\\.$#',
+	'identifier' => 'identical.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/Save.php',
 ];
@@ -16214,20 +13982,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_SaveAjax_Action\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_SaveAjax_Action\\:\\:getFormattedDateTime\\(\\) has parameter \\$date with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$currentUserId of static method Calendar_Module_Model\\:\\:getSharedType\\(\\) expects int\\|string, Value given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_SaveAjax_Action\\:\\:getFormattedDateTime\\(\\) has parameter \\$time with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$string of function ucfirst expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/SaveAjax.php',
 ];
@@ -16244,40 +14006,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRecurrenceInformation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$date of method Calendar_SaveAjax_Action\\:\\:getFormattedDateTime\\(\\) expects string\\|null, Value given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/SaveFollowupAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_SaveFollowupAjax_Action\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 2,
+	'message' => '#^Parameter \\#2 \\$time of method Calendar_SaveAjax_Action\\:\\:getFormattedDateTime\\(\\) expects string\\|null, Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/SaveFollowupAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_GetActivities_Api\\:\\:formatActivity\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/apis/GetActivities.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_GetActivities_Api\\:\\:getStatusOptions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/apis/GetActivities.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_GetActivities_Api\\:\\:processApi\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/apis/GetActivities.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Base_Model\\:\\:get\\(\\) invoked with 2 parameters, 1 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/apis/GetActivities.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$id of function getOwnerName expects int\\|string, Value given\\.$#',
@@ -16334,1462 +14072,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/apis/GetActivities.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_GetRecord_Api\\:\\:processApi\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/apis/GetRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_GetRecord_Api\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/apis/GetRecord.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always false\\.$#',
 	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/apis/GetRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\*" between 1440 and string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\*" between 34560 and string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-empty\\-array\\<string, string\\>\\|non\\-falsy\\-string and \'T000000Z\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:default_value\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:invariant_holds\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:set_parameter\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:set_parent_component\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:set_value\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_object\\(\\) with iCalendar_alarm\\|iCalendar_event\\|iCalendar_timezone\\|iCalendar_todo will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_subclass_of\\(\\) with iCalendar_alarm\\|iCalendar_event\\|iCalendar_timezone\\|iCalendar_todo and \'iCalendar_component\' will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_alarm\\:\\:iCalendar_event_trigger\\(\\) has parameter \\$activity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_component\\:\\:add_property\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_component\\:\\:add_property\\(\\) has parameter \\$parameters with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_component\\:\\:add_property\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_component\\:\\:assign_values\\(\\) has parameter \\$activity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_component\\:\\:generateArray\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_component\\:\\:get_name\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_component\\:\\:strtodatetime\\(\\) has parameter \\$date with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_event\\:\\:iCalendar_event_attendee\\(\\) has parameter \\$activity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_event\\:\\:iCalendar_event_dtend\\(\\) has parameter \\$activity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_event\\:\\:iCalendar_event_dtstamp\\(\\) has parameter \\$activity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_event\\:\\:iCalendar_event_dtstart\\(\\) has parameter \\$activity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_todo\\:\\:iCalendar_event_dtend\\(\\) has parameter \\$activity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_todo\\:\\:iCalendar_event_dtstamp\\(\\) has parameter \\$activity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_todo\\:\\:iCalendar_event_dtstart\\(\\) has parameter \\$activity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'TRIGGER\' might not exist on non\\-empty\\-array\\<string, string\\>\\|non\\-falsy\\-string\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, array\\<string, string\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$fieldname of function getFieldVisibilityPermission expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_alarm\\:\\:\\$mapping_arr has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_alarm\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_alarm\\:\\:\\$properties has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_component\\:\\:\\$components has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_component\\:\\:\\$mapping_arr has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_component\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_component\\:\\:\\$properties has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_component\\:\\:\\$valid_components has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_component\\:\\:\\$valid_properties has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_event\\:\\:\\$field_mapping_arr has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_event\\:\\:\\$mapping_arr has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_event\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_event\\:\\:\\$properties has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_timezone\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_timezone\\:\\:\\$properties has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_todo\\:\\:\\$field_mapping_arr has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_todo\\:\\:\\$mapping_arr has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_todo\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_todo\\:\\:\\$properties has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of \\|\\| is always false\\.$#',
-	'identifier' => 'booleanOr.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$values might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_parameter\\:\\:default_value\\(\\) has parameter \\$parameter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_parameters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_parameter\\:\\:do_value_formatting\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_parameters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_parameter\\:\\:do_value_formatting\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_parameters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_parameter\\:\\:is_valid_value\\(\\) has parameter \\$parent_property with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_parameters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_parameter\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_parameters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_parameter\\:\\:is_valid_value\\(\\) should return bool\\|int\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_parameters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_parameter\\:\\:undo_value_formatting\\(\\) has parameter \\$parameter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_parameters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_parameter\\:\\:undo_value_formatting\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_parameters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 23,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_parameters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Constant pos not found\\.$#',
-	'identifier' => 'constant.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function create_function not found\\.$#',
-	'identifier' => 'function.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property\\:\\:default_value\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property\\:\\:get_parameter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property\\:\\:get_parameter\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property\\:\\:get_value\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property\\:\\:is_valid_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property\\:\\:set_parameter\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property\\:\\:set_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property\\:\\:set_parent_component\\(\\) has parameter \\$componentname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property\\:\\:set_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_attach\\:\\:is_valid_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_attendee\\:\\:set_parent_component\\(\\) has parameter \\$componentname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_calscale\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_class\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_completed\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_created\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_dtend\\:\\:is_valid_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_dtend\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_dtstamp\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_dtstart\\:\\:is_valid_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_dtstart\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_due\\:\\:is_valid_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_due\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_duration\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_exdate\\:\\:is_valid_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_freebusy\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_geo\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_geo\\:\\:set_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_last_modified\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_method\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_percent_complete\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_priority\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_rdate\\:\\:is_valid_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_recurrence_id\\:\\:is_valid_parameter\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_request_status\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_request_status\\:\\:set_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_sequence\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_transp\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalendar_property_version\\:\\:is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function substr expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property\\:\\:\\$parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property\\:\\:\\$parent_component has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property\\:\\:\\$val_default has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property\\:\\:\\$val_multi has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property\\:\\:\\$valid_parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property\\:\\:\\$value has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_action\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_action\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_attach\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_attach\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_attendee\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_attendee\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_calscale\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_calscale\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_categories\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_categories\\:\\:\\$val_multi has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_categories\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_class\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_class\\:\\:\\$val_default has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_class\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_comment\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_comment\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_completed\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_completed\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_contact\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_contact\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_created\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_created\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_daylightc\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_daylightc\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_description\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_description\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_dtend\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_dtend\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_dtstamp\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_dtstamp\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_dtstart\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_dtstart\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_due\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_due\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_duration\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_duration\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_exdate\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_exdate\\:\\:\\$val_multi has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_exdate\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_exrule\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_exrule\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_freebusy\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_freebusy\\:\\:\\$val_multi has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_freebusy\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_geo\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_geo\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_last_modified\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_last_modified\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_location\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_location\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_method\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_method\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_organizer\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_organizer\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_percent_complete\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_percent_complete\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_priority\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_priority\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_prodid\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_prodid\\:\\:\\$val_default has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_prodid\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_rdate\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_rdate\\:\\:\\$val_multi has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_rdate\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_recurrence_id\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_recurrence_id\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_related_to\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_related_to\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_request_status\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_request_status\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_resources\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_resources\\:\\:\\$val_multi has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_resources\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_rrule\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_rrule\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_sequence\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_sequence\\:\\:\\$val_default has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_sequence\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_standardc\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_standardc\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_status\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_status\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_summary\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_summary\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_transp\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_transp\\:\\:\\$val_default has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_transp\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_trigger\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_trigger\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_tzid\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_tzid\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_tzoffsetto\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_tzoffsetto\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_uid\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_uid\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_url\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_url\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_version\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_version\\:\\:\\$val_default has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_version\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_x\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_x\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_x_wr_alarmuid\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalendar_property_x_wr_alarmuid\\:\\:\\$val_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Static call to instance method iCalendar_parameter\\:\\:do_value_formatting\\(\\)\\.$#',
-	'identifier' => 'method.staticCall',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Static call to instance method iCalendar_parameter\\:\\:is_valid_value\\(\\)\\.$#',
-	'identifier' => 'method.staticCall',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Static call to instance method iCalendar_parameter\\:\\:multiple_values_allowed\\(\\)\\.$#',
-	'identifier' => 'method.staticCall',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_properties.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function rfc2445_do_value_formatting\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function rfc2445_do_value_formatting\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function rfc2445_do_value_formatting\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function rfc2445_is_valid_value\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function rfc2445_is_valid_value\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function rfc2445_undo_value_formatting\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function rfc2445_undo_value_formatting\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function rfc2445_undo_value_formatting\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function rfc2445_unfold\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function rfc2445_unfold\\(\\) has parameter \\$string with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always true\\.$#',
-	'identifier' => 'booleanNot.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 16,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$s might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_rfc2445.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot assign offset string to array\\<string, string\\>\\|string\\.$#',
-	'identifier' => 'offsetAssign.dimType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCal/ical-parser-class.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCal\\:\\:iCalDecoder\\(\\) has parameter \\$root_directory with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/ical-parser-class.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCal\\:\\:iCalReader\\(\\) has parameter \\$root_directory with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/ical-parser-class.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match_all expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCal/ical-parser-class.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCal\\:\\:\\$folders has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/ical-parser-class.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$icalarray might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/ical-parser-class.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$majorarray might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCal/ical-parser-class.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$filename \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCalExport.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method CRMEntity\\:\\:activity_reminder\\(\\)\\.$#',
@@ -17819,6 +14105,12 @@ $ignoreErrors[] = [
 	'message' => '#^Instantiated class vtigerCRM_Smarty not found\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$data of method iCalLastImport\\:\\:setFields\\(\\) expects array\\<string, int\\|string\\>, array\\<string, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
 ];
 $ignoreErrors[] = [
@@ -17864,220 +14156,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method iCalLastImport\\:\\:setFields\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCalLastImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method iCalLastImport\\:\\:undo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCalLastImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalLastImport\\:\\:\\$fieldData has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCalLastImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalLastImport\\:\\:\\$fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCalLastImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property iCalLastImport\\:\\:\\$tableName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCalLastImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_DetailRecordStructure_Model\\:\\:getStructure\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/DetailRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar_DetailRecordStructure_Model\\:\\:\\$picklistRoleMap has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/DetailRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar_DetailRecordStructure_Model\\:\\:\\$picklistRoleMap is never read, only written\\.$#',
-	'identifier' => 'property.onlyWritten',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/DetailRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar_DetailRecordStructure_Model\\:\\:\\$picklistValueMap has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/DetailRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Calendar_DetailRecordStructure_Model\\:\\:\\$picklistValueMap is never read, only written\\.$#',
-	'identifier' => 'property.onlyWritten',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/DetailRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_DetailView_Model\\:\\:getDetailViewRelatedLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/DetailView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_EditRecordStructure_Model\\:\\:getStructure\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/EditRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Base_UIType\\:\\:getDisplayTimeDifferenceValue\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Field_Model\\:\\:getAdvancedFilterOpsByFieldType\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Field_Model\\:\\:getDisplayValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Field_Model\\:\\:getDisplayValue\\(\\) has parameter \\$recordInstance with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Field_Model\\:\\:getDisplayValue\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Field_Model\\:\\:getEditViewDisplayValue\\(\\) has parameter \\$blockfields with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Field_Model\\:\\:getEditViewDisplayValue\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Field_Model\\:\\:getValidator\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$fieldName$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$fieldName of static method Vtiger_Util_Helper\\:\\:getPickListValues\\(\\) expects type, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldPickListValues might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:set\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/models/FilterRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_FilterRecordStructure_Model\\:\\:getStructure\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/FilterRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getCreateEventRecordUrl\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getCreateTaskRecordUrl\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method addCondition\\(\\) on an unknown class Value\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method addUserSearchConditions\\(\\) on an unknown class Value\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getFields\\(\\) on an unknown class Value\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getListViewHeaderFields\\(\\) on an unknown class Value\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getListViewRecords\\(\\) on an unknown class Value\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getQuery\\(\\) on an unknown class Value\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getWhereFields\\(\\) on an unknown class Value\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method parseAdvFilterList\\(\\) on an unknown class Value\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method setFields\\(\\) on an unknown class Value\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'start\' on mixed\\.$#',
@@ -18104,75 +14186,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_ListView_Model\\:\\:getAdvancedLinks\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_ListView_Model\\:\\:getBasicLinks\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_ListView_Model\\:\\:getListViewEntries\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_ListView_Model\\:\\:getListViewHeaders\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_ListView_Model\\:\\:getListViewMassActions\\(\\) has parameter \\$linkParams with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_ListView_Model\\:\\:getListViewMassActions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 0 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 1 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 2 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 3 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$viewid of static method ListViewSession\\:\\:setSessionQuery\\(\\) expects int\\|string, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
 ];
 $ignoreErrors[] = [
@@ -18200,12 +14216,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Base_Model\\:\\:setModuleFromInstance\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -18213,12 +14223,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with Value will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with string will always evaluate to false\\.$#',
 	'identifier' => 'function.impossibleType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
@@ -18236,248 +14240,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'fieldname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'module\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'query\' on array\\{scheme\\?\\: string, host\\?\\: string, port\\?\\: int\\<0, 65535\\>, user\\?\\: string, pass\\?\\: string, path\\?\\: string, query\\?\\: string, fragment\\?\\: string\\}\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'value\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Deprecated in PHP 8\\.0\\: Required parameter \\$pagingModel follows optional parameter \\$conditions\\.$#',
-	'identifier' => 'parameter.requiredAfterOptional',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getAllTasksbyPriority\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getAllTasksbyPriority\\(\\) has parameter \\$conditions with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getCaledarSharedUsers\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getCalendarReminder\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getCalendarViewConditions\\(\\) should return string but returns array\\<string, array\\<array\\<string, mixed\\>\\>\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getCalendarViewTypes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getCalendarViewTypesToAdd\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getConfigureRelatedListFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getDateFieldModulesList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getFieldsByType\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getModuleIcon\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getModuleIcon\\(\\) has parameter \\$activityType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getOrderBySql\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getOrderBySql\\(\\) has parameter \\$orderBy with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getRecentRecords\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getRecordFromArray\\(\\) has parameter \\$rawData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getRecordFromArray\\(\\) has parameter \\$valueArray with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getRelatedListFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getSettingLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getSharedCalendarGroupsList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getSharedType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getSharedUserList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getSharedUserList\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getSharedUsersInfoOfCurrentUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getSharedUsersInfoOfCurrentUser\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getSharedUsersOfCurrentUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getSharedUsersOfCurrentUser\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getSideBarLinks\\(\\) has parameter \\$linkParams with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getSideBarLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getSummaryViewFieldsList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:getVisibleCalendarViewTypes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:insertSharedUsers\\(\\) has parameter \\$sharedType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Module_Model\\:\\:saveRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$sharedIds$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
@@ -18485,12 +14249,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$groupid of method GetGroupUsers\\:\\:getAllUsersInGroup\\(\\) expects int\\|string, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$url of function parse_url expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
 $ignoreErrors[] = [
@@ -18506,7 +14264,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'message' => '#^Possibly invalid array key type Value\\|null\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
@@ -18524,50 +14282,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$nonAdminQuery$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$basicListViewLinks might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$eventFields might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$links might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$priority might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$selectUsers in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$sharedType might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$todoFields might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
@@ -18578,92 +14294,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_ModuleMeta_Model\\:\\:getImportableFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ModuleMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_ModuleMeta_Model\\:\\:getMergableFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ModuleMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_QuickCreateRecordStructure_Model\\:\\:getStructure\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/QuickCreateRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:activity_reminder\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:deleteInviteeRecord\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getDisplayRecurringInfo\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getRecurringEndDate\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on Vtiger_Request\\|true\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$reminderSent \\(int\\) of method Calendar_Record_Model\\:\\:setActivityReminder\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$recurId \\(string\\) of method Calendar_Record_Model\\:\\:setActivityReminder\\(\\) is incompatible with type int\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
 	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Record_Model\\:\\:delete\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Record_Model\\:\\:deleteInviteeRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Record_Model\\:\\:getInviteeRecordById\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
 ];
@@ -18674,55 +14306,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_Record_Model\\:\\:getParentRecurringRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Record_Model\\:\\:getRecurrenceInformation\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Record_Model\\:\\:getRecurringDetails\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Record_Model\\:\\:getRecurringObject\\(\\) should return object but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Record_Model\\:\\:getRecurringRecordsList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Record_Model\\:\\:isAllDay\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Record_Model\\:\\:syncRecurringSendMail\\(\\) has parameter \\$sendMailValue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Record_Model\\:\\:updateReminderStatus\\(\\) has parameter \\$status with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$offset of function array_slice expects int, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#2 \\$reminder_time of method Activity\\:\\:activity_reminder\\(\\) expects int\\|string, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
@@ -18734,20 +14318,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$childRecords might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$name in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$parentRecurringId might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
 ];
@@ -18758,38 +14330,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_Datetime_UIType\\:\\:getDisplayValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/uitypes/Datetime.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Datetime_UIType\\:\\:getDisplayValue\\(\\) has parameter \\$recordInstance with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/uitypes/Datetime.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Datetime_UIType\\:\\:getDisplayValue\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/uitypes/Datetime.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Datetime_UIType\\:\\:hasTimeComponent\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/uitypes/Datetime.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to method get\\(\\) on an unknown class Value\\.$#',
 	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/uitypes/Picklist.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Picklist_UIType\\:\\:getListSearchTemplateName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/uitypes/Picklist.php',
 ];
@@ -18800,88 +14342,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/uitypes/Time.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_Time_UIType\\:\\:getDisplayTimeDifferenceValue\\(\\) should return Vtiger_Time_UIType but returns string\\.$#',
+	'message' => '#^Method Calendar_Time_UIType\\:\\:getEditViewDisplayValue\\(\\) should return string but returns converted\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/uitypes/Time.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Time_UIType\\:\\:getEditViewDisplayValue\\(\\) has invalid return type converted\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/uitypes/Time.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Time_UIType\\:\\:getEditViewDisplayValue\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/uitypes/Time.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Time_UIType\\:\\:getEditViewDisplayValue\\(\\) should return converted but returns Vtiger_Time_UIType\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/uitypes/Time.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$datetime of class DateTime constructor expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/uitypes/Time.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Calendar_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Calendar_View\\:\\:getHeaderScripts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Calendar_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Calendar_View\\:\\:process\\(\\) should return null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method Calendar_Calendar_View\\:\\:getCalendarSettings\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'method.void',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getType\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/views/Detail.php',
+	'path' => __DIR__ . '/modules/Calendar/uitypes/Time.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_Detail_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Return type \\(string\\) of method Calendar_Time_UIType\\:\\:getEditViewDisplayValue\\(\\) should be compatible with return type \\(converted\\) of method Vtiger_Time_UIType\\:\\:getEditViewDisplayValue\\(\\)$#',
+	'identifier' => 'method.childReturnType',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Detail_View\\:\\:showModuleBasicView\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$request of method Calendar_Detail_View\\:\\:showModuleDetailView\\(\\) expects Vtiger_Request, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Detail.php',
+	'path' => __DIR__ . '/modules/Calendar/uitypes/Time.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$request of method Vtiger_Index_View\\:\\:setModuleInfo\\(\\) expects type, Vtiger_Request given\\.$#',
@@ -18890,34 +14360,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/views/Detail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getInvities\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#2 \\$moduleModel of method Vtiger_Index_View\\:\\:setModuleInfo\\(\\) expects type, Vtiger_Module_Model given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRecurrenceInformation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRelatedContactInfo\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getType\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:isAllDay\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
+	'path' => __DIR__ . '/modules/Calendar/views/Detail.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
@@ -18926,9 +14372,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_Edit_View\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 2,
+	'message' => '#^Instanceof between Events_Record_Model and Events_Record_Model will always evaluate to true\\.$#',
+	'identifier' => 'instanceof.alwaysTrue',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
 ];
 $ignoreErrors[] = [
@@ -18938,20 +14384,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$followUpDate might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Offset \'eventstatus\' on non\\-empty\\-array\\<string, float\\|int\\|string\\> in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.offset',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
+	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$followUpTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#1 \\$format of function date expects string, float\\|int\\|string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
+	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:setActivityReminder\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, float\\|int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Result of && is always false\\.$#',
+	'identifier' => 'booleanAnd.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
 ];
@@ -18966,96 +14418,6 @@ $ignoreErrors[] = [
 	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getInviteeOptions\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/QuickCreateAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getInviteesDetails\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/QuickCreateAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getInvities\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/QuickCreateAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRelatedContactInfo\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/QuickCreateAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:isAllDay\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/QuickCreateAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_QuickCreateAjax_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/QuickCreateAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_SharedCalendar_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/SharedCalendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_SharedCalendar_View\\:\\:getHeaderScripts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/SharedCalendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Return type \\(void\\) of method Calendar_SharedCalendar_View\\:\\:process\\(\\) should be compatible with return type \\(null\\) of method Calendar_Calendar_View\\:\\:process\\(\\)$#',
-	'identifier' => 'method.childReturnType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/SharedCalendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_TaskManagement_View\\:\\:filterRecords\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/TaskManagement.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_TaskManagement_View\\:\\:generateColors\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/TaskManagement.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_TaskManagement_View\\:\\:getColor\\(\\) has parameter \\$priority with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/TaskManagement.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_TaskManagement_View\\:\\:getContentsOfPriority\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/TaskManagement.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_TaskManagement_View\\:\\:getFiltersFromSession\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/TaskManagement.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_TaskManagement_View\\:\\:setFiltersInSession\\(\\) has parameter \\$filters with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/TaskManagement.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property object\\:\\:\\$list_fields\\.$#',
@@ -22628,9 +17990,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$check of class vt_DateTime constructor expects string, true given\\.$#',
+	'message' => '#^Parameter \\#1 \\$ts of method vt_DateTime\\:\\:setDateTime\\(\\) expects int\\|string\\|null, int\\|false given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
 $ignoreErrors[] = [
@@ -22742,9 +18104,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Dailyreports/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$check of class vt_DateTime constructor expects string, true given\\.$#',
+	'message' => '#^Parameter \\#1 \\$ts of method vt_DateTime\\:\\:setDateTime\\(\\) expects int\\|string\\|null, int\\|false given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Dailyreports/models/Module.php',
 ];
 $ignoreErrors[] = [
@@ -28022,43 +23384,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/views/MassSaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRecurringObject\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'query\' on array\\{scheme\\?\\: string, host\\?\\: string, port\\?\\: int\\<0, 65535\\>, user\\?\\: string, pass\\?\\: string, path\\?\\: string, query\\?\\: string, fragment\\?\\: string\\}\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Events/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/actions/Save.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/actions/Save.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordModel of method Events_Save_Action\\:\\:deleteDuplicateInviteeEvent\\(\\) expects Vtiger_Record_Model, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$currentUserId of method Calendar_Module_Model\\:\\:getSharedType\\(\\) expects int\\|string, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/actions/Save.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$url of function parse_url expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$id of static method Calendar_Module_Model\\:\\:getCaledarSharedUsers\\(\\) expects int\\|string, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/actions/Save.php',
@@ -28070,45 +23408,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Events/actions/Save.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRecurrenceInformation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Strict comparison using \\=\\=\\= between Value and \'Private\' will always evaluate to false\\.$#',
+	'identifier' => 'identical.alwaysFalse',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
+	'path' => __DIR__ . '/modules/Events/actions/Save.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getId\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Call to function is_array\\(\\) with Value will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getName\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method save\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method set\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 7,
 	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
@@ -28124,13 +23432,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordModel of method Events_Save_Action\\:\\:deleteDuplicateInviteeEvent\\(\\) expects Vtiger_Record_Model, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$currentUserId of static method Calendar_Module_Model\\:\\:getSharedType\\(\\) expects int\\|string, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
+	'message' => '#^Parameter \\#1 \\$string of function ucfirst expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
@@ -28142,175 +23450,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getInviteesDetails\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$userId of static method Users_Privileges_Model\\:\\:getInstanceById\\(\\) expects float\\|int, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/handlers/TrackAcceptInvitation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:updateInvitationStatus\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/handlers/TrackAcceptInvitation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_TrackAcceptInvitation_Handler\\:\\:acceptInvitation\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/handlers/TrackAcceptInvitation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_EditRecordStructure_Model\\:\\:getStructure\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/EditRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Field_Model\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Field_Model\\:\\:getDisplayValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Field_Model\\:\\:getDisplayValue\\(\\) has parameter \\$recordInstance with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Field_Model\\:\\:getDisplayValue\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:set\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/FilterRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_FilterRecordStructure_Model\\:\\:getStructure\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/FilterRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Module_Model\\:\\:getNameFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Return type \\(void\\) of method Events_Module_Model\\:\\:saveRecord\\(\\) should be compatible with return type \\(Vtiger_Record_Model\\) of method Calendar_Module_Model\\:\\:saveRecord\\(\\)$#',
+	'identifier' => 'method.childReturnType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldNames might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$userId \\(false\\) of method Events_Record_Model\\:\\:getInviteesDetails\\(\\) is incompatible with type int\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Record_Model\\:\\:getInviteUserMailData\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Record_Model\\:\\:getInviteeOptions\\(\\) has parameter \\$accessibleGroups with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Record_Model\\:\\:getInviteeOptions\\(\\) has parameter \\$accessibleUsers with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Record_Model\\:\\:getInviteeOptions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Record_Model\\:\\:getInviteesDetails\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Record_Model\\:\\:getInvities\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Record_Model\\:\\:getRelatedContactInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Record_Model\\:\\:getRelatedContactInfoFromIds\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Record_Model\\:\\:getRelatedToContactIdList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'endfmt\' might not exist on array\\<string, string\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'endhour\' might not exist on array\\<string, string\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'endmin\' might not exist on array\\<string, string\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'startfmt\' might not exist on array\\<string, string\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'starthour\' might not exist on array\\<string, string\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'startmin\' might not exist on array\\<string, string\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$groupid of function getGroupName expects int\\|string, Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Events/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$starttime of function getaddEventPopupTime expects string, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/models/Record.php',
@@ -28322,14 +23480,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Events/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Events_Record_Model\\:\\:\\$inviteesDetails has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between int and false will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
+	'message' => '#^Parameter \\#2 \\$endtime of function getaddEventPopupTime expects string, Value given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/models/Record.php',
 ];
@@ -28338,36 +23490,6 @@ $ignoreErrors[] = [
 	'identifier' => 'ternary.alwaysTrue',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Events/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getRelatedContactInfo\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/views/AddCalendarEvent.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Calendar_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/views/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Calendar_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/views/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_Edit_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Events_QuickCreateAjax_View\\:\\:getHeaderScripts\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/views/QuickCreateAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Faq\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
@@ -76900,6 +72022,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function str_pad expects string, int\\<\\-11, 23\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function ucfirst expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',

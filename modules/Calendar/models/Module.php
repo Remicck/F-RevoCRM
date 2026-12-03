@@ -31,8 +31,10 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$arrayofViews = array('ListView' => 'List', 'MyCalendar' => 'Calendar','SharedCalendar'=>'SharedCalendar');
 
+		/** @var string|null $calendarViewName ユーザー設定の「カレンダーの既定の表示」 */
 		$calendarViewName = $currentUserModel->get('defaultcalendarview');
-		if(array_key_exists($calendarViewName, $arrayofViews)) {
+		// null は元も空文字のキーとして扱われていた
+		if(array_key_exists($calendarViewName ?? '', $arrayofViews)) {
 			$calendarViewName = $arrayofViews[$calendarViewName];
 		}
 		if(empty($calendarViewName)) {
@@ -70,9 +72,11 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	 * @return string
 	 */
 	public function getQuickCreateEventRecordUrl() {
+		/** @var string $refererUrl */
 		$refererUrl  = $_SERVER['HTTP_REFERER'];
 		$parsedurl = parse_url($refererUrl);
-		$searchParams = explode('&', $parsedurl['query']);
+		// parse_url() が false のとき・query が無いときは、元も null を explode() して [''] になっていた
+		$searchParams = explode('&', is_array($parsedurl) ? ($parsedurl['query'] ?? '') : '');
 		foreach ($searchParams as $searchParam) {
 			$explodedParams = explode('=', $searchParam);
 			$parsedParams[$explodedParams[0]] = $explodedParams[1];
@@ -98,9 +102,11 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	 */
 	public function getQuickCreateTaskRecordUrl()
 	{
+		/** @var string $refererUrl */
 		$refererUrl  = $_SERVER['HTTP_REFERER'];
 		$parsedurl = parse_url($refererUrl);
-		$searchParams = explode('&', $parsedurl['query']);
+		// parse_url() が false のとき・query が無いときは、元も null を explode() して [''] になっていた
+		$searchParams = explode('&', is_array($parsedurl) ? ($parsedurl['query'] ?? '') : '');
 		foreach ($searchParams as $searchParam) {
 			$explodedParams = explode('=', $searchParam);
 			$parsedParams[$explodedParams[0]] = $explodedParams[1];
@@ -114,14 +120,15 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get a Vtiger Record Model instance from an array of key-value mapping
-	 * @param array $valueArray
+	 * @param array<string, mixed> $valueArray
+	 * @param array<string, mixed>|false $rawData
 	 * @return Vtiger_Record_Model or Module Specific Record Model instance
 	 */
 	public function getRecordFromArray($valueArray, $rawData = false) {
 		$recordInstance = parent::getRecordFromArray($valueArray, $rawData);
 		$recordInstance->setData($valueArray)->setModuleFromInstance($this)->setRawData($rawData);
 		// added to fix picklist colorizer issue, list page not showing color for records
-		if ($rawData['status'] && empty($rawData['taskstatus'])) {
+		if (is_array($rawData) && $rawData['status'] && empty($rawData['taskstatus'])) {
 			$recordInstance->rawData['taskstatus'] = $recordInstance->rawData['status'];
 		}
 
@@ -130,7 +137,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function that returns related list header fields that will be showed in the Related List View
-	 * @return array returns related fields list.
+	 * @return array<string, string> returns related fields list.
 	 */
 	public function getRelatedListFields() {
 		$entityInstance = CRMEntity::getInstance($this->getName());
@@ -171,7 +178,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get list of field for related list
-	 * @return array empty array
+	 * @return array<string, string> empty array
 	 */
 	public function getConfigureRelatedListFields() {
 		return array();
@@ -179,15 +186,15 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get list of field for summary view
-	 * @return array empty array
+	 * @return array<string, Vtiger_Field_Model> empty array
 	 */
 	public function getSummaryViewFieldsList() {
 		return array();
 	}
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param array $linkParams
-	 * @return array List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$linkTypes = array('SIDEBARLINK', 'SIDEBARWIDGET');
@@ -291,6 +298,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		$keysToReplace = array('taskpriority');
 		$keysValuesToReplace = array('taskpriority' => 'priority');
 
+		$eventFields = array();
 		foreach($moduleFields as $fieldName => $fieldValue) {
 			$fieldModel = Vtiger_Field_Model::getInstance($fieldName, $this);
 			if($fieldName != 'id' && $fieldModel->getPermissions()) {
@@ -315,6 +323,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		$keysToReplace = array('taskpriority', 'taskstatus');
 		$keysValuesToReplace = array('taskpriority' => 'priority', 'taskstatus' => 'status');
 
+		$todoFields = array();
 		foreach($moduleFields as $fieldName => $fieldValue) {
 			$fieldModel = Vtiger_Field_Model::getInstance($fieldName, $this);
 			if($fieldName != 'id' && $fieldModel->getPermissions()) {
@@ -340,7 +349,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	/**
 	* To get the lists of sharedids
 	* @param int|string $id --  user id
-	* @returns <Array> $sharedids
+	* @return array<int|string, mixed> $sharedids
 	*/
 	public static function getCaledarSharedUsers($id){
 		$db = PearDatabase::getInstance();
@@ -362,8 +371,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* To get the lists of sharedids
-	* @param $id --  user id
-	* @returns <Array> $sharedids
+	* @param int|string|null $id --  user id
+	* @return array<int|string, string> $sharedids
 	*/
 	public static function getSharedUsersOfCurrentUser($id){
 		$db = PearDatabase::getInstance();
@@ -393,7 +402,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	/**
 	* To get the lists of accessible groups
 	* @param int|string $id --  user id
-	* @returns <Array> accessible groups
+	* @return array<int|string, string> accessible groups
 	*/
 	public static function getSharedCalendarGroupsList($id) {
 		$currentUsersRecordModel = Users_Record_Model::getCurrentUserModel();
@@ -403,8 +412,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* To get the lists of sharedids and colors
-	* @param $id --  user id
-	* @returns <Array> $sharedUsers
+	* @param int|string|null $id --  user id
+	* @return array<int|string, array{visible: mixed, color: mixed}> $sharedUsers
 	*/
 	public static function getSharedUsersInfoOfCurrentUser($id = null){
 		$db = PearDatabase::getInstance();
@@ -455,7 +464,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	/**
 	* To get the lists of sharedids and colors
 	* @param int|string $id --  user id
-	* @returns <Array> $sharedUsers
+	* @return array{visible?: list<array{module: string, fieldname: string, fieldlabel: string, visible: string, color: string, type: string, is_own: string, isdefault: string, conditions: array{name: string, rules: string}}>, invisible?: list<array{module: string, fieldname: string, fieldlabel: string, visible: string, color: string, type: string, is_own: string, isdefault: string, conditions: array{name: string, rules: string}}>} $sharedUsers
 	*/
 	public static function getCalendarViewTypes($id){
 		$db = PearDatabase::getInstance();
@@ -468,6 +477,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 		$calendarViewTypes = Array();
 		for($i=0; $i<$rows; $i++){
+			/** @var array<string, string> $activityTypes */
 			$activityTypes = $db->query_result_rowdata($result, $i);
 			$moduleInstance = Vtiger_Module_Model::getInstance($activityTypes['module']);
 			//If there is no module view permission, should not show in calendar view
@@ -478,6 +488,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 			if(in_array($activityTypes['module'], array('Events','Calendar')) && $activityTypes['isdefault']) {
 				$type = $activityTypes['module'].'_'.$activityTypes['isdefault'];
 			}
+			/** @var list<string> $fieldNamesList fieldname 列は項目名の JSON 配列 */
 			$fieldNamesList = Zend_Json::decode(html_entity_decode($activityTypes['fieldname']));
 			$fieldLabelsList = array();
 			foreach ($fieldNamesList as $fieldName) {
@@ -494,7 +505,10 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 			$conditionsName = '';
 			if (!empty($activityTypes['conditions'])) {
+				// conditions 列は「JSON 文字列」をさらに JSON にしたもの
+				/** @var string $conditions */
 				$conditions = Zend_Json::decode(decode_html($activityTypes['conditions']));
+				/** @var array<string, string> $conditions */
 				$conditions = Zend_Json::decode($conditions);
 				$conditionsName = $conditions['value'];
 			}
@@ -523,6 +537,9 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		return $calendarViewTypes;
 	}
 
+	/**
+	 * @return array<string, array<string, string>>
+	 */
 	public static function getDateFieldModulesList() {
 		$db = PearDatabase::getInstance();
 
@@ -588,12 +605,13 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * @param int|string $userId
+	 * @return array<string, array<string, string>>
 	 */
 	public static function getCalendarViewTypesToAdd($userId) {
 		$calendarViewTypes = self::getCalendarViewTypes($userId);
 		$moduleViewTypes = self::getDateFieldModulesList();
 
-		$visibleList = $calendarViewTypes['visible'];
+		$visibleList = $calendarViewTypes['visible'] ?? null;
 		if(is_array($visibleList)) {
 			foreach($visibleList as $list) {
 				$fieldsListArray = $moduleViewTypes[$list['module']];
@@ -614,6 +632,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * @param int|string $userId
+	 * @return array<string, array<string, string>>
 	 */
 	public static function getVisibleCalendarViewTypes($userId) {
 		$db = PearDatabase::getInstance();
@@ -626,6 +645,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 		$calendarViewTypes = Array();
 		for($i=0; $i<$rows; $i++) {
+			/** @var array<string, string> $activityTypes */
 			$activityTypes = $db->query_result_rowdata($result, $i);
 			$moduleInstance = Vtiger_Module_Model::getInstance($activityTypes['module']);
 			//If there is no module view permission, should not show in calendar view
@@ -633,6 +653,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 				continue;
 			}
 
+			/** @var list<string> $fieldNamesList fieldname 列は項目名の JSON 配列 */
 			$fieldNamesList = Zend_Json::decode(html_entity_decode($activityTypes['fieldname']));
 			$fieldLabelsList = array();
 			foreach ($fieldNamesList as $fieldName) {
@@ -760,7 +781,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 *  Function to get all calendar view conditions
-	 * @return string
+	 * @return array<string, array<string, array{fieldname: string, operator: string, value: int|string}>>
 	 */
 	public static  function getCalendarViewConditions() {
 		$eventsModuleModel = Vtiger_Module_Model::getInstance('Events');
@@ -799,8 +820,9 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to insert shared users
-	 * @param mixed $currentUserId
-	 * @param mixed $sharedIds
+	 * @param int|string $currentUserId
+	 * @param array<int|string> $sharedIds
+	 * @param string|false $sharedType
 	 * @return void
 	 */
 	public function insertSharedUsers($currentUserId, $sharedIds, $sharedType = FALSE){
@@ -815,11 +837,13 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get shared type
-	 * @param mixed $currentUserId
-	 * @param mixed $sharedIds
+	 * @param int|string $currentUserId
+	 * @return mixed
 	 */
 	public static function getSharedType($currentUserId){
 		$db = PearDatabase::getInstance();
+		// 0 件のときは元も未定義の変数（null）を返していた
+		$sharedType = null;
 
 		$query = "SELECT calendarsharedtype FROM vtiger_users WHERE id=?";
 		$result = $db->pquery($query, array($currentUserId));
@@ -840,14 +864,14 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to get the list of recently visisted records
 	 * @param int|float $limit
-	 * @return array - List of Calendar_Record_Model
+	 * @return array<int|string, Vtiger_Record_Model> - List of Calendar_Record_Model
 	 */
 	public function getRecentRecords($limit=10) {
 		$db = PearDatabase::getInstance();
 
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$deletedCondition = parent::getDeletedRecordCondition();
-		$nonAdminQuery .= Users_Privileges_Model::getNonAdminAccessControlQuery($this->getName());
+		$nonAdminQuery = Users_Privileges_Model::getNonAdminAccessControlQuery($this->getName());
 
 		$query = 'SELECT * FROM vtiger_crmentity ';
 		if($nonAdminQuery){
@@ -867,9 +891,11 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param array<string, array{fieldName: string, fieldValue: string|array<string|int, string>, comparator: string}>|false $conditions 条件名（date・status など）=> 条件
 	 * @param Vtiger_Paging_Model $pagingModel
+	 * @return array<int|string, array<int|string, Vtiger_Record_Model>>
 	 */
-	public function getAllTasksbyPriority($conditions = false, $pagingModel) {
+	public function getAllTasksbyPriority($conditions, $pagingModel) {
 		global $current_user;
 		$db = PearDatabase::getInstance();
 
@@ -884,7 +910,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		if($conditions){
 			foreach($conditions as $condition){
 				if($condition["comparator"] === 'bw'){
-					$condition['fieldValue'] = implode(",",$condition['fieldValue']);
+					// 文字列のままだと元は implode() で TypeError になっていた
+					$condition['fieldValue'] = implode(",",(array) $condition['fieldValue']);
 				}
 				$queryGenerator->addCondition($condition['fieldName'],$condition['fieldValue'],$condition['comparator'],"AND");
 			}
@@ -901,6 +928,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 		$mandatoryReferenceFields = array("parent_id","contact_id");
 		$tasks = array();
+		// 0 件のときは元も未定義の変数（null）を使っていた
+		$priority = null;
 		for($i=0;$i<$noOfRows;$i++){
 			$newRow = $db->query_result_rowdata($result, $i);
 			$model = Vtiger_Record_Model::getCleanInstance('Calendar');
@@ -959,7 +988,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Calendar Reminder record models
-	 * @return array of Calendar_Record_Model>
+	 * @return list<Calendar_Record_Model>
 	 */
 	public static function getCalendarReminder() {
 		$db = PearDatabase::getInstance();
@@ -983,7 +1012,9 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 			$rows = $db->num_rows($result);
 			for($i=0; $i<$rows; $i++) {
 				$recordId = $db->query_result($result, $i, 'recordid');
-				$recordModels[] = Vtiger_Record_Model::getInstanceById($recordId, 'Calendar');
+				/** @var Calendar_Record_Model $recordModel */
+				$recordModel = Vtiger_Record_Model::getInstanceById($recordId, 'Calendar');
+				$recordModels[] = $recordModel;
 			}
 		}
 		return $recordModels;
@@ -991,8 +1022,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function gives fields based on the type
-	 * @param string $type - field type
-	 * @return array of Vtiger_Field_Model> - list of field models
+	 * @param string|list<string> $type - field type
+	 * @return array<string, Vtiger_Field_Model> - list of field models
 	 */
 	public function getFieldsByType($type) {
 		$restrictedField = array('picklist'=>array('eventstatus', 'recurringtype', 'visibility', 'duration_minutes'));
@@ -1017,7 +1048,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Settings Links
-	 * @return Array
+	 * @return list<array<string, string>>
 	 */
 	public function getSettingLinks() {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -1049,6 +1080,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get orderby sql from orderby field
+	 * @param string $orderBy
+	 * @return string
 	 */
 	public function getOrderBySql($orderBy){
 		 if($orderBy == 'status'){
@@ -1062,6 +1095,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	* @return list<Vtiger_Link_Model>
 	*/
 	public function getQuickMenuModels() {
+		$basicListViewLinks = array();
+		$links = array();
 		if($this->isEntityModule()) {
 			$moduleName = $this->getName();
 			$listViewModel = Vtiger_ListView_Model::getCleanInstance($moduleName);
@@ -1098,6 +1133,10 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		return array('ADD');
 	}
 
+	/**
+	 * @param string|null $activityType
+	 * @return string
+	 */
 	public function getModuleIcon($activityType = null) {
 		$moduleName = $this->getName();
 		$title = vtranslate($moduleName, $moduleName);
@@ -1108,7 +1147,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 			}
 		}
 
-		$activityType = strtolower($activityType);
+		$activityType = strtolower((string) $activityType);
 		$moduleIcon = "<i class='vicon-$activityType' title='$title' ></i>";
 
 		if (!in_array($activityType, array('task', 'calendar'))) {
@@ -1119,8 +1158,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* To get the lists of user list in shared calendar.
-	* @param $id --  user id
-	* @returns <Array> $userList
+	* @param int|string|null $id --  user id
+	* @return array<int|string, string> $userList
 	*/
 	public static function getSharedUserList($id = null){
 		global $current_user, $adb;
@@ -1148,6 +1187,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to save a given record model of the current module
 	 * @param Vtiger_Record_Model $recordModel
+	 * @return Vtiger_Record_Model
 	 */
 	public function saveRecord(Vtiger_Record_Model $recordModel) {
 		$moduleName = $this->get('name');

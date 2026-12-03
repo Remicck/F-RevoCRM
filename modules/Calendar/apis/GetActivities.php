@@ -66,6 +66,7 @@ class Calendar_GetActivities_Api extends Vtiger_Api_Controller {
 
     /**
      * Get calendar activities related to a parent record (Accounts, Contacts, Potentials)
+     * @return Vtiger_Response
      */
     protected function processApi(Vtiger_Request $request) {
         try {
@@ -151,7 +152,8 @@ class Calendar_GetActivities_Api extends Vtiger_Api_Controller {
             }
 
             // Calculate total count (approximate based on hasMore flag)
-            $hasMore = $pagingModel->get('nextPageExists', false);
+            // get() は引数を 1 つしか取らない（元の第 2 引数 false は使われていなかった）
+            $hasMore = $pagingModel->get('nextPageExists');
 
             // Build response
             $result = array(
@@ -174,7 +176,7 @@ class Calendar_GetActivities_Api extends Vtiger_Api_Controller {
     /**
      * Format activity model to API response format
      * @param Vtiger_Record_Model $activityModel
-     * @return array
+     * @return array<string, mixed>
      */
     private function formatActivity($activityModel) {
         try {
@@ -277,7 +279,7 @@ class Calendar_GetActivities_Api extends Vtiger_Api_Controller {
     /**
      * Get picklist options for a status field
      * @param string $fieldName Field name (taskstatus or eventstatus)
-     * @return array Array of picklist options with value and label
+     * @return list<array{value: int|string, label: string}> Array of picklist options with value and label
      */
     private function getStatusOptions($fieldName) {
         try {
@@ -294,6 +296,7 @@ class Calendar_GetActivities_Api extends Vtiger_Api_Controller {
             }
 
             // Get picklist values
+            /** @var array<string, string>|null $picklistValues 値 => 表示ラベル */
             $picklistValues = $fieldModel->getPicklistValues();
             if (empty($picklistValues)) {
                 return array();

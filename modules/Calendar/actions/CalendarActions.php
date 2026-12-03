@@ -14,6 +14,9 @@ class Calendar_CalendarActions_Action extends Vtiger_BasicAjax_Action {
 		$this->exposeMethod('fetchAgendaViewEventDetails');
 	}
 	
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$mode = $request->getMode();

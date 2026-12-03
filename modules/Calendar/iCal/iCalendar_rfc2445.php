@@ -62,6 +62,10 @@ function rfc2445_fold($string) {
 
 }
 
+/**
+ * @param string $string
+ * @return string
+ */
 function rfc2445_unfold($string) {
     for($i = 0; $i < strlen(RFC2445_WSP); ++$i) {
         $string = str_replace(RFC2445_CRLF.substr(RFC2445_WSP, $i, 1), '', $string);
@@ -91,6 +95,8 @@ function rfc2445_is_xname($name) {
 }
 
 /**
+ * @param mixed $value
+ * @param int|null $type
  * @return bool|int
  */
 function rfc2445_is_valid_value($value, $type) {
@@ -128,7 +134,6 @@ function rfc2445_is_valid_value($value, $type) {
             }
         
             return preg_match($regexp, $remain);
-        break;
 
         case RFC2445_TYPE_BINARY:
             if(!is_string($value)) {
@@ -151,7 +156,6 @@ function rfc2445_is_valid_value($value, $type) {
                 }
             }
             return true;
-        break;
 
         case RFC2445_TYPE_BOOLEAN:
             if(is_bool($value)) {
@@ -162,7 +166,6 @@ function rfc2445_is_valid_value($value, $type) {
                 return ($value == 'TRUE' || $value == 'FALSE');
             }
             return false;
-        break;
 
         case RFC2445_TYPE_DATE:
             if(is_int($value)) {
@@ -184,7 +187,6 @@ function rfc2445_is_valid_value($value, $type) {
             $d = intval(substr($value, 6, 2));
 
             return checkdate($m, $d, $y);
-        break;
 
         case RFC2445_TYPE_DATE_TIME:
             if(!is_string($value) || strlen($value) < 15) {
@@ -194,7 +196,6 @@ function rfc2445_is_valid_value($value, $type) {
             return($value[8] == 'T' && 
                    rfc2445_is_valid_value(substr($value, 0, 8), RFC2445_TYPE_DATE) &&
                    rfc2445_is_valid_value(substr($value, 9), RFC2445_TYPE_TIME));
-        break;
 
         case RFC2445_TYPE_DURATION:
             if(!is_string($value)) {
@@ -241,7 +242,6 @@ function rfc2445_is_valid_value($value, $type) {
                     case 'W':
                         // If duration in weeks is specified, this must end the string
                         return ($i == $len - 1);
-                    break;
 
                     case 'D':
                         // Days specified, now if anything comes after it must be a 'T'
@@ -263,7 +263,6 @@ function rfc2445_is_valid_value($value, $type) {
 
                     case 'S':
                         return ($i == $len - 1);
-                    break;
                 }
 
                 // If we 're going to continue, reset $num
@@ -275,7 +274,6 @@ function rfc2445_is_valid_value($value, $type) {
             // therefore $num must be empty for the period to be legal
             return ($num === '' && $ch != 'T');
 
-        break;
         
         case RFC2445_TYPE_FLOAT:
             if(is_float($value)) {
@@ -315,11 +313,9 @@ function rfc2445_is_valid_value($value, $type) {
                     default:
                         // Any other char is a no-no
                         return false;
-                    break;
                 }
             }
             return true;
-        break;
 
         case RFC2445_TYPE_INTEGER:
             if(is_int($value)) {
@@ -341,7 +337,6 @@ function rfc2445_is_valid_value($value, $type) {
             }
 
             return ($value >= -2147483648 && $value <= 2147483647);
-        break;
 
         case RFC2445_TYPE_PERIOD:
             if(!is_string($value) || empty($value)) {
@@ -369,7 +364,6 @@ function rfc2445_is_valid_value($value, $type) {
 
             // It seems to be illegal
             return false;
-        break;
 
         case RFC2445_TYPE_RECUR:
             if(!is_string($value)) {
@@ -451,7 +445,7 @@ function rfc2445_is_valid_value($value, $type) {
                         return false;
                     }
                 }
-                else if(!rfc2445_is_valid_value($vars['UNTIL'], RFC2445_TYPE_DATE_TIME)) {
+                else {
                     return false;
                 }
             }
@@ -676,11 +670,9 @@ function rfc2445_is_valid_value($value, $type) {
             // At last, all is OK!
             return true;
 
-        break;
 
         case RFC2445_TYPE_TEXT:
             return true;
-        break;
 
         case RFC2445_TYPE_TIME:
             if(is_int($value)) {
@@ -708,7 +700,6 @@ function rfc2445_is_valid_value($value, $type) {
             $s = intval(substr($value, 4, 2));
 
             return ($h <= 23 && $m <= 59 && $s <= 60);
-        break;
 
         case RFC2445_TYPE_UTC_OFFSET:
             if(is_int($value)) {
@@ -723,6 +714,7 @@ function rfc2445_is_valid_value($value, $type) {
                 return false;
             }
 
+            $s = 0;
             if(strlen($value) == 7) {
                 $s = intval(substr($value, 5, 2));
                 $value = substr($value, 0, 5);
@@ -739,7 +731,6 @@ function rfc2445_is_valid_value($value, $type) {
             $m = intval(substr($value, 3, 2));
 
             return ($h <= 23 && $m <= 59 && $s <= 59);
-        break;
     }
 
     // TODO: remove this assertion
@@ -748,6 +739,11 @@ function rfc2445_is_valid_value($value, $type) {
     return false;
 }
 
+/**
+ * @param string|int $value
+ * @param int|null $type
+ * @return string|int
+ */
 function rfc2445_do_value_formatting($value, $type) {
     // Note: this does not only do formatting; it also does conversion to string!
     switch($type) {
@@ -758,12 +754,17 @@ function rfc2445_do_value_formatting($value, $type) {
         break;
         case RFC2445_TYPE_TEXT:
             // Escape entities
-            $value = strtr($value, array("\n" => '\\n', '\\' => '\\\\', ',' => '\\,', ';' => '\\;'));
+            $value = strtr((string) $value, array("\n" => '\\n', '\\' => '\\\\', ',' => '\\,', ';' => '\\;'));
         break;
     }
     return $value;
 }
 
+/**
+ * @param string $value
+ * @param int|null $type
+ * @return string
+ */
 function rfc2445_undo_value_formatting($value, $type) {
     switch($type) {
         case RFC2445_TYPE_CAL_ADDRESS:

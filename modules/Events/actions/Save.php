@@ -18,9 +18,11 @@ class Events_Save_Action extends Calendar_Save_Action {
 			$recordModel = $this->saveRecord($request);
 			$this->deleteDuplicateInviteeEvent($recordModel);
 
+			/** @var string $refererUrl */
 			$refererUrl  = $_SERVER['HTTP_REFERER'];
 			$parsedurl = parse_url($refererUrl);
-			$searchParams = explode('&', $parsedurl['query']);
+			// URL が壊れている・query が無いときは、元も null を explode() して [''] になっていた
+			$searchParams = explode('&', is_array($parsedurl) ? ($parsedurl['query'] ?? '') : '');
 			foreach ($searchParams as $searchParam){
 				$explodedParams = explode('=', $searchParam);
 				$parsedParams[$explodedParams[0]] =$explodedParams[1];
@@ -42,6 +44,7 @@ class Events_Save_Action extends Calendar_Save_Action {
 				//TODO : Url should load the related list instead of detail view of record
 				$loadUrl = $parentRecordModel->getDetailViewUrl();
 			} else if ($request->get('returnToList')) {
+				/** @var Calendar_Module_Model $moduleModel */
 				$moduleModel = $recordModel->getModule();
 				$listViewUrl = $moduleModel->getListViewUrl();
 
@@ -98,7 +101,7 @@ class Events_Save_Action extends Calendar_Save_Action {
 	/**
 	 * Function to save record
 	 * @param Vtiger_Request $request - values of the record
-	 * @return mixed - record Model of saved record
+	 * @return Calendar_Record_Model - record Model of saved record
 	 */
 	public function saveRecord($request) {
 		$adb = PearDatabase::getInstance();
@@ -151,8 +154,10 @@ class Events_Save_Action extends Calendar_Save_Action {
 			$currentUser = Users_Record_Model::getCurrentUserModel();
 			$activityType = $record->get('activitytype');
 			if($activityType == 'Call') {
+				/** @var string $minutes 所要時間（分） */
 				$minutes = $currentUser->get('callduration');
 			} else {
+				/** @var string $minutes 所要時間（分） */
 				$minutes = $currentUser->get('othereventduration');
 			}
 			$dueDateTime = date('Y-m-d H:i:s', (int) strtotime("$startDateTime+$minutes minutes"));
@@ -215,7 +220,7 @@ class Events_Save_Action extends Calendar_Save_Action {
 	/**
 	 * Function to get the record model based on the request parameters
 	 * @param Vtiger_Request $request
-	 * @return Vtiger_Record_Model or Module specific Record Model instance
+	 * @return Calendar_Record_Model or Module specific Record Model instance
 	 */
 	protected function getRecordModelFromRequest(Vtiger_Request $request) {
 		$recordModel = parent::getRecordModelFromRequest($request);

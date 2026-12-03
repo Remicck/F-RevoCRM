@@ -10,6 +10,9 @@
 
 class Events_QuickCreateAjax_View extends Calendar_QuickCreateAjax_View {
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$jsFileNames = array(

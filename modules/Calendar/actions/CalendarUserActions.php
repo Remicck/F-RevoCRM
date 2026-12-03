@@ -19,6 +19,9 @@ class Calendar_CalendarUserActions_Action extends Vtiger_Action_Controller{
 		$this->exposeMethod('getUserList');
 	}
 	
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
         $permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
@@ -39,7 +42,7 @@ class Calendar_CalendarUserActions_Action extends Vtiger_Action_Controller{
 	/**
 	 * Function to delete the user calendar from shared calendar
 	 * @param Vtiger_Request $request
-	 * @return Vtiger_Response $response
+	 * @return void
 	 */
 	function deleteUserCalendar(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -67,7 +70,7 @@ class Calendar_CalendarUserActions_Action extends Vtiger_Action_Controller{
 	/**
 	 * Function to add other user calendar to shared calendar
 	 * @param Vtiger_Request $request
-	 * @return Vtiger_Response $response
+	 * @return void
 	 */
 	function addUserCalendar(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -93,7 +96,7 @@ class Calendar_CalendarUserActions_Action extends Vtiger_Action_Controller{
 	/**
 	 * Function to check duplication for calendar views while adding
 	 * @param Vtiger_Request $request
-	 * @return Vtiger_Response $response
+	 * @return void
 	 */
 	function checkDuplicateView(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -111,7 +114,7 @@ class Calendar_CalendarUserActions_Action extends Vtiger_Action_Controller{
 	/**
 	 * Function to delete the calendar view from My Calendar
 	 * @param Vtiger_Request $request
-	 * @return Vtiger_Response $response
+	 * @return void
 	 */
 	function deleteCalendarView(Vtiger_Request $request) {
 		Calendar_Module_Model::deleteCalendarView($request);
@@ -125,7 +128,7 @@ class Calendar_CalendarUserActions_Action extends Vtiger_Action_Controller{
 	/**
 	 * Function to add calendar views to My calendar
 	 * @param Vtiger_Request $request
-	 * @return Vtiger_Response $response
+	 * @return void
 	 */
 	function addCalendarView(Vtiger_Request $request) {
 			$type = Calendar_Module_Model::addCalendarView($request);
@@ -138,7 +141,7 @@ class Calendar_CalendarUserActions_Action extends Vtiger_Action_Controller{
 	/**
 	 * Function to get user list by id and target
 	 * @param Vtiger_Request $request
-	 * @return Vtiger_Response $response
+	 * @return void
 	 */
 	function getUserList(Vtiger_Request $request) {
 		$id = $request->get('id');

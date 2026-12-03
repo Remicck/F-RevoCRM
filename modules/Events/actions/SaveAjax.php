@@ -17,6 +17,8 @@ class Events_SaveAjax_Action extends Events_Save_Action {
 		$response = new Vtiger_Response();
 		try {
 			$user = Users_Record_Model::getCurrentUserModel();
+			/** @var string $userDateFormat */
+			$userDateFormat = $user->get('date_format');
 
 			vglobal('VTIGER_TIMESTAMP_NO_CHANGE_MODE', $request->get('_timeStampNoChangeMode', false));
 			$recordModel = $this->saveRecord($request);
@@ -46,7 +48,7 @@ class Events_SaveAjax_Action extends Events_Save_Action {
 						$dateTimeComponents = explode(' ', $userDateTimeString);
 						$dateComponent = $dateTimeComponents[0];
 						//Conveting the date format in to Y-m-d . since full calendar expects in the same format
-						$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $user->get('date_format'));
+						$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $userDateFormat);
 						$result[$fieldName]['calendar_display_value'] = $dataBaseDateFormatedString . ' ' . $dateTimeComponents[1];
 						$displayValue = $fieldModel->getDisplayValue($fieldValue);
 					} else if ($fieldName == 'due_date') {
@@ -59,7 +61,7 @@ class Events_SaveAjax_Action extends Events_Save_Action {
 						$dateTimeComponents = explode(' ', $userDateTimeString);
 						$dateComponent = $dateTimeComponents[0];
 						//Conveting the date format in to Y-m-d . since full calendar expects in the same format
-						$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $user->get('date_format'));
+						$dataBaseDateFormatedString = DateTimeField::__convertToDBFormat($dateComponent, $userDateFormat);
 						$result[$fieldName]['calendar_display_value'] = $dataBaseDateFormatedString . ' ' . $dateTimeComponents[1];
 						$displayValue = $fieldModel->getDisplayValue($fieldValue);
 					}
@@ -92,8 +94,10 @@ class Events_SaveAjax_Action extends Events_Save_Action {
 					$currentUser = Users_Record_Model::getCurrentUserModel();
 					$activityType = $recordModel->get('activitytype');
 					if ($activityType == 'Call') {
+						/** @var string $minutes 所要時間（分） */
 						$minutes = $currentUser->get('callduration');
 					} else {
+						/** @var string $minutes 所要時間（分） */
 						$minutes = $currentUser->get('othereventduration');
 					}
 					$dueDateTime = date('Y-m-d H:i:s', (int) strtotime("$startDateTime+$minutes minutes"));
@@ -116,7 +120,7 @@ class Events_SaveAjax_Action extends Events_Save_Action {
 	}
 
 	/**
-	 * @param Vtiger_Record_Model $recordModel
+	 * @param Calendar_Record_Model $recordModel
 	 * @return void
 	 */
 	function setRecurrenceInfo($recordModel) {
@@ -159,7 +163,7 @@ class Events_SaveAjax_Action extends Events_Save_Action {
 	/**
 	 * Function to get the record model based on the request parameters
 	 * @param Vtiger_Request $request
-	 * @return Vtiger_Record_Model or Module specific Record Model instance
+	 * @return Calendar_Record_Model or Module specific Record Model instance
 	 */
 	public function getRecordModelFromRequest(Vtiger_Request $request) {
 		$recordModel = parent::getRecordModelFromRequest($request);
