@@ -7,7 +7,7 @@
 # All Rights Reserved.
 # ***********************************************************************************
 
-# 既存コードの指摘は phpstan-baseline.neon に記録して許容し、新しく増えた指摘だけを CI で落とす。
+# 既存コードの指摘は phpstan-baseline.php に記録して許容し、新しく増えた指摘だけを CI で落とす。
 # 型を付けて指摘を直したら `composer phpstan:baseline` で baseline を作り直す（件数は減る一方にする）。
 # baseline は数 MB あり、NEON 形式だと読み込みに 128M 以上のメモリを使うため PHP 形式にしている。
 includes:
@@ -27,24 +27,26 @@ parameters:
     paths:
         - modules
         - include
-        - includes
-        - vtlib
         - data
         - cron
         - tests
-    # 同梱の外部ライブラリは解析しない（直す対象ではないため）。クラスの探索には scanDirectories で使う。
+    # 直す対象ではないコードは解析しない（クラス・関数の探索には scanDirectories で使う）。
+    #   - コア（vtlib / includes / modules/Vtiger）: 改変しない決まり（CLAUDE.md）のため、指摘されても直せない。
+    #     呼び出し側から見たコアの型が誤っている場合は phpstan/stubs/ の stub で上書きする。
+    #   - 同梱の外部ライブラリ
     excludePaths:
         analyse:
+            - vtlib
+            - includes
+            - modules/Vtiger
             - include/Zend
+            - cron/class.phpmailer.php
+            - cron/class.smtp.php
             - include/recaptcha
             - include/simplehtmldom
-            - vtlib/thirdparty
             - modules/MailManager/third-party
             - modules/Mobile/third-party
             - modules/Settings/ExtensionStore/libraries
-            # 継承元の SimplePie（vtlib/thirdparty/parser/feed/simplepie.inc）が PHP 8 では構文エラーで
-            # 読み込めず、クラスを解決できない。どこからも使われておらず、コア（vtlib）のため改変もしない。
-            - vtlib/Vtiger/Feed/Parser.php
     # クラス・関数を「ファイルを読むだけで」見つけるための探索先。
     # これが無いと PHPStan は実行時の自動読み込み（Vtiger_Loader::autoLoad）でクラスを探し、
     # アプリのファイルを実際に include して先頭の処理まで実行してしまい、解析が落ちる。
@@ -63,15 +65,6 @@ parameters:
         -
             identifier: regexp.pattern
             path: include/InventoryPDFController.php
-        -
-            identifier: regexp.pattern
-            path: modules/Vtiger/helpers/PDF.php
-        # Vtiger_Functions::extractNameEmail() の正規表現は文字クラス内の `\w-+` が無効な範囲として
-        # 扱われ、実行時も常に失敗する（実バグ）。コア（vtlib）のためここでは直さない。
-        # メッセージにエラー位置（PCRE のバージョンで変わる）が含まれるため、baseline ではなく識別子で除外する。
-        -
-            identifier: regexp.pattern
-            path: vtlib/Vtiger/Functions.php
     # コアの誤った PHPDoc を解析時だけ正しい型で上書きする（詳細は各 stub のコメント）
     stubFiles:
         - phpstan/stubs/vtiger-core.stub
