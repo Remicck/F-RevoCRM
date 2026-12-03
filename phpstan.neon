@@ -71,6 +71,12 @@ parameters:
         -
             identifier: regexp.pattern
             path: include/InventoryPDFController.php
+    # コアの PHPDoc には、テンプレートの書き残し `@param type $x` / `@return type` と、
+    # `@return Value for the given key` のような説明文が数百箇所あり、存在しない type・Value クラスと
+    # 解釈されて呼び出し側に誤った指摘が出る。コアは改変しないため、この 2 語は「何でもよい」型として読ませる。
+    typeAliases:
+        type: mixed
+        Value: mixed
     # コアの誤った PHPDoc を解析時だけ正しい型で上書きする（詳細は各 stub のコメント）
     stubFiles:
         - phpstan/stubs/vtiger-core.stub

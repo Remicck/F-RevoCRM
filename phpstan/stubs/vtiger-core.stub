@@ -15,3 +15,117 @@
  * @return mixed
  */
 function vglobal($key, $value = null) {}
+
+/**
+ * 全モデルの基底クラス（includes/runtime/BaseModel.php）。
+ */
+class Vtiger_Base_Model {
+	/**
+	 * 本体の PHPDoc は `@return Value for the given key` で、存在しない Value クラスと解釈されていた。
+	 * 値はキーごとに文字列・数値・配列・オブジェクトのどれにもなる汎用の取得メソッドのため mixed とする。
+	 * 呼び出し側は、使う前に is_string() などで型を確かめる（level 9 は明示した mixed を厳しく検査する）。
+	 *
+	 * @param string $key
+	 * @return mixed
+	 */
+	public function get($key) {}
+
+	/**
+	 * @param string $key
+	 * @param mixed $value
+	 * @return $this
+	 */
+	public function set($key, $value) {}
+
+	/**
+	 * @param array<string, mixed> $values
+	 * @return $this
+	 */
+	public function setData($values) {}
+
+	/**
+	 * @return array<string, mixed>
+	 */
+	public function getData() {}
+
+	/**
+	 * @param string $key
+	 * @return bool
+	 */
+	public function has($key) {}
+}
+
+/**
+ * 組み込みの html_entity_decode()。
+ * modules/MailManager/third-party/XML/HTMLSax3/Decorators.php が PHP 4.3 未満向けに
+ * 同名の関数（引数 2 個）を定義しており、PHPStan がそちらを本物として扱って
+ * 3 引数の呼び出しを誤って指摘していたため、本物の宣言で上書きする。
+ */
+function html_entity_decode(string $string, int $flags = ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, ?string $encoding = null): string {}
+
+class Vtiger_Functions {
+	/**
+	 * @param string|null $value
+	 * @return string
+	 */
+	static function currentUserDisplayDate($value) {}
+
+	/**
+	 * @param string $moduleName
+	 * @return string
+	 */
+	public static function getUserSpecificTableName($moduleName) {}
+
+	/**
+	 * @param string $tableName
+	 * @param string $moduleName
+	 * @return bool
+	 */
+	public static function isUserSpecificFieldTable($tableName, $moduleName) {}
+
+	/**
+	 * @param string $value
+	 * @return string
+	 */
+	static function realEscapeString($value) {}
+
+	/**
+	 * @param int|string $crmid
+	 * @param string $WsEntityId
+	 * @return array<int, int|string>
+	 */
+	static function getAttachmentIds($crmid, $WsEntityId) {}
+}
+
+
+class Vtiger_Cache {
+	/**
+	 * @param string $moduleName
+	 * @return void
+	 */
+	public static function flushModuleCache($moduleName) {}
+}
+
+class Vtiger_Util_Helper {
+	/**
+	 * @param string $fieldName
+	 * @return array<int|string, string>
+	 */
+	public static function getPickListValues($fieldName) {}
+}
+
+class Vtiger_Widget_Model {
+	/**
+	 * @param int|string $reportId
+	 * @return void
+	 */
+	public static function deleteChartReportWidgets($reportId) {}
+}
+
+class Vtiger_Time_UIType {
+	/**
+	 * @param string|null $value
+	 * @return string
+	 */
+	public function getEditViewDisplayValue($value) {}
+}
