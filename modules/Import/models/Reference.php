@@ -15,6 +15,12 @@
 // オートロードは Import_Utils_Helper 経由でしか効かないため、明示的に読み込む
 vimport('modules.Import.helpers.Utils');
 
+/**
+ * createCacheForReference() が作るキャッシュ。モジュール名 => レコードの配列（列名 => 値）。
+ * 各レコードの先頭はエンティティ ID 列。
+ * @phpstan-type ReferenceCache array<string, list<array<string, string|null>>>
+ * @phpstan-type ParsedReference array{module: string|null, columns: array<string, string>, label: string|null}
+ */
 class Import_Reference_Model extends Vtiger_Base_Model {
 
 	const MODULE_DELIMITER_LONG  = '::::';
@@ -28,7 +34,7 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	 * decode_html() は適用しない。呼び出し元および resolve() の責務とする。
 	 *
 	 * @param string $value セル値
-	 * @return array array('module' => string|null, 'columns' => array, 'label' => string|null)
+	 * @return ParsedReference array('module' => string|null, 'columns' => array, 'label' => string|null)
 	 *               columns と label は排他
 	 */
 	public static function parse($value) {
@@ -80,10 +86,10 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	/**
 	 * カラム条件（Module::::field====value 形式）でレコードを特定する。
 	 *
-	 * @param string $module モジュール名
-	 * @param array  $columns カラム名 => 値
-	 * @param array  $cache createCacheForReference() が作ったキャッシュ
-	 * @return int|false 特定できた crmid。該当なしは false
+	 * @param string|null $module モジュール名
+	 * @param array<string, string>  $columns カラム名 => 値
+	 * @param ReferenceCache|null  $cache createCacheForReference() が作ったキャッシュ
+	 * @return string|null|false 特定できた crmid。該当なしは false
 	 * @throws ImportException 複数レコードに一致した場合
 	 */
 	public static function resolveByColumns($module, $columns, $cache) {
@@ -117,8 +123,8 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	 *
 	 * @param string $module モジュール名
 	 * @param string $label  ラベル
-	 * @param array  $cache  createCacheForReference() が作ったキャッシュ
-	 * @return int|false 特定できた crmid。該当なしは false
+	 * @param ReferenceCache|null  $cache  createCacheForReference() が作ったキャッシュ
+	 * @return string|null|false 特定できた crmid。該当なしは false
 	 * @throws ImportException 複数レコードに一致した場合
 	 */
 	public static function resolveByLabel($module, $label, $cache) {
@@ -158,13 +164,16 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	/**
 	 * ラベルを照合する。キャッシュが使えればキャッシュ、そうでなければ DB を引く。
 	 *
-	 * @param array $fieldGroups 照合単位の配列。各要素は連結して1つのラベルを構成する
+	 * 照合単位 $fieldGroups の各要素は連結して1つのラベルを構成する
 	 *                           項目名の配列。例: array(array('lastname','firstname')) なら
 	 *                           「姓 名」の全体一致、array(array('lastname'),array('firstname'))
 	 *                           なら姓または名の個別一致
 	 * @param string $module
 	 * @param string $label
-	 * @return array 一致した crmid の配列
+	 * @param ReferenceCache|null $cache
+	 * @param list<list<string>> $fieldGroups
+	 * @param array<string, mixed> $entityInfo getEntityFieldNames() の戻り値
+	 * @return list<string|null> 一致した crmid の配列
 	 */
 	private static function matchLabel($module, $label, $cache, $fieldGroups, $entityInfo) {
 		$allFieldNames = array();
@@ -186,12 +195,12 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	/**
 	 * パース結果を解決する。
 	 *
-	 * @param array $parsed parse() の戻り値
-	 * @param Vtiger_Field_Model $fieldInstance 対象の参照項目
-	 * @param array $cache createCacheForReference() が作ったキャッシュ
-	 * @param Users $user インポート実行ユーザ
+	 * @param ParsedReference $parsed parse() の戻り値
+	 * @param Vtiger_Field_Model|WebserviceField $fieldInstance 対象の参照項目
+	 * @param ReferenceCache|null $cache createCacheForReference() が作ったキャッシュ
+	 * @param Users|Users_Record_Model $user インポート実行ユーザ
 	 * @param string $moduleName インポート対象モジュール名（Users の権限判定に使う）
-	 * @return int|false 特定できた crmid。該当なしは false
+	 * @return int|string|false|null 特定できた crmid。該当なしは false（カラム条件の一致先の ID 列が NULL なら null）
 	 * @throws ImportException 複数レコードに一致した場合
 	 */
 	public static function resolve($parsed, $fieldInstance, $cache, $user, $moduleName) {
@@ -240,9 +249,9 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	 * createCacheForReference() はこの申告に従って列を揃える。構築側と解決側が
 	 * 同じ宣言から導かれることで、両者の解釈がずれなくなる（Issue #1796 の根本原因）。
 	 *
-	 * @param array $parsed parse() の戻り値
-	 * @param Vtiger_Field_Model $fieldInstance 対象の参照項目
-	 * @return array モジュール名 => 必要な列名の配列
+	 * @param ParsedReference $parsed parse() の戻り値
+	 * @param Vtiger_Field_Model|WebserviceField|null $fieldInstance 対象の参照項目
+	 * @return array<string, list<string>> モジュール名 => 必要な列名の配列
 	 */
 	public static function getCacheColumns($parsed, $fieldInstance) {
 		$needed = array();
@@ -283,11 +292,13 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	/**
 	 * キャッシュ上でラベルを照合する。
 	 *
-	 * @param array $fieldGroups 照合単位。各要素は連結して1ラベルを構成する項目名の配列
-	 * @param array $allFieldNames $fieldGroups に現れる全項目名（列の有無判定に使う）
+	 * @param list<list<string>> $fieldGroups 照合単位。各要素は連結して1ラベルを構成する項目名の配列
+	 * @param list<string> $allFieldNames $fieldGroups に現れる全項目名（列の有無判定に使う）
 	 * @param string $module
 	 * @param string $label
-	 * @return array|null 一致した crmid の配列。キャッシュが使えない場合は null
+	 * @param ReferenceCache|null $cache
+	 * @param mixed $entityIdField getEntityFieldNames() の entityidfield
+	 * @return list<string|null>|null 一致した crmid の配列。キャッシュが使えない場合は null
 	 */
 	private static function matchLabelInCache($module, $label, $cache, $fieldGroups, $allFieldNames, $entityIdField) {
 		if (empty($cache[$module])) {
@@ -335,9 +346,10 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	/**
 	 * DB 上でラベルを照合する。
 	 *
-	 * @param array $fieldGroups 照合単位。各要素は連結して1ラベルを構成する項目名の配列
+	 * @param list<list<string>> $fieldGroups 照合単位。各要素は連結して1ラベルを構成する項目名の配列
 	 * @param string $label
-	 * @return array 一致した crmid の配列
+	 * @param array<string, mixed> $entityInfo getEntityFieldNames() の戻り値
+	 * @return list<string|null> 一致した crmid の配列
 	 */
 	private static function matchLabelInDb($label, $fieldGroups, $entityInfo) {
 		$adb = PearDatabase::getInstance();
@@ -386,8 +398,10 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	 * 複数件に一致した場合は例外とする。従来 getEntityId() は先頭を黙って採用して
 	 * いたが、誤ったレコードに紐づいたことに気づけないため廃止する（Issue #1796）。
 	 *
+	 * @param list<string|null> $matchedIds
 	 * @param string $module
-	 * @return int|false
+	 * @param string|array<string, string> $condition
+	 * @return string|null|false
 	 * @throws ImportException
 	 */
 	private static function single($matchedIds, $module, $condition) {

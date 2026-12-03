@@ -18,6 +18,7 @@ class SMSNotifier_ClickATellNew_Callbacks {
 	 */
 	function process(Vtiger_Request $request) {
 		if(vtlib_isModuleActive('SMSNotifier')) {
+			/** @var SMSNotifier_ClickATellNew_Provider $providerModel */
 			$providerModel = SMSNotifier_Provider_Model::getInstance('ClickATellNew');
 			if($providerModel->validateRequest($request)) {
 				$providerModel->updateMessageStatus($request);

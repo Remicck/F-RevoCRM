@@ -11,7 +11,8 @@
 class SMSProvider {
 
 	/**
-	 * @return bool|object
+	 * @return SMSNotifier_ISMSProvider_Model|false
+	 * @param string $providername
 	 */
 	static function getInstance($providername) {
 		if (!empty($providername)) {
@@ -24,7 +25,9 @@ class SMSProvider {
 			if (!class_exists($className)) {
 				include_once $filepath;
 			}
-			return new $className();
+			/** @var SMSNotifier_ISMSProvider_Model $provider */
+			$provider = new $className();
+			return $provider;
 		}
 		return false;
 	}

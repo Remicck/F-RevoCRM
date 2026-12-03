@@ -22,13 +22,15 @@ interface ISMSProvider {
 
 	/**
 	 * Get required parameters other than (username, password)
+	 * @return list<string>
 	 */
 	public function getRequiredParams();
 
 	/**
 	 * Get service URL to use for a given type
 	 *
-	 * @param String $type like SEND, PING, QUERY
+	 * @param string|false $type like SEND, PING, QUERY
+	 * @return string|false
 	 */
 	public function getServiceURL($type = false);
 
@@ -37,6 +39,7 @@ interface ISMSProvider {
 	 *
 	 * @param String $username
 	 * @param String $password
+	 * @return void
 	 */
 	public function setAuthParameters($username, $password);
 
@@ -45,6 +48,7 @@ interface ISMSProvider {
 	 *
 	 * @param String $key
 	 * @param String $value
+	 * @return void
 	 */
 	public function setParameter($key, $value);
 
@@ -52,14 +56,16 @@ interface ISMSProvider {
 	 * Handle SMS Send operation
 	 *
 	 * @param String $message
-	 * @param mixed $tonumbers One or Array of numbers
+	 * @param string|array<int|string, string> $tonumbers One or Array of numbers
+	 * @return array<int|string, array<string, mixed>>
 	 */
 	public function send($message, $tonumbers);
 
 	/**
 	 * Query for status using messgae id
 	 *
-	 * @param String $messageid
+	 * @param string $messageid
+	 * @return array<string, mixed>
 	 */
 	public function query($messageid);
 }

@@ -37,6 +37,10 @@ class Import_CSVReader_Reader extends Import_FileReader_Reader {
         return $isStripHtml ? trim(strip_tags(decode_html($value))) :  $value;
     }
 
+	/**
+	 * @param bool $hasHeader
+	 * @return array<int|string, bool|string>
+	 */
 	public function getFirstRowData($hasHeader=true) {
 		global $default_charset;
 
@@ -118,6 +122,7 @@ class Import_CSVReader_Reader extends Import_FileReader_Reader {
 			$this->addRecordToDB($fieldNames, $fieldValues);
 		}
 		unset($fileHandler);
+		return null;
 	}
 }
 ?>

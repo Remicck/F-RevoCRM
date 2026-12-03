@@ -23,10 +23,12 @@ class SMSNotifier_MassSaveAjax_Action extends Vtiger_Mass_Action {
 		$phoneFieldList = $request->get('fields');
 		$message = $request->get('message');
 
+		$toNumbers = array();
 		foreach($recordIds as $recordId) {
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId);
 			$numberSelected = false;
 			foreach($phoneFieldList as $fieldname) {
+				/** @var string|null $fieldValue 電話番号項目の値 */
 				$fieldValue = $recordModel->get($fieldname);
 				if(!empty($fieldValue)) {
 					$toNumbers[] = $fieldValue;

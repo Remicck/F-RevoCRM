@@ -13,20 +13,22 @@ class SMSNotifier_Provider_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get instance of provider model
 	 * @param string $providerName
-	 * @return SMSNotifier_Provider_Model provider object
+	 * @return SMSNotifier_ISMSProvider_Model|false provider object
 	 */
 	public static function getInstance($providerName) {
 		if(!empty($providerName)) {
 			$providerName = trim($providerName);
 			$className = Vtiger_Loader::getComponentClassName('Provider', $providerName, 'SMSNotifier');
-			return new $className();
+			/** @var SMSNotifier_ISMSProvider_Model $provider providers/ 配下のクラスはすべてこのインターフェースを実装している */
+			$provider = new $className();
+			return $provider;
 		}
 		return false;
 	}
 
 	/**
 	 * Function to get All providers
-	 * @return array list of all providers <SMSNotifier_Provider_Model>
+	 * @return list<SMSNotifier_ISMSProvider_Model|false> list of all providers（ファイル名が「.php」だけのときは false が入る）
 	 */
 	public static function getAll() {
 		$providers = array();

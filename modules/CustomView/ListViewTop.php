@@ -46,6 +46,11 @@
 	*				  )
 	*
        */
+/**
+ * @param int $maxval
+ * @param string $calCnt
+ * @return int|array<string, array<mixed>>|null
+ */
 function getKeyMetrics($maxval,$calCnt)
 {
 	require_once("data/Tracker.php");
@@ -127,7 +132,7 @@ function getKeyMetrics($maxval,$calCnt)
 	$values=Array('Title'=>$title,'Header'=>$header,'Entries'=>$entries);
 	if ( ($display_empty_home_blocks ) || (php7_count($value)!= 0) )
 		return $values;
-
+	return null;
 }
 	
 	/** to get the details of a customview Entries
@@ -138,10 +143,15 @@ function getKeyMetrics($maxval,$calCnt)
 	  			    'count'=>''
 			           )	
 	 */
+/**
+ * @return list<array<string, mixed>>
+ */
 function getMetricList()
 {
 	global $adb, $current_user;
 	require('user_privileges/user_privileges_'.$current_user->id.'.php');
+	/** @var bool $is_admin */
+	/** @var string $current_user_parent_role_seq */
 	
 	$ssql = "select vtiger_customview.* from vtiger_customview inner join vtiger_tab on vtiger_tab.name = vtiger_customview.entitytype";
 	$ssql .= " where vtiger_customview.setmetrics = 1 ";

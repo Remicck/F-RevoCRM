@@ -16,13 +16,20 @@ require_once('modules/SMSNotifier/SMSNotifier.php');
 
 class VTSMSTask extends VTTask {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var VTEntityCache|null */
 	public $cache;
+	/** @var string|null 本文のテンプレート（ワークフロー設定画面で保存） */
 	public $content;
+	/** @var VTWorkflowEntity|null */
 	public $parent;
+	/** @var int|string|null */
 	public $smsNotifierId;
+	/** @var string|null 宛先のテンプレート（ワークフロー設定画面で保存） */
 	public $sms_recepient;
+	/** @var string|null */
 	public $template;
 
+	/** @var bool */
 	public $executeImmediately = true; 
 	
 	/**
@@ -85,7 +92,9 @@ class VTSMSTask extends VTTask {
 
 	/**
 	 * @param VTEntityCache $entityCache
-	 * @param int|string $entityId
+	 * @param string $entityId Webservice ID
+	 * @param string|null $template
+	 * @return string|null
 	 */
 	public function getRelatedIdsFromTemplate($template, $entityCache, $entityId) {
 		$this->template = $template;
@@ -94,7 +103,12 @@ class VTSMSTask extends VTTask {
 		return preg_replace_callback('/\\$(\w+|\((\w+) : \(([_\w]+)\) (\w+)\))/', array($this,"matchHandler"), $this->template);
 	}
 
+	/**
+	 * @param array<int, string> $match
+	 * @return mixed 差し込む値
+	 */
 	public function matchHandler($match) {
+		$result = null;
 		preg_match('/\((\w+) : \(([_\w]+)\) (\w+)\)/', $match[1], $matches);
 		// If parent is empty then we can't do any thing here
 		if(!empty($this->parent)){

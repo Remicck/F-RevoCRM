@@ -1532,6 +1532,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 3,
+	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\.\\=" between mixed and non\\-falsy\\-string results in an error\\.$#',
 	'identifier' => 'assignOp.invalid',
 	'count' => 2,
@@ -1599,6 +1605,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$viewId of static method ListViewSession\\:\\:getCurrentPage\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
@@ -1834,7 +1846,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 5,
+	'count' => 7,
+	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$value of method QueryGenerator\\:\\:fixDateTimeValue\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -1934,6 +1952,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^If condition is always true\\.$#',
+	'identifier' => 'if.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\=\\= between \'birthday\' and \'birthday\' will always evaluate to true\\.$#',
 	'identifier' => 'equal.alwaysTrue',
 	'count' => 1,
@@ -2001,6 +2025,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$callback of function array_map expects \\(callable\\(mixed\\)\\: mixed\\)\\|null, \'trim\' given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$dateFilterRow of method CustomView\\:\\:resolveDateFilterValue\\(\\) expects array\\<int\\|string, string\\|null\\>, array\\<string, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
@@ -2102,6 +2132,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:getCustomViewQueryById\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$moduleName of static method Vtiger_Functions\\:\\:isUserSpecificFieldTable\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -2110,7 +2152,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 14,
+	'count' => 15,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -2122,7 +2164,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$value of method QueryGenerator\\:\\:fixDateTimeValue\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 4,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -2164,6 +2206,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Result of \\|\\| is always true\\.$#',
 	'identifier' => 'booleanOr.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Right side of && is always true\\.$#',
+	'identifier' => 'booleanAnd.rightAlwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
@@ -4232,7 +4280,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
@@ -5636,9 +5684,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 3,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
@@ -5672,8 +5732,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\!\\= between int\\<min, \\-1\\>\\|int\\<1, max\\> and 0 will always evaluate to true\\.$#',
-	'identifier' => 'notEqual.alwaysTrue',
+	'message' => '#^Offset mixed might not exist on array\\<string, mixed\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
@@ -5681,6 +5741,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$array of function array_unique expects an array of values castable to string, array\\<mixed, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementType of method VtigerInventoryOperation\\:\\:create\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
@@ -5705,6 +5771,18 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$id of function getOwnerName expects int\\|string, array\\|int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
@@ -5744,6 +5822,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userid of function getUserEmail expects int\\|string, array\\|int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -5756,7 +5840,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$fieldInstance of static method Import_Reference_Model\\:\\:resolve\\(\\) expects Vtiger_Field_Model, WebserviceField given\\.$#',
+	'message' => '#^Parameter \\#2 \\$entityName of static method VtigerWebserviceObject\\:\\:fromName\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
@@ -5798,7 +5882,37 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of class VtigerInventoryOperation constructor expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$cache of method Import_Data_Action\\:\\:transformForImport\\(\\) expects array\\<string, list\\<array\\<string, string\\|null\\>\\>\\>\\|null, array\\<string, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$cache of static method Import_Reference_Model\\:\\:resolve\\(\\) expects array\\<string, list\\<array\\<string, string\\|null\\>\\>\\>\\|null, array\\<string, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$user of function isRecordExistInDB expects Users, Users\\|Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
@@ -5807,6 +5921,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#4 \\$id of function getAllTaxes expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 7,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
@@ -5912,6 +6032,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Function getEntityId\\(\\) should return int but returns string\\|null\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function getEntityIdByColumns\\(\\) should return int but returns string\\|null\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
@@ -5931,6 +6063,24 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function substr expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$columns of static method Import_Reference_Model\\:\\:resolveByColumns\\(\\) expects array\\<string, string\\>, array\\<string, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$cache of static method Import_Reference_Model\\:\\:resolveByColumns\\(\\) expects array\\<string, list\\<array\\<string, string\\|null\\>\\>\\>\\|null, array\\<mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$cache of static method Import_Reference_Model\\:\\:resolveByLabel\\(\\) expects array\\<string, list\\<array\\<string, string\\|null\\>\\>\\>\\|null, array\\<mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/ListViewUtils.php',
@@ -6326,6 +6476,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$cvid of method CustomView\\:\\:getCVAdvFilterSQL\\(\\) expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/export.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$cvid of method CustomView\\:\\:getCVStdFilterSQL\\(\\) expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/export.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function getEntityName expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -6393,6 +6555,18 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$roleid of function getAssignedPicklistValues expects int, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/export.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$viewId of static method ListViewSession\\:\\:getCurrentPage\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/export.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$viewid of function getExportRecordIds expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
@@ -8576,6 +8750,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$viewid of method CustomView\\:\\:getCustomViewCombo\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$actionname of function isPermitted expects string, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 9,
@@ -9482,12 +9662,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/views/Detail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'OR vtiger…\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'viewname\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
@@ -9506,20 +9680,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot assign offset string to string\\.$#',
-	'identifier' => 'offsetAssign.dimType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class Vtiger_Module_Model referenced with incorrect case\\: Vtiger_Module_model\\.$#',
-	'identifier' => 'class.nameCase',
+	'message' => '#^Cannot call method getModuleFields\\(\\) on EntityMeta\\|null\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Comparison operation "\\<\\=" between \'01\'\\|\'02\'\\|\'03\'\\|\'04\'\\|\'05\'\\|\'06\'\\|\'07\'\\|\'08\'\\|\'09\'\\|\'10\'\\|\'11\'\\|\'12\' and 12 is always true\\.$#',
-	'identifier' => 'smallerOrEqual.alwaysTrue',
+	'message' => '#^Comparison operation "\\>" between non\\-empty\\-array\\<int, array\\{columns\\: array\\<int, array\\{columnname\\: string, comparator\\: string, value\\: string, column_condition\\: string\\|null\\}\\>, condition\\: string\\|null\\}\\> and int results in an error\\.$#',
+	'identifier' => 'greater.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
@@ -9530,15 +9698,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getValidDBInsertDateTimeValue invoked with 2 parameters, 1 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 3,
+	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Loose comparison using \\!\\= between non\\-empty\\-string and \'\' will always evaluate to true\\.$#',
+	'identifier' => 'notEqual.alwaysTrue',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
@@ -9554,180 +9722,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between \'\' and \'\' will always evaluate to true\\.$#',
-	'identifier' => 'equal.alwaysTrue',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getAdvComparator\\(\\) has parameter \\$comparator with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getAdvComparator\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getAdvFilterByCvid\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getColumnsListByCvid\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getColumnsListbyBlock\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getColumnsListbyBlock\\(\\) has parameter \\$block with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getCustomActionDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getCustomViewByCvid\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getCustomViewModuleInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getCustomViewModuleInfo\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getDateforStdFilterBytype\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getMeta\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getMetricsCvListQuery\\(\\) has parameter \\$listquery with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getModifiedCvListQuery\\(\\) has parameter \\$listquery with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getModuleColumnsList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getRealValues\\(\\) has parameter \\$comparator with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getSalesRelatedName\\(\\) has parameter \\$comparator with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getStatusAndUserid\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getStdCriteriaByModule\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getStdFilterByCvid\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getStdFilterConditions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getStdFilterCriteria\\(\\) has parameter \\$selcriteria with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getViewId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:getViewIdByName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:isPermittedChangeStatus\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:isPermittedChangeStatus\\(\\) has parameter \\$status with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:resolveDateFilterValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView\\:\\:resolveDateFilterValue\\(\\) has parameter \\$dateFilterRow with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'LBL_STATUS_PUBLIC_APPROVE\' might not exist on array\\<string, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -9735,12 +9729,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset \'LBL_STATUS_PUBLIC_DENY\' might not exist on array\\<string, string\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'column_condition\' does not exist on array\\{columnname\\: mixed, comparator\\: mixed\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
@@ -9776,308 +9764,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset string on string in isset\\(\\) does not exist\\.$#',
-	'identifier' => 'isset.offset',
+	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string, list\\<int\\|string\\>\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$record_id of method CustomView\\:\\:isPermittedCustomView\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$roleId of function getParentRole expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function trim expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewname of method CustomView\\:\\:getViewIdByName\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$action of method CustomView\\:\\:isPermittedCustomView\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$baseTimestamp of function strtotime expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$offset of function substr expects int, int\\<0, max\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$month of function mktime expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 15,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$day of function mktime expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#6 \\$year of function mktime expects int\\|null, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#6 \\$year of function mktime expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 41,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$userPeferredDayOfTheWeek \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$_fieldby_tblcol_cache \\(string\\) does not accept default value of type array\\.$#',
-	'identifier' => 'property.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$_status has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$_userid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$customviewmodule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$cvStatusAndUser has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$data_type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$escapemodule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$mandatoryvalues has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$meta has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$moduleMetaInfo has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$setdefaultviewid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$showvalues has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView\\:\\:\\$smownerid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$endDate$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$startDate$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$advfiltersql in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$advfiltersql might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$blockids might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$cFqEndDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$cFqStartDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$calist might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$changed_status might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$customviewlist might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$endDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldType might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$filtercolumn might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$lan_block_label might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$moduleFieldList might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$module_columnlist might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$nFqEndDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$nFqStartDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$pFqEndDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$pFqStartDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
@@ -10088,97 +9788,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$query might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$referenceFieldName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$referenceModule might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$referenceParentField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$ret_module_list might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$returnsql might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$rtvalue might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$sqllist might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$startDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$status_label might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$stdcriteria_list might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$stdfilterlist in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$stdfiltersql in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$temp_result might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$valuearray in isset\\(\\) always exists and is not nullable\\.$#',
 	'identifier' => 'isset.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
@@ -10190,26 +9800,38 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getKeyMetrics\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$module of class CustomView constructor expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getKeyMetrics\\(\\) has parameter \\$calCnt with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$module of class QueryGenerator constructor expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getKeyMetrics\\(\\) has parameter \\$maxval with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$module of function getListQuery expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getMetricList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$viewid of method CustomView\\:\\:getModifiedCvListQuery\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$module of method CustomView\\:\\:getModifiedCvListQuery\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
 ];
@@ -10220,21 +9842,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$display_empty_home_blocks might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
+	'message' => '#^Variable \\$metriclists in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.variable',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
 ];
 $ignoreErrors[] = [
@@ -10244,58 +9860,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function insertCustomView\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertCvAdvFilter\\(\\) has parameter \\$CVid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertCvColumns\\(\\) has parameter \\$CVid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function insertCvStdFilter\\(\\) has parameter \\$CVid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/PopulateCustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$moduleModel might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/actions/Approve.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Delete_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/actions/Delete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_DeleteAjax_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/actions/DeleteAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Save_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$moduleName$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/actions/Save.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
@@ -10310,80 +9878,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\-" between string\\|null and string\\|null results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'OR vtiger…\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with true will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'column_condition\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'columnname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'columns\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'comparator\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'condition\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'conditionexpression\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'enddate\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-array\\<int\\|string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
@@ -10394,86 +9890,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'startdate\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'stdfilter\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'value\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'viewname\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\<0, max\\> on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method addCondition\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method addUserSearchConditions\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getQuery\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getWhereFields\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method parseAdvFilterList\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class Vtiger_Module_Model referenced with incorrect case\\: Vtiger_Module_model\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
 	'identifier' => 'arguments.count',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Left side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.leftAlwaysTrue',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
@@ -10484,189 +9908,33 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:filterSortConditionsBySelectableFields\\(\\) has parameter \\$sortConditions with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:filterSortConditionsBySelectableFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getAdvancedCriteria\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getAdvancedFilterOpsByFieldType\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getAdvancedFilterOptions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getAllByGroup\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getDateFilterTypes\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getDateForStdFilterBytype\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getId\\(\\) should return float\\|int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getInstanceById\\(\\) should return CustomView_Record_Model but returns Vtiger_Record_Model\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CustomView_Record_Model\\:\\:getInstanceById\\(\\) should return CustomView_Record_Model but returns null\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getMembers\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getOwnerId\\(\\) should return float\\|int but returns mixed\\.$#',
+	'message' => '#^Method CustomView_Record_Model\\:\\:getSortConditions\\(\\) should return list\\<array\\{field\\: string, order\\: \'ASC\'\\|\'DESC\'\\}\\> but returns array\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getOwnerName\\(\\) should return string but returns string\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getRecordIds\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getSelectedFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getSortConditions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getStandardCriteria\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:renameSelectedFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:renameSelectedFields\\(\\) has parameter \\$selectedFields with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:saveSelectedFields\\(\\) has parameter \\$selectedColumnsList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:setModule\\(\\) should return Vtiger_Record_Model but returns \\$this\\(CustomView_Record_Model\\)\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:setModuleFromInstance\\(\\) should return Vtiger_Record_Model but returns \\$this\\(CustomView_Record_Model\\)\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:transformToNewAdvancedFilter\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Base_Model\\:\\:get\\(\\) invoked with 2 parameters, 1 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'column_condition\' does not exist on array\\{columnname\\: mixed, comparator\\: string\\|null\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 0 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
+	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset 1 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
+	'message' => '#^Offset \'startdate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset 2 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
+	'message' => '#^Offset int\\<0, max\\> might not exist on list\\<string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 3 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 2,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -10676,31 +9944,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param has invalid value \\(mixed module name entity type in database\\)\\: Unexpected token "module", expected variable at offset 98 on line 4$#',
-	'identifier' => 'phpDoc.parseError',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$viewName$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$cvid of method CustomView\\:\\:getCVAdvFilterSQL\\(\\) expects int\\|string, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$cvid of method CustomView\\:\\:getCVStdFilterSQL\\(\\) expects int\\|string, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of static method Settings_Groups_Member_Model\\:\\:getIdComponentsFromQualifiedId\\(\\) expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$cvId of static method CustomView_Record_Model\\:\\:getInstanceById\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
@@ -10718,21 +9962,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$sortConditions of method CustomView_Record_Model\\:\\:filterSortConditionsBySelectableFields\\(\\) expects list\\<array\\{field\\: string, order\\: \'ASC\'\\|\'DESC\'\\}\\>, array given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$sql of method PearDatabase\\:\\:pquery\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of static method CurrencyField\\:\\:convertToDBFormat\\(\\) expects float\\|int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -10742,104 +9980,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$defaultOrder of static method Vtiger_ListView_Model\\:\\:cleanSortConditions\\(\\) expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$ids_list of function getEntityName expects array\\<int\\|string\\>\\|int\\|string, array\\<int, int\\|string\\|null\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$ids_list of function getEntityName expects array\\<int\\|string\\>\\|int\\|string, array\\<int, float\\|int\\> given\\.$#',
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, float\\|int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, string\\>\\>\\|true given\\.$#',
+	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type float\\|int\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView_Record_Model\\:\\:\\$members has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CustomView_Record_Model\\:\\:\\$module has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of && is always false\\.$#',
-	'identifier' => 'booleanAnd.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Right side of && is always false\\.$#',
-	'identifier' => 'booleanAnd.rightAlwaysFalse',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between string\\|null and float\\|int will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$params$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$columnlist might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 11,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$columnname might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldlabel might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldname might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
@@ -10856,27 +10016,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$referenceFieldName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Variable \\$selectedFields in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.variable',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$referenceModule might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$referenceParentField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$show_subordinate_roles_list might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -10884,24 +10026,6 @@ $ignoreErrors[] = [
 	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$stdfilterlist might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$tabid might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method CustomView_EditAjax_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/views/EditAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Users\\:\\:\\$language\\.$#',
@@ -18892,7 +18016,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Emails_MassSaveAjax_View\\:\\:getRecordsListFromRequest\\(\\) should return int but returns array\\.$#',
 	'identifier' => 'return.type',
-	'count' => 2,
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/views/MassSaveAjax.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Emails_MassSaveAjax_View\\:\\:getRecordsListFromRequest\\(\\) should return int but returns list\\<string\\|null\\>\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/views/MassSaveAjax.php',
 ];
 $ignoreErrors[] = [
@@ -21950,9 +21080,39 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Home/views/DashBoard.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \' LIMIT \' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$column_fields\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$email1\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 6,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$is_admin\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
@@ -21974,9 +21134,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'userid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset mixed on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
@@ -21986,7 +21152,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
+	'message' => '#^Cannot access offset string on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset string on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 8,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
@@ -22010,163 +21182,109 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Left side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.leftAlwaysTrue',
+	'message' => '#^Method Import_Data_Action\\:\\:getDefaultFieldValues\\(\\) should return array\\<mixed\\> but returns mixed\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:__construct\\(\\) has parameter \\$importInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:createCacheForReference\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:createCacheForReference\\(\\) has parameter \\$moduleFields with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:createRecords\\(\\) should return bool\\|null but empty return statement found\\.$#',
-	'identifier' => 'return.empty',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:getDefaultFieldValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:getDefaultFieldValues\\(\\) has parameter \\$moduleMeta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:getImportDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:getImportDetails\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:getImportRecordStatus\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:getImportRecordStatus\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:getImportStatusCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:getNumberOfRecordsToImport\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:getNumberOfRecordsToImport\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:getScheduledImport\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:getScheduledImportCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:import\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:importRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:importRecord\\(\\) has parameter \\$recordData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:transformForImport\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:transformForImport\\(\\) has parameter \\$cache with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:transformForImport\\(\\) has parameter \\$fieldData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:transformForImport\\(\\) has parameter \\$moduleMeta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:updateImportStatus\\(\\) has parameter \\$entityInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:updateImportStatus\\(\\) has parameter \\$entryId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Offset mixed might not exist on array\\<mixed\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$array of function array_slice expects array, array\\<int, string\\>\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$element of function vtws_revise expects array\\{id\\: string, \\.\\.\\.\\<string, mixed\\>\\}, non\\-empty\\-array\\<string, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$element of function vtws_update expects array\\{id\\: string, \\.\\.\\.\\<string, mixed\\>\\}, non\\-empty\\-array\\<string, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementType of function vtws_create expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$fieldname of method QueryGenerator\\:\\:addCondition\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$lockInfo of static method Import_Utils_Helper\\:\\:showImportLockedError\\(\\) expects array\\<int\\|string, string\\|null\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of class CustomView constructor expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of class QueryGenerator constructor expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function getEntityFieldNames expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of method CRMEntity\\:\\:updateMissingSeqNumber\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$module of static method Import_Lock_Action\\:\\:isLockedForModule\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
@@ -22178,9 +21296,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function trim expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
@@ -22196,13 +21320,103 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of static method Users_Privileges_Model\\:\\:getInstanceById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function getValidDBInsertDateTimeValue expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<VTEntityData\\>\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$assignToUserId of static method Import_Utils_Helper\\:\\:hasAssignPrivilege\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$fieldValues of function getFullNameFromArray expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|TrackableObject given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of method CustomView\\:\\:getViewIdByName\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$module of static method Import_Lock_Action\\:\\:lock\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of class QueryGenerator constructor expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_retrieve expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_revise expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_update expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of static method CurrencyField\\:\\:convertToUserFormat\\(\\) expects Users\\|null, Users\\|Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
@@ -22220,134 +21434,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$IMPORT_RECORD_CREATED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, Users\\|Users_Record_Model given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$IMPORT_RECORD_FAILED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 9,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property CRMEntity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\|TrackableObject\\) does not accept array\\<mixed\\>\\|null\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$IMPORT_RECORD_MERGED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$IMPORT_RECORD_NONE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$IMPORT_RECORD_SKIPPED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$IMPORT_RECORD_UPDATED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$allPicklistValues has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$batchImport has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$defaultValues has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$entityData has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$entitydata has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$fieldMapping has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$id has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$importedRecordInfo has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$lineitem_currency_id has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$mergeFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$mergeType has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$module has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$paging has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$recordSource has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$label might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Property Import_Data_Action\\:\\:\\$entitydata \\(list\\<VTEntityData\\>\\|null\\) does not accept array\\<mixed, mixed\\>\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
@@ -22358,58 +21464,28 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_ExportHistory_Action\\:\\:getHeaders\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/ExportHistory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_ExportHistory_Action\\:\\:translateStatus\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/ExportHistory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_ExportHistory_Action\\:\\:translateStatus\\(\\) has parameter \\$status with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/ExportHistory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function array_key_exists expects array, array\\<int\\|string, mixed\\>\\|false\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$user of static method Import_Utils_Helper\\:\\:getDbTableName\\(\\) expects Users\\|Users_Record_Model, Vtiger_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/ExportHistory.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on class\\-string\\|object\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Lock.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Lock_Action\\:\\:isLockedForModule\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Lock.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Lock_Action\\:\\:lock\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Lock.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Lock_Action\\:\\:unLock\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Lock.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string, string\\|true given\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of function array_key_exists expects array, array\\<int\\|string, string\\|null\\>\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/ExportHistory.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Import/actions/Lock.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\-" between string and float\\|int\\<min, \\-1\\>\\|int\\<1, max\\>\\|\\(non\\-falsy\\-string&numeric\\-string\\) results in an error\\.$#',
@@ -22424,147 +21500,33 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getId\\(\\) on class\\-string\\|object\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
+	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:add\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Parameter \\#1 \\$rowData of static method Import_Queue_Action\\:\\:getImportInfoFromResult\\(\\) expects array\\<int\\|string, string\\|null\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
 	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:finish\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:getAll\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:getAll\\(\\) has parameter \\$status with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:getImportInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:getImportInfo\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:getImportInfoById\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:getImportInfoFromResult\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:getImportInfoFromResult\\(\\) has parameter \\$rowData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:getModulenameByImportid\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:getUserCurrentImportInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:getUserCurrentImportInfo\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:remove\\(\\) has parameter \\$userid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:removeForUser\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Queue_Action\\:\\:updateStatus\\(\\) has parameter \\$status with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$importId of static method Import_Queue_Action\\:\\:remove\\(\\) expects int\\|string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Import_Queue_Action\\:\\:\\$IMPORT_STATUS_COMPLETED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property Users\\:\\:\\$id \\(int\\|string\\|null\\) does not accept int\\|string\\|Users\\|Users_Record_Model\\|null\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Import_Queue_Action\\:\\:\\$IMPORT_STATUS_HALTED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Queue_Action\\:\\:\\$IMPORT_STATUS_NONE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Queue_Action\\:\\:\\$IMPORT_STATUS_RUNNING has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Queue_Action\\:\\:\\$IMPORT_STATUS_SCHEDULED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getFirstRowData\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:hasHeader\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
@@ -22586,141 +21548,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Offset \'id\' might not exist on array\\{id\\: string, module\\: string\\|null, field_mapping\\: mixed, default_values\\: mixed, merge_type\\: string\\|null, merge_fields\\: mixed, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getId\\(\\) on class\\-string\\|object\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:clearUserImportInfo\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:fileUploadErrorMessage\\(\\) has parameter \\$error_code with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:getAssignedToGroupList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:getAssignedToUserList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:getAutoMergeTypes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:getDbTableName\\(\\) has parameter \\$importId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:getDbTableName\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:getFileReader\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:getFileReaderInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:getImportFilePath\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:getMaxUploadSize\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:getSupportedDelimiters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:getSupportedFileEncoding\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:getSupportedFileExtensions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:hasAssignPrivilege\\(\\) has parameter \\$assignToUserId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:isUserImportBlocked\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:neutralizeAndMoveFile\\(\\) has parameter \\$delimiter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:showErrorPage\\(\\) has parameter \\$errorMessage with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:showImportLockedError\\(\\) has parameter \\$lockInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Utils_Helper\\:\\:showImportTableBlockedError\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$filename of function fopen expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$error_code of static method Import_Utils_Helper\\:\\:fileUploadErrorMessage\\(\\) expects int, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
@@ -22754,44 +21590,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Import_Utils_Helper\\:\\:\\$AUTO_MERGE_IGNORE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Utils_Helper\\:\\:\\$AUTO_MERGE_MERGEFIELDS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Utils_Helper\\:\\:\\$AUTO_MERGE_NONE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Utils_Helper\\:\\:\\$AUTO_MERGE_OVERWRITE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Utils_Helper\\:\\:\\$supportedDelimiters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Utils_Helper\\:\\:\\$supportedFileEncoding has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Utils_Helper\\:\\:\\$supportedFileExtensions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$uploadedFileName of static method Import_Utils_Helper\\:\\:neutralizeAndMoveFile\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
 ];
@@ -22802,73 +21602,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_HistoryView_Model\\:\\:getImportHistory\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_HistoryView_Model\\:\\:getImportHistory\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Method Import_HistoryView_Model\\:\\:getImportStatusCount\\(\\) should return array\\<string, int\\> but returns array\\<string, int\\|null\\>\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_HistoryView_Model\\:\\:getImportStartTime\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_HistoryView_Model\\:\\:getImportStatusCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_HistoryView_Model\\:\\:getImportStatusCount\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_HistoryView_Model\\:\\:getUsernameByImportid\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$importid of static method Import_HistoryView_Model\\:\\:getHistoryLink\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$importid of static method Import_HistoryView_Model\\:\\:getImportStartTime\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$importid of static method Import_HistoryView_Model\\:\\:getImportStatusCount\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$importid of static method Import_HistoryView_Model\\:\\:getUsernameByImportid\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of function getUserFullName expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$userid of static method Import_HistoryView_Model\\:\\:getHistoryLink\\(\\) expects int\\|string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$user of function is_admin expects Users, Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
@@ -22886,127 +21632,49 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:set\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Left side of && is always true\\.$#',
+	'identifier' => 'booleanAnd.leftAlwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$basetable on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$basetableid on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method addUserSearchConditions\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method addWhereField\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Parameter \\#1 \\$advFilterList of method EnhancedQueryGenerator\\:\\:parseAdvFilterList\\(\\) expects array\\<int\\|string, array\\{columns\\: array\\<int\\|string, array\\<string, mixed\\>\\>, condition\\?\\: string\\|null\\}\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getListViewRecords\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Parameter \\#1 \\$fieldName of method EnhancedQueryGenerator\\:\\:getOrderByColumn\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getModuleFields\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Parameter \\#1 \\$fieldName of method QueryGenerator\\:\\:addWhereField\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getOrderByColumn\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Parameter \\#1 \\$sql of method PearDatabase\\:\\:pquery\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getQuery\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getRecordFromArray\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getWhereFields\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method parseAdvFilterList\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$viewId \\(string\\) of method Import_ListView_Model\\:\\:getInstanceWith\\(\\) is incompatible with type float\\|int\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_ListView_Model\\:\\:getLastImportedRecord\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_ListView_Model\\:\\:getListViewCount\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_ListView_Model\\:\\:getListViewCount\\(\\) should return array but returns int\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_ListView_Model\\:\\:getListViewEntries\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_ListView_Model\\:\\:getListViewLinks\\(\\) has parameter \\$linkParams with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_ListView_Model\\:\\:getListViewMassActions\\(\\) has parameter \\$linkParams with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$pagingModel$#',
-	'identifier' => 'parameter.notFound',
+	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<string\\>\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/models/ListView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
@@ -23024,69 +21692,39 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between array\\<string\\>\\|string and \'\\=\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/models/ListView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Right side of && is always true\\.$#',
+	'identifier' => 'booleanAnd.rightAlwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/models/ListView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type array\\<int\\|string, string\\|null\\>\\|false supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Map.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Map_Model\\:\\:__construct\\(\\) has parameter \\$map with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Comparison operation "\\>" between int\\<1, max\\> and 0 is always true\\.$#',
+	'identifier' => 'greater.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Map.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Map_Model\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Map.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Map_Model\\:\\:getAllByModule\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Map_Model\\:\\:getAllValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Map_Model\\:\\:getId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Map_Model\\:\\:getInstanceFromDb\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Map_Model\\:\\:getInstanceFromDb\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Map_Model\\:\\:getStringifiedContent\\(\\) should return string\\|null but empty return statement found\\.$#',
-	'identifier' => 'return.empty',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Map_Model\\:\\:getValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Map_Model\\:\\:markAsDeleted\\(\\) has parameter \\$mapId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Parameter \\#1 \\$str of method PearDatabase\\:\\:sql_escape_string\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Import/models/Map.php',
 ];
 $ignoreErrors[] = [
@@ -23096,188 +21734,68 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/Map.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Import_Map_Model\\:\\:\\$map has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Map.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Import_Map_Model\\:\\:\\$tableName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Map_Model\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:getCacheColumns\\(\\) has parameter \\$parsed with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:getCacheColumns\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Call to function is_array\\(\\) with array\\<string, string\\|null\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabel\\(\\) has parameter \\$cache with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabel\\(\\) has parameter \\$entityInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabel\\(\\) has parameter \\$fieldGroups with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabel\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabelInCache\\(\\) has parameter \\$allFieldNames with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabelInCache\\(\\) has parameter \\$cache with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabelInCache\\(\\) has parameter \\$entityIdField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabelInCache\\(\\) has parameter \\$fieldGroups with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabelInCache\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabelInDb\\(\\) has parameter \\$entityInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabelInDb\\(\\) has parameter \\$fieldGroups with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:matchLabelInDb\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:parse\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:resolve\\(\\) has parameter \\$cache with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:resolve\\(\\) has parameter \\$parsed with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:resolve\\(\\) should return int\\|false but returns int\\<min, \\-1\\>\\|int\\<1, max\\>\\|non\\-falsy\\-string\\.$#',
+	'message' => '#^Method Import_Reference_Model\\:\\:getCacheColumns\\(\\) should return array\\<string, list\\<string\\>\\> but returns array\\<non\\-empty\\-array\\<mixed\\>\\>\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:resolveByColumns\\(\\) has parameter \\$cache with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:resolveByColumns\\(\\) has parameter \\$columns with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Parameter \\#3 \\$col of method PearDatabase\\:\\:query_result\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:resolveByLabel\\(\\) has parameter \\$cache with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Parameter \\#4 \\$fieldGroups of static method Import_Reference_Model\\:\\:matchLabel\\(\\) expects list\\<list\\<string\\>\\>, array\\{non\\-empty\\-array\\<mixed\\>\\} given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:single\\(\\) has parameter \\$condition with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#4 \\$fieldGroups of static method Import_Reference_Model\\:\\:matchLabel\\(\\) expects list\\<list\\<string\\>\\>, non\\-empty\\-list\\<array\\{mixed\\}\\> given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:single\\(\\) has parameter \\$matchedIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Part \\$entityIdField \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Ternary operator condition is always true\\.$#',
-	'identifier' => 'ternary.alwaysTrue',
-	'count' => 1,
+	'message' => '#^Part \\$tableName \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\=\\= between 1 and 1 will always evaluate to true\\.$#',
 	'identifier' => 'equal.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/CSVReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_CSVReader_Reader\\:\\:getFirstRowData\\(\\) has parameter \\$hasHeader with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/CSVReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_CSVReader_Reader\\:\\:getFirstRowData\\(\\) should return null but returns array\\<int\\|string, bool\\|string\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/CSVReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_CSVReader_Reader\\:\\:read\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/readers/CSVReader.php',
 ];
@@ -23318,86 +21836,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/readers/CSVReader.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method pquery\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method query_result\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_FileReader_Reader\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_FileReader_Reader\\:\\:convertCharacterEncoding\\(\\) has parameter \\$fromCharset with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_FileReader_Reader\\:\\:convertCharacterEncoding\\(\\) has parameter \\$toCharset with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_FileReader_Reader\\:\\:getDBColumnType\\(\\) has parameter \\$fieldObject with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_FileReader_Reader\\:\\:getDBColumnType\\(\\) has parameter \\$fieldTypes with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_FileReader_Reader\\:\\:getErrorMessage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_FileReader_Reader\\:\\:getFirstRowData\\(\\) has parameter \\$hasHeader with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_FileReader_Reader\\:\\:getModuleFieldDBColumnType\\(\\) has parameter \\$specificModuleModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_FileReader_Reader\\:\\:getModuleFieldDBColumnType\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_FileReader_Reader\\:\\:getNumberOfRecordsRead\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_FileReader_Reader\\:\\:getStatus\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset 0 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
 ];
@@ -23414,50 +21860,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$string of function iconv expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Part \\$table \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_FileReader_Reader\\:\\:\\$errorMessage has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_FileReader_Reader\\:\\:\\$moduleModel has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_FileReader_Reader\\:\\:\\$numberOfRecordsRead has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_FileReader_Reader\\:\\:\\$request has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_FileReader_Reader\\:\\:\\$status has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_FileReader_Reader\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#3 \\$string of function iconv expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
 ];
@@ -23468,86 +21878,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_VCardReader_Reader\\:\\:getFirstRowData\\(\\) has parameter \\$hasHeader with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Parameter \\#2 \\$subject of function preg_match_all expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Import/readers/VCardReader.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_VCardReader_Reader\\:\\:getFirstRowData\\(\\) should return null but returns array\\<string, bool\\|string\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/VCardReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_VCardReader_Reader\\:\\:read\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/VCardReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_VCardReader_Reader\\:\\:\\$fileContents has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/VCardReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_VCardReader_Reader\\:\\:\\$skipLabels has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/VCardReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_VCardReader_Reader\\:\\:\\$vCardPattern has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/VCardReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_List_View\\:\\:getListViewCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Return type \\(void\\) of method Import_List_View\\:\\:getPageCount\\(\\) should be compatible with return type \\(total\\) of method Vtiger_Popup_View\\:\\:getPageCount\\(\\)$#',
+	'identifier' => 'method.childReturnType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_List_View\\:\\:getPageCount\\(\\) has invalid return type total\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_List_View\\:\\:getPageCount\\(\\) should return total but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_ListView_Model\\:\\:getListViewEntries\\(\\) invoked with 2 parameters, 1 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_List_View\\:\\:\\$listViewEntries has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_List_View\\:\\:\\$listViewHeaders has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getFirstRowData\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:hasHeader\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$id\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
@@ -23558,128 +21902,62 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method deleteFile\\(\\) on object\\|null\\.$#',
+	'message' => '#^Cannot call method deleteFile\\(\\) on Import_FileReader_Reader\\|Import_ICSReader_Reader\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getErrorMessage\\(\\) on object\\|null\\.$#',
+	'message' => '#^Cannot call method getErrorMessage\\(\\) on Import_FileReader_Reader\\|Import_ICSReader_Reader\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getNumberOfRecordsRead\\(\\) on object\\|null\\.$#',
+	'message' => '#^Cannot call method getNumberOfRecordsRead\\(\\) on Import_FileReader_Reader\\|Import_ICSReader_Reader\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getStatus\\(\\) on object\\|null\\.$#',
+	'message' => '#^Cannot call method getStatus\\(\\) on Import_FileReader_Reader\\|Import_ICSReader_Reader\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method read\\(\\) on object\\|null\\.$#',
+	'message' => '#^Cannot call method read\\(\\) on Import_FileReader_Reader\\|Import_ICSReader_Reader\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Main_View\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Offset \'id\' might not exist on array\\{id\\: string, module\\: string\\|null, field_mapping\\: mixed, default_values\\: mixed, merge_type\\: string\\|null, merge_fields\\: mixed, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Import/views/Main.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'module\' might not exist on array\\{id\\: string, module\\: string\\|null, field_mapping\\: mixed, default_values\\: mixed, merge_type\\: string\\|null, merge_fields\\: mixed, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Main_View\\:\\:import\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$array of function array_keys expects array, array\\<int\\|string, bool\\|string\\>\\|bool\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Main_View\\:\\:saveMap\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Main_View\\:\\:showCurrentStatus\\(\\) has parameter \\$importInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$importInfo of class Import_Data_Action constructor expects array\\{id\\: string, module\\: string\\|null, field_mapping\\: mixed, default_values\\: mixed, merge_type\\: string\\|null, merge_fields\\: mixed, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}, array\\{id\\: string, module\\: string\\|null, field_mapping\\: mixed, default_values\\: mixed, merge_type\\: string\\|null, merge_fields\\: mixed, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Main_View\\:\\:showCurrentStatus\\(\\) has parameter \\$importStatusCount with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Main_View\\:\\:showImportStatus\\(\\) has parameter \\$importInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Main_View\\:\\:showImportStatus\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Main_View\\:\\:showResult\\(\\) has parameter \\$importInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Main_View\\:\\:showResult\\(\\) has parameter \\$importStatusCount with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Main_View\\:\\:showScheduledStatus\\(\\) has parameter \\$enableCronStatus with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Main_View\\:\\:showScheduledStatus\\(\\) has parameter \\$importInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_Main_View\\:\\:triggerImport\\(\\) has parameter \\$batchImport with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Main_View\\:\\:\\$numberOfRecords has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Main_View\\:\\:\\$request has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Main_View\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$skippedRecords$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
@@ -27890,7 +26168,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$cvId of static method CustomView_Record_Model\\:\\:getInstanceById\\(\\) expects int, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$cvId of static method CustomView_Record_Model\\:\\:getInstanceById\\(\\) expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
@@ -33819,6 +32097,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
@@ -37977,7 +36261,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/RecycleBin/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, float\\|int given\\.$#',
+	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/RecycleBin/models/ListView.php',
@@ -38502,6 +36786,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$crmid of function getSalesEntityType expects int\\|string, array\\<string, string\\|null\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$date of static method DateTimeField\\:\\:convertToDBFormat\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -40827,152 +39117,38 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Rss/views/List.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of static method Rss_Record_Model\\:\\:getInstanceById\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Rss/views/List.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property Settings_Webforms_Field_Model\\:\\:\\$module \\(Settings_Webforms_Module_Model\\) does not accept string\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Rss/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'message' => '#^Argument of an invalid type array\\<int\\|string, array\\<string, mixed\\>\\>\\|null supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:processFireSendSMSResponse\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getRequiredParams\\(\\) on object\\|true\\.$#',
+	'message' => '#^Cannot call method query\\(\\) on SMSNotifier_ISMSProvider_Model\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method query\\(\\) on bool\\|object\\.$#',
+	'message' => '#^Cannot call method setAuthParameters\\(\\) on SMSNotifier_ISMSProvider_Model\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method send\\(\\) on object\\|true\\.$#',
+	'message' => '#^Cannot call method setParameter\\(\\) on SMSNotifier_ISMSProvider_Model\\|false\\.$#',
 	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method setAuthParameters\\(\\) on bool\\|object\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method setParameter\\(\\) on bool\\|object\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#3 \\$ownerid \\(false\\) of method SMSNotifier\\:\\:sendsms\\(\\) is incompatible with type int\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#5 \\$linktoModule \\(false\\) of method SMSNotifier\\:\\:sendsms\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier\\:\\:checkServer\\(\\) should return true but returns bool\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier\\:\\:detectRelatedModules\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier\\:\\:fireSendSMS\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier\\:\\:fireSendSMS\\(\\) has parameter \\$tonumbers with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier\\:\\:getSMSStatusInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier\\:\\:processFireSendSMSResponse\\(\\) has parameter \\$responses with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier\\:\\:sendsms\\(\\) has parameter \\$tonumbers with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier\\:\\:smsquery\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifierManager\\:\\:listConfiguredServer\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifierManager\\:\\:listConfiguredServers\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifierManager\\:\\:updateConfiguredServer\\(\\) has parameter \\$frmvalues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$groupid of method GetGroupUsers\\:\\:getAllUsersInGroup\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method SMSNotifier\\:\\:isUserOrGroup\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$message of static method SMSNotifier\\:\\:fireSendSMS\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
 ];
@@ -40983,70 +39159,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$destinationRecordIds of function relateEntities expects array\\<int\\|string\\>\\|int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$providertype \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'message' => '#^Part \\$v \\(array\\{name\\: string, label\\: string, type\\: string, picklistvalues\\?\\: array\\<int\\|string, string\\>, value\\?\\: string, helpText\\?\\: string\\}\\|string\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between string and false will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
+	'message' => '#^Possibly invalid array key type array\\<string, array\\<int\\|string, string\\>\\|string\\>\\|string\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between int and false will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileActionPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileTabsPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifierBase\\:\\:getDuplicatesQuery\\(\\) has parameter \\$field_values with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifierBase\\:\\:getDuplicatesQuery\\(\\) has parameter \\$select_cols with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifierBase\\:\\:getDuplicatesQuery\\(\\) has parameter \\$table_cols with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifierBase\\:\\:getDuplicatesQuery\\(\\) has parameter \\$ui_type_arr with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifierBase\\:\\:getListQuery\\(\\) has parameter \\$usewhere with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method SMSNotifierBase\\:\\:getOrderBy\\(\\) should return string but returns mixed\\.$#',
@@ -41057,6 +39179,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method SMSNotifierBase\\:\\:getSortOrder\\(\\) should return string but returns mixed\\.$#',
 	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
 ];
@@ -41081,19 +39209,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property SMSNotifierBase\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
 	'identifier' => 'isset.property',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$def_basicsearch_col has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$def_detailview_recname has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
 ];
 $ignoreErrors[] = [
@@ -41103,130 +39219,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$mandatory_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Variable \\$select_cols in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$search_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$search_fields_name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$currentModule$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$query$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_groups might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$defaultOrgSharingPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_CheckServerInfo_Action\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/actions/CheckServerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method SMSNotifier_Provider_Model\\:\\:updateMessageStatus\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/callbacks/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method SMSNotifier_Provider_Model\\:\\:validateRequest\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/callbacks/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method ISMSProvider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ISMSProvider\\:\\:getRequiredParams\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ISMSProvider\\:\\:getServiceURL\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ISMSProvider\\:\\:query\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ISMSProvider\\:\\:send\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ISMSProvider\\:\\:setAuthParameters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ISMSProvider\\:\\:setParameter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSProvider\\:\\:getInstance\\(\\) has parameter \\$providername with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/SMSProvider.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
@@ -41247,111 +39243,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method TextAnywhere\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:cleanNumbers\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:cleanNumbers\\(\\) has parameter \\$numbers with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:getParameter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:getReplyMethodID\\(\\) has parameter \\$originator with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:getRequiredParams\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:processQueryMessageResult\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:processQueryMessageResult\\(\\) has parameter \\$response with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:processSendMessageResult\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:processSendMessageResult\\(\\) has parameter \\$response with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:processSendMessageResult\\(\\) has parameter \\$tonumbers with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:query\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:queryMessage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:send\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:sendMessage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method TextAnywhere\\:\\:sendMessage\\(\\) has parameter \\$tonumbers with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always true\\.$#',
-	'identifier' => 'booleanNot.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function urlencode expects string, int given\\.$#',
+	'message' => '#^Parameter \\#1 \\$email of method TextAnywhere\\:\\:validEmail\\(\\) expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function substr expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function urlencode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
 	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
@@ -41361,169 +39267,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property TextAnywhere\\:\\:\\$REQUIRED_PARAMETERS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Parameter \\#2 \\$string of function split expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property TextAnywhere\\:\\:\\$_parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property TextAnywhere\\:\\:\\$_password has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property TextAnywhere\\:\\:\\$_username has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/ext/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_DetailView_Model\\:\\:getDetailViewLinks\\(\\) has parameter \\$linkParams with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/DetailView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_DetailView_Model\\:\\:getDetailViewLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/DetailView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_ISMSProvider_Model\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ISMSProvider_Model\\:\\:getRequiredParams\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ISMSProvider_Model\\:\\:getServiceURL\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ISMSProvider_Model\\:\\:query\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ISMSProvider_Model\\:\\:send\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ISMSProvider_Model\\:\\:setAuthParameters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ISMSProvider_Model\\:\\:setParameter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/ISMSProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ListView_Model\\:\\:getListViewLinks\\(\\) has parameter \\$linkParams with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ListView_Model\\:\\:getListViewLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ListView_Model\\:\\:getListViewMassActions\\(\\) has parameter \\$linkParams with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ListView_Model\\:\\:getListViewMassActions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Module_Model\\:\\:getModuleBasicLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Module_Model\\:\\:getSettingLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Module_Model\\:\\:getUtilityActionsNames\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Provider_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/Provider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Provider_Model\\:\\:getInstance\\(\\) should return SMSNotifier_Provider_Model but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/Provider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Provider_Model\\:\\:getInstance\\(\\) should return SMSNotifier_Provider_Model but returns object\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/Provider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Record_Model\\:\\:SendSMS\\(\\) has parameter \\$currentUserId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Record_Model\\:\\:SendSMS\\(\\) has parameter \\$recordIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Record_Model\\:\\:SendSMS\\(\\) has parameter \\$toNumbers with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Record_Model\\:\\:getColorForStatus\\(\\) has parameter \\$smsStatus with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of static method SMSNotifier\\:\\:smsquery\\(\\) expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/models/Record.php',
@@ -41531,66 +39281,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATell.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_ClickATell_Provider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATell.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$defaultValue \\(false\\) of method SMSNotifier_ClickATell_Provider\\:\\:getParameter\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATell.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ClickATell_Provider\\:\\:getRequiredParams\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATell.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ClickATell_Provider\\:\\:prepareParameters\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATell.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ClickATell_Provider\\:\\:send\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATell.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATell.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_ClickATell_Provider\\:\\:\\$REQUIRED_PARAMETERS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATell.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_ClickATell_Provider\\:\\:\\$parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATell.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_ClickATell_Provider\\:\\:\\$password has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATell.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_ClickATell_Provider\\:\\:\\$userName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATell.php',
 ];
@@ -41625,116 +39315,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'status\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'statusmessage\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'to\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Class Zend_Json referenced with incorrect case\\: Zend_JSON\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_ClickATellNew_Provider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$defaultValue \\(false\\) of method SMSNotifier_ClickATellNew_Provider\\:\\:getParameter\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ClickATellNew_Provider\\:\\:getMessageStatus\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ClickATellNew_Provider\\:\\:getRequiredParams\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ClickATellNew_Provider\\:\\:getServiceURL\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ClickATellNew_Provider\\:\\:prepareParameters\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ClickATellNew_Provider\\:\\:query\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_ClickATellNew_Provider\\:\\:send\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function md5 expects string, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_ClickATellNew_Provider\\:\\:\\$API_URI has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_ClickATellNew_Provider\\:\\:\\$REQUIRED_PARAMETERS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_ClickATellNew_Provider\\:\\:\\$SKIPPED_PARAMS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_ClickATellNew_Provider\\:\\:\\$parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$params might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_IndiaSms_Provider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
 ];
@@ -41751,62 +39351,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_IndiaSms_Provider\\:\\:getParameter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_IndiaSms_Provider\\:\\:getParameter\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_IndiaSms_Provider\\:\\:getRequiredParams\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_IndiaSms_Provider\\:\\:prepareParameters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_IndiaSms_Provider\\:\\:send\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_IndiaSms_Provider\\:\\:\\$REQUIRED_PARAMETERS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_IndiaSms_Provider\\:\\:\\$_parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_IndiaSms_Provider\\:\\:\\$_password has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_IndiaSms_Provider\\:\\:\\$_username has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Method SMSNotifier_IndiaSms_Provider\\:\\:prepareParameters\\(\\) should return array\\<string, string\\|false\\> but returns non\\-empty\\-array\\<string, 2\\|string\\|false\\|null\\>\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
 ];
@@ -41817,80 +39363,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_MobileMessenger_Provider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
+	'message' => '#^Binary operation "\\.\\=" between mixed and non\\-falsy\\-string results in an error\\.$#',
+	'identifier' => 'assignOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SMSNotifier_MobileMessenger_Provider\\:\\:prepareParameters\\(\\) should return array\\<string, string\\|false\\> but returns non\\-empty\\-array\\<string, string\\|false\\|null\\>\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_MobileMessenger_Provider\\:\\:getParameter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_MobileMessenger_Provider\\:\\:getParameter\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_MobileMessenger_Provider\\:\\:getParameter\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_MobileMessenger_Provider\\:\\:getRequiredParams\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_MobileMessenger_Provider\\:\\:prepareParameters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_MobileMessenger_Provider\\:\\:send\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_MobileMessenger_Provider\\:\\:sms\\(\\) has parameter \\$d with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_MobileMessenger_Provider\\:\\:sms\\(\\) has parameter \\$mobile with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_MobileMessenger_Provider\\:\\:\\$REQUIRED_PARAMETERS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_MobileMessenger_Provider\\:\\:\\$_parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_MobileMessenger_Provider\\:\\:\\$_password has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_MobileMessenger_Provider\\:\\:\\$_username has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$string of function stripslashes expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
 ];
@@ -41907,140 +39393,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_MyProvider_Provider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$defaultValue \\(false\\) of method SMSNotifier_MyProvider_Provider\\:\\:getParameter\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_MyProvider_Provider\\:\\:getRequiredParams\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_MyProvider_Provider\\:\\:prepareParameters\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_MyProvider_Provider\\:\\:send\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_MyProvider_Provider\\:\\:\\$REQUIRED_PARAMETERS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_MyProvider_Provider\\:\\:\\$parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_MyProvider_Provider\\:\\:\\$password has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_MyProvider_Provider\\:\\:\\$userName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$i might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_SMS99_Provider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SMS99.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SMS99_Provider\\:\\:getParameter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SMS99.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SMS99_Provider\\:\\:getParameter\\(\\) has parameter \\$defvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SMS99.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SMS99_Provider\\:\\:getParameter\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SMS99.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SMS99_Provider\\:\\:getRequiredParams\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SMS99.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SMS99_Provider\\:\\:prepareParameters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SMS99.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SMS99_Provider\\:\\:send\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SMS99.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SMS99.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_SMS99_Provider\\:\\:\\$REQUIRED_PARAMETERS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SMS99.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_SMS99_Provider\\:\\:\\$_parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SMS99.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_SMS99_Provider\\:\\:\\$_password has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SMS99.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_SMS99_Provider\\:\\:\\$_username has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Method SMSNotifier_SMS99_Provider\\:\\:prepareParameters\\(\\) should return array\\<string, string\\|false\\> but returns non\\-empty\\-array\\<string, string\\|false\\|null\\>\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/SMS99.php',
 ];
@@ -42087,92 +39447,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_SolutionsInfini_Provider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SolutionsInfini_Provider\\:\\:checkstatus\\(\\) has parameter \\$status with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SolutionsInfini_Provider\\:\\:getParameter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SolutionsInfini_Provider\\:\\:getParameter\\(\\) has parameter \\$defaultvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SolutionsInfini_Provider\\:\\:getParameter\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SolutionsInfini_Provider\\:\\:getRequiredParams\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SolutionsInfini_Provider\\:\\:prepareParameters\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SolutionsInfini_Provider\\:\\:query\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SolutionsInfini_Provider\\:\\:send\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_SolutionsInfini_Provider\\:\\:\\$REQUIRED_PARAMETERS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_SolutionsInfini_Provider\\:\\:\\$parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_SolutionsInfini_Provider\\:\\:\\$password has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property SMSNotifier_SolutionsInfini_Provider\\:\\:\\$password is never read, only written\\.$#',
 	'identifier' => 'property.onlyWritten',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_SolutionsInfini_Provider\\:\\:\\$username has no type specified\\.$#',
-	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
 ];
@@ -42201,141 +39477,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_TextAnywhere_Provider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:cleanNumbers\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:cleanNumbers\\(\\) has parameter \\$numbers with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:getParameter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:getReplyMethodID\\(\\) has parameter \\$originator with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:getRequiredParams\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:processQueryMessageResult\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:processQueryMessageResult\\(\\) has parameter \\$response with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:processSendMessageResult\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:processSendMessageResult\\(\\) has parameter \\$response with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:processSendMessageResult\\(\\) has parameter \\$tonumbers with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:query\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:queryMessage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:send\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:sendMessage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_TextAnywhere_Provider\\:\\:sendMessage\\(\\) has parameter \\$tonumbers with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always true\\.$#',
-	'identifier' => 'booleanNot.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function urlencode expects string, int given\\.$#',
+	'message' => '#^Parameter \\#1 \\$email of method SMSNotifier_TextAnywhere_Provider\\:\\:validEmail\\(\\) expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function split expects string, float\\|int given\\.$#',
+	'message' => '#^Parameter \\#1 \\$string of function substr expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_TextAnywhere_Provider\\:\\:\\$REQUIRED_PARAMETERS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Parameter \\#1 \\$string of function urlencode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_TextAnywhere_Provider\\:\\:\\$parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_TextAnywhere_Provider\\:\\:\\$password has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_TextAnywhere_Provider\\:\\:\\$userName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
+	'message' => '#^Parameter \\#2 \\$string of function split expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
 ];
 $ignoreErrors[] = [
@@ -42357,62 +39519,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$type \\(false\\) of method SMSNotifier_Twilio_Provider\\:\\:getServiceURL\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$defaultValue \\(false\\) of method SMSNotifier_Twilio_Provider\\:\\:getParameter\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Twilio_Provider\\:\\:getRequiredParams\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Twilio_Provider\\:\\:getServiceURL\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Twilio_Provider\\:\\:prepareParameters\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_Twilio_Provider\\:\\:send\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_Twilio_Provider\\:\\:\\$REQUIRED_PARAMETERS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_Twilio_Provider\\:\\:\\$SERVICE_URI has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_Twilio_Provider\\:\\:\\$parameters has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_Twilio_Provider\\:\\:\\$password has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$replace of function str_replace expects array\\<string\\>\\|string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
 ];
@@ -42423,70 +39531,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property SMSNotifier_Twilio_Provider\\:\\:\\$userName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property SMSNotifier_Twilio_Provider\\:\\:\\$userName is never read, only written\\.$#',
 	'identifier' => 'property.onlyWritten',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$params might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$results might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:checkStatus\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/views/CheckStatus.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTSMSTask\\:\\:getRelatedIdsFromTemplate\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTSMSTask\\:\\:getRelatedIdsFromTemplate\\(\\) has parameter \\$template with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTSMSTask\\:\\:matchHandler\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTSMSTask\\:\\:matchHandler\\(\\) has parameter \\$match with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method VTEntityCache\\:\\:forId\\(\\) expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function br2nl expects string, string\\|null given\\.$#',
@@ -42503,54 +39551,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTSMSTask\\:\\:\\$cache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTSMSTask\\:\\:\\$content has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTSMSTask\\:\\:\\$executeImmediately has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTSMSTask\\:\\:\\$parent has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTSMSTask\\:\\:\\$smsNotifierId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTSMSTask\\:\\:\\$sms_recepient has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTSMSTask\\:\\:\\$template has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$result might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#3 \\$subject of function preg_replace_callback expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
 ];
@@ -49653,182 +46659,80 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Roles/views/Popup.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_SMSNotifier_Record_Model\\|Settings_Webforms_Record_Model\\:\\:getEditableFields\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Cannot call method getEditableFields\\(\\) on Settings_SMSNotifier_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/SMSNotifier/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Webforms_Module_Model\\:\\:getAllProviders\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Cannot call method getModule\\(\\) on Settings_SMSNotifier_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/SMSNotifier/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_Field_Model\\:\\:getInstanceByRow\\(\\) has parameter \\$rowData with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Cannot call method getName\\(\\) on SMSNotifier_ISMSProvider_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Field.php',
+	'path' => __DIR__ . '/modules/Settings/SMSNotifier/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_Module_Model\\:\\:deleteRecords\\(\\) has parameter \\$recordIdsList with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Cannot call method save\\(\\) on Settings_SMSNotifier_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Module.php',
+	'path' => __DIR__ . '/modules/Settings/SMSNotifier/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_Module_Model\\:\\:getAllProviders\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Module.php',
+	'message' => '#^Cannot call method set\\(\\) on Settings_SMSNotifier_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Settings/SMSNotifier/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_Module_Model\\:\\:getEditableFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
+	'message' => '#^Parameter \\#1 \\$provider of static method Settings_SMSNotifier_ProviderField_Model\\:\\:getInstanceByProvider\\(\\) expects SMSNotifier_ISMSProvider_Model, SMSNotifier_ISMSProvider_Model\\|false given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Module.php',
+	'path' => __DIR__ . '/modules/Settings/SMSNotifier/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_SMSNotifier_Module_Model\\:\\:\\$allProviders has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_SMSNotifier_Module_Model\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_SMSNotifier_Module_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_SMSNotifier_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_SMSNotifier_Module_Model\\:\\:\\$nameFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getRequiredParams\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Cannot call method getName\\(\\) on SMSNotifier_ISMSProvider_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_ProviderField_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_ProviderField_Model\\:\\:getEditFieldTemplateName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_ProviderField_Model\\:\\:getEditFieldTemplateName\\(\\) has parameter \\$providerName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_ProviderField_Model\\:\\:getFieldInstanceByProvider\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_ProviderField_Model\\:\\:getInstanceByProvider\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Webforms_Module_Model\\:\\:getEditableFields\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_Record_Model\\:\\:getCleanInstance\\(\\) should return Settings_SMSNotifier_Record_Model but returns Settings_Webforms_Record_Model\\.$#',
+	'message' => '#^Method Settings_SMSNotifier_ProviderField_Model\\:\\:getInstanceByProvider\\(\\) should return list\\<array\\{name\\: string, label\\: string, type\\: string, picklistvalues\\?\\: array\\<int\\|string, string\\>, value\\?\\: string, helpText\\?\\: string\\}\\> but returns non\\-empty\\-list\\<array\\{name\\: array\\{name\\: string, label\\: string, type\\: string, picklistvalues\\?\\: array\\<int\\|string, string\\>, value\\?\\: string, helpText\\?\\: string\\}\\|string, label\\: string, type\\: \'text\'\\}\\>\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
+	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Settings_SMSNotifier_ProviderField_Model\\:\\:getInstanceByProvider\\(\\) should return list\\<array\\{name\\: string, label\\: string, type\\: string, picklistvalues\\?\\: array\\<int\\|string, string\\>, value\\?\\: string, helpText\\?\\: string\\}\\> but returns non\\-empty\\-list\\<array\\{name\\: string, label\\: string, type\\: string, picklistvalues\\?\\: array\\<int\\|string, string\\>, value\\?\\: string, helpText\\?\\: string\\}\\|string\\>\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$object_or_class of function method_exists expects object\\|string, SMSNotifier_ISMSProvider_Model\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$provider of static method Settings_SMSNotifier_ProviderField_Model\\:\\:getInstanceByProvider\\(\\) expects SMSNotifier_ISMSProvider_Model, SMSNotifier_ISMSProvider_Model\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function ucfirst expects string, array\\<string, array\\<int\\|string, string\\>\\|string\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_SMSNotifier_Record_Model\\:\\:getDisplayValue\\(\\) should return string but returns mixed\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_Record_Model\\:\\:getEditableFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_Record_Model\\:\\:getId\\(\\) should return int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_Record_Model\\:\\:getInstanceById\\(\\) should return Settings_Webforms_Record_Model but returns Settings_SMSNotifier_Record_Model\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_Record_Model\\:\\:getInstanceById\\(\\) should return Settings_Webforms_Record_Model but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_Record_Model\\:\\:getRecordLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_Record_Model\\:\\:setModule\\(\\) should return Settings_Webforms_Record_Model but returns \\$this\\(Settings_SMSNotifier_Record_Model\\)\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$key of method Vtiger_Base_Model\\:\\:set\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$moduleModel of method Settings_SMSNotifier_Record_Model\\:\\:setModule\\(\\) expects Settings_Webforms_Module_Model, Settings_Vtiger_Module_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
 ];
@@ -49839,28 +46743,22 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_SMSNotifier_Record_Model\\:\\:\\$module has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$id$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_SMSNotifier_Record_Model\\|Settings_Webforms_Record_Model\\:\\:getEditableFields\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Cannot call method getEditableFields\\(\\) on Settings_SMSNotifier_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/SMSNotifier/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Webforms_Module_Model\\:\\:getAllProviders\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Cannot call method getModule\\(\\) on Settings_SMSNotifier_Record_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/SMSNotifier/views/Edit.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$provider of static method Settings_SMSNotifier_ProviderField_Model\\:\\:getFieldInstanceByProvider\\(\\) expects SMSNotifier_ISMSProvider_Model, SMSNotifier_ISMSProvider_Model\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/SMSNotifier/views/EditAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method delete\\(\\) on array\\.$#',
@@ -53055,6 +49953,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\+\\=" between mixed and 1 results in an error\\.$#',
 	'identifier' => 'assignOp.invalid',
 	'count' => 1,
@@ -53175,6 +50079,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$haystack of function substr_count expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -53225,7 +50135,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 13,
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
@@ -53259,6 +50169,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<VTEntityData\\>\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -53284,6 +50200,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$salt of function crypt expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
@@ -53331,7 +50253,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property CRMEntity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\|TrackableObject\\) does not accept array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property Import_Data_Action\\:\\:\\$entitydata \\(list\\<VTEntityData\\>\\|null\\) does not accept array\\<mixed, mixed\\>\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',

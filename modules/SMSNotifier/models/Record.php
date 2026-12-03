@@ -15,6 +15,9 @@ class SMSNotifier_Record_Model extends Vtiger_Record_Model {
 	 * @param string $message
 	 * @param string $moduleName
 	 * @return int|string|null
+	 * @param array<int|string, string> $toNumbers
+	 * @param int|string $currentUserId
+	 * @param array<int|string, int|string> $recordIds
 	 */
 	public static function SendSMS($message, $toNumbers, $currentUserId, $recordIds, $moduleName) {
 		return SMSNotifier::sendsms($message, $toNumbers, $currentUserId, $recordIds, $moduleName);
@@ -24,7 +27,9 @@ class SMSNotifier_Record_Model extends Vtiger_Record_Model {
 	 * @return $this
 	 */
 	public function checkStatus() {
-		$statusDetails = SMSNotifier::smsquery($this->get('id'));
+		/** @var int|string $recordId */
+		$recordId = $this->get('id');
+		$statusDetails = SMSNotifier::smsquery($recordId);
 		$statusColor = $this->getColorForStatus($statusDetails[0]['status']);
 
 		$this->setData($statusDetails[0]);
@@ -41,6 +46,7 @@ class SMSNotifier_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * @return string
+	 * @param mixed $smsStatus vtiger_smsnotifier_status.status の値（== で比べるだけ）
 	 */
 	public function getColorForStatus($smsStatus) {
 		if ($smsStatus == 'Processing') {

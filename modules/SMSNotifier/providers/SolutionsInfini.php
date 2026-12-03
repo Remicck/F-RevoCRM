@@ -10,12 +10,16 @@
 
 class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_Model {
 
+	/** @var string|null */
 	private $username;
+	/** @var string|null */
 	private $password;
+	/** @var array<string, string> */
 	private $parameters = array();
 
 	const SERVICE_URI = 'http://global.sinfini.com/api/v3';
 
+	/** @var list<array{name: string, label: string, type: string, picklistvalues?: array<int|string, string>}> */
 	private static $REQUIRED_PARAMETERS = array(
 		array('name' => 'api_key', 'label' => 'API Key', 'type' => 'text'),
 		array('name' => 'sender', 'label' => 'Sender ID', 'type' => 'text'),
@@ -31,6 +35,8 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 
 	/**
 	 * @return void
+	 * @param string $username
+	 * @param string $password
 	 */
 	public function setAuthParameters($username, $password) {
 		$this->username = $username;
@@ -39,11 +45,18 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 
 	/**
 	 * @return void
+	 * @param string $key
+	 * @param string $value
 	 */
 	public function setParameter($key, $value) {
 		$this->parameters[$key] = $value;
 	}
 
+	/**
+	 * @param string $key
+	 * @param string|false $defaultvalue
+	 * @return string|false
+	 */
 	public function getParameter($key, $defaultvalue = false) {
 		if (isset($this->parameters[$key])) {
 			return $this->parameters[$key];
@@ -51,12 +64,16 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 		return $defaultvalue;
 	}
 
+	/**
+	 * @return list<array{name: string, label: string, type: string, picklistvalues?: array<int|string, string>}>
+	 */
 	public function getRequiredParams() {
 		return self::$REQUIRED_PARAMETERS;
 	}
 
 	/**
-	 * @return bool|string
+	 * @return string|false
+	 * @param string|false $type
 	 */
 	public function getServiceURL($type = false) {
 		if ($type) {
@@ -68,6 +85,9 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 		return false;
 	}
 
+	/**
+	 * @return array<string, string|false>
+	 */
 	protected function prepareParameters() {
 		foreach (self::$REQUIRED_PARAMETERS as $requiredParam) {
 			$paramName = $requiredParam['name'];
@@ -77,6 +97,11 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 		return $params;
 	}
 
+	/**
+	 * @param string $message
+	 * @param string|array<int|string, string> $tonumbers
+	 * @return list<array<string, mixed>>
+	 */
 	public function send($message, $tonumbers) {
 		if (!is_array($tonumbers)) {
 			$tonumbers = array($tonumbers);
@@ -126,6 +151,7 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 
 	/**
 	 * @return string
+	 * @param mixed $status API 応答の status（文字列と == で比べるだけ）
 	 */
 	public function checkstatus($status) {
 		if ($status == 'AWAITED-DLR') {
@@ -138,6 +164,10 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 		return $result;
 	}
 
+	/**
+	 * @param string $messageid
+	 * @return array<string, mixed>
+	 */
 	public function query($messageid) {
 		$params = $this->prepareParameters();
 		$params['id'] = $messageid;

@@ -10,6 +10,10 @@
 
 vimport('~~/vtlib/Vtiger/Net/Client.php');
 
+/**
+ * 同梱のプロバイダはすべて getName() を実装しており、設定画面（Settings_SMSNotifier）が呼んでいる
+ * @method string getName()
+ */
 interface SMSNotifier_ISMSProvider_Model {
 
 	const MSG_STATUS_DISPATCHED = 'Dispatched';
@@ -25,12 +29,14 @@ interface SMSNotifier_ISMSProvider_Model {
 
 	/**
 	 * Function to get required parameters other than (userName, password)
+	 * @return list<string>|list<array{name: string, label: string, type: string, picklistvalues?: array<int|string, string>, value?: string, helpText?: string}> 項目名の一覧、または項目定義の一覧
 	 */
 	public function getRequiredParams();
 
 	/**
 	 * Function to get service URL to use for a given type
-	 * @param string $type like SEND, PING, QUERY
+	 * @param string|false $type like SEND, PING, QUERY
+	 * @return string|false
 	 */
 	public function getServiceURL($type = false);
 
@@ -38,6 +44,7 @@ interface SMSNotifier_ISMSProvider_Model {
 	 * Function to set authentication parameters
 	 * @param string $userName
 	 * @param string $password
+	 * @return void
 	 */
 	public function setAuthParameters($userName, $password);
 
@@ -45,19 +52,22 @@ interface SMSNotifier_ISMSProvider_Model {
 	 * Function to set non-auth parameter.
 	 * @param string $key
 	 * @param string $value
+	 * @return void
 	 */
 	public function setParameter($key, $value);
 
 	/**
 	 * Function to handle SMS Send operation
 	 * @param string $message
-	 * @param mixed $toNumbers One or Array of numbers
+	 * @param string|array<int|string, string> $toNumbers One or Array of numbers
+	 * @return array<int|string, array<string, mixed>>
 	 */
 	public function send($message, $toNumbers);
 
 	/**
 	 * Function to get query for status using messgae id
-	 * @param int|float $messageId
+	 * @param string $messageId
+	 * @return array<string, mixed>
 	 */
 	public function query($messageId);
 

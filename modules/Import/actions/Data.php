@@ -21,33 +21,62 @@ require_once 'vtlib/Vtiger/Mailer.php';
 require_once 'include/events/include.inc';
 vimport('includes.runtime.EntryPoint');
 
+/**
+ * @phpstan-import-type ImportInfo from Import_Queue_Action
+ * @phpstan-import-type ReferenceCache from Import_Reference_Model
+ */
 class Import_Data_Action extends Vtiger_Action_Controller {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var list<VTEntityData>|null */
 	public $entityData;
 
+	/** @var string vtiger_import_queue.importid */
 	var $id;
+	/** @var Users|Users_Record_Model */
 	var $user;
+	/** @var string|null */
 	var $module;
+	/** @var mixed field_mapping（JSON をデコードした値） */
 	var $fieldMapping;
+	/** @var string|null */
 	var $mergeType;
+	/** @var mixed merge_fields（JSON をデコードした値。空なら array()） */
 	var $mergeFields;
+	/** @var mixed default_values（JSON をデコードした値） */
 	var $defaultValues;
+	/** @var string|null */
 	var $lineitem_currency_id;
+	/** @var string|null */
 	var $paging;
+	/** @var array<mixed> */
 	var $importedRecordInfo = array();
+	/** @var array<string, array<mixed>> */
 	protected $allPicklistValues = array();
+	/** @var bool */
 	var $batchImport = true;
+	/** @var list<VTEntityData>|null */
 	public $entitydata = array();
+	/** @var string */
 	var $recordSource = 'IMPORT';
 
+	/** @var int */
 	static $IMPORT_RECORD_NONE = 0;
+	/** @var int */
 	static $IMPORT_RECORD_CREATED = 1;
+	/** @var int */
 	static $IMPORT_RECORD_SKIPPED = 2;
+	/** @var int */
 	static $IMPORT_RECORD_UPDATED = 3;
+	/** @var int */
 	static $IMPORT_RECORD_MERGED = 4;
+	/** @var int */
 	static $IMPORT_RECORD_FAILED = 5;
 
+	/**
+	 * @param ImportInfo $importInfo
+	 * @param Users|Users_Record_Model $user
+	 */
 	public function __construct($importInfo, $user) {
 		$this->id = $importInfo['id'];
 		$this->module = $importInfo['module'];
@@ -71,7 +100,12 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		return;
 	}
 
+	/**
+	 * @param EntityMeta $moduleMeta
+	 * @return array<mixed>
+	 */
 	public function getDefaultFieldValues($moduleMeta) {
+		/** @var array<string, array<mixed>> $cachedDefaultValues */
 		static $cachedDefaultValues = array();
 
 		if (isset($cachedDefaultValues[$this->module])) {
@@ -125,6 +159,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		if(!$this->initializeImport()) return false;
 		$this->importData();
 		$this->finishImport();
+		return null;
 	}
 
 	/**
@@ -194,6 +229,8 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
+	 * @param int|string|null $entryId
+	 * @param array<string, mixed> $entityInfo
 	 * @return void
 	 */
 	public function updateImportStatus($entryId, $entityInfo) {
@@ -243,9 +280,11 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 
 		$configReader = new Import_Config_Model();
 		if ($this->batchImport) {
+			/** @var string $importBatchLimit Import_Config_Model で定義した値 */
 			$importBatchLimit = $configReader->get('importBatchLimit');
 			$sql .= ' LIMIT '.$importBatchLimit;
 		} else if ($this->paging) {
+			/** @var string $pagingLimit Import_Config_Model で定義した値 */
 			$pagingLimit = $configReader->get('importPagingLimit');
 			$sql .= ' LIMIT '. $pagingLimit;
 		}
@@ -254,7 +293,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		$numberOfRecords = $adb->num_rows($result);
 
 		if ($numberOfRecords <= 0) {
-			return;
+			return null;
 		}
 		
 		// 関連項目のキャッシュを作成
@@ -462,9 +501,9 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 			if ($createRecord || $mergeType == Import_Utils_Helper::$AUTO_MERGE_MERGEFIELDS || $mergeType == Import_Utils_Helper::$AUTO_MERGE_OVERWRITE) {
 				$entityIdComponents = vtws_getIdComponents($entityInfo['id']);
 				$recordId = $entityIdComponents[1];
+				$label = '';
 				if (!empty($recordId)) {
 					$entityfields = getEntityFieldNames($this->module);
-					$label = '';
 					if (is_array($entityfields['fieldname'])) {
 						foreach ($entityfields['fieldname'] as $field) {
 							$label .= $fieldData[$field]." ";
@@ -530,8 +569,12 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
+	 * @param array<string, mixed> $fieldData
+	 * @param EntityMeta $moduleMeta
+	 * @param ReferenceCache|null $cache
 	 * @param bool $fillDefault
 	 * @param bool $checkMandatoryFieldValues
+	 * @return array<string, mixed>|null
 	 */
 	public function transformForImport($fieldData, $moduleMeta, $cache, $fillDefault = true, $checkMandatoryFieldValues = true) {
 		global $current_user;
@@ -828,12 +871,15 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		return $fieldData;
 	}
 
+	/**
+	 * @return array{TOTAL: int|null, IMPORTED: int, FAILED: int, PENDING: int, CREATED: int, SKIPPED: int, UPDATED: int, MERGED: int}
+	 */
 	public function getImportStatusCount() {
 		$adb = PearDatabase::getInstance();
 		$tableName = Import_Utils_Helper::getDbTableName($this->user, $this->id);
 
 		$focus = CRMEntity::getInstance($this->module);
-		if ($focus && method_exists($focus, 'getGroupQuery')) {
+		if (method_exists($focus, 'getGroupQuery')) {
 			$query = $focus->getGroupQuery($tableName);
 		} else {
 			$query = 'SELECT status FROM '.$tableName;
@@ -910,6 +956,10 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		}
 	}
 
+	/**
+	 * @param Users|Users_Record_Model $user
+	 * @return int|string|null
+	 */
 	public function getNumberOfRecordsToImport($user){
 		$db = PearDatabase::getInstance();
 		$table = Import_Utils_Helper::getDbTableName($user, $this->id);
@@ -923,6 +973,9 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		return $count;
 	}
 
+	/**
+	 * @return array<int|string, Import_Data_Action>
+	 */
 	public static function getScheduledImport() {
 		$scheduledImports = array();
 		$importQueue = Import_Queue_Action::getAll(Import_Queue_Action::$IMPORT_STATUS_SCHEDULED);
@@ -937,6 +990,9 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		return $scheduledImports;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public static function getScheduledImportCount() {
 		$adb = PearDatabase::getInstance();
 		$result = $adb->pquery("SELECT count(*) AS count FROM vtiger_import_queue WHERE status = ?", array(Import_Queue_Action::$IMPORT_STATUS_SCHEDULED));
@@ -950,8 +1006,10 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 	 * @returns <Array> Import Records with the list of skipped records and failed records
 	 */
 	/**
+	 * @param Users|Users_Record_Model $user
 	 * @param string $moduleName
 	 * @param int|string $importid
+	 * @return array<string, list<mixed>>|null
 	 */
 	public static function getImportDetails($user, $moduleName, $importid) {
 		$adb = PearDatabase::getInstance();
@@ -983,8 +1041,13 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 			}
 			return $importRecords;
 		}
+		return null;
 	}
 
+	/**
+	 * @param string $value
+	 * @return int|string
+	 */
 	public function getImportRecordStatus($value) {
 		$status = '';
 		switch ($value) {
@@ -999,7 +1062,9 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
+	 * @param array<string, mixed> $recordData
 	 * @param string $operation
+	 * @return array<string, mixed>|null
 	 */
 	public function importRecord($recordData, $operation) {
 		$db = PearDatabase::getInstance();
@@ -1207,6 +1272,10 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		return $entityInfo;
 	}
 
+	/**
+	 * @param array<string, WebserviceField|Vtiger_Field_Model> $moduleFields
+	 * @return ReferenceCache|null
+	 */
 	public function createCacheForReference($moduleFields) {
 		$adb = PearDatabase::getInstance();
 
@@ -1217,7 +1286,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		$result = $adb->pquery($sql, $params);
 		$numberOfRecords = $adb->num_rows($result);
 		if ($numberOfRecords <= 0) {
-			return;
+			return null;
 		}
 
 		//関連項目が入っている項目を取得

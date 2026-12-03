@@ -50,7 +50,8 @@ class Import_ExportHistory_Action extends Vtiger_Action_Controller {
 
     /**
      * @param string $tableName
-     * @param string $moduleName
+     * @param string|null $moduleName
+     * @return array<int, string>
      */
     public function getHeaders($tableName, $moduleName) {
         $db = PearDatabase::getInstance();        
@@ -78,6 +79,10 @@ class Import_ExportHistory_Action extends Vtiger_Action_Controller {
 		return $translatedHeaders;
     }
 
+    /**
+     * @param string|null $status vtiger_import_<ユーザーID>_<インポートID>.status の値
+     * @return string
+     */
     public function translateStatus($status) {
         $statusLabel = $status;
         switch ($status) {

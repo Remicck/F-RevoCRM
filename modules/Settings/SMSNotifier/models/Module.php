@@ -11,16 +11,21 @@
 class Settings_SMSNotifier_Module_Model extends Settings_Vtiger_Module_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var list<SMSNotifier_ISMSProvider_Model|false>|null */
 	public $allProviders;
 
+	/** @var string */
 	var $baseTable = 'vtiger_smsnotifier_servers';
+	/** @var list<string> */
 	var $nameFields = array();
+	/** @var array<string, string> */
 	var $listFields = array('providertype' => 'Provider', 'username' => 'User Name', 'isactive' => 'Active');
+	/** @var string */
 	var $name = 'SMSNotifier';
 
 	/**
 	 * Function to get editable fields from this module
-	 * @return array list of editable fields
+	 * @return array<string, Settings_SMSNotifier_Field_Model> list of editable fields
 	 */
 	public function getEditableFields() {
 		$fieldsList = array(
@@ -53,7 +58,7 @@ class Settings_SMSNotifier_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get list of all providers
-	 * @return array list of all providers <SMSNotifier_Provider_Model>
+	 * @return list<SMSNotifier_ISMSProvider_Model|false> list of all providers
 	 */
 	public function getAllProviders() {
 		if (!$this->allProviders) {
@@ -64,7 +69,7 @@ class Settings_SMSNotifier_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to delete records
-	 * @param array $recordIdsList
+	 * @param array<int|string, int|string> $recordIdsList
 	 * @return bool true/false
 	 */
 	public static function deleteRecords($recordIdsList = array()) {

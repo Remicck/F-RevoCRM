@@ -20,7 +20,7 @@ class Settings_SMSNotifier_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get instance of this model
-	 * @param array $rowData
+	 * @param array<string, mixed> $rowData
 	 * @return Settings_SMSNotifier_Field_Model field model
 	 */
 	public static function getInstanceByRow($rowData) {

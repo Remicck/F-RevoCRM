@@ -17,7 +17,7 @@ class SMSNotifier extends SMSNotifierBase {
 	/**
 	 * Check if there is active server configured.
 	 *
-	 * @return true if activer server is found, false otherwise.
+	 * @return bool true if activer server is found, false otherwise.
 	 */
 	static function checkServer() {
 		$provider = SMSNotifierManager::getActiveProviderInstance();
@@ -28,10 +28,10 @@ class SMSNotifier extends SMSNotifierBase {
 	 * Send SMS (Creates SMS Entity record, links it with related CRM record and triggers provider to send sms)
 	 *
 	 * @param String $message
-	 * @param Array $tonumbers
-	 * @param int $ownerid User id to assign the SMS record
-	 * @param mixed $linktoids List of CRM record id to link SMS record
-	 * @param String $linktoModule Modulename of CRM record to link with (if not provided lookup it will be calculated)
+	 * @param string|array<int|string, string> $tonumbers
+	 * @param int|string|false $ownerid User id to assign the SMS record User id to assign the SMS record
+	 * @param array<int|string, int|string>|false $linktoids List of CRM record id to link SMS record List of CRM record id to link SMS record List of CRM record id to link SMS record
+	 * @param string|false $linktoModule Modulename of CRM record to link with (if not provided lookup it will be calculated) Modulename of CRM record to link with (if not provided lookup it will be calculated)
 	 * @return int|string|null
 	 */
 	static function sendsms($message, $tonumbers, $ownerid = false, $linktoids = false, $linktoModule = false) {
@@ -46,6 +46,7 @@ class SMSNotifier extends SMSNotifierBase {
 		}
 
 		$moduleName = 'SMSNotifier';
+		/** @var SMSNotifier $focus */
 		$focus = CRMEntity::getInstance($moduleName);
 
 		$focus->column_fields['message'] = $message;
@@ -81,6 +82,7 @@ class SMSNotifier extends SMSNotifierBase {
 
 	/**
 	 * Detect the related modules based on the entity relation information for this instance.
+	 * @return array<int|string, string> タブ ID（getTabid() の値）=> モジュール名
 	 */
 	function detectRelatedModules() {
 
@@ -96,9 +98,13 @@ class SMSNotifier extends SMSNotifierBase {
 		// Calculate the related module access (similar to getRelatedList API in DetailViewUtils.php)
 		if($result && $adb->num_rows($result)) {
 			require('user_privileges/user_privileges_'.$current_user->id.'.php');
+			/** @var array<int, int> $profileTabsPermission */
+			/** @var array<int, array<int, int|string>> $profileActionPermission */
 			while($resultrow = $adb->fetch_array($result)) {
 				$accessCheck = false;
-				$relatedTabId = getTabid($resultrow['setype']);
+				/** @var string $setype vtiger_crmentity.setype（NOT NULL） */
+				$setype = $resultrow['setype'];
+				$relatedTabId = getTabid($setype);
 				if($relatedTabId == 0) {
 					$accessCheck = true;
 				} else {
@@ -110,7 +116,7 @@ class SMSNotifier extends SMSNotifierBase {
 				}
 
 				if($accessCheck) {
-					$relatedModules[$relatedTabId] = $resultrow['setype'];
+					$relatedModules[$relatedTabId] = $setype;
 				}
 			}
 		}
@@ -140,6 +146,7 @@ class SMSNotifier extends SMSNotifierBase {
 		global $adb;
 
 		// Determine the number based on Assign To
+		/** @var int|string $assignedtoid */
 		$assignedtoid = $this->column_fields['assigned_user_id'];
 		$type = $this->isUserOrGroup($assignedtoid);
 
@@ -169,13 +176,16 @@ class SMSNotifier extends SMSNotifierBase {
       	}
 
       	if(!empty($tonumbers)) {
-			$responses = self::fireSendSMS($this->column_fields['message'], $tonumbers);
+			/** @var string $message */
+			$message = $this->column_fields['message'];
+			$responses = self::fireSendSMS($message, $tonumbers);
 			$this->processFireSendSMSResponse($responses);
       	}
 	}
 
 	/**
 	 * @return void
+	 * @param array<int|string, array<string, mixed>>|null $responses
 	 */
 	private function processFireSendSMSResponse($responses) {
 
@@ -208,6 +218,7 @@ class SMSNotifier extends SMSNotifierBase {
 
 	/**
 	 * @param int|string $record
+	 * @return list<array<int|string, mixed>>
 	 */
 	static function smsquery($record) {
 		global $adb;
@@ -248,6 +259,8 @@ class SMSNotifier extends SMSNotifierBase {
 
 	/**
 	 * @param string $message
+	 * @param string|array<int|string, string> $tonumbers
+	 * @return array<int|string, array<string, mixed>>|null
 	 */
 	static function fireSendSMS($message, $tonumbers) {
 		global $log;
@@ -255,10 +268,12 @@ class SMSNotifier extends SMSNotifierBase {
 		if($provider) {
 			return $provider->send($message, $tonumbers);
 		}
+		return null;
 	}
 
 	/**
 	 * @param int|string|null $record
+	 * @return list<array<int|string, string|null>>
 	 */
 	static function getSMSStatusInfo($record) {
 		global $adb;
@@ -284,7 +299,7 @@ class SMSNotifierManager {
 	}
 
 	/**
-	 * @return bool|object
+	 * @return SMSNotifier_ISMSProvider_Model|false
 	 */
 	static function getActiveProviderInstance() {
 		global $adb;
@@ -294,6 +309,7 @@ class SMSNotifierManager {
 			$provider = SMSProvider::getInstance($resultrow['providertype']);
 			$parameters = array();
 			if(!empty($resultrow['parameters'])) $parameters = Zend_Json::decode(decode_html($resultrow['parameters']));
+			/** @var array<string, string> $parameters 設定画面で保存した JSON（項目名 => 値） */
 			foreach($parameters as $k=>$v) {
 				$provider->setParameter($k, $v);
 			}
@@ -307,6 +323,7 @@ class SMSNotifierManager {
 
 	/**
 	 * @param int|string $id
+	 * @return array<int|string, string|null>|false|null
 	 */
 	static function listConfiguredServer($id) {
 		global $adb;
@@ -316,6 +333,9 @@ class SMSNotifierManager {
 		}
 		return false;
 	}
+	/**
+	 * @return list<array<int|string, string|null>>
+	 */
 	static function listConfiguredServers() {
 		global $adb;
 		$result = $adb->pquery("SELECT * FROM vtiger_smsnotifier_servers", array());
@@ -330,6 +350,7 @@ class SMSNotifierManager {
 	/**
 	 * @param int|string $id
 	 * @return void
+	 * @param array<string, string> $frmvalues 設定画面のフォーム値
 	 */
 	static function updateConfiguredServer($id, $frmvalues) {
 		global $adb;

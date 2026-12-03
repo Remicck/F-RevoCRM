@@ -11,14 +11,17 @@
 class Settings_SMSNotifier_Record_Model extends Settings_Vtiger_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Settings_SMSNotifier_Module_Model */
 	public $module;
 
 	/**
 	 * Function to get Id of this record instance
-	 * @return int Id
+	 * @return int|string|null Id
 	 */
 	public function getId() {
-		return $this->get('id');
+		/** @var int|string|null $id vtiger_smsnotifier_servers.id（新規のときは未設定） */
+		$id = $this->get('id');
+		return $id;
 	}
 
 	/**
@@ -31,7 +34,7 @@ class Settings_SMSNotifier_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get module of this record instance
-	 * @return Settings_Webforms_Module_Model $moduleModel
+	 * @return Settings_SMSNotifier_Module_Model $moduleModel
 	 */
 	public function getModule() {
 		return $this->module;
@@ -39,8 +42,8 @@ class Settings_SMSNotifier_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to set module instance to this record instance
-	 * @param Settings_Webforms_Module_Model $moduleModel
-	 * @return Settings_Webforms_Record_Model this record
+	 * @param Settings_SMSNotifier_Module_Model $moduleModel
+	 * @return $this this record
 	 */
 	public function setModule($moduleModel) {
 		$this->module = $moduleModel;
@@ -67,7 +70,7 @@ class Settings_SMSNotifier_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get record links
-	 * @return array list of link models <Vtiger_Link_Model>
+	 * @return list<Vtiger_Link_Model> list of link models <Vtiger_Link_Model>
 	 */
 	public function getRecordLinks() {
 		$links = array();
@@ -111,7 +114,7 @@ class Settings_SMSNotifier_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Editable fields for this instance
-	 * @return array field models list <Settings_SMSNotifier_Field_Model>
+	 * @return array<string, Settings_SMSNotifier_Field_Model> field models list <Settings_SMSNotifier_Field_Model>
 	 */
 	public function getEditableFields() {
 		$editableFieldsList = $this->getModule()->getEditableFields();
@@ -126,6 +129,7 @@ class Settings_SMSNotifier_Record_Model extends Settings_Vtiger_Record_Model {
 		$db = PearDatabase::getInstance();
 
 		$password = $this->get('password');
+		$id = $this->getId();
 		if ($id && !Vtiger_Functions::isProtectedText($password)) {
 			$password = Vtiger_Functions::toProtectedText($password);
 		} else {
@@ -133,7 +137,6 @@ class Settings_SMSNotifier_Record_Model extends Settings_Vtiger_Record_Model {
 		}
 
 		$params = array($this->get('providertype'), $this->get('isactive'), $this->get('username'), $password, $this->get('parameters'));
-		$id = $this->getId();
 
 		if ($id) {
 			$query = 'UPDATE vtiger_smsnotifier_servers SET providertype = ?, isactive = ?, username = ?, password = ?, parameters = ? WHERE id = ?';
@@ -148,20 +151,24 @@ class Settings_SMSNotifier_Record_Model extends Settings_Vtiger_Record_Model {
 	 * Function to get record instance by using id and moduleName
 	 * @param int $recordId
 	 * @param string $qualifiedModuleName
-	 * @return Settings_Webforms_Record_Model RecordModel
+	 * @return self|false RecordModel
 	 */
 	static public function getInstanceById($recordId, $qualifiedModuleName) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT * FROM vtiger_smsnotifier_servers WHERE id = ?', array($recordId));
 
 		if ($db->num_rows($result)) {
+			/** @var Settings_SMSNotifier_Module_Model $moduleModel 'Settings:SMSNotifier' を渡す */
 			$moduleModel = Settings_Vtiger_Module_Model::getInstance($qualifiedModuleName);
 			$rowData = $db->query_result_rowdata($result, 0);
 
 			$recordModel = new self();
 			$recordModel->setData($rowData)->setModule($moduleModel);
 
-			$parameters = Zend_Json::decode(decode_html($recordModel->get('parameters')));
+			/** @var string $parametersJson vtiger_smsnotifier_servers.parameters */
+			$parametersJson = $recordModel->get('parameters');
+			/** @var array<string, string> $parameters 設定画面で保存した JSON（項目名 => 値） */
+			$parameters = Zend_Json::decode(decode_html($parametersJson));
 			foreach ($parameters as $fieldName => $fieldValue) {
 				$recordModel->set($fieldName, $fieldValue);
 			}
@@ -178,6 +185,7 @@ class Settings_SMSNotifier_Record_Model extends Settings_Vtiger_Record_Model {
 	 */
 	static public function getCleanInstance($qualifiedModuleName) {
 		$recordModel = new self();
+		/** @var Settings_SMSNotifier_Module_Model $moduleModel 'Settings:SMSNotifier' を渡す */
 		$moduleModel = Settings_Vtiger_Module_Model::getInstance($qualifiedModuleName);
 		return $recordModel->setModule($moduleModel);
 	}

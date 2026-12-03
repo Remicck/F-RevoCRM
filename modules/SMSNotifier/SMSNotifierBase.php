@@ -55,11 +55,13 @@ class SMSNotifierBase extends CRMEntity {
 	var $list_link_field = 'message';
 
 	// For Popup listview and UI type support
+	/** @var array<string, list<string>> */
 	var $search_fields = Array(
 		/* Format: Field Label => Array(tablename, columnname) */
 		// tablename should not have prefix 'vtiger_'
 		'Message' => Array('smsnotifier', 'message')
 	);
+	/** @var array<string, string> */
 	var $search_fields_name = Array (
 		/* Format: Field Label => fieldname */
 		'Message' => 'message'
@@ -75,9 +77,11 @@ class SMSNotifierBase extends CRMEntity {
 	//var $detailview_links = Array ('Message');
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'message';
 
 	// Column value to use on detail view record text display
+	/** @var string */
 	var $def_detailview_recname = 'message';
 
 	// Required Information for enabling Import feature
@@ -91,6 +95,7 @@ class SMSNotifierBase extends CRMEntity {
 	
 	// Used when enabling/disabling the mandatory fields for the module.
 	// Refers to vtiger_field.fieldname values.
+	/** @var list<string> */
 	var $mandatory_fields = Array('createdtime', 'modifiedtime', 'message', 'assigned_user_id');
 	
 	function __construct() {
@@ -112,6 +117,7 @@ class SMSNotifierBase extends CRMEntity {
 	}
 
 	function getOrderBy() {
+		global $currentModule;
 		$orderby = $this->default_order_by;
 		if($_REQUEST['order_by']) $orderby = $_REQUEST['order_by'];
 		else if($_SESSION[$currentModule.'_Order_By'])
@@ -142,6 +148,7 @@ class SMSNotifierBase extends CRMEntity {
 	 * Get list view query (send more WHERE clause condition if required)
 	 * @param string $module
 	 * @return string
+	 * @param string|false $usewhere
 	 */
 	function getListQuery($module, $usewhere=false) {
 		$query = "SELECT vtiger_crmentity.*, $this->table_name.*";
@@ -196,6 +203,11 @@ class SMSNotifierBase extends CRMEntity {
 		global $current_user;
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+		/** @var bool $is_admin */
+		/** @var array<int, int> $profileGlobalPermission */
+		/** @var array<int, int> $defaultOrgSharingPermission */
+		/** @var string $current_user_parent_role_seq 管理者以外のときだけ使う */
+		/** @var array<int, int|string> $current_user_groups */
 
 		$sec_query = '';
 		$tabid = getTabid($module);
@@ -287,6 +299,9 @@ class SMSNotifierBase extends CRMEntity {
 
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+		/** @var bool $is_admin */
+		/** @var array<int, int> $profileGlobalPermission */
+		/** @var array<int, int> $defaultOrgSharingPermission */
 
 		// Security Check for Field Access
 		if($is_admin==false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1 && $defaultOrgSharingPermission[7] == 3)
@@ -308,12 +323,13 @@ class SMSNotifierBase extends CRMEntity {
 	 * Function which will give the basic query to find duplicates
 	 * @param string $module
 	 * @return string
+	 * @param string $table_cols
+	 * @param string $field_values カンマ区切りの「テーブル.列.項目名」
+	 * @param array<string, int|string> $ui_type_arr
+	 * @param string $select_cols
 	 */
 	function getDuplicatesQuery($module,$table_cols,$field_values,$ui_type_arr,$select_cols='') {
 		$select_clause = "SELECT ". $this->table_name .".".$this->table_index ." AS recordid, vtiger_users_last_import.deleted,".$table_cols;
-
-		// Select Custom Field Table Columns if present
-		if(isset($this->customFieldTable)) $query .= ", " . $this->customFieldTable[0] . ".* ";
 
 		$from_clause = " FROM $this->table_name";
 

@@ -14,6 +14,7 @@
 class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Vtiger_Module_Model */
 	public $module;
 
 	// Constants to identify different status of the custom view
@@ -22,27 +23,32 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	const CV_STATUS_PENDING = 2;
 	const CV_STATUS_PUBLIC = 3;
 
+	/** @var array<mixed>|false */
 	private $members = false;
 
 	/**
 	 * Function to get the Id
-	 * @return int|float Custom View Id
+	 * @return int|string|null Custom View Id（保存前は null）
 	 */
 	public function getId() {
-		return $this->get('cvid');
+		/** @var int|string|null $cvId vtiger_customview.cvid の値、または保存時に採番した値 */
+		$cvId = $this->get('cvid');
+		return $cvId;
 	}
 
 	/**
 	 * Function to get the Owner Id
-	 * @return int|float Id of the User who created the Custom View
+	 * @return int|string|null Id of the User who created the Custom View
 	 */
 	public function getOwnerId() {
-		return $this->get('userid');
+		/** @var int|string|null $userId vtiger_customview.userid の値 */
+		$userId = $this->get('userid');
+		return $userId;
 	}
 
 	/**
 	 * Function to get the Owner Name
-	 * @return string Custom View creator User Name
+	 * @return string|null Custom View creator User Name
 	 */
 	public function getOwnerName() {
 		$ownerId = $this->getOwnerId();
@@ -61,7 +67,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to set the Module to which the record belongs
 	 * @param string $moduleName
-	 * @return Vtiger_Record_Model or Module Specific Record Model instance
+	 * @return $this
 	 */
 	public function setModule($moduleName) {
 		$this->module = Vtiger_Module_Model::getInstance($moduleName);
@@ -71,7 +77,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to set the Module to which the record belongs from the Module model instance
 	 * @param Vtiger_Module_Model $module
-	 * @return Vtiger_Record_Model or Module Specific Record Model instance
+	 * @return $this
 	 */
 	public function setModuleFromInstance($module) {
 		$this->module = $module;
@@ -209,9 +215,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function which provides the records for the current view
-	 * @param bool $skipRecords - List of the RecordIds to be skipped
+	 * @param array<int|string>|false $skipRecords - List of the RecordIds to be skipped
 	 * @param string|bool $module
-	 * @return array List of RecordsIds
+	 * @return list<string|null> List of RecordsIds
 	 */
 	public function getRecordIds($skipRecords=false, $module= false) {
 		$db = PearDatabase::getInstance();
@@ -222,6 +228,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		$baseTableId = $moduleModel->get('basetableid');
 
 		$listViewModel = Vtiger_ListView_Model::getInstance($moduleName, $cvId);
+		/** @var QueryGenerator $queryGenerator */
 		$queryGenerator = $listViewModel->get('query_generator');
 
 		$searchKey = $this->get('search_key');
@@ -238,7 +245,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		if ($moduleName == 'Documents') {
 			$folderValue = $this->get('folder_value');
 			if (!empty($folderValue)) {
-				$queryGenerator->addCondition($this->get('folder_id'), $folderValue, 'e');
+				/** @var string $folderFieldName */
+				$folderFieldName = $this->get('folder_id');
+				$queryGenerator->addCondition($folderFieldName, $folderValue, 'e');
 			}
 		}
 
@@ -258,6 +267,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 			$listQuery = preg_replace("/$baseTableName.deleted\s*=\s*0/i", "$baseTableName.deleted = 1", $listQuery);
 		}
 
+		$params = null;
 		if($skipRecords && !empty($skipRecords) && is_array($skipRecords) && php7_count($skipRecords) > 0) {
 			$listQuery .= ' AND '.$baseTableName.'.'.$baseTableId.' NOT IN ('. generateQuestionMarks($skipRecords) .')';
             $params = array($skipRecords);
@@ -276,18 +286,19 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	 */
 	/**
 	 * Function to get list of sort conditions for this custom view
-	 * @return array Array of array('field' => string, 'order' => 'ASC'|'DESC')
+	 * @return list<array{field: string, order: 'ASC'|'DESC'}> Array of array('field' => string, 'order' => 'ASC'|'DESC')
 	 */
 	public function getSortConditions() {
 		$orderby = $this->get('orderby');
+		/** @var string|null $sortorder vtiger_customview.sortorder の値 */
 		$sortorder = $this->get('sortorder');
-		return Vtiger_ListView_Model::cleanSortConditions($orderby, $sortorder);
+		return Vtiger_ListView_Model::cleanSortConditions($orderby, (string) $sortorder);
 	}
 
 	/**
 	 * ソート条件から、リスト編集画面で選択できない項目（モジュールに存在しない項目など）を除外する
-	 * @param array $sortConditions Array of array('field' => string, 'order' => 'ASC'|'DESC')
-	 * @return array
+	 * @param list<array{field: string, order: 'ASC'|'DESC'}> $sortConditions Array of array('field' => string, 'order' => 'ASC'|'DESC')
+	 * @return list<array{field: string, order: 'ASC'|'DESC'}>
 	 */
 	public function filterSortConditionsBySelectableFields($sortConditions) {
 		if (empty($sortConditions)) {
@@ -321,7 +332,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		$cvId = $this->getId();
 		$moduleModel = $this->getModule();
 		$moduleName = $moduleModel->get('name');
-		$viewName = decode_html($this->get('viewname'));
+		/** @var string $rawViewName */
+		$rawViewName = $this->get('viewname');
+		$viewName = decode_html($rawViewName);
 		$setDefault = $this->get('setdefault');
 		$setMetrics = $this->get('setmetrics');
 		$status = $this->get('status');
@@ -404,6 +417,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
             $db->pquery($updateSql, $updateParams);
 		}
 
+		/** @var list<string>|null $selectedColumnsList リクエストの columnslist */
 		$selectedColumnsList = $this->get('columnslist');
 		if(!empty($selectedColumnsList)) {
 			$noOfColumns = php7_count($selectedColumnsList);
@@ -437,6 +451,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 			$db->pquery($columnSql, array($cvId, $defaultViewId));
 		}
 
+		/** @var array{columnname?: string, stdfilter: string, startdate: string, enddate: string}|null $stdFilterList リクエストの stdfilterlist */
 		$stdFilterList = $this->get('stdfilterlist');
 		if(!empty($stdFilterList) && !empty($stdFilterList['columnname'])) {
 			$stdFilterSql = 'INSERT INTO vtiger_cvstdfilter(cvid,columnname,stdfilter,startdate,enddate) VALUES (?,?,?,?,?)';
@@ -446,6 +461,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 			$db->pquery($stdFilterSql, $stdFilterParams);
 		}
 
+		/** @var array<int|string, array{columns: array<int|string, array{columnname: string, comparator: string, value: string, column_condition: string}|null>, condition: string, conditionexpression?: string}|null>|null $advFilterList リクエストの advfilterlist（JSON） */
 		$advFilterList = $this->get('advfilterlist');
 		if(!empty($advFilterList)) {
 			foreach($advFilterList as $groupIndex => $groupInfo) {
@@ -466,7 +482,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 					$columnInfo = explode(":",$advFilterColumn);
 					$fieldName = $columnInfo[2];
 					preg_match('/(\w+) ; \((\w+)\) (\w+)/', $fieldName, $matches);
-					if (php7_count($matches) != 0) {
+					if (!empty($matches)) {
 						list($full, $referenceParentField, $referenceModule, $referenceFieldName) = $matches;
 					}
 					if($referenceParentField) {
@@ -479,7 +495,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 					if(!$fieldModel) {
 						$modulename = $moduleModel->get('name');
 						if($modulename == 'Calendar') {
-							$eventModuleModel = Vtiger_Module_model::getInstance('Events');
+							$eventModuleModel = Vtiger_Module_Model::getInstance('Events');
 							$fieldModel = $eventModuleModel->getField($fieldName);
 						}
 					}
@@ -542,7 +558,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 					$advFilterList[$groupIndex]["conditionexpression"] = $groupConditionExpression;
 				}
 
-				$groupConditionExpression = $advFilterList[$groupIndex]["conditionexpression"];
+				$groupConditionExpression = $advFilterList[$groupIndex]["conditionexpression"] ?? null;
 				if(empty($groupConditionExpression)) continue; // Case when the group doesn't have any column criteria
 
 				$advGroupSql = 'INSERT INTO vtiger_cvadvfilter_grouping(groupid,cvid,group_condition,condition_expression) VALUES (?,?,?,?)';
@@ -555,7 +571,8 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 			$db->pquery('DELETE FROM vtiger_cv2group WHERE cvid=?',array($cvId));
 			$db->pquery('DELETE FROM vtiger_cv2role WHERE cvid=?',array($cvId));
 			$db->pquery('DELETE FROM vtiger_cv2rs WHERE cvid=?',array($cvId));
-			$members = $this->get('members',array());
+			/** @var list<string>|null $members リクエストの members（"Users:1" などの修飾 ID） */
+			$members = $this->get('members');
 
 			$noOfMembers = php7_count($members);
 			for ($i = 0; $i < $noOfMembers; ++$i) {
@@ -583,6 +600,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param list<string>|null $selectedColumnsList
 	 * @return void
 	 */
 	public function saveSelectedFields($selectedColumnsList){
@@ -630,7 +648,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the list of selected fields for the current custom view
-	 * @return array List of Field Column Names
+	 * @return array<int, string> List of Field Column Names
 	 */
 	public function getSelectedFields() {
 		$db = PearDatabase::getInstance();
@@ -647,7 +665,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 			$columnIndex = $db->query_result($result, $i, 'columnindex');
 			$columnName = $db->query_result($result, $i, 'columnname');
 			if($i == 0)$num = $columnIndex; //$columnIndexが0から始まらないケースがあるため
-			$selectedFields[$columnIndex-$num] = decode_html($columnName);
+			$selectedFields[(int) $columnIndex - (int) $num] = decode_html((string) $columnName);
 		}
 		$selectedFields = self::renameSelectedFields($selectedFields);
 		return $selectedFields;
@@ -656,10 +674,18 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
     /**
 	 * fieldlabelをDBで直接変更した場合、getSelectedFields()で取得してきたfieldLabelと変更後の名前が異なるため選択項目として表示されないバグがあった。
 	 * そこで、取得してきたfieldLabelをvtiger_fieldテーブルと比較し変更する。
+	 * @param array<int, string> $selectedFields
+	 * @return array<int, string>
 	 */
 	function renameSelectedFields($selectedFields){
 		if(isset($selectedFields)){
 			$table_array = array();
+			$columnlist = array();
+			$tabid = array();
+			$columnname = array();
+			$tablename = array();
+			$fieldname = array();
+			$fieldlabel = array();
 			for($i=0; $i<php7_count($selectedFields); $i++){
 				$columnlist[$i] = explode(':', $selectedFields[$i]);
 				if($columnlist[$i][0]){
@@ -694,7 +720,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 				$fieldlabel_key = array();
 				//DBのfieldlabelと比較する
 				for($j=0; $j<php7_count($fieldlabel[$table_key]); $j++){
-					if(str_replace(' ', '_', $fieldlabel[$table_key][$j]) == $columnlist[$i][6]){
+					if(str_replace(' ', '_', (string) $fieldlabel[$table_key][$j]) == $columnlist[$i][6]){
 						array_push($fieldlabel_key, $j);
 					}
 				}
@@ -709,10 +735,10 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 					$ExistenceCheck = true;
 					if(isset($columnname_key)){
 						if($tabid[$table_key][$columnname_key] != getTabid($columnlist[$i][5])){
-							$ExistenceCheck = ($ExistenceCheck && false);
+							$ExistenceCheck = false;
 						}
 						if($fieldname[$table_key][$columnname_key] != $columnlist[$i][2]){
-							$ExistenceCheck = ($ExistenceCheck && false);
+							$ExistenceCheck = false;
 						}
 						if($ExistenceCheck){
 							$selectedFields[$i] = $columnlist[$i][0].':'.$columnlist[$i][1].':'.$columnlist[$i][2].':'.$columnlist[$i][5].'_'.$fieldlabel[$table_key][$columnname_key].':'.$columnlist[$i][4];
@@ -726,7 +752,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Standard filter condition for the current custom view
-	 * @return array Standard filter condition
+	 * @return array{columnname: string|null, stdfilter: string|null, startdate?: string, enddate?: string}|array{}|null Standard filter condition（条件が無ければ null）
 	 */
 	public function getStandardCriteria() {
 		$db = PearDatabase::getInstance();
@@ -742,6 +768,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		$params = array($this->getId());
 		$result = $db->pquery($query, $params);
 		$stdfilterrow = $db->fetch_array($result);
+		$stdfilterlist = null;
 		if(!empty($stdfilterrow)){
 			$stdfilterlist = array();
 			$stdfilterlist["columnname"] = $stdfilterrow["columnname"];
@@ -769,7 +796,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the list of advanced filter conditions for the current custom view
-	 * @return array - All the advanced filter conditions for the custom view, grouped by the condition grouping
+	 * @return array<int|string, array{columns: array<int, array{columnname: string, comparator: string|null, value: string, column_condition: string|null}>, condition: string|null}> - All the advanced filter conditions for the custom view, grouped by the condition grouping
 	 */
 	public function getAdvancedCriteria() {
 		$db = PearDatabase::getInstance();
@@ -806,19 +833,21 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 				$criteria['columnname'] = html_entity_decode($relcriteriarow["columnname"], ENT_QUOTES, $default_charset);
 				$criteria['comparator'] = $relcriteriarow["comparator"];
 				$advfilterval = html_entity_decode($relcriteriarow["value"], ENT_QUOTES, $default_charset);
-				$col = explode(":", $relcriteriarow["columnname"]);
-				$temp_val = explode(",", $relcriteriarow["value"]);
+				$col = explode(":", (string) $relcriteriarow["columnname"]);
+				$temp_val = explode(",", (string) $relcriteriarow["value"]);
 
 				$advFilterColumn = $criteria['columnname'];
 				$advFilterComparator = $criteria['comparator'];
-				$advFilterColumnCondition = $criteria['column_condition'];
 
 				$columnInfo = explode(":", $advFilterColumn);
 				$fieldName = $columnInfo[2];
 				$moduleModel = $this->getModule();
 				$moduleName = $moduleModel->get('name');
 				preg_match('/(\w+) ; \((\w+)\) (\w+)/', $fieldName, $matches);
-				if (php7_count($matches) != 0) {
+				$referenceParentField = null;
+				$referenceModule = null;
+				$referenceFieldName = null;
+				if (!empty($matches)) {
 					list($full, $referenceParentField, $referenceModule, $referenceFieldName) = $matches;
 				}
 				if ($referenceParentField) {
@@ -831,7 +860,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 				if (!$fieldModel) {
 					$modulename = $moduleModel->get('name');
 					if ($modulename == 'Calendar') {
-						$eventModuleModel = Vtiger_Module_model::getInstance('Events');
+						$eventModuleModel = Vtiger_Module_Model::getInstance('Events');
 						$fieldModel = $eventModuleModel->getField($fieldName);
 					}
 				}
@@ -996,8 +1025,8 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	}
 	/**
 	 * Function to get the date values for the given type of Standard filter
-	 * @param string $type
-	 * @return array - 2 date values representing the range for the given type of Standard filter
+	 * @param string|null $type
+	 * @return array{string, string} - 2 date values representing the range for the given type of Standard filter
 	 */
 	protected static function getDateForStdFilterBytype($type) {
 		$today = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d"), (int) date("Y")));
@@ -1152,7 +1181,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the date filter type informations
-	 * @return array
+	 * @return array<string, array{label: string, startdate?: string, enddate?: string}>
 	 */
 	public static function getDateFilterTypes() {
 		$dateFilters = Array('custom' => array('label' => 'LBL_CUSTOM'),
@@ -1193,7 +1222,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the supported advanced filter operations
-	 * @return array
+	 * @return array<string, string>
 	 */
 	public static function getAdvancedFilterOptions() {
 		return array(
@@ -1216,7 +1245,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the advanced filter option names by Field type
-	 * @return array
+	 * @return array<string, list<string>>
 	 */
 	public static function getAdvancedFilterOpsByFieldType() {
 		return array(
@@ -1235,10 +1264,11 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get all the accessible Custom Views, for a given module if specified
 	 * @param string $moduleName
-	 * @return array - Array of Vtiger_CustomView_Record models
+	 * @return list<CustomView_Record_Model> - Array of Vtiger_CustomView_Record models
 	 */
 	public static function getAll($moduleName='') {
 		require('config.customize.php');
+		/** @var bool $show_subordinate_roles_list config.customize.php で定義 */
 		$db = PearDatabase::getInstance();
 		$userPrivilegeModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -1250,7 +1280,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 			$sql .= ' WHERE entitytype=?';
 			$params[] = $moduleName;
 		}
-		if(!$userPrivilegeModel->isAdminUser() || ($userPrivilegeModel->isAdminUser() && !$show_subordinate_roles_list)) {
+		if(!$userPrivilegeModel->isAdminUser() || !$show_subordinate_roles_list) {
 			$userGroups = new GetUserGroups();
 			$userGroups->getAllUserGroups($currentUser->getId());
 			$groups = $userGroups->user_groups;
@@ -1262,6 +1292,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 			}
 			array_push($parentRolelist, $userRole);
 
+			/** @var string $userParentRoleSeq */
 			$userParentRoleSeq = $userPrivilegeModel->get('parent_role_seq');
 			$sql .= " AND ( vtiger_customview.userid = ? OR vtiger_customview.status = 0 OR vtiger_customview.status = 3
 							OR vtiger_customview.cvid IN (SELECT vtiger_cv2users.cvid FROM vtiger_cv2users WHERE vtiger_cv2users.userid=?)";
@@ -1311,7 +1342,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the instance of Custom View module, given custom view id
-	 * @param int $cvId
+	 * @param int|string $cvId
 	 * @return CustomView_Record_Model instance, if exists. Null otherwise
 	 */
 	public static function getInstanceById($cvId) {
@@ -1332,7 +1363,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	 * Function to get all the custom views, of a given module if specified, grouped by their status
 	 * @param string $moduleName
 	 * @param bool $listMode
-	 * @return array - Associative array of Status label to an array of Vtiger_CustomView_Record models
+	 * @return array<string, list<CustomView_Record_Model>> - Associative array of Status label to an array of Vtiger_CustomView_Record models
 	 */
 	public static function getAllByGroup($moduleName='', $listMode = true) {
 		$customViews = self::getAll($moduleName);
@@ -1369,8 +1400,6 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * function to check duplicates from database
-	 * @param mixed $viewName
-	 * @param mixed module name entity type in database
 	 * @return bool true/false
 	 */
 	public function checkDuplicate() {
@@ -1399,7 +1428,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	 * filter and other with ANY(OR) condition, this functions tranforms the older
 	 * filter with 'AND' condition between filters of a group and will be placed under
 	 * match ALL conditions group and the rest of it will be placed under match Any group.
-	 * @return array
+	 * @return array{1: array{columns: array<mixed>, condition: string}, 2: array{columns: array<mixed>, condition: string}}
 	 */
 	function transformToNewAdvancedFilter() {
 		$standardFilter = $this->transformStandardFilter();
@@ -1443,7 +1472,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	 *	@returns array of tranformed standard filter
 	 */
 	/**
-	 * @return bool|list<array<string, string>>
+	 * @return false|list<array<string, string>>
 	 */
 	public function transformStandardFilter(){
 		$standardFilter = $this->getStandardCriteria();
@@ -1468,6 +1497,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		}
 	}
 
+	/**
+	 * @return array<mixed>
+	 */
 	public function getMembers() {
 		if($this->members == false) {
 			$this->members = Settings_Groups_Member_Model::getAllByGroup($this, Settings_Groups_Member_Model::CUSTOM_VIEW_MODE);

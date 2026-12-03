@@ -42,7 +42,7 @@ class SMSNotifier_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Settings links
-	 * @return array
+	 * @return list<array{linktype: string, linklabel: string, linkurl: string, linkicon: string}>
 	 */
 	public function getSettingLinks(){
 		vimport('~~modules/com_vtiger_workflow/VTWorkflowUtils.php');
@@ -88,13 +88,17 @@ class SMSNotifier_Module_Model extends Vtiger_Module_Model {
 		return;
 	}  
 
-	/*
+	/**
 	 * Function to get supported utility actions for a module
+	 * @return list<string>
 	 */
 	function getUtilityActionsNames() {
 		return array();
 	}
 
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function getModuleBasicLinks(){
 		return array();
 	}

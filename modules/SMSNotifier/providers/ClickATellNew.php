@@ -10,9 +10,13 @@
 
 class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Model {
 
+	/** @var array<string, string> */
 	private $parameters = array();
+    /** @var list<string> */
     private static $SKIPPED_PARAMS = array('callback');
+	/** @var string */
 	private $API_URI = 'https://platform.clickatell.com/messages';
+	/** @var list<array{name: string, label: string, type: string, picklistvalues?: array<int|string, string>, value?: string, helpText?: string}> */
 	private static $REQUIRED_PARAMETERS = array(array('name'=>'callback','label'=>'Enable delivery notifications URL','type'=>'url'),array('name'=>'api_key','label'=>'API Key','type'=>'text'));
 
 
@@ -26,7 +30,7 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 
 	/**
 	 * Function to get required parameters other than (userName, password)
-	 * @return array required parameters list
+	 * @return list<array{name: string, label: string, type: string, picklistvalues?: array<int|string, string>, value?: string, helpText?: string}>
 	 */
 	public function getRequiredParams() {
         //To set default values
@@ -65,8 +69,8 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 	/**
 	 * Function to get parameter value
 	 * @param string $key
-	 * @param string $defaultValue
-	 * @return string value/$default value
+	 * @param string|false $defaultValue
+	 * @return string|false
 	 */
 	public function getParameter($key, $defaultValue = false) {
 		if(isset($this->parameters[$key])) {
@@ -77,10 +81,11 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 
 	/**
 	 * Function to prepare parameters
-	 * @return array parameters
+	 * @return array<string, string|false>
 	 */
 	protected function prepareParameters() {
 		//Default parameters required by provider
+		$params = array();
 		foreach (self::$REQUIRED_PARAMETERS as $key=>$fieldInfo) {
 			if(in_array($fieldInfo['name'], self::$SKIPPED_PARAMS)) continue;
 			$params[$fieldInfo['name']] = $this->getParameter($fieldInfo['name']);
@@ -90,7 +95,8 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 	
 	/**
 	 * Function to get service URL to use for a given type
-	 * @param string $type like SEND, PING, QUERY
+	 * @param string|false $type like SEND, PING, QUERY
+	 * @return string|false
 	 */
 	public function getServiceURL($type = false) {
 		return $this->API_URI;
@@ -99,7 +105,8 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 	/**
 	 * Function to handle SMS Send operation
 	 * @param string $message
-	 * @param mixed $toNumbers One or Array of numbers
+	 * @param string|array<int|string, string> $toNumbers One or Array of numbers
+	 * @return list<array<string, mixed>>
 	 */
 	public function send($message, $toNumbers) {
         if (!is_array($toNumbers)) {
@@ -118,7 +125,7 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
         $httpClient = new Vtiger_Net_Client($this->getServiceURL());
         $httpClient->setHeaders($headers);
         $response = $httpClient->doPost(json_encode($messageParams));
-        $decodedResponse = Zend_JSON::decode($response);
+        $decodedResponse = Zend_Json::decode($response);
         $results = array();
 
         foreach ($decodedResponse['messages'] as $index => $responseMessage) {
@@ -140,7 +147,8 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 
     /**
      * Function to get query for status using messgae id
-     * @param int|float $messageId
+     * @param string $messageId
+	 * @return array<string, mixed>
      */
 	public function query($messageId) {
 		$result = array();
@@ -158,13 +166,14 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 	 */
 	function generateCallbackURL() {
 		global $site_URL;
-		$secret = md5(strtotime(date('Y-m-d H:i:s')));
+		$secret = md5((string) strtotime(date('Y-m-d H:i:s')));
 		$siteUrl = trim($site_URL, '/');
 		return $siteUrl."/modules/SMSNotifier/callbacks/ClickATellNew.php?vtsecret=".$secret;
 	}
 	
 	/**
-	 * @param float|int $messageId
+	 * @param string $messageId
+	 * @return array<int|string, string|null>|false
 	 */
 	function getMessageStatus($messageId) {
 		$db = PearDatabase::getInstance();

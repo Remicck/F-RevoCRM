@@ -10,11 +10,15 @@
 
 class SMSNotifier_ClickATell_Provider implements SMSNotifier_ISMSProvider_Model {
 
+	/** @var string|null */
 	private $userName;
+	/** @var string|null */
 	private $password;
+	/** @var array<string, string> */
 	private $parameters = array();
 
 	const SERVICE_URI = 'http://api.clickatell.com';
+	/** @var list<string> */
 	private static $REQUIRED_PARAMETERS = array('api_id', 'from', 'mo', 'unicode');
 
 	/**
@@ -27,7 +31,7 @@ class SMSNotifier_ClickATell_Provider implements SMSNotifier_ISMSProvider_Model 
 
 	/**
 	 * Function to get required parameters other than (userName, password)
-	 * @return array required parameters list
+	 * @return list<string>
 	 */
 	public function getRequiredParams() {
 		return self::$REQUIRED_PARAMETERS;
@@ -35,8 +39,8 @@ class SMSNotifier_ClickATell_Provider implements SMSNotifier_ISMSProvider_Model 
 
 	/**
 	 * Function to get service URL to use for a given type
-	 * @param string $type like SEND, PING, QUERY
-	 * @return bool|string
+	 * @param string|false $type like SEND, PING, QUERY
+	 * @return string|false
 	 */
 	public function getServiceURL($type = false) {
 		if($type) {
@@ -73,8 +77,8 @@ class SMSNotifier_ClickATell_Provider implements SMSNotifier_ISMSProvider_Model 
 	/**
 	 * Function to get parameter value
 	 * @param string $key
-	 * @param string $defaultValue
-	 * @return string value/$default value
+	 * @param string|false $defaultValue
+	 * @return string|false
 	 */
 	public function getParameter($key, $defaultValue = false) {
 		if(isset($this->parameters[$key])) {
@@ -85,7 +89,7 @@ class SMSNotifier_ClickATell_Provider implements SMSNotifier_ISMSProvider_Model 
 
 	/**
 	 * Function to prepare parameters
-	 * @return array parameters
+	 * @return array<string, string|false|null>
 	 */
 	protected function prepareParameters() {
 		$params = array('user' => $this->userName, 'password' => $this->password);
@@ -98,7 +102,8 @@ class SMSNotifier_ClickATell_Provider implements SMSNotifier_ISMSProvider_Model 
 	/**
 	 * Function to handle SMS Send operation
 	 * @param string $message
-	 * @param mixed $toNumbers One or Array of numbers
+	 * @param string|array<int|string, string> $toNumbers One or Array of numbers
+	 * @return list<array<string, mixed>>
 	 */
 	public function send($message, $toNumbers) {
 		if(!is_array($toNumbers)) {
@@ -141,7 +146,7 @@ class SMSNotifier_ClickATell_Provider implements SMSNotifier_ISMSProvider_Model 
 
 	/**
 	 * Function to get query for status using messgae id
-	 * @param int|float $messageId
+	 * @param string $messageId
 	 * @return array<string, bool|int|string>
 	 */
 	public function query($messageId) {

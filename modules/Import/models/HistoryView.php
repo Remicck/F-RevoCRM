@@ -15,6 +15,8 @@ class Import_HistoryView_Model extends Vtiger_Base_Model {
 
     /**
      * @param int|string $tabid
+     * @param Users_Record_Model $user
+     * @return list<array<string, mixed>>|null
      */
     public static function getImportHistory($user, $tabid) {
         $db = PearDatabase::getInstance();
@@ -28,10 +30,12 @@ class Import_HistoryView_Model extends Vtiger_Base_Model {
 		if($result && $db->num_rows($result) > 0) {
 			$noofrows = $db->num_rows($result);
 			for ($i = 0; $i < $noofrows; $i++) {
+				/** @var string $importid vtiger_import_queue.importid（NOT NULL） */
 				$importid = $db->query_result($result, $i, 'importid');
 				$moduleName = getTabname($tabid);
 				$status = self::getImportStatusCount($importid, $user, $moduleName);
 				$username = self::getUsernameByImportid($importid);
+				/** @var string $userid vtiger_import_queue.userid（NOT NULL） */
 				$userid = $db->query_result($result, $i, 'userid');
 				$histories[] = array(
 					'module' => $moduleName,
@@ -57,6 +61,8 @@ class Import_HistoryView_Model extends Vtiger_Base_Model {
 	/**
 	 * @param int|string $importid
 	 * @param string $moduleName
+	 * @param Users_Record_Model $user
+	 * @return array<string, int>
 	 */
 	private static function getImportStatusCount($importid,$user,$moduleName='') {
 		$db = PearDatabase::getInstance();
@@ -108,6 +114,7 @@ class Import_HistoryView_Model extends Vtiger_Base_Model {
 
 	/**
 	 * @param int|string $importid
+	 * @return string|null
 	 */
 	private static function getImportStartTime($importid){
 		$db = PearDatabase::getInstance();
@@ -121,11 +128,13 @@ class Import_HistoryView_Model extends Vtiger_Base_Model {
 	
 	/**
 	 * @param int|string $importid
+	 * @return string|null
 	 */
 	private static function getUsernameByImportid($importid){
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT userid FROM vtiger_import_queue WHERE importid = ?', array($importid));
 		if ($db->num_rows($result) > 0) {
+			/** @var string $userid vtiger_import_queue.userid（NOT NULL） */
 			$userid = $db->query_result($result, 0, 'userid');
 			return getUserFullName($userid);		
 		}

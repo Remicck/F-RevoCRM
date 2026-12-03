@@ -37,21 +37,33 @@ if ($mod_strings) {
 class CustomView extends CRMEntity {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int|string */
 	public $smownerid;
 
+	/** @var array<string, array<string, int|string>> */
 	var $module_list = Array();
+	/** @var string */
 	var $customviewmodule;
 	var $list_fields;
 	var $list_fields_name;
+	/** @var int|string|null */
 	var $setdefaultviewid;
+	/** @var list<string> */
 	var $escapemodule;
+	/** @var list<string>|null */
 	var $mandatoryvalues;
+	/** @var list<string>|null */
 	var $showvalues;
+	/** @var array<string, string>|null */
 	var $data_type;
 	// Information as defined for this instance in the database table.
+	/** @var int|string|false */
 	protected $_status = false;
+	/** @var int|string|false */
 	protected $_userid = false;
+	/** @var EntityMeta|null */
 	protected $meta;
+	/** @var array<string, EntityMeta> */
 	protected $moduleMetaInfo;
 
 	/** This function sets the currentuser id to the class variable smownerid,
@@ -81,6 +93,7 @@ class CustomView extends CRMEntity {
 	/**
 	 *
 	 * @param String $module :ModuleName $module
+	 * @param Users $user
 	 * @return EntityMeta
 	 */
 	public function getMeta($module, $user) {
@@ -96,11 +109,14 @@ class CustomView extends CRMEntity {
 	/** To get the customViewId of the specified module
 	 * @param string $module -- The module Name:: Type String
 	 * @returns  customViewId :: Type Integer
+	 * @return mixed
 	 */
 	function getViewId($module) {
 		global $adb, $current_user;
+		/** @var string $now_action */
 		$now_action = vtlib_purify($_REQUEST['action']);
 		if(!$now_action) {
+			/** @var string $now_action */
 			$now_action = vtlib_purify($_REQUEST['view']);
 		}
 		/*
@@ -122,6 +138,7 @@ class CustomView extends CRMEntity {
 			}
 
 		} else {
+			/** @var string $viewname */
 			$viewname = vtlib_purify($_REQUEST['viewname']);
 			if (!is_numeric($viewname)) {
 				if (strtolower($viewname) == 'all' || $viewname == 0) {
@@ -149,6 +166,7 @@ class CustomView extends CRMEntity {
 	/**
 	 * @param string $viewname
 	 * @param string $module
+	 * @return mixed
 	 */
 	function getViewIdByName($viewname, $module) {
 		global $adb;
@@ -170,12 +188,15 @@ class CustomView extends CRMEntity {
 	 * $customviewlist = Array('viewname'=>value,
 	 * 'setdefault'=>defaultchk,
 	 * 'setmetrics'=>setmetricschk)
+	 * @return array<string, mixed>|null
 	 */
 	function getCustomViewByCvid($cvid) {
 		global $adb, $current_user;
 		$tabid = getTabid($this->customviewmodule);
 
 		require('user_privileges/user_privileges_' . $current_user->id . '.php');
+		/** @var bool $is_admin */
+		/** @var string $current_user_parent_role_seq */
 
 		$ssql = "select vtiger_customview.* from vtiger_customview inner join vtiger_tab on vtiger_tab.name = vtiger_customview.entitytype";
 		$ssql .= " where vtiger_customview.cvid=?";
@@ -191,6 +212,7 @@ class CustomView extends CRMEntity {
 		$usercv_result = $adb->pquery("select default_cvid from vtiger_user_module_preferences where userid = ? and tabid = ?", array($current_user->id, $tabid));
 		$def_cvid = $adb->query_result($usercv_result, 0, 'default_cvid');
 
+		$customviewlist = null;
 		while ($cvrow = $adb->fetch_array($result)) {
 			$customviewlist["viewname"] = $cvrow["viewname"];
 			if ((isset($def_cvid) || $def_cvid != '') && $def_cvid == $cvid) {
@@ -218,6 +240,8 @@ class CustomView extends CRMEntity {
 		$tabid = getTabid($this->customviewmodule);
 
 		require('user_privileges/user_privileges_' . $current_user->id . '.php');
+		/** @var bool $is_admin */
+		/** @var string $current_user_parent_role_seq */
 
 		$shtml_user = '';
 		$shtml_pending = '';
@@ -292,19 +316,22 @@ class CustomView extends CRMEntity {
 
 	/** to get the getColumnsListbyBlock for the given module and Block
 	 * @param string $module :: Type String
-	 * @param $block :: Type Integer
+	 * @param int|string $block :: Type Integer
 	 * @returns  $columnlist Array in the format
 	 * $columnlist = Array ($fieldlabel =>'$fieldtablename:$fieldcolname:$fieldname:$module_$fieldlabel1:$fieldtypeofdata',
 	  $fieldlabel1 =>'$fieldtablename1:$fieldcolname1:$fieldname1:$module_$fieldlabel11:$fieldtypeofdata1',
 	  |
 	  $fieldlabeln =>'$fieldtablenamen:$fieldcolnamen:$fieldnamen:$module_$fieldlabel1n:$fieldtypeofdatan')
+	 * @return array<string, mixed>|null
 	 */
 	function getColumnsListbyBlock($module, $block) {
 		global $adb, $mod_strings, $app_strings;
-		$block_ids = explode(",", $block);
+		$block_ids = explode(",", (string) $block);
 		$tabid = getTabid($module);
 		global $current_user;
 		require('user_privileges/user_privileges_' . $current_user->id . '.php');
+		/** @var bool $is_admin */
+		/** @var array<int, int> $profileGlobalPermission */
 		if (empty($this->meta) && $module != 'Calendar') {
 			$this->meta = $this->getMeta($module, $current_user);
 		}
@@ -313,7 +340,7 @@ class CustomView extends CRMEntity {
 		$display_type = " vtiger_field.displaytype in (1,2,3)";
 
 		if ($is_admin == true || $profileGlobalPermission[1] == 0 || $profileGlobalPermission[2] == 0) {
-			$tab_ids = explode(",", $tabid);
+			$tab_ids = explode(",", (string) $tabid);
 			$sql = "select * from vtiger_field ";
 			$sql.= " where vtiger_field.tabid in (" . generateQuestionMarks($tab_ids) . ") and vtiger_field.block in (" . generateQuestionMarks($block_ids) . ") and vtiger_field.presence in (0,2) and";
 			$sql.= $display_type;
@@ -323,7 +350,7 @@ class CustomView extends CRMEntity {
 			$sql.= " order by sequence";
 			$params = array($tab_ids, $block_ids);
 		} else {
-			$tab_ids = explode(",", $tabid);
+			$tab_ids = explode(",", (string) $tabid);
 			$profileList = getCurrentUserProfileList();
 			$sql = "select * from vtiger_field inner join vtiger_profile2field on vtiger_profile2field.fieldid=vtiger_field.fieldid inner join vtiger_def_org_field on vtiger_def_org_field.fieldid=vtiger_field.fieldid ";
 			$sql.= " where vtiger_field.tabid in (" . generateQuestionMarks($tab_ids) . ") and vtiger_field.block in (" . generateQuestionMarks($block_ids) . ") and";
@@ -345,6 +372,7 @@ class CustomView extends CRMEntity {
 			$tabid = "9";
 		$result = $adb->pquery($sql, $params);
 		$noofrows = $adb->num_rows($result);
+		$module_columnlist = null;
 		//Added on 14-10-2005 -- added ticket id in list
 		if ($module == 'HelpDesk' && $block == 25) {
 			$module_columnlist['vtiger_crmentity:crmid::HelpDesk_Ticket_ID:I'] = 'Ticket ID';
@@ -362,6 +390,7 @@ class CustomView extends CRMEntity {
 
 		if ($module == 'Quotes' && $block == 51)
 			$module_columnlist['vtiger_crmentity:crmid::Quotes_Quote_No:I'] = $app_strings['Quote No'];
+		$moduleFieldList = null;
 		if ($module != 'Calendar') {
 			$moduleFieldList = $this->meta->getModuleFields();
 		}
@@ -373,7 +402,7 @@ class CustomView extends CRMEntity {
 			$fieldtype = explode("~", $fieldtype);
 			$fieldtypeofdata = $fieldtype[0];
 			$fieldlabel = $adb->query_result($result, $i, "fieldlabel");
-			$field = $moduleFieldList[$fieldname];
+			$field = $moduleFieldList[$fieldname] ?? null;
 			if (!empty($field) && $field->getFieldDataType() == 'reference') {
 				$fieldtypeofdata = 'V';
 			} else {
@@ -418,9 +447,14 @@ class CustomView extends CRMEntity {
 
 
 	 */
+	/**
+	 * @param string $module
+	 * @return array<string, array<string, array<string, mixed>>>|null
+	 */
 	function getModuleColumnsList($module) {
 
 		$module_info = $this->getCustomViewModuleInfo($module);
+		$ret_module_list = null;
 		foreach ($this->module_list[$module] as $key => $value) {
 			$columnlist = $this->getColumnsListbyBlock($module, $value);
 
@@ -438,6 +472,7 @@ class CustomView extends CRMEntity {
 	 * 			 $columnindex1 => $columnname1,
 	 * 					|
 	 * 			 $columnindexn => $columnnamen)
+	 * @return array<int|string, string>|false|null
 	 */
 	function getColumnsListByCvid($cvid) {
 		global $adb;
@@ -463,6 +498,7 @@ class CustomView extends CRMEntity {
 	 * 			 $tablename1:$columnname1:$fieldname1:$module_$fieldlabel1 => $fieldlabel1,
 	 * 					|
 	 * 			 $tablenamen:$columnnamen:$fieldnamen:$module_$fieldlabeln => $fieldlabeln)
+	 * @return array<string, mixed>|null
 	 */
 	function getStdCriteriaByModule($module) {
 		global $adb;
@@ -470,8 +506,11 @@ class CustomView extends CRMEntity {
 
 		global $current_user;
 		require('user_privileges/user_privileges_' . $current_user->id . '.php');
+		/** @var bool $is_admin */
+		/** @var array<int, int> $profileGlobalPermission */
 
 		$module_info = $this->getCustomViewModuleInfo($module);
+		$blockids = null;
 		foreach ($this->module_list[$module] as $key => $blockid) {
 			$blockids[] = $blockid;
 		}
@@ -500,6 +539,7 @@ class CustomView extends CRMEntity {
 
 		$result = $adb->pquery($sql, $params);
 
+		$stdcriteria_list = null;
 		while ($criteriatyperow = $adb->fetch_array($result)) {
 			$fieldtablename = $criteriatyperow["tablename"];
 			$fieldcolname = $criteriatyperow["columnname"];
@@ -515,7 +555,7 @@ class CustomView extends CRMEntity {
 
 	/**
 	 *  Function which will give condition list for date fields
-	 * @return array of std filter conditions
+	 * @return list<string> of std filter conditions
 	 */
 	function getStdFilterConditions() {
 		return Array("custom","prevfy" ,"thisfy" ,"nextfy","prevfq",
@@ -527,7 +567,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the standard filter criteria
-	 * @param $selcriteria :: Type String (optional)
+	 * @param string $selcriteria :: Type String (optional)
 	 * @returns  $filter Array in the following format
 	 * $filter = Array( 0 => array('value'=>$filterkey,'text'=>$mod_strings[$filterkey],'selected'=>$selected)
 	 * 		 1 => array('value'=>$filterkey1,'text'=>$mod_strings[$filterkey1],'selected'=>$selected)
@@ -719,7 +759,7 @@ class CustomView extends CRMEntity {
 			$cFqStartDateTime = new DateTimeField($cFq . ' ' . date('H:i:s'));
 			$cFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 9, 30, (int) date("Y")));
 			$cFqEndDateTime = new DateTimeField($cFq1 . ' ' . date('H:i:s'));
-		} else if (date("m") > 9 and date("m") <= 12) {
+		} else {
 			$nFq = date("Y-m-d", (int) mktime(0, 0, 0, 1, 1, (int) date("Y") + 1));
 			$nFqStartDateTime = new DateTimeField($nFq . ' ' . date('H:i:s'));
 			$nFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 3, 31, (int) date("Y") + 1));
@@ -863,6 +903,7 @@ class CustomView extends CRMEntity {
 	 * @param int|string $cvid :: Type Integer
 	 * @returns  $stdfilterlist Array in the following format
 	 * $stdfilterlist = Array( 'columnname' =>  $tablename:$columnname:$fieldname:$module_$fieldlabel,'stdfilter'=>$stdfilter,'startdate'=>$startdate,'enddate'=>$enddate)
+	 * @return array<string, mixed>
 	 */
 	function getStdFilterByCvid($cvid) {
 		global $adb;
@@ -879,6 +920,10 @@ class CustomView extends CRMEntity {
 		return $stdfilterrow ? $this->resolveDateFilterValue($stdfilterrow) : array();
 	}
 
+	/**
+	 * @param array<int|string, string|null> $dateFilterRow
+	 * @return array<string, mixed>
+	 */
 	function resolveDateFilterValue ($dateFilterRow) {
 		$stdfilterlist = array();
 		$stdfilterlist["columnname"] = $dateFilterRow["columnname"];
@@ -914,8 +959,9 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the Advanced filter for the given customview Id
-	 * @param int|string $cvid :: Type Integer
+	 * @param int|string|null $cvid :: Type Integer
 	 * @returns  $advfilterlist Array
+	 * @return array<int, array{columns: array<int, array{columnname: string, comparator: string, value: string, column_condition: string|null}>, condition: string|null}>
 	 */
 	function getAdvFilterByCvid($cvid) {
 
@@ -955,7 +1001,6 @@ class CustomView extends CRMEntity {
 
 					$advFilterColumn = $criteria['columnname'];
 					$advFilterComparator = $criteria['comparator'];
-					$advFilterColumnCondition = $criteria['column_condition'];
 
 					$columnInfo = explode(":", $advFilterColumn);
 					$fieldName = $columnInfo[2];
@@ -963,6 +1008,9 @@ class CustomView extends CRMEntity {
 					$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 					preg_match('/(\w+) ; \((\w+)\) (\w+)/', $fieldName, $matches);
 
+					$referenceParentField = null;
+					$referenceModule = null;
+					$referenceFieldName = null;
 					if (php7_count($matches) != 0) {
 						list($full, $referenceParentField, $referenceModule, $referenceFieldName) = $matches;
 					}
@@ -976,11 +1024,12 @@ class CustomView extends CRMEntity {
 					if (!$fieldModel) {
 						$modulename = $moduleModel->get('name');
 						if ($modulename == 'Calendar') {
-							$eventModuleModel = Vtiger_Module_model::getInstance('Events');
+							$eventModuleModel = Vtiger_Module_Model::getInstance('Events');
 							$fieldModel = $eventModuleModel->getField($fieldName);
 						}
 					}
 
+					$fieldType = null;
 					if($fieldModel) {
 						$fieldType = $fieldModel->getFieldDataType();
 					}
@@ -1051,7 +1100,7 @@ class CustomView extends CRMEntity {
 	/**
 	 * Cache information to perform re-lookups
 	 *
-	 * @var String
+	 * @var array<string, list<mixed>>
 	 */
 	protected $_fieldby_tblcol_cache = array();
 
@@ -1091,14 +1140,16 @@ class CustomView extends CRMEntity {
 	 * This function will return the columns for the given customfield in comma seperated values in the format
 	 * $tablename.$columnname,$tablename1.$columnname1, ------ $tablenamen.$columnnamen
 	 *
-	 * @return string
+	 * @return string|null
 	 */
 	function getCvColumnListSQL($cvid) {
 		global $adb;
 		$columnslist = $this->getColumnsListByCvid($cvid);
-		if (isset($columnslist)) {
+		$returnsql = null;
+		if (is_array($columnslist)) {
+			$sqllist = array();
 			foreach ($columnslist as $columnname => $value) {
-				$tablefield = "";
+				$tablefield = array();
 				if ($value != "") {
 					$list = explode(":", $value);
 
@@ -1139,7 +1190,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the customview stdFilter Query for the given customview Id
-	 * @param int|string $cvid :: Type Integer
+	 * @param int|string|null $cvid :: Type Integer
 	 * @returns  $stdfiltersql as a string
 	 * This function will return the standard filter criteria for the given customfield
 	 *
@@ -1174,6 +1225,9 @@ class CustomView extends CRMEntity {
 			$stdfilterlist["enddate"] = $datefilter[1];
 		}
 
+		$filtercolumn = null;
+		$startDateTime = null;
+		$endDateTime = null;
 		if (isset($stdfilterlist)) {
 
 			foreach ($stdfilterlist as $columnname => $value) {
@@ -1198,8 +1252,8 @@ class CustomView extends CRMEntity {
 					// Fix for http://trac.vtiger.com/cgi-bin/trac.cgi/ticket/5423
 					if ($columns[1] == 'birthday') {
 						$tableColumnSql = "DATE_FORMAT(" . $columns[0] . "." . $columns[1] . ", '%m%d')";
-						$startDateTime = "DATE_FORMAT('$startDate', '%m%d')";
-						$endDateTime = "DATE_FORMAT('$endDate', '%m%d')";
+						$startDateTime = "DATE_FORMAT('$startDateTime', '%m%d')";
+						$endDateTime = "DATE_FORMAT('$endDateTime', '%m%d')";
 						$stdfiltersql = $tableColumnSql . " BETWEEN " . $startDateTime . " and " . $endDateTime;
 					} else {
 						if ($this->customviewmodule == 'Calendar' && ($columns[1] == 'date_start' || $columns[1] == 'due_date')) {
@@ -1221,7 +1275,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the customview AdvancedFilter Query for the given customview Id
-	 * @param int|string $cvid :: Type Integer
+	 * @param int|string|null $cvid :: Type Integer
 	 * @returns  $advfiltersql as a string
 	 * This function will return the advanced filter criteria for the given customfield
 	 *
@@ -1235,6 +1289,7 @@ class CustomView extends CRMEntity {
 		$advfilter = $this->getAdvFilterByCvid($cvid);
 
 		$advcvsql = "";
+		$advfiltersql = "";
 
 		foreach ($advfilter as $groupid => $groupinfo) {
 
@@ -1254,8 +1309,8 @@ class CustomView extends CRMEntity {
 				if ($columnname != "" && $comparator != "") {
 					$valuearray = explode(",", trim($value));
 
-					if (isset($valuearray) && php7_count($valuearray) > 1 && $comparator != 'bw') {
-						$advorsql = "";
+					if (php7_count($valuearray) > 1 && $comparator != 'bw') {
+						$advorsql = array();
 						for ($n = 0; $n < php7_count($valuearray); $n++) {
 							$advorsql[] = $this->getRealValues($columns[0], $columns[1], $comparator, trim($valuearray[$n]), $datatype);
 						}
@@ -1267,7 +1322,7 @@ class CustomView extends CRMEntity {
 						$advfiltersql = " (" . $advorsqls . ") ";
 					}
 					elseif ($comparator == 'bw' && php7_count($valuearray) == 2) {
-						$advfiltersql = "(" . $columns[0] . "." . $columns[1] . " between '" . getValidDBInsertDateTimeValue(trim($valuearray[0]), $datatype) . "' and '" . getValidDBInsertDateTimeValue(trim($valuearray[1]), $datatype) . "')";
+						$advfiltersql = "(" . $columns[0] . "." . $columns[1] . " between '" . getValidDBInsertDateTimeValue(trim($valuearray[0])) . "' and '" . getValidDBInsertDateTimeValue(trim($valuearray[1])) . "')";
 					}
 					elseif ($comparator == 'y') {
 						$advfiltersql = sprintf("(%s.%s IS NULL OR %s.%s = '')", $columns[0], $columns[1], $columns[0], $columns[1]);
@@ -1321,7 +1376,7 @@ class CustomView extends CRMEntity {
 	/** to get the realvalues for the given value
 	 * @param string $tablename :: type string
 	 * @param string $fieldname :: type string
-	 * @param $comparator :: type string
+	 * @param string $comparator :: type string
 	 * @param string $value :: type string
 	 * @returns  $value as a string in the following format
 	 * 	  $tablename.$fieldname comparator
@@ -1367,7 +1422,7 @@ class CustomView extends CRMEntity {
 			$temp_value.= " OR  vtiger_groups$tableNameSuffix.groupname" . $this->getAdvComparator($comparator, $value, $datatype) . ')';
 			$value = $temp_value; // Hot fix: removed unbalanced closing bracket ")";
 		} elseif ($fieldname == "inventorymanager") {
-			$value = $tablename . "." . $fieldname . $this->getAdvComparator($comparator, getUserId_Ol($value), $datatype);
+			$value = $tablename . "." . $fieldname . $this->getAdvComparator($comparator, (string) getUserId_Ol($value), $datatype);
 		} elseif ($change_table_field[$fieldname] != '') {//Added to handle special cases
 			$value = $change_table_field[$fieldname] . $this->getAdvComparator($comparator, $value, $datatype);
 		} elseif ($change_table_field[$tablename . "." . $fieldname] != '') {//Added to handle special cases
@@ -1384,19 +1439,19 @@ class CustomView extends CRMEntity {
 			$field_uitype = getUItype($this->customviewmodule, $fieldname);
 			if ($field_uitype == 56) {
 				if (strtolower($value) == 'yes')
-					$value = 1;
+					$value = '1';
 				elseif (strtolower($value) == 'no')
-					$value = 0;
+					$value = '0';
 			} else if (is_uitype($field_uitype, '_picklist_')) { /* Fix for tickets 4465 and 4629 */
 				// Get all the keys for the for the Picklist value
 				$mod_keys = array_keys($mod_strings, $value);
 
 				// Iterate on the keys, to get the first key which doesn't start with LBL_  (assuming it is not used in PickList)
 				foreach ($mod_keys as $mod_idx => $mod_key) {
-					$stridx = strpos($mod_key, 'LBL_');
+					$stridx = strpos((string) $mod_key, 'LBL_');
 					// Use strict type comparision, refer strpos for more details
 					if ($stridx !== 0) {
-						$value = $mod_key;
+						$value = (string) $mod_key;
 						break;
 					}
 				}
@@ -1419,7 +1474,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the related name for the given module
-	 * @param $comparator :: type string,
+	 * @param string $comparator :: type string,
 	 * @param string $value :: type string,
 	 * @param string $datatype :: type string,
 	 * @returns  $value :: string
@@ -1531,15 +1586,16 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the comparator value for the given comparator and value
-	 * @param $comparator :: type string
-	 * @param $value :: type string
+	 * @param string $comparator :: type string
+	 * @param string $value :: type string
 	 * @returns  $rtvalue in the format $comparator $value
 	 * @param string $datatype
-	 * @return string
+	 * @return string|null
 	 */
 	function getAdvComparator($comparator, $value, $datatype = '') {
 
 		global $adb, $default_charset;
+		$rtvalue = null;
 		$value = html_entity_decode(trim($value), ENT_QUOTES, $default_charset);
 		$value = $adb->sql_escape_string($value);
 
@@ -1548,7 +1604,7 @@ class CustomView extends CRMEntity {
 				$rtvalue = " is NULL";
 			} elseif (trim($value) != "") {
 				$rtvalue = " = " . $adb->quote($value);
-			} elseif (trim($value) == "" && ($datatype == "V" || $datatype == "E")) {
+			} elseif ($datatype == "V" || $datatype == "E") {
 				$rtvalue = " = " . $adb->quote($value);
 			} else {
 				$rtvalue = " is NULL";
@@ -1559,9 +1615,9 @@ class CustomView extends CRMEntity {
 				$rtvalue = " is NOT NULL";
 			} elseif (trim($value) != "") {
 				$rtvalue = " <> " . $adb->quote($value);
-			} elseif (trim($value) == "" && $datatype == "V") {
+			} elseif ($datatype == "V") {
 				$rtvalue = " <> " . $adb->quote($value);
-			} elseif (trim($value) == "" && $datatype == "E") {
+			} elseif ($datatype == "E") {
 				$rtvalue = " <> " . $adb->quote($value);
 			} else {
 				$rtvalue = " is NOT NULL";
@@ -1618,18 +1674,19 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the date value for the given type
-	 * @param $type :: type string
+	 * @param string|null $type :: type string
 	 * @returns  $datevalue array in the following format
 	 * $datevalue = Array(0=>$startdate,1=>$enddate)
 	 * @return list<string>
 	 */
 	function getDateforStdFilterBytype($type) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
+		/** @var string|null $userPeferredDayOfTheWeek vtiger_users.dayoftheweek の値 */
 		$userPeferredDayOfTheWeek = $currentUserModel->get('dayoftheweek');
 		$date = DateTimeField::convertToUserTimeZone(date('Y-m-d H:i:s'));
-		$d = $date->format('d');
-		$m = $date->format('m');
-		$y = $date->format('Y');
+		$d = (int) $date->format('d');
+		$m = (int) $date->format('m');
+		$y = (int) $date->format('Y');
 
 		$thisyear = $y;
 		$today = date("Y-m-d", (int) mktime(0, 0, 0, $m, $d, $y));
@@ -1649,7 +1706,7 @@ class CustomView extends CRMEntity {
 			$lastweek0 = date("Y-m-d",(int) strtotime("-1 week $userPeferredDayOfTheWeek"));
 		else
 			$lastweek0 = date("Y-m-d", (int) strtotime("-2 week $userPeferredDayOfTheWeek"));
-		$prvDay = date('l',  (int) strtotime(date('Y-m-d', (int) strtotime('-1 day', strtotime($lastweek0)))));
+		$prvDay = date('l',  (int) strtotime(date('Y-m-d', (int) strtotime('-1 day', (int) strtotime($lastweek0)))));
 		$lastweek1 = date("Y-m-d", (int) strtotime("-1 week $prvDay"));
 
 		// (This Week) If Today is "Sunday" then "-1 week Sunday" will give last week Sunday date
@@ -1657,7 +1714,7 @@ class CustomView extends CRMEntity {
 			$thisweek0 = date("Y-m-d",(int) strtotime("-0 week $userPeferredDayOfTheWeek"));
 		else
 			$thisweek0 = date("Y-m-d", (int) strtotime("-1 week $userPeferredDayOfTheWeek"));
-		$prvDay = date('l',  (int) strtotime(date('Y-m-d', (int) strtotime('-1 day', strtotime($thisweek0)))));
+		$prvDay = date('l',  (int) strtotime(date('Y-m-d', (int) strtotime('-1 day', (int) strtotime($thisweek0)))));
 		$thisweek1 = date("Y-m-d", (int) strtotime("this $prvDay"));
 
 		// (Next Week) If Today is "Sunday" then "this Sunday" will give Today's date
@@ -1665,7 +1722,7 @@ class CustomView extends CRMEntity {
 			$nextweek0 = date("Y-m-d",(int) strtotime("+1 week $userPeferredDayOfTheWeek"));
 		else
 			$nextweek0 = date("Y-m-d", (int) strtotime("this $userPeferredDayOfTheWeek"));
-		$prvDay = date('l',  (int) strtotime(date('Y-m-d', (int) strtotime('-1 day', strtotime($nextweek0)))));
+		$prvDay = date('l',  (int) strtotime(date('Y-m-d', (int) strtotime('-1 day', (int) strtotime($nextweek0)))));
 		$nextweek1 = date("Y-m-d", (int) strtotime("+1 week $prvDay"));
 
 		$next7days = date("Y-m-d", (int) mktime(0, 0, 0, $m, $d + 6, $y));
@@ -1695,14 +1752,14 @@ class CustomView extends CRMEntity {
 			$nFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 6, 30, $y));
 			$pFq = date("Y-m-d", (int) mktime(0, 0, 0, 10, 1, $y - 1));
 			$pFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 12, 31, $y - 1));
-		} else if ($m > 3 and $m <= 6) {
+		} else if ($m <= 6) {
 			$pFq = date("Y-m-d", (int) mktime(0, 0, 0, 1, 1, $y));
 			$pFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 3, 31, $y));
 			$cFq = date("Y-m-d", (int) mktime(0, 0, 0, 4, 1, $y));
 			$cFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 6, 30, $y));
 			$nFq = date("Y-m-d", (int) mktime(0, 0, 0, 7, 1, $y));
 			$nFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 9, 30, $y));
-		} else if ($m > 6 and $m <= 9) {
+		} else if ($m <= 9) {
 			$pFq = date("Y-m-d", (int) mktime(0, 0, 0, 4, 1, $y));
 			$pFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 6, 30, $y));
 			$cFq = date("Y-m-d", (int) mktime(0, 0, 0, 7, 1, $y));
@@ -1830,16 +1887,17 @@ class CustomView extends CRMEntity {
 
 	/** to get the customview query for the given customview
 	 * @param int|string $viewid (custom view id):: type Integer
-	 * @param $listquery (List View Query):: type string
+	 * @param string|null $listquery (List View Query):: type string
 	 * @param string $module (Module Name):: type string
 	 * @returns  $query
-	 * @return string
+	 * @return string|null
 	 */
 	//CHANGE : TO IMPROVE PERFORMANCE
 	function getModifiedCvListQuery($viewid, $listquery, $module) {
+		$query = null;
 		if ($viewid != "" && $listquery != "") {
 
-			$listviewquery = substr($listquery, strpos($listquery, 'FROM'), strlen($listquery));
+			$listviewquery = substr($listquery, (int) strpos($listquery, 'FROM'), strlen($listquery));
 			if ($module == "Calendar" || $module == "Emails") {
 				$query = "select " . $this->getCvColumnListSQL($viewid) . ", vtiger_activity.activityid, vtiger_activity.activitytype as type, vtiger_activity.priority, case when (vtiger_activity.status not like '') then vtiger_activity.status else vtiger_activity.eventstatus end as status, vtiger_crmentity.crmid,vtiger_contactdetails.contactid " . $listviewquery;
 				if ($module == "Calendar")
@@ -1865,10 +1923,10 @@ class CustomView extends CRMEntity {
 			}
 			$stdfiltersql = $this->getCVStdFilterSQL($viewid);
 			$advfiltersql = $this->getCVAdvFilterSQL($viewid);
-			if (isset($stdfiltersql) && $stdfiltersql != '') {
+			if ($stdfiltersql != '') {
 				$query .= ' and ' . $stdfiltersql;
 			}
-			if (isset($advfiltersql) && $advfiltersql != '') {
+			if ($advfiltersql != '') {
 				$query .= ' and ' . $advfiltersql;
 			}
 		}
@@ -1877,23 +1935,24 @@ class CustomView extends CRMEntity {
 
 	/** to get the Key Metrics for the home page query for the given customview  to find the no of records
 	 * @param int|string $viewid (custom view id):: type Integer
-	 * @param $listquery (List View Query):: type string
+	 * @param string|null $listquery (List View Query):: type string
 	 * @param string $module (Module Name):: type string
 	 * @returns  $query
-	 * @return string
+	 * @return string|null
 	 */
 	function getMetricsCvListQuery($viewid, $listquery, $module) {
+		$query = null;
 		if ($viewid != "" && $listquery != "") {
-			$listviewquery = substr($listquery, strpos($listquery, 'FROM'), strlen($listquery));
+			$listviewquery = substr($listquery, (int) strpos($listquery, 'FROM'), strlen($listquery));
 
 			$query = "select count(*) AS count " . $listviewquery;
 
 			$stdfiltersql = $this->getCVStdFilterSQL($viewid);
 			$advfiltersql = $this->getCVAdvFilterSQL($viewid);
-			if (isset($stdfiltersql) && $stdfiltersql != '') {
+			if ($stdfiltersql != '') {
 				$query .= ' and ' . $stdfiltersql;
 			}
-			if (isset($advfiltersql) && $advfiltersql != '') {
+			if ($advfiltersql != '') {
 				$query .= ' and ' . $advfiltersql;
 			}
 		}
@@ -1909,6 +1968,7 @@ class CustomView extends CRMEntity {
 	  'content'=>$content,
 	  'cvid'=>$custom view id)
 	 * @param int|string $cvid
+	 * @return array<string, mixed>|null
 	 */
 	function getCustomActionDetails($cvid) {
 		global $adb;
@@ -1917,6 +1977,7 @@ class CustomView extends CRMEntity {
 		$sSQL .= " where vtiger_customaction.cvid=?";
 		$result = $adb->pquery($sSQL, array($cvid));
 
+		$calist = null;
 		while ($carow = $adb->fetch_array($result)) {
 			$calist["subject"] = $carow["subject"];
 			$calist["module"] = $carow["module"];
@@ -1930,6 +1991,10 @@ class CustomView extends CRMEntity {
 	 * and return the array
 	 */
 
+	/**
+	 * @param string $module
+	 * @return array<string, array<string, int|string>>
+	 */
 	function getCustomViewModuleInfo($module) {
 		global $adb;
 		global $current_language;
@@ -1956,6 +2021,7 @@ class CustomView extends CRMEntity {
 			$module = "Calendar";
 
 		$pre_block_label = '';
+		$lan_block_label = '';
 		while ($block_result = $adb->fetch_array($result)) {
 			$block_label = $block_result['blocklabel'];
 			$tabid = $block_result['tabid'];
@@ -1982,12 +2048,12 @@ class CustomView extends CRMEntity {
 	/**
 	 * Get the userid, status information of this custom view.
 	 *
-	 * @param int $viewid
-	 * @return Array
+	 * @var array<int|string, array{status: int|string|false, userid: int|string|false}|false>
 	 */
 	protected static $cvStatusAndUser = array();
 	/**
 	 * @param int|string $viewid
+	 * @return array{status: int|string|false, userid: int|string|false}|false
 	 */
 	function getStatusAndUserid($viewid) {
 		global $adb;
@@ -2019,6 +2085,7 @@ class CustomView extends CRMEntity {
 		$log->debug("Entering isPermittedCustomView($record_id,$action,$module) method....");
 
 		require('user_privileges/user_privileges_' . $current_user->id . '.php');
+		/** @var string|null $current_user_parent_role_seq */ // 管理者のファイルには無い
 		$permission = "yes";
 
 		if ($record_id != '') {
@@ -2114,6 +2181,7 @@ class CustomView extends CRMEntity {
 							array_push($parentRolelist, $userRole);
 
 							$userPrivilegeModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
+							/** @var string $userParentRoleSeq */
 							$userParentRoleSeq = $userPrivilegeModel->get('parent_role_seq');
 							$sql .= " AND ( vtiger_customview.userid = ? OR vtiger_customview.status = 0 OR vtiger_customview.status = 3
 											OR vtiger_customview.cvid IN (SELECT vtiger_cv2users.cvid FROM vtiger_cv2users WHERE vtiger_cv2users.userid=?)";
@@ -2145,6 +2213,7 @@ class CustomView extends CRMEntity {
 
 							$result = $adb->pquery($sql, $params);
 
+							$temp_result = array();
 							while ($row = $adb->fetchByAssoc($result)) {
 								$temp_result[] = $row['cvid'];
 							}
@@ -2178,6 +2247,10 @@ class CustomView extends CRMEntity {
 		return $permission;
 	}
 
+	/**
+	 * @param int|string $status
+	 * @return array<string, mixed>
+	 */
 	function isPermittedChangeStatus($status) {
 		global $current_user, $log;
 		global $current_language;
@@ -2185,8 +2258,11 @@ class CustomView extends CRMEntity {
 
 		$log->debug("Entering isPermittedChangeStatus($status) method..............");
 		require('user_privileges/user_privileges_' . $current_user->id . '.php');
+		/** @var bool $is_admin */
 		$status_details = Array();
 		if ($is_admin) {
+			$changed_status = null;
+			$status_label = null;
 			if ($status == CV_STATUS_PENDING) {
 				$changed_status = CV_STATUS_PUBLIC;
 				$status_label = $custom_strings['LBL_STATUS_PUBLIC_APPROVE'];

@@ -9,10 +9,16 @@
  *************************************************************************************/
 require_once 'vtlib/Vtiger/Cron.php';
 
+/**
+ * @phpstan-import-type ImportInfo from Import_Queue_Action
+ */
 class Import_Main_View extends Vtiger_View_Controller{
 
+	/** @var Vtiger_Request */
 	var $request;
+	/** @var Users_Record_Model */
 	var $user;
+	/** @var int|null */
 	var $numberOfRecords;
 
 	/**
@@ -24,6 +30,7 @@ class Import_Main_View extends Vtiger_View_Controller{
 
 	/**
 	 * @param Vtiger_Request $request
+	 * @param Users_Record_Model $user
 	 */
 	public function  __construct($request, $user) {
 		$this->request = $request;
@@ -33,6 +40,7 @@ class Import_Main_View extends Vtiger_View_Controller{
 	/**
 	 * @param Vtiger_Request $request
 	 * @return void
+	 * @param Users_Record_Model $user
 	 */
 	public static function import($request, $user) {
 		$importController = new Import_Main_View($request, $user);
@@ -61,6 +69,7 @@ class Import_Main_View extends Vtiger_View_Controller{
 
 	/**
 	 * @return void
+	 * @param bool $batchImport
 	 */
 	public function triggerImport($batchImport=false) {
 		$importInfo = Import_Queue_Action::getImportInfo($this->request->get('module'), $this->user);
@@ -82,6 +91,8 @@ class Import_Main_View extends Vtiger_View_Controller{
 
 	/**
 	 * @return void
+	 * @param ImportInfo|null $importInfo
+	 * @param Users_Record_Model $user
 	 */
 	public static function showImportStatus($importInfo, $user) {
 		if($importInfo == null) {
@@ -119,6 +130,8 @@ class Import_Main_View extends Vtiger_View_Controller{
 	/**
 	 * @param bool $continueImport
 	 * @return void
+	 * @param ImportInfo $importInfo
+	 * @param array<string, int|null> $importStatusCount
 	 */
 	public static function showCurrentStatus($importInfo, $importStatusCount, $continueImport) {
 		$moduleName = $importInfo['module'];
@@ -143,6 +156,8 @@ class Import_Main_View extends Vtiger_View_Controller{
 
 	/**
 	 * @return void
+	 * @param ImportInfo $importInfo
+	 * @param array<string, int|null> $importStatusCount
 	 */
 	public static function showResult($importInfo, $importStatusCount) {
 		$moduleName = $importInfo['module'];
@@ -151,6 +166,7 @@ class Import_Main_View extends Vtiger_View_Controller{
 
 		$viewer = new Vtiger_Viewer();
 
+		$skippedRecords = null;
 		$viewer->assign('SKIPPED_RECORDS',$skippedRecords);
 		$viewer->assign('FOR_MODULE', $moduleName);
 		$viewer->assign('MODULE', 'Import');
@@ -167,6 +183,8 @@ class Import_Main_View extends Vtiger_View_Controller{
 
 	/**
 	 * @return void
+	 * @param ImportInfo|null $importInfo
+	 * @param mixed $enableCronStatus リクエストの enable_cron（テンプレートに渡すだけ）
 	 */
 	public static function showScheduledStatus($importInfo, $enableCronStatus) {
 		$moduleName = $importInfo['module'];
@@ -214,6 +232,7 @@ class Import_Main_View extends Vtiger_View_Controller{
 			$importMap = new Import_Map_Model($map, $this->user);
 			$importMap->save();
 		}
+		return null;
 	}
 
 	/**

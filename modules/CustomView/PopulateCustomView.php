@@ -574,6 +574,7 @@ foreach($customviews as $key=>$customview)
 	  * @returns  $customviewid of the stored custom view :: Type integer
 	 * @param string $status
 	 * @param string $userid
+	 * @return int|false 採番できないときは false
 	 */
 function insertCustomView($viewname,$setdefault,$setmetrics,$cvmodule,$status,$userid)
 {
@@ -592,7 +593,7 @@ function insertCustomView($viewname,$setdefault,$setmetrics,$cvmodule,$status,$u
 }
 
 	/** to store the custom view columns of the customview in vtiger_cvcolumnlist table
-	  * @param $cvid :: Type Integer
+	  * @param int|false $CVid :: Type Integer
 	  * @param $columnlist :: Type Array of columnlists
 	 * @param list<string> $columnslist
 	 * @return void
@@ -612,7 +613,7 @@ function insertCvColumns($CVid,$columnslist)
 }
 
 	/** to store the custom view stdfilter of the customview in vtiger_cvstdfilter table
-	  * @param $cvid :: Type Integer
+	  * @param int|false $CVid :: Type Integer
 	  * @param string $filtercolumn($tablename:$columnname:$fieldname:$fieldlabel) :: Type String
 	  * @param string $filtercriteria(filter name) :: Type String
 	  * @param string $startdate :: Type String
@@ -632,7 +633,7 @@ function insertCvStdFilter($CVid,$filtercolumn,$filtercriteria,$startdate,$endda
 }
 
 	/** to store the custom view advfilter of the customview in vtiger_cvadvfilter table
-	  * @param $cvid :: Type Integer
+	  * @param int|false $CVid :: Type Integer
 	  * @param list<array<string, string>> $filters :: Type Array('columnname'=>$tablename:$columnname:$fieldname:$fieldlabel,'comparator'=>$comparator,'value'=>$value)
 	  * returns nothing
 	 * @return void

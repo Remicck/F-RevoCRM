@@ -10,8 +10,11 @@
 
 class Import_VCardReader_Reader extends Import_FileReader_Reader {
 
+	/** @var string */
 	protected $vCardPattern = '/BEGIN:VCARD.*?END:VCARD/si';
+	/** @var list<string> */
 	protected $skipLabels = array('BEGIN', 'END', 'VERSION');
+	/** @var string|false|null */
 	static $fileContents = null;
 
 	/**
@@ -21,6 +24,10 @@ class Import_VCardReader_Reader extends Import_FileReader_Reader {
 		return true;
 	}
 
+	/**
+	 * @param bool $hasHeader
+	 * @return array<string, bool|string>
+	 */
 	public function getFirstRowData($hasHeader=true) {
 		global $default_charset;
 
@@ -95,5 +102,6 @@ class Import_VCardReader_Reader extends Import_FileReader_Reader {
 			$fieldValues = array_values($mappedData);
 			$this->addRecordToDB($fieldNames, $fieldValues);
 		}
+		return null;
 	}
 }

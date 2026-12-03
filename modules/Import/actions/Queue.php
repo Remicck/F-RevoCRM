@@ -8,12 +8,22 @@
  * All Rights Reserved.
  *************************************************************************************/
 
+/**
+ * vtiger_import_queue の 1 行を getImportInfoFromResult() で変換した配列。
+ * field_mapping・default_values・merge_fields は JSON をデコードした値。
+ * @phpstan-type ImportInfo array{id: string, module: string|null, field_mapping: mixed, default_values: mixed, merge_type: string|null, merge_fields: mixed, user_id: string, status: string|null, lineitem_currency_id: string|null, paging: string|null}
+ */
 class Import_Queue_Action extends Vtiger_Action_Controller {
 
+	/** @var int */
 	static $IMPORT_STATUS_NONE = 0;
+	/** @var int */
 	static $IMPORT_STATUS_SCHEDULED = 1;
+	/** @var int */
 	static $IMPORT_STATUS_RUNNING = 2;
+	/** @var int */
 	static $IMPORT_STATUS_HALTED = 3;
+	/** @var int */
 	static $IMPORT_STATUS_COMPLETED = 4;
 
 	public function  __construct() {
@@ -28,6 +38,7 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * @param Vtiger_Request $request
+	 * @param Users|Users_Record_Model $user
 	 * @return void
 	 */
 	public static function add($request, $user) {
@@ -80,6 +91,7 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 	}
 	
 	/**
+	 * @param Users|Users_Record_Model $user
 	 * @param int|string $importId
 	 * @return void
 	 */
@@ -125,7 +137,8 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
-	 * @param int|string $importId
+	 * @param int|string|null $importId
+	 * @param Users|Users_Record_Model|int|string|null $userid
 	 * @return void
 	 */
 	public static function remove($importId, $userid = null) {
@@ -148,6 +161,7 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
+	 * @param Users|Users_Record_Model $user
 	 * @return void
 	 */
 	public static function removeForUser($user) {
@@ -157,6 +171,10 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 		}
 	}
 
+	/**
+	 * @param Users|Users_Record_Model $user
+	 * @return ImportInfo|null
+	 */
 	public static function getUserCurrentImportInfo($user) {
 		$db = PearDatabase::getInstance();
 
@@ -173,6 +191,8 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * @param string $module
+	 * @param Users|Users_Record_Model $user
+	 * @return ImportInfo|null
 	 */
 	public static function getImportInfo($module, $user) {
 		$db = PearDatabase::getInstance();
@@ -191,6 +211,7 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * @param int|string $importId
+	 * @return ImportInfo|null
 	 */
 	public static function getImportInfoById($importId) {
 		$db = PearDatabase::getInstance();
@@ -206,6 +227,10 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 		return null;
 	}
 
+	/**
+	 * @param int|false $status
+	 * @return array<int|string, ImportInfo>
+	 */
 	public static function getAll($status=false) {
 		$db = PearDatabase::getInstance();
 
@@ -227,15 +252,23 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 		return $scheduledImports;
 	}
 
+	/**
+	 * @param array<int|string, string|null> $rowData vtiger_import_queue の 1 行
+	 * @return ImportInfo
+	 */
 	static function getImportInfoFromResult($rowData) {
+		/** @var string $importId vtiger_import_queue.importid（NOT NULL） */
+		$importId = $rowData['importid'];
+		/** @var string $userId vtiger_import_queue.userid（NOT NULL） */
+		$userId = $rowData['userid'];
 		return array(
-			'id' => $rowData['importid'],
+			'id' => $importId,
 			'module' => getTabModuleName($rowData['tabid']),
 			'field_mapping' => Zend_Json::decode($rowData['field_mapping']),
 			'default_values' => Zend_Json::decode($rowData['default_values']),
 			'merge_type' => $rowData['merge_type'],
 			'merge_fields' => Zend_Json::decode($rowData['merge_fields']),
-			'user_id' => $rowData['userid'],
+			'user_id' => $userId,
 			'status' => $rowData['status'],
 			'lineitem_currency_id' => $rowData['lineitem_currency_id'],
 			'paging' => $rowData['paging']
@@ -244,6 +277,7 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * @param int|string $importId
+	 * @param int $status
 	 * @return void
 	 */
 	static function updateStatus($importId, $status) {
@@ -275,6 +309,7 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * @param int|string $importid
+	 * @return string|null
 	 */
 	static function getModulenameByImportid($importid) {
 		$db = PearDatabase::getInstance();

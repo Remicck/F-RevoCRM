@@ -10,6 +10,9 @@
 
 Class CustomView_EditAjax_View extends Vtiger_IndexAjax_View {
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'source_module', 'action' => 'DetailView');

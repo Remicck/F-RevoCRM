@@ -10,11 +10,16 @@
 
 class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 
+	/** @var string|null */
 	private $userName;
+	/** @var string|null */
 	private $password;
+	/** @var array<string, string> */
 	private $parameters = array();
 
+	/** @var string */
 	private $SERVICE_URI = 'https://api.twilio.com/2010-04-01/Accounts/{sid}/SMS/Messages';
+	/** @var list<array{name: string, label: string, type: string, picklistvalues?: array<int|string, string>}> */
 	private static $REQUIRED_PARAMETERS = array(array('name'=>'AccountSID','label'=>'Account SID','type'=>'text'),
 												array('name'=>'AuthToken','label'=>'Auth Token','type'=>'text'),
 												array('name'=>'From','label'=>'From','type'=>'text'));
@@ -29,7 +34,7 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 
 	/**
 	 * Function to get required parameters other than (userName, password)
-	 * @return array required parameters list
+	 * @return list<array{name: string, label: string, type: string, picklistvalues?: array<int|string, string>}>
 	 */
 	public function getRequiredParams() {
 		return self::$REQUIRED_PARAMETERS;
@@ -37,7 +42,8 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 
 	/**
 	 * Function to get service URL to use for a given type
-	 * @param string $type like SEND, PING, QUERY
+	 * @param string|false $type like SEND, PING, QUERY
+	 * @return string|false
 	 */
 	public function getServiceURL($type = false) {
 		$accountSID = $this->getParameter('AccountSID');
@@ -76,8 +82,8 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 	/**
 	 * Function to get parameter value
 	 * @param string $key
-	 * @param string $defaultValue
-	 * @return string value/$default value
+	 * @param string|false $defaultValue
+	 * @return string|false
 	 */
 	public function getParameter($key, $defaultValue = false) {
 		if(isset($this->parameters[$key])) {
@@ -88,9 +94,10 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 
 	/**
 	 * Function to prepare parameters
-	 * @return array parameters
+	 * @return array<string, string|false>
 	 */
 	protected function prepareParameters() {
+		$params = array();
 		foreach (self::$REQUIRED_PARAMETERS as $key=>$fieldInfo) {
 			$params[$fieldInfo['name']] = $this->getParameter($fieldInfo['name']);
 		}
@@ -100,7 +107,8 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 	/**
 	 * Function to handle SMS Send operation
 	 * @param string $message
-	 * @param mixed $toNumbers One or Array of numbers
+	 * @param string|array<int|string, string> $toNumbers One or Array of numbers
+	 * @return list<array<string, mixed>>
 	 */
 	public function send($message, $toNumbers) {
 		if(!is_array($toNumbers)) {
@@ -111,6 +119,7 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 		$httpClient->setHeaders(array('Authorization' => 'Basic '.base64_encode($params['AccountSID'].':'.$params['AuthToken'])));
 		
 		
+		$results = array();
 		foreach($toNumbers as $toNumber) {
 			$xmlResponse = $httpClient->doPost(array('From'=>$params['From'], 'To'=>$toNumber,'Body'=>$message));
 			
@@ -147,7 +156,7 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 
 	/**
 	 * Function to get query for status using messgae id
-	 * @param int|float $messageId
+	 * @param string $messageId
 	 * @return array<string, bool|int|string>
 	 */
 	public function query($messageId) {

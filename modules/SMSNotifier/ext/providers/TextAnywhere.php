@@ -13,12 +13,16 @@ include_once 'vtlib/Vtiger/Net/Client.php';
 
 class TextAnywhere implements ISMSProvider {
 
+	/** @var string|null */
 	private $_username;
+	/** @var string|null */
 	private $_password;
+	/** @var array<string, string> */
 	private $_parameters = array();
 
 	const SERVICE_URI = 'http://www.textapp.net/webservice/httpservice.aspx';
 
+	/** @var list<string> */
 	private static $REQUIRED_PARAMETERS = array('Originator', 'CharacterSet');
 
 	function __construct() {
@@ -42,7 +46,8 @@ class TextAnywhere implements ISMSProvider {
 
 	/**
 	 * @param string $key
-	 * @param string|bool $defvalue
+	 * @param string|false $defvalue
+	 * @return ($defvalue is string ? string : string|false)
 	 */
 	public function getParameter($key, $defvalue = false) {
 		if (isset($this->_parameters[$key])) {
@@ -89,6 +94,10 @@ class TextAnywhere implements ISMSProvider {
 		return $this->processQueryMessageResult($response, $number);
 	}
 
+	/**
+	 * @param array<int|string, string> $numbers
+	 * @return array<int|string, string>
+	 */
 	private function cleanNumbers($numbers) {
 		$pattern = '/[^\+\d]/';
 		$replacement = '';
@@ -109,7 +118,7 @@ class TextAnywhere implements ISMSProvider {
 	private function validEmail($email) {
 		$isValid = true;
 		$atIndex = strrpos($email, "@");
-		if (is_bool($atIndex) && !$atIndex) {
+		if ($atIndex === false) {
 			$isValid = false;
 		} else {
 			$domain = substr($email, $atIndex + 1);
@@ -147,6 +156,7 @@ class TextAnywhere implements ISMSProvider {
 
 	/**
 	 * @return int
+	 * @param string|false $originator
 	 */
 	private function getReplyMethodID($originator) {
 		if (substr($originator, 0, 1) === '+' && is_numeric(substr($originator, 1))) {
@@ -161,6 +171,8 @@ class TextAnywhere implements ISMSProvider {
 	/**
 	 * @param string $clientMessageReference
 	 * @param string $message
+	 * @param array<int|string, string> $tonumbers
+	 * @return string|false Vtiger_Net_Client::doPost() の応答（失敗時は false）
 	 */
 	private function sendMessage($clientMessageReference, $message, $tonumbers) {
 		$originator = $this->getParameter('Originator', '');
@@ -187,7 +199,7 @@ class TextAnywhere implements ISMSProvider {
 		$serviceURL = $serviceURL . 'destinations=' . urlencode(implode(',', $tonumbers)) . '&';
 		$serviceURL = $serviceURL . 'validity=' . urlencode('72') . '&';
 		$serviceURL = $serviceURL . 'characterSetID=' . urlencode($characterSetID) . '&';
-		$serviceURL = $serviceURL . 'replyMethodID=' . urlencode($replyMethodID) . '&';
+		$serviceURL = $serviceURL . 'replyMethodID=' . urlencode((string) $replyMethodID) . '&';
 		$serviceURL = $serviceURL . 'replyData=' . urlencode($replyData) . '&';
 		$serviceURL = $serviceURL . 'statusNotificationUrl=';
 
@@ -197,6 +209,9 @@ class TextAnywhere implements ISMSProvider {
 
 	/**
 	 * @param string $clientMessageReference
+	 * @param string|false $response Vtiger_Net_Client::doPost() の応答（失敗時は false）
+	 * @param array<int|string, string> $tonumbers
+	 * @return list<array<string, mixed>>
 	 */
 	private function processSendMessageResult($response, $clientMessageReference, $tonumbers) {
 		$results = array();
@@ -238,6 +253,7 @@ class TextAnywhere implements ISMSProvider {
 
 	/**
 	 * @param string $clientMessageReference
+	 * @return string|false Vtiger_Net_Client::doPost() の応答（失敗時は false）
 	 */
 	private function queryMessage($clientMessageReference) {
 		$serviceURL = $this->getServiceURL(self::SERVICE_QUERY);
@@ -252,6 +268,8 @@ class TextAnywhere implements ISMSProvider {
 
 	/**
 	 * @param string $number
+	 * @param string|false $response Vtiger_Net_Client::doPost() の応答（失敗時は false）
+	 * @return array<string, mixed>
 	 */
 	private function processQueryMessageResult($response, $number) {
 		$result = array();

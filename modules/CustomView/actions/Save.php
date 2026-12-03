@@ -9,6 +9,9 @@
  *************************************************************************************/
 
 class CustomView_Save_Action extends Vtiger_Action_Controller {
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'source_module', 'action' => 'DetailView');
@@ -35,7 +38,7 @@ class CustomView_Save_Action extends Vtiger_Action_Controller {
             Vtiger_ListView_Model::deleteParamsSession($listViewSessionKey, array('list_headers', 'orderby', 'sortorder'));
 			$response->setResult(array('id'=>$cvId, 'listviewurl'=>$moduleModel->getListViewUrl().'&viewname='.$cvId));
 		} else {
-			$response->setError(vtranslate('LBL_CUSTOM_VIEW_NAME_DUPLICATES_EXIST', $moduleName));
+			$response->setError(vtranslate('LBL_CUSTOM_VIEW_NAME_DUPLICATES_EXIST', $sourceModuleName));
 		}
 
 		$response->emit();

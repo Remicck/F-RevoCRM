@@ -10,15 +10,22 @@
 
 class Import_FileReader_Reader {
 
+	/** @var string */
 	var $status='success';
+	/** @var int */
 	var $numberOfRecordsRead = 0;
+	/** @var string */
 	var $errorMessage='';
+	/** @var Users|Users_Record_Model */
 	var $user;
+	/** @var Vtiger_Request */
 	var $request;
+	/** @var Vtiger_Module_Model */
 	var $moduleModel;
 
 	/**
 	 * @param Vtiger_Request $request
+	 * @param Users|Users_Record_Model $user
 	 */
 	public function  __construct($request, $user) {
 		$this->request = $request;
@@ -26,29 +33,38 @@ class Import_FileReader_Reader {
 		$this->moduleModel = Vtiger_Module_Model::getInstance($this->request->get('module'));
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getStatus() {
 		return $this->status;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getErrorMessage() {
 		return $this->errorMessage;
 	}
 
+	/**
+	 * @return int
+	 */
 	public function getNumberOfRecordsRead() {
 		return $this->numberOfRecordsRead;
 	}
 
 	/**
 	 * To set number of records read from CSV to DB
-	 * @param mixed $table
-	 * @param mixed $db
+	 * @param string $table
+	 * @param PearDatabase $db
 	 * @return void
 	 */
 	public function setNumberOfRecordsRead($table,$db){
 		$query = "SELECT count(*) AS count FROM $table";
 		$result = $db->pquery($query,array());
 		$count = $db->query_result($result,0,'count');
-		$this->numberOfRecordsRead = $count;
+		$this->numberOfRecordsRead = (int) $count;
 	}
 
 	/**
@@ -64,7 +80,8 @@ class Import_FileReader_Reader {
 	}
 
 	/**
-	 * @return null
+	 * @param bool $hasHeader
+	 * @return array<int|string, bool|string>|null
 	 */
 	public function getFirstRowData($hasHeader=true) {
 		return null;
@@ -99,6 +116,8 @@ class Import_FileReader_Reader {
 
 	/**
 	 * @param string|null $value
+	 * @param string $fromCharset
+	 * @param string $toCharset
 	 * @return bool|string
 	 */
 	public function convertCharacterEncoding($value, $fromCharset, $toCharset) {
@@ -111,10 +130,11 @@ class Import_FileReader_Reader {
 	}
 
 	/**
-	 * @return void
+	 * @return bool|null
 	 */
 	public function read() {
 		// Sub-class need to implement this
+		return null;
 	}
 
 	/**
@@ -176,8 +196,8 @@ class Import_FileReader_Reader {
 	}
 
 	/** Function returns the database column type of the field
-	 * @param $fieldObject <Vtiger_Field_Model>
-	 * @param $fieldTypes <Array> - fieldnames with column type
+	 * @param Vtiger_Field_Model $fieldObject <Vtiger_Field_Model>
+	 * @param array<int|string, string|null> $fieldTypes <Array> - fieldnames with column type
 	 * @return string - column name with type for sql creation of table
 	 */	
 	public function getDBColumnType($fieldObject,$fieldTypes){
@@ -206,7 +226,8 @@ class Import_FileReader_Reader {
 	}
 
 	/** Function returns array of columnnames and their column datatype
-	 * @return array
+	 * @param Vtiger_Module_Model|null $specificModuleModel
+	 * @return array<int|string, string|null>
 	 */
 	public function getModuleFieldDBColumnType($specificModuleModel = null) {
 		$moduleModel = $this->moduleModel;

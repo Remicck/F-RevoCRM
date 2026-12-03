@@ -13,29 +13,46 @@ ini_set("auto_detect_line_endings", true);
 
 class Import_Utils_Helper {
 
+	/** @var int */
 	static $AUTO_MERGE_NONE = 0;
+	/** @var int */
 	static $AUTO_MERGE_IGNORE = 1;
+	/** @var int */
 	static $AUTO_MERGE_OVERWRITE = 2;
+	/** @var int */
 	static $AUTO_MERGE_MERGEFIELDS = 3;
 
+	/** @var array<string, string> */
 	static $supportedFileEncoding = array('UTF-8'=>'UTF-8', 'CP932'=>'Shift-JIS(CP932)', 'ISO-8859-1'=>'ISO-8859-1');
+	/** @var array<string, string> */
 	static $supportedDelimiters = array(','=>'comma', ';'=>'semicolon', '|'=> 'Pipe', '^'=>'Caret');
+	/** @var list<string> */
 	static $supportedFileExtensions = array('csv','vcf');
 
+	/**
+	 * @return list<string>
+	 */
 	public static function getSupportedFileExtensions() {
 		return self::$supportedFileExtensions;
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	public static function getSupportedFileEncoding() {
 		return self::$supportedFileEncoding;
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	public static function getSupportedDelimiters() {
 		return self::$supportedDelimiters;
 	}
 
 	/**
 	 * @param string $moduleName
+	 * @return array<int, string>
 	 */
 	public static function getAutoMergeTypes($moduleName) {
 		$mergeTypes = array(self::$AUTO_MERGE_IGNORE => 'Skip');
@@ -46,6 +63,9 @@ class Import_Utils_Helper {
 		return $mergeTypes;
 	}
 
+	/**
+	 * @return mixed config.inc.php の $upload_maxsize
+	 */
 	public static function getMaxUploadSize() {
 		global $upload_maxsize;
 		return $upload_maxsize;
@@ -61,6 +81,7 @@ class Import_Utils_Helper {
 	}
 
 	/**
+	 * @param Users|Users_Record_Model $user
 	 * @return string
 	 */
 	public static function getImportFilePath($user) {
@@ -71,9 +92,11 @@ class Import_Utils_Helper {
 
 	/**
 	 * @param string $type
+	 * @return array{reader: string, classpath: string}|null
 	 */
 	public static function getFileReaderInfo($type) {
 		$configReader = new Import_Config_Model();
+		/** @var array<string, array{reader: string, classpath: string}> $importTypeConfig Import_Config_Model のコンストラクタで設定した値 */
 		$importTypeConfig = $configReader->get('importTypes');
 		if(isset($importTypeConfig[$type])) {
 			return $importTypeConfig[$type];
@@ -83,12 +106,14 @@ class Import_Utils_Helper {
 
 	/**
 	 * @param Vtiger_Request $request
-	 * @return object|null
+	 * @param Users|Users_Record_Model $user
+	 * @return Import_FileReader_Reader|Import_ICSReader_Reader|null
 	 */
 	public static function getFileReader($request, $user) {
 		$fileReaderInfo = self::getFileReaderInfo(mb_strtolower($request->get('type')));
 		if(!empty($fileReaderInfo)) {
 			require_once $fileReaderInfo['classpath'];
+			/** @var Import_FileReader_Reader|Import_ICSReader_Reader $fileReader Import_Config_Model の importTypes に書いたクラス */
 			$fileReader = new $fileReaderInfo['reader'] ($request, $user);
 		} else {
 			$fileReader = null;
@@ -97,10 +122,13 @@ class Import_Utils_Helper {
 	}
 
 	/**
+	 * @param Users|Users_Record_Model $user
+	 * @param int|string|null $importId
 	 * @return string
 	 */
 	public static function getDbTableName($user, $importId=null) {
 		$configReader = new Import_Config_Model();
+		/** @var string $userImportTablePrefix Import_Config_Model で定義した値 */
 		$userImportTablePrefix = $configReader->get('userImportTablePrefix');
 
 		$tableName = $userImportTablePrefix;
@@ -120,6 +148,7 @@ class Import_Utils_Helper {
 	}
 
 	/**
+	 * @param string $errorMessage
 	 * @param string|bool $errorDetails
 	 * @param array<string, string>|bool $customActions
 	 * @return void
@@ -136,17 +165,23 @@ class Import_Utils_Helper {
 	}
 
 	/**
+	 * @param array<int|string, string|null> $lockInfo vtiger_import_locks の行
 	 * @return void
 	 */
 	public static function showImportLockedError($lockInfo) {
-		$moduleName = getTabModuleName($lockInfo['tabid']);
-		$userName = getUserFullName($lockInfo['userid']);
+		/** @var string $tabId vtiger_import_locks.tabid（NOT NULL） */
+		$tabId = $lockInfo['tabid'];
+		/** @var string $lockUserId vtiger_import_locks.userid（NOT NULL） */
+		$lockUserId = $lockInfo['userid'];
+		$moduleName = getTabModuleName($tabId);
+		$userName = getUserFullName($lockUserId);
 		$errorMessage = sprintf(vtranslate('LBL_IMPORT_ERROR_MULTIPLE_ACCOUNTS'),$userName, vtranslate($moduleName));
 		self::showErrorPage($errorMessage);
 	}
 
 	/**
 	 * @param string $moduleName
+	 * @param Users|Users_Record_Model $user
 	 * @return void
 	 */
 	public static function showImportTableBlockedError($moduleName, $user) {
@@ -158,6 +193,7 @@ class Import_Utils_Helper {
 	}
 
 	/**
+	 * @param Users|Users_Record_Model $user
 	 * @return bool
 	 */
 	public static function isUserImportBlocked($user) {
@@ -174,6 +210,7 @@ class Import_Utils_Helper {
 	}
 
 	/**
+	 * @param Users|Users_Record_Model $user
 	 * @return void
 	 */
 	public static function clearUserImportInfo($user) {
@@ -187,6 +224,7 @@ class Import_Utils_Helper {
 
 	/**
 	 * @param string $module
+	 * @return array<int|string, string> Vtiger_Cache に入れた get_user_array() の戻り値
 	 */
 	public static function getAssignedToUserList($module) {
 		$cache = Vtiger_Cache::getInstance();
@@ -201,6 +239,7 @@ class Import_Utils_Helper {
 
 	/**
 	 * @param string $module
+	 * @return array<int|string, string> Vtiger_Cache に入れた get_group_array() の戻り値
 	 */
 	public static function getAssignedToGroupList($module) {
 		$cache = Vtiger_Cache::getInstance();
@@ -215,6 +254,7 @@ class Import_Utils_Helper {
 
 	/**
 	 * @param string $moduleName
+	 * @param int|string $assignToUserId
 	 * @return bool
 	 */
 	public static function hasAssignPrivilege($moduleName, $assignToUserId) {
@@ -285,8 +325,9 @@ class Import_Utils_Helper {
 
 	/**
 	 * To remove carriage return(\r) in end of every line and make the file neutral
-	 * @param mixed $uploadedFileName
-	 * @param mixed $temporaryFileName
+	 * @param string $uploadedFileName
+	 * @param string $temporaryFileName
+	 * @param string $delimiter
 	 * @return bool
 	 */
 	public static function neutralizeAndMoveFile($uploadedFileName, $temporaryFileName, $delimiter = ','){
@@ -301,6 +342,7 @@ class Import_Utils_Helper {
 	}
 
 	/**
+	 * @param int $error_code $_FILES の error（UPLOAD_ERR_*）
 	 * @return string
 	 */
 	static function fileUploadErrorMessage($error_code) {

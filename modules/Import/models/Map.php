@@ -10,16 +10,25 @@
 
 class Import_Map_Model extends Vtiger_Base_Model {
 
+	/** @var string */
 	static $tableName = 'vtiger_import_maps';
+	/** @var array<int|string, mixed> vtiger_import_maps の列名 => 値（content は「列見出し => 項目名」の配列） */
 	var $map;
+	/** @var Users|Users_Record_Model */
 	var $user;
 
+	/**
+	 * @param array<int|string, mixed> $map
+	 * @param Users|Users_Record_Model $user
+	 */
 	public function  __construct($map, $user) {
 		$this->map = $map;
 		$this->user = $user;
 	}
 
 	/**
+	 * @param array<int|string, string|null>|false $row vtiger_import_maps の 1 行
+	 * @param Users|Users_Record_Model $user
 	 * @return Import_Map_Model
 	 */
 	public static function getInstanceFromDb($row, $user) {
@@ -44,6 +53,7 @@ class Import_Map_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param int|string $mapId
 	 * @return void
 	 */
 	public static function markAsDeleted($mapId) {
@@ -51,17 +61,24 @@ class Import_Map_Model extends Vtiger_Base_Model {
 		$db->pquery('UPDATE vtiger_import_maps SET deleted=1 WHERE id=?', array($mapId));
 	}
 
+	/**
+	 * @return mixed vtiger_import_maps.id（保存前のマップには無い）
+	 */
 	public function getId() {
 		$map = $this->map;
 		return $map['id'];
 	}
 
+	/**
+	 * @return array<int|string, mixed>
+	 */
 	public function getAllValues() {
 		return $this->map;
 	}
 
 	/**
 	 * @param string $key
+	 * @return mixed
 	 */
 	public function getValue($key) {
 		$map = $this->map;
@@ -72,11 +89,12 @@ class Import_Map_Model extends Vtiger_Base_Model {
 	 * @return string|null
 	 */
 	public function getStringifiedContent() {
-		if(empty($this->map['content'])) return;
+		if(empty($this->map['content'])) return null;
+		/** @var array<int|string, string|null> $content 列見出し（または列番号） => 項目名 */
 		$content = $this->map['content'];
 		$keyValueStrings = array();
 		foreach($content as $key => $value) {
-			$key = str_replace('=', '/eq/', $key);
+			$key = str_replace('=', '/eq/', (string) $key);
 			$key = str_replace('&', '/amp/', $key);
 			$keyValueStrings[] = $key.'='.$value;
 		}
@@ -103,6 +121,7 @@ class Import_Map_Model extends Vtiger_Base_Model {
 
 	/**
 	 * @param string $moduleName
+	 * @return array<array-key, Import_Map_Model> vtiger_import_maps.id => マップ
 	 */
 	public static function getAllByModule($moduleName) {
 		global $current_user;

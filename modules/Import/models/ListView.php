@@ -15,7 +15,7 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of listview links for the module
-	 * @param array $linkParams
+	 * @param array<string, mixed> $linkParams
 	 * @return false - no List View Links needed on Import pages
 	 */
 	public function getListViewLinks($linkParams) {
@@ -24,7 +24,7 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of Mass actions for the module
-	 * @param array $linkParams
+	 * @param array<string, mixed> $linkParams
 	 * @return false - no List View Links needed on Import pages
 	 */
 	public function getListViewMassActions($linkParams) {
@@ -35,7 +35,7 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
 	 * @param int|string|null $importid
-	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array<int|string, Vtiger_Record_Model> - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel,$importid = null) {
 		$db = PearDatabase::getInstance();
@@ -44,7 +44,9 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 		$moduleFocus = CRMEntity::getInstance($moduleName);
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 
+		/** @var EnhancedQueryGenerator $queryGenerator getInstanceWith() で設定 */
 		$queryGenerator = $this->get('query_generator');
+		/** @var ListViewController $listViewContoller getInstanceWith() で設定 */
 		$listViewContoller = $this->get('listview_controller');
 
 		$searchParams = $this->get('search_params');
@@ -66,7 +68,6 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 		$orderBy = $this->get('orderby');
 		$sortOrder = $this->get('sortorder');
 		if(!empty($orderBy)) {
-			$queryGenerator = $this->get('query_generator');
 			$fieldModels = $queryGenerator->getModuleFields();
 			$orderByFieldModel = $fieldModels[$orderBy];
 			if($orderByFieldModel && ($orderByFieldModel->getFieldDataType() == Vtiger_Field_Model::REFERENCE_TYPE ||
@@ -83,6 +84,7 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 		$importedRecordIds = $this->getLastImportedRecord($importid);
 		$listViewRecordModels = array();
 		if(count($importedRecordIds) != 0) {
+			/** @var Vtiger_Module_Model $moduleModel getInstanceWith() で設定 */
 			$moduleModel = $this->get('module');
 			$listQuery .= ' AND '.$moduleModel->basetable.'.'.$moduleModel->basetableid.' IN ('. implode(',', $importedRecordIds).')';
 
@@ -115,12 +117,12 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list view entries
-	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return int|null
 	 */
 	public function getListViewCount() {
 		$db = PearDatabase::getInstance();
 
+		/** @var EnhancedQueryGenerator $queryGenerator getInstanceWith() で設定 */
 		$queryGenerator = $this->get('query_generator');
 
 		$searchKey = $this->get('search_key');
@@ -135,6 +137,7 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 
 		$importedRecordIds = $this->getLastImportedRecord();
 		if(count($importedRecordIds) != 0) {
+			/** @var Vtiger_Module_Model $moduleModel getInstanceWith() で設定 */
 			$moduleModel = $this->get('module');
 			$listQuery .= ' AND '.$moduleModel->basetable.'.'.$moduleModel->basetableid.' IN ('. implode(',', $importedRecordIds).')';
 		}
@@ -146,14 +149,15 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Static Function to get the Instance of Vtiger ListView model for a given module and custom view
 	 * @param string $moduleName - Module Name
-	 * @param int|float $viewId - Custom View Id
-	 * @return Vtiger_ListView_Model instance
+	 * @param int|string $viewId - Custom View Id
+	 * @return Import_ListView_Model instance
 	 */
 	public static function getInstanceWith($moduleName, $viewId='0') {
 		$db = PearDatabase::getInstance();
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 
 		$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'ListView', 'Import');
+		/** @var Import_ListView_Model $instance */
 		$instance = new $modelClassName();
 
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -170,6 +174,7 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * @param int|string|null $importid
+	 * @return list<string|null> vtiger_import_*.recordid
 	 */
 	public function getLastImportedRecord($importid = null) {
 		$db = PearDatabase::getInstance();

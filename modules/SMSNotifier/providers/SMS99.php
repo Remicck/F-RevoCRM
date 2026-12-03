@@ -10,12 +10,16 @@
 
 class SMSNotifier_SMS99_Provider implements SMSNotifier_ISMSProvider_Model {
 
+	/** @var string|null */
 	private $_username;
+	/** @var string|null */
 	private $_password;
+	/** @var array<string, string> */
 	private $_parameters = array();
 
 	const SERVICE_URI = 'http://labs.sms99.in/';
 
+	/** @var list<string> */
 	private static $REQUIRED_PARAMETERS = array('from');
 
 	function __construct() {
@@ -31,6 +35,8 @@ class SMSNotifier_SMS99_Provider implements SMSNotifier_ISMSProvider_Model {
 
 	/**
 	 * @return void
+	 * @param string $username
+	 * @param string $password
 	 */
 	public function setAuthParameters($username, $password) {
 		$this->_username = $username;
@@ -39,11 +45,18 @@ class SMSNotifier_SMS99_Provider implements SMSNotifier_ISMSProvider_Model {
 
 	/**
 	 * @return void
+	 * @param string $key
+	 * @param string $value
 	 */
 	public function setParameter($key, $value) {
 		$this->_parameters[$key] = $value;
 	}
 
+	/**
+	 * @param string $key
+	 * @param string|false $defvalue
+	 * @return string|false
+	 */
 	public function getParameter($key, $defvalue = false) {
 		if (isset($this->_parameters[$key])) {
 			return $this->_parameters[$key];
@@ -51,12 +64,16 @@ class SMSNotifier_SMS99_Provider implements SMSNotifier_ISMSProvider_Model {
 		return $defvalue;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public function getRequiredParams() {
 		return self::$REQUIRED_PARAMETERS;
 	}
 
 	/**
-	 * @return bool|string
+	 * @return string|false
+	 * @param string|false $type
 	 */
 	public function getServiceURL($type = false) {
 		if ($type) {
@@ -69,6 +86,9 @@ class SMSNotifier_SMS99_Provider implements SMSNotifier_ISMSProvider_Model {
 		return false;
 	}
 
+	/**
+	 * @return array<string, string|false>
+	 */
 	protected function prepareParameters() {
 		$params = array('username' => $this->_username, 'password' => $this->_password);
 		foreach (self::$REQUIRED_PARAMETERS as $key) {
@@ -77,6 +97,11 @@ class SMSNotifier_SMS99_Provider implements SMSNotifier_ISMSProvider_Model {
 		return $params;
 	}
 
+	/**
+	 * @param string $message
+	 * @param string|array<int|string, string> $tonumbers
+	 * @return array<int|string, array<string, mixed>>
+	 */
 	public function send($message, $tonumbers) {
 		if (!is_array($tonumbers)) {
 			$tonumbers = array($tonumbers);
@@ -112,6 +137,7 @@ class SMSNotifier_SMS99_Provider implements SMSNotifier_ISMSProvider_Model {
 
 	/**
 	 * @return array<string, int|string>
+	 * @param string $messageid
 	 */
 	public function query($messageid) {
 		$params = array('username' => $this->_username, 'password' => $this->_password, 'msgid' => $messageid);

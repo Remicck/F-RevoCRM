@@ -9,7 +9,9 @@
  *************************************************************************************/
 
 class Import_List_View extends Vtiger_Popup_View{
+	/** @var array<int|string, Vtiger_Record_Model>|false */
 	protected $listViewEntries = false;
+	/** @var array<string, Vtiger_Field_Model>|false */
 	protected $listViewHeaders = false;
 
 	public function  __construct() {
@@ -156,6 +158,7 @@ class Import_List_View extends Vtiger_Popup_View{
 	/**
 	 * Function to get listView count
 	 * @param Vtiger_Request $request
+	 * @return int|null
 	 */
 	function getListViewCount(Vtiger_Request $request){
 		$moduleName = $request->get('for_module');
@@ -174,6 +177,7 @@ class Import_List_View extends Vtiger_Popup_View{
 	/**
 	 * Function to get the page count for list
 	 * Returns: total number of pages
+	 * @return void
 	 */
 	function getPageCount(Vtiger_Request $request){
 		$listViewCount = $this->getListViewCount($request);

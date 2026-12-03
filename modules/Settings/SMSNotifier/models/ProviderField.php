@@ -12,7 +12,7 @@ class Settings_SMSNotifier_ProviderField_Model extends Settings_SMSNotifier_Fiel
 	
 	/**
 	 * Function to get all provider field models
-	 * @return array field models list 
+	 * @return array<string, array<string, Settings_SMSNotifier_Field_Model>> field models list 
 	 */
 	public static function getAll() {
 		$providers = SMSNotifier_Provider_Model::getAll();
@@ -30,8 +30,8 @@ class Settings_SMSNotifier_ProviderField_Model extends Settings_SMSNotifier_Fiel
 	
 	/**
 	 * Function to get all provider field models
-	 * @param object $provider provider instance
-	 * @return array field Info 
+	 * @param SMSNotifier_ISMSProvider_Model $provider provider instance
+	 * @return list<array{name: string, label: string, type: string, picklistvalues?: array<int|string, string>, value?: string, helpText?: string}> field Info 
 	 */
 	public static function getInstanceByProvider($provider) {
 		$fieldsInfo = $provider->getRequiredParams();
@@ -48,8 +48,8 @@ class Settings_SMSNotifier_ProviderField_Model extends Settings_SMSNotifier_Fiel
 
 	/**
 	 * Function returns all the field instance for a provider
-	 * @param object $provider
-	 * @return array of Objects>
+	 * @param SMSNotifier_ISMSProvider_Model $provider
+	 * @return array<string, Settings_SMSNotifier_Field_Model> of Objects>
 	 */
 	public static function getFieldInstanceByProvider($provider) {
 		$fieldsInfo = self::getInstanceByProvider($provider);
@@ -60,6 +60,10 @@ class Settings_SMSNotifier_ProviderField_Model extends Settings_SMSNotifier_Fiel
 		return $fieldModelsList;
 	}
 	
+	/**
+	 * @param string $providerName
+	 * @return string
+	 */
 	public static function getEditFieldTemplateName($providerName) {
 		$providerInstance = SMSNotifier_Provider_Model::getInstance($providerName);
 		if(method_exists($providerInstance,'getProviderEditFieldTemplateName')) {

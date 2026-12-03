@@ -10,6 +10,9 @@
 
 class CustomView_DeleteAjax_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'sourceModule', 'action' => 'DetailView');

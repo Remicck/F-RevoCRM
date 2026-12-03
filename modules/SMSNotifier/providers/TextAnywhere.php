@@ -10,12 +10,16 @@
 
 class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Model {
 
+	/** @var string|null */
 	private $userName;
+	/** @var string|null */
 	private $password;
+	/** @var array<string, string> */
 	private $parameters = array();
 
 	const SERVICE_URI = 'http://www.textapp.net/webservice/httpservice.aspx';
 
+	/** @var list<array{name: string, label: string, type: string, picklistvalues?: array<int|string, string>}> */
 	private static $REQUIRED_PARAMETERS = array(
 		array('name' => 'Originator', 'label' => 'Originator', 'type' => 'text'),
 		array('name' => 'CharacterSet', 'label' => 'CharacterSet', 'type' => 'picklist', 'picklistvalues' => array('1' => 'Unicode', '2' => 'GSM'))
@@ -35,6 +39,8 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 
 	/**
 	 * @return void
+	 * @param string $username
+	 * @param string $password
 	 */
 	public function setAuthParameters($username, $password) {
 		$this->userName = $username;
@@ -43,6 +49,8 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 
 	/**
 	 * @return void
+	 * @param string $key
+	 * @param string $value
 	 */
 	public function setParameter($key, $value) {
 		$this->parameters[$key] = $value;
@@ -50,7 +58,8 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 
 	/**
 	 * @param string $key
-	 * @param string|bool $defvalue
+	 * @param string|false $defvalue
+	 * @return ($defvalue is string ? string : string|false)
 	 */
 	public function getParameter($key, $defvalue = false) {
 		if (isset($this->parameters[$key])) {
@@ -59,12 +68,16 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		return $defvalue;
 	}
 
+	/**
+	 * @return list<array{name: string, label: string, type: string, picklistvalues?: array<int|string, string>}>
+	 */
 	public function getRequiredParams() {
 		return self::$REQUIRED_PARAMETERS;
 	}
 
 	/**
-	 * @return bool|string
+	 * @return string|false
+	 * @param string|false $type
 	 */
 	public function getServiceURL($type = false) {
 		if ($type) {
@@ -77,6 +90,11 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		return false;
 	}
 
+	/**
+	 * @param string $message
+	 * @param string|array<int|string, string> $tonumbers
+	 * @return list<array<string, mixed>>
+	 */
 	public function send($message, $tonumbers) {
 		if (!is_array($tonumbers)) {
 			$tonumbers = array($tonumbers);
@@ -88,6 +106,10 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		return $this->processSendMessageResult($response, $clientMessageReference, $tonumbers);
 	}
 
+	/**
+	 * @param string $messageid
+	 * @return array<string, mixed>
+	 */
 	public function query($messageid) {
 		$messageidSplit = split('--', $messageid);
 		$clientMessageReference = trim($messageidSplit[0]);
@@ -97,6 +119,10 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		return $this->processQueryMessageResult($response, $number);
 	}
 
+	/**
+	 * @param array<int|string, string> $numbers
+	 * @return array<int|string, string>
+	 */
 	private function cleanNumbers($numbers) {
 		$pattern = '/[^\+\d]/';
 		$replacement = '';
@@ -117,7 +143,7 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 	private function validEmail($email) {
 		$isValid = true;
 		$atIndex = strrpos($email, "@");
-		if (is_bool($atIndex) && !$atIndex) {
+		if ($atIndex === false) {
 			$isValid = false;
 		} else {
 			$domain = substr($email, $atIndex + 1);
@@ -155,6 +181,7 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 
 	/**
 	 * @return int
+	 * @param string|false $originator
 	 */
 	private function getReplyMethodID($originator) {
 		if (substr($originator, 0, 1) === '+' && is_numeric(substr($originator, 1))) {
@@ -169,6 +196,8 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 	/**
 	 * @param string $clientMessageReference
 	 * @param string $message
+	 * @param array<int|string, string> $tonumbers
+	 * @return string|false Vtiger_Net_Client::doPost() の応答（失敗時は false）
 	 */
 	private function sendMessage($clientMessageReference, $message, $tonumbers) {
 		$originator = $this->getParameter('Originator', '');
@@ -196,7 +225,7 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 		$serviceURL = $serviceURL . 'destinations=' . urlencode(implode(',', $tonumbers)) . '&';
 		$serviceURL = $serviceURL . 'validity=' . urlencode('72') . '&';
 		$serviceURL = $serviceURL . 'characterSetID=' . urlencode($characterSetID) . '&';
-		$serviceURL = $serviceURL . 'replyMethodID=' . urlencode($replyMethodID) . '&';
+		$serviceURL = $serviceURL . 'replyMethodID=' . urlencode((string) $replyMethodID) . '&';
 		$serviceURL = $serviceURL . 'replyData=' . urlencode($replyData) . '&';
 		$serviceURL = $serviceURL . 'statusNotificationUrl=';
 
@@ -206,6 +235,9 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 
 	/**
 	 * @param string $clientMessageReference
+	 * @param string|false $response Vtiger_Net_Client::doPost() の応答（失敗時は false）
+	 * @param array<int|string, string> $tonumbers
+	 * @return list<array<string, mixed>>
 	 */
 	private function processSendMessageResult($response, $clientMessageReference, $tonumbers) {
 		$results = array();
@@ -248,6 +280,7 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 
 	/**
 	 * @param string $clientMessageReference
+	 * @return string|false Vtiger_Net_Client::doPost() の応答（失敗時は false）
 	 */
 	private function queryMessage($clientMessageReference) {
 		$serviceURL = $this->getServiceURL(self::SERVICE_QUERY);
@@ -262,6 +295,8 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 
 	/**
 	 * @param string $number
+	 * @param string|false $response Vtiger_Net_Client::doPost() の応答（失敗時は false）
+	 * @return array<string, mixed>
 	 */
 	private function processQueryMessageResult($response, $number) {
 		$result = array();
