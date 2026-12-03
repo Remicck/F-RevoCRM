@@ -10,6 +10,7 @@
 	
 	/**
 	 * @param string $username
+	 * @param string $accessKey
 	 * @return Users
 	 */
 	function vtws_login($username,$accessKey){
@@ -41,13 +42,14 @@
 	
 	/**
 	 * @param int|string $userId
+	 * @return mixed
 	 */
 	function vtws_getActiveToken($userId){
 		global $adb;
 		
 		$sql = "select token from vtiger_ws_userauthtoken where userid=? and expiretime >= ?";
 		$result = $adb->pquery($sql,array($userId,time()));
-		if($result != null && isset($result)){
+		if($result != null){
 			if($adb->num_rows($result)>0){
 				return $adb->query_result($result,0,"token");
 			}
@@ -57,13 +59,14 @@
 	
 	/**
 	 * @param int|string $userId
+	 * @return mixed
 	 */
 	function vtws_getUserAccessKey($userId){
 		global $adb;
 		
 		$sql = "select accesskey from vtiger_users where id=?";
 		$result = $adb->pquery($sql,array($userId));
-		if($result != null && isset($result)){
+		if($result != null){
 			if($adb->num_rows($result)>0){
 				return $adb->query_result($result,0,"accesskey");
 			}

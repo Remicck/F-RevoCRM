@@ -12,6 +12,8 @@
 	
 	/**
 	 * @param string $query
+	 * @param Users $user
+	 * @return list<array<string, mixed>>|string
 	 */
 	function vtws_query($query,$user){
 		
@@ -39,6 +41,7 @@
 		
 		// Cache the instance for re-use
 		if(!isset($vtws_query_cache[$moduleName]['handler'])) {
+			/** @var WebserviceEntityOperation $handler */
 			$handler = new $handlerClass($webserviceObject,$user,$adb,$log);
 			$vtws_query_cache[$moduleName]['handler'] = $handler;
 		} else {

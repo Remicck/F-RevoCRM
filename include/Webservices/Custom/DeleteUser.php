@@ -11,7 +11,9 @@
  require_once("include/events/include.inc");
 /**
  * @author MAK
- * @param int|string $id
+ * @param string $id
+ * @param string $newOwnerId
+ * @param Users $user
  * @return array<string, string>
  */
 
@@ -23,6 +25,7 @@ function vtws_deleteUser($id, $newOwnerId,$user){
 
 		require_once $handlerPath;
 
+		/** @var WebserviceEntityOperation $handler */
 		$handler = new $handlerClass($webserviceObject,$user,$adb,$log);
 		$meta = $handler->getMeta();
 		$entityName = $meta->getObjectEntityName($id);
@@ -46,7 +49,7 @@ function vtws_deleteUser($id, $newOwnerId,$user){
 		$idComponents = vtws_getIdComponents($id);
 		if(!$meta->exists($idComponents[1])){
 			throw new WebServiceException(WebServiceErrorCode::$RECORDNOTFOUND,
-					"Record you are trying to access is not found, idComponent = ".$idComponents);
+					"Record you are trying to access is not found, idComponent = ".$id);
 		}
 
 		if($meta->hasWriteAccess()!==true){

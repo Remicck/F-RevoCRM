@@ -9,7 +9,9 @@
  *************************************************************************************/
 	
 	/**
-	 * @param int|string $id
+	 * @param string $id
+	 * @param Users $user
+	 * @return array<string, string>
 	 */
 	function vtws_delete($id,$user){
 		global $log,$adb;
@@ -19,6 +21,7 @@
 		
 		require_once $handlerPath;
 		
+		/** @var WebserviceEntityOperation $handler */
 		$handler = new $handlerClass($webserviceObject,$user,$adb,$log);
 		$meta = $handler->getMeta();
 		$entityName = $meta->getObjectEntityName($id);

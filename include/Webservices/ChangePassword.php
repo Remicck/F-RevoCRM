@@ -16,7 +16,7 @@
 
 /**
  *
- * @param $id WebserviceId
+ * @param string $id WebserviceId
  * @param String $oldPassword
  * @param String $newPassword
  * @param String $confirmPassword
@@ -67,5 +67,6 @@ function vtws_changePassword($id, $oldPassword, $newPassword, $confirmPassword, 
 		VTWS_PreserveGlobal::flush();
 		return array('message' => 'Changed password successfully');
 	}
+	return null;
 }
 ?>

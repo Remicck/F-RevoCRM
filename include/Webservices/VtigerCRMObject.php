@@ -10,9 +10,16 @@
 
 class VtigerCRMObject{
 	
+	/** @var string */
 	private $moduleName ;
+	/** @var int|string|null */
 	private $moduleId ;
+	/** @var CRMEntity */
 	private $instance ;
+	/**
+	 * @param string|int $moduleCredential module name, or tabid when $isId is true
+	 * @param bool $isId
+	 */
 	function __construct($moduleCredential, $isId=false)
 	{
 		
@@ -27,6 +34,8 @@ class VtigerCRMObject{
 		$this->getInstance();
 	}
 	/**
+	 * @param int|string $moduleCredential
+	 * @param bool $isId
 	 * @return void
 	 */
 	function VtigerCRMObject($moduleCredential, $isId=false){
@@ -36,14 +45,23 @@ class VtigerCRMObject{
 		self::__construct($moduleCredential, $isId);
 	}
 	
+	/**
+	 * @return string
+	 */
 	public function getModuleName(){
 		return $this->moduleName;
 	}
 	
+	/**
+	 * @return int|string|null
+	 */
 	public function getModuleId(){
 		return $this->moduleId;
 	}
 	
+	/**
+	 * @return CRMEntity
+	 */
 	public function getInstance(){
 		if($this->instance == null){
 			$this->instance = $this->getModuleClassInstance($this->moduleName);
@@ -51,6 +69,9 @@ class VtigerCRMObject{
 		return $this->instance;
 	}
 	
+	/**
+	 * @return int|string|null
+	 */
 	public function getObjectId(){
 		if($this->instance==null){
 			$this->getInstance();
@@ -78,6 +99,10 @@ class VtigerCRMObject{
 		return strtoupper($first).substr($str,1);
 	}
 	
+	/**
+	 * @param string $objectName
+	 * @return string|null
+	 */
 	private function getObjectTypeId($objectName){
 		
 		// Use getTabid API
@@ -107,12 +132,19 @@ class VtigerCRMObject{
 		return CRMEntity::getInstance($moduleName);
 	}
 	
+	/**
+	 * @param int|string $moduleId
+	 * @return string|null
+	 */
 	private function getObjectTypeName($moduleId){
 		
 		return getTabModuleName($moduleId);
 		
 	}
 	
+	/**
+	 * @return string
+	 */
 	private function getTabName(){
 		if($this->moduleName == 'Events'){
 			return 'Calendar';
@@ -136,6 +168,7 @@ class VtigerCRMObject{
 	}
 	
 	/**
+	 * @param array<string, mixed> $element
 	 * @return bool
 	 */
 	public function create($element){
@@ -154,6 +187,7 @@ class VtigerCRMObject{
 	}
 	
 	/**
+	 * @param array<string, mixed> $element
 	 * @return bool
 	 */
 	public function update($element){
@@ -178,6 +212,7 @@ class VtigerCRMObject{
 	}
 	
 	/**
+	 * @param array<string, mixed> $element
 	 * @return bool
 	 */
 	public function revise($element){
@@ -217,12 +252,16 @@ class VtigerCRMObject{
 		global $adb;
 		$error = false;
 		$adb->startTransaction();
+		$returnid = null;
 		DeleteEntity($this->getTabName(), $this->getTabName(), $this->instance, $id,$returnid);
 		$error = $adb->hasFailedTransaction();
 		$adb->completeTransaction();
 		return !$error;
 	}
 	
+	/**
+	 * @return array<string, mixed>
+	 */
 	public function getFields(){
 		return $this->instance->column_fields;
 	}
@@ -237,7 +276,7 @@ class VtigerCRMObject{
 		$exists = false;
 		$sql = "select * from vtiger_crmentity where crmid=? and deleted=0";
 		$result = $adb->pquery($sql , array($id));
-		if($result != null && isset($result)){
+		if($result != null){
 			if($adb->num_rows($result)>0){
 				$exists = true;
 			}
@@ -247,6 +286,7 @@ class VtigerCRMObject{
 	
 	/**
 	 * @param int|string $id
+	 * @return mixed
 	 */
 	function getSEType($id){
 		global $adb;
@@ -254,7 +294,7 @@ class VtigerCRMObject{
 		$seType = null;
 		$sql = "select * from vtiger_crmentity where crmid=? and deleted=0";
 		$result = $adb->pquery($sql , array($id));
-		if($result != null && isset($result)){
+		if($result != null){
 			if($adb->num_rows($result)>0){
 				$seType = $adb->query_result($result,0,"setype");
 			}

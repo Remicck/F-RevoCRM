@@ -9,14 +9,18 @@
  *************************************************************************************/
 
 class VtigerCRMActorMeta extends EntityMeta {
+	/** @var PearDatabase */
 	protected $pearDB;
+	/** @var array<string, array<string, array{fieldtypeid: int|string, table_name: string, field_name: string, fieldtype: string}|'null'>> */
 	protected static $fieldTypeMapping = array();
+	/** @var array<int|string, list<string>> */
 	protected static $referenceTypeMapping = array();
 	
 	/**
 	 * @param string $tableName
 	 * @param VtigerWebserviceObject $webserviceObject
 	 * @param PearDatabase $adb
+	 * @param Users $user
 	 */
 	function __construct($tableName,$webserviceObject,$adb,$user)
 	{
@@ -33,6 +37,7 @@ class VtigerCRMActorMeta extends EntityMeta {
 	 * @param string $tableName
 	 * @param VtigerWebserviceObject $webserviceObject
 	 * @param PearDatabase $adb
+	 * @param Users $user
 	 * @return void
 	 */
 	function VtigerCRMActorMeta($tableName,$webserviceObject,$adb,$user){
@@ -42,6 +47,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		self::__construct($tableName,$webserviceObject,$adb,$user);
 	}
     
+    /**
+     * @return string|null
+     */
     public function getIdColumn() {
         if($this->idColumn === null) {
             $this->getModuleFields();
@@ -49,10 +57,16 @@ class VtigerCRMActorMeta extends EntityMeta {
         return parent::getIdColumn();
     }
     
+    /**
+     * @return string|null
+     */
     public function getObectIndexColumn() {
         return $this->getIdColumn();
     }
     
+	/**
+	 * @return array<string, string|null>|null
+	 */
 	public function getEntityTableIndexList() {
         if($this->tableIndexList === null){
             $this->tableIndexList = array($this->baseTable=>$this->getIdColumn());
@@ -61,6 +75,9 @@ class VtigerCRMActorMeta extends EntityMeta {
         return parent::getEntityTableIndexList();
     }
     
+	/**
+	 * @return array<string, WebserviceField>
+	 */
 	public function getModuleFields() {
 		if ($this->moduleFields === null) {
 			$fieldList = $this->getTableFieldList($this->baseTable);
@@ -106,7 +123,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 	}
 	
 	/**
+	 * @param ADOFieldObject $dbField
 	 * @param string $tableName
+	 * @return array<string, mixed>
 	 */
 	protected function getFieldArrayFromDBField($dbField,$tableName){
 		$field = array();
@@ -137,7 +156,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 	}
 	
 	/**
+	 * @param ADOFieldObject $dbField
 	 * @param string $tableName
+	 * @return list<string>
 	 */
 	protected function getReferenceList($dbField, $tableName){
 		static $referenceList = array();
@@ -169,7 +190,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 	}
 	
 	/**
+	 * @param ADOFieldObject $dbField
 	 * @param string $tableName
+	 * @return string|null
 	 */
 	protected function getFieldType($dbField,$tableName){
 		
@@ -201,6 +224,7 @@ class VtigerCRMActorMeta extends EntityMeta {
 	}
 	
 	/**
+	 * @param string $type
 	 * @return string
 	 */
 	protected function getTypeOfDataForType($type){
@@ -220,6 +244,10 @@ class VtigerCRMActorMeta extends EntityMeta {
 		}
 	}
 	
+	/**
+	 * @param string $type
+	 * @return string
+	 */
 	protected function getFieldDataTypeFromDBType($type){
 		switch($type){
 			case 'date': return 'date';
@@ -237,6 +265,8 @@ class VtigerCRMActorMeta extends EntityMeta {
 	}
 	
 	/**
+	 * @param string $operation
+	 * @param string $webserviceId
 	 * @return bool
 	 */
 	public function hasPermission($operation,$webserviceId){
@@ -251,6 +281,7 @@ class VtigerCRMActorMeta extends EntityMeta {
 	}
 	
 	/**
+	 * @param string $ownerWebserviceId
 	 * @return bool
 	 */
 	public function hasAssignPrivilege($ownerWebserviceId){
@@ -313,13 +344,23 @@ class VtigerCRMActorMeta extends EntityMeta {
 		}
 	}
 	
+	/**
+	 * @return string
+	 */
 	public function getEntityName(){
 		return $this->webserviceObject->getEntityName();
 	}
+	/**
+	 * @return int|string
+	 */
 	public function getEntityId(){
 		return $this->webserviceObject->getEntityId();
 	}
 	
+	/**
+	 * @param string $webserviceId
+	 * @return string|null
+	 */
 	function getObjectEntityName($webserviceId){
 		
 		$idComponents = vtws_getIdComponents($webserviceId);
@@ -339,7 +380,7 @@ class VtigerCRMActorMeta extends EntityMeta {
 		$exists = false;
 		$sql = 'select 1 from '.$this->baseTable.' where '.$this->getObectIndexColumn().'=?';
 		$result = $this->pearDB->pquery($sql , array($recordId));
-		if($result != null && isset($result)){
+		if($result != null){
 			if($this->pearDB->num_rows($result)>0){
 				$exists = true;
 			}
@@ -347,6 +388,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 		return $exists;
 	}
 	
+	/**
+	 * @return string
+	 */
 	public function getNameFields(){
 		$query = "select name_fields from vtiger_ws_entity_name where entity_id = ?";
 		$result = $this->pearDB->pquery($query, array($this->objectId));
@@ -360,6 +404,10 @@ class VtigerCRMActorMeta extends EntityMeta {
 		return $fieldNames;
 	}
 	
+	/**
+	 * @param string $webserviceId
+	 * @return string
+	 */
 	public function getName($webserviceId){
 		
 		$idComponents = vtws_getIdComponents($webserviceId);

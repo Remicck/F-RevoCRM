@@ -12,6 +12,10 @@ include_once 'include/Webservices/QueryRelated.php';
 
 /**
  * @param int|string $id
+ * @param string $relatedType
+ * @param string $relatedLabel
+ * @param Users $user
+ * @return list<array<string, mixed>>|string
  */
 function vtws_retrieve_related($id, $relatedType, $relatedLabel, $user) {
     $query = 'SELECT * FROM ' . $relatedType;

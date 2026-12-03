@@ -15,11 +15,17 @@
  * @author MAK
  */
 class RelatedModuleMeta {
+	/** @var string */
 	private $module;
+	/** @var string */
 	private $relatedModule;
+	/** @var int */
 	private $CAMPAIGNCONTACTREL = 1;
+	/** @var int */
 	private $PRODUCTQUOTESREL = 2;
+	/** @var int */
 	private $PRODUCTINVOICEREL = 3;
+	/** @var int */
 	private $PRODUCTPURCHASEORDERREL = 4;
 	
 	/**
@@ -33,8 +39,8 @@ class RelatedModuleMeta {
 
 	/**
 	 *
-	 * @param mixed $module
-	 * @param mixed $relatedModule
+	 * @param string $module
+	 * @param string $relatedModule
 	 * @return RelatedModuleMeta 
 	 */
 	public static function getInstance($module, $relatedModule) {
@@ -65,6 +71,7 @@ class RelatedModuleMeta {
 				$productPurchaseOrder)) {
 			return $this->getRelationMetaInfo($this->PRODUCTPURCHASEORDERREL);
 		}
+		return null;
 	}
 
 	/**
@@ -94,6 +101,7 @@ class RelatedModuleMeta {
 					'PurchaseOrder' => 'id'
 				);
 		}
+		return null;
 	}
 }
 ?>

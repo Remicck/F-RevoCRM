@@ -9,6 +9,7 @@
  *************************************************************************************/
 	
 	/**
+	 * @param Zend_Json $json
 	 * @return void
 	 */
 	function setBuiltIn($json){
@@ -16,7 +17,9 @@
 	}
 	
 	class OperationManager{
+		/** @var string */
 		private $format;
+		/** @var array<string, array{includePath: string, class: string, encodeMethod: string, decodeMethod: string, postCreate: callable-string}> */
 		private $formatsData=array(
 			"json"=>array(
 				"includePath"=>"include/Zend/Json.php",
@@ -26,21 +29,35 @@
 				"postCreate"=>"setBuiltIn"
 			)
 		);
+		/** @var mixed */
 		private $operationMeta = null;
+		/** @var array<string, array{encode: array{object, string}, decode: array{object, string}}> */
 		private $formatObjects ;
+		/** @var array<string, array{object, string}> */
 		private $inParamProcess ;
+		/** @var SessionManager */
 		private $sessionManager;
+		/** @var PearDatabase */
 		private $pearDB;
+		/** @var string */
 		private $operationName;
+		/** @var string */
 		private $type;
+		/** @var string */
 		private $handlerPath;
+		/** @var callable-string */
 		private $handlerMethod;
+		/** @var int|string */
 		private $preLogin;
+		/** @var int|string */
 		private $operationId;
+		/** @var list<array<string, string>> */
 		private $operationParams;
 		/**
 		 * @param PearDatabase $adb
+		 * @param string $operationName
 		 * @param string $format
+		 * @param SessionManager $sessionManager
 		 */
 		function __construct($adb,$operationName,$format, $sessionManager)
 		{
@@ -66,7 +83,9 @@
 		}
 		/**
 		 * @param PearDatabase $adb
+		 * @param string $operationName
 		 * @param string $format
+		 * @param SessionManager $sessionManager
 		 * @return void
 		 */
 		function OperationManager($adb,$operationName,$format, $sessionManager){
@@ -85,6 +104,7 @@
 		}
 		
 		/**
+		 * @param string $operationName
 		 * @return void
 		 */
 		private function fillOperationDetails($operationName){
@@ -125,6 +145,9 @@
 			}
 		}
 		
+		/**
+		 * @return array<mixed>
+		 */
 		public function getOperationInput(){
 			$type = strtolower($this->type);
 			switch($type){
@@ -137,10 +160,18 @@
 			}
 		}
 		
+		/**
+		 * @param array<mixed> $input
+		 * @return array<string, mixed>
+		 */
 		function sanitizeOperation($input){
 			return $this->sanitizeInputForType($input);
 		}
 		
+		/**
+		 * @param array<mixed> $input
+		 * @return array<string, mixed>
+		 */
 		function sanitizeInputForType($input){
 			
 			$sanitizedInput = array();
@@ -152,6 +183,11 @@
 			return $sanitizedInput;
 		}
 		
+		/**
+		 * @param string $type
+		 * @param mixed $value
+		 * @return mixed
+		 */
 		function handleType($type,$value){
 			$result = null;
 			$value = stripslashes($value);
@@ -164,6 +200,11 @@
 			return $result;
 		}
 		
+		/**
+		 * @param array<string, mixed> $params
+		 * @param Users|null $user
+		 * @return mixed
+		 */
 		function runOperation($params,$user){
 			global $API_VERSION;
 			$funcArgs = array();//PHP8の場合はArrayのKeyを参照してエラーが発生するため、Keyを削除する
@@ -176,6 +217,7 @@
 					$params['user'] = $user;
 					return call_user_func_array($this->handlerMethod,$params);
 				}else{
+					/** @var Users|array<mixed> $userDetails */
 					$userDetails = call_user_func_array($this->handlerMethod,$params);
 					if(is_array($userDetails)){
 						return $userDetails;
@@ -214,10 +256,17 @@
 			
 		}
 		
+		/**
+		 * @param mixed $param
+		 * @return string
+		 */
 		function encode($param){
 			return call_user_func($this->formatObjects[$this->format]["encode"],$param);
 		}
 		
+		/**
+		 * @return list<string>
+		 */
 		function getOperationIncludes(){
 			$includes = array();
 			array_push($includes,$this->handlerPath);

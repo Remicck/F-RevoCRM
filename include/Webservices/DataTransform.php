@@ -10,10 +10,18 @@
 
 	class DataTransform{
 
+		/** @var string */
 		public static $recordString = "record_id";
+		/** @var string */
 		public static $recordModuleString = 'record_module';
+		/** @var string */
 		public static $recordSource = 'WEBSERVICE';
 
+		/**
+		 * @param array<string, mixed> $row
+		 * @param EntityMeta $meta
+		 * @return array<string, mixed>
+		 */
 		static function sanitizeDataWithColumn($row,$meta){
 
 			$newRow = array();
@@ -30,6 +38,11 @@
 			return $newRow;
 		}
 
+		/**
+		 * @param array<string, mixed> $row
+		 * @param EntityMeta $meta
+		 * @return array<string, mixed>
+		 */
 		static function sanitizeDataWithCountColumn($row,$meta){
 			$newRow = array();
 			foreach($row as $col=>$val){
@@ -38,6 +51,11 @@
 			return $newRow;
 		}
 
+		/**
+		 * @param array<string, mixed> $row
+		 * @param EntityMeta $meta
+		 * @return array<string, mixed>
+		 */
 		static function filterAndSanitize($row,$meta){
 			$recordLabel = $row['label'];
 			$row = DataTransform::filterAllColumns($row,$meta);
@@ -49,7 +67,10 @@
 		}
 
 		/**
+		 * @param array<string, mixed> $newRow
+		 * @param EntityMeta $meta
 		 * @param bool|null $t
+		 * @return array<string, mixed>
 		 */
 		static function sanitizeData($newRow,$meta,$t=null){
 
@@ -60,6 +81,11 @@
 			return $newRow;
 		}
 
+		/**
+		 * @param array<string, mixed> $row
+		 * @param EntityMeta $meta
+		 * @return array<string, mixed>
+		 */
 		static function sanitizeForInsert($row,$meta){
 			global $adb;
 			$associatedToUser = false;
@@ -152,6 +178,11 @@
 
 		}
 
+		/**
+		 * @param array<string, mixed> $row
+		 * @param EntityMeta $meta
+		 * @return array<string, mixed>
+		 */
 		static function filterAllColumns($row,$meta){
 
 			$recordString = DataTransform::$recordString;
@@ -168,6 +199,11 @@
 
 		}
 
+		/**
+		 * @param array<string, mixed> $row
+		 * @param EntityMeta $meta
+		 * @return array<string, mixed>
+		 */
 		static function sanitizeFields($row,$meta){
 			$default_charset = VTWS_PreserveGlobal::getGlobal('default_charset');
 			$recordString = DataTransform::$recordString;
@@ -206,6 +242,11 @@
 			return $row;
 		}
 
+		/**
+		 * @param array<string, mixed> $row
+		 * @param EntityMeta $meta
+		 * @return array<string, mixed>
+		 */
 		static function sanitizeReferences($row,$meta){
 			global $adb,$log;
 			$references = $meta->getReferenceFieldDetails();
@@ -224,6 +265,7 @@
 
 						require_once $handlerPath;
 
+						/** @var WebserviceEntityOperation $handler */
 						$handler = new $handlerClass($webserviceObject,$meta->getUser(),$adb,$log);
 						$entityMeta = $handler->getMeta();
 						if($entityMeta->exists($row[$field])){
@@ -246,7 +288,10 @@
 		}
 
 		/**
+		 * @param array<string, mixed> $row
+		 * @param EntityMeta $meta
 		 * @param bool|null $t
+		 * @return array<string, mixed>
 		 */
 		static function sanitizeOwnerFields($row,$meta,$t=null){
 			global $adb;
@@ -265,9 +310,9 @@
         
         /**
          * Function to attach the image/file ids in retrieve/query operations
-         * @param mixed $row
-         * @param mixed $meta
-         * @return array
+         * @param array<string, mixed> $row
+         * @param EntityMeta $meta
+         * @return array<string, mixed>
          */
         static function sanitizeFileFieldsForIds($row, $meta) {
             $moduleFields = $meta->getModuleFields();
@@ -294,6 +339,11 @@
             return $row;
         }
 
+		/**
+		 * @param array<string, mixed> $row
+		 * @param EntityMeta $meta
+		 * @return array<string, mixed>
+		 */
 		static function sanitizeDateFieldsForInsert($row,$meta){
 			global $current_user;
 			$moduleFields = $meta->getModuleFields();
@@ -308,6 +358,11 @@
 			return $row;
 		}
 
+		/**
+		 * @param array<string, mixed> $row
+		 * @param EntityMeta $meta
+		 * @return array<string, mixed>
+		 */
 		static function sanitizeCurrencyFieldsForInsert($row,$meta){
 			global $current_user;
 			$moduleFields = $meta->getModuleFields();

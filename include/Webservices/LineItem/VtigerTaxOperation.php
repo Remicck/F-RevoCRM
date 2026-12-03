@@ -34,10 +34,11 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 	 */
 	public function __construct($webserviceObject, $user, $adb, $log) {
 		parent::__construct($webserviceObject,$user,$adb,$log);
-		$this->entityTableName = $this->getActorTables();
-		if($this->entityTableName === null){
+		$entityTableName = $this->getActorTables();
+		if($entityTableName === null){
 			throw new WebServiceException(WebServiceErrorCode::$UNKOWNENTITY,"Entity is not associated with any tables");
 		}
+		$this->entityTableName = $entityTableName;
 		$this->meta = new VtigerTaxMeta($this->entityTableName,$webserviceObject,$adb,$user);
 		$this->moduleFields = null;
 	}
@@ -48,7 +49,9 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 	public function create($elementType, $taxElement) {
 		$element = $this->restrictFields($taxElement);
 
-		$taxFormula = $taxElement[$taxElement['taxname'].'_formula'];
+		/** @var string $taxElementName */
+		$taxElementName = $taxElement['taxname'];
+		$taxFormula = $taxElement[$taxElementName.'_formula'];
 		if (!$taxFormula) {
 			$taxFormula = $taxElement['formula'];
 		}
@@ -105,6 +108,9 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 		$result = $this->pearDB->pquery($sql, $params);
 	}
 
+	/**
+	 * @return string|null
+	 */
 	private function getCurrentTaxName() {
 		$sql = 'select taxname from vtiger_inventorytaxinfo order by taxid desc limit 1';
 		$params = array();
@@ -112,15 +118,16 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 		$it = new SqlResultIterator($this->pearDB, $result);
 		$currentTaxName = null;
 		foreach ($it as $row) {
-			$currentTaxName = $row->taxname;
+			/** @var SqlResultIteratorRow $row */
+			$currentTaxName = $row->get('taxname');
 		}
 		return $currentTaxName;
 	}
 
 	/**
 	 * Function get tax name
-	 * @param array $element
-	 * @return string taxName
+	 * @param array<string, mixed> $element
+	 * @return string|null taxName
 	 */
 	private function getTaxName($element) {
 		if ($element['taxlabel']) {
@@ -130,7 +137,8 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 			$it = new SqlResultIterator($this->pearDB, $result);
 			$taxName = NULL;
 			foreach ($it as $row) {
-				$taxName = $row->taxname;
+				/** @var SqlResultIteratorRow $row */
+				$taxName = $row->get('taxname');
 			}
 			return $taxName;
 		}
@@ -163,6 +171,7 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 		$element = parent::retrieve($id);
 
 		//Constructing regions as element fields
+		/** @var list<array{list: list<int|string>, value: mixed}>|null $regions */
 		$regions = Zend_Json::decode(html_entity_decode($element['regions']));
 		if ($regions) {
 			$allRegions = getAllRegions();
@@ -180,6 +189,7 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 		unset($element['regions']);
 
 		//Constructing compound info as element field
+		/** @var list<int|string>|null $compoundOn */
 		$compoundOn	= Zend_Json::decode(html_entity_decode($element['compoundon']));
 		if ($compoundOn) {
 			$allTaxes = array();
@@ -201,8 +211,8 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 
 	/**
 	 * Function to sanitize element for insert
-	 * @param array $element
-	 * @return array
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
 	 */
 	private function sanitizeElementForInsert($element) {
 		$compoundOn = $regions = array();
@@ -221,8 +231,9 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 			$result = $this->pearDB->pquery($sql, $params);
 			$it = new SqlResultIterator($this->pearDB, $result);
 			foreach ($it as $row) {
-				if ($row->method === 'Simple') {
-					$compoundOn[] = $row->taxid;
+				/** @var SqlResultIteratorRow $row */
+				if ($row->get('method') === 'Simple') {
+					$compoundOn[] = $row->get('taxid');
 				}
 			}
 		}

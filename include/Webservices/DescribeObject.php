@@ -10,6 +10,8 @@
 	
 	/**
 	 * @param string $elementType
+	 * @param Users $user
+	 * @return array<string, mixed>
 	 */
 	function vtws_describe($elementType,$user){
 		
@@ -28,6 +30,7 @@
 		
 		require_once $handlerPath;
 		
+		/** @var WebserviceEntityOperation $handler */
 		$handler = new $handlerClass($webserviceObject,$user,$adb,$log);
 		$meta = $handler->getMeta();
 		

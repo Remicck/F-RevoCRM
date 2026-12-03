@@ -9,9 +9,13 @@
  *************************************************************************************/
 
 abstract class WebserviceEntityOperation{
+	/** @var Users */
 	protected $user;
+	/** @var Logger */
 	protected $log;
+	/** @var VtigerWebserviceObject */
 	protected $webserviceObject;
+	/** @var EntityMeta */
 	protected $meta;
 	/**
 	 *
@@ -19,10 +23,12 @@ abstract class WebserviceEntityOperation{
 	 */
 	protected $pearDB;
 	
+	/** @var array<string, array<int|string, EntityMeta>> */
 	protected static $metaCache = array();
 	
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param Users $user
 	 * @param PearDatabase $adb
 	 * @param Logger $log
 	 */
@@ -35,6 +41,7 @@ abstract class WebserviceEntityOperation{
 	}
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param Users $user
 	 * @param PearDatabase $adb
 	 * @param Logger $log
 	 * @return void
@@ -48,7 +55,8 @@ abstract class WebserviceEntityOperation{
 	
 	/**
 	 * @param string $elementType
-	 * @return void
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
 	 */
 	public function create($elementType,$element){
 		throw new WebServiceException(WebServiceErrorCode::$OPERATIONNOTSUPPORTED,
@@ -56,8 +64,8 @@ abstract class WebserviceEntityOperation{
 	}
 	
 	/**
-	 * @param int|string $id
-	 * @return void
+	 * @param string $id
+	 * @return array<string, mixed>
 	 */
 	public function retrieve($id){
 		throw new WebServiceException(WebServiceErrorCode::$OPERATIONNOTSUPPORTED,
@@ -65,7 +73,8 @@ abstract class WebserviceEntityOperation{
 	}
 	
 	/**
-	 * @return void
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
 	 */
 	public function update($element){
 		throw new WebServiceException(WebServiceErrorCode::$OPERATIONNOTSUPPORTED,
@@ -73,7 +82,8 @@ abstract class WebserviceEntityOperation{
 	}
 	
 	/**
-	 * @return void
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
 	 */
 	public function revise($element){
 		throw new WebServiceException(WebServiceErrorCode::$OPERATIONNOTSUPPORTED,
@@ -81,8 +91,8 @@ abstract class WebserviceEntityOperation{
 	}
 
 	/**
-	 * @param int|string $id
-	 * @return void
+	 * @param string $id
+	 * @return array<string, string>
 	 */
 	public function delete($id){
 		throw new WebServiceException(WebServiceErrorCode::$OPERATIONNOTSUPPORTED,
@@ -91,7 +101,7 @@ abstract class WebserviceEntityOperation{
 	
 	/**
 	 * @param string $q
-	 * @return void
+	 * @return list<array<string, mixed>>|string
 	 */
 	public function query($q){
 		throw new WebServiceException(WebServiceErrorCode::$OPERATIONNOTSUPPORTED,
@@ -100,7 +110,7 @@ abstract class WebserviceEntityOperation{
 	
 	/**
 	 * @param string $elementType
-	 * @return void
+	 * @return array<string, mixed>
 	 */
 	public function describe($elementType){
 		throw new WebServiceException(WebServiceErrorCode::$OPERATIONNOTSUPPORTED,
@@ -108,15 +118,21 @@ abstract class WebserviceEntityOperation{
 	}
 	
 	/**
-	 * @param int|string $id
+	 * @param string $id
 	 * @param string $relatedModule
-	 * @return void
+	 * @param string $relatedLabel
+	 * @param mixed $relatedHandler
+	 * @return list<mixed>
 	 */
 	public function relatedIds($id, $relatedModule, $relatedLabel, $relatedHandler=null) {
 		throw new WebServiceException(WebServiceErrorCode::$OPERATIONNOTSUPPORTED,
 		"Operation relatedIds is not supported for this entity");
 	}
 	
+	/**
+	 * @param WebserviceField $webserviceField
+	 * @return array<string, mixed>
+	 */
 	function getFieldTypeDetails($webserviceField){
 		global $upload_maxsize;
 		$typeDetails = array();
@@ -124,12 +140,12 @@ abstract class WebserviceEntityOperation{
 			case 'reference': $typeDetails['refersTo'] = $webserviceField->getReferenceList();
 				break;
 			case 'multipicklist':
-			case 'picklist': $typeDetails["picklistValues"] = $webserviceField->getPicklistDetails($webserviceField);
+			case 'picklist': $typeDetails["picklistValues"] = $webserviceField->getPicklistDetails();
 				$typeDetails['defaultValue'] = $typeDetails["picklistValues"][0]['value'];
 				break;
 			case 'file': $maxUploadSize = 0;
 				$maxUploadSize = ini_get('upload_max_filesize');
-				$maxUploadSize = strtolower($maxUploadSize);
+				$maxUploadSize = strtolower((string) $maxUploadSize);
 				$maxUploadSize = explode('m',$maxUploadSize);
 				$maxUploadSize = $maxUploadSize[0];
 				if(!is_numeric($maxUploadSize)){
@@ -147,6 +163,7 @@ abstract class WebserviceEntityOperation{
 	}
 	
 	/**
+	 * @param WebserviceField $webserviceField
 	 * @return bool
 	 */
 	function isEditable($webserviceField){
@@ -164,18 +181,22 @@ abstract class WebserviceEntityOperation{
 	
 	/**
 	 * @param string $label
-	 * @return array<string, array<string, string>|bool|string>
+	 * @return array{name: string, label: string, mandatory: false, editable: false, type: array{name: string}, nullable: false, default: string}
 	 */
 	function getIdField($label){
-		return array('name'=>'id','label'=>$label,'mandatory'=>false,'type'=>'id','editable'=>false,'type'=>
+		return array('name'=>'id','label'=>$label,'mandatory'=>false,'editable'=>false,'type'=>
 						array('name'=>'autogenerated'),'nullable'=>false,'default'=>"");
 	}
 	
 	/**
 	 * Returns: Intance of EntityMeta class.
 	 *
+	 * @return EntityMeta
 	 */
 	abstract public function getMeta();
+	/**
+	 * @return EntityMeta
+	 */
 	abstract protected  function getMetaInstance();
 	
 }

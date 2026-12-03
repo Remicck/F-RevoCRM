@@ -10,9 +10,16 @@
 
 /**
  * @param string $module
- * @param CRMEntity $focus
+ * @param string $relatedmodule
+ * @param CRMEntity|string $focus
  * @param string $query
+ * @param string $button
+ * @param string $returnset
  * @param int|string $id
+ * @param string $edit_val
+ * @param string $del_val
+ * @param bool $skipActions
+ * @return array{query: string, entries: array{}}
  */
 function GetRelatedList($module,$relatedmodule,$focus,$query,$button,$returnset,$id='',$edit_val='',$del_val='',$skipActions=false) {
 	return array( 'query' => $query , 'entries' => array() );
@@ -23,7 +30,7 @@ function GetRelatedList($module,$relatedmodule,$focus,$query,$button,$returnset,
  * @param string $parentmodule
  * @param string $query
  * @param int|string $id
- * @return string
+ * @return array{query: string}
  */
 function GetHistory($parentmodule,$query,$id){
     return array('query' => $query);

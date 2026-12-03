@@ -8,6 +8,11 @@
  * All Rights Reserved.
  *************************************************************************************/
 
+/**
+ * @param string $sessionName
+ * @param Users $user
+ * @return mixed
+ */
 function vtws_logout($sessionName,$user){
         global $adb;
         $sql = "select type from vtiger_ws_operation where name=?";

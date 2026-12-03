@@ -13,6 +13,7 @@ require_once 'include/Webservices/Utils.php';
 
 class VtigerProductOperation extends VtigerModuleOperation {
 
+	/** @var int|string|null */
 	private static $currencyWsId = null;
 
 	/**
@@ -22,6 +23,7 @@ class VtigerProductOperation extends VtigerModuleOperation {
 		$element = $this->sanitizeTaxes($element);
 		$element = $this->sanitizeCurrency($element, 'Create');
 		$element = parent::create($elementType, $element);
+		/** @var string $createdId */
 		$createdId = $element['id'];
 		$currencyTaxElement = $this->retrieveTaxesAndCurrency($createdId, $elementType);
 		return array_merge($element, $currencyTaxElement);
@@ -31,8 +33,9 @@ class VtigerProductOperation extends VtigerModuleOperation {
 		$element = $this->sanitizeTaxes($element);
 		$element = $this->sanitizeCurrency($element);
 		$element = parent::update($element);
-		$entityName = $this->meta->getObjectEntityName($element['id']);
+		/** @var string $updatedId */
 		$updatedId = $element['id'];
+		$entityName = $this->meta->getObjectEntityName($updatedId);
 		$currencyTaxElement = $this->retrieveTaxesAndCurrency($updatedId, $entityName);
 		return array_merge($element, $currencyTaxElement);
 	}
@@ -41,15 +44,23 @@ class VtigerProductOperation extends VtigerModuleOperation {
 		$element = $this->sanitizeTaxes($element);
 		$element = $this->sanitizeCurrency($element);
 		$element = parent::revise($element);
-		$entityName = $this->meta->getObjectEntityName($element['id']);
+		/** @var string $revisedId */
 		$revisedId = $element['id'];
+		$entityName = $this->meta->getObjectEntityName($revisedId);
 		$currencyTaxElement = $this->retrieveTaxesAndCurrency($revisedId, $entityName);
 		return array_merge($element, $currencyTaxElement);
 	}
 
+	/**
+	 * @param string $wsId
+	 * @param bool $allowDeleted
+	 * @return array<string, mixed>
+	 */
 	public function retrieve($wsId, $allowDeleted = false) {
-		$element = parent::retrieve($wsId, $allowDeleted);
-		$entityName = $this->meta->getObjectEntityName($element['id']);
+		$element = parent::retrieve($wsId);
+		/** @var string $retrievedId */
+		$retrievedId = $element['id'];
+		$entityName = $this->meta->getObjectEntityName($retrievedId);
 		$currencyTaxElement = $this->retrieveTaxesAndCurrency($wsId, $entityName);
 		return array_merge($element, $currencyTaxElement);
 	}
@@ -89,6 +100,10 @@ class VtigerProductOperation extends VtigerModuleOperation {
 		return $describe;
 	}
 
+	/**
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
+	 */
 	protected function sanitizeTaxes($element) {
 		$taxes = getAllTaxes('available');
 
@@ -106,7 +121,9 @@ class VtigerProductOperation extends VtigerModuleOperation {
 	}
 
 	/**
+	 * @param array<string, mixed> $element
 	 * @param string|bool $mode
+	 * @return array<string, mixed>
 	 */
 	protected function sanitizeCurrency($element, $mode = false) {
 		$currencies = getAllCurrencies('available');
@@ -152,7 +169,9 @@ class VtigerProductOperation extends VtigerModuleOperation {
 	}
 
 	/**
+	 * @param string $wsId
 	 * @param string $entityName
+	 * @return array<string, mixed>
 	 */
 	Public function retrieveTaxesAndCurrency($wsId, $entityName) {
 		$db = PearDatabase::getInstance();

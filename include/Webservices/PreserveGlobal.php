@@ -10,10 +10,13 @@
 
 class VTWS_PreserveGlobal{
 	
+	/** @var array<string, list<mixed>> */
 	private static $globalData = array();
 	
 	/**
 	 * @param string $name
+	 * @param mixed $value
+	 * @return mixed
 	 */
 	static function preserveGlobal($name,$value){
 		//$name store the name of the global.
@@ -43,11 +46,11 @@ class VTWS_PreserveGlobal{
 		if(is_array(VTWS_PreserveGlobal::$globalData[$name]) && php7_count(VTWS_PreserveGlobal::$globalData[$name]) > 0){
 			${$name} = array_pop(VTWS_PreserveGlobal::$globalData[$name]);
 		}
-		${$name};
 	}
 	
 	/**
 	 * @param string $name
+	 * @return mixed
 	 */
 	static function getGlobal($name){
 		global ${$name};

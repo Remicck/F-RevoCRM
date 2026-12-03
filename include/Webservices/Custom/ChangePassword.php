@@ -67,5 +67,6 @@ function vtws_changePassword($id, $oldPassword, $newPassword, $confirmPassword, 
 		VTWS_PreserveGlobal::flush();
 		return array('message' => 'Changed password successfully');
 	}
+	return null;
 }
 ?>

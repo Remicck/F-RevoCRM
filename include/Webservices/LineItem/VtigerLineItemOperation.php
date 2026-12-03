@@ -26,19 +26,29 @@ require_once 'include/utils/InventoryUtils.php';
  */
 class VtigerLineItemOperation extends VtigerActorOperation {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, array{label: string, percentage: mixed}> */
 	public $providedTaxList;
 
+	/** @var array<int|string, mixed> */
 	private static $lineItemCache = array();
+	/** @var mixed */
 	private $taxType = null;
+	/** @var string */
 	private $Individual = 'Individual';
+	/** @var string */
 	private $Group = 'Group';
+	/** @var string|null */
 	private $newId = null;
+	/** @var array<string, array{label?: mixed, percentage: mixed}> */
 	private $taxList = null;
+	/** @var array<string, array{percentage: null}>|null */
 	private $inActiveTaxList = null;
+	/** @var array<int|string, string|false> */
 	private static $parentCache = array();
 
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param Users $user
 	 * @param PearDatabase $adb
 	 * @param Logger $log
 	 */
@@ -47,10 +57,11 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$this->log = $log;
 		$this->webserviceObject = $webserviceObject;
 		$this->pearDB = $adb;
-		$this->entityTableName = $this->getActorTables();
-		if($this->entityTableName === null){
+		$entityTableName = $this->getActorTables();
+		if($entityTableName === null){
 			throw new WebServiceException(WebServiceErrorCode::$UNKOWNENTITY, 'Entity is not associated with any tables');
 		}
+		$this->entityTableName = $entityTableName;
 		$this->meta = new VtigerLineItemMeta($this->entityTableName,$webserviceObject,$adb,$user);
 		$this->moduleFields = null;
 		$this->taxList = array();
@@ -59,13 +70,15 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 
 	/**
 	 * @param string $elementType
-	 * @return float|int
+	 * @param array<string, mixed> $element
+	 * @return int
 	 */
 	protected function getNextId($elementType, $element) {
 		$sql = 'SELECT MAX('.$this->meta->getIdColumn().') as maxvalue_lineitem_id FROM '.$this->entityTableName;
 		$result = $this->pearDB->pquery($sql,array());
 		$numOfRows = $this->pearDB->num_rows($result);
 
+		$row = null;
 		for ($i=0; $i<$numOfRows; $i++) {
 			$row = $this->pearDB->query_result($result, $i, 'maxvalue_lineitem_id');
 		}
@@ -75,6 +88,8 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param array<string, mixed> $lineItem
+	 * @param array<string, mixed> $parent
 	 * @return void
 	 */
 	public function recreate($lineItem,$parent){
@@ -87,8 +102,8 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 
 	/**
 	 * Function gives all the line items related to inventory records
-	 * @param string $parentId - record id or array of the inventory record id's
-	 * @return array - list of line items
+	 * @param int|string|list<int|string> $parentId - record id or array of the inventory record id's
+	 * @return list<array<string, mixed>> - list of line items
 	 * @throws WebServiceException - Database error
 	 */
 	public function getAllLineItemForParent($parentId){
@@ -129,6 +144,8 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 
 	/**
 	 * @param string $elementType
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
 	 */
 	public function _create($elementType, $element){
 		$createdElement = parent::create($elementType, $element);
@@ -154,7 +171,8 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
-	 * @param array<string, string> $element
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
 	 */
 	private function appendTaxInfo($element) {
 		$meta = $this->getMeta();
@@ -172,7 +190,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
-	 * @param array<string, int|string> $element
+	 * @param array<string, mixed> $element
+	 * @param array<string, mixed> $parent
+	 * @return array<string, mixed>
 	 */
 	private function resetTaxInfo($element, $parent) {
 		$productTaxInfo = array();
@@ -193,7 +213,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
-	 * @param null $createdElement
+	 * @param array<string, mixed> $createdElement
 	 * @return void
 	 */
 	private function updateTaxes($createdElement){
@@ -221,6 +241,8 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param array<string, mixed> $element
+	 * @param array<string, mixed> $parent
 	 * @return void
 	 */
 	private function initTax($element, $parent) {
@@ -256,8 +278,6 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 				if ($found) {
 					$this->taxList = $this->providedTaxList;
 				}
-			} elseif ($found == false) {
-				array_merge($this->taxList, $productTaxList);
 			}
 		} else {
 			$meta = $this->getMeta();
@@ -290,11 +310,10 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 				$this->inActiveTaxList[$taxInfo['taxname']] = array('percentage' => NULL);
 			}
 		}
-		$this->taxList;
 	}
 
 	/**
-	 * @param int|string $parentId
+	 * @param string $parentId
 	 * @return void
 	 */
 	public function cleanLineItemList($parentId){
@@ -314,6 +333,8 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 
 	/**
 	 * @param string $elementType
+	 * @param list<array<string, mixed>> $lineItemList
+	 * @param array<string, mixed> $parent
 	 * @return void
 	 */
 	public function setLineItems($elementType, $lineItemList, $parent){
@@ -336,6 +357,8 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 
 	/**
 	 * @param string $elementType
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
 	 */
 	public function create($elementType, $element) {
 		$parentId = vtws_getIdComponents($element['parent_id']);
@@ -357,6 +380,10 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $createdLineItem;
 	}
 	
+	/**
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
+	 */
 	public function calculateNetprice($element) {
 		global $current_user;
 		$productId = $element['parent_id'];
@@ -377,6 +404,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		}
 
 		$this->initTax($element, $parent);
+		$tax_net = null;
 		if (strcasecmp($parent['hdnTaxType'], $this->Individual) === 0) {
 			$tax_net = 0;
 			foreach ($this->taxList as $taxname => $taxArray) {
@@ -391,7 +419,8 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $id
+	 * @return array<string, mixed>
 	 */
 	public function retrieve($id) {
 		$element = parent::retrieve($id);
@@ -400,6 +429,10 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $this->resetTaxInfo($element, $parent);
 	}
 
+	/**
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
+	 */
 	public function update($element) {
 		$parentId = vtws_getIdComponents($element['parent_id']);
 		$parentId = $parentId[1];
@@ -412,7 +445,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$parent = $this->getParentById($element['parent_id']);
 		$location = $this->getLocationById($lineItemList, $element['id']);
 		if($location === false){
-			throw new WebserviceException('UNKOWN_CHILD','given line item is not child of parent');
+			throw new WebServiceException('UNKOWN_CHILD','given line item is not child of parent');
 		}
 		if(empty($element['listprice'])){
 			$productId = vtws_getIdComponents($element['productid']);
@@ -423,6 +456,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		deleteInventoryProductDetails($parentObject);
 		$this->resetInventoryStock($element, $parent);
 		$updatedLineItemList = array();
+		$elementType = 'LineItem';
 		foreach ($lineItemList as $lineItem) {
 			$id = vtws_getIdComponents($lineItem['id']);
 			$this->newId = $id[1];
@@ -439,6 +473,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 
 	/**
 	 * @param string $productId
+	 * @return mixed
 	 */
 	function getProductPrice($productId){
 		$db = PearDatabase::getInstance();
@@ -452,13 +487,16 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$price = 0;
 		$it = new SqlResultIterator($db, $result);
 		foreach ($it as $row) {
-			$price = $row->unit_price;
+			/** @var SqlResultIteratorRow $row */
+			$price = $row->get('unit_price');
 		}
 		return $price;
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param list<array<string, mixed>> $lineItemList
+	 * @param mixed $id
+	 * @return int|false
 	 */
 	private function getLocationById($lineItemList, $id){
 		foreach ($lineItemList as $index=>$lineItem) {
@@ -470,7 +508,8 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $id
+	 * @return array<string, string>
 	 */
 	public function delete($id){
 		$element = vtws_retrieve($id, $this->user);
@@ -508,10 +547,13 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param array<mixed> $createdElement
+	 * @param array<string, mixed> $parent
 	 * @return void
 	 */
 	public function updateParent($createdElement,$parent){
 		$discount = 0;
+		$individualPreTaxTotal = null;
 		$parentId = vtws_getIdComponents($parent['id']);
 		$parentId = $parentId[1];
 		$lineItemList = $this->getAllLineItemForParent($parentId);
@@ -654,6 +696,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		}
 	}
 
+	/**
+	 * @return array<string, array{label?: mixed, percentage: mixed}>
+	 */
 	public function getCollectiveTaxList(){
 		$db = PearDatabase::getInstance();
 		$sql = 'select * from vtiger_inventorytaxinfo where deleted=0';
@@ -666,14 +711,16 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$it = new SqlResultIterator($db, $result);
 		$this->taxList = array();
 		foreach ($it as $row) {
-			$this->taxList[$row->taxname] = array('label'=>$row->taxlabel,
-				'percentage'=>$row->percentage);
+			/** @var SqlResultIteratorRow $row */
+			$this->taxList[$row->get('taxname')] = array('label'=>$row->get('taxlabel'),
+				'percentage'=>$row->get('percentage'));
 		}
 		return $this->taxList;
 	}
 
 	/**
 	 * @param string $productId
+	 * @return array<string, array{label?: mixed, percentage: mixed}>
 	 */
 	private function getProductTaxList($productId){
 		$db = PearDatabase::getInstance();
@@ -689,13 +736,16 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$it = new SqlResultIterator($db, $result);
 		$this->taxList = array();
 		foreach ($it as $row) {
-			$this->taxList[$row->taxname] = array('label'=>$row->taxlabel,
-				'percentage'=>$row->taxpercentage);
+			/** @var SqlResultIteratorRow $row */
+			$this->taxList[$row->get('taxname')] = array('label'=>$row->get('taxlabel'),
+				'percentage'=>$row->get('taxpercentage'));
 		}
 		return $this->taxList;
 	}
 
 	/**
+	 * @param array<string, mixed>|null $element
+	 * @param array<string, mixed> $parent
 	 * @return void
 	 */
 	private function updateInventoryStock($element, $parent){
@@ -709,6 +759,8 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
+	 * @param array<string, mixed> $element
+	 * @param array<string, mixed> $parent
 	 * @return void
 	 */
 	private function resetInventoryStock($element,$parent){
@@ -730,17 +782,21 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
-	 * @param int|string $parentId
+	 * @param string $parentId
+	 * @return array<string, mixed>
 	 */
 	public function getParentById($parentId){
 		if (empty(self::$parentCache[$parentId])) {
 			self::$parentCache[$parentId] = Vtiger_Functions::jsonEncode(vtws_retrieve($parentId, $this->user));
 		}
-		return json_decode(self::$parentCache[$parentId], true);
+		/** @var array<string, mixed> $parent */
+		$parent = json_decode(self::$parentCache[$parentId], true);
+		return $parent;
 	}
 
 	/**
-	 * @param int|string $parentId
+	 * @param string $parentId
+	 * @param array<string, mixed>|object|string|false $parent
 	 * @return void
 	 */
 	public function setParent($parentId, $parent) {
@@ -752,6 +808,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 
 	/**
 	 * @param string $parentId
+	 * @param array<mixed> $updatedList
 	 * @return void
 	 */
 	function setCache($parentId, $updatedList) {
@@ -760,6 +817,8 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 
 	/**
 	 * @param string $elementType
+	 * @param array<string, mixed> $element
+	 * @return bool
 	 */
 	public function __create($elementType,$element){
 		$element['id'] = $element['parent_id'];

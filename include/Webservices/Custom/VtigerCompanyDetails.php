@@ -35,6 +35,10 @@ class VtigerCompanyDetails extends VtigerActorOperation {
 		}
 	}
 
+	/**
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
+	 */
 	function handleFileUpload($element) {
 		$fileFieldList = $this->meta->getFieldListByType('file');
 		foreach ($fileFieldList as $field) {

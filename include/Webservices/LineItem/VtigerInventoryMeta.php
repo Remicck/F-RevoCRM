@@ -15,7 +15,9 @@ require_once "include/Webservices/VtigerCRMObjectMeta.php";
  * Description of VtigerInventoryMeta
  */
 class VtigerInventoryMeta extends VtigerCRMObjectMeta {
+	/** @var list<string> */
 	private $metaTableList = array('vtiger_inventorytaxinfo','vtiger_shippingtaxinfo');
+	/** @var array<string, string> */
 	private $metaTablePrefix = array('vtiger_inventorytaxinfo'=>'', 'vtiger_shippingtaxinfo'=>'S & H ');
 	
 	/**
@@ -38,10 +40,11 @@ class VtigerInventoryMeta extends VtigerCRMObjectMeta {
 			if(!empty($result)){
 				$it = new SqlResultIterator($db, $result);
 				foreach ($it as $row) {
+					/** @var SqlResultIteratorRow $row */
 					$fieldArray = $this->getFieldArrayFromTaxRow($row,$tableName,
 						$this->metaTablePrefix[$tableName]);
 					$webserviceField = WebserviceField::fromArray($db, $fieldArray);
-					$webserviceField->setDefault($row->percentage);
+					$webserviceField->setDefault($row->get('percentage'));
 					$this->moduleFields[$webserviceField->getFieldName()] = $webserviceField;
 				}
 			}
@@ -49,18 +52,21 @@ class VtigerInventoryMeta extends VtigerCRMObjectMeta {
 	}
 
 	/**
+	 * @param SqlResultIteratorRow $row
 	 * @param string $tableName
+	 * @param string $prefix
+	 * @return array<string, mixed>
 	 */
 	function getFieldArrayFromTaxRow($row, $tableName, $prefix) {
 		$field = array();
-		$field['fieldname'] = $row->taxname;
-		$field['columnname'] = $row->taxname;
+		$field['fieldname'] = $row->get('taxname');
+		$field['columnname'] = $row->get('taxname');
 		$field['tablename'] = $tableName;
-		$field['fieldlabel'] = $prefix.$row->taxlabel;
+		$field['fieldlabel'] = $prefix.$row->get('taxlabel');
 		$field['displaytype'] = 1;
 		$field['uitype'] = 1;
 		$fieldDataType = 'V';
-		$typeOfData = $fieldType.'~O';
+		$typeOfData = $fieldDataType.'~O';
 
 		$field['typeofdata'] = $typeOfData;
 		$field['tabid'] = null;

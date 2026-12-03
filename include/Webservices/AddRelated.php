@@ -10,10 +10,10 @@
 
 /**
  * Function to relate CRM records for relationships exists in vtiger_relatedlists table.
- * @param $sourceRecordId - Source record webservice id.
- * @param $relatedRecordId - Related record webservice id(s). One record id or array of ids for same module.
- * @param $relationIdLabel - Relation id or label as in vtiger_relatedlists table.
- * @param $user
+ * @param string $sourceRecordId - Source record webservice id.
+ * @param string|list<string> $relatedRecordId - Related record webservice id(s). One record id or array of ids for same module.
+ * @param int|string|false $relationIdLabel - Relation id or label as in vtiger_relatedlists table.
+ * @param Users|false $user
  * @return array<string, string>
  */
 function vtws_add_related($sourceRecordId, $relatedRecordId, $relationIdLabel = false, $user = false) {
@@ -25,7 +25,7 @@ function vtws_add_related($sourceRecordId, $relatedRecordId, $relationIdLabel = 
 	$sourceRecordIdParts = vtws_getIdComponents($sourceRecordId);
 	$relatedRecordIdParts = vtws_getIdComponents($relatedRecordId[0]);
 	if (!isRecordExists($sourceRecordIdParts[1])) {
-		throw new Exception("Source record $sourceRecordIdParts is deleted");
+		throw new Exception("Source record $sourceRecordId is deleted");
 	}
 
 	try {

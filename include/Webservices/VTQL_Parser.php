@@ -8,14 +8,24 @@
  *
  * meta-data should be stored as an array
  */
+/**
+ * @implements ArrayAccess<int|string, mixed>
+ */
 class VTQL_ParseryyToken implements ArrayAccess
 {
     // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    /** @var string */
     public $_string;
 
+    /** @var string */
     public $string = '';
+    /** @var array<int|string, mixed> */
     public $metadata = array();
 
+    /**
+     * @param mixed $s
+     * @param mixed $m
+     */
     function __construct($s, $m = array())
     {
         if ($s instanceof VTQL_ParseryyToken) {
@@ -93,9 +103,12 @@ class VTQL_ParseryyToken implements ArrayAccess
  */
 class VTQL_ParseryyStackEntry
 {
+    /** @var int */
     public $stateno;       /* The state-number */
+    /** @var int */
     public $major;         /* The major token value.  This is the code
                      ** number for the token at this stack level */
+    /** @var mixed */
     public $minor; /* The user-supplied minor token value.  This
                      ** is the value of the token  */
 };
@@ -107,6 +120,7 @@ class VTQL_ParseryyStackEntry
 class VTQL_Parser#line 102 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 {
 // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+/** @var string */
 public $value;
 
 /* First off, code is included which follows the "include_class" declaration
@@ -157,13 +171,20 @@ Array (
 	[semi_colon] => ; 
 )*/
 	private $out;
+	/** @var VTQL_Lexer */
 	public $lex;
+	/** @var bool */
 	private $success ;
+	/** @var string */
 	private $query ;
+	/** @var string */
 	private $error_msg;
+	/** @var bool */
 	private $syntax_error;
+	/** @var Users */
 	private $user;
 /**
+ * @param Users $user
  * @param VTQL_Lexer $lex
  */
 function __construct($user, $lex,$out){
@@ -220,6 +241,7 @@ function buildSelectStmt($sqlDump){
 	$deletedQuery = $meta->getEntityDeletedQuery();
 	$accessControlQuery = $meta->getEntityAccessControlQuery();
 	$this->query = $this->query.' '.$accessControlQuery;
+	$nextToken = null;
 	if($sqlDump['where_condition']){
 		// ensure init before use
 		if(!isset($sqlDump['where_condition']['operators'])) $sqlDump['where_condition']['operators'] = array();
@@ -352,6 +374,7 @@ function getTables($sqlDump,$columns){
 	return ($tables);
 }
 /**
+ * @param string $whereValue
  * @return string
  */
 function getReferenceValue($whereValue){
@@ -361,6 +384,7 @@ function getReferenceValue($whereValue){
 	return $whereValue;	
 }
 /**
+ * @param string $whereValue
  * @return string
  */
 function getOwner($whereValue){
@@ -369,17 +393,31 @@ function getOwner($whereValue){
 	$whereValue = $whereValue[1];
 	return $whereValue;
 }
+/**
+ * @return bool
+ */
 function isSuccess(){
 	return $this->success;
 }
+/**
+ * @return string
+ */
 function getErrorMsg(){
 	return $this->error_msg;
 }
+/**
+ * @return string
+ */
 function getQuery(){
 	return $this->query;
 }
+/**
+ * @return EntityMeta
+ */
 function getObjectMetaData(){
-	return $this->out['meta'];
+	/** @var EntityMeta $meta */
+	$meta = $this->out['meta'];
+	return $meta;
 }
 #line 359 "e:\workspace\nonadmin\pkg\vtiger\extensions\Webservices\VTQL_parser.php"
 
@@ -473,6 +511,7 @@ function getObjectMetaData(){
 **  self::$yy_default       Default action for each state.
 */
     const YY_SZ_ACTTAB = 60;
+/** @var list<int> */
 static public $yy_action = array(
  /*     0 */    36,   29,   28,   30,   31,   38,   39,   37,   41,   26,
  /*    10 */    18,   57,    7,   10,   27,   22,   50,   55,   17,   18,
@@ -481,6 +520,7 @@ static public $yy_action = array(
  /*    40 */     3,   20,   53,   49,   24,   34,   23,    6,   40,   45,
  /*    50 */     1,    4,   13,   54,   11,   48,    5,   14,   32,    8,
     );
+    /** @var list<int> */
     static public $yy_lookahead = array(
  /*     0 */    14,   15,   16,   17,   18,   19,   20,   21,   41,   42,
  /*    10 */    43,   13,   44,   33,   46,   47,   11,   12,   42,   43,
@@ -491,6 +531,7 @@ static public $yy_action = array(
 );
     const YY_SHIFT_USE_DFLT = -15;
     const YY_SHIFT_MAX = 27;
+    /** @var list<int> */
     static public $yy_shift_ofst = array(
  /*     0 */    39,   45,  -15,   21,  -15,  -15,  -14,    0,   33,   44,
  /*    10 */    34,   46,   49,   16,   13,    5,   20,   22,   -2,   41,
@@ -498,10 +539,12 @@ static public $yy_action = array(
 );
     const YY_REDUCE_USE_DFLT = -34;
     const YY_REDUCE_MAX = 14;
+    /** @var list<int> */
     static public $yy_reduce_ofst = array(
  /*     0 */     3,  -33,  -32,   -3,  -24,  -17,   10,    4,    7,   14,
  /*    10 */    18,   25,   23,   -1,  -20,
 );
+    /** @var list<list<int>> */
     static public $yyExpectedTokens = array(
         /* 0 */ array(1, ),
         /* 1 */ array(6, ),
@@ -562,6 +605,7 @@ static public $yy_action = array(
         /* 56 */ array(),
         /* 57 */ array(),
 );
+    /** @var list<int> */
     static public $yy_default = array(
  /*     0 */   100,   77,   91,   64,   77,   71,  100,   94,  100,  100,
  /*    10 */    96,   67,  100,  100,   87,   66,  100,  100,  100,  100,
@@ -602,6 +646,7 @@ static public $yy_action = array(
      * but it does not parse, the type of the token is changed to ID and
      * the parse is retried before an error is thrown.
      */
+    /** @var array<int, int> */
     static public $yyFallback = array(
     );
     /**
@@ -646,7 +691,7 @@ static public $yy_action = array(
     }
 
     /**
-     * @var resource|0
+     * @var resource|false|0
      */
     static public $yyTraceFILE;
     /**
@@ -663,14 +708,14 @@ static public $yy_action = array(
      */
     public $yyerrcnt;                 /* Shifts left before out of the error */
     /**
-     * @var array
+     * @var array<int, VTQL_ParseryyStackEntry>
      */
     public $yystack = array();  /* The parser's stack */
 
     /**
      * For tracing shifts, the names of all terminals and nonterminals
      * are required.  The following table supplies these names
-     * @var array
+     * @var list<string>
      */
     static public $yyTokenName = array( 
   '$',             'SELECT',        'FRM',           'COLUMNNAME',  
@@ -690,7 +735,7 @@ static public $yy_action = array(
 
     /**
      * For tracing reduce actions, the names of all rules are required.
-     * @var array
+     * @var list<string>
      */
     static public $yyRuleName = array(
  /*   0 */ "sql ::= select_statement",
@@ -786,13 +831,12 @@ static public $yy_action = array(
      * is popped from the stack, then call it.
      *
      * Return the major token number for the symbol popped.
-     * @param mixed VTQL_ParseryyParser
-     * @return int
+     * @return int|null
      */
     function yy_pop_parser_stack()
     {
         if (!php7_count($this->yystack)) {
-            return;
+            return null;
         }
         $yytos = array_pop($this->yystack);
         if (self::$yyTraceFILE && $this->yyidx >= 0) {
@@ -824,7 +868,7 @@ static public $yy_action = array(
      * Based on the current state and parser stack, get a list of all
      * possible lookahead tokens
      * @param int $token
-     * @return array
+     * @return array<int>
      */
     function yy_get_expected_tokens($token)
     {
@@ -978,6 +1022,7 @@ static public $yy_action = array(
      * independent of the look-ahead.  If it is, return the action, otherwise
      * return YY_NO_ACTION.
      * @param int $iLookAhead The look-ahead token
+     * @return int
      */
     function yy_find_shift_action($iLookAhead)
     {
@@ -1022,6 +1067,7 @@ static public $yy_action = array(
      * return self::YY_NO_ACTION.
      * @param int $stateno Current state number
      * @param int $iLookAhead The look-ahead token
+     * @return int
      */
     function yy_find_reduce_action($stateno, $iLookAhead)
     {
@@ -1102,6 +1148,7 @@ static public $yy_action = array(
      * );
      * </pre>
      */
+    /** @var list<array{lhs: int, rhs: int}> */
     static public $yyRuleInfo = array(
   array( 'lhs' => 28, 'rhs' => 1 ),
   array( 'lhs' => 29, 'rhs' => 8 ),
@@ -1153,6 +1200,7 @@ static public $yy_action = array(
      * 
      * If a rule is not set, it has no handler.
      */
+    /** @var array<int, int> */
     static public $yyReduceMap = array(
         1 => 1,
         2 => 2,
@@ -1484,6 +1532,7 @@ if($firstTable!=$table){
      * <code>
      * function yy_r0(){$this->_retvalue = 1;}
      * </code>
+     * @var mixed
      */
     private $_retvalue;
 
@@ -1634,7 +1683,6 @@ if($firstTable!=$table){
      *
      * @param int $yymajor the token number
      * @param mixed $yytokenvalue the token value
-     * @param mixed any extra arguments that should be passed to handlers
      * @return void
      */
     function doParse($yymajor, $yytokenvalue)

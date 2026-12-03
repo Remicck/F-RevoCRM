@@ -8,6 +8,11 @@
  * All Rights Reserved.
  *************************************************************************************/
 
+/**
+ * @param string $id
+ * @param Users $user
+ * @return mixed
+ */
 function vtws_file_retrieve($id, $user) {
 
     global $log, $adb;
@@ -27,6 +32,7 @@ function vtws_file_retrieve($id, $user) {
     $handlerClass = $webserviceObject->getHandlerClass();
     
     require_once $handlerPath;
+    /** @var VtigerModuleOperation $handler */
     $handler = new $handlerClass($webserviceObject, $user, $adb, $log);
 
     // If setype of the record is not equal to webservice entity

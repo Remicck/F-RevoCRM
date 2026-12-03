@@ -13,12 +13,16 @@ require_once 'include/Webservices/Retrieve.php';
 
 /**
  * Retrieve inventory record with LineItems
+ * @param string $id
+ * @param Users $user
+ * @return array<string, mixed>
  */
 function vtws_retrieve_inventory($id, $user){
 	global $current_user;
 
 	$record = vtws_retrieve($id, $current_user);
 
+	/** @var VtigerLineItemOperation $handler */
 	$handler = vtws_getModuleHandlerFromName('LineItem', $user);
     $id = vtws_getIdComponents($id);
     $id = $id[1];

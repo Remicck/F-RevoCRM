@@ -8,6 +8,11 @@
  * All Rights Reserved.
  *************************************************************************************/
 	
+	/**
+	 * @param array{id: string, ...<string, mixed>} $element
+	 * @param Users $user
+	 * @return array<string, mixed>
+	 */
 	function vtws_update($element,$user){
 		
 		global $log,$adb,$app_strings;
@@ -26,6 +31,7 @@
 		
 		require_once $handlerPath;
 		
+		/** @var WebserviceEntityOperation $handler */
 		$handler = new $handlerClass($webserviceObject,$user,$adb,$log);
 		$meta = $handler->getMeta();
 		$entityName = $meta->getObjectEntityName($element['id']);
@@ -81,7 +87,7 @@
 		$ownerFields = $meta->getOwnerFields();
 		if(is_array($ownerFields) && sizeof($ownerFields) >0){
 			foreach($ownerFields as $ownerField){
-				if(isset($element[$ownerField]) && $element[$ownerField]!==null && 
+				if(isset($element[$ownerField]) && 
 					!$meta->hasAssignPrivilege($element[$ownerField])){
 					throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, "Cannot assign record to the given user");
 				}

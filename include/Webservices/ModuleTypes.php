@@ -10,6 +10,8 @@
 	
 	/**
 	 * @param null|list<string> $fieldTypeList
+	 * @param Users $user
+	 * @return array{types: list<string>, information: array<string, array{isEntity: bool, label: string, singular: string}>}
 	 */
 	function vtws_listtypes($fieldTypeList, $user){
 		// Bulk Save Mode: For re-using information
@@ -60,7 +62,8 @@
 				$it = new SqlResultIterator($db, $result);
 				$moduleList = array();
 				foreach ($it as $row) {
-					$moduleList[] = getTabModuleName($row->tabid);
+					/** @var SqlResultIteratorRow $row */
+					$moduleList[] = getTabModuleName($row->get('tabid'));
 				}
 				$allModuleNames = array_intersect($moduleList, $allModuleNames);
 
@@ -75,7 +78,8 @@
 				$it = new SqlResultIterator($db, $result);
 				$entityList = array();
 				foreach ($it as $row) {
-					$entityList[] = $row->name;
+					/** @var SqlResultIteratorRow $row */
+					$entityList[] = $row->get('name');
 				}
 			}
 			//get All the CRM entity names.
@@ -94,6 +98,7 @@
 					$handlerClass = $webserviceObject->getHandlerClass();
 
 					require_once $handlerPath;
+					/** @var WebserviceEntityOperation $handler */
 					$handler = new $handlerClass($webserviceObject,$user,$db,$log);
 					$meta = $handler->getMeta();
 					if($meta->hasAccess()===true){

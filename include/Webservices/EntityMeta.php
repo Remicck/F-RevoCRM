@@ -10,33 +10,56 @@
 
 abstract class EntityMeta{
 	
+	/** @var string */
 	public static $RETRIEVE = "DetailView";
+	/** @var string */
 	public static $CREATE = "CreateView";
+	/** @var string */
 	public static $UPDATE = "EditView";
+	/** @var string */
 	public static $DELETE = "Delete";
 	
+	/** @var VtigerWebserviceObject */
 	protected $webserviceObject;
+	/** @var string */
 	protected $objectName;
+	/** @var int|string */
 	protected $objectId;
+	/** @var Users */
 	protected $user;
+	/** @var string */
 	protected $baseTable;
+	/** @var list<string> */
 	protected $tableList;
+	/** @var array<string, string|null>|null */
 	protected $tableIndexList;
+	/** @var list<string> */
 	protected $defaultTableList;
+	/** @var string|null */
 	protected $idColumn;
 	
+	/** @var list<string|null>|null */
 	protected $userAccessibleColumns;
+	/** @var array<string, string>|null */
 	protected $columnTableMapping;
+	/** @var array<string, string|null>|null */
 	protected $fieldColumnMapping;
+	/** @var list<string>|null */
 	protected $mandatoryFields;
+	/** @var array<string, list<string>>|null */
 	protected $referenceFieldDetails;
+	/** @var list<string>|null */
 	protected $emailFields;
+	/** @var list<string>|null */
 	protected $ownerFields;
+	/** @var list<string>|null */
 	protected $blankFields;
+	/** @var array<string, WebserviceField>|null */
 	protected $moduleFields = null;
 	
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param Users $user
 	 */
 	protected function __construct($webserviceObject,$user)
     {
@@ -48,6 +71,7 @@ abstract class EntityMeta{
     }
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param Users $user
 	 * @return void
 	 */
 	protected function EntityMeta($webserviceObject,$user){
@@ -57,6 +81,9 @@ abstract class EntityMeta{
         self::__construct($webserviceObject,$user);
 	}
 	
+	/**
+	 * @return list<string>
+	 */
 	public function getEmailFields(){
 		if($this->emailFields === null){
 			$this->emailFields =  array();
@@ -71,6 +98,9 @@ abstract class EntityMeta{
 		return $this->emailFields;
 	}
 	
+	/**
+	 * @return array<string, string|null>
+	 */
 	public function getFieldColumnMapping(){
 		if($this->fieldColumnMapping === null){
 			$this->fieldColumnMapping =  array();
@@ -84,6 +114,9 @@ abstract class EntityMeta{
 		return $this->fieldColumnMapping;
 	}
 	
+	/**
+	 * @return list<string>
+	 */
 	public function getMandatoryFields(){
 		if($this->mandatoryFields === null){
 			$this->mandatoryFields =  array();
@@ -98,6 +131,9 @@ abstract class EntityMeta{
 		return $this->mandatoryFields;
 	}
 	
+	/**
+	 * @return array<string, list<string>>
+	 */
 	public function getReferenceFieldDetails(){
 		if($this->referenceFieldDetails === null){
 			$this->referenceFieldDetails =  array();
@@ -112,6 +148,9 @@ abstract class EntityMeta{
 		return $this->referenceFieldDetails;
 	}
 	
+	/**
+	 * @return list<string>
+	 */
 	public function getOwnerFields(){
 		if($this->ownerFields === null){
 			$this->ownerFields =  array();
@@ -126,6 +165,9 @@ abstract class EntityMeta{
 		return $this->ownerFields;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public function getBlankFields()
 	{
 		if ($this->blankFields === null) {
@@ -141,10 +183,16 @@ abstract class EntityMeta{
 		return $this->blankFields;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getObectIndexColumn(){
 		return $this->idColumn;
 	}
 	
+	/**
+	 * @return list<string|null>
+	 */
 	public function getUserAccessibleColumns(){
 		if($this->userAccessibleColumns === null){
 			$this->userAccessibleColumns =  array();
@@ -158,6 +206,10 @@ abstract class EntityMeta{
 		return $this->userAccessibleColumns;
 	}
 
+	/**
+	 * @param string $column
+	 * @return WebserviceField|null
+	 */
 	public function getFieldByColumnName($column){
 		$fields = $this->getModuleFields();
 		foreach ($fields as $fieldName=>$webserviceField) {
@@ -168,6 +220,9 @@ abstract class EntityMeta{
 		return null;
 	}
 	
+	/**
+	 * @return array<string, string>
+	 */
 	public function getColumnTableMapping(){
 		if($this->columnTableMapping === null){
 			$this->columnTableMapping =  array();
@@ -181,11 +236,15 @@ abstract class EntityMeta{
 		return $this->columnTableMapping;
 	}
 	
+	/**
+	 * @return Users
+	 */
 	function getUser(){
 		return $this->user;
 	}
 	
 	/**
+	 * @param array<string, mixed> $row
 	 * @return bool
 	 */
 	function hasMandatoryFields($row){
@@ -194,7 +253,7 @@ abstract class EntityMeta{
 		$hasMandatory = true;
 		foreach($mandatoryFields as $ind=>$field){
 			// dont use empty API as '0'(zero) is a valid value.
-			if( !isset($row[$field]) || $row[$field] === "" || $row[$field] === null ){
+			if( !isset($row[$field]) || $row[$field] === "" ){
 				throw new WebServiceException(WebServiceErrorCode::$MANDFIELDSMISSING,
 						"$field does not have a value");
 			}
@@ -203,6 +262,7 @@ abstract class EntityMeta{
 		
 	}
 	/**
+	 * @param mixed $element
 	 * @return bool
 	 */
 	public function isUpdateMandatoryFields($element){
@@ -217,7 +277,7 @@ abstract class EntityMeta{
 		if(!empty($updateMandatoryFields)){
 			foreach($updateMandatoryFields as $ind=>$field){
 				// dont use empty API as '0'(zero) is a valid value.
-				if( !isset($element[$field]) || $element[$field] === "" || $element[$field] === null ){
+				if( !isset($element[$field]) || $element[$field] === "" ){
 					throw new WebServiceException(WebServiceErrorCode::$MANDFIELDSMISSING,
 							"$field does not have a value");
 				}
@@ -226,10 +286,17 @@ abstract class EntityMeta{
 		return $hasMandatory;
 	}
 	
+	/**
+	 * @return array<string, WebserviceField>
+	 */
 	public function getModuleFields(){
-		return $this->moduleFields;
+		return $this->moduleFields ?? array();
 	}
 
+	/**
+	 * @param string $type
+	 * @return list<string>
+	 */
 	public function getFieldNameListByType($type) { 
 		$type = strtolower($type); 
 		$typeList = array(); 
@@ -242,6 +309,10 @@ abstract class EntityMeta{
 		return $typeList; 
 	}
 
+	/**
+	 * @param string $type
+	 * @return list<WebserviceField>
+	 */
 	public function getFieldListByType($type) {
 		$type = strtolower($type);
 		$typeList = array();
@@ -254,22 +325,37 @@ abstract class EntityMeta{
 		return $typeList;
 	}
 	
+	/**
+	 * @return string|null
+	 */
 	public function getIdColumn(){
 		return $this->idColumn;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getEntityBaseTable() {
 		return $this->baseTable;
 	}
 
+	/**
+	 * @return array<string, string|null>|null
+	 */
 	public function getEntityTableIndexList() {
 		return $this->tableIndexList;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public function getEntityDefaultTableList() {
 		return $this->defaultTableList;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public function getEntityTableList() {
 		return $this->tableList;
 	}
@@ -297,22 +383,67 @@ abstract class EntityMeta{
 		return "vtiger_users.status='Active'";
 	}
 
+	/**
+	 * @param string $operation
+	 * @param string $webserviceId
+	 * @return bool
+	 */
 	abstract function hasPermission($operation,$webserviceId);
+	/**
+	 * @param string $ownerWebserviceId
+	 * @return bool
+	 */
 	abstract function hasAssignPrivilege($ownerWebserviceId);
+	/**
+	 * @return bool
+	 */
 	abstract function hasDeleteAccess();
+	/**
+	 * @return bool
+	 */
 	abstract function hasAccess();
+	/**
+	 * @return bool
+	 */
 	abstract function hasReadAccess();
+	/**
+	 * @return bool
+	 */
 	abstract function hasCreateAccess();
+	/**
+	 * @return bool
+	 */
 	abstract function hasWriteAccess();
+	/**
+	 * @return string
+	 */
 	abstract function getEntityName();
+	/**
+	 * @return int|string
+	 */
 	abstract function getEntityId();
 	/**
 	 * @param int|string $recordId
+	 * @return bool
 	 */
 	abstract function exists($recordId);
+	/**
+	 * @param string $webserviceId
+	 * @return string|null
+	 */
 	abstract function getObjectEntityName($webserviceId);
+	/**
+	 * @return string
+	 */
 	abstract public function getNameFields();
+	/**
+	 * @param string $webserviceId
+	 * @return string|null
+	 */
 	abstract public function getName($webserviceId);
+	/**
+	 * @return bool
+	 */
 	abstract public function isModuleEntity();
 }
 ?>

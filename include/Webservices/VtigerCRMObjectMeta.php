@@ -11,21 +11,32 @@
 class VtigerCRMObjectMeta extends EntityMeta {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var bool|null */
 	public $allowDuplicates;
 
+	/** @var numeric-string|null */
 	private $tabId;
 
+	/** @var bool|null */
 	private $meta;
+	/** @var bool|null */
 	private $assign;
+	/** @var bool */
 	private $hasAccess;
+	/** @var bool */
 	private $hasReadAccess;
+	/** @var bool */
 	private $hasCreateAccess;
+	/** @var bool */
 	private $hasWriteAccess;//Edit Access
+	/** @var bool */
 	private $hasDeleteAccess;
+	/** @var array<int|string, mixed> */
 	private $assignUsers;
 
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param Users $user
 	 */
 	function __construct($webserviceObject,$user)
 	{
@@ -59,6 +70,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 	}
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param Users $user
 	 * @return void
 	 */
 	function VtigerCRMObjectMeta($webserviceObject,$user){
@@ -70,7 +82,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 
 	/**
 	 * returns tabid of the current object.
-	 * @return int
+	 * @return numeric-string|null
 	 */
 	public function getTabId(){
 		if($this->tabId == null){
@@ -82,12 +94,15 @@ class VtigerCRMObjectMeta extends EntityMeta {
 	/**
 	 * returns tabid that can be consumed for database lookup purpose generally, events and
 	 * calendar are treated as the same module
-	 * @return int
+	 * @return numeric-string|null
 	 */
 	public function getEffectiveTabId() {
 		return getTabid($this->getTabName());
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getTabName(){
 		if($this->objectName == 'Events'){
 			return 'Calendar';
@@ -113,6 +128,8 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		}
 
 		require('user_privileges/user_privileges_'.$this->user->id.'.php');
+		/** @var bool $is_admin */
+		/** @var array<int|string, int> $profileGlobalPermission */
 		if($is_admin == true || $profileGlobalPermission[1] == 0 || $profileGlobalPermission[2] == 0){
 			$this->hasAccess = true;
 			$this->hasReadAccess = true;
@@ -198,6 +215,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		}
 	}
 
+	/**
+	 * @return bool
+	 */
 	function hasAccess(){
 		if(!$this->meta){
 			$this->retrieveMeta();
@@ -205,6 +225,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return $this->hasAccess;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function hasWriteAccess(){
 		if(!$this->meta){
 			$this->retrieveMeta();
@@ -212,6 +235,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return $this->hasWriteAccess;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function hasCreateAccess() {
 		if(!$this->meta) {
 			$this->retrieveMeta();
@@ -219,6 +245,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return $this->hasCreateAccess;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function hasReadAccess(){
 		if(!$this->meta){
 			$this->retrieveMeta();
@@ -226,6 +255,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return $this->hasReadAccess;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function hasDeleteAccess(){
 		if(!$this->meta){
 			$this->retrieveMeta();
@@ -234,6 +266,8 @@ class VtigerCRMObjectMeta extends EntityMeta {
 	}
 
 	/**
+	 * @param string $operation
+	 * @param string $webserviceId
 	 * @return bool
 	 */
 	function hasPermission($operation,$webserviceId){
@@ -249,6 +283,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 	}
 
 	/**
+	 * @param string $webserviceId
 	 * @return bool
 	 */
 	function hasAssignPrivilege($webserviceId){
@@ -290,6 +325,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return false;
 	}
 
+	/**
+	 * @return list<string|null>
+	 */
 	function getUserAccessibleColumns(){
 
 		if(!$this->meta){
@@ -298,6 +336,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return parent::getUserAccessibleColumns();
 	}
 
+	/**
+	 * @return array<string, WebserviceField>
+	 */
 	public function getModuleFields() {
 		if(!$this->meta){
 			$this->retrieveMeta();
@@ -305,6 +346,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return parent::getModuleFields();
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	function getColumnTableMapping(){
 		if(!$this->meta){
 			$this->retrieveMeta();
@@ -312,6 +356,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return parent::getColumnTableMapping();
 	}
 
+	/**
+	 * @return array<string, string|null>
+	 */
 	function getFieldColumnMapping(){
 
 		if(!$this->meta){
@@ -319,7 +366,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		}
 		if($this->fieldColumnMapping === null){
 			$this->fieldColumnMapping =  array();
-			foreach ($this->moduleFields as $fieldName => $webserviceField) {
+			foreach ($this->getModuleFields() as $fieldName => $webserviceField) {
 				if ($this->getEntityName() == "Emails") {
 					if (strcasecmp($webserviceField->getFieldDataType(), 'file') !== 0) {
 						$this->fieldColumnMapping[$fieldName] = $webserviceField->getColumnName();
@@ -333,6 +380,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return $this->fieldColumnMapping;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	function getMandatoryFields(){
 		if(!$this->meta){
 			$this->retrieveMeta();
@@ -340,6 +390,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return parent::getMandatoryFields();
 	}
 
+	/**
+	 * @return array<string, list<string>>
+	 */
 	function getReferenceFieldDetails(){
 		if(!$this->meta){
 			$this->retrieveMeta();
@@ -347,6 +400,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return parent::getReferenceFieldDetails();
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	function getOwnerFields(){
 		if(!$this->meta){
 			$this->retrieveMeta();
@@ -354,6 +410,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return parent::getOwnerFields();
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	function getBlankFields(){
 		if(!$this->meta){
 			$this->retrieveMeta();
@@ -361,14 +420,23 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return parent::getBlankFields();
 	}
 
+	/**
+	 * @return string
+	 */
 	function getEntityName(){
 		return $this->objectName;
 	}
 
+	/**
+	 * @return int|string
+	 */
 	function getEntityId(){
 		return $this->objectId;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	function getEmailFields(){
 		if(!$this->meta){
 			$this->retrieveMeta();
@@ -378,6 +446,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 
 	/**
 	 * @param string $fieldName
+	 * @return int|string|null
 	 */
 	function getFieldIdFromFieldName($fieldName){
 		if(!$this->meta){
@@ -439,6 +508,8 @@ class VtigerCRMObjectMeta extends EntityMeta {
 
 		$tabid = $this->getTabId();
 		require('user_privileges/user_privileges_'.$this->user->id.'.php');
+		/** @var bool $is_admin */
+		/** @var array<int|string, int> $profileGlobalPermission */
 		if($is_admin == true || $profileGlobalPermission[1] == 0 || $profileGlobalPermission[2] ==0){
 			$sql = "select vtiger_field.*, '0' as readonly from vtiger_field
 				left join vtiger_blocks on vtiger_blocks.blockid = vtiger_field.block
@@ -496,6 +567,10 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		}
 	}
 
+	/**
+	 * @param string $webserviceId
+	 * @return string|null
+	 */
 	function getObjectEntityName($webserviceId){
 		global $adb;
 
@@ -506,7 +581,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		if($this->objectName == 'Users'){
 			$sql = "select user_name from vtiger_users where id=? and deleted=0";
 			$result = $adb->pquery($sql , array($id));
-			if($result != null && isset($result)){
+			if($result != null){
 				if($adb->num_rows($result)>0){
 					$seType = 'Users';
 				}
@@ -514,7 +589,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		}else{
 			$sql = "select setype from vtiger_crmentity where crmid=? and deleted=0";
 			$result = $adb->pquery($sql , array($id));
-			if($result != null && isset($result)){
+			if($result != null){
 				if($adb->num_rows($result)>0){
 					$seType = $adb->query_result($result,0,"setype");
 					if($seType == "Calendar"){
@@ -556,7 +631,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 
 		if ($sql) {
 			$result = $adb->pquery($sql , array($recordId));
-			if($result != null && isset($result)){
+			if($result != null){
 				if($adb->num_rows($result)>0){
 					$exists = true;
 				}
@@ -570,6 +645,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return $exists;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getNameFields(){
 		global $adb;
 
@@ -584,6 +662,10 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return $fieldNames;
 	}
 
+	/**
+	 * @param string $webserviceId
+	 * @return string|null
+	 */
 	public function getName($webserviceId){
 
 		$idComponents = vtws_getIdComponents($webserviceId);
@@ -622,6 +704,9 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		return true;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isDuplicatesAllowed() {
 		if (!isset($this->allowDuplicates)) {
 			$this->allowDuplicates = vtws_isDuplicatesAllowed($this->webserviceObject);

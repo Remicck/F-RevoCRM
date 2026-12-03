@@ -17,6 +17,8 @@ require_once 'include/Webservices/DescribeObject.php';
 	 * @param string $syncType
 	 * @param string $elementType
 	 * @param string $modifiedTime
+	 * @param Users $user
+	 * @return array<string, mixed>
 	 */
 	function vtws_sync($modifiedTime,$elementType,$syncType,$user){
 		global $adb, $recordString,$modifiedTimeString;
@@ -36,6 +38,7 @@ require_once 'include/Webservices/DescribeObject.php';
 		$output["deleted"] = array();
 		
 		$applicationSync = false;
+		$userAndGroupSync = false;
 		if(is_object($syncType) && ($syncType instanceof Users)){
 			$user = $syncType;
 		} else if($syncType == 'application'){
@@ -124,6 +127,7 @@ require_once 'include/Webservices/DescribeObject.php';
 		$result = $adb->pquery($q,$params);
 		
 		$modTime = array();
+		$maxModifiedTime = null;
 		for($i=0;$i<$adb->num_rows($result);$i++){
 			$modTime[] = $adb->query_result($result,$i,'modifiedtime');
 		}
@@ -135,6 +139,7 @@ require_once 'include/Webservices/DescribeObject.php';
 		}
 		foreach($accessableModules as $elementType){
 			$handler = vtws_getModuleHandlerFromName($elementType, $user);
+			/** @var VtigerCRMObjectMeta $moduleMeta */
 			$moduleMeta = $handler->getMeta();
 			$deletedQueryCondition = $moduleMeta->getEntityDeletedQuery();
 			preg_match_all("/(?:\s+\w+[ \t\n\r]+)?([^=]+)\s*=([^\s]+|'[^']+')/",$deletedQueryCondition,$deletedFieldDetails);
@@ -250,6 +255,7 @@ require_once 'include/Webservices/DescribeObject.php';
 	}
 	
 	/**
+	 * @param string $modifiedTimeString
 	 * @return bool|int
 	 */
 	function vtws_getSeconds($modifiedTimeString){
@@ -258,6 +264,7 @@ require_once 'include/Webservices/DescribeObject.php';
 	}
 
 	/**
+	 * @param array<string, mixed> $recordDetails
 	 * @param array<string, string> $deleteColumnDetails
 	 * @param list<string> $deletedValues
 	 * @return bool
@@ -320,6 +327,8 @@ require_once 'include/Webservices/DescribeObject.php';
     
     /**
      * @param string $module
+     * @param EntityMeta $moduleMeta
+     * @param Users $user
      * @return list<int|string>
      */
     function getSelectClauseFields($module,$moduleMeta,$user){

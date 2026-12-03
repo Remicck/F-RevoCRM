@@ -19,11 +19,15 @@
 	// Till Here.
 	
 	class SessionManager{
+		/** @var int */
 		private $maxLife ;  
+		/** @var int */
 		private $idleLife ;
 		//Note: the url lookup part of http_session will have String null or this be used as id instead of ignoring it.
 		//private $sessionName = "sessionName";
+		/** @var string */
 		private $sessionVar = "__SessionExists";
+		/** @var mixed */
 		private $error ;
 		
 		function __construct()
@@ -85,6 +89,8 @@
 		}
 		
 		/**
+		 * @param string|null $sid
+		 * @param bool $adoptSession
 		 * @return string|null
 		 */
 		function startSession($sid = null,$adoptSession=false){
@@ -108,7 +114,6 @@
 				if(!$this->get($this->sessionVar)){
 					HTTP_Session2::destroy();
 					throw new WebServiceException(WebServiceErrorCode::$SESSIONIDINVALID,"Session Identifier provided is Invalid");
-					$newSID = null;
 				}
 			}
 			
@@ -128,6 +133,8 @@
 		}
 		
 		/**
+		 * @param string $var_name
+		 * @param mixed $var_value
 		 * @return void
 		 */
 		function set($var_name, $var_value){
@@ -138,12 +145,16 @@
 		
 		/**
 		 * @param string $name
+		 * @return mixed
 		 */
 		function get($name){
 			//echo "<br> getting for: ",$name," :value: ",HTTP_Session2::get($name);
 			return HTTP_Session2::get($name);
 		}
 		
+		/**
+		 * @return mixed
+		 */
 		FUNCTION getError(){
 			return $this->error;
 		}

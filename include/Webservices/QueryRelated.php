@@ -15,6 +15,9 @@ include_once 'include/Webservices/RelatedTypes.php';
  * @param string|null $filterClause
  * @param string $query
  * @param int|string $id
+ * @param string $relatedLabel
+ * @param Users $user
+ * @return list<array<string, mixed>>|string
  */
 function vtws_query_related($query, $id, $relatedLabel, $user, $filterClause = null) {
     global $log, $adb;
@@ -23,6 +26,7 @@ function vtws_query_related($query, $id, $relatedLabel, $user, $filterClause = n
     $handlerPath  = $webserviceObject->getHandlerPath();
     $handlerClass = $webserviceObject->getHandlerClass();
     require_once $handlerPath;
+    /** @var WebserviceEntityOperation $handler */
     $handler = new $handlerClass($webserviceObject, $user, $adb, $log);
     $meta = $handler->getMeta();
     $entityName = $meta->getObjectEntityName($id);

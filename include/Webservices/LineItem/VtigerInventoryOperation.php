@@ -15,18 +15,24 @@ require_once 'include/Webservices/Utils.php';
  * Description of VtigerInventoryOperation
  */
 class VtigerInventoryOperation extends VtigerModuleOperation {
+	/** @var bool|null */
 	public static $CREATE_OPERATI0N;
 
 	/**
 	 * @param string $elementType
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
 	 */
 	public function create($elementType, $element) {
 		self::$CREATE_OPERATI0N = true;
 		$element = $this->sanitizeInventoryForInsert($element);
 		$element = $this->sanitizeShippingTaxes($element);
+		/** @var list<array<string, mixed>> $lineItems */
 		$lineItems = $element['LineItems'];
 		if (!empty($lineItems)) {
-			$eventManager = new VTEventsManager(vglobal('adb'));
+			/** @var PearDatabase $adb */
+			$adb = vglobal('adb');
+			$eventManager = new VTEventsManager($adb);
 			$sanitizedData = DataTransform::sanitizeForInsert($element,$this->meta);
 			$this->triggerBeforeSaveEvents($sanitizedData, $eventManager);
 
@@ -44,6 +50,7 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 			vglobal('VTIGER_BULK_SAVE_MODE', $currentBulkSaveMode);
 
+			/** @var VtigerLineItemOperation $handler */
 			$handler = vtws_getModuleHandlerFromName('LineItem', $this->user);
 			$handler->setLineItems('LineItem', $lineItems, $element);
 			$parent = $handler->getParentById($element['id']);
@@ -71,13 +78,21 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 		return array_merge($element,$parent);
 	}
 
+	/**
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
+	 */
 	public function update($element) {
 		$element = $this->sanitizeInventoryForInsert($element);
 		$element = $this->sanitizeShippingTaxes($element);
+		/** @var list<array<string, mixed>> $lineItemList */
 		$lineItemList = $element['LineItems'];
+		/** @var VtigerLineItemOperation $handler */
 		$handler = vtws_getModuleHandlerFromName('LineItem', $this->user);
 		if (!empty($lineItemList)) {
-			$eventManager = new VTEventsManager(vglobal('adb'));
+			/** @var PearDatabase $adb */
+			$adb = vglobal('adb');
+			$eventManager = new VTEventsManager($adb);
 			$sanitizedData = DataTransform::sanitizeForInsert($element,$this->meta);
 			$sanitizedData['id'] = $element['id'];
 			$this->triggerBeforeSaveEvents($sanitizedData, $eventManager);
@@ -120,18 +135,26 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 		return $updatedElement;
 	}
 
+	/**
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
+	 */
 	public function revise($element) {
 		$element = $this->sanitizeInventoryForInsert($element);
 		$element = $this->sanitizeShippingTaxes($element);
+		/** @var VtigerLineItemOperation $handler */
 		$handler = vtws_getModuleHandlerFromName('LineItem', $this->user);
 		$components = vtws_getIdComponents($element['id']);
 		$parentId = $components[1];
 
 		if (!empty($element['LineItems'])) {
+			/** @var list<array<string, mixed>> $lineItemList */
 			$lineItemList = $element['LineItems'];
 			unset($element['LineItems']);
 
-			$eventManager = new VTEventsManager(vglobal('adb'));
+			/** @var PearDatabase $adb */
+			$adb = vglobal('adb');
+			$eventManager = new VTEventsManager($adb);
 			$sanitizedData = DataTransform::sanitizeForInsert($element,$this->meta);
 			$sanitizedData['id'] = $element['id'];
 			$this->triggerBeforeSaveEvents($sanitizedData, $eventManager);
@@ -181,7 +204,8 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $id
+	 * @return array<string, mixed>
 	 */
 	public function retrieve($id) {
 		$element = parent::retrieve($id);
@@ -194,6 +218,7 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 				unset($element[$field]);
 			}
 		}
+		/** @var VtigerLineItemOperation $handler */
 		$handler = vtws_getModuleHandlerFromName('LineItem', $this->user);
 		$idComponents = vtws_getIdComponents($id);
 		$lineItems = $handler->getAllLineItemForParent($idComponents[1]);
@@ -207,9 +232,11 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 		/**
 		 * @param string $record
+		 * @return array<mixed>
 		 */
 		public function getLineItemFinalDetails($record) {
 			$finalDetails = array();
+			/** @var Inventory_Record_Model $recordModel */
 			$recordModel = Inventory_Record_Model::getInstanceById($record);
 			if($recordModel) {
 				$finalDetails = $recordModel->getProducts();
@@ -218,11 +245,13 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $id
+	 * @return array<string, string>
 	 */
 	public function delete($id) {
 		$components = vtws_getIdComponents($id);
 		$parentId = $components[1];
+		/** @var VtigerLineItemOperation $handler */
 		$handler = vtws_getModuleHandlerFromName('LineItem', $this->user);
 		$handler->cleanLineItemList($id);
 		$result = parent::delete($id);
@@ -231,8 +260,8 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 	/**
 	 * function to display discounts,taxes and adjustments
-	 * @param mixed $element
-	 * @return mixed
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
 	 */
 	protected function sanitizeInventoryForInsert($element) {
 
@@ -297,6 +326,10 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 		return $element;
 	}
 
+	/**
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
+	 */
 	public function sanitizeShippingTaxes($element){
 		$subTotal = (float)$element['hdnSubTotal'];
 		$overallDiscountAmount = $element['hdnDiscountAmount'];
@@ -368,6 +401,7 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 	/**
 	 * @param string $elementType
+	 * @return array{label: mixed, name: string, createable: bool, updateable: bool, deleteable: bool, retrieveable: bool, fields: list<array<string, mixed>>, idPrefix: int|string, isEntity: bool, allowDuplicates: bool|null, labelFields: string}
 	 */
 	public function describe($elementType) {
 		$describe = parent::describe($elementType);
@@ -417,8 +451,8 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 	/**
 	 * Function to trigger the events which are before save
-	 * @param mixed $element
-	 * @param mixed $eventManager
+	 * @param array<string, mixed> $element
+	 * @param VTEventsManager|null $eventManager
 	 * @return void
 	 */
 	public function triggerBeforeSaveEvents($element, $eventManager) {
@@ -438,8 +472,8 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 	/**
 	 * Function to trigger the events which are after save
-	 * @param mixed $element
-	 * @param mixed $eventManager
+	 * @param array<string, mixed> $element
+	 * @param VTEventsManager|null $eventManager
 	 * @return void
 	 */
 	public function triggerAfterSaveEvents($element, $eventManager) {
@@ -460,9 +494,8 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 	/**
 	 * Function to construct focus object
-	 * @param mixed $element
-	 * @param mixed $action
-	 * @return mixed
+	 * @param array<string, mixed> $element
+	 * @return CRMEntity
 	 */
 	public function constructFocusObject($element) {
 
@@ -483,6 +516,10 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 		return $focus;
 	}
 
+	/**
+	 * @param mixed $elementId
+	 * @return array<string, mixed>
+	 */
 	public function getChargesElement($elementId) {
 		$chargesElement = array();
 		if ($elementId) {
@@ -522,6 +559,11 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 		return $chargesElement;
 	}
 
+	/**
+	 * @param array<string, mixed> $element
+	 * @param list<array<string, mixed>> $lineItems
+	 * @return array<string, mixed>
+	 */
 	public function getCompoundTaxesElement($element, $lineItems) {
 		$idComponents = vtws_getIdComponents($element['id']);
 		$recordId = $idComponents[1];

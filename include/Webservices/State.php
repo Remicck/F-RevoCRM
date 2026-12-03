@@ -10,8 +10,11 @@
 	
 	class State{
 		
+		/** @var bool */
 		var $success ;
+		/** @var mixed */
 		var $result ;
+		/** @var mixed */
 		var $error;
 		
 		function __construct()

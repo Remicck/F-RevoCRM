@@ -10,37 +10,53 @@
 
 require_once 'include/Webservices/VtigerCRMActorMeta.php';
 class VtigerActorOperation extends WebserviceEntityOperation {
+	/** @var VtigerCRMActorMeta */
+	protected $meta;
+	/** @var string */
 	protected $entityTableName;
+	/** @var list<array{name: string, label: string, mandatory: bool, type: array<string, mixed>, nullable: bool, editable: bool, default?: mixed}>|null */
 	protected $moduleFields;
+	/** @var bool */
 	protected $isEntity = false;
+	/** @var array<string, mixed>|null */
 	protected $element;
+	/** @var int|null */
 	protected $id;
 	
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param Users $user
 	 * @param PearDatabase $adb
 	 * @param Logger $log
 	 */
 	public function  __construct($webserviceObject,$user,$adb,$log){
 		parent::__construct($webserviceObject,$user,$adb,$log);
-		$this->entityTableName = $this->getActorTables();
-		if($this->entityTableName === null){
+		$entityTableName = $this->getActorTables();
+		if($entityTableName === null){
 			throw new WebServiceException(WebServiceErrorCode::$UNKOWNENTITY,"Entity is not associated with any tables");
 		}
+		$this->entityTableName = $entityTableName;
 		$this->meta = $this->getMetaInstance();
 		$this->moduleFields = null;
 		$this->element = null;
 		$this->id = null;
 	}
 
+	/**
+	 * @return VtigerCRMActorMeta
+	 */
 	protected function getMetaInstance(){
 		if(empty(WebserviceEntityOperation::$metaCache[$this->webserviceObject->getEntityName()][$this->user->id])){
 			WebserviceEntityOperation::$metaCache[$this->webserviceObject->getEntityName()][$this->user->id]  
 					= new VtigerCRMActorMeta($this->entityTableName,$this->webserviceObject,$this->pearDB,$this->user);
 		}
+		/** @var VtigerCRMActorMeta */
 		return WebserviceEntityOperation::$metaCache[$this->webserviceObject->getEntityName()][$this->user->id];
 	}
 	
+	/**
+	 * @return string|null
+	 */
 	protected function getActorTables(){
 		static $actorTables = array();
 		
@@ -62,12 +78,17 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return $tableName;
 	}
 	
+	/**
+	 * @return VtigerCRMActorMeta
+	 */
 	public function getMeta(){
 		return $this->meta;
 	}
 
 	/**
 	 * @param string $elementType
+	 * @param array<string, mixed> $element
+	 * @return int
 	 */
 	protected function getNextId($elementType,$element){
 		if(strcasecmp($elementType,'Groups') === 0){
@@ -88,6 +109,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 
 	/**
 	 * @param string $elementType
+	 * @param array<string, mixed> $element
 	 * @return bool
 	 */
 	public function __create($elementType,$element){
@@ -109,6 +131,8 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 
 	/**
 	 * @param string $elementType
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
 	 */
 	public function create($elementType,$element){
 		$element = DataTransform::sanitizeForInsert($element,$this->meta);
@@ -125,7 +149,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	}
 	
 	/**
+	 * @param array<string, mixed> $element
 	 * @param bool $selectedOnly
+	 * @return array<string, mixed>
 	 */
 	protected function restrictFields($element, $selectedOnly = false){
 		$fields = $this->getModuleFields();
@@ -164,7 +190,8 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	}
 	
 	/**
-	 * @param int|string $id
+	 * @param string $id
+	 * @return array<string, mixed>
 	 */
 	public function retrieve($id){
 
@@ -181,6 +208,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	}
 	
 	/**
+	 * @param array<string, mixed> $element
 	 * @param string $id
 	 * @return bool
 	 */
@@ -195,6 +223,10 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return $transactionSuccessful;
 	}
 
+	/**
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
+	 */
 	public function update($element){
 		$ids = vtws_getIdComponents($element["id"]);
 		$element = DataTransform::sanitizeForInsert($element,$this->meta);
@@ -210,6 +242,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	}
 	
 	/**
+	 * @param array<string, mixed> $element
 	 * @param string $id
 	 * @return bool
 	 */
@@ -224,6 +257,10 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return $transactionSuccessful;
 	}
 
+	/**
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
+	 */
 	public function revise($element){
 		$ids = vtws_getIdComponents($element["id"]);
 
@@ -265,7 +302,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $id
 	 * @return array<string, string>
 	 */
 	public function delete($id){
@@ -283,6 +320,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	
 	/**
 	 * @param string $elementType
+	 * @return array{label: mixed, name: string, createable: bool, updateable: bool, deleteable: bool, retrieveable: bool, fields: list<array<string, mixed>>, idPrefix: int|string, isEntity: bool, labelFields: string}
 	 */
 	public function describe($elementType){
 		
@@ -299,6 +337,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 				"idPrefix"=>$this->meta->getEntityId(),'isEntity'=>$this->isEntity,'labelFields'=>$this->meta->getNameFields());
 	}
 	
+	/**
+	 * @return list<array{name: string, label: string, mandatory: bool, type: array<string, mixed>, nullable: bool, editable: bool, default?: mixed}>
+	 */
 	function getModuleFields(){
 		$app_strings = VTWS_PreserveGlobal::getGlobal('app_strings');
 		if($this->moduleFields === null){
@@ -319,6 +360,10 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return $this->moduleFields;
 	}
 	
+	/**
+	 * @param WebserviceField $webserviceField
+	 * @return array{name: string, label: string, mandatory: bool, type: array<string, mixed>, nullable: bool, editable: bool, default?: mixed}
+	 */
 	function getDescribeFieldArray($webserviceField){
 		$app_strings = VTWS_PreserveGlobal::getGlobal('app_strings');
 		$fieldLabel = $webserviceField->getFieldLabelKey();
@@ -345,6 +390,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	}
 	/**
 	 * @param string $q
+	 * @return list<array<string, mixed>>|string
 	 */
 	public function query($q){
 
@@ -381,6 +427,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		return $output;
 	}
 
+	/**
+	 * @return array<string, mixed>|null
+	 */
 	protected function getElement(){
 		return $this->element;
 	}

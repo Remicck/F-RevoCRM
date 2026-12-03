@@ -12,57 +12,103 @@ require_once 'includes/runtime/Cache.php';
 require_once 'vtlib/Vtiger/Runtime.php';
 
 class WebserviceField{
+	/** @var int|string|null */
 	private $fieldId;
+	/** @var int|string|null */
 	private $uitype;
+	/** @var int|string|null */
 	private $blockId;
+	/** @var string|null */
 	private $blockName;
+	/** @var bool */
 	private $nullable;
+	/** @var mixed */
 	private $default;
+	/** @var string */
 	private $tableName;
+	/** @var string */
 	private $columnName;
+	/** @var string */
 	private $fieldName;
+	/** @var string */
 	private $fieldLabel;
+	/** @var mixed */
 	private $editable;
+	/** @var string */
 	private $fieldType;
+	/** @var int|string|null */
 	private $displayType;
+	/** @var bool */
 	private $mandatory;
+	/** @var bool */
 	private $massEditable;
+	/** @var int|string|null */
 	private $tabid;
+	/** @var int|string|null */
 	private $presence;
 	/**
 	 *
 	 * @var PearDatabase
 	 */
 	private $pearDB;
+	/** @var string */
 	private $typeOfData;
+	/** @var string|null */
 	private $fieldDataType;
+	/** @var bool */
 	private $dataFromMeta;
+	/** @var array<string, array<string, ADOFieldObject>> */
 	private static $tableMeta = array();
+	/** @var array<int|string, array{fieldtypeid: int|string, uitype: int|string, fieldtype: string}|false> */
 	private static $fieldTypeMapping = array();
+	/** @var list<string>|null */
 	private $referenceList;
+	/** @var bool */
 	private $defaultValuePresent;
+	/** @var bool */
 	private $explicitDefaultValue;
 
+	/** @var int */
 	private $genericUIType = 10;
 
+	/** @var int|string */
 	private $readOnly = 0;
+	/** @var bool|int */
 	private $isunique = 0;
 
 	/**
 	 * @param PearDatabase $adb
+	 * @param array<string, mixed> $row
 	 */
 	private function __construct($adb,$row){
-		$this->uitype = $row['uitype'];
-		$this->blockId = $row['block'];
+		/** @var int|string|null $uitype */
+		$uitype = $row['uitype'];
+		$this->uitype = $uitype;
+		/** @var int|string|null $blockId */
+		$blockId = $row['block'];
+		$this->blockId = $blockId;
 		$this->blockName = null;
-		$this->tableName = $row['tablename'];
-		$this->columnName = $row['columnname'];
-		$this->fieldName = $row['fieldname'];
-		$this->fieldLabel = $row['fieldlabel'];
-		$this->displayType = $row['displaytype'];
+		/** @var string $tableName */
+		$tableName = $row['tablename'];
+		$this->tableName = $tableName;
+		/** @var string $columnName */
+		$columnName = $row['columnname'];
+		$this->columnName = $columnName;
+		/** @var string $fieldName */
+		$fieldName = $row['fieldname'];
+		$this->fieldName = $fieldName;
+		/** @var string $fieldLabel */
+		$fieldLabel = $row['fieldlabel'];
+		$this->fieldLabel = $fieldLabel;
+		/** @var int|string|null $displayType */
+		$displayType = $row['displaytype'];
+		$this->displayType = $displayType;
 		$this->massEditable = ($row['masseditable'] === '1')? true: false;
-		$this->presence = $row['presence'];
+		/** @var int|string|null $presence */
+		$presence = $row['presence'];
+		$this->presence = $presence;
 		$this->isunique = ($row['isunique']) ? true : false;
+		/** @var string $typeOfData */
 		$typeOfData = $row['typeofdata'];
 		$this->typeOfData = $typeOfData;
 		$typeOfData = explode("~",$typeOfData);
@@ -71,8 +117,12 @@ class WebserviceField{
 			$this->mandatory = false;
 		}
 		$this->fieldType = $typeOfData[0];
-		$this->tabid = $row['tabid'];
-		$this->fieldId = $row['fieldid'];
+		/** @var int|string|null $tabid */
+		$tabid = $row['tabid'];
+		$this->tabid = $tabid;
+		/** @var int|string|null $fieldId */
+		$fieldId = $row['fieldid'];
+		$this->fieldId = $fieldId;
 		$this->pearDB = $adb;
 		$this->fieldDataType = null;
 		$this->dataFromMeta = false;
@@ -80,7 +130,9 @@ class WebserviceField{
 		$this->referenceList = null;
 		$this->explicitDefaultValue = false;
 
-		$this->readOnly = (isset($row['readonly']))? $row['readonly'] : 0;
+		/** @var int|string $readOnly */
+		$readOnly = (isset($row['readonly']))? $row['readonly'] : 0;
+		$this->readOnly = $readOnly;
 
 		if(array_key_exists('defaultvalue', $row)) {
 			$this->setDefault($row['defaultvalue']);
@@ -90,6 +142,7 @@ class WebserviceField{
 	/**
 	 * @param int $rowNumber
 	 * @param PearDatabase $adb
+	 * @param mixed $result
 	 * @return WebserviceField
 	 */
 	public static function fromQueryResult($adb,$result,$rowNumber){
@@ -98,52 +151,86 @@ class WebserviceField{
 
 	/**
 	 * @param PearDatabase $adb
+	 * @param array<string, mixed> $row
 	 * @return WebserviceField
 	 */
 	public static function fromArray($adb,$row){
 		return new WebserviceField($adb,$row);
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getTableName(){
 		return $this->tableName;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getFieldName(){
 		return $this->fieldName;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getFieldLabelKey(){
 		return $this->fieldLabel;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getFieldType(){
 		return $this->fieldType;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isMandatory(){
 		return $this->mandatory;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getTypeOfData(){
 		return $this->typeOfData;
 	}
 
+	/**
+	 * @return int|string|null
+	 */
 	public function getDisplayType(){
 		return $this->displayType;
 	}
 
+	/**
+	 * @return bool|int
+	 */
 	public function isUnique(){
 		return $this->isunique;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function getMassEditable(){
 		return $this->massEditable;
 	}
 
+	/**
+	 * @return int|string|null
+	 */
 	public function getFieldId(){
 		return $this->fieldId;
 	}
 
+	/**
+	 * @return mixed
+	 */
 	public function getDefault(){
 		if($this->dataFromMeta !== true && $this->explicitDefaultValue !== true){
 			$this->fillColumnMeta();
@@ -151,14 +238,23 @@ class WebserviceField{
 		return $this->default;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getColumnName(){
 		return $this->columnName;
 	}
 
+	/**
+	 * @return int|string|null
+	 */
 	public function getBlockId(){
 		return $this->blockId;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getBlockName(){
 		if(empty($this->blockName)) {
 			$this->blockName = getBlockName($this->blockId);
@@ -166,10 +262,16 @@ class WebserviceField{
 		return $this->blockName;
 	}
 
+	/**
+	 * @return int|string|null
+	 */
 	public function getTabId(){
 		return $this->tabid;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function isNullable(){
 		if($this->dataFromMeta !== true){
 			$this->fillColumnMeta();
@@ -177,6 +279,9 @@ class WebserviceField{
 		return $this->nullable;
 	}
 
+	/**
+	 * @return bool
+	 */
 	public function hasDefault(){
 		if($this->dataFromMeta !== true && $this->explicitDefaultValue !== true){
 			$this->fillColumnMeta();
@@ -184,6 +289,9 @@ class WebserviceField{
 		return $this->defaultValuePresent;
 	}
 
+	/**
+	 * @return int|string|null
+	 */
 	public function getUIType(){
 		return $this->uitype;
 	}
@@ -205,6 +313,7 @@ class WebserviceField{
 	}
 
 	/**
+	 * @param mixed $value
 	 * @return void
 	 */
 	public function setDefault($value){
@@ -214,6 +323,7 @@ class WebserviceField{
 	}
 
 	/**
+	 * @param string $dataType
 	 * @return void
 	 */
 	public function setFieldDataType($dataType){
@@ -221,12 +331,16 @@ class WebserviceField{
 	}
 
 	/**
+	 * @param list<string> $referenceList
 	 * @return void
 	 */
 	public function setReferenceList($referenceList){
 		$this->referenceList = $referenceList;
 	}
 
+	/**
+	 * @return array<string, ADOFieldObject>
+	 */
 	public function getTableFields(){
 		$tableFields = null;
 		if(isset(WebserviceField::$tableMeta[$this->getTableName()])){
@@ -258,6 +372,9 @@ class WebserviceField{
 		$this->dataFromMeta = true;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getFieldDataType(){
 		if($this->fieldDataType === null){
 			$fieldDataType = $this->getFieldTypeFromUIType();
@@ -277,6 +394,7 @@ class WebserviceField{
 
 	/**
 	 * @param bool $hideDisabledModules
+	 * @return list<string>
 	 */
 	public function getReferenceList($hideDisabledModules = true){
 		static $referenceList = array();
@@ -320,6 +438,9 @@ class WebserviceField{
 		return $this->referenceList;
 	}
 
+	/**
+	 * @return string|null
+	 */
 	private function getFieldTypeFromTable(){
 		$tableFields = $this->getTableFields();
 		foreach ($tableFields as $fieldName => $dbField) {
@@ -349,6 +470,9 @@ class WebserviceField{
 		}
 	}
 
+	/**
+	 * @return string|null
+	 */
 	private function getFieldTypeFromUIType(){
 
 		// Cache all the information for futher re-use
@@ -371,6 +495,9 @@ class WebserviceField{
 		}
 	}
 
+	/**
+	 * @return list<array{label: mixed, value: mixed}>
+	 */
 	function getPicklistDetails(){
 		$cache = Vtiger_Cache::getInstance();
         $fieldName = $this->getFieldName();
@@ -414,13 +541,16 @@ class WebserviceField{
 				if (in_array(strtolower($this->getFieldName()), $hardCodedPickListNames)) {
 					return $hardCodedPickListValues[strtolower($this->getFieldName())];
 				}
-				$picklistDetails = $this->getPickListOptions($this->getFieldName());
+				$picklistDetails = $this->getPickListOptions();
 			}
 			$cache->setPicklistDetails($this->getTabId(),$this->getFieldName(),$picklistDetails);
 			return $picklistDetails;
 		}
 	}
 
+	/**
+	 * @return list<array{label: mixed, value: mixed}>
+	 */
 	function getPickListOptions(){
 		$fieldName = $this->getFieldName();
 		$language = Vtiger_Language_Handler::getLanguage();
@@ -460,6 +590,9 @@ class WebserviceField{
 		return $options;
 	}
 
+	/**
+	 * @return int|string|null
+	 */
 	function getPresence() {
 		return $this->presence;
 	}

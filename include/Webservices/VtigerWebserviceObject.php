@@ -10,14 +10,20 @@
 
 class VtigerWebserviceObject{
 	
+	/** @var int|string */
 	private $id;
+	/** @var string */
 	private $name;
+	/** @var string */
 	private $handlerPath;
+	/** @var string */
 	private $handlerClass;
 	
 	/**
 	 * @param int|string $entityId
 	 * @param string $entityName
+	 * @param string $handler_path
+	 * @param string $handler_class
 	 */
 	private function __construct($entityId,$entityName,$handler_path,$handler_class)
 	{
@@ -36,6 +42,8 @@ class VtigerWebserviceObject{
 	/**
 	 * @param int|string $entityId
 	 * @param string $entityName
+	 * @param string $handler_path
+	 * @param string $handler_class
 	 * @return void
 	 */
 	private function VtigerWebserviceObject($entityId,$entityName,$handler_path,$handler_class){
@@ -46,6 +54,7 @@ class VtigerWebserviceObject{
 	}
 	
 	// Cache variables to enable result re-use
+	/** @var array<string, array{id: int|string, name: string, handler_path: string, handler_class: string}|false> */
 	private static $_fromNameCache = array();
 		
 	/**
@@ -85,6 +94,7 @@ class VtigerWebserviceObject{
 	}
 
 	// Cache variables to enable result re-use
+	/** @var array<int|string, array{id: int|string, name: string, handler_path: string, handler_class: string}|false> */
 	private static $_fromIdCache = array();	
 	
 	/**
@@ -132,18 +142,30 @@ class VtigerWebserviceObject{
 		throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED,"Permission to perform the operation is denied for query");
 	}
 	
+	/**
+	 * @return string
+	 */
 	public function getEntityName(){
 		return $this->name;
 	}
 	
+	/**
+	 * @return int|string
+	 */
 	public function getEntityId(){
 		return $this->id;
 	}
 	
+	/**
+	 * @return string
+	 */
 	public function getHandlerPath(){
 		return $this->handlerPath;
 	}
 	
+	/**
+	 * @return string
+	 */
 	public function getHandlerClass(){
 		return $this->handlerClass;
 	}

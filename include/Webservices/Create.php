@@ -10,6 +10,9 @@
 
 /**
  * @param string $elementType
+ * @param array<string, mixed> $element
+ * @param Users $user
+ * @return array<string, mixed>
  */
 function vtws_create($elementType, $element, $user) {
 	global $adb, $app_strings, $log;
@@ -27,6 +30,7 @@ function vtws_create($elementType, $element, $user) {
 	}
 
 	// Cache the instance for re-use
+	$vtws_create_cache = array();
 	if(!isset($vtws_create_cache[$elementType]['webserviceobject'])) {
 		$webserviceObject = VtigerWebserviceObject::fromName($adb,$elementType);
 		$vtws_create_cache[$elementType]['webserviceobject'] = $webserviceObject;
@@ -40,6 +44,7 @@ function vtws_create($elementType, $element, $user) {
 
 	require_once $handlerPath;
 
+	/** @var WebserviceEntityOperation $handler */
 	$handler = new $handlerClass($webserviceObject, $user, $adb, $log);
 	$meta = $handler->getMeta();
 	if ($meta->hasCreateAccess() !== true) {
@@ -76,7 +81,7 @@ function vtws_create($elementType, $element, $user) {
 		$ownerFields = $meta->getOwnerFields();
 		if (is_array($ownerFields) && sizeof($ownerFields) > 0) {
 			foreach ($ownerFields as $ownerField) {
-				if (isset($element[$ownerField]) && $element[$ownerField] !== null &&
+				if (isset($element[$ownerField]) &&
 						!$meta->hasAssignPrivilege($element[$ownerField])) {
 					throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, "Cannot assign record to the given user");
 				}

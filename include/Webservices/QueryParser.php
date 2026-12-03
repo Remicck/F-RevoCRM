@@ -13,13 +13,20 @@
 	
 	class Parser{
 		
+		/** @var string */
 		private $query = "";
+		/** @var array<string, mixed> */
 		private $out;
+		/** @var EntityMeta */
 		private $meta;
+		/** @var bool */
 		private $hasError ;
+		/** @var string */
 		private $error ;
+		/** @var Users */
 		private $user; 
 		/**
+		 * @param Users $user
 		 * @param string $q
 		 */
 		function __construct($user, $q)
@@ -31,6 +38,7 @@
 		}
 
 		/**
+		 * @param Users $user
 		 * @param string $q
 		 * @return void
 		 */
@@ -66,14 +74,23 @@
 			
 		}
 		
+		/**
+		 * @return string
+		 */
 		function getSql(){
 			return $this->query;
 		}
 		
+		/**
+		 * @return EntityMeta
+		 */
 		function getObjectMetaData(){
 			return $this->meta;
 		}
 		
+		/**
+		 * @return string
+		 */
 		function getError(){
 			return $this->error;
 		}

@@ -9,12 +9,18 @@
  *************************************************************************************/
 
 class VtigerModuleOperation extends WebserviceEntityOperation {
+	/** @var VtigerCRMObjectMeta */
+	protected $meta;
+	/** @var int */
 	protected $tabId;
+	/** @var bool */
 	protected $isEntity = true;
+	/** @var list<string>|null */
 	protected $partialDescribeFields = null;
 	
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param Users $user
 	 * @param PearDatabase $adb
 	 * @param Logger $log
 	 */
@@ -26,6 +32,7 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 	}
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
+	 * @param Users $user
 	 * @param PearDatabase $adb
 	 * @param Logger $log
 	 * @return void
@@ -37,15 +44,21 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		self::__construct($webserviceObject,$user,$adb,$log);
 	}
 	
+	/**
+	 * @return VtigerCRMObjectMeta
+	 */
 	protected function getMetaInstance(){
 		if(empty(WebserviceEntityOperation::$metaCache[$this->webserviceObject->getEntityName()][$this->user->id])){
 			WebserviceEntityOperation::$metaCache[$this->webserviceObject->getEntityName()][$this->user->id]  = new VtigerCRMObjectMeta($this->webserviceObject,$this->user);
 		}
+		/** @var VtigerCRMObjectMeta */
 		return WebserviceEntityOperation::$metaCache[$this->webserviceObject->getEntityName()][$this->user->id];
 	}
 	
 	/**
 	 * @param string $elementType
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
 	 */
 	public function create($elementType,$element){
 		$crmObject = new VtigerCRMObject($elementType, false);
@@ -78,7 +91,8 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 	}
 	
 	/**
-	 * @param int|string $id
+	 * @param string $id
+	 * @return array<string, mixed>
 	 */
 	public function retrieve($id){
 		
@@ -97,8 +111,11 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 	}
 	
     /**
-     * @param int|string $id
+     * @param string $id
      * @param string $relatedModule
+     * @param string $relatedLabel
+     * @param mixed $relatedHandler
+     * @return list<mixed>
      */
     public function relatedIds($id, $relatedModule, $relatedLabel, $relatedHandler=null) {
 		$ids = vtws_getIdComponents($id);
@@ -109,7 +126,7 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		$targetModel       = Vtiger_RelationListView_Model::getInstance($sourceRecordModel, $relatedModule, $relatedLabel);
         $sql = $targetModel->getRelationQuery();
 
-        $relatedWebserviceObject = VtigerWebserviceObject::fromName($adb,$relatedModule);
+        $relatedWebserviceObject = VtigerWebserviceObject::fromName($this->pearDB,$relatedModule);
         $relatedModuleWSId = $relatedWebserviceObject->getEntityId();
 
 		// Rewrite query to pull only crmid transformed as webservice id.
@@ -124,6 +141,10 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		return $relatedIds;
     }
 	
+	/**
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
+	 */
 	public function update($element){
 		$ids = vtws_getIdComponents($element["id"]);
 		$element = DataTransform::sanitizeForInsert($element,$this->meta);
@@ -149,6 +170,10 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		return DataTransform::filterAndSanitize($crmObject->getFields(),$this->meta);
 	}
 	
+	/**
+	 * @param array<string, mixed> $element
+	 * @return array<string, mixed>
+	 */
 	public function revise($element){
 		$ids = vtws_getIdComponents($element["id"]);
 		$element = DataTransform::sanitizeForInsert($element,$this->meta);
@@ -175,7 +200,7 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $id
 	 * @return array<string, string>
 	 */
 	public function delete($id){
@@ -195,6 +220,7 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 	
 	/**
 	 * @param string $q
+	 * @return list<array<string, mixed>>|string
 	 */
 	public function query($q){
 		
@@ -249,6 +275,7 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 	
 	/**
 	 * @param string $elementType
+	 * @return array{label: mixed, name: string, createable: bool, updateable: bool, deleteable: bool, retrieveable: bool, fields: list<array<string, mixed>>, idPrefix: int|string, isEntity: bool, allowDuplicates: bool|null, labelFields: string}
 	 */
 	public function describe($elementType){
 		$app_strings = VTWS_PreserveGlobal::getGlobal('app_strings');
@@ -275,7 +302,8 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 	
 	/**
 	 * @param string $elementType
-	 * @return null
+	 * @param list<string>|null $fields
+	 * @return array{label: mixed, name: string, createable: bool, updateable: bool, deleteable: bool, retrieveable: bool, fields: list<array<string, mixed>>, idPrefix: int|string, isEntity: bool, allowDuplicates: bool|null, labelFields: string}
 	 */
 	public function describePartial($elementType, $fields=null) {
 		$this->partialDescribeFields = $fields;
@@ -284,6 +312,9 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		return $result;
 	}
 	
+	/**
+	 * @return list<array<string, mixed>>
+	 */
 	function getModuleFields(){
 		
 		$fields = array();
@@ -304,6 +335,10 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		return $fields;
 	}
 	
+	/**
+	 * @param WebserviceField $webserviceField
+	 * @return array<string, mixed>
+	 */
 	function getDescribeFieldArray($webserviceField){
 		$default_language = VTWS_PreserveGlobal::getGlobal('default_language');
 		
@@ -337,12 +372,16 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		return $describeArray;
 	}
 	
+	/**
+	 * @return VtigerCRMObjectMeta
+	 */
 	function getMeta(){
 		return $this->meta;
 	}
 	
 	/**
 	 * @param string $fieldName
+	 * @return array<string, mixed>
 	 */
 	function getField($fieldName){
 		$moduleFields = $this->meta->getModuleFields();
@@ -351,9 +390,10 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
     
     /**
      * Function to get the file content
-     * @param mixed $id
+     * @param string $crmid
      * @param string $elementType
-     * @return mixed
+     * @param int|string|false $attachmentId
+     * @return array<int|string, array<string, mixed>>
      * @throws WebServiceException
      */
     public function file_retrieve($crmid, $elementType, $attachmentId=false){

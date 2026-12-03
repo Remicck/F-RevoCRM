@@ -1460,6 +1460,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ChartUtils.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to an undefined method EntityMeta\\:\\:retrieveMeta\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/ChartUtils.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to static method factory\\(\\) on an unknown class Image_Canvas\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 2,
@@ -2504,6 +2510,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset string might not exist on array\\<string, string\\|null\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/ListView/ListViewController.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function implode expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -2930,31 +2942,31 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/PopulateComboValues.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$isNameField\\.$#',
+	'message' => '#^Access to an undefined property WebserviceField\\:\\:\\$isNameField\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$moduleName\\.$#',
+	'message' => '#^Access to an undefined property WebserviceField\\:\\:\\$moduleName\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$parentReferenceField\\.$#',
+	'message' => '#^Access to an undefined property WebserviceField\\:\\:\\$parentReferenceField\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$referenceFieldLabel\\.$#',
+	'message' => '#^Access to an undefined property WebserviceField\\:\\:\\$referenceFieldLabel\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$referenceFieldName\\.$#',
+	'message' => '#^Access to an undefined property WebserviceField\\:\\:\\$referenceFieldName\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
@@ -2966,26 +2978,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getFieldDataType\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getFieldLabelKey\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getReferenceList\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getTableName\\(\\) on WebserviceField\\|null\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
@@ -3086,6 +3086,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset mixed might not exist on array\\<string, string\\|null\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 9,
+	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset string might not exist on array\\<string, string\\|null\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property EnhancedQueryGenerator\\:\\:\\$moduleFields has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -3134,6 +3146,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot call method getFieldName\\(\\) on WebserviceField\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 3,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getTableName\\(\\) on WebserviceField\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 2,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Function getAdvancedSearchCriteriaList not found\\.$#',
 	'identifier' => 'function.notFound',
 	'count' => 1,
@@ -3142,6 +3166,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\!\\= between null and \'Emails\' will always evaluate to true\\.$#',
 	'identifier' => 'notEqual.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Loose comparison using \\=\\= between \'birthday\' and \'birthday\' will always evaluate to true\\.$#',
+	'identifier' => 'equal.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
@@ -3424,7 +3454,25 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset mixed might not exist on array\\<string, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset mixed might not exist on array\\<string, string\\|null\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset string might not exist on array\\<string, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset string might not exist on array\\<string, string\\|null\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 6,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -3662,6 +3710,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Variable \\$fieldObject in empty\\(\\) always exists and is not falsy\\.$#',
+	'identifier' => 'empty.variable',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$ownerField might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
@@ -3836,38 +3890,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/RelatedListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_add_related\\(\\) has parameter \\$relatedRecordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/AddRelated.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_add_related\\(\\) has parameter \\$relationIdLabel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/AddRelated.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_add_related\\(\\) has parameter \\$sourceRecordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/AddRelated.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_add_related\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/AddRelated.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int, string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/AddRelated.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$sourceRecordIdParts \\(list\\<string\\>\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/AddRelated.php',
 ];
@@ -3878,153 +3902,45 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/AddRelated.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_changePassword\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ChangePassword.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_changePassword\\(\\) should return array\\<string, string\\>\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ChangePassword.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$record of method Users\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ChangePassword.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertLeadTransferHandler\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertLeadTransferHandler\\(\\) has parameter \\$entityIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertlead\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertlead\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertlead\\(\\) has parameter \\$leadId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertlead\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_populateConvertLeadEntities\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_populateConvertLeadEntities\\(\\) has parameter \\$entity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_populateConvertLeadEntities\\(\\) has parameter \\$entityvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_populateConvertLeadEntities\\(\\) has parameter \\$leadinfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_updateConvertLeadStatus\\(\\) has parameter \\$entityIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_updateConvertLeadStatus\\(\\) has parameter \\$leadId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_updateConvertLeadStatus\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'Accounts\' might not exist on array\\{\\}\\|array\\{Accounts\\?\\: mixed, Contacts\\?\\: mixed, Potentials\\?\\: mixed\\}\\.$#',
+	'message' => '#^Offset \'Accounts\' might not exist on array\\{\\}\\|array\\{Accounts\\?\\: string, Contacts\\?\\: string, Potentials\\?\\: string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'Contacts\' might not exist on array\\{\\}\\|array\\{Accounts\\?\\: mixed, Contacts\\?\\: mixed, Potentials\\?\\: mixed\\}\\.$#',
+	'message' => '#^Offset \'Contacts\' might not exist on array\\{\\}\\|array\\{Accounts\\?\\: string, Contacts\\?\\: string, Potentials\\?\\: string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset mixed might not exist on array\\{\\}\\|array\\{Accounts\\?\\: mixed, Contacts\\?\\: mixed, Potentials\\?\\: mixed\\}\\.$#',
+	'message' => '#^Offset \'imageAttachmentId\' might not exist on array\\{leadId\\: string, assignedTo\\: string, transferRelatedRecordsTo\\: non\\-falsy\\-string, imageAttachmentId\\?\\: mixed, entities\\: array\\<string, array\\<string, mixed\\>\\>\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$leadId of function vtws_getRelatedActivities expects int, string given\\.$#',
-	'identifier' => 'argument.type',
+	'message' => '#^Offset non\\-falsy\\-string might not exist on array\\{\\}\\|array\\{Accounts\\?\\: string, Contacts\\?\\: string, Potentials\\?\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$accountId of function vtws_getRelatedActivities expects int, string given\\.$#',
-	'identifier' => 'argument.type',
+	'message' => '#^Offset string on non\\-empty\\-array\\<string, WebserviceField\\> in empty\\(\\) always exists and is not falsy\\.$#',
+	'identifier' => 'empty.offset',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$contactId of function vtws_getRelatedActivities expects int, string given\\.$#',
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$relatedId of function vtws_getRelatedActivities expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$imageAttachmentId might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
 ];
 $ignoreErrors[] = [
@@ -4034,142 +3950,58 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/ConvertLead.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^If condition is always true\\.$#',
+	'identifier' => 'if.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset string on non\\-empty\\-array\\<string, WebserviceField\\> in empty\\(\\) always exists and is not falsy\\.$#',
+	'identifier' => 'empty.offset',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$module of function vtws_validateConvertEntityMandatoryValues expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Create.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Function vtws_create\\(\\) should return array\\<string, mixed\\> but returns null\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Create.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset string on array\\{\\} in isset\\(\\) does not exist\\.$#',
+	'identifier' => 'isset.offset',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Create.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Create.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$ownerWebserviceId of method EntityMeta\\:\\:hasAssignPrivilege\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertPotential\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertPotential\\(\\) has parameter \\$entityvalues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertPotential\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertPotentialTransferHandler\\(\\) has parameter \\$entityIds with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertPotentialTransferHandler\\(\\) has parameter \\$entityvalues with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_convertPotentialTransferHandler\\(\\) has parameter \\$potentialIdComponents with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_populateConvertPotentialEntities\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_populateConvertPotentialEntities\\(\\) has parameter \\$entity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_populateConvertPotentialEntities\\(\\) has parameter \\$entityvalue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_populateConvertPotentialEntities\\(\\) has parameter \\$potentialinfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_updateConvertPotentialStatus\\(\\) has parameter \\$entityIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_updateConvertPotentialStatus\\(\\) has parameter \\$potentialId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_updateConvertPotentialStatus\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:create\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Create.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Create.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_create\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Create.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_create\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Create.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_create\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Create.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between mixed and null will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Create.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$vtws_create_cache$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Create.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$vtws_create_cache in isset\\(\\) is never defined\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Create.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_changePassword\\(\\) should return array\\<string, string\\>\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/ChangePassword.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$record of method Users\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
@@ -4178,158 +4010,50 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Custom/ChangePassword.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'Record you are…\' and list\\<string\\> results in an error\\.$#',
+	'message' => '#^Parameter \\#1 \\$id of method VtigerActorOperation\\:\\:retrieve\\(\\) expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$logoname of function vtws_getCompanyEncodedImage expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \'@\\-1\\|\' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/DeleteUser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/DeleteUser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_deleteUser\\(\\) has parameter \\$newOwnerId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/DeleteUser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_deleteUser\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/DeleteUser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCompanyDetails\\:\\:create\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCompanyDetails\\:\\:create\\(\\) with return type void returns null but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCompanyDetails\\:\\:handleFileUpload\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCompanyDetails\\:\\:handleFileUpload\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCompanyDetails\\:\\:retrieve\\(\\) with return type void returns array\\<string, string\\> but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCompanyDetails\\:\\:revise\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCompanyDetails\\:\\:revise\\(\\) with return type void returns null but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCompanyDetails\\:\\:update\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCompanyDetails\\:\\:update\\(\\) with return type void returns null but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'logo\' on null in empty\\(\\) does not exist\\.$#',
-	'identifier' => 'empty.offset',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'logoname\' does not exist on null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerActorOperation\\:\\:create\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerActorOperation\\:\\:retrieve\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerActorOperation\\:\\:revise\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerActorOperation\\:\\:update\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerCompanyDetails\\:\\:revise\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'method.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Custom/VtigerCompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Binary operation "\\.\\=" between mixed and non\\-falsy\\-string results in an error\\.$#',
+	'identifier' => 'assignOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'imageattachmentids\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Binary operation "/" between mixed and 3600 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'record_id\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Binary operation "/" between mixed and 60 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getEntityId\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Binary operation "/" between mixed and 86400 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getModuleFields\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Cannot cast mixed to int\\.$#',
+	'identifier' => 'cast.int',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
@@ -4340,212 +4064,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:filterAllColumns\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:filterAllColumns\\(\\) has parameter \\$meta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:filterAllColumns\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:filterAndSanitize\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:filterAndSanitize\\(\\) has parameter \\$meta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:filterAndSanitize\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeCurrencyFieldsForInsert\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeCurrencyFieldsForInsert\\(\\) has parameter \\$meta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeCurrencyFieldsForInsert\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeData\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeData\\(\\) has parameter \\$meta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeData\\(\\) has parameter \\$newRow with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeDataWithColumn\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeDataWithColumn\\(\\) has parameter \\$meta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeDataWithColumn\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeDataWithCountColumn\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeDataWithCountColumn\\(\\) has parameter \\$meta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeDataWithCountColumn\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeDateFieldsForInsert\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeDateFieldsForInsert\\(\\) has parameter \\$meta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeDateFieldsForInsert\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeFields\\(\\) has parameter \\$meta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeFields\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeFileFieldsForIds\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeFileFieldsForIds\\(\\) should return array but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeForInsert\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeForInsert\\(\\) has parameter \\$meta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeForInsert\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeOwnerFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeOwnerFields\\(\\) has parameter \\$meta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeOwnerFields\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeReferences\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeReferences\\(\\) has parameter \\$meta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DataTransform\\:\\:sanitizeReferences\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$array of function array_flip expects array\\<int\\|string\\>, array\\<string, string\\|null\\> given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
@@ -4556,566 +4076,86 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$id of function vtws_getModuleHandlerFromId expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$entityName of static method VtigerWebserviceObject\\:\\:fromName\\(\\) expects string, string\\|true given\\.$#',
+	'message' => '#^Parameter \\#1 \\$meta of function getEmailFieldId expects VtigerCRMObjectMeta, EntityMeta given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property DataTransform\\:\\:\\$recordModuleString has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$ownerId of function vtws_getOwnerType expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property DataTransform\\:\\:\\$recordSource has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$recordId of method EntityMeta\\:\\:exists\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property DataTransform\\:\\:\\$recordString has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:delete\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Delete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Delete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_delete\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Delete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_delete\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Delete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'Record you are…\' and list\\<string\\> results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DeleteUser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DeleteUser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_deleteUser\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DeleteUser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:describe\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DescribeObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DescribeObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_describe\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DescribeObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_describe\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DescribeObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:describePartial\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DescribeObjectPartial.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DescribeObjectPartial.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_describe_partial\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DescribeObjectPartial.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_describe_partial\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DescribeObjectPartial.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:EntityMeta\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:exists\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getBlankFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getColumnTableMapping\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getEmailFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getEntityBaseTable\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getEntityDefaultTableList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getEntityId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getEntityName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getEntityTableIndexList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getEntityTableList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getFieldByColumnName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getFieldByColumnName\\(\\) has parameter \\$column with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getFieldColumnMapping\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getFieldListByType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getFieldListByType\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getFieldNameListByType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getFieldNameListByType\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getIdColumn\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getMandatoryFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getModuleFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getName\\(\\) has parameter \\$webserviceId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getNameFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getObectIndexColumn\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getObjectEntityName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getObjectEntityName\\(\\) has parameter \\$webserviceId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getOwnerFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getReferenceFieldDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:getUserAccessibleColumns\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:hasAccess\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:hasAssignPrivilege\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:hasAssignPrivilege\\(\\) has parameter \\$ownerWebserviceId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:hasCreateAccess\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:hasDeleteAccess\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:hasMandatoryFields\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:hasPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:hasPermission\\(\\) has parameter \\$operation with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:hasPermission\\(\\) has parameter \\$webserviceId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:hasReadAccess\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:hasWriteAccess\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:isModuleEntity\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method EntityMeta\\:\\:isUpdateMandatoryFields\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$CREATE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$DELETE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$RETRIEVE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$UPDATE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$blankFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$columnTableMapping has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$defaultTableList has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$emailFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$fieldColumnMapping has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$idColumn has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$mandatoryFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$moduleFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$objectId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$objectName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$ownerFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$referenceFieldDetails has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$tableIndexList has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$tableList has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$userAccessibleColumns has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property EntityMeta\\:\\:\\$webserviceObject has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between mixed and null will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
+	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/EntityMeta.php',
+	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_extendSession\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$string1 of function strcmp expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$elemId of function vtws_getId expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 5,
+	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$entityId of function getEmailFieldId expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Part \\$fieldId \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$elemId of function vtws_getId expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ExtendSession.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:file_retrieve\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/FileRetrieve.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/FileRetrieve.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_file_retrieve\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/FileRetrieve.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_file_retrieve\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/FileRetrieve.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_file_retrieve\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#2 \\$elemId of function vtws_getId expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/FileRetrieve.php',
 ];
@@ -5126,50 +4166,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/FileRetrieve.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to function is_object\\(\\) with string will always evaluate to false\\.$#',
 	'identifier' => 'function.impossibleType',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getSelectClauseFields\\(\\) has parameter \\$moduleMeta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSelectClauseFields\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getSeconds\\(\\) has parameter \\$modifiedTimeString with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_isRecordDeleted\\(\\) has parameter \\$recordDetails with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_sync\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_sync\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
+	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
 ];
@@ -5186,8 +4196,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of method GetUserGroups\\:\\:getAllUserGroups\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, string given\\.$#',
 	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
 ];
@@ -5198,118 +4220,28 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$maxModifiedTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$userAndGroupSync might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_history\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/History.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_history\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/History.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_history\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/History.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_history_entityIdHelper\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/History.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_history_entityIdHelper\\(\\) has parameter \\$moduleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/History.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always false\\.$#',
 	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/History.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method WebserviceEntityOperation\\:\\:getAllLineItemForParent\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/RetrieveInventory.php',
+	'path' => __DIR__ . '/include/Webservices/History.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_retrieve_inventory\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/RetrieveInventory.php',
+	'path' => __DIR__ . '/include/Webservices/History.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_retrieve_inventory\\(\\) has parameter \\$id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Access to an undefined property CRMEntity\\:\\:\\$newDelta\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/RetrieveInventory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_retrieve_inventory\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/RetrieveInventory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$percentage on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryMeta\\:\\:getFieldArrayFromTaxRow\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryMeta\\:\\:getFieldArrayFromTaxRow\\(\\) has parameter \\$prefix with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryMeta\\:\\:getFieldArrayFromTaxRow\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerInventoryMeta\\:\\:\\$metaTableList has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerInventoryMeta\\:\\:\\$metaTablePrefix has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$fieldType$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryMeta.php',
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
@@ -5318,98 +4250,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getProducts\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Binary operation "\\-" between float and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method WebserviceEntityOperation\\:\\:cleanLineItemList\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Binary operation "/" between mixed and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method WebserviceEntityOperation\\:\\:getAllLineItemForParent\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method WebserviceEntityOperation\\:\\:getParentById\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method WebserviceEntityOperation\\:\\:setLineItems\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method WebserviceEntityOperation\\:\\:updateParent\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 3,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with array will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'LineItems\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'conversion_rate\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'hdnDiscountAmount\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'hdnDiscountPercent\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'hdnGrandTotal\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'hdnSubTotal\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'hdnTaxType\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'new\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
@@ -5432,21 +4286,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'region_id\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'taxes\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 5,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'txtAdjustment\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
@@ -5474,33 +4316,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$newDelta on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method initTriggerCache\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method triggerEvent\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 5,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot cast mixed to float\\.$#',
 	'identifier' => 'cast.double',
-	'count' => 4,
+	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
@@ -5510,129 +4328,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:create\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:create\\(\\) with return type void returns array\\<mixed, mixed\\> but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:describe\\(\\) with return type void returns array\\<string, mixed\\>\\|null but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:getChargesElement\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:getChargesElement\\(\\) has parameter \\$elementId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:getCompoundTaxesElement\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:getCompoundTaxesElement\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:getCompoundTaxesElement\\(\\) has parameter \\$lineItems with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:getLineItemFinalDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:retrieve\\(\\) with return type void returns array\\<mixed\\> but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:revise\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:revise\\(\\) with return type void returns array but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:sanitizeShippingTaxes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:sanitizeShippingTaxes\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:update\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerInventoryOperation\\:\\:update\\(\\) with return type void returns array\\<mixed, mixed\\>\\|null but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'fields\' does not exist on null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'id\' does not exist on null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$action$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$adb of class VTEventsManager constructor expects PearDatabase, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 3,
+	'count' => 6,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$num of function abs expects float\\|int, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$parentId of method VtigerLineItemOperation\\:\\:getParentById\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 6,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
@@ -5648,13 +4358,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of function array_key_exists expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 4,
+	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function array_key_exists expects array, mixed given\\.$#',
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
@@ -5672,74 +4382,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VtigerInventoryOperation\\:\\:\\$CREATE_OPERATI0N has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerInventoryOperation\\:\\:revise\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'method.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerModuleOperation\\:\\:create\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerModuleOperation\\:\\:describe\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerModuleOperation\\:\\:retrieve\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerModuleOperation\\:\\:revise\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerModuleOperation\\:\\:update\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$firstActiveCharge$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$taxlabel on mixed\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$not_null\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemMeta\\:\\:getFieldArrayFromDBField\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
+	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$primary_key\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemMeta\\:\\:getFieldArrayFromDBField\\(\\) has parameter \\$dbField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemMeta\\:\\:getTaxLabelFromName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$unique_key\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemMeta.php',
 ];
@@ -5750,9 +4412,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\*" between mixed and mixed results in an error\\.$#',
+	'message' => '#^Binary operation "\\*" between \\(float\\|int\\) and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 2,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\*" between mixed and float results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\*" between mixed and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 3,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\+" between \\(float\\|int\\) and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 3,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
@@ -5762,21 +4442,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 4,
+	'message' => '#^Binary operation "\\-" between \\(float\\|int\\) and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function array_merge\\(\\) on a separate line has no effect\\.$#',
-	'identifier' => 'function.resultUnused',
+	'message' => '#^Binary operation "\\-" between float\\|int\\|null and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with string will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
+	'message' => '#^Binary operation "\\-\\=" between float and mixed results in an error\\.$#',
+	'identifier' => 'assignOp.invalid',
 	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with array\\{label\\?\\: mixed, percentage\\: mixed\\} will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
@@ -5798,297 +4484,75 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$percentage on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
+	'message' => '#^Cannot cast mixed to float\\.$#',
+	'identifier' => 'cast.double',
+	'count' => 9,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$taxlabel on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$taxname on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$taxpercentage on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$unit_price on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot unset offset \'fields\' on null\\.$#',
-	'identifier' => 'unset.offset',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class WebServiceException referenced with incorrect case\\: WebserviceException\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Expression "\\$this\\-\\>taxList" on a separate line does not do anything\\.$#',
-	'identifier' => 'expr.resultUnused',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:__create\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:_create\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:_create\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:appendTaxInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:calculateNetprice\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:calculateNetprice\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:create\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:create\\(\\) with return type void returns mixed but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:describe\\(\\) with return type void returns array\\<string, list\\> but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:getAllLineItemForParent\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:getCollectiveTaxList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:getElement\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:getLocationById\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:getLocationById\\(\\) has parameter \\$lineItemList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:getNextId\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:getParentById\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:getProductPrice\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:getProductTaxList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:initTax\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:initTax\\(\\) has parameter \\$parent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:recreate\\(\\) has parameter \\$lineItem with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:recreate\\(\\) has parameter \\$parent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:resetInventoryStock\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:resetInventoryStock\\(\\) has parameter \\$parent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:resetTaxInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:resetTaxInfo\\(\\) has parameter \\$parent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:retrieve\\(\\) with return type void returns mixed but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:setCache\\(\\) has parameter \\$updatedList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:setLineItems\\(\\) has parameter \\$lineItemList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:setLineItems\\(\\) has parameter \\$parent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:setParent\\(\\) has parameter \\$parent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:update\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:update\\(\\) with return type void returns mixed but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:updateInventoryStock\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:updateInventoryStock\\(\\) has parameter \\$parent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:updateParent\\(\\) has parameter \\$createdElement with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerLineItemOperation\\:\\:updateParent\\(\\) has parameter \\$parent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'fields\' does not exist on null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'id\' does not exist on null\\.$#',
+	'message' => '#^Offset \'parent_id\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'parent_id\' does not exist on array\\{id\\: int\\|string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
+	'message' => '#^Parameter \\#1 \\$createdElement of method VtigerLineItemOperation\\:\\:updateParent\\(\\) expects array\\<mixed\\>, array\\<string, mixed\\>\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$element of method VtigerLineItemOperation\\:\\:initTax\\(\\) expects array\\<string, mixed\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 14,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of function vtws_getModuleHandlerFromId expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method VTEntityCache\\:\\:forId\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$parentId of method VtigerLineItemOperation\\:\\:cleanLineItemList\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$parentId of method VtigerLineItemOperation\\:\\:getParentById\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 6,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$parentId of method VtigerLineItemOperation\\:\\:resetInventoryStockById\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$parentId of method VtigerLineItemOperation\\:\\:setParent\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string1 of function strcasecmp expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 6,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
@@ -6098,38 +4562,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VtigerLineItemOperation\\:\\:\\$Group has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property VtigerLineItemOperation\\:\\:\\$Group is never read, only written\\.$#',
 	'identifier' => 'property.onlyWritten',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerLineItemOperation\\:\\:\\$Individual has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerLineItemOperation\\:\\:\\$inActiveTaxList has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerLineItemOperation\\:\\:\\$lineItemCache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerLineItemOperation\\:\\:\\$newId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
@@ -6140,50 +4574,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VtigerLineItemOperation\\:\\:\\$parentCache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerLineItemOperation\\:\\:\\$providedTaxList has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerLineItemOperation\\:\\:\\$taxList has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerLineItemOperation\\:\\:\\$taxType has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerActorOperation\\:\\:create\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerActorOperation\\:\\:describe\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerActorOperation\\:\\:retrieve\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$elementType$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Static property VtigerLineItemOperation\\:\\:\\$lineItemCache is never read, only written\\.$#',
+	'identifier' => 'property.onlyWritten',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
@@ -6200,52 +4592,22 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$individualPreTaxTotal might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$parent might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 4,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$row might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$tax_net might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductTaxesOperation\\:\\:create\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerProductTaxesOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductTaxesOperation\\:\\:create\\(\\) with return type void returns null but should not return anything\\.$#',
-	'identifier' => 'return.void',
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerProductTaxesOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Result of method VtigerActorOperation\\:\\:create\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
+	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$primary_key\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerProductTaxesOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerActorOperation\\:\\:update\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'method.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerProductTaxesOperation.php',
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxMeta.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VtigerCRMActorMeta\\:\\:getReferenceList\\(\\) invoked with 1 parameter, 2 required\\.$#',
@@ -6254,117 +4616,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 3,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'list\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'value\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$method on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$taxid on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$taxname on mixed\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Binary operation "\\." between mixed and \'_formula\' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerTaxOperation\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerTaxOperation\\:\\:create\\(\\) has parameter \\$taxElement with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerTaxOperation\\:\\:create\\(\\) with return type void returns null but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerTaxOperation\\:\\:getCurrentTaxName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerTaxOperation\\:\\:getTaxName\\(\\) has parameter \\$element with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerTaxOperation\\:\\:retrieve\\(\\) with return type void returns array\\<mixed, mixed\\>\\|null but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerTaxOperation\\:\\:sanitizeElementForInsert\\(\\) has parameter \\$element with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerTaxOperation\\:\\:sanitizeElementForInsert\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerTaxOperation\\:\\:update\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerTaxOperation\\:\\:update\\(\\) with return type void returns null but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'compoundon\' might not exist on array\\<mixed, mixed\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'regions\' does not exist on null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'taxname\' might not exist on array\\<mixed, mixed\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
 ];
 $ignoreErrors[] = [
@@ -6374,332 +4628,116 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method VtigerActorOperation\\:\\:retrieve\\(\\) expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerActorOperation\\:\\:create\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Result of method VtigerActorOperation\\:\\:retrieve\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerActorOperation\\:\\:update\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getActiveToken\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Binary operation "\\." between mixed and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Login.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_getUserAccessKey\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Login.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_login\\(\\) has parameter \\$accessKey with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Login.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$result in isset\\(\\) always exists and is not nullable\\.$#',
+	'message' => '#^Variable \\$sessionName in isset\\(\\) always exists and is not nullable\\.$#',
 	'identifier' => 'isset.variable',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Login.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_logout\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Logout.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_logout\\(\\) has parameter \\$sessionName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Logout.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_logout\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Logout.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$language of function return_app_list_strings_language expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ModuleTypes.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$name on mixed\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Parameter \\#1 \\$language of function return_application_language expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ModuleTypes.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$tabid on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ModuleTypes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_listtypes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ModuleTypes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_listtypes\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ModuleTypes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$callduration on mixed\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Access to an undefined property Users\\:\\:\\$callduration\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$date_format on mixed\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Access to an undefined property Users\\:\\:\\$first_name\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$email1 on mixed\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Access to an undefined property Users\\:\\:\\$hour_format\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$first_name on mixed\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Access to an undefined property Users\\:\\:\\$last_name\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$hour_format on mixed\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Access to an undefined property Users\\:\\:\\$othereventduration\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on mixed\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^If condition is always true\\.$#',
+	'identifier' => 'if.alwaysTrue',
 	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$is_admin on mixed\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Method OperationManager\\:\\:encode\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$last_name on mixed\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Non\\-static access to static property Zend_Json\\:\\:\\$useBuiltinEncoderDecoder\\.$#',
+	'identifier' => 'staticProperty.nonStaticAccess',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$othereventduration on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
+	'message' => '#^Parameter \\#1 \\$callback of function call_user_func expects callable\\(\\)\\: mixed, array\\{object, string\\} given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$time_zone on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$user_name on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function setBuiltIn\\(\\) has parameter \\$json with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:OperationManager\\(\\) has parameter \\$operationName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:OperationManager\\(\\) has parameter \\$sessionManager with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:__construct\\(\\) has parameter \\$operationName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:__construct\\(\\) has parameter \\$sessionManager with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:encode\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:encode\\(\\) has parameter \\$param with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:fillOperationDetails\\(\\) has parameter \\$operationName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:getOperationIncludes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:getOperationInput\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:handleType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:handleType\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:handleType\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:runOperation\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:runOperation\\(\\) has parameter \\$params with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:runOperation\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:sanitizeInputForType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:sanitizeInputForType\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:sanitizeOperation\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:sanitizeOperation\\(\\) has parameter \\$input with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$format has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$formatObjects has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$formatsData has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$handlerMethod has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$handlerPath has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$inParamProcess has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$operationId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$operationMeta has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$string of function stripslashes expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
 ];
@@ -6710,82 +4748,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$operationName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$operationParams has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$pearDB has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$preLogin has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$sessionManager has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property OperationManager\\:\\:\\$type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Expression "\\$\\{\\$name\\}" on a separate line does not do anything\\.$#',
-	'identifier' => 'expr.resultUnused',
-	'count' => 1,
+	'message' => '#^Call to function is_array\\(\\) with list\\<mixed\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/PreserveGlobal.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTWS_PreserveGlobal\\:\\:getGlobal\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Left side of && is always true\\.$#',
+	'identifier' => 'booleanAnd.leftAlwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/PreserveGlobal.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTWS_PreserveGlobal\\:\\:preserveGlobal\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/PreserveGlobal.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTWS_PreserveGlobal\\:\\:preserveGlobal\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/PreserveGlobal.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTWS_PreserveGlobal\\:\\:\\$globalData has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/PreserveGlobal.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_query\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Query.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_query\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Query.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$vtws_create_cache in isset\\(\\) is never defined\\.$#',
@@ -6794,98 +4766,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Query.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Parser\\:\\:Parser\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$yymajor of method VTQL_Parser\\:\\:doParse\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/QueryParser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Parser\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Parser\\:\\:getError\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Parser\\:\\:getObjectMetaData\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Parser\\:\\:getSql\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Parser\\:\\:\\$error has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Parser\\:\\:\\$hasError has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Parser\\:\\:\\$meta has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Parser\\:\\:\\$out has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Parser\\:\\:\\$query has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Parser\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$elementType of function vtws_relatedtypes expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:relatedIds\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$id of method WebserviceEntityOperation\\:\\:relatedIds\\(\\) expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_query_related\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$webserviceId of method EntityMeta\\:\\:getObjectEntityName\\(\\) expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_query_related\\(\\) has parameter \\$relatedLabel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_query_related\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, list\\<mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
 ];
@@ -6896,260 +4802,38 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method RelatedModuleMeta\\:\\:getRelationMeta\\(\\) should return array\\<string, string\\>\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RelatedModuleMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method RelatedModuleMeta\\:\\:getRelationMetaInfo\\(\\) should return array\\<string, string\\>\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RelatedModuleMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of class RelatedModuleMeta constructor expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$relatedModule of method WebserviceEntityOperation\\:\\:relatedIds\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RelatedModuleMeta.php',
+	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$relatedModule of class RelatedModuleMeta constructor expects string, mixed given\\.$#',
+	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Revise.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RelatedModuleMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property RelatedModuleMeta\\:\\:\\$CAMPAIGNCONTACTREL has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RelatedModuleMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property RelatedModuleMeta\\:\\:\\$PRODUCTINVOICEREL has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RelatedModuleMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property RelatedModuleMeta\\:\\:\\$PRODUCTPURCHASEORDERREL has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RelatedModuleMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property RelatedModuleMeta\\:\\:\\$PRODUCTQUOTESREL has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RelatedModuleMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property RelatedModuleMeta\\:\\:\\$module has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RelatedModuleMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property RelatedModuleMeta\\:\\:\\$relatedModule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RelatedModuleMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RelatedTypes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_relatedtypes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RelatedTypes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_relatedtypes\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RelatedTypes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetHistory\\(\\) should return string but returns array\\<string, string\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$button with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$del_val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$edit_val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$relatedmodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$returnset with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function GetRelatedList\\(\\) has parameter \\$skipActions with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Retrieve.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:retrieve\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Retrieve.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_retrieve\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Retrieve.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_retrieve\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Retrieve.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_retrieve_related\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RetrieveRelated.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_retrieve_related\\(\\) has parameter \\$relatedLabel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RetrieveRelated.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_retrieve_related\\(\\) has parameter \\$relatedType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RetrieveRelated.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_retrieve_related\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/RetrieveRelated.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Revise.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:revise\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
+	'message' => '#^Parameter \\#1 \\$ownerWebserviceId of method EntityMeta\\:\\:hasAssignPrivilege\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/Revise.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_revise\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Revise.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_revise\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Revise.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_revise\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Revise.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between mixed and null will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Revise.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SessionManager\\:\\:get\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SessionManager\\:\\:getError\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SessionManager\\:\\:set\\(\\) has parameter \\$var_name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SessionManager\\:\\:set\\(\\) has parameter \\$var_value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SessionManager\\:\\:startSession\\(\\) has parameter \\$adoptSession with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SessionManager\\:\\:startSession\\(\\) has parameter \\$sid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$name of static method HTTP_Session2\\:\\:start\\(\\) expects string, null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SessionManager\\:\\:\\$error has no type specified\\.$#',
-	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
 ];
@@ -7160,80 +4844,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property SessionManager\\:\\:\\$idleLife has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Strict comparison using \\=\\=\\= between int\\<1, max\\> and 0 will always evaluate to false\\.$#',
+	'identifier' => 'identical.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property SessionManager\\:\\:\\$maxLife has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SessionManager\\:\\:\\$sessionVar has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property State\\:\\:\\$error has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/State.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property State\\:\\:\\$result has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/State.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property State\\:\\:\\$success has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/State.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Update.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:update\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Update.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_update\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
+	'message' => '#^Parameter \\#1 \\$ownerWebserviceId of method EntityMeta\\:\\:hasAssignPrivilege\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/Update.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_update\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Update.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_update\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Update.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between mixed and null will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
+	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Update.php',
 ];
@@ -7244,105 +4880,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with list\\<int\\|string\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_numeric\\(\\) with int will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'fieldname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'size\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'tmp_name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'type\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'value\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$assigned_user_id on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$columnname on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 9,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$field_value_mapping on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$tablename on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 5,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEmailFieldId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEmailFieldId\\(\\) has parameter \\$meta with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
@@ -7352,392 +4892,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_CreateCompanyLogoFile\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addActorTypeWebserviceEntityWithoutName\\(\\) has parameter \\$actorNameDetails with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addDefaultActorTypeEntity\\(\\) has parameter \\$withName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addModuleTypeWebserviceEntity invoked with 4 parameters, 3 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addWebserviceOperation\\(\\) has parameter \\$handlerFilePath with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addWebserviceOperation\\(\\) has parameter \\$handlerMethodName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addWebserviceOperation\\(\\) has parameter \\$requestType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addWebserviceOperation\\(\\) should return int but returns null\\.$#',
+	'message' => '#^Function vtws_getName\\(\\) should return string but returns string\\|null\\.$#',
 	'identifier' => 'return.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addWebserviceOperationParam\\(\\) has parameter \\$operationId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addWebserviceOperationParam\\(\\) has parameter \\$paramName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_addWebserviceOperationParam\\(\\) has parameter \\$paramType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_deleteWebServiceOperation\\(\\) has parameter \\$oprationId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_filedetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_filedetails\\(\\) has parameter \\$fileData with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getActorEntityName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getActorEntityNameById\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getAttachmentRecordId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getCompanyEncodedImage\\(\\) has parameter \\$logoname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getConvertEntityFieldInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getConvertLeadFieldMapping\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getEntityNameFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getFieldfromFieldId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getFieldfromFieldId\\(\\) has parameter \\$fieldObjectList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getId\\(\\) has parameter \\$elemId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getId\\(\\) has parameter \\$objId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getIdComponents\\(\\) has parameter \\$elementid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getModuleHandlerFromId\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getModuleHandlerFromName\\(\\) should return WebserviceEntityOperation but returns object\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getModuleNameList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getName\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getParameter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getParameter\\(\\) has parameter \\$default with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getParameter\\(\\) has parameter \\$paramName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getParameter\\(\\) has parameter \\$parameterArray with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getUserAccessibleGroups\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getUserAccessibleGroups\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getUserWebservicesGroups\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getUserWebservicesGroups\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getUsersInTheSameGroup\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getVtigerVersion\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getWebserviceCurrentLanguage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getWebserviceDefaultLanguage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getWebserviceEntities\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getWebserviceGroupFromGroups\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getWebserviceGroupFromGroups\\(\\) has parameter \\$groups with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getWebserviceTranslatedString\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getWebserviceTranslatedStringForLanguage\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_getWebserviceTranslatedStringForLanguage\\(\\) has parameter \\$currentLanguage with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_isRecordOwnerGroup\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_isRecordOwnerUser\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_preserveGlobal\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_preserveGlobal\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_runQueryAsTransaction\\(\\) has parameter \\$params with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_runQueryAsTransaction\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_saveLeadRelatedCampaigns\\(\\) has parameter \\$seType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_saveLeadRelatedProducts\\(\\) has parameter \\$setype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_saveLeadRelations\\(\\) has parameter \\$setype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_transferLeadRelatedRecords\\(\\) has parameter \\$seType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_transferOwnership\\(\\) has parameter \\$delete with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_transferPotentialRelatedRecords\\(\\) has parameter \\$potentialId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_transferPotentialRelatedRecords\\(\\) has parameter \\$seType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_transferRelatedPotentialQuotes\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_validateConvertEntityMandatoryValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function vtws_validateConvertEntityMandatoryValues\\(\\) has parameter \\$entity with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
@@ -7754,146 +4910,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$from of function move_uploaded_file expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$string of function addslashes expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function strrpos expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$webserviceId of method EntityMeta\\:\\:getName\\(\\) expects string, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of function vtws_getRelatedNotesAttachments expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$min of function rand expects int, null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$object_or_class of function property_exists expects object\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function base64_encode expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function substr expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$entityName of static method VtigerWebserviceObject\\:\\:fromName\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$relatedId of function vtws_getRelatedNotesAttachments expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$relatedId of function vtws_transferRelatedPotentialActivities expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$relatedId of function vtws_transferRelatedPotentialDocuments expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$relatedId of function vtws_transferRelatedPotentialQuotes expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of && is always false\\.$#',
-	'identifier' => 'booleanAnd.alwaysFalse',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of function vtws_addModuleTypeWebserviceEntity \\(void\\) is used\\.$#',
-	'identifier' => 'function.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$resultNew$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$defaultOrgSharingPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$id might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$languageStrings might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$relatedId in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$result in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$resultNew might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
@@ -7916,199 +4940,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function handlecolumn_list\\(\\) has parameter \\$lexer with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handlecolumn_list\\(\\) has parameter \\$val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handlecolumn_list\\(\\) should return int\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handleend\\(\\) has parameter \\$lexer with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handleend\\(\\) has parameter \\$val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handlefrom\\(\\) has parameter \\$lexer with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handlefrom\\(\\) has parameter \\$val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handlefrom\\(\\) should return int\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handlelimit\\(\\) has parameter \\$lexer with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handlelimit\\(\\) has parameter \\$val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handleorderby\\(\\) has parameter \\$lexer with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handleorderby\\(\\) has parameter \\$val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handleselect\\(\\) has parameter \\$lexer with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handleselect\\(\\) has parameter \\$val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handleselect\\(\\) should return int\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handletable\\(\\) has parameter \\$lexer with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handletable\\(\\) has parameter \\$val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handletable\\(\\) should return int\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handlewhere\\(\\) has parameter \\$lexer with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function handlewhere\\(\\) has parameter \\$val with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function incState\\(\\) has parameter \\$lexer with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function incrementN\\(\\) has parameter \\$lexer with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Lexer\\:\\:__construct\\(\\) has parameter \\$data with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Lexer\\:\\:yy_r1_1\\(\\) has parameter \\$yy_subpatterns with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Lexer\\:\\:yy_r1_1\\(\\) should return bool\\|null but empty return statement found\\.$#',
-	'identifier' => 'return.empty',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Lexer\\:\\:yy_r1_1\\(\\) should return bool\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Lexer\\:\\:yy_r1_4\\(\\) has parameter \\$yy_subpatterns with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Lexer\\:\\:yybegin\\(\\) has parameter \\$state with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Lexer\\:\\:yylex\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Lexer\\:\\:yylex1\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Lexer\\:\\:yypushstate\\(\\) has parameter \\$state with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset 0\\|1\\|2\\|3\\|4 might not exist on array\\{1\\: 2, 4\\: 0\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset int\\|string\\|null might not exist on array\\{1\\: "/\\^\\(\\[ \\\\t\\\\r\\\\n\\]\\+\\)/", 4\\: \'\'\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
@@ -8126,74 +4964,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTQL_Lexer\\:\\:\\$_yy_stack has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Lexer\\:\\:\\$_yy_state has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Lexer\\:\\:\\$current_state has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Lexer\\:\\:\\$data has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Lexer\\:\\:\\$index has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Lexer\\:\\:\\$linenum has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Lexer\\:\\:\\$mandatory has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Lexer\\:\\:\\$mandatory_states has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Lexer\\:\\:\\$optional_states has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Lexer\\:\\:\\$state has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Lexer\\:\\:\\$token has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Lexer\\:\\:\\$value has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property VTQL_Lexer\\:\\:\\$_yy_state \\(int\\) does not accept int\\|null\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
 ];
@@ -8201,12 +4973,6 @@ $ignoreErrors[] = [
 	'message' => '#^Trying to invoke non\\-falsy\\-string but it might not be a callable\\.$#',
 	'identifier' => 'callable.nonCallable',
 	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Lexer.php',
 ];
 $ignoreErrors[] = [
@@ -8222,8 +4988,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Class VTQL_ParseryyToken implements generic interface ArrayAccess but does not specify its types\\: TKey, TValue$#',
-	'identifier' => 'missingType.generics',
+	'message' => '#^Cannot access property \\$major on VTQL_ParseryyStackEntry\\|null\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 2,
+	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access property \\$minor on VTQL_ParseryyStackEntry\\|null\\.$#',
+	'identifier' => 'property.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot cast mixed to string\\.$#',
+	'identifier' => 'cast.string',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
@@ -8240,49 +5018,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Left side of && is always true\\.$#',
+	'identifier' => 'booleanAnd.leftAlwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Loose comparison using \\!\\= between int\\<min, 26\\>\\|int\\<28, max\\> and 27 will always evaluate to true\\.$#',
+	'identifier' => 'notEqual.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method VTQL_Parser\\:\\:__construct\\(\\) has parameter \\$out with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTQL_Parser\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTQL_Parser\\:\\:buildSelectStmt\\(\\) has parameter \\$sqlDump with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Parser\\:\\:getErrorMsg\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Parser\\:\\:getObjectMetaData\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Parser\\:\\:getOwner\\(\\) has parameter \\$whereValue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Parser\\:\\:getQuery\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Parser\\:\\:getReferenceValue\\(\\) has parameter \\$whereValue with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
@@ -8300,67 +5054,43 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTQL_Parser\\:\\:isSuccess\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Parser\\:\\:yy_find_reduce_action\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Parser\\:\\:yy_find_shift_action\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Parser\\:\\:yy_get_expected_tokens\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_Parser\\:\\:yy_pop_parser_stack\\(\\) should return int but empty return statement found\\.$#',
-	'identifier' => 'return.empty',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_ParseryyToken\\:\\:__construct\\(\\) has parameter \\$m with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VTQL_ParseryyToken\\:\\:__construct\\(\\) has parameter \\$s with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always false\\.$#',
 	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param has invalid value \\(mixed VTQL_ParseryyParser\\)\\: Unexpected token "VTQL_ParseryyParser", expected variable at offset 253 on line 8$#',
-	'identifier' => 'phpDoc.parseError',
+	'message' => '#^Offset int\\<min, \\-1\\>\\|int\\<1, max\\> might not exist on list\\<string\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param has invalid value \\(mixed any extra arguments that should be passed to handlers\\)\\: Unexpected token "any", expected variable at offset 290 on line 9$#',
-	'identifier' => 'phpDoc.parseError',
+	'message' => '#^Offset string might not exist on array\\<string, string\\|null\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$callback of function array_map expects \\(callable\\(mixed\\)\\: mixed\\)\\|null, array\\{\\$this\\(VTQL_Parser\\), \'getOwner\'\\} given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$callback of function array_map expects \\(callable\\(mixed\\)\\: mixed\\)\\|null, array\\{\\$this\\(VTQL_Parser\\), \'getReferenceValue\'\\} given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
@@ -8372,26 +5102,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string1 of function strcmp expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$tableName of static method Vtiger_Functions\\:\\:isUserSpecificFieldTable\\(\\) expects type, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$_retvalue has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$error_msg has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$lex has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
@@ -8402,530 +5132,86 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$query has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$success has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$syntax_error has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$value has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$yyExpectedTokens has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$yyFallback has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$yyReduceMap has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$yyRuleInfo has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$yyRuleName type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$yyTokenName type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$yy_action has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$yy_default has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$yy_lookahead has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$yy_reduce_ofst has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$yy_shift_ofst has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_Parser\\:\\:\\$yystack type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_ParseryyStackEntry\\:\\:\\$major has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_ParseryyStackEntry\\:\\:\\$minor has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_ParseryyStackEntry\\:\\:\\$stateno has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_ParseryyToken\\:\\:\\$_string has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_ParseryyToken\\:\\:\\$metadata has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTQL_ParseryyToken\\:\\:\\$string has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Static property VTQL_Parser\\:\\:\\$yyTraceFILE \\(0\\|resource\\) does not accept resource\\|false\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
 	'identifier' => 'deadCode.unreachable',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$nextToken might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Argument of an invalid type array\\<string, mixed\\>\\|null supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:__create\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
+	'message' => '#^Cannot access offset string on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:__revise\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:__update\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:create\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:create\\(\\) with return type void returns null but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:describe\\(\\) with return type void returns array\\<string, mixed\\> but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:getActorTables\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:getDescribeFieldArray\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:getDescribeFieldArray\\(\\) has parameter \\$webserviceField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:getElement\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:getMeta\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:getMetaInstance\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:getModuleFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:getNextId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:getNextId\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:query\\(\\) with return type void returns list but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:query\\(\\) with return type void returns mixed but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:restrictFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:restrictFields\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:retrieve\\(\\) with return type void returns mixed but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:revise\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:revise\\(\\) with return type void returns null but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:update\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerActorOperation\\:\\:update\\(\\) with return type void returns null but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerActorOperation\\:\\:\\$element has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerActorOperation\\:\\:\\$entityTableName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerActorOperation\\:\\:\\$id has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerActorOperation\\:\\:\\$isEntity has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerActorOperation\\:\\:\\$moduleFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerActorOperation\\:\\:retrieve\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'method.void',
-	'count' => 3,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on 0\\|0\\.0\\|\'\'\\|\'0\'\\|array\\<non\\-empty\\-array\\>\\|false\\|null\\.$#',
+	'message' => '#^Cannot access offset string\\|null on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
+	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on 0\\|0\\.0\\|\'\'\\|\'0\'\\|array\\<non\\-empty\\-list\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Method VtigerActorOperation\\:\\:getDescribeFieldArray\\(\\) should return array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\<string, mixed\\>, nullable\\: bool, editable\\: bool, default\\?\\: mixed\\} but returns array\\{name\\: string, label\\: mixed, mandatory\\: bool, type\\: non\\-empty\\-array\\<string, mixed\\>, nullable\\: bool, editable\\: bool, default\\?\\: mixed\\}\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$label of method WebserviceEntityOperation\\:\\:getIdField\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$row of static method DataTransform\\:\\:filterAndSanitize\\(\\) expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string2 of function strcasecmp expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$element in isset\\(\\) always exists and is not nullable\\.$#',
+	'identifier' => 'isset.variable',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$not_null\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot assign new offset to list\\|string\\.$#',
-	'identifier' => 'offsetAssign.dimType',
+	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$primary_key\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$unique_key\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:VtigerCRMActorMeta\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getEntityId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getEntityName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getEntityTableIndexList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getFieldArrayFromDBField\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getFieldArrayFromDBField\\(\\) has parameter \\$dbField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getFieldDataTypeFromDBType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getFieldDataTypeFromDBType\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getFieldType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getFieldType\\(\\) has parameter \\$dbField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getIdColumn\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getModuleFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getName\\(\\) has parameter \\$webserviceId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getNameFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getObectIndexColumn\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getObjectEntityName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getObjectEntityName\\(\\) has parameter \\$webserviceId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getReferenceList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getReferenceList\\(\\) has parameter \\$dbField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:getTypeOfDataForType\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:hasAssignPrivilege\\(\\) has parameter \\$ownerWebserviceId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:hasPermission\\(\\) has parameter \\$operation with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMActorMeta\\:\\:hasPermission\\(\\) has parameter \\$webserviceId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMActorMeta\\:\\:\\$fieldTypeMapping has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMActorMeta\\:\\:\\$pearDB has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMActorMeta\\:\\:\\$referenceTypeMapping has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Offset \'fieldtypeid\' might not exist on \'null\'\\|array\\{fieldtypeid\\: int\\|string, table_name\\: string, field_name\\: string, fieldtype\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
 ];
@@ -8936,154 +5222,64 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$result in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:VtigerCRMObject\\(\\) has parameter \\$isId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:VtigerCRMObject\\(\\) has parameter \\$moduleCredential with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:__construct\\(\\) has parameter \\$isId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:__construct\\(\\) has parameter \\$moduleCredential with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:create\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:getFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:getInstance\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:getModuleId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:getModuleName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:getObjectId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:getObjectTypeId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:getObjectTypeId\\(\\) has parameter \\$objectName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:getObjectTypeName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:getObjectTypeName\\(\\) has parameter \\$moduleId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:getSEType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:getTabName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:revise\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VtigerCRMObject\\:\\:titleCase\\(\\) is unused\\.$#',
 	'identifier' => 'method.unused',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObject\\:\\:update\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObject\\:\\:\\$instance has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObject\\:\\:\\$moduleId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObject\\:\\:\\$moduleName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$returnid$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$result in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
+	'message' => '#^Parameter \\#1 \\$id of method VtigerCRMObject\\:\\:read\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$objectName of method VtigerCRMObject\\:\\:getObjectTypeId\\(\\) expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#5 \\$return_id of function DeleteEntity expects int\\|string, null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property VtigerCRMObject\\:\\:\\$instance \\(CRMEntity\\) does not accept null\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property VtigerCRMObject\\:\\:\\$moduleName \\(string\\) does not accept int\\|string\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Property VtigerCRMObject\\:\\:\\$moduleName \\(string\\) does not accept string\\|null\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Users\\:\\:\\$theme\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\=\\= between non\\-empty\\-string and \'\' will always evaluate to false\\.$#',
@@ -9092,176 +5288,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:VtigerCRMObjectMeta\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$id of function vtws_getUsersInTheSameGroup expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$moduleId of function vtws_getUserAccessibleGroups expects int\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getBlankFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getColumnTableMapping\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getEmailFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getEntityId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getEntityName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getFieldColumnMapping\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getFieldIdFromFieldName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getMandatoryFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getModuleFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getName\\(\\) has parameter \\$webserviceId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getNameFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getObjectEntityName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getObjectEntityName\\(\\) has parameter \\$webserviceId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getOwnerFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getReferenceFieldDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getTabName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:getUserAccessibleColumns\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:hasAccess\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:hasAssignPrivilege\\(\\) has parameter \\$webserviceId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:hasCreateAccess\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:hasDeleteAccess\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:hasPermission\\(\\) has parameter \\$operation with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:hasPermission\\(\\) has parameter \\$webserviceId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:hasReadAccess\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:hasWriteAccess\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerCRMObjectMeta\\:\\:isDuplicatesAllowed\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
 ];
@@ -9272,369 +5312,45 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObjectMeta\\:\\:\\$allowDuplicates has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Cannot access offset string on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
+	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObjectMeta\\:\\:\\$assign has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObjectMeta\\:\\:\\$assignUsers has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObjectMeta\\:\\:\\$hasAccess has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObjectMeta\\:\\:\\$hasCreateAccess has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObjectMeta\\:\\:\\$hasDeleteAccess has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObjectMeta\\:\\:\\$hasReadAccess has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObjectMeta\\:\\:\\$hasWriteAccess has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObjectMeta\\:\\:\\$meta has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObjectMeta\\:\\:\\$tabId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
+	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
+	'message' => '#^Parameter \\#1 \\$fileData of function vtws_filedetails expects array\\<string, string\\|null\\>\\|false\\|null, non\\-empty\\-array\\<mixed, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$result in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
+	'message' => '#^Parameter \\#1 \\$id of method VtigerCRMObject\\:\\:read\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 3,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
+	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:VtigerModuleOperation\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$label of method WebserviceEntityOperation\\:\\:getIdField\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Property VtigerModuleOperation\\:\\:\\$tabId \\(int\\) does not accept string\\|null\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:create\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:create\\(\\) with return type void returns array\\<string, string\\> but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:create\\(\\) with return type void returns mixed but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:describe\\(\\) with return type void returns array\\<string, mixed\\> but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:describePartial\\(\\) has parameter \\$fields with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:file_retrieve\\(\\) has parameter \\$attachmentId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:file_retrieve\\(\\) has parameter \\$crmid with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:getDescribeFieldArray\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:getDescribeFieldArray\\(\\) has parameter \\$webserviceField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:getField\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:getMeta\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:getMetaInstance\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:getModuleFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:query\\(\\) with return type void returns list but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:query\\(\\) with return type void returns mixed but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:relatedIds\\(\\) has parameter \\$relatedHandler with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:relatedIds\\(\\) has parameter \\$relatedLabel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:relatedIds\\(\\) with return type void returns list but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:retrieve\\(\\) with return type void returns mixed but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:revise\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:revise\\(\\) with return type void returns mixed but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:update\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:update\\(\\) with return type void returns mixed but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$id$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerModuleOperation\\:\\:\\$isEntity has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerModuleOperation\\:\\:\\$partialDescribeFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerModuleOperation\\:\\:\\$tabId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerModuleOperation\\:\\:describe\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'method.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$adb$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerModuleOperation\\:\\:retrieve\\(\\) invoked with 2 parameters, 1 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:create\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:create\\(\\) with return type void returns array\\<mixed, mixed\\> but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:describe\\(\\) with return type void returns array\\<string, list\\<array\\<string, mixed\\>\\>\\>\\|null but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:retrieve\\(\\) has parameter \\$allowDeleted with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:retrieve\\(\\) with return type void returns array\\<mixed, mixed\\> but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:retrieveTaxesAndCurrency\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:retrieveTaxesAndCurrency\\(\\) has parameter \\$wsId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:revise\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:revise\\(\\) with return type void returns array\\<mixed, mixed\\> but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:sanitizeCurrency\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:sanitizeCurrency\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:sanitizeTaxes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:sanitizeTaxes\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:update\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerProductOperation\\:\\:update\\(\\) with return type void returns array\\<mixed, mixed\\> but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'id\' does not exist on null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 6,
 	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
 ];
 $ignoreErrors[] = [
@@ -9650,58 +5366,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$entityName of method VtigerProductOperation\\:\\:retrieveTaxesAndCurrency\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 4,
+	'count' => 3,
 	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerProductOperation\\:\\:\\$currencyWsId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerModuleOperation\\:\\:create\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerModuleOperation\\:\\:describe\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerModuleOperation\\:\\:retrieve\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerModuleOperation\\:\\:revise\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerModuleOperation\\:\\:update\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'staticMethod.void',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerWebserviceObject\\:\\:VtigerWebserviceObject\\(\\) has parameter \\$handler_class with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerWebserviceObject\\:\\:VtigerWebserviceObject\\(\\) has parameter \\$handler_path with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VtigerWebserviceObject\\:\\:VtigerWebserviceObject\\(\\) is unused\\.$#',
@@ -9710,788 +5378,56 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerWebserviceObject\\:\\:__construct\\(\\) has parameter \\$handler_class with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$default_value\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
+	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerWebserviceObject\\:\\:__construct\\(\\) has parameter \\$handler_path with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$has_default\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
+	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerWebserviceObject\\:\\:getEntityId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$not_null\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
+	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VtigerWebserviceObject\\:\\:getEntityName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerWebserviceObject\\:\\:getHandlerClass\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VtigerWebserviceObject\\:\\:getHandlerPath\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerWebserviceObject\\:\\:\\$_fromIdCache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerWebserviceObject\\:\\:\\$_fromNameCache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerWebserviceObject\\:\\:\\$handlerClass has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerWebserviceObject\\:\\:\\$handlerPath has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerWebserviceObject\\:\\:\\$id has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerWebserviceObject\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerWebserviceObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebServiceException\\:\\:WebServiceException\\(\\) has parameter \\$errCode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceError.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebServiceException\\:\\:WebServiceException\\(\\) has parameter \\$msg with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceError.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebServiceException\\:\\:__construct\\(\\) has parameter \\$errCode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceError.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebServiceException\\:\\:__construct\\(\\) has parameter \\$msg with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceError.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceException\\:\\:\\$code has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceError.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$ACCESSDENIED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$ACCESSKEYUNDEFINED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$AUTHFAILURE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$AUTHREQUIRED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$CHANGEPASSWORDFAILURE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$DATABASEQUERYERROR has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$FAILED_TO_CREATE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$FAILED_TO_CREATE_RELATION has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$FAILED_TO_MARK_CONVERTED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$FAILED_TO_MARK_POTENTIAL_CONVERTED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$INACTIVECURRENCY has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$INTERNALERROR has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$INVALIDID has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$INVALIDOLDPASSWORD has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$INVALIDTOKEN has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$INVALIDUSERPWD has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$INVALID_POTENTIAL_FOR_CONVERT_LEAD has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$LEAD_ALREADY_CONVERTED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$LEAD_RELATED_UPDATE_FAILED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$MANDFIELDSMISSING has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$NEWPASSWORDMISMATCH has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$OPERATIONNOTSUPPORTED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$POTENTIAL_ALREADY_CONVERTED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$POTENTIAL_RELATED_UPDATE_FAILED has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$QUERYSYNTAX has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$RECORDNOTFOUND has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$REFERENCEINVALID has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$SESSIONIDINVALID has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$SESSIONIDLE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$SESSLIFEOVER has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$UNKNOWNOPERATION has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebServiceErrorCode\\:\\:\\$UNKOWNENTITY has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebServiceErrorCode.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Array has 2 duplicate keys with value \'type\' \\(\'type\', \'type\'\\)\\.$#',
-	'identifier' => 'array.duplicateKey',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceEntityOperation\\:\\:WebserviceEntityOperation\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceEntityOperation\\:\\:__construct\\(\\) has parameter \\$user with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceEntityOperation\\:\\:create\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceEntityOperation\\:\\:getFieldTypeDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceEntityOperation\\:\\:getFieldTypeDetails\\(\\) has parameter \\$webserviceField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceEntityOperation\\:\\:getMeta\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceEntityOperation\\:\\:getMetaInstance\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceEntityOperation\\:\\:isEditable\\(\\) has parameter \\$webserviceField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceEntityOperation\\:\\:relatedIds\\(\\) has parameter \\$relatedHandler with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceEntityOperation\\:\\:relatedIds\\(\\) has parameter \\$relatedLabel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceEntityOperation\\:\\:revise\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceEntityOperation\\:\\:update\\(\\) has parameter \\$element with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceEntityOperation\\:\\:\\$log has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceEntityOperation\\:\\:\\$meta has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceEntityOperation\\:\\:\\$metaCache has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceEntityOperation\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceEntityOperation\\:\\:\\$webserviceObject has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceEntityOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on 0\\|0\\.0\\|\'\'\\|\'0\'\\|array\\<mixed\\>\\|false\\|null\\.$#',
+	'message' => '#^Cannot access offset \'fieldtypeid\' on array\\{fieldtypeid\\: int\\|string, uitype\\: int\\|string, fieldtype\\: string\\}\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:__construct\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot access property \\$roleid on mixed\\.$#',
+	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:fromArray\\(\\) has parameter \\$row with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Method WebserviceField\\:\\:getFieldDataType\\(\\) should return string but returns string\\|null\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:fromQueryResult\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$blockid of function getBlockName expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getBlockId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getBlockName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getColumnName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getDefault\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getDisplayType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getFieldDataType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getFieldId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getFieldLabelKey\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getFieldName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getFieldType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getFieldTypeFromTable\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getFieldTypeFromUIType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getMassEditable\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getPickListOptions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getPickListOptions\\(\\) invoked with 1 parameter, 0 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getPicklistDetails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getPresence\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getReferenceList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getTabId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getTableFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getTableName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getTypeOfData\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getUIType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:hasDefault\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:isMandatory\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:isNullable\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:isUnique\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:setDefault\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:setFieldDataType\\(\\) has parameter \\$dataType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:setReferenceList\\(\\) has parameter \\$referenceList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$blockId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$blockName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$columnName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$dataFromMeta has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$default has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$defaultValuePresent has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$displayType has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$editable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property WebserviceField\\:\\:\\$editable is unused\\.$#',
 	'identifier' => 'property.unused',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$explicitDefaultValue has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$fieldDataType has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$fieldId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$fieldLabel has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$fieldName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$fieldType has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$fieldTypeMapping has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$genericUIType has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$isunique has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$mandatory has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$massEditable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$nullable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$presence has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$readOnly has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$referenceList has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$tabid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$tableMeta has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$tableName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$typeOfData has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property WebserviceField\\:\\:\\$uitype has no type specified\\.$#',
-	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
@@ -14162,6 +9098,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function substr expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -14836,12 +9778,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method VtigerInventoryOperation\\:\\:create\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'method.void',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
@@ -18130,6 +13066,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Accounts\\:\\:get_emails\\(\\) has parameter \\$actions with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Accounts\\:\\:get_history\\(\\) should return string but returns array\\<string, string\\>\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
 ];
@@ -24590,6 +19532,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method Contacts\\:\\:get_history\\(\\) should return string but returns array\\<string, string\\>\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Contacts\\:\\:get_invoices\\(\\) has parameter \\$actions with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -26408,6 +21356,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset \'account_id\' might not exist on array\\<string, mixed\\>\\|non\\-empty\\-string\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'faqstatus\' might not exist on array\\<string, mixed\\>\\|non\\-empty\\-string\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/AbstractApi.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property CustomerPortal_API_Abstract\\:\\:\\$activeCustomer has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -26456,9 +21416,69 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/ChangePassword.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'default\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'editable\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'label\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'picklistValues\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'type\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'value\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset mixed on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/DescribeModule.php',
 ];
 $ignoreErrors[] = [
@@ -26492,6 +21512,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/DownloadFile.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 3,
@@ -26516,9 +21542,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "/" between mixed and 100 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_ExportRecords\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'count\' might not exist on array\\<string, mixed\\>\\|non\\-empty\\-string\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/ExportRecords.php',
 ];
 $ignoreErrors[] = [
@@ -26576,7 +21614,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, bool\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
@@ -26600,6 +21638,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchHistory.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchLabelFields.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$result might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -26618,6 +21662,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchModules.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
@@ -26627,6 +21677,18 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'widgets\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'description\' might not exist on array\\<string, mixed\\>\\|non\\-empty\\-string\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'ticketstatus\' might not exist on array\\<string, mixed\\>\\|non\\-empty\\-string\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
 ];
 $ignoreErrors[] = [
@@ -26645,6 +21707,18 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$relatedModule of static method CustomerPortal_Utils\\:\\:getRelatedModuleLabel\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function sizeof expects array\\|Countable, list\\<array\\<string, mixed\\>\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecentRecords.php',
 ];
 $ignoreErrors[] = [
@@ -26678,6 +21752,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecord.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 3,
@@ -26708,6 +21788,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset \'count\' might not exist on array\\<string, mixed\\>\\|non\\-empty\\-string\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -26726,8 +21812,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Offset \'label\' might not exist on array\\{\\}\\|array\\{label\\: non\\-falsy\\-string, id\\: mixed\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchReferenceRecords.php',
 ];
@@ -26772,36 +21882,6 @@ $ignoreErrors[] = [
 	'identifier' => 'deadCode.unreachable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedModules.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'attachments\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'commentcontent\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'filename\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'related_email_id\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_FetchRelatedRecords\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
@@ -26868,6 +21948,12 @@ $ignoreErrors[] = [
 	'identifier' => 'array.invalidKey',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchShortcuts.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/FilterRecords.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_FilterRecords\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
@@ -27104,6 +22190,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SaveRecord.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$file_details of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -27142,6 +22234,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method CustomerPortal_SearchRecords\\:\\:process\\(\\) should return CustomerPortal_API_Response\\|null but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/SearchRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SearchRecords.php',
 ];
@@ -27309,6 +22407,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type float\\|int\\|list\\|string\\|false\\|null supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
@@ -30392,6 +25496,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/EmailTemplates/models/Module.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/EmailTemplates/models/Module.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 5,
@@ -30399,6 +25509,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/EmailTemplates/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/EmailTemplates/models/Module.php',
@@ -34580,12 +29696,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Google_Vtiger_Handler\\:\\:put\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -35380,12 +30490,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method HelpDesk\\:\\:get_history\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method HelpDesk\\:\\:get_history\\(\\) should return array but returns string\\.$#',
-	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
@@ -39386,12 +34490,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Invoice\\:\\:get_history\\(\\) should return array but returns string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Invoice\\:\\:importRecord\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -39534,6 +34632,18 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\*" between \\(float\\|int\\) and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Invoice/InvoiceHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\-" between mixed and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Invoice/InvoiceHandler.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$moduleName of method VTEntityDelta\\:\\:getCurrentValue\\(\\) expects string, bool\\|string given\\.$#',
@@ -39688,6 +34798,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Leads\\:\\:get_emails\\(\\) has parameter \\$actions with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Leads/Leads.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Leads\\:\\:get_history\\(\\) should return string but returns array\\<string, string\\>\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Leads/Leads.php',
 ];
@@ -40208,7 +35324,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Leads/views/SaveConvertLead.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, bool\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$element of function vtws_convertlead expects array\\{leadId\\: string, assignedTo\\?\\: string, transferRelatedRecordsTo\\?\\: string, imageAttachmentId\\?\\: mixed, entities\\: array\\<string, array\\<string, mixed\\>\\>\\}, array\\{transferRelatedRecordsTo\\: mixed, assignedTo\\: string, leadId\\: string, imageAttachmentId\\: mixed, entities\\?\\: non\\-empty\\-array\\{Accounts\\?\\: non\\-empty\\-array, Contacts\\?\\: non\\-empty\\-array, Potentials\\?\\: non\\-empty\\-array\\}\\} given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Leads/views/SaveConvertLead.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Leads/views/SaveConvertLead.php',
@@ -40236,6 +35358,12 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/Config.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\|string supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/MailManager.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method MailManager\\:\\:lookupMailAssociation\\(\\) has no return type specified\\.$#',
@@ -40694,6 +35822,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot assign offset \'attachments\' to list\\<array\\<string, mixed\\>\\>\\|string\\.$#',
+	'identifier' => 'offsetAssign.dimType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method MailManager_Draft_Model\\:\\:deleteMail\\(\\) has parameter \\$ids with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -40810,6 +35944,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method MailManager_Draft_Model\\:\\:searchDraftMails\\(\\) has parameter \\$type with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
 ];
@@ -41948,6 +37088,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$mBox of class MailManager_Message_Model constructor expects string, false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -42060,6 +37206,12 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/MassActionAjax.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method MailManager_Connector_Connector\\:\\:saveAttachment\\(\\)\\.$#',
@@ -42182,6 +37334,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$array of function array_flip expects array\\<int\\|string\\>, array\\<string, string\\|null\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$wsId of method MailManager_Relation_View\\:\\:lookupRelModuleRecords\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function implode expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -42194,7 +37364,31 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, list\\<mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$text of method MailManager_Relation_View\\:\\:buildSearchQuery\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#4 \\$user of function vtws_query_related expects Users, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
@@ -42473,6 +37667,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$object of function get_object_vars expects object, object\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
+	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
 ];
 $ignoreErrors[] = [
@@ -42830,6 +38030,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$emailFieldIds might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -42896,6 +38102,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, array\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -42912,6 +38124,12 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Migration/schema/720_to_730.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$columnname_old might not be defined\\.$#',
@@ -43144,6 +38362,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Mobile\\:\\:config\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
 ];
@@ -43712,6 +38936,60 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/DeleteRecords.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'default\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'groups\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'headerfield\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'picklistValues\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'summaryfield\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'type\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'users\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$newFields might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -43922,6 +39200,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot call method getUser\\(\\) on bool\\|object\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 4,
@@ -43976,8 +39260,38 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Offset \'label\' might not exist on array\\{\\}\\|array\\{label\\: non\\-falsy\\-string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
 ];
@@ -44150,6 +39464,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$array of function array_pop expects array, list\\<array\\<string, mixed\\>\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<array\\<string, mixed\\>\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Mobile_WS_QueryWithGrouping\\:\\:processQueryResultRecord\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -44210,8 +39536,44 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Mobile_WS_SyncModuleRecords\\:\\:isModePrivate\\(\\) has parameter \\$defmode with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$array of function array_pop expects array, array\\<mixed\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<array\\<string, mixed\\>\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, mixed\\>\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, mixed\\>\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
 ];
@@ -45380,6 +40742,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/ui/models/ModuleRecord.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot call method currentCount\\(\\) on Vtiger_Paging_Model\\|true\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -45407,6 +40781,12 @@ $ignoreErrors[] = [
 	'message' => '#^Method Mobile_UI_SearchFilterModel\\:\\:modelWithCriterias\\(\\) has parameter \\$criterias with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Mobile/ui/models/SearchFilter.php',
 ];
 $ignoreErrors[] = [
@@ -47672,6 +43052,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 5,
@@ -47681,6 +43067,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 7,
+	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
 ];
 $ignoreErrors[] = [
@@ -48446,6 +43838,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method Potentials\\:\\:get_history\\(\\) should return string but returns array\\<string, string\\>\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Potentials\\:\\:get_products\\(\\) has parameter \\$actions with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -48993,7 +44391,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, bool\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, string\\|false given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$entityvalues of function vtws_convertPotential expects array\\{potentialId\\: string, assignedTo\\?\\: string, transferRelatedRecordsTo\\?\\: string, entities\\: array\\<string, array\\{create\\: bool, name\\: string, source\\?\\: string\\}\\>\\}, array\\{assignedTo\\: string, potentialId\\: string, entities\\?\\: array\\{Project\\: non\\-empty\\-array\\}\\} given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
@@ -52383,6 +47787,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method PurchaseOrder\\:\\:get_history\\(\\) should return string but returns array\\<string, string\\>\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method PurchaseOrder\\:\\:importRecord\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -52545,6 +47955,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrderHandler.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function floatval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrderHandler.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_PurchaseOrderPDFController\\:\\:buildHeaderModelColumnCenter\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -52703,12 +48119,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Quotes\\:\\:get_history\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Quotes\\:\\:get_history\\(\\) should return array but returns string\\.$#',
-	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
 ];
@@ -54669,7 +50079,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getReportFieldValue\\(\\) should return string but returns array\\<string, mixed\\>\\.$#',
+	'message' => '#^Function getReportFieldValue\\(\\) should return string but returns array\\<string, string\\|null\\>\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
@@ -59645,6 +55055,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method SalesOrder\\:\\:get_activities\\(\\) has parameter \\$actions with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method SalesOrder\\:\\:get_history\\(\\) should return string but returns array\\<string, string\\>\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
 ];
@@ -72651,9 +68067,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/DefaultDataPopulator.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$fieldname of function getFieldid expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
+	'path' => __DIR__ . '/modules/Users/DefaultDataPopulator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$handlerFilePath of function vtws_addWebserviceOperation expects string, list\\<string\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/DefaultDataPopulator.php',
 ];
 $ignoreErrors[] = [
@@ -75921,12 +71349,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'module\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
@@ -76030,6 +71452,24 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$elementType of function vtws_create expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$element of function vtws_create expects array\\<string, mixed\\>, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookVtigerCRMHandler.php',
@@ -76149,12 +71589,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getMeta\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method vtigerCRMHandler\\:\\:getGroupIds\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -76173,8 +71607,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
+	'message' => '#^Cannot access offset string on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method WebserviceField\\:\\:getPicklistDetails\\(\\) invoked with 1 parameter, 0 required\\.$#',
+	'identifier' => 'arguments.count',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
@@ -76337,6 +71777,30 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$array \\(list\\<mixed\\>\\) of array_values is already a list, call has no effect\\.$#',
 	'identifier' => 'arrayValues.list',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function trim expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
@@ -77262,6 +72726,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$moduleName of method WSAPPAssignToTracker\\:\\:isAssignToChanged\\(\\) expects string, bool\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/WSAPP/WorkFlowHandlers/WSAPPAssignToTracker.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, bool\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/WSAPP/WorkFlowHandlers/WSAPPAssignToTracker.php',
 ];
 $ignoreErrors[] = [
@@ -78201,7 +73671,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, bool\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
@@ -78214,6 +73684,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userId of static method Users_Record_Model\\:\\:getInstanceFromPreferenceFile\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/capture.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users, CRMEntity given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
@@ -78483,6 +73959,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$relatedRecordId of function vtws_add_related expects list\\<string\\>\\|string, non\\-empty\\-list\\<mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property Webforms_Model\\:\\:\\$data has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -78681,6 +74163,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityCache.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityCache.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of function vtws_retrieve expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityCache.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Property VTEntityCache\\:\\:\\$_vtWorflow_entity_cache has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -78831,6 +74325,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTJsonCondition.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Left side of && is always true\\.$#',
+	'identifier' => 'booleanAnd.leftAlwaysTrue',
+	'count' => 12,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTJsonCondition.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method VTJsonCondition\\:\\:checkCondition\\(\\) has parameter \\$cond with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -78912,6 +74412,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$moduleName of method VTEntityDelta\\:\\:hasChanged\\(\\) expects string, bool\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTJsonCondition.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, bool\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTJsonCondition.inc',
 ];
 $ignoreErrors[] = [
@@ -80679,6 +76185,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Left side of && is always true\\.$#',
+	'identifier' => 'booleanAnd.leftAlwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method VTExpressionEnv\\:\\:get\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -80835,6 +76347,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Variable \\$fieldInstance in empty\\(\\) always exists and is not falsy\\.$#',
+	'identifier' => 'empty.variable',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$referenceFieldInstance in empty\\(\\) always exists and is not falsy\\.$#',
+	'identifier' => 'empty.variable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$time1 might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -80857,6 +76381,24 @@ $ignoreErrors[] = [
 	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionsManager.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'label\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionsManager.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionsManager.inc',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VTExpressionsManager\\:\\:addToCache\\(\\) has parameter \\$key with no type specified\\.$#',
@@ -80885,6 +76427,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method VTExpressionsManager\\:\\:fromCache\\(\\) has parameter \\$key with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionsManager.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionsManager.inc',
 ];
@@ -81159,6 +76707,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Negated boolean expression is always false\\.$#',
+	'identifier' => 'booleanNot.alwaysFalse',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Offset 1 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -81215,7 +76769,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 2,
+	'count' => 3,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
@@ -81261,8 +76815,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'19x\' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'refersTo\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'type\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
 ];
@@ -81309,6 +76887,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, bool\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -81322,6 +76906,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userid of method Users\\:\\:retrieveCurrentUserInfoFromFile\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
@@ -81459,8 +77049,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'19x\' and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'refersTo\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'type\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
 ];
@@ -81495,6 +77109,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, bool\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -81508,6 +77128,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userid of method Users\\:\\:retrieveCurrentUserInfoFromFile\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
@@ -82137,6 +77763,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'fieldname\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -82155,7 +77787,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot call method getChanged\\(\\) on array\\<string, mixed\\>\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot call method pauseTracking\\(\\) on array\\<string, mixed\\>\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method resumeTracking\\(\\) on array\\<string, mixed\\>\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
@@ -82181,6 +77825,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
 	'identifier' => 'arguments.count',
+	'count' => 3,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^If condition is always true\\.$#',
+	'identifier' => 'if.alwaysTrue',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
@@ -82299,13 +77949,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$roleid of function getRoleName expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function trim expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 6,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$entityName of static method VtigerWebserviceObject\\:\\:fromName\\(\\) expects string, bool\\|string given\\.$#',
+	'message' => '#^Parameter \\#2 \\$elemId of function vtws_getId expects int\\|string\\|null, float\\|int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$entityName of static method VtigerWebserviceObject\\:\\:fromName\\(\\) expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
@@ -82320,6 +77982,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
@@ -82362,12 +78030,6 @@ $ignoreErrors[] = [
 	'message' => '#^Variable \\$fieldInstance might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 10,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldValueDataType might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [

@@ -17,10 +17,14 @@ vimport ('includes.runtime.Globals');
 vimport ('includes.runtime.BaseModel');
 
 /**
+ * @param array{leadId: string, assignedTo?: string, transferRelatedRecordsTo?: string, imageAttachmentId?: mixed, entities: array<string, array<string, mixed>>} $element
+ * @param int|string|null $leadId
  * @param null $assignedTo
  * @param null $accountName
  * @param null $avoidPotential
  * @param null $potential
+ * @param Users $user
+ * @return array<string, string>|null
  */
 function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPotential, $potential, $user) {
 
@@ -39,6 +43,7 @@ function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPo
 
 	require_once $handlerPath;
 
+	/** @var VtigerModuleOperation $leadHandler */
 	$leadHandler = new $handlerClass($leadObject, $activeAdminUser, $adb, $log);
 
 
@@ -58,6 +63,7 @@ function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPo
 	}
 
 	$leadHasImage = false;
+	$imageAttachmentId = null;
 	if($leadInfo['imagename'] && $element['imageAttachmentId']) {
 		$leadHasImage = true;
 		$imageAttachmentId = $element['imageAttachmentId'];
@@ -90,6 +96,7 @@ function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPo
 
 			require_once $handlerPath;
 
+			/** @var WebserviceEntityOperation $entityHandler */
 			$entityHandler = new $handlerClass($entityObject, $activeAdminUser, $adb, $log);
 
 			$entityObjectValues = array();
@@ -132,7 +139,9 @@ function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPo
 					}
 					$entityObjectValues['isconvertedfromlead'] = 1;
 					$entityRecord = vtws_create($entityName, $entityObjectValues, $activeAdminUser);
-					$entityIds[$entityName] = $entityRecord['id'];
+					/** @var string $createdEntityId */
+					$createdEntityId = $entityRecord['id'];
+					$entityIds[$entityName] = $createdEntityId;
 					if($leadHasImage && in_array($entityName,array('Accounts','Contacts'))) {
 						$idComponents = explode('x',$entityIds[$entityName]);
 						$crmId = $idComponents[1];
@@ -213,9 +222,13 @@ function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPo
  */
 
 /**
- * @param object $entityHandler
- * @param object $leadHandler
+ * @param array<string, mixed> $entityvalue
+ * @param array<string, mixed> $entity
+ * @param WebserviceEntityOperation $entityHandler
+ * @param WebserviceEntityOperation $leadHandler
+ * @param array<string, mixed> $leadinfo
  * @param string $entityName
+ * @return array<string, mixed>
  */
 function vtws_populateConvertLeadEntities($entityvalue, $entity, $entityHandler, $leadHandler, $leadinfo, $entityName) {
 	global $adb, $log;
@@ -277,6 +290,8 @@ function vtws_populateConvertLeadEntities($entityvalue, $entity, $entityHandler,
 //function to handle the transferring of related records for lead
 /**
  * @param list<string> $leadIdComponents
+ * @param array<string, string> $entityIds
+ * @param array{transferRelatedRecordsTo: string} $element
  * @return bool
  */
 function vtws_convertLeadTransferHandler($leadIdComponents, $entityIds, $element) {
@@ -292,6 +307,9 @@ function vtws_convertLeadTransferHandler($leadIdComponents, $entityIds, $element
 }
 
 /**
+ * @param array<string, string> $entityIds
+ * @param string $leadId
+ * @param Users $user
  * @return void
  */
 function vtws_updateConvertLeadStatus($entityIds, $leadId, $user) {

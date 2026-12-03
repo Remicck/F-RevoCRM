@@ -59,6 +59,7 @@ class VtigerLineItemMeta extends VtigerCRMActorMeta {
 
 	/**
 	 * @param string $name
+	 * @return mixed
 	 */
 	private function getTaxLabelFromName($name){
 		$db = PearDatabase::getInstance();
@@ -67,7 +68,8 @@ class VtigerLineItemMeta extends VtigerCRMActorMeta {
 		$result = $db->pquery($sql, $params);
 		$it = new SqlResultIterator($db, $result);
 		foreach ($it as $row) {
-			return $row->taxlabel;
+			/** @var SqlResultIteratorRow $row */
+			return $row->get('taxlabel');
 		}
 		return null;
 	}

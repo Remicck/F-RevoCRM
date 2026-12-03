@@ -10,6 +10,8 @@
 
 /**
  * @param string $elementType
+ * @param Users $user
+ * @return array{types: list<mixed>, information: array<mixed, array{name: mixed, label: mixed, isEntity: mixed}>}
  */
 function vtws_relatedtypes($elementType, $user) {
     global $adb, $log;
@@ -21,6 +23,7 @@ function vtws_relatedtypes($elementType, $user) {
     $handlerClass = $webserviceObject->getHandlerClass();
 
     require_once $handlerPath;
+    /** @var VtigerModuleOperation $handler */
     $handler = new $handlerClass($webserviceObject, $user, $adb, $log);
     $meta = $handler->getMeta();
     $tabid = $meta->getTabId();

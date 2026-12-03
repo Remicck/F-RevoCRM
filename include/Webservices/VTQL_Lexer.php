@@ -5,6 +5,7 @@ $orderby = false;
 $in_started = false;
 $count = false;
 /**
+ * @param VTQL_Lexer $lexer
  * @param int $count
  * @return void
  */
@@ -15,6 +16,7 @@ incState($lexer);
 }
 }
 /**
+ * @param VTQL_Lexer $lexer
  * @return void
  */
 function incState($lexer){
@@ -24,6 +26,8 @@ $lexer->mandatory = false;
 }
 }
 /**
+ * @param VTQL_Lexer $lexer
+ * @param string $val
  * @return int|null
  */
 function handleselect($lexer, $val){
@@ -33,8 +37,11 @@ incState($lexer);
 return VTQL_Parser::SELECT;
 }
 }
+return null;
 }
 /**
+ * @param VTQL_Lexer $lexer
+ * @param string $val
  * @return int|null
  */
 function handlecolumn_list($lexer, $val){
@@ -63,8 +70,11 @@ incrementN($lexer, 2);
 return VTQL_Parser::FRM;
 }
 }
+return null;
 }
 /**
+ * @param VTQL_Lexer $lexer
+ * @param string $val
  * @return int|null
  */
 function handlefrom($lexer, $val){
@@ -72,8 +82,11 @@ if((strcasecmp($val, $lexer->mandatory_states[$lexer->current_state])===0)){
 incState($lexer);
 return VTQL_Parser::FRM;
 }
+return null;
 }
 /**
+ * @param VTQL_Lexer $lexer
+ * @param string $val
  * @return int|null
  */
 function handletable($lexer, $val){
@@ -84,8 +97,11 @@ if(!(strcasecmp($val, $lexer->optional_states[$lexer->current_state])===0)){
 return VTQL_Parser::TABLENAME;
 }
 }
+return null;
 }
 /**
+ * @param VTQL_Lexer $lexer
+ * @param string $val
  * @return int
  */
 function handlewhere($lexer, $val){
@@ -127,7 +143,7 @@ return VTQL_Parser::IN;
 return VTQL_Parser::COMMA;
 }else if(strcasecmp($val, "like")===0){
 return VTQL_Parser::LIKE;
-}else if($where_col){
+}else{
 if(!$in_started){
 $where_col = false;
 }
@@ -135,6 +151,8 @@ return VTQL_Parser::VALUE;
 }
 }
 /**
+ * @param VTQL_Lexer $lexer
+ * @param string $val
  * @return int
  */
 function handleorderby($lexer, $val){
@@ -154,6 +172,8 @@ return VTQL_Parser::COLUMNNAME;
 }
 }
 /**
+ * @param VTQL_Lexer $lexer
+ * @param string $val
  * @return int
  */
 function handlelimit($lexer, $val){
@@ -170,22 +190,37 @@ return VTQL_Parser::VALUE;
 }
 }
 /**
+ * @param VTQL_Lexer $lexer
+ * @param string $val
  * @return int
  */
 function handleend($lexer, $val){
 return VTQL_Parser::SEMICOLON;
 }
 class VTQL_Lexer{
+/** @var int */
 private $index;
+/** @var int|string|null */
 public $token;
+/** @var string */
 public $value;
+/** @var int */
 public $linenum;
+/** @var int */
 public $state = 1;
+/** @var string */
 private $data;
+/** @var list<string> */
 public $mandatory_states = array('select','column_list','from','table');
+/** @var list<string> */
 public $optional_states = array('where', 'orderby', 'limit');
+/** @var bool */
 public $mandatory ;
+/** @var int */
 public $current_state ;
+/**
+ * @param string $data
+ */
 function __construct($data)
 {
 $this->index = 0;
@@ -198,15 +233,21 @@ function __toString(){
 return $this->token."";
 }
 
+    /** @var int */
     private $_yy_state = 1;
+    /** @var list<int> */
     private $_yy_stack = array();
 
+    /**
+     * @return bool
+     */
     function yylex()
     {
         return $this->{'yylex' . $this->_yy_state}();
     }
 
     /**
+     * @param int $state
      * @return void
      */
     function yypushstate($state)
@@ -224,6 +265,7 @@ return $this->token."";
     }
 
     /**
+     * @param int $state
      * @return void
      */
     function yybegin($state)
@@ -233,6 +275,9 @@ return $this->token."";
 
 
 
+    /**
+     * @return bool
+     */
     function yylex1()
     {
         $tokenMap = array (
@@ -309,13 +354,13 @@ return $this->token."";
                 throw new Exception('Unexpected input at line' . $this->linenum .
                     ': ' . $this->data[$this->index]);
             }
-            break;
         } while (true);
     } // end function
 
 
     const INITR = 1;
     /**
+     * @param list<string> $yy_subpatterns
      * @return bool|null
      */
     function yy_r1_1($yy_subpatterns)
@@ -331,7 +376,7 @@ $this->token = $handler($this, $this->value);
 $str = $this->value;
 if(strcmp($this->value, ";")===0){
 $this->token = handleend($this, $this->value);
-return;
+return null;
 }
 if(strcasecmp($this->value, "order")===0){
 $orderby = true;
@@ -347,8 +392,10 @@ $this->current_state = $index;
 $handler = 'handle'.$this->optional_states[$this->current_state];
 $this->token = $handler($this, $this->value);
 }//$this->yypushstate($this->value);
+return null;
     }
     /**
+     * @param list<string> $yy_subpatterns
      * @return bool
      */
     function yy_r1_4($yy_subpatterns)

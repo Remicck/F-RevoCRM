@@ -9,7 +9,9 @@
  *************************************************************************************/
 	
 	/**
-	 * @param int|string $id
+	 * @param string $id
+	 * @param Users $user
+	 * @return array<string, mixed>
 	 */
 	function vtws_retrieve($id, $user){
 		
@@ -21,6 +23,7 @@
 		
 		require_once $handlerPath;
 		
+		/** @var WebserviceEntityOperation $handler */
 		$handler = new $handlerClass($webserviceObject,$user,$adb,$log);
 		$meta = $handler->getMeta();
 		$entityName = $meta->getObjectEntityName($id);

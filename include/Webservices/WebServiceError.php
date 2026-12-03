@@ -11,14 +11,22 @@
 	require_once("include/Webservices/WebServiceErrorCode.php");
 	class WebServiceException extends Exception {
 		
+		/** @var string */
 		public $code;
+		/** @var string */
 		public $message;
+		/**
+		 * @param string $errCode
+		 * @param string $msg
+		 */
 		function __construct($errCode,$msg)
 		{
 			$this->code = $errCode;
 			$this->message = $msg;
 		}
 		/**
+		 * @param string $errCode
+		 * @param string $msg
 		 * @return void
 		 */
 		function WebServiceException($errCode,$msg){

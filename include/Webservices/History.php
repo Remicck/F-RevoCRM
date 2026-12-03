@@ -9,6 +9,11 @@
  * All Rights Reserved.
  *********************************************************************************/
 
+/**
+ * @param array<string, mixed> $element
+ * @param Users $user
+ * @return list<mixed>
+ */
 function vtws_history($element, $user) {
 	$MAXLIMIT = 100;
 
@@ -183,7 +188,9 @@ function vtws_history($element, $user) {
 // which could pose performance challenge while gathering the changes made
 // this helper function targets to cache and optimize the transformed values.
 /**
+ * @param string|null $moduleName
  * @param int|string $id
+ * @return string
  */
 function vtws_history_entityIdHelper($moduleName, $id) {
 	static $wsEntityIdCache = NULL;

@@ -16,6 +16,11 @@ require_once 'includes/Loader.php';
 vimport('includes.runtime.Globals');
 vimport('includes.runtime.BaseModel');
 
+/**
+ * @param array{potentialId: string, assignedTo?: string, transferRelatedRecordsTo?: string, entities: array<string, array{create: bool, name: string, source?: string}>} $entityvalues
+ * @param Users $user
+ * @return array<string, string>|null
+ */
 function vtws_convertPotential($entityvalues, $user) {
 	global $adb, $log;
 	if (empty($entityvalues['assignedTo'])) {
@@ -30,6 +35,7 @@ function vtws_convertPotential($entityvalues, $user) {
 	$handlerClass = $potentialObject->getHandlerClass();
 	require_once $handlerPath;
 
+	/** @var VtigerModuleOperation $potentialHandler */
 	$potentialHandler = new $handlerClass($potentialObject, $user, $adb, $log);
 	$potentialInfo = vtws_retrieve($entityvalues['potentialId'], $user);
 	$sql = 'SELECT converted FROM vtiger_potential WHERE converted=1 AND potentialid=?';
@@ -60,6 +66,7 @@ function vtws_convertPotential($entityvalues, $user) {
 
 			require_once $handlerPath;
 
+			/** @var WebserviceEntityOperation $entityHandler */
 			$entityHandler = new $handlerClass($entityObject, $user, $adb, $log);
 
 			$entityObjectValues = array();
@@ -69,7 +76,9 @@ function vtws_convertPotential($entityvalues, $user) {
 			try {
 				$entityObjectValues['isconvertedfrompotential'] = 1;
 				$entityRecord = vtws_create($entityvalue['name'], $entityObjectValues, $user);
-				$entityIds[$entityName] = $entityRecord['id'];
+				/** @var string $createdEntityId */
+				$createdEntityId = $entityRecord['id'];
+				$entityIds[$entityName] = $createdEntityId;
 			} catch (DuplicateException $e) {
 				throw $e;
 			} catch (Exception $e) {
@@ -96,8 +105,12 @@ function vtws_convertPotential($entityvalues, $user) {
  * returns the entity array.
  */
 /**
- * @param object $entityHandler
- * @param object $potentialHandler
+ * @param array<string, mixed> $entityvalue
+ * @param array<string, mixed> $entity
+ * @param WebserviceEntityOperation $entityHandler
+ * @param WebserviceEntityOperation $potentialHandler
+ * @param array<string, mixed> $potentialinfo
+ * @return array<string, mixed>
  */
 function vtws_populateConvertPotentialEntities($entityvalue, $entity, $entityHandler, $potentialHandler, $potentialinfo) {
 	global $adb, $log;
@@ -153,9 +166,9 @@ function vtws_populateConvertPotentialEntities($entityvalue, $entity, $entityHan
 
 /**
  * function to handle the transferring of related records for Potential
- * @param array $potentialIdComponents - Exploded Webservice Id
- * @param array $entityIds - Converted Project Id
- * @param array $entityvalues - Mapped Potential and Project values
+ * @param list<string> $potentialIdComponents - Exploded Webservice Id
+ * @param array<string, string> $entityIds - Converted Project Id
+ * @param array{transferRelatedRecordsTo: string} $entityvalues - Mapped Potential and Project values
  * @return bool  
  */
 function vtws_convertPotentialTransferHandler($potentialIdComponents, $entityIds, $entityvalues) {
@@ -169,6 +182,9 @@ function vtws_convertPotentialTransferHandler($potentialIdComponents, $entityIds
 }
 
 /**
+ * @param array<string, string> $entityIds
+ * @param string $potentialId
+ * @param Users $user
  * @return void
  */
 function vtws_updateConvertPotentialStatus($entityIds, $potentialId, $user) {
