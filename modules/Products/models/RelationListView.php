@@ -12,7 +12,7 @@ class Products_RelationListView_Model extends Vtiger_RelationListView_Model {
 
 	/**
 	 * Function to get the links for related list
-	 * @return <Array> List of action models <Vtiger_Link_Model>
+	 * @return array List of action models <Vtiger_Link_Model>
 	 */
 	public function getLinks() {
 		$relationModel = $this->getRelationModel();

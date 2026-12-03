@@ -38,7 +38,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Qualified Id of the Group Member
-	 * @return <Number> Id
+	 * @return int|float Id
 	 */
 	public function getId() {
 		return $this->get('id');
@@ -66,7 +66,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Group Name
-	 * @return <String>
+	 * @return string
 	 */
 	public function getName() {
 		return $this->get('name');
@@ -74,7 +74,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Group Name
-	 * @return <String>
+	 * @return string
 	 */
 	public function getQualifiedName() {
 		return $this->getMemberType().' - '.$this->get('name');
@@ -207,7 +207,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the groups
-	 * @return <Array> - Array of Settings_Groups_Record_Model instances
+	 * @return array - Array of Settings_Groups_Record_Model instances
 	 */
 	public static function getAllByGroup($groupModel,$mode = self::GROUP_MODE) {
 		$db = PearDatabase::getInstance();
@@ -222,7 +222,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the groups
-	 * @return <Array> - Array of Settings_Groups_Record_Model instances
+	 * @return array - Array of Settings_Groups_Record_Model instances
 	 */
 	public static function getAll($onlyActive=true) {
 		$members = array();

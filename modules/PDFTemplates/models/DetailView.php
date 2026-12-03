@@ -12,8 +12,8 @@ class PDFTemplates_DetailView_Model extends Vtiger_DetailView_Model {
 	
 	/**
 	 * Function to get the detail view links (links and widgets)
-	 * @param <array> $linkParams - parameters which will be used to calicaulate the params
-	 * @return <array> - array of link models in the format as below
+	 * @param array $linkParams - parameters which will be used to calicaulate the params
+	 * @return array - array of link models in the format as below
 	 *                   array('linktype'=>list of link models);
 	 */
 	public function getDetailViewLinks($linkParams) {
@@ -66,8 +66,8 @@ class PDFTemplates_DetailView_Model extends Vtiger_DetailView_Model {
 	
 	/**
 	 * Function to get the Quick Links for the Detail view of the module
-	 * @param <Array> $linkParams
-	 * @return <Array> List of Vtiger_Link_Model instances
+	 * @param array $linkParams
+	 * @return array List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$linkTypes = array('SIDEBARLINK', 'SIDEBARWIDGET');
@@ -95,9 +95,9 @@ class PDFTemplates_DetailView_Model extends Vtiger_DetailView_Model {
 	
 	/**
 	 * Function to get the instance
-	 * @param <String> $moduleName - module name
-	 * @param <String> $recordId - record id
-	 * @return <Vtiger_DetailView_Model>
+	 * @param string $moduleName - module name
+	 * @param string $recordId - record id
+	 * @return Vtiger_DetailView_Model
 	 */
 	public static function getInstance($moduleName,$recordId) {
 		$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'DetailView', $moduleName);

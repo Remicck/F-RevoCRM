@@ -16,7 +16,7 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to read config file
-	 * @return <Array> The data of config file
+	 * @return array The data of config file
 	 */
 	public function readFile() {
 		if (!$this->completeData) {
@@ -36,7 +36,7 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get Edit view Url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getEditViewUrl() {
 		$menuItem = $this->getMenuItem();
@@ -45,7 +45,7 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get Detail view Url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getDetailViewUrl() {
 		$menuItem = $this->getMenuItem();
@@ -54,7 +54,7 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get Viewable data of config details
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getViewableData() {
 		if (!$this->getData()) {
@@ -90,8 +90,8 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get picklist values
-	 * @param <String> $fieldName
-	 * @return <Array> list of module names
+	 * @param string $fieldName
+	 * @return array list of module names
 	 */
 	public function getPicklistValues($fieldName) {
 		return array('true', 'false');
@@ -99,7 +99,7 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get editable fields
-	 * @return <Array> list of field names
+	 * @return array list of field names
 	 */
 	public function getEditableFields() {
 		return array(
@@ -145,8 +145,8 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to validate the field values
-	 * @param <Array> $updatedFields
-	 * @return <String> True/Error message
+	 * @param array $updatedFields
+	 * @return string True/Error message
 	 */
 	public function validateFieldValues($updatedFields){
 		if (array_key_exists('HELPDESK_SUPPORT_EMAIL_ID',$updatedFields) && !filter_var($updatedFields['HELPDESK_SUPPORT_EMAIL_ID'], FILTER_VALIDATE_EMAIL)) {
@@ -163,7 +163,7 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the instance of Config module model
-	 * @return <Settings_Vtiger_ConfigModule_Model> $moduleModel
+	 * @return Settings_Vtiger_ConfigModule_Model $moduleModel
 	 */
 	public static function getInstance() {
 		$moduleModel = new self();

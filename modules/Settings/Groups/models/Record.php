@@ -17,7 +17,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Id
-	 * @return <Number> Group Id
+	 * @return int|float Group Id
 	 */
 	public function getId() {
 		return $this->get('groupid');
@@ -25,8 +25,8 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to set the Id
-	 * @param <Number> Group Id
-	 * @return <Settings_Groups_Reord_Model> instance
+	 * @param int|float $id Group Id
+	 * @return mixed instance
 	 */
 	public function setId($id) {
 		return $this->set('groupid', $id);
@@ -34,7 +34,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Group Name
-	 * @return <String>
+	 * @return string
 	 */
 	public function getName() {
 		return $this->get('groupname');
@@ -42,7 +42,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the description of the group
-	 * @return <String>
+	 * @return string
 	 */
 	public function getDescription() {
 		return $this->get('description');
@@ -50,7 +50,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Edit View Url for the Group
-	 * @return <String>
+	 * @return string
 	 */
 	public function getEditViewUrl() {
 		return '?module=Groups&parent=Settings&view=Edit&record='.$this->getId();
@@ -58,7 +58,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Delete Action Url for the current group
-	 * @return <String>
+	 * @return string
 	 */
 	public function getDeleteActionUrl() {
 		return 'index.php?module=Groups&parent=Settings&view=DeleteAjax&record='.$this->getId();
@@ -66,7 +66,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
     
     /**
 	 * Function to get the Detail Url for the current group
-	 * @return <String>
+	 * @return string
 	 */
     public function getDetailViewUrl() {
         return '?module=Groups&parent=Settings&view=Detail&record='.$this->getId();
@@ -74,7 +74,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get all the members of the groups
-	 * @return <Array> Settings_Profiles_Record_Model instances
+	 * @return array Settings_Profiles_Record_Model instances
 	 */
 	public function getMembers() {
 		if (!$this->members) {
@@ -142,7 +142,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to recalculate user priviliges files
-	 * @param <Array> $oldUsersList
+	 * @param array $oldUsersList
 	 */
 	public function recalculate($oldUsersList) {
 		set_time_limit(vglobal('php_max_execution_time'));
@@ -165,8 +165,8 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get all users related to this group
-	 * @param <Boolean> $nonAdmin true/false
-	 * @return <Array> Users models list <Users_Record_Model>
+	 * @param bool $nonAdmin true/false
+	 * @return array Users models list <Users_Record_Model>
 	 */
 	public function getUsersList($nonAdmin = false) {
 		$userIdsList = $usersList = array();
@@ -253,7 +253,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to delete the group
-	 * @param <Settings_Groups_Record_Model> $transferToGroup
+	 * @param Settings_Groups_Record_Model $transferToGroup
 	 */
 	public function delete($transferToGroup) {
 		$db = PearDatabase::getInstance();
@@ -284,7 +284,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the list view actions for the record
-	 * @return <Array> - Associate array of Vtiger_Link_Model instances
+	 * @return array - Associate array of Vtiger_Link_Model instances
 	 */
 	public function getRecordLinks() {
 
@@ -312,8 +312,8 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the instance of Groups record model from query result
-	 * @param <Object> $result
-	 * @param <Number> $rowNo
+	 * @param object $result
+	 * @param int|float $rowNo
 	 * @return Settings_Groups_Record_Model instance
 	 */
 	public static function getInstanceFromQResult($result, $rowNo) {
@@ -325,7 +325,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get all the groups
-	 * @return <Array> - Array of Settings_Groups_Record_Model instances
+	 * @return array - Array of Settings_Groups_Record_Model instances
 	 */
 	public static function getAll() {
 		$db = PearDatabase::getInstance();
@@ -344,7 +344,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the instance of Group model, given group id or name
-	 * @param <Object> $value
+	 * @param object $value
 	 * @return Settings_Groups_Record_Model instance, if exists. Null otherwise
 	 */
 	public static function getInstance() {

@@ -12,7 +12,7 @@ class Settings_Leads_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get field data type
-	 * @return <String> data type
+	 * @return string data type
 	 */
 	public function getFieldDataType() {
 		$fieldDataType = '';
@@ -35,7 +35,7 @@ class Settings_Leads_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get clean instance
-	 * @return <Settings_Leads_Field_Model>
+	 * @return Settings_Leads_Field_Model
 	 */
 	public static function getCleanInstance() {
 		return new self();
@@ -43,9 +43,9 @@ class Settings_Leads_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get instance
-	 * @param <String/Integer> $value
-	 * @param <String> $module
-	 * @return <Settings_Leads_Field_Model> field model
+	 * @param string|int $value
+	 * @param string $module
+	 * @return Settings_Leads_Field_Model field model
 	 */
 	public static function getInstance($value, $module = false) {
 		$fieldModel = parent::getInstance($value, $module);

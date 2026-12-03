@@ -64,7 +64,7 @@ class Settings_PBXManager_Module_Model extends Settings_Vtiger_Module_Model{
     
     /**
     * Function to get the url for default view of the module
-    * @return <string> - url
+    * @return string - url
     */
     public function getDefaultUrl() {
             return 'index.php?module='.$this->getModuleName().'&parent=Settings&view='.$this->getDefaultViewName();
@@ -78,7 +78,7 @@ class Settings_PBXManager_Module_Model extends Settings_Vtiger_Module_Model{
 
    /**
     * Function to get the url for Edit view of the module
-    * @return <string> - url
+    * @return string - url
     */
     public function getEditViewUrl() {
             $menuItem = $this->getMenuItem();

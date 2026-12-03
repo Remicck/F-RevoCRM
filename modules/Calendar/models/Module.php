@@ -17,7 +17,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the default view for the Calendar module
-	 * @return <String>
+	 * @return string
 	 */
 	public function getDefaultViewName() {
 		return $this->getCalendarViewName();
@@ -25,7 +25,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the calendar view name
-	 * @return <String>
+	 * @return string
 	 */
 	public function getCalendarViewName() {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -43,7 +43,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 *  Function returns the url for Calendar view
-	 * @return <String>
+	 * @return string
 	 */
 	public function getCalendarViewUrl() {
 		return 'index.php?module='.$this->get('name').'&view=Calendar';
@@ -51,7 +51,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check whether the module is summary view supported
-	 * @return <Boolean> - true/false
+	 * @return bool - true/false
 	 */
 	public function isSummaryViewSupported() {
 		return false;
@@ -59,7 +59,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the URL for creating Events
-	 * @return <String>
+	 * @return string
 	 */
 	public function getCreateEventRecordUrl() {
 		return 'index.php?module='.$this->get('name').'&view='.$this->getEditViewName().'&mode=Events';
@@ -67,7 +67,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the URL for creating Events at QuickCreat
-	 * @return <String>
+	 * @return string
 	 */
 	public function getQuickCreateEventRecordUrl() {
 		$refererUrl  = $_SERVER['HTTP_REFERER'];
@@ -86,7 +86,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the URL for creating Task
-	 * @return <String>
+	 * @return string
 	 */
 	public function getCreateTaskRecordUrl() {
 		return 'index.php?module='.$this->get('name').'&view='.$this->getEditViewName().'&mode=Calendar';
@@ -94,7 +94,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the URL for creating Tasks at QuickCreat
-	 * @return <String>
+	 * @return string
 	 */
 	public function getQuickCreateTaskRecordUrl()
 	{
@@ -114,7 +114,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get a Vtiger Record Model instance from an array of key-value mapping
-	 * @param <Array> $valueArray
+	 * @param array $valueArray
 	 * @return Vtiger_Record_Model or Module Specific Record Model instance
 	 */
 	public function getRecordFromArray($valueArray, $rawData = false) {
@@ -130,7 +130,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function that returns related list header fields that will be showed in the Related List View
-	 * @return <Array> returns related fields list.
+	 * @return array returns related fields list.
 	 */
 	public function getRelatedListFields() {
 		$entityInstance = CRMEntity::getInstance($this->getName());
@@ -168,7 +168,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get list of field for related list
-	 * @return <Array> empty array
+	 * @return array empty array
 	 */
 	public function getConfigureRelatedListFields() {
 		return array();
@@ -176,15 +176,15 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get list of field for summary view
-	 * @return <Array> empty array
+	 * @return array empty array
 	 */
 	public function getSummaryViewFieldsList() {
 		return array();
 	}
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param <Array> $linkParams
-	 * @return <Array> List of Vtiger_Link_Model instances
+	 * @param array $linkParams
+	 * @return array List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$linkTypes = array('SIDEBARLINK', 'SIDEBARWIDGET');
@@ -250,7 +250,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the url that shows Calendar Import result
-	 * @return <String> url
+	 * @return string url
 	 */
 	public function getImportResultUrl() {
 		return 'index.php?module='.$this->getName().'&view=ImportResult';
@@ -258,7 +258,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get export query
-	 * @return <String> query;
+	 * @return string query;
 	 */
 	public function getExportQuery($focus, $where) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -323,7 +323,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url to view Details for the module
-	 * @return <String> - url
+	 * @return string - url
 	 */
 	public function getDetailViewUrl($id) {
 		return 'index.php?module=Calendar&view='.$this->getDetailViewName().'&record='.$id;
@@ -641,7 +641,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 *  Function to check duplicate activity view while adding
-	 * @return <boolean>
+	 * @return bool
 	 */
 	public static function checkDuplicateView(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -698,7 +698,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 *  Function to add calendar view
-	 * @return <string>
+	 * @return string
 	 */
 	public static function addCalendarView(Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -745,7 +745,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 *  Function to get all calendar view conditions
-	 * @return <string>
+	 * @return string
 	 */
 	public static  function getCalendarViewConditions() {
 		$eventsModuleModel = Vtiger_Module_Model::getInstance('Events');
@@ -765,7 +765,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 *  Function returns the url for Shared Calendar view
-	 * @return <String>
+	 * @return string
 	 */
 	public function getSharedCalendarViewUrl() {
 		return 'index.php?module='.$this->get('name').'&view=SharedCalendar';
@@ -821,8 +821,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the list of recently visisted records
-	 * @param <Number> $limit
-	 * @return <Array> - List of Calendar_Record_Model
+	 * @param int|float $limit
+	 * @return array - List of Calendar_Record_Model
 	 */
 	public function getRecentRecords($limit=10) {
 		$db = PearDatabase::getInstance();
@@ -938,7 +938,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Calendar Reminder record models
-	 * @return <Array of Calendar_Record_Model>
+	 * @return array of Calendar_Record_Model>
 	 */
 	public static function getCalendarReminder() {
 		$db = PearDatabase::getInstance();
@@ -970,8 +970,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function gives fields based on the type
-	 * @param <String> $type - field type
-	 * @return <Array of Vtiger_Field_Model> - list of field models
+	 * @param string $type - field type
+	 * @return array of Vtiger_Field_Model> - list of field models
 	 */
 	public function getFieldsByType($type) {
 		$restrictedField = array('picklist'=>array('eventstatus', 'recurringtype', 'visibility', 'duration_minutes'));

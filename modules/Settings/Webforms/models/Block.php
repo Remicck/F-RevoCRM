@@ -12,7 +12,7 @@ class Settings_Webforms_Block_Model extends Vtiger_Block_Model {
 
 	/**
 	 * Function to get fields for this block
-	 * @return <Array> list of Field models list <Settings_Webforms_Field_Model>
+	 * @return array list of Field models list <Settings_Webforms_Field_Model>
 	 */
 	public function getFields() {
 		if(empty($this->fields)) {
@@ -126,8 +126,8 @@ class Settings_Webforms_Block_Model extends Vtiger_Block_Model {
 
 	/**
 	 * Function to get list of all blocks for selected module
-	 * @param <Settings_Webforms_Module_Model> $moduleModel
-	 * @return <Array> list of Block models
+	 * @param Settings_Webforms_Module_Model $moduleModel
+	 * @return array list of Block models
 	 */
 	public static function getAllForModule($moduleModel) {
 		$blockLabels = array('LBL_WEBFORM_INFORMATION','LBL_ASSIGN_USERS');
@@ -140,9 +140,9 @@ class Settings_Webforms_Block_Model extends Vtiger_Block_Model {
 
 	/**
 	 * Function to get Instance for Block by using name
-	 * @param <String> $blockName
-	 * @param <Settings_Webforms_Module_Model> $moduleModel
-	 * @return <Settings_Webforms_Block_Model> BlockModel
+	 * @param string $blockName
+	 * @param Settings_Webforms_Module_Model $moduleModel
+	 * @return Settings_Webforms_Block_Model BlockModel
 	 */
 	public static function getInstanceFromName($blockName, $moduleModel) {
 		$blockModel = new self();

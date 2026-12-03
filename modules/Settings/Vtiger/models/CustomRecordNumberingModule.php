@@ -12,7 +12,7 @@ class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Mo
 
 	/**
 	 * Function to get focus of this object
-	 * @return <type>
+	 * @return mixed
 	 */
 	public function getFocus() {
 		if (!$this->focus) {
@@ -23,8 +23,8 @@ class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Mo
 
 	/**
 	 * Function to get Instance of this module
-	 * @param <String> $moduleName
-	 * @return <Settings_Vtiger_CustomRecordNumberingModule_Model> $moduleModel
+	 * @param string $moduleName
+	 * @return Settings_Vtiger_CustomRecordNumberingModule_Model $moduleModel
 	 */
 	public static function getInstance($moduleName, $tabId = false) {
 		$moduleModel = new self();
@@ -37,7 +37,7 @@ class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Mo
 
 	/**
 	 * Function to ger Supported modules for Custom record numbering
-	 * @return <Array> list of supported modules <Vtiger_Module_Model>
+	 * @return array list of supported modules <Vtiger_Module_Model>
 	 */
 	public static function getSupportedModules() {
 		$db = PearDatabase::getInstance();
@@ -56,7 +56,7 @@ class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Mo
 
 	/**
 	 * Function to get module custom numbering data
-	 * @return <Array> data of custom numbering data
+	 * @return array data of custom numbering data
 	 */
 	public function getModuleCustomNumberingData() {
 		$moduleInfo = $this->getFocus()->getModuleSeqInfo($this->getName());
@@ -68,7 +68,7 @@ class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Mo
 
 	/**
 	 * Function to set Module sequence
-	 * @return <Array> result of success
+	 * @return array result of success
 	 */
 	public function setModuleSequence() {
 		$moduleName = $this->getName();
@@ -89,7 +89,7 @@ class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Mo
 
 	/**
 	 * Function to update record sequences which are under this module
-	 * @return <Array> result of success
+	 * @return array result of success
 	 */
 	public function updateRecordsWithSequence() {
 		return $this->getFocus()->updateMissingSeqNumber($this->getName());

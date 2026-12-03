@@ -12,7 +12,7 @@ class Settings_LoginHistory_Record_Model extends Settings_Vtiger_Record_Model {
 	
 	/**
 	 * Function to get the Id
-	 * @return <Number> Profile Id
+	 * @return int|float Profile Id
 	 */
 	public function getId() {
 		return $this->get('login_id');
@@ -20,7 +20,7 @@ class Settings_LoginHistory_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Profile Name
-	 * @return <String>
+	 * @return string
 	 */
 	public function getName() {
 		return $this->get('user_name');
@@ -40,8 +40,8 @@ class Settings_LoginHistory_Record_Model extends Settings_Vtiger_Record_Model {
 	
 	/**
 	 * Function to retieve display value for a field
-	 * @param <String> $fieldName - field name for which values need to get
-	 * @return <String>
+	 * @param string $fieldName - field name for which values need to get
+	 * @return string
 	 */
 	public function getDisplayValue($fieldName, $recordId = false) {
 		$fieldValue = $this->get($fieldName);

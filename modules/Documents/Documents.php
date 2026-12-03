@@ -397,7 +397,7 @@ class Documents extends CRMEntity {
 	}
 
 	/** Function to export the notes in CSV Format
-	* @param reference variable - where condition is passed when the query is executed
+	* @param mixed $where reference variable - where condition is passed when the query is executed
 	* Returns Export Documents Query.
 	*/
 	function create_export_query($where)

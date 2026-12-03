@@ -103,8 +103,8 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 
 	/**
 	 * Function get tax name
-	 * @param <Array> $element
-	 * @return <String> taxName
+	 * @param array $element
+	 * @return string taxName
 	 */
 	private function getTaxName($element) {
 		if ($element['taxlabel']) {
@@ -179,8 +179,8 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 
 	/**
 	 * Function to sanitize element for insert
-	 * @param <Array> $element
-	 * @return <Array>
+	 * @param array $element
+	 * @return array
 	 */
 	private function sanitizeElementForInsert($element) {
 		$compoundOn = $regions = array();

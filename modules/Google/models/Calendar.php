@@ -17,7 +17,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return id of Google Record
-     * @return <string> id
+     * @return string id
      */
     function getId() {
         return $this->data['entity']->getId();
@@ -25,7 +25,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return modified time of Google Record
-     * @return <date> modified time 
+     * @return string modified time 
      */
     public function getModifiedTime() {
         return $this->vtigerFormat($this->data['entity']->getUpdated());
@@ -33,7 +33,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return Subject of Google Record
-     * @return <string> Subject
+     * @return string Subject
      */
     function getSubject() {
         return $this->data['entity']->getSummary();
@@ -41,7 +41,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return Start time time in UTC of Google Record
-     * @return <date> start time
+     * @return string start time
      */
     function getStartTimeUTC($user = false) {
         if (isset($this->startUTC)) {
@@ -74,7 +74,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return End time time in UTC of Google Record
-     * @return <date> end time
+     * @return string end time
      */
     function getEndTimeUTC($user = false) {
         if (isset($this->endUTC)) {
@@ -107,7 +107,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return start date in UTC of Google Record
-     * @return <date> start date
+     * @return string start date
      */
     function getStartDate($user = false) {
         if (isset($this->startDate)) {
@@ -142,7 +142,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return  End  date in UTC of Google Record
-     * @return <date> end date
+     * @return string end date
      */
     function getEndDate($user = false) {
         if (isset($this->endUTC)) {
@@ -177,7 +177,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return tilte of Google Record
-     * @return <string> title
+     * @return string title
      */
     function getTitle() {
         $title = $this->data['entity']->getSummary();
@@ -186,8 +186,8 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
     
     /**
      * function to get Visibility of google calendar event
-     * @return <string> visibility of google event (Private or Public)
-     * @return <null> if google event visibility is default
+     * @return string visibility of google event (Private or Public)
+     * @return null if google event visibility is default
      */
     function getVisibility($user) {
         $visibility = $this->data['entity']->getVisibility();
@@ -206,7 +206,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return discription of Google Record
-     * @return <string> Discription
+     * @return string Discription
      */
     function getDescription() {
         return $this->data['entity']->getDescription();
@@ -214,7 +214,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return location of Google Record
-     * @return <string> location
+     * @return string location
      */
     function getWhere() {
         $where = $this->data['entity']->getLocation();
@@ -237,7 +237,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * Returns the Google_Contacts_Model of Google Record
-     * @param <array> $recordValues
+     * @param array $recordValues
      * @return Google_Contacts_Model
      */
     public static function getInstanceFromValues($recordValues) {
@@ -247,8 +247,8 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * converts the Google Format date to 
-     * @param <date> $date Google Date
-     * @return <date> Vtiger date Format
+     * @param string $date Google Date
+     * @return string Vtiger date Format
      */
     public function vtigerFormat($date) {
         list($date, $timestring) = explode('T', $date);

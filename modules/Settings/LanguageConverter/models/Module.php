@@ -25,7 +25,7 @@ class Settings_LanguageConverter_Module_Model extends Settings_Vtiger_Module_Mod
 
     /**
      * Function to get editable fields from this module
-     * @return <Array> List of fieldNames
+     * @return array List of fieldNames
      */
     public function getEditableFieldsList() {
         return array('modulename', 'before_string', 'after_string');

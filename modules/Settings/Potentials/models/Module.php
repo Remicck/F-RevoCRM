@@ -12,7 +12,7 @@ class Settings_Potentials_Module_Model extends Settings_Leads_Module_Model {
     
     /**
      * Function to get the Restricted ui Types
-     * @return <array> $restrictedUitypes
+     * @return array $restrictedUitypes
      */
     public function getRestrictedUitypes() {
         $restrictedUitypes = parent::getRestrictedUitypes();
@@ -24,8 +24,8 @@ class Settings_Potentials_Module_Model extends Settings_Leads_Module_Model {
     
     /**
 	 * Function to get instance of module
-	 * @param <String> $moduleName
-	 * @return <Settings_Potentials_Module_Model>
+	 * @param string $moduleName
+	 * @return Settings_Potentials_Module_Model
 	 */
 	public static function getInstance($moduleName) {
 		$moduleModel = parent::getInstance($moduleName);

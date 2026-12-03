@@ -18,7 +18,7 @@ class Calendar_DetailRecordStructure_Model extends Vtiger_DetailRecordStructure_
 
 	/**
 	 * Function to get the values in stuctured format
-	 * @return <array> - values in structure array('block'=>array(fieldinfo));
+	 * @return array - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
         $currentUsersModel = Users_Record_Model::getCurrentUserModel();

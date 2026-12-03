@@ -402,8 +402,8 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 	/**
 	 * Function to trigger the events which are before save
-	 * @param <type> $element
-	 * @param <type> $eventManager
+	 * @param mixed $element
+	 * @param mixed $eventManager
 	 */
 	public function triggerBeforeSaveEvents($element, $eventManager) {
 		global $VTIGER_BULK_SAVE_MODE;
@@ -422,8 +422,8 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 	/**
 	 * Function to trigger the events which are after save
-	 * @param <type> $element
-	 * @param <type> $eventManager
+	 * @param mixed $element
+	 * @param mixed $eventManager
 	 */
 	public function triggerAfterSaveEvents($element, $eventManager) {
 		global $VTIGER_BULK_SAVE_MODE;
@@ -443,9 +443,9 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 	/**
 	 * Function to construct focus object
-	 * @param <type> $element
-	 * @param <type> $action
-	 * @return <type>
+	 * @param mixed $element
+	 * @param mixed $action
+	 * @return mixed
 	 */
 	public function constructFocusObject($element) {
 

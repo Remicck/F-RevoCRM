@@ -179,7 +179,7 @@ class MailManager_Connector_Connector {
 
 	/**
 	 * Used to update the folders optionus
-	 * @param imap_stats flag $options
+	 * @param mixed $options imap_stats flag $options
 	 */
 	public function updateFolders($options=SA_UNSEEN) {
 		$this->folders(); // Initializes the folder Instance
@@ -335,7 +335,7 @@ class MailManager_Connector_Connector {
 
 	/**
 	 * Marks the mail as Unread
-	 * @param <String> $msgno - Message Number
+	 * @param string $msgno - Message Number
 	 */
 	public function markMailUnread($msgno) {
 		imap_clearflag_full( $this->mBox, $msgno, '\\Seen');

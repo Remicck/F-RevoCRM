@@ -30,7 +30,7 @@ class Inventory_TaxRegion_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to save the region info
-	 * @return <type>
+	 * @return mixed
 	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
@@ -50,7 +50,7 @@ class Inventory_TaxRegion_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all tax regions
-	 * @return <Array> list of Inventory_TaxRegion_Model
+	 * @return array list of Inventory_TaxRegion_Model
 	 */
 	public static function getAllTaxRegions() {
 		$db = PearDatabase::getInstance();
@@ -65,9 +65,9 @@ class Inventory_TaxRegion_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to check duplicate name
-	 * @param <String> $taxRegionName
-	 * @param <Number> $taxRegionId
-	 * @return <Boolean> true/false
+	 * @param string $taxRegionName
+	 * @param int|float $taxRegionId
+	 * @return bool true/false
 	 */
 	public static function checkDuplicateTaxRegion($taxRegionName, $taxRegionId = false) {
 		$db = PearDatabase::getInstance();
@@ -86,8 +86,8 @@ class Inventory_TaxRegion_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get region model
-	 * @param <Number> $taxRegionId
-	 * @return <Inventory_TaxRegion_Model>
+	 * @param int|float $taxRegionId
+	 * @return Inventory_TaxRegion_Model
 	 */
 	public static function getRegionModel($taxRegionId = false) {
 		if ($taxRegionId) {
@@ -104,8 +104,8 @@ class Inventory_TaxRegion_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to delete selected regions
-	 * @param <Array> $taxRegionIdsList
-	 * @return <Boolean> True/False
+	 * @param array $taxRegionIdsList
+	 * @return bool True/False
 	 */
 	public static function deleteRegions($taxRegionIdsList = array()) {
 		if ($taxRegionIdsList) {

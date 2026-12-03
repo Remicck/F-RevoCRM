@@ -18,7 +18,7 @@ class Potentials_Detail_View extends Vtiger_Detail_View {
 	/**
 	 * Function to get activities
 	 * @param Vtiger_Request $request
-	 * @return <List of activity models>
+	 * @return array of activity models>
 	 */
 	public function getActivities(Vtiger_Request $request) {
 		$moduleName = 'Calendar';

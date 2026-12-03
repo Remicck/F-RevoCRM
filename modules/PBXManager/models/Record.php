@@ -65,7 +65,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
 
         /**
      * Function to save PBXManager record with array of params
-     * @param <array> $values
+     * @param array $values
      * return <string> $recordid
      */
     public function saveRecordWithArrray($params){
@@ -83,7 +83,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     
     /**
      * Function to update call details
-     * @param <array> $details
+     * @param array $details
      * $param <string> $callid
      * return true
      */
@@ -144,7 +144,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     
     /**
      * Function to save/update contact/account/lead record in Phonelookup table on every save
-     * @param <array> $details
+     * @param array $details
      */
     public function receivePhoneLookUpRecord($fieldName, $details, $new){
         $recordid = $details['crmid'];
@@ -164,7 +164,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     
      /**
       * Function to delete contact/account/lead record in Phonelookup table on every delete
-      * @param <string> $recordid
+      * @param string $recordid
       */
     public function deletePhoneLookUpRecord($recordid){
         $db = PearDatabase::getInstance();
@@ -173,7 +173,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
 
      /**
       * * Function to check the customer with number in phonelookup table
-      * @param <string> $from
+      * @param string $from
       */
     public static function lookUpRelatedWithNumber($from){
         $db = PearDatabase::getInstance();
@@ -199,7 +199,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     
      /**
       * Function to user details with number
-      * @param <string> $number
+      * @param string $number
       */
     public static function getUserInfoWithNumber($number){
         $db = PearDatabase::getInstance();

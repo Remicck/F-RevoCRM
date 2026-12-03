@@ -21,7 +21,7 @@
 
 		/**
 		 * Function gives an array of VTEntityData
-		 * @param <Array of VTEntityData> $data
+		 * @param array $data of VTEntityData> $data
 		 */
 		function setData($data) {
 			$this->data = $data;

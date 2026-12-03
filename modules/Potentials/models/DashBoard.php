@@ -12,7 +12,7 @@ class Potentials_DashBoard_Model extends Vtiger_DashBoard_Model {
 
 	/**
 	 * Function to get the default widgets
-	 * @return <array> - array of Widget models
+	 * @return array - array of Widget models
 	 */
 	public function getDefaultWidgets() {
 		$moduleModel = $this->getModule();

@@ -815,9 +815,9 @@ function getProductQtyInDemand($product_id)
 }
 
 /**     Function to get the vtiger_table name from 'field' vtiger_table for the input vtiger_field based on the module
- *      @param  : string $module - current module value
- *      @param  : string $fieldname - vtiger_fieldname to which we want the vtiger_tablename
- *      @return : string $tablename - vtiger_tablename in which $fieldname is a column, which is retrieved from 'field' vtiger_table per $module basis
+ *      @param  mixed $module : string $module - current module value
+ *      @param  mixed $fieldname : string $fieldname - vtiger_fieldname to which we want the vtiger_tablename
+ *      @return mixed : string $tablename - vtiger_tablename in which $fieldname is a column, which is retrieved from 'field' vtiger_table per $module basis
   */
 function getTableNameForField($module,$fieldname)
 {
@@ -1944,7 +1944,7 @@ function _phpset_memorylimit_MB($newvalue) {
 	}
 
 /** Function to sanitize the upload file name when the file name is detected to have bad extensions
- * @param String -- $fileName - File name to be sanitized
+ * @param String $fileName -- $fileName - File name to be sanitized
  * @return String - Sanitized file name
  */
 function sanitizeUploadFileName($fileName, $badFileExtensions) {
@@ -1989,7 +1989,7 @@ function getTabInfo($tabId) {
 }
 
 /** Function to return block name
- * @param Integer -- $blockid
+ * @param Integer $blockid -- $blockid
  * @return String - Block Name
  */
 function getBlockName($blockid) {
@@ -2365,9 +2365,9 @@ function getExportRecordIds($moduleName, $viewid, $input) {
 
 /**
  * Function to get combinations of string from Array
- * @param <Array> $array
- * @param <String> $tempString
- * @return <Array>
+ * @param array $array
+ * @param string $tempString
+ * @return array
  */
 function getCombinations($array, $tempString = '') {
 	for ($i=0; $i<php7_count($array); $i++) {

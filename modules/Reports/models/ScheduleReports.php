@@ -24,8 +24,8 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns the Scheduled Reports Model instance
-	 * @param <Number> $recordId
-	 * @return <Reports_ScehduleReports_Model>
+	 * @param int|float $recordId
+	 * @return mixed
 	 */
 	public static function getInstanceById($recordId) {
 		$db = PearDatabase::getInstance();

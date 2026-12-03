@@ -167,10 +167,10 @@ class SyncServer {
 
 	/**
 	 *
-	 * @param <type> $appid
-	 * @param <type> $serverid
-	 * @param <type> $clientid
-	 * @param <type> $modifiedTime
+	 * @param mixed $appid
+	 * @param mixed $serverid
+	 * @param mixed $clientid
+	 * @param mixed $modifiedTime
 	 * update the mapping of server and client id
 	 */
 	function idmap_update($appid, $serverid, $clientid,$clientModifiedTime,$serverModifiedTime,$serverAppId){
@@ -181,9 +181,9 @@ class SyncServer {
 
 	/**
 	 *
-	 * @param <type> $appid
-	 * @param <type> $serverid
-	 * @param <type> $clientid
+	 * @param mixed $appid
+	 * @param mixed $serverid
+	 * @param mixed $clientid
 	 * delete the mapping for client and server id
 	 */
 	function idmap_delete($appid, $serverid, $clientid,$serverAppId){

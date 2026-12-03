@@ -14,7 +14,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get detail view url of this model
-	 * @return <String> url
+	 * @return string url
 	 */
 	public function getDetailViewUrl() {
 		return 'index.php?parent='. $this->getParentName() .'&module='. $this->getName() .'&view=MappingDetail';
@@ -22,7 +22,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get edit view url of this model
-	 * @return <String> url
+	 * @return string url
 	 */
 	public function getEditViewUrl() {
 		return 'index.php?parent='. $this->getParentName() .'&module='. $this->getName() .'&view=MappingEdit';
@@ -30,7 +30,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get delete url of this mapping model
-	 * @return <String> url
+	 * @return string url
 	 */
 	public function getMappingDeleteUrl() {
 		return 'index.php?parent='. $this->getParentName() .'&module='. $this->getName() .'&action=MappingDelete';
@@ -38,7 +38,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get headers for detail view
-	 * @return <Array> headers list
+	 * @return array headers list
 	 */
 	public function getHeaders() {
 		return array('Leads' => 'Leads', 'Type' => 'Type', 'Accounts' => 'Accounts', 'Contacts' => 'Contacts', 'Potentails' => 'Potentials');
@@ -46,7 +46,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get list of detail view link models
-	 * @return <Array> list of detail view link models <Vtiger_Link_Model>
+	 * @return array list of detail view link models <Vtiger_Link_Model>
 	 */
 	public function getDetailViewLinks() {
 		return array(Vtiger_Link_Model::getInstanceFromValues(array(
@@ -59,7 +59,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get list of mapping link models
-	 * @return <Array> list of mapping link models <Vtiger_Link_Model>
+	 * @return array list of mapping link models <Vtiger_Link_Model>
 	 */
 	public function getMappingLinks() {
 		return array(Vtiger_Link_Model::getInstanceFromValues(array(
@@ -72,7 +72,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get mapping details
-	 * @return <Array> list of mapping details
+	 * @return array list of mapping details
 	 */
 	public function getMapping($editable = false) {
 		if (!$this->mapping) {
@@ -115,8 +115,8 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get fields info
-	 * @param <Array> list of field ids
-	 * @return <Array> list of field info
+	 * @param array $fieldIdsList list of field ids
+	 * @return array list of field info
 	 */
 	public function getFieldsInfo($fieldIdsList) {
 		$leadModel = Vtiger_Module_Model::getInstance($this->getName());
@@ -148,7 +148,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to save the mapping info
-	 * @param <Array> $mapping info
+	 * @param array $mapping info
 	 */
 	public function save($mapping) {
 		$db = PearDatabase::getInstance();
@@ -228,7 +228,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get restricted field ids list
-	 * @return <Array> list of field ids
+	 * @return array list of field ids
 	 */
 	public static function getRestrictedFieldIdsList() {
 		$db = PearDatabase::getInstance();
@@ -253,7 +253,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get mapping supported modules list
-	 * @return <Array>
+	 * @return array
 	 */
 	public static function getSupportedModulesList() {
 		return array('Accounts', 'Contacts', 'Potentials');
@@ -261,8 +261,8 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get instance
-	 * @param <Boolean> true/false
-	 * @return <Settings_Leads_Mapping_Model>
+	 * @param bool $editable true/false
+	 * @return Settings_Leads_Mapping_Model
 	 */
 	public static function getInstance($editable = false) {
 		$instance = new self();
@@ -272,7 +272,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get instance
-	 * @return <Settings_Leads_Mapping_Model>
+	 * @return Settings_Leads_Mapping_Model
 	 */
 	public static function getCleanInstance() {
 		return new self();
@@ -280,7 +280,7 @@ class Settings_Leads_Mapping_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to delate the mapping
-	 * @param <Array> $mappingIdsList
+	 * @param array $mappingIdsList
 	 */
 	public static function deleteMapping($mappingIdsList) {
 		$db = PearDatabase::getInstance();

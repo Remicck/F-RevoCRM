@@ -12,7 +12,7 @@ class Settings_Workflows_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get all the supported advanced filter operations
-	 * @return <Array>
+	 * @return array
 	 */
 	public static function getAdvancedFilterOptions() {
 		return array(
@@ -57,7 +57,7 @@ class Settings_Workflows_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get the advanced filter option names by Field type
-	 * @return <Array>
+	 * @return array
 	 */
 	public static function getAdvancedFilterOpsByFieldType() {
 		return array(
@@ -92,8 +92,8 @@ class Settings_Workflows_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get comment field which will useful in creating conditions
-	 * @param <Vtiger_Module_Model> $moduleModel
-	 * @return <Vtiger_Field_Model>
+	 * @param Vtiger_Module_Model $moduleModel
+	 * @return Vtiger_Field_Model
 	 */
 	public static function getCommentFieldForFilterConditions($moduleModel) {
 		$commentField = new Vtiger_Field_Model();
@@ -107,8 +107,8 @@ class Settings_Workflows_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get comment fields list which are useful in tasks
-	 * @param <Vtiger_Module_Model> $moduleModel
-	 * @return <Array> list of Field models <Vtiger_Field_Model>
+	 * @param Vtiger_Module_Model $moduleModel
+	 * @return array list of Field models <Vtiger_Field_Model>
 	 */
 	public static function getCommentFieldsListForTasks($moduleModel) {
 		$commentsFieldsInfo = array('lastComment' => 'Last Comment', 'last5Comments' => 'Last 5 Comments', 'allComments' => 'All Comments');

@@ -966,7 +966,7 @@ class Install_InitSchema_Model {
 
 	/**
 	 * Function registers all the work flow custom entity methods
-	 * @param <PearDatabase> $adb
+	 * @param PearDatabase $adb
 	 */
 	static function registerEntityMethods($adb) {
 		vimport("~~modules/com_vtiger_workflow/include.inc");
@@ -996,7 +996,7 @@ class Install_InitSchema_Model {
 
 	/**
 	 * Function adds default system workflows
-	 * @param <PearDatabase> $adb
+	 * @param PearDatabase $adb
 	 */
 	static function populateDefaultWorkflows($adb) {
 		vimport("~~modules/com_vtiger_workflow/include.inc");

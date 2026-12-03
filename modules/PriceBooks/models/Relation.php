@@ -12,9 +12,9 @@ class PriceBooks_Relation_Model extends Vtiger_Relation_Model{
 
 	/**
 	 * Function returns the Query for the relationhips
-	 * @param <Vtiger_Record_Model> $recordModel
+	 * @param Vtiger_Record_Model $recordModel
 	 * @param mixed $actions
-	 * @return <String>
+	 * @return string
 	 */
 	public function getQuery($recordModel, $actions=false){
 		$parentModuleModel = $this->getParentModuleModel();
@@ -67,9 +67,9 @@ class PriceBooks_Relation_Model extends Vtiger_Relation_Model{
 
 	/**
 	 * Function to add PriceBook-Products/Services Relation
-	 * @param <Integer> $sourceRecordId
-	 * @param <Integer> $destinationRecordId
-	 * @param <Integer> $listPrice
+	 * @param int $sourceRecordId
+	 * @param int $destinationRecordId
+	 * @param int $listPrice
 	 */
 	public function addListPrice($sourceRecordId, $destinationRecordId, $listPrice) {
 		$sourceModuleName = $this->getParentModuleModel()->get('name');
@@ -80,8 +80,8 @@ class PriceBooks_Relation_Model extends Vtiger_Relation_Model{
 
 	/**
 	 * Function that deletes PriceBooks related records information
-	 * @param <Integer> $sourceRecordId - PriceBook Id
-	 * @param <Integer> $relatedRecordId - Related Record Id
+	 * @param int $sourceRecordId - PriceBook Id
+	 * @param int $relatedRecordId - Related Record Id
 	 */
 	public function deleteRelation($sourceRecordId, $relatedRecordId){
 		$sourceModuleName = $this->getParentModuleModel()->get('name');

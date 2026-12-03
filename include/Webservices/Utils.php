@@ -447,8 +447,8 @@ function vtws_addWebserviceOperationParam($operationId,$paramName,$paramType,$se
  *
  * @global PearDatabase $adb
  * @global <type> $log
- * @param <type> $name
- * @param <type> $user
+ * @param mixed $name
+ * @param mixed $user
  * @return WebserviceEntityOperation
  */
 function vtws_getModuleHandlerFromName($name,$user){
@@ -1140,8 +1140,8 @@ function vtws_transferRelatedPotentialActivities($entityId, $relatedId) {
 
 /**
  * Function To Transfer Related Quotes From Parent Record to Related Record
- * @param <Integer> $entityId - Parent Id
- * @param <Integer> $relatedId - Related Id
+ * @param int $entityId - Parent Id
+ * @param int $relatedId - Related Id
  * @return boolean
  */
 function vtws_transferRelatedPotentialQuotes($entityId, $relatedId) {
@@ -1195,8 +1195,8 @@ function vtws_transferRelatedPotentialQuotes($entityId, $relatedId) {
 
 /**
  * Function To Transfer Related Documents From Parent Record to Related Record
- * @param <Integer> $entityId - Parent Id
- * @param <Integer> $relatedId - Related Id
+ * @param int $entityId - Parent Id
+ * @param int $relatedId - Related Id
  * @return boolean
  */
 function vtws_transferRelatedPotentialDocuments($entityId, $relatedId) {

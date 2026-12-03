@@ -223,8 +223,8 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	
 		/**
 	 * Function to transform workflow filter of old look in to new look
-	 * @param <type> $conditions
-	 * @return <type>
+	 * @param mixed $conditions
+	 * @return mixed
 	 */
 	public static function transformAdvanceFilterToWorkFlowFilter($conditions) {
 		$wfCondition = array();

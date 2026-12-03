@@ -12,7 +12,7 @@ class Settings_PickListDependency_ListView_Model extends Settings_Vtiger_ListVie
 
 	/**
 	 * Function to get the list view header
-	 * @return <Array> - List of Vtiger_Field_Model instances
+	 * @return array - List of Vtiger_Field_Model instances
 	 */
 	public function getListViewHeaders() {
 		$field = new Vtiger_Base_Model();
@@ -36,7 +36,7 @@ class Settings_PickListDependency_ListView_Model extends Settings_Vtiger_ListVie
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return <Array> - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel) {
 		$forModule = $this->get('formodule');

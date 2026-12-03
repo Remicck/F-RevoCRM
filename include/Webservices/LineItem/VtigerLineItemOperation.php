@@ -73,7 +73,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	/**
 	 * Function gives all the line items related to inventory records
 	 * @param $parentId - record id or array of the inventory record id's
-	 * @return <Array> - list of line items
+	 * @return array - list of line items
 	 * @throws WebServiceException - Database error
 	 */
 	public function getAllLineItemForParent($parentId){

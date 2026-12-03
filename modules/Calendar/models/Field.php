@@ -15,7 +15,7 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function returns special validator for fields
-	 * @return <Array>
+	 * @return array
 	 */
 	function getValidator() {
 		$validator = array();
@@ -46,7 +46,7 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get the Webservice Field data type
-	 * @return <String> Data type of the field
+	 * @return string Data type of the field
 	*/
 	public function getFieldDataType() {
 		if($this->getName() == 'date_start' || $this->getName() == 'due_date') {
@@ -92,8 +92,8 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get Edit view display value
-	 * @param <String> Data base value
-	 * @return <String> value
+	 * @param string $value Data base value
+	 * @return string value
 	 */
 	public function getEditViewDisplayValue($value, $blockfields = FALSE) {
 		$fieldName = $this->getName();
@@ -141,7 +141,7 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 	
 	/**
 	 * Function to get the advanced filter option names by Field type
-	 * @return <Array>
+	 * @return array
 	 */
 	public static function getAdvancedFilterOpsByFieldType() {
 		

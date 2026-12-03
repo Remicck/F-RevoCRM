@@ -16,8 +16,8 @@ class ModComments extends ModCommentsCore {
 
 	/**
 	 * Invoked when special actions are performed on the module.
-	 * @param String Module name
-	 * @param String Event Type (module.postinstall, module.disabled, module.enabled, module.preuninstall)
+	 * @param String $modulename Module name
+	 * @param String $event_type Event Type (module.postinstall, module.disabled, module.enabled, module.preuninstall)
 	 */
 	function vtlib_handler($modulename, $event_type) {
 		parent::vtlib_handler($modulename, $event_type);
@@ -34,8 +34,8 @@ class ModComments extends ModCommentsCore {
 
 	/**
 	 * Transfer the comment records from one parent record to another.
-	 * @param CRMID Source parent record id
-	 * @param CRMID Target parent record id
+	 * @param mixed $currentParentId CRMID Source parent record id
+	 * @param mixed $targetParentId CRMID Target parent record id
 	 */
 	static function transferRecords($currentParentId, $targetParentId) {
 		global $adb;

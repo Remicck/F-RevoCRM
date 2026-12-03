@@ -105,7 +105,7 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 
 	/**
 	 * Sync Contacts Records 
-	 * @return <array> Count of Contacts Records
+	 * @return array Count of Contacts Records
 	 */
 	public function Contacts($userId = false) {
 		if(!$userId)
@@ -129,7 +129,7 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 
 	/**
 	 * Sync Calendar Records 
-	 * @return <array> Count of Calendar Records
+	 * @return array Count of Calendar Records
 	 */
 	public function Calendar($userId = false) {
 		if(!$userId)
@@ -223,7 +223,7 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return <Array> - List of Vtiger_JsScript_Model instances
+	 * @return array - List of Vtiger_JsScript_Model instances
 	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$moduleName = $request->getModule();

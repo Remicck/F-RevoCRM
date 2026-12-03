@@ -15,7 +15,7 @@ require_once('Report.php');
 class Reports_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get the id of the Report
-	 * @return <Number> - Report Id
+	 * @return int|float - Report Id
 	 */
 	public function getId() {
 		return $this->get('reportid');
@@ -23,8 +23,8 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to set the id of the Report
-	 * @param <type> $value - id value
-	 * @return <Object> - current instance
+	 * @param mixed $value - id value
+	 * @return object - current instance
 	 */
 	public function setId($value) {
 		return $this->set('reportid', $value);
@@ -32,7 +32,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Fuction to get the Name of the Report
-	 * @return <String>
+	 * @return string
 	 */
 	function getName() {
 		return $this->get('reportname');
@@ -58,7 +58,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * Function to get the detail view url
-	 * @return <String>
+	 * @return string
 	 */
 	function getDetailViewUrl() {
 		$module = $this->getModule();
@@ -73,7 +73,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the edit view url
-	 * @return <String>
+	 * @return string
 	 */
 	function getEditViewUrl() {
 		$module = $this->getModule();
@@ -88,7 +88,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Funtion to get Duplicate Record Url
-	 * @return <String>
+	 * @return string
 	 */
 	public function getDuplicateRecordUrl() {
 		$module = $this->getModule();
@@ -103,7 +103,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url that generates Report in Excel format
-	 * @return <String>
+	 * @return string
 	 */
 	function getReportExcelURL() {
 		return 'index.php?module='.$this->getModuleName().'&view=ExportReport&mode=GetXLS&record='. $this->getId();
@@ -111,7 +111,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url that generates Report in CSV format
-	 * @return <String>
+	 * @return string
 	 */
 	function getReportCSVURL() {
 		return 'index.php?module='.$this->getModuleName().'&view=ExportReport&mode=GetCSV&record='. $this->getId();
@@ -119,7 +119,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url that generates Report in printable format
-	 * @return <String>
+	 * @return string
 	 */
 	function getReportPrintURL() {
 		return 'index.php?module='.$this->getModuleName().'&view=ExportReport&mode=GetPrintReport&record='. $this->getId();
@@ -127,9 +127,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the Reports Model instance
-	 * @param <Number> $recordId
-	 * @param <String> $module
-	 * @return <Reports_Record_Model>
+	 * @param int|float $recordId
+	 * @param string $module
+	 * @return Reports_Record_Model
 	 */
 	public static function getInstanceById($recordId, $module=null) {
 		$db = PearDatabase::getInstance();
@@ -147,8 +147,8 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function creates Reports_Record_Model
-	 * @param <Number> $recordId
-	 * @return <Reports_Record_Model>
+	 * @param int|float $recordId
+	 * @return Reports_Record_Model
 	 */
 	public static function getCleanInstance($recordId = null) {
 		if(empty($recordId)) {
@@ -173,7 +173,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Primary Module of the Report
-	 * @return <String>
+	 * @return string
 	 */
 	function getPrimaryModule() {
 		return $this->report->primodule;
@@ -181,7 +181,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Secondary Module of the Report
-	 * @return <String>
+	 * @return string
 	 */
 	function getSecondaryModules() {
 		return $this->report->secmodule;
@@ -189,7 +189,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Join Columns of the Report
-	 * @return <String>
+	 * @return string
 	 */
 	function getJoinColumn() {
 		return $this->report->joinColumn;
@@ -197,7 +197,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function sets the Primary Module of the Report
-	 * @param <String> $module
+	 * @param string $module
 	 */
 	function setPrimaryModule($module) {
 		$this->report->primodule = $module;
@@ -205,7 +205,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function sets the Secondary Modules for the Report
-	 * @param <String> $modules, modules separated with colon(:)
+	 * @param string $modules, modules separated with colon(:)
 	 */
 	function setSecondaryModule($modules) {
 		$this->report->secmodule = $modules;
@@ -213,7 +213,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function sets the Primary and Secondary join column for the Report
-	 * @param <String> $joinColumn, secondary_module_name@join_key separated with comma(,), and join_key is $this->getRelationTables().
+	 * @param string $joinColumn, secondary_module_name@join_key separated with comma(,), and join_key is $this->getRelationTables().
 	 */
 	function setJoinColumn($joinColumn) {
 		$this->report->joinColumn = $joinColumn;
@@ -221,7 +221,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Report Type(Summary/Tabular)
-	 * @return <String>
+	 * @return string
 	 */
 	function getReportType() {
 		$reportType = $this->get('reporttype');
@@ -233,7 +233,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Returns the Reports Owner
-	 * @return <Number>
+	 * @return int|float
 	 */
 	function getOwner() {
 		return $this->get('owner');
@@ -261,7 +261,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * Function returns Primary Module Fields
-	 * @return <Array>
+	 * @return array
 	 */
 	function getPrimaryModuleFields() {
 		$report = $this->report;
@@ -273,7 +273,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Secondary Module fields
-	 * @return <Array>
+	 * @return array
 	 */
 	function getSecondaryModuleFields() {
 		$report = $this->report;
@@ -331,7 +331,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns Report Selected Fields
-	 * @return <Array>
+	 * @return array
 	 */
 	function getSelectedFields() {
 		$db = PearDatabase::getInstance();
@@ -801,9 +801,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns sql for the report
-	 * @param <String> $advancedFilterSQL
-	 * @param <String> $format
-	 * @return <String>
+	 * @param string $advancedFilterSQL
+	 * @param string $format
+	 * @return string
 	 */
 	function getReportSQL($advancedFilterSQL=false, $format=false) {
 		$reportRun = ReportRun::getInstance($this->getId());
@@ -813,8 +813,8 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns sql for count query which don't need any fields
-	 * @param <String> $query (with all columns)
-	 * @return <String> $query (by removing all columns)
+	 * @param string $query (with all columns)
+	 * @return string $query (by removing all columns)
 	 */
 	function generateCountQuery($query){
         $from = preg_split("/ from /i", $query, 2);
@@ -825,9 +825,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * Function returns report's data
-	 * @param <Vtiger_Paging_Model> $pagingModel
-	 * @param <String> $filterQuery
-	 * @return <Array>
+	 * @param Vtiger_Paging_Model $pagingModel
+	 * @param string $filterQuery
+	 * @return array
 	 */
 	function getReportData($pagingModel = false, $filterQuery = false) {
 		$reportRun = ReportRun::getInstance($this->getId());
@@ -917,7 +917,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns data in printable format
-	 * @return <Array>
+	 * @return array
 	 */
 	function getReportPrint() {
 		$reportRun = ReportRun::getInstance($this->getId());
@@ -930,7 +930,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns reports is default or not
-	 * @return <boolean>
+	 * @return bool
 	 */
 	function isDefault() {
 		if ($this->get('state') == 'SAVED') {
@@ -953,7 +953,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function move report to another specified folder
-	 * @param folderid
+	 * @param mixed $folderId folderid
 	 */
 	function move($folderId) {
 		$db = PearDatabase::getInstance();
@@ -963,7 +963,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Calculation fields for Primary module
-	 * @return <Array> Primary module calculation fields
+	 * @return array Primary module calculation fields
 	 */
 	function getPrimaryModuleCalculationFields() {
 		$primaryModule = $this->getPrimaryModule();
@@ -987,7 +987,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Calculation fields for Secondary modules
-	 * @return <Array> Secondary modules calculation fields
+	 * @return array Secondary modules calculation fields
 	 */
 	function getSecondaryModuleCalculationFields() {
 		$secondaryModuleCalculationFields = array();
@@ -1025,7 +1025,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Calculation fields for entire Report
-	 * @return <Array> report calculation fields
+	 * @return array report calculation fields
 	 */
 	function getCalculationFields() {
 		$primaryModuleCalculationFields = $this->getPrimaryModuleCalculationFields();
@@ -1040,7 +1040,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	 * filter and other with ANY(OR) condition, this functions tranforms the older
 	 * filter with 'AND' condition between filters of a group and will be placed under
 	 * match ALL conditions group and the rest of it will be placed under match Any group.
-	 * @return <Array>
+	 * @return array
 	 */
 	function transformToNewAdvancedFilter() {
 		$standardFilter = $this->transformStandardFilter();
@@ -1113,7 +1113,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the Advanced filter SQL
-	 * @return <String>
+	 * @return string
 	 */
 	function getAdvancedFilterSQL() {
 		$advancedFilter = $this->get('advancedFilter');
@@ -1150,7 +1150,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to generate data for advanced filter conditions
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return <Array>
+	 * @return array
 	 */
 	public function generateData($pagingModel = false) {
 		$filterQuery = $this->getAdvancedFilterSQL();
@@ -1163,7 +1163,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to generate data for advanced filter conditions
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return <Array>
+	 * @return array
 	 */
 	public function generateCalculationData() {
 		$filterQuery = $this->getAdvancedFilterSQL();
@@ -1171,7 +1171,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * Function to check duplicate exists or not
-	 * @return <boolean>
+	 * @return bool
 	 */
 	public function checkDuplicate() {
 		$db = PearDatabase::getInstance();
@@ -1294,7 +1294,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function is used in Charts and Pivots to remove fields like email, phone, descriptions etc
 	 * as these fields are not generally used for grouping records
-	 * @return $fields - array of report field columns
+	 * @return mixed $fields - array of report field columns
 	 */
 	function getPrimaryModuleFieldsForAdvancedReporting() {
 		$fields = $this->getPrimaryModuleFields();
@@ -1329,7 +1329,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function is used in Charts and Pivots to remove fields like email, phone, descriptions etc
 	 * as these fields are not generally used for grouping records
-	 * @return $fields - array of report field columns
+	 * @return mixed $fields - array of report field columns
 	 */
 	function getSecondaryModuleFieldsForAdvancedReporting() {
 		$fields = $this->getSecondaryModuleFields();

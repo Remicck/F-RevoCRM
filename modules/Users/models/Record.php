@@ -25,8 +25,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Gets the value of the key . First it will check whether specified key is a property if not it
 	 *  will get from normal data attribure from base class
-	 * @param <string> $key - property or key name
-	 * @return <object>
+	 * @param string $key - property or key name
+	 * @return object
 	 */
 	public function get($key) {
 		if(property_exists($this, $key)) {
@@ -38,8 +38,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
     /**
      * Sets the value of the key . First it will check whether specified key is a property if not it
      * will set from normal set from base class
-     * @param <string> $key - property or key name
-     * @param <string> $value
+     * @param string $key - property or key name
+     * @param string $value
      */
     public function set($key, $value) {
         if(property_exists($this, $key)) {
@@ -51,7 +51,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Detail View url for the record
-	 * @return <String> - Record Detail View Url
+	 * @return string - Record Detail View Url
 	 */
 	public function getDetailViewUrl() {
 		$module = $this->getModule();
@@ -60,7 +60,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get the Detail View url for the Preferences page
-	 * @return <String> - Record Detail View Url
+	 * @return string - Record Detail View Url
 	 */
 	public function getPreferenceDetailViewUrl() {
 		$module = $this->getModule();
@@ -80,7 +80,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
     }
 	/**
 	 * Function to get the url for the Profile page
-	 * @return <String> - Profile Url
+	 * @return string - Profile Url
 	 */
 	public function getProfileUrl() {
 		$module = $this->getModule();
@@ -89,7 +89,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get the Edit View url for the record
-	 * @return <String> - Record Edit View Url
+	 * @return string - Record Edit View Url
 	 */
 	public function getEditViewUrl() {
 		$module = $this->getModule();
@@ -98,7 +98,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Edit View url for the Preferences page
-	 * @return <String> - Record Detail View Url
+	 * @return string - Record Detail View Url
 	 */
 	public function getPreferenceEditViewUrl() {
 		$module = $this->getModule();
@@ -107,7 +107,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Delete Action url for the record
-	 * @return <String> - Record Delete Action Url
+	 * @return string - Record Delete Action Url
 	 */
 	public function getDeleteUrl() {
 		$module = $this->getModule();
@@ -124,7 +124,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to check whether the user is an Admin user
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isAdminUser() {
 		$adminStatus = $this->get('is_admin');
@@ -136,7 +136,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the module name
-	 * @return <String> Module Name
+	 * @return string Module Name
 	 */
 	public function getModuleName() {
 		$module = $this->getModule();
@@ -183,7 +183,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get all the Home Page components list
-	 * @return <Array> List of the Home Page components
+	 * @return array List of the Home Page components
 	 */
 	public function getHomePageComponents() {
 		$entity = $this->getEntity();
@@ -234,7 +234,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Static Function to get the instance of all the User Record models
-	 * @return <Array> - List of Users_Record_Model instances
+	 * @return array - List of Users_Record_Model instances
 	 */
 	public static function getAll($onlyActive=true, $excludeDefaultAdmin = true) {
 		$db = PearDatabase::getInstance();
@@ -265,7 +265,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the Subordinate users
-	 * @return <Array>
+	 * @return array
 	 */
 	function getSubordinateUsers() {
 		$privilegesModel = $this->get('privileges');
@@ -289,7 +289,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the Users Parent Role
-	 * @return <String>
+	 * @return string
 	 */
 	function getParentRoleSequence() {
 		$privilegesModel = $this->get('privileges');
@@ -304,7 +304,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the Users Current Role
-	 * @return <String>
+	 * @return string
 	 */
 	function getRole() {
 		$privilegesModel = $this->get('privileges');
@@ -319,7 +319,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function returns User Current Role Name
-     * @return <String>
+     * @return string
      */
     function getUserRoleName(){
         global $adb;
@@ -336,8 +336,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns List of Accessible Users for a Module
-	 * @param <String> $module
-	 * @return <Array of Users_Record_Model>
+	 * @param string $module
+	 * @return array of Users_Record_Model>
 	 */
 	public function getAccessibleUsersForModule($module) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -358,8 +358,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns List of Accessible Users for a Module
-	 * @param <String> $module
-	 * @return <Array of Users_Record_Model>
+	 * @param string $module
+	 * @return array of Users_Record_Model>
 	 */
 	public function getAccessibleGroupForModule($module) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -380,7 +380,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Images Data
-	 * @return <Array> list of Image names and paths
+	 * @return array list of Image names and paths
 	 */
 	public function getImageDetails() {
         global $site_URL;
@@ -422,7 +422,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
     /**
 	 * Function to get all the accessible users
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getAccessibleUsers($private="",$module = false) {
 		$currentUserRoleModel = Settings_Roles_Record_Model::getInstanceById($this->getRole());
@@ -442,7 +442,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get same level and subordinates Users
-	 * @return <array> Users
+	 * @return array Users
 	 */
 	public function getSameLevelUsersWithSubordinates(){
 		$currentUserRoleModel = Settings_Roles_Record_Model::getInstanceById($this->getRole());
@@ -457,7 +457,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get subordinates Users
-	 * @return <array> Users
+	 * @return array Users
 	 */
 	public function getRoleBasedSubordinateUsers(){
 		$currentUserRoleModel = Settings_Roles_Record_Model::getInstanceById($this->getRole());
@@ -471,7 +471,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get the users based on Roles
 	 * @param mixed $roles
-	 * @return <array>
+	 * @return array
 	 */
 	public function getAllUsersOnRoles($roles) {
 		$db = PearDatabase::getInstance();
@@ -506,7 +506,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get all the accessible groups
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getAccessibleGroups($private="",$module = false) {
         global $default_charset;
@@ -527,7 +527,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get privillage model
-	 * @return $privillage model
+	 * @return mixed $privillage model
 	 */
 	public function getPrivileges() {
 		$privilegesModel = $this->get('privileges');
@@ -542,7 +542,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get user default activity view
-	 * @return <String>
+	 * @return string
 	 */
 	public function getActivityView() {
 		$activityView = $this->get('activity_view');
@@ -551,7 +551,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to delete corresponding image
-	 * @param <type> $imageId
+	 * @param mixed $imageId
 	 */
 	public function deleteImage($imageId) {
 		$db = PearDatabase::getInstance();
@@ -622,7 +622,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get user groups
 	 * @param mixed $userId
-	 * @return <array> - groupId's
+	 * @return array - groupId's
 	 */
 	public static function getUserGroups($userId){
         self::getAllUserGroups();
@@ -631,7 +631,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
     
     /**
 	 * Function to get all users groups
-	 * @return <array> - all users groupId's
+	 * @return array - all users groupId's
 	 */
     static $allUserGroups;
     public static function getAllUserGroups() {
@@ -681,8 +681,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function to get the users count
-     * @param <Boolean> $onlyActive - If true it returns count of only acive users else only inactive users
-     * @return <Integer> number of users
+     * @param bool $onlyActive - If true it returns count of only acive users else only inactive users
+     * @return int number of users
      */
     public static function getCount($onlyActive = false) {
         $db = PearDatabase::getInstance();
@@ -702,7 +702,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Funtion to get Duplicate Record Url
-	 * @return <String>
+	 * @return string
 	 */
 	public function getDuplicateRecordUrl() {
 		$module = $this->getModule();
@@ -712,8 +712,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get instance of user model by name
-	 * @param <String> $userName
-	 * @return <Users_Record_Model>
+	 * @param string $userName
+	 * @return Users_Record_Model
 	 */
 	public static function getInstanceByName($userName) {
 		$db = PearDatabase::getInstance();
@@ -815,7 +815,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Display Name for the record
-	 * @return <String> - Entity Display Name for the record
+	 * @return string - Entity Display Name for the record
 	 */
 	public function getDisplayName() {
 		$userLabel = $this->get('userlabel');
@@ -860,8 +860,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
     
      /**
 	 * Function returns List of Accessible Users given Group
-	 * @param <String> groupid
-	 * @return <Array of Users>
+	 * @param string $groupId groupid
+	 * @return array of Users>
 	 */
 	public function getAccessibleGroupUsers($groupId) {
         vimport('~~/include/utils/GetGroupUsers.php');
@@ -871,7 +871,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	}
     /**
 	 * Function returns List of All Group Users
-	 * @return <Array of Group and Users>
+	 * @return array of Group and Users>
 	 */
     public function getAllAccessibleGroupUsers(){
        $groups = $this->getAccessibleGroups();
@@ -885,11 +885,11 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to change username 
-	 * @param <string> $newUsername
-	 * @param <string> $newpassword
-	 * @param <string> $oldPassword
-	 * @param <integer> $forUserId
-	 * @return <array> $reponse
+	 * @param string $newUsername
+	 * @param string $newpassword
+	 * @param string $oldPassword
+	 * @param int $forUserId
+	 * @return array $reponse
 	 */
 	public static function changeUsername($newUsername,$newpassword,$oldPassword,$forUserId) {
 		$response = array('success'=> false,'message' => 'error');
@@ -934,9 +934,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
     /**
 	 * Function to change username only
-	 * @param <string> $newUsername
-	 * @param <integer> $forUserId
-	 * @return <array> $reponse
+	 * @param string $newUsername
+	 * @param int $forUserId
+	 * @return array $reponse
 	 */
 	public static function changeUsernameOnly($newUsername,$forUserId) {
 		$response = array('success'=> false,'message' => 'error');
@@ -976,8 +976,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to check whether user exists in CRM and in VAS
-	 * @param <string> $userName
-	 * @return <boolean> $status
+	 * @param string $userName
+	 * @return bool $status
 	 */
 	public static function isUserExists($userName) {
 		$userModuleModel = Users_Module_Model::getCleanInstance('Users');

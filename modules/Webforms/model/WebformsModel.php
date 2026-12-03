@@ -332,7 +332,7 @@ class Webforms_Model {
 	/**
 	 * Function to create document records for each submitted files in webform and relate to created target module record.
 	 * @global $current_user
-	 * @param <array> $wsRecord - Webservice record array of created target module record returned by vtws_create().
+	 * @param array $wsRecord - Webservice record array of created target module record returned by vtws_create().
 	 * @throws Exception - Throws exception if size of all uploaded files exceeds 50MB.
 	 */
 	function createDocuments($wsRecord) {

@@ -33,7 +33,7 @@ class Calendar_Time_UIType extends Vtiger_Time_UIType {
 	 * Function to get the calendar event call duration value in hour format
 	 * @param mixed $fieldName
 	 * @param mixed $value
-	 * @return <Vtiger_Time_UIType> - getTimeValue 
+	 * @return Vtiger_Time_UIType - getTimeValue 
 	 */
 	public function getDisplayTimeDifferenceValue($fieldName, $value){
 		$userModel = Users_Privileges_Model::getCurrentUserModel();

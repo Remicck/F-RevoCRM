@@ -12,7 +12,7 @@ class Calendar_FilterRecordStructure_Model extends Vtiger_FilterRecordStructure_
 
 	/**
 	 * Function to get the fields & reference fields in stuctured format
-	 * @return <array> - values in structure array('block'=>array(fieldinfo));
+	 * @return array - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
 		if (!empty($this->structuredValues)) {

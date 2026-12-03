@@ -87,7 +87,7 @@ class QueryGenerator {
 
 	/**
 	 *
-	 * @param String:ModuleName $module
+	 * @param String $module :ModuleName $module
 	 * @return EntityMeta
 	 */
 	public function getMeta($module) {

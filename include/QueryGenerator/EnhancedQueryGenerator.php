@@ -870,8 +870,8 @@ class EnhancedQueryGenerator extends QueryGenerator {
 
 	/**
 	 * Function returns table column for the given sort field name
-	 * @param <String> $fieldName
-	 * @return <String> columnname
+	 * @param string $fieldName
+	 * @return string columnname
 	 */
 	function getOrderByColumn($fieldName) {
 		$fieldList = $this->getModuleFields();
@@ -925,11 +925,11 @@ class EnhancedQueryGenerator extends QueryGenerator {
 
 	/**
 	 * Function get the date value and comparator
-	 * @param <string> $comparator - date comparator
-	 * @param <integer> $value - date value
-	 * @param <string> $type - date type D or DT
-	 * @param <boolean> $queryGenerator - for querygenerator the format is different
-	 * @return <array> with comparator and calculated date values
+	 * @param string $comparator - date comparator
+	 * @param int $value - date value
+	 * @param string $type - date type D or DT
+	 * @param bool $queryGenerator - for querygenerator the format is different
+	 * @return array with comparator and calculated date values
 	 */
 	static function getSpecialDateConditionValue($comparator, $value, $type, $queryGenerator = false) {
 		switch ($comparator) {
@@ -1025,9 +1025,9 @@ class EnhancedQueryGenerator extends QueryGenerator {
 
 	/**
 	 * Function to get the condition query for special date condtions
-	 * @param <string> $comparator
-	 * @param <date> or <array> $date - date value or array of dates for between condition 
-	 * @return <string> condition query
+	 * @param string $comparator
+	 * @param string $date or <array> $date - date value or array of dates for between condition 
+	 * @return string condition query
 	 */
 	static function getSpecialDateConditionQuery($comparator, $date) {
 		switch ($comparator) {

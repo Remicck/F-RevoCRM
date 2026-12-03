@@ -20,7 +20,7 @@ class Settings_LayoutEditor_Block_Model extends Vtiger_Block_Model {
 
     /**
 	 * Function to check whether adding custom field is allowed or not
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isAddCustomFieldEnabled() {
         $actionNotSupportedModules = array_merge(getInventoryModules(), array('Calendar', 'Events', 'Faq', 'HelpDesk'));
@@ -99,8 +99,8 @@ class Settings_LayoutEditor_Block_Model extends Vtiger_Block_Model {
 
     /**
 	 * Function to retrieve block instances for a module
-	 * @param <type> $moduleModel - module instance
-	 * @return <array> - list of Vtiger_Block_Model
+	 * @param mixed $moduleModel - module instance
+	 * @return array - list of Vtiger_Block_Model
 	 */
 	public static function getAllForModule($moduleModel) {
 		$blockObjects = parent::getAllForModule($moduleModel);

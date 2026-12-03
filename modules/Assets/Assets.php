@@ -347,8 +347,8 @@ class Assets extends CRMEntity {
 
  	/**
 	* Invoked when special actions are performed on the module.
-	* @param String Module name
-	* @param String Event Type
+	* @param String $moduleName Module name
+	* @param String $eventType Event Type
 	*/
 	function vtlib_handler($moduleName, $eventType) {
 		require_once('include/utils/utils.php');
@@ -429,9 +429,9 @@ class Assets extends CRMEntity {
 
     /**
 	 * Move the related records of the specified list of id's to the given record.
-	 * @param String This module name
-	 * @param Array List of Entity Id's from which related records need to be transfered
-	 * @param Integer Id of the the Record to which the related records are to be moved
+	 * @param String $module This module name
+	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
+	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;

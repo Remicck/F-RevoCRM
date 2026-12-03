@@ -14,7 +14,7 @@ class Import_ICSReader_Reader extends iCal {
 
 	/**
 	 * Function to get info about imported file contains header or not
-	 * @return <boolean>
+	 * @return bool
 	 */
 	public function hasHeader() {
 		return true;
@@ -22,8 +22,8 @@ class Import_ICSReader_Reader extends iCal {
 
 	/**
 	 * Function to get info about imported file contains First Row or not
-	 * @param <boolean> $hasHeader
-	 * @return <boolean>
+	 * @param bool $hasHeader
+	 * @return bool
 	 */
 	public function getFirstRowData($hasHeader=true) {
 		return true;

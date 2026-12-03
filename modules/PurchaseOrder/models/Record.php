@@ -37,7 +37,7 @@ class PurchaseOrder_Record_Model extends Inventory_Record_Model {
 	/**
 	 * This Function returns the current status of the specified Purchase Order.
 	 * @param mixed $purchaseOrderId
-	 * @return <String> PurchaseOrderStatus
+	 * @return string PurchaseOrderStatus
 	 */
 	function getPurchaseOrderStatus($purchaseOrderId){
 			$db = PearDatabase::getInstance();

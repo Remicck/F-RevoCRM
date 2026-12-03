@@ -17,7 +17,7 @@ class Events_Record_Model extends Calendar_Record_Model {
     
     /**
 	 * Function to get the Edit View url for the record
-	 * @return <String> - Record Edit View Url
+	 * @return string - Record Edit View Url
 	 */
 	public function getEditViewUrl() {
 		$module = $this->getModule();
@@ -26,7 +26,7 @@ class Events_Record_Model extends Calendar_Record_Model {
 
 	/**
 	 * Function to get the Delete Action url for the record
-	 * @return <String> - Record Delete Action Url
+	 * @return string - Record Delete Action Url
 	 */
 	public function getDeleteUrl() {
 		$module = $this->getModule();
@@ -35,7 +35,7 @@ class Events_Record_Model extends Calendar_Record_Model {
 
 	/**
      * Funtion to get Duplicate Record Url
-     * @return <String>
+     * @return string
      */
     public function getDuplicateRecordUrl(){
         $module = $this->getModule();
@@ -84,8 +84,8 @@ class Events_Record_Model extends Calendar_Record_Model {
      
      /**
       * Funtion to get inviteed details for the event
-      * @param <Int> $userId
-      * @return <Array> - list with invitees and status details
+      * @param int $userId
+      * @return array - list with invitees and status details
       */
      public function getInviteesDetails($userId=FALSE) {
          if(!$this->inviteesDetails || $userId) {
@@ -114,7 +114,7 @@ class Events_Record_Model extends Calendar_Record_Model {
      
      /**
       * Function to get list of invitees id's
-      * @return <Array> - List of invitees id's
+      * @return array - List of invitees id's
       */
      public function getInvities() {
          return array_keys($this->getInviteesDetails());
@@ -130,9 +130,9 @@ class Events_Record_Model extends Calendar_Record_Model {
       * (modules/Calendar/Activity.php の save_module)。
       * 既にこの活動の参加者になっている利用者は、候補の範囲外でも必ず候補に含める。
       *
-      * @param <Array> $accessibleUsers - 割り当て可能なユーザー (ID => 表示名)
-      * @param <Array> $accessibleGroups - 割り当て可能なグループ (ID => 表示名)
-      * @return <Array> - $accessibleUsers に、候補から漏れていた参加者を足したもの
+      * @param array $accessibleUsers - 割り当て可能なユーザー (ID => 表示名)
+      * @param array $accessibleGroups - 割り当て可能なグループ (ID => 表示名)
+      * @return array - $accessibleUsers に、候補から漏れていた参加者を足したもの
       */
      public function getInviteeOptions($accessibleUsers, $accessibleGroups = array()) {
          if (!$this->getId()) {
@@ -157,9 +157,9 @@ class Events_Record_Model extends Calendar_Record_Model {
      
      /**
       * Function to update invitation status
-      * @param <Int> $activityId
-      * @param <Int> $userId
-      * @param <String> $status
+      * @param int $activityId
+      * @param int $userId
+      * @param string $status
       */
      public function updateInvitationStatus($activityId,$userId,$status) {
          $adb = PearDatabase::getInstance();

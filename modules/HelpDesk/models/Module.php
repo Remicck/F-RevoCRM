@@ -12,8 +12,8 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param <Array> $linkParams
-	 * @return <Array> List of Vtiger_Link_Model instances
+	 * @param array $linkParams
+	 * @return array List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$parentQuickLinks = parent::getSideBarLinks($linkParams);
@@ -59,7 +59,7 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function returns Tickets grouped by Status
 	 * @param mixed $data
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getOpenTickets() {
 		$db = PearDatabase::getInstance();
@@ -88,7 +88,7 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function returns Tickets grouped by Status
 	 * @param mixed $data
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getTicketsByStatus($owner, $dateFilter) {
 		$db = PearDatabase::getInstance();
@@ -134,10 +134,10 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get relation query for particular module with function name
-	 * @param <record> $recordId
-	 * @param <String> $functionName
+	 * @param mixed $recordId
+	 * @param string $functionName
 	 * @param Vtiger_Module_Model $relatedModule
-	 * @return <String>
+	 * @return string
 	 */
 	public function getRelationQuery($recordId, $functionName, $relatedModule, $relationId) {
 		if ($functionName === 'get_activities') {
@@ -179,11 +179,11 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get list view query for popup window
-	 * @param <String> $sourceModule Parent module
-	 * @param <String> $field parent fieldname
-	 * @param <Integer> $record parent id
-	 * @param <String> $listQuery
-	 * @return <String> Listview Query
+	 * @param string $sourceModule Parent module
+	 * @param string $field parent fieldname
+	 * @param int $record parent id
+	 * @param string $listQuery
+	 * @return string Listview Query
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		if (in_array($sourceModule, array('Assets', 'Project', 'ServiceContracts', 'Services'))) {
@@ -204,7 +204,7 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 
 	 /**
 	 * Function to get list of field for header view
-	 * @return <Array> list of field models <Vtiger_Field_Model>
+	 * @return array list of field models <Vtiger_Field_Model>
 	 */
 	function getConfigureRelatedListFields(){
 		$summaryViewFields = $this->getSummaryViewFieldsList();

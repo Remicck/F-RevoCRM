@@ -60,8 +60,8 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get selected taxes
-	 * @param <Boolean> $deleted
-	 * @return <Array> list of Inventory_TaxRecord_Model
+	 * @param bool $deleted
+	 * @return array list of Inventory_TaxRecord_Model
 	 */
 	public function getSelectedTaxes($deleted = true) {
 		if (!$this->taxes) {
@@ -91,7 +91,7 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to save the charge details
-	 * @return <Number> charge id
+	 * @return int|float charge id
 	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
@@ -117,7 +117,7 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get list of charges
-	 * @return <Array> list of Inventory_Charges_Models
+	 * @return array list of Inventory_Charges_Models
 	 */
 	public static function getInventoryCharges() {
 		$db = PearDatabase::getInstance();
@@ -132,8 +132,8 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get charge model
-	 * @param <Number> $chargeId
-	 * @return <Inventory_Charges_Model>
+	 * @param int|float $chargeId
+	 * @return Inventory_Charges_Model
 	 */
 	public static function getChargeModel($chargeId = false) {
 		if ($chargeId) {
@@ -150,8 +150,8 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to delete selected charges
-	 * @param <Array> $chargeIdsList
-	 * @return <Boolean> True/False
+	 * @param array $chargeIdsList
+	 * @return bool True/False
 	 */
 	public static function deleteCharges($chargeIdsList = array()) {
 		if ($chargeIdsList) {
@@ -166,8 +166,8 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get Inventory_Charges_Model model by using region id
-	 * @param <Number> $regionId
-	 * @return <Array> list of Inventory_Charges_Models
+	 * @param int|float $regionId
+	 * @return array list of Inventory_Charges_Models
 	 */
 	public static function getInstancesByRegionId($regionId) {
 		$db = PearDatabase::getInstance();
@@ -182,9 +182,9 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get charge models list
-	 * @param <Array> $idsList
-	 * @param <String> $type
-	 * @return <Array> list of Inventory_Charges_Models
+	 * @param array $idsList
+	 * @param string $type
+	 * @return array list of Inventory_Charges_Models
 	 */
 	public static function getChargeModelsList($idsList = array(), $type = 'all') {
 		$chargeModelsList = array();
@@ -205,7 +205,7 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get charges taxes list
-	 * @return <Array> list of Inventory_TaxRecord_Models
+	 * @return array list of Inventory_TaxRecord_Models
 	 */
 	public static function getChargeTaxesList() {
 		$chargeTaxesList = array();
@@ -219,9 +219,9 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to check duplicate charge name
-	 * @param <String> $chargeName
-	 * @param <Number> $excludedId
-	 * @return <Boolean> True/False
+	 * @param string $chargeName
+	 * @param int|float $excludedId
+	 * @return bool True/False
 	 */
 	public static function checkDuplicateInventoryCharge($chargeName, $excludedId = false) {
 		$db = PearDatabase::getInstance();

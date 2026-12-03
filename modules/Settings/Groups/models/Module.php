@@ -20,7 +20,7 @@ class Settings_Groups_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for default view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	public function getDefaultUrl() {
 		return 'index.php?module=Groups&parent=Settings&view=List';
@@ -28,7 +28,7 @@ class Settings_Groups_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for create view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	public function getCreateRecordUrl() {
 		return 'index.php?module=Groups&parent=Settings&view=Edit';

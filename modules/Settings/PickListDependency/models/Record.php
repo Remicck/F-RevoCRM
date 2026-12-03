@@ -18,7 +18,7 @@ class Settings_PickListDependency_Record_Model extends Settings_Vtiger_Record_Mo
 
 	/**
 	 * Function to get the Id
-	 * @return <Number>
+	 * @return int|float
 	 */
 	public function getId() {
 		return '';

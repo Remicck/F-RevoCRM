@@ -11,7 +11,7 @@
 class Dailyreports_Relation_Model extends Vtiger_Relation_Model{
 	/**
 	 * Function which will specify whether the relation is deletable
-	 * @return <Boolean>
+	 * @return bool
 	 */
 	public function isDeletable() {
 		if($this->getRelationModuleName() == "Calendar") {

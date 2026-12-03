@@ -12,7 +12,7 @@ class Contacts_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url for create event
-	 * @return <String>
+	 * @return string
 	 */
 	function getCreateEventUrl() {
 		$calendarModuleModel = Vtiger_Module_Model::getInstance('Calendar');
@@ -21,7 +21,7 @@ class Contacts_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url for create todo
-	 * @return <String>
+	 * @return string
 	 */
 	function getCreateTaskUrl() {
 		$calendarModuleModel = Vtiger_Module_Model::getInstance('Calendar');
@@ -31,7 +31,7 @@ class Contacts_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get List of Fields which are related from Contacts to Inventory Record
-	 * @return <array>
+	 * @return array
 	 */
 	public function getInventoryMappingFields() {
 		return array(

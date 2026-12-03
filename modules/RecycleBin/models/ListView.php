@@ -12,8 +12,8 @@ class RecycleBin_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Static Function to get the Instance of Vtiger ListView model for a given module and custom view
-	 * @param <String> $moduleName - Module Name
-	 * @param <Number> $viewId - Custom View Id
+	 * @param string $moduleName - Module Name
+	 * @param int|float $viewId - Custom View Id
 	 * @return Vtiger_ListView_Model instance
 	 */
 	public static function getInstance($moduleName, $viewId='0', $listHeaders = array()) {
@@ -38,7 +38,7 @@ class RecycleBin_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return <Array> - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel) {
 		$db = PearDatabase::getInstance();
@@ -118,7 +118,7 @@ class RecycleBin_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return <Array> - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewCount() {
 		$db = PearDatabase::getInstance();

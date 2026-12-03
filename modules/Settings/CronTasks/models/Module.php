@@ -22,7 +22,7 @@ class Settings_CronTasks_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get editable fields from this module
-	 * @return <Array> List of fieldNames
+	 * @return array List of fieldNames
 	 */
 	public function getEditableFieldsList() {
 		return array('frequency', 'status', 'retry_timeout',
@@ -32,7 +32,7 @@ class Settings_CronTasks_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to update sequence of several records
-	 * @param <Array> $sequencesList
+	 * @param array $sequencesList
 	 */
 	public function updateSequence($sequencesList) {
 		$db = PearDatabase::getInstance();

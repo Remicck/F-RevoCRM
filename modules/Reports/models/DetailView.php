@@ -11,9 +11,9 @@
 class Reports_DetailView_Model extends Vtiger_DetailView_Model {
 	/**
 	 * Function to get the instance
-	 * @param <String> $moduleName - module name
-	 * @param <String> $recordId - record id
-	 * @return <Vtiger_DetailView_Model>
+	 * @param string $moduleName - module name
+	 * @param string $recordId - record id
+	 * @return Vtiger_DetailView_Model
 	 */
 	public static function getInstance($moduleName,$recordId) {
 		$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'DetailView', $moduleName);
@@ -27,8 +27,8 @@ class Reports_DetailView_Model extends Vtiger_DetailView_Model {
 
 	/**
 	 * Function to get the detail view links (links and widgets)
-	 * @param <array> $linkParams - parameters which will be used to calicaulate the params
-	 * @return <array> - array of link models in the format as below
+	 * @param array $linkParams - parameters which will be used to calicaulate the params
+	 * @return array - array of link models in the format as below
 	 *                   array('linktype'=>list of link models);
 	 */
 	public function getDetailViewLinks($linkParams='') {
@@ -75,7 +75,7 @@ class Reports_DetailView_Model extends Vtiger_DetailView_Model {
     
     /**
 	 * Function to get the detail view Actions (links and widgets) for Report
-	 * @return <array> - array of link models in the format as below
+	 * @return array - array of link models in the format as below
 	 *                   array('linktype'=>list of link models);
 	 */
     public function getDetailViewActions() {
@@ -116,7 +116,7 @@ class Reports_DetailView_Model extends Vtiger_DetailView_Model {
 
 	/**
 	 * Function to get the detail view widgets
-	 * @return <Array> - List of widgets , where each widget is an Vtiger_Link_Model
+	 * @return array - List of widgets , where each widget is an Vtiger_Link_Model
 	 */
 	public function getWidgets() {
 		$moduleModel = $this->getModule();

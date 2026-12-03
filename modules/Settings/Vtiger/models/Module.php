@@ -57,7 +57,7 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get name fields of this module
-	 * @return <Array> list field names
+	 * @return array list field names
 	 */
 	public function getNameFields() {
 		return $this->nameFields;
@@ -65,8 +65,8 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get field using field name
-	 * @param <String> $fieldName
-	 * @return <Field_Model>
+	 * @param string $fieldName
+	 * @return mixed
 	 */
 	public function getField($fieldName) {
 		return new Vtiger_Base_Model(array('name' => $fieldName, 'label' => $fieldName));
@@ -78,7 +78,7 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the Settings menus
-	 * @return <Array> - List of Settings_Vtiger_Menu_Model instances
+	 * @return array - List of Settings_Vtiger_Menu_Model instances
 	 */
 	public function getMenus() {
 		return Settings_Vtiger_Menu_Model::getAll();
@@ -86,7 +86,7 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the Settings menu items for the given menu
-	 * @return <Array> - List of Settings_Vtiger_MenuItem_Model instances
+	 * @return array - List of Settings_Vtiger_MenuItem_Model instances
 	 */
 	public function getMenuItems($menu=false) {
 		$menuModel = false;
@@ -115,7 +115,7 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get Index view Url
-	 * @return <String> URL
+	 * @return string URL
 	 */
 	public function getIndexViewUrl() {
 		return 'index.php?module='.$this->getName().'&parent='.$this->getParentName().'&view=Index';
@@ -130,7 +130,7 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
 	/** 
 	 * Fucntion to get the settings menu item for vtiger7
-	 * @return <array> $settingsMenItems
+	 * @return array $settingsMenItems
 	 */
 	static function getSettingsMenuItem() {
 		$settingsModel = Settings_Vtiger_Module_Model::getInstance();

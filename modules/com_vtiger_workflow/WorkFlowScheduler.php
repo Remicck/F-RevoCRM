@@ -295,7 +295,7 @@ class WorkFlowScheduler {
 
 	/**
 	 * Special Date functions
-	 * @return <Array>
+	 * @return array
 	 */
 	function _specialDateTimeOperator() {
 		return array('less than days ago', 'more than days ago', 'in less than', 'in more than', 'days ago', 'days later',
@@ -305,8 +305,8 @@ class WorkFlowScheduler {
 
 	/**
 	 * Function parse the value based on the condition
-	 * @param <Array> $condition
-	 * @return <String>
+	 * @param array $condition
+	 * @return string
 	 */
 	function _parseValueForDate($condition,$fieldModel = false) {
 		$value = $condition['value'];

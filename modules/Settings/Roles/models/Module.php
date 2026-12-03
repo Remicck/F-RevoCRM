@@ -20,7 +20,7 @@ class Settings_Roles_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for default view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	public function getDefaultUrl() {
 		return 'index.php?module=Roles&parent=Settings&view=Index';
@@ -28,7 +28,7 @@ class Settings_Roles_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for Create view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	public function getCreateRecordUrl() {
 		return 'index.php?module=Roles&parent=Settings&view=Index';

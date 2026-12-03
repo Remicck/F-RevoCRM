@@ -12,8 +12,8 @@ class ModComments_Detail_View extends Vtiger_Detail_View {
 
 	/**
 	 * Function to get Ajax is enabled or not
-	 * @param Vtiger_Record_Model record model
-	 * @return <boolean> true/false
+	 * @param Vtiger_Record_Model $recordModel record model
+	 * @return bool true/false
 	 */
 	public function isAjaxEnabled($recordModel) {
 		return false;

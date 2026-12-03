@@ -12,7 +12,7 @@ class Events_Multireference_UIType extends Calendar_Multireference_UIType{
     
     /**
 	 * Function to get the Detailview template name for the current UI Type Object
-	 * @return <String> - Template Name
+	 * @return string - Template Name
 	 */
 	public function getDetailViewTemplateName() {
 		return 'uitypes/MultireferenceDetailView.tpl';

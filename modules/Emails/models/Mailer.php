@@ -21,7 +21,7 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 
 	/**
 	 * Function returns error from phpmailer
-	 * @return <String>
+	 * @return string
 	 */
 	function getError() {
 		return $this->ErrorInfo;
@@ -145,9 +145,9 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 
 	/**
 	 * Function to Convert an UTF-8 string to Ascii string 
-	 * @param <string> $content - string containing utf-8 characters
-	 * @param <string> $subst_chr - if the character is not found it replaces with this value
-	 * @return <string> Ascii String
+	 * @param string $content - string containing utf-8 characters
+	 * @param string $subst_chr - if the character is not found it replaces with this value
+	 * @return string Ascii String
 	 */
 	public static function convertToAscii($content, $subst_chr = '') {
 		return ToAscii::convertToAscii($content, $subst_chr);

@@ -13,7 +13,7 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for list view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	public function getDefaultUrl() {
 		return 'index.php?module='.$this->get('name').'&view='.$this->getListViewName();
@@ -21,7 +21,7 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the list of listview links for the module
-	 * @return <Array> - Associate array of Link Type to List of Vtiger_Link_Model instances
+	 * @return array - Associate array of Link Type to List of Vtiger_Link_Model instances
 	 */
 	public function getListViewLinks() {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -47,8 +47,8 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the list of Mass actions for the module
-	 * @param <Array> $linkParams
-	 * @return <Array> - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
+	 * @param array $linkParams
+	 * @return array - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
 	 */
 	public function getListViewMassActions() {
 		$currentUserModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
@@ -80,8 +80,8 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param <Array> $linkParams
-	 * @return <Array> List of Vtiger_Link_Model instances
+	 * @param array $linkParams
+	 * @return array List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$linkTypes = array('SIDEBARLINK', 'SIDEBARWIDGET');
@@ -103,7 +103,7 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get all entity modules
-	 * @return <array>
+	 * @return array
 	 */
 	public function getAllModuleList(){
 		$moduleModels = parent::getEntityModules();
@@ -304,7 +304,7 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check deleted records exists in recyclebin
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isRecordsDeleted() {
 		$db = PearDatabase::getInstance(); 

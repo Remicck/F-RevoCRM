@@ -38,8 +38,8 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to set id for this instance
-	 * @param <Integer> $extensionId
-	 * @return <type>
+	 * @param int $extensionId
+	 * @return mixed
 	 */
 	public function setId($extensionId) {
 		$this->set('id', $extensionId);
@@ -48,8 +48,8 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to set file name for this instance
-	 * @param <type> $fileName
-	 * @return <type>
+	 * @param mixed $fileName
+	 * @return mixed
 	 */
 	public function setFileName($fileName) {
 		$this->fileName = $fileName;
@@ -58,7 +58,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get Id of this instance
-	 * @return <Integer> id
+	 * @return int id
 	 */
 	public function getId() {
 		return $this->get('id');
@@ -66,7 +66,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get name of this instance
-	 * @return <String> module name
+	 * @return string module name
 	 */
 	public function getName() {
 		return $this->get('name');
@@ -74,7 +74,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get file name of this instance
-	 * @return <String> file name
+	 * @return string file name
 	 */
 	public function getFileName() {
 		return $this->fileName;
@@ -86,7 +86,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to store the details of tracking
-	 * @return <boolean> true/false
+	 * @return bool true/false
 	 */
 	public function installTrackDetails() {
 		return true;
@@ -94,7 +94,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get package of this instance
-	 * @return <Vtiger_Package> package object
+	 * @return Vtiger_Package package object
 	 */
 	public function getPackage() {
 		$packageModel = new Vtiger_Package();
@@ -107,7 +107,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to check whether it is compatible with vtiger or not
-	 * @return <boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isVtigerCompatible() {
 		vimport('~~/vtlib/Vtiger/Version.php');
@@ -122,7 +122,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to check whether the module is already exists or not
-	 * @return <true/false>
+	 * @return true|false
 	 */
 	public function isAlreadyExists() {
 		$moduleName = $this->getName();
@@ -151,7 +151,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to check whether the module is upgradable or not
-	 * @return <type>
+	 * @return mixed
 	 */
 	public function isUpgradable() {
 		$moduleName = $this->getName();
@@ -166,9 +166,9 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get instance by using id
-	 * @param <Integer> $extensionId
-	 * @param <String> $fileName
-	 * @return <Settings_ExtensionStore_Extension_Model> $extension Model
+	 * @param int $extensionId
+	 * @param string $fileName
+	 * @return Settings_ExtensionStore_Extension_Model $extension Model
 	 */
 	public function getInstanceById($extensionId, $trial = false, $fileName = false) {
 		$uploadDir = self::getUploadDirectory();
@@ -223,8 +223,8 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all availible extensions
-	 * @param <Object> $xmlContent
-	 * @return <Array> list of extensions <Settings_ExtensionStore_Extension_Model>
+	 * @param object $xmlContent
+	 * @return array list of extensions <Settings_ExtensionStore_Extension_Model>
 	 */
 	public function getListings($id = null, $type = 'Extension') {
 		$extensionModelsList = array();
@@ -266,9 +266,9 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to download the file of this instance
-	 * @param <Integer> $extensionId
-	 * @param <String> $targetFileName
-	 * @return <boolean> true/false
+	 * @param int $extensionId
+	 * @param string $targetFileName
+	 * @return bool true/false
 	 */
 	public function download($extensionId, $trial, $targetFileName) {
 		$extensions = $this->getExtensionListings($extensionId);
@@ -294,8 +294,8 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get extensions based on search
-	 * @param <String> search term
-	 * @return <Array> list of extensions <Settings_ExtensionStore_Extension_Model>
+	 * @param string $searchTerm search term
+	 * @return array list of extensions <Settings_ExtensionStore_Extension_Model>
 	 */
 	public function findListings($searchTerm = null, $searchType) {
 		$extensionModelsList = array();
@@ -478,8 +478,8 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get instance by using XML node
-	 * @param <XML DOM> $extensionXMLNode
-	 * @return <Settings_ExtensionStore_Extension_Model> $extensionModel
+	 * @param mixed $listing DOM> $extensionXMLNode
+	 * @return Settings_ExtensionStore_Extension_Model $extensionModel
 	 */
 	public function getInstanceFromArray($listing) {
 		$extensionModel = new self();
@@ -552,8 +552,8 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get instance by using XML node
-	 * @param <XML DOM> $extensionXMLNode
-	 * @return <Settings_ExtensionStore_Extension_Model> $extensionModel
+	 * @param mixed $listing DOM> $extensionXMLNode
+	 * @return Settings_ExtensionStore_Extension_Model $extensionModel
 	 */
 	public function getInstanceFromScreenShotArray($listing) {
 		$extensionModel = new self();

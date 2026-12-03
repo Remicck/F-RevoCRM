@@ -12,9 +12,9 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns query for PriceBook-Product relation
-	 * @param <Vtiger_Record_Model> $recordModel
-	 * @param <Vtiger_Record_Model> $relatedModuleModel
-	 * @return <String>
+	 * @param Vtiger_Record_Model $recordModel
+	 * @param Vtiger_Record_Model $relatedModuleModel
+	 * @return string
 	 */
 	function get_pricebook_products($recordModel, $relatedModuleModel) {
 		$query = 'SELECT vtiger_products.productid, vtiger_products.productname, vtiger_products.productcode, vtiger_products.commissionrate,
@@ -35,9 +35,9 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns query for PriceBooks-Services Relationship
-	 * @param <Vtiger_Record_Model> $recordModel
-	 * @param <Vtiger_Record_Model> $relatedModuleModel
-	 * @return <String>
+	 * @param Vtiger_Record_Model $recordModel
+	 * @param Vtiger_Record_Model $relatedModuleModel
+	 * @return string
 	 */
 	function get_pricebook_services($recordModel, $relatedModuleModel) {
 		$query = 'SELECT vtiger_service.serviceid, vtiger_service.servicename, vtiger_service.service_no, vtiger_service.commissionrate,
@@ -57,11 +57,11 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get list view query for popup window
-	 * @param <String> $sourceModule Parent module
-	 * @param <String> $field parent fieldname
-	 * @param <Integer> $record parent id
-	 * @param <String> $listQuery
-	 * @return <String> Listview Query
+	 * @param string $sourceModule Parent module
+	 * @param string $field parent fieldname
+	 * @param int $record parent id
+	 * @param string $listQuery
+	 * @return string Listview Query
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery, $currencyId = false) {
 		$relatedModulesList = array('Products', 'Services');
@@ -88,7 +88,7 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Function to check whether the module is summary view supported
-	 * @return <Boolean> - true/false
+	 * @return bool - true/false
 	 */
 	public function isSummaryViewSupported() {
 		return false;
@@ -96,7 +96,7 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Funtion that returns fields that will be showed in the record selection popup
-	 * @return <Array of fields>
+	 * @return array of fields>
 	 */
 	public function getPopupViewFieldsList() {
 		$popupFileds = $this->getSummaryViewFieldsList();
@@ -141,8 +141,8 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns export query - deprecated
-	 * @param <String> $where
-	 * @return <String> export query
+	 * @param string $where
+	 * @return string export query
 	 */
 	public function getExportQuery($focus, $query) {
 		$baseTableName = $focus->table_name;

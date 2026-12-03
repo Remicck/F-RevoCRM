@@ -16,8 +16,8 @@ class Google_Utils_Helper {
 
     /**
      * Updates the database with syncronization times
-     * @param <sting> $sourceModule module to which sync time should be stored
-     * @param <date> $modifiedTime Max modified time of record that are sync 
+     * @param mixed $sourceModule module to which sync time should be stored
+     * @param string $modifiedTime Max modified time of record that are sync 
      */
     public static function updateSyncTime($sourceModule, $modifiedTime = false, $user = false) {
         $db = PearDatabase::getInstance();
@@ -47,8 +47,8 @@ class Google_Utils_Helper {
 
     /**
      *  Gets the max Modified time of last sync records
-     *  @param <sting> $sourceModule modulename to which sync time should return
-     *  @return <date> max Modified time of last sync records OR <boolean> false when date not present  
+     *  @param mixed $sourceModule modulename to which sync time should return
+     *  @return string max Modified time of last sync records OR <boolean> false when date not present  
      */
     public static function getSyncTime($sourceModule, $user = false) {
         $db = PearDatabase::getInstance();
@@ -66,8 +66,8 @@ class Google_Utils_Helper {
 
     /**
      *  Gets the last syncronazation time 
-     *  @param <sting> $sourceModule modulename to which sync time should return
-     *  @return <date> last syncronazation time OR <boolean> false when date not present  
+     *  @param mixed $sourceModule modulename to which sync time should return
+     *  @return string last syncronazation time OR <boolean> false when date not present  
      */
     public static function getLastSyncTime($sourceModule) {
         $db = PearDatabase::getInstance();
@@ -85,8 +85,8 @@ class Google_Utils_Helper {
     /**
      *  Get the callback url for a module
      * @global type $site_URL
-     * @param <object> $request
-     * @param <array> $options any extra parameter add to url
+     * @param object $request
+     * @param array $options any extra parameter add to url
      * @return string callback url
      */
     static function getCallbackUrl($request, $options = array()) {
@@ -342,9 +342,9 @@ class Google_Utils_Helper {
     
     /**
      * Function to check if the sync is enabled for a module and for user given
-     * @param <string > $module
-     * @param <Users_Record_Model> $user
-     * @return <boolean> true/false
+     * @param string $module > $module
+     * @param Users_Record_Model $user
+     * @return bool true/false
      */
     static function checkSyncEnabled($module, $user = false) {
         if(!$user) $user = Users_Record_Model::getCurrentUserModel();

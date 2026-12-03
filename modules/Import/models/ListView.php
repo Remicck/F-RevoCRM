@@ -15,7 +15,7 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of listview links for the module
-	 * @param <Array> $linkParams
+	 * @param array $linkParams
 	 * @return false - no List View Links needed on Import pages
 	 */
 	public function getListViewLinks($linkParams) {
@@ -24,7 +24,7 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of Mass actions for the module
-	 * @param <Array> $linkParams
+	 * @param array $linkParams
 	 * @return false - no List View Links needed on Import pages
 	 */
 	public function getListViewMassActions($linkParams) {
@@ -34,7 +34,7 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return <Array> - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel,$importid = null) {
 		$db = PearDatabase::getInstance();
@@ -115,7 +115,7 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return <Array> - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewCount() {
 		$db = PearDatabase::getInstance();
@@ -144,8 +144,8 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Static Function to get the Instance of Vtiger ListView model for a given module and custom view
-	 * @param <String> $moduleName - Module Name
-	 * @param <Number> $viewId - Custom View Id
+	 * @param string $moduleName - Module Name
+	 * @param int|float $viewId - Custom View Id
 	 * @return Vtiger_ListView_Model instance
 	 */
 	public static function getInstanceWith($moduleName, $viewId='0') {

@@ -12,9 +12,9 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 	
 	/**
 	 * Function returns the Query for the relationhips
-	 * @param <Vtiger_Record_Model> $recordModel
+	 * @param Vtiger_Record_Model $recordModel
 	 * @param mixed $actions
-	 * @return <String>
+	 * @return string
 	 */
 	public function getQuery($recordModel, $actions=false){
 		$parentModuleModel = $this->getParentModuleModel();
@@ -62,8 +62,8 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 	
 	/**
 	 * Function that deletes PriceBooks related records information
-	 * @param <Integer> $sourceRecordId - Product/Service Id
-	 * @param <Integer> $relatedRecordId - Related Record Id
+	 * @param int $sourceRecordId - Product/Service Id
+	 * @param int $relatedRecordId - Related Record Id
 	 */
 	public function deleteRelation($sourceRecordId, $relatedRecordId) {
 		$sourceModuleName = $this->getParentModuleModel()->get('name');
@@ -85,7 +85,7 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 	 * Function to delete the product to product relation(product bundles)
 	 * @param mixed $sourceRecordId
 	 * @param mixed $relatedRecordId true / false
-	 * @return <boolean>
+	 * @return bool
 	 */
 	public function deleteProductToProductRelation($sourceRecordId, $relatedRecordId) {
 		$db = PearDatabase::getInstance();
@@ -100,7 +100,7 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
     
     /**
      * Function which will specify whether the relation is deletable
-     * @return <Boolean>
+     * @return bool
      */
     public function isDeletable() {
         $relatedModuleModel = $this->getRelationModuleModel();
@@ -127,9 +127,9 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 	
 	/**
 	 * Function to add Products/Services-PriceBooks Relation
-	 * @param <Integer> $sourceRecordId
-	 * @param <Integer> $destinationRecordId
-	 * @param <Integer> $listPrice
+	 * @param int $sourceRecordId
+	 * @param int $destinationRecordId
+	 * @param int $listPrice
 	 */
 	public function addListPrice($sourceRecordId, $destinationRecordId, $listPrice) {
 		$sourceModuleName = $this->getParentModuleModel()->get('name');
@@ -149,9 +149,9 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 
 	/**
 	 * Function to update Product bundles relation
-	 * @param <Integer> $sourceRecordId
-	 * @param <Integer> $destinationRecordId
-	 * @param <Integer> $quantity
+	 * @param int $sourceRecordId
+	 * @param int $destinationRecordId
+	 * @param int $quantity
 	 */
 	public function updateQuantity($sourceRecordId, $destinationRecordId, $quantity) {
 		$sourceModuleName = $this->getParentModuleModel()->get('name');

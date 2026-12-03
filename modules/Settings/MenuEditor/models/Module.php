@@ -31,8 +31,8 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get all the modules which are hidden for an app
-	 * @param <string> $appName
-	 * @return <array> $modules
+	 * @param string $appName
+	 * @return array $modules
 	 */
 	public static function getHiddenModulesForApp($appName) {
 		$db = PearDatabase::getInstance();
@@ -127,8 +127,8 @@ class Settings_MenuEditor_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the max sequence number for an app
-	 * @param <string> $appName
-	 * @return <integer>
+	 * @param string $appName
+	 * @return int
 	 */
 	public static function getMaxSequenceForApp($appName) {
 		$db = PearDatabase::getInstance();

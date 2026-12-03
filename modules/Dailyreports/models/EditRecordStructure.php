@@ -15,7 +15,7 @@ class Dailyreports_EditRecordStructure_Model extends Vtiger_EditRecordStructure_
 
 	/**
 	 * Function to get the values in stuctured format
-	 * @return <array> - values in structure array('block'=>array(fieldinfo));
+	 * @return array - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
 	    global $current_user;

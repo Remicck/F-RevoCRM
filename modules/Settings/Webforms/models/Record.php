@@ -12,7 +12,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Id of this record instance
-	 * @return <Integer> Id
+	 * @return int Id
 	 */
 	public function getId() {
 		return $this->get('id');
@@ -20,7 +20,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Name of this record instance
-	 * @return <String> Name
+	 * @return string Name
 	 */
 	public function getName() {
 		return $this->get('name');
@@ -28,7 +28,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get module of this record instance
-	 * @return <Settings_Webforms_Module_Model> $moduleModel
+	 * @return Settings_Webforms_Module_Model $moduleModel
 	 */
 	public function getModule() {
 		return $this->module;
@@ -36,8 +36,8 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to set module instance to this record instance
-	 * @param <Settings_Webforms_Module_Model> $moduleModel
-	 * @return <Settings_Webforms_Record_Model> this record
+	 * @param Settings_Webforms_Module_Model $moduleModel
+	 * @return Settings_Webforms_Record_Model this record
 	 */
 	public function setModule($moduleModel) {
 		$this->module = $moduleModel;
@@ -46,7 +46,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Detail view url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getDetailViewUrl() {
 		$moduleModel = $this->getModule();
@@ -55,7 +55,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Edit view url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getEditViewUrl() {
 		$moduleModel = $this->getModule();
@@ -64,7 +64,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Delete url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getDeleteUrl() {
 		$moduleModel = $this->getModule();
@@ -73,7 +73,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Show form url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getShowFormUrl() {
 		$moduleModel = $this->getModule();
@@ -82,7 +82,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get record links
-	 * @return <Array> list of link models <Vtiger_Link_Model>
+	 * @return array list of link models <Vtiger_Link_Model>
 	 */
 	public function getRecordLinks() {
 		$links = array();
@@ -115,7 +115,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Detail view links for this record instance
-	 * @return <Array> list of link models <Vtiger_Link_Model>
+	 * @return array list of link models <Vtiger_Link_Model>
 	 */
 	public function getDetailViewLinks() {
 		$linkTypes = array('DETAILVIEWBASIC');
@@ -152,7 +152,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get list of Selected Fields from target module for this record instance
-	 * @return <Array> list of field models <Settings_Webforms_Field_Model>
+	 * @return array list of field models <Settings_Webforms_Field_Model>
 	 */
 	public function getSelectedFieldsList($mode='') {
 		if (!$this->selectedFields) {
@@ -209,8 +209,8 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get List of fields
-	 * @param <String> $targetModule
-	 * @return <Array> list of Field models <Settings_Webforms_Field_Model>
+	 * @param string $targetModule
+	 * @return array list of Field models <Settings_Webforms_Field_Model>
 	 */
 	public function getAllFieldsList($targetModule = false) {
 		if (!$targetModule) {
@@ -241,7 +241,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function generate public id for this record instance for first time only
-	 * @return <String> id
+	 * @return string id
 	 */
 	public function generatePublicId() {
 		return md5(microtime(true) . $this->getName());
@@ -256,7 +256,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to set db insert value value for checkbox
-	 * @param <string> $fieldName
+	 * @param string $fieldName
 	 */
 	public function setCheckBoxValue($fieldName) {
 		if($this->get($fieldName) == "on"){
@@ -364,7 +364,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get document file fields added in webform
-	 * @return <Array> Array of added file fields information.
+	 * @return array Array of added file fields information.
 	 */
 	function getFileFields() {
 		$fileFields = $this->get('file_fields');
@@ -384,7 +384,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function check whether duplicate record exist or not with this name
-	 * @return <boolean> true/false
+	 * @return bool true/false
 	 */
 	public function checkDuplicate() {
 		$db = PearDatabase::getInstance();
@@ -407,9 +407,9 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get record instance by using id and moduleName
-	 * @param <Integer> $recordId
-	 * @param <String> $qualifiedModuleName
-	 * @return <Settings_Webforms_Record_Model> RecordModel
+	 * @param int $recordId
+	 * @param string $qualifiedModuleName
+	 * @return Settings_Webforms_Record_Model RecordModel
 	 */
 	static public function getInstanceById($recordId, $qualifiedModuleName) {
 		$db = PearDatabase::getInstance();
@@ -428,8 +428,8 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get clean record instance by using moduleName
-	 * @param <String> $moduleName
-	 * @return <Settings_Vtiger_Module_Model>
+	 * @param string $moduleName
+	 * @return Settings_Vtiger_Module_Model
 	 */
 	static public function getCleanInstance($moduleName) {
 		$recordModel = new self();
@@ -439,8 +439,8 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to check whether field is custom or not
-	 * @param <String> $fieldName
-	 * @return <boolean> true/false
+	 * @param string $fieldName
+	 * @return bool true/false
 	 */
 	static function isCustomField($fieldName) {
 		if (substr($fieldName, 0, 3) === "cf_") {
@@ -457,7 +457,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to check whether the captcha is enabled or not
-	 * @return <boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isCaptchaEnabled() { 
 		if ($this->get('captcha') == '1') {

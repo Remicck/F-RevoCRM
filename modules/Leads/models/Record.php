@@ -19,8 +19,8 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Static Function to get the list of records matching the search key
-	 * @param <String> $searchKey
-	 * @return <Array> - List of Vtiger_Record_Model or Module Specific Record Model instances
+	 * @param string $searchKey
+	 * @return array - List of Vtiger_Record_Model or Module Specific Record Model instances
 	 */
 	public static function getSearchResult($searchKey, $module=false) {
 		$db = PearDatabase::getInstance();
@@ -210,8 +210,8 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns field mapped to Leads field, used in Lead Convert for settings the field values
-	 * @param <String> $fieldName
-	 * @return <String>
+	 * @param string $fieldName
+	 * @return string
 	 */
 	function getConvertLeadMappedField($fieldName, $moduleName) {
 		$mappingFields = $this->get('mappingFields');
@@ -263,7 +263,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the fields required for Lead Convert
-	 * @return <Array of Vtiger_Field_Model>
+	 * @return array of Vtiger_Field_Model>
 	 */
 	function getConvertLeadFields() {
 		$convertFields = array();
@@ -286,7 +286,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url for create event
-	 * @return <String>
+	 * @return string
 	 */
 	function getCreateEventUrl() {
 		$calendarModuleModel = Vtiger_Module_Model::getInstance('Calendar');
@@ -295,7 +295,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url for create todo
-	 * @return <String>
+	 * @return string
 	 */
 	function getCreateTaskUrl() {
 		$calendarModuleModel = Vtiger_Module_Model::getInstance('Calendar');

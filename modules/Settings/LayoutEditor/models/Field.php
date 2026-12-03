@@ -75,8 +75,8 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to Move the field
-	 * @param <Array> $fieldNewDetails
-	 * @param <Array> $fieldOlderDetails
+	 * @param array $fieldNewDetails
+	 * @param array $fieldOlderDetails
 	 */
 	public function move($fieldNewDetails, $fieldOlderDetails) {
 		$db = PearDatabase::getInstance();
@@ -140,7 +140,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function which specifies whether the field can have mandatory switch to happen
-	 * @return <Boolean> - true if we can make a field mandatory and non mandatory , false if we cant change previous state
+	 * @return bool - true if we can make a field mandatory and non mandatory , false if we cant change previous state
 	 */
 	public function isMandatoryOptionDisabled() {
 		if($this->isUneditableFields()){
@@ -243,7 +243,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to check whether summary field option is disable or not
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isSummaryFieldOptionDisabled() {
 		if($this->isUneditableFields()){
@@ -284,7 +284,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to check field is editable or not
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isEditable() {
 		if (in_array($this->block->module->name, array('Events','Calendar')) && ($this->block->label == 'LBL_INVITE_USER_BLOCK' || $this->getName() == 'reminder_time' || $this->getName() == 'recurringtype')) {
@@ -295,9 +295,9 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get instance
-	 * @param <String> $value - fieldname or fieldid
-	 * @param <type> $module - optional - module instance
-	 * @return <Settings_LayoutEditor_Field_Model>
+	 * @param string $value - fieldname or fieldid
+	 * @param mixed $module - optional - module instance
+	 * @return Settings_LayoutEditor_Field_Model
 	 */
 	public static function getInstance($value, $module = false) {
 		$fieldObject = parent::getInstance($value, $module);
@@ -317,7 +317,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 	/**
 	 * Function get instance using field object
 	 * @param Vtiger_Field_Model $fieldObject
-	 * @return <Settings_LayoutEditor_Field_Model>
+	 * @return Settings_LayoutEditor_Field_Model
 	 */
 	public static function getInstanceFromFieldObject(Vtiger_Field $fieldObject) {
 			$objectProperties = get_object_vars($fieldObject);
@@ -347,9 +347,9 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get all fields list for all blocks
-	 * @param <Array> List of block ids
-	 * @param <Vtiger_Module_Model> $moduleInstance
-	 * @return <Array> List of Field models <Settings_LayoutEditor_Field_Model>
+	 * @param array $blockId List of block ids
+	 * @param Vtiger_Module_Model $moduleInstance
+	 * @return array List of Field models <Settings_LayoutEditor_Field_Model>
 	 */
 	public static function getInstanceFromBlockIdList($blockId, $moduleInstance= false) {
 		$db = PearDatabase::getInstance();
@@ -379,7 +379,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get the field details
-	 * @return <Array> - array of field values
+	 * @return array - array of field values
 	 */
 	public function getFieldInfo() {
 		$fieldInfo = parent::getFieldInfo();
@@ -499,8 +499,8 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to retrieve display value in edit view
-	 * @param <String> $value - value which need to be converted to display value
-	 * @return <String> - converted display value
+	 * @param string $value - value which need to be converted to display value
+	 * @return string - converted display value
 	 */
 	public function getEditViewDisplayValue($value, $skipConversion = false) {
 		if(!$this->uitype_instance) {
@@ -512,8 +512,8 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to retieve display value for a value
-	 * @param <String> $value - value which need to be converted to display value
-	 * @return <String> - converted display value
+	 * @param string $value - value which need to be converted to display value
+	 * @return string - converted display value
 	 */
 	public function getCurrencyDisplayValue($value, $skipConversion = false) {
 		if(!$this->uitype_instance) {

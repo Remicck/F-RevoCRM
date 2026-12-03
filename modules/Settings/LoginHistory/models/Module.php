@@ -27,7 +27,7 @@ class Settings_LoginHistory_Module_Model extends Settings_Vtiger_Module_Model {
 	var $name = 'LoginHistory';
 	/**
 	 * Function to get the url for default view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	public function getDefaultUrl() {
 		return 'index.php?module=LoginHistory&parent=Settings&view=List';

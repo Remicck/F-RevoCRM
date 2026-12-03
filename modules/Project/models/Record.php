@@ -12,7 +12,7 @@
 
 	/**
 	 * Function to get the summary information for module
-	 * @return <array> - values which need to be shown as summary
+	 * @return array - values which need to be shown as summary
 	 */
 	public function getSummaryInfo() {
 		$userPrivilegesModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
@@ -77,7 +77,7 @@
 
 	/** 
 	 * Function to get the project task for a project
-	 * @return <Array> - $projectTasks
+	 * @return array - $projectTasks
 	 */
 	public function getProjectTasks() {
 		$recordId  = $this->getId();
@@ -105,8 +105,8 @@
 
 	/**
 	 * Function to get the duration
-	 * @param <string> $startDate,$endDate
-	 * @return $duration
+	 * @param string $startDate,$endDate
+	 * @return mixed $duration
 	 */
 	public function getDuration($startDate,$endDate) {
 		$difference = strtotime($endDate) - strtotime($startDate);

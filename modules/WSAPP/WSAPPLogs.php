@@ -60,7 +60,7 @@ class WSAPP_Logs {
 	 * @param mixed $pagingModel
 	 * @param mixed $extension
 	 * @param mixed $module
-	 * @return $syncCounts
+	 * @return mixed $syncCounts
 	 */
 	static function getSyncCounts($pagingModel, $extension, $module = false) {
 		global $adb;
@@ -97,9 +97,9 @@ class WSAPP_Logs {
 
 	/**
 	 * Function get the total number of syncs
-	 * @param <string> $extension
-	 * @param <string> $module
-	 * @return <int> $syncCount
+	 * @param string $extension
+	 * @param string $module
+	 * @return int $syncCount
 	 */
 
 	static function getTotalSyncCount($extension, $module = false) {
@@ -134,7 +134,7 @@ class WSAPP_Logs {
 	 * @global type $adb
 	 * @param mixed $logId
 	 * @param mixed $pagingModel
-	 * @return $syncRecordDetails
+	 * @return mixed $syncRecordDetails
 	 */
 	static function getSyncCountDetails($logId) {
 		global $adb;
@@ -265,8 +265,8 @@ class WSAPP_Logs {
 
 	/**
 	 * Function to get the module name from logid
-	 * @param <integer> $logId
-	 * @return <string> $module
+	 * @param int $logId
+	 * @return string $module
 	 */
 	static function getModuleFromLogId($logId) {
 		global $adb;

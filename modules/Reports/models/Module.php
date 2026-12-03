@@ -57,7 +57,7 @@ class Reports_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns quick links for the module
-	 * @return <Array of Vtiger_Link_Model>
+	 * @return array of Vtiger_Link_Model>
 	 */
 	function getSideBarLinks($linkParams) {
 		$quickLinks = array(
@@ -89,8 +89,8 @@ class Reports_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the recent created reports
-	 * @param <Number> $limit
-	 * @return <Array of Reports_Record_Model>
+	 * @param int|float $limit
+	 * @return array of Reports_Record_Model>
 	 */
 	function getRecentRecords($limit = 10) {
 		$db = PearDatabase::getInstance();
@@ -111,7 +111,7 @@ class Reports_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the report folders
-	 * @return <Array of Reports_Folder_Model>
+	 * @return array of Reports_Folder_Model>
 	 */
 	function getFolders() {
 		return Reports_Folder_Model::getAll();
@@ -119,7 +119,7 @@ class Reports_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for add folder from list view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	function getAddFolderUrl() {
 		return 'index.php?module='.$this->get('name').'&view=EditFolder';
@@ -127,7 +127,7 @@ class Reports_Module_Model extends Vtiger_Module_Model {
     
     /**
      * Function to check if the extension module is permitted for utility action
-     * @return <boolean> true
+     * @return bool true
      */
     public function isUtilityActionEnabled() {
         return true;

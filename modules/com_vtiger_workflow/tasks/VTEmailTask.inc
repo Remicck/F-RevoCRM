@@ -192,8 +192,8 @@ class VTEmailTask extends VTTask{
 
 	/**
 	 * Function to get contents of this task
-	 * @param <Object> $entity
-	 * @return <Array> contents
+	 * @param object $entity
+	 * @return array contents
 	 */
 	public function getContents($entity, $entityCache=false) {
 		if (!$this->contents) {
@@ -354,7 +354,7 @@ class VTEmailTask extends VTTask{
 	/**
 	 * Function to parse merge tags related to email template selected
 	 * while creating email task
-	 * @param <object> $entity
+	 * @param object $entity
 	 */
 	public function parseEmailTemplate($entity) {
 		$moduleName = $entity->getModuleName();

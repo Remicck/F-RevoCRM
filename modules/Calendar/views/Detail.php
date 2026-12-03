@@ -113,7 +113,7 @@ class Calendar_Detail_View extends Vtiger_Detail_View {
 	/**
 	 * Function shows the entire detail for the record
 	 * @param Vtiger_Request $request
-	 * @return <type>
+	 * @return mixed
 	 */
 	function showModuleDetailView(Vtiger_Request $request) {
 		$recordId = $request->get('record');
@@ -183,7 +183,7 @@ class Calendar_Detail_View extends Vtiger_Detail_View {
 
 	/**
 	 * Function shows basic detail for the record
-	 * @param <type> $request
+	 * @param mixed $request
 	 */
 	function showModuleBasicView($request) {
 		return $this->showModuleDetailView($request);
@@ -191,8 +191,8 @@ class Calendar_Detail_View extends Vtiger_Detail_View {
 
 	/**
 	 * Function to get Ajax is enabled or not
-	 * @param Vtiger_Record_Model record model
-	 * @return <boolean> true/false
+	 * @param Vtiger_Record_Model $recordModel record model
+	 * @return bool true/false
 	 */
 	function isAjaxEnabled($recordModel) {
 		return false;

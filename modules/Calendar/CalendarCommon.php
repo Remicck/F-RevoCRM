@@ -69,9 +69,9 @@ function getaddEventPopupTime($starttime,$endtime,$format)
 
 /**
  * Function to get Acception Invitation short url
- * @param <Int> $user_id - userId (invitee)
- * @param <Events_Record_Model> $eventRecordModel
- * @return <URL> - short url for tracking acception action
+ * @param int $user_id - userId (invitee)
+ * @param Events_Record_Model $eventRecordModel
+ * @return mixed - short url for tracking acception action
  */
 function getAcceptInvitationUrl($user_id,$eventRecordModel) {
     $options = array(
@@ -88,10 +88,10 @@ function getAcceptInvitationUrl($user_id,$eventRecordModel) {
 
 /**
  * Function to add accept event tracking link
- * @param <String> $body - email body 
- * @param <Int> $user_id - userId
- * @param <Events_Record_Model> $recordModel
- * @return <String> - updated body with accept tracking link
+ * @param string $body - email body 
+ * @param int $user_id - userId
+ * @param Events_Record_Model $recordModel
+ * @return string - updated body with accept tracking link
  */
 function addAcceptEventLink($body,$user_id,$recordModel) {
     if(!$recordModel) {

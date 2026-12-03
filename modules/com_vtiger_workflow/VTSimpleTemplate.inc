@@ -214,10 +214,10 @@ class VTSimpleTemplate{
 
 	/**
 	 * Function to transform the field values into user format
-	 * @param <String> $moduleName
-	 * @param <String> $fieldName
-	 * @param <String> $fieldValue
-	 * @return <String> $fieldValue
+	 * @param string $moduleName
+	 * @param string $fieldName
+	 * @param string $fieldValue
+	 * @return string $fieldValue
 	 */
 	public function transformToUserFormat($moduleName, $fieldName, $fieldValue) {
 		global $adb, $log, $current_user;
@@ -354,10 +354,10 @@ class VTSimpleTemplate{
 
 	/**
 	 * Function to fieldvalues of Comments
-	 * @param <String> $moduleName
-	 * @param <String> $fieldName
-	 * @param <String> $fieldValue
-	 * @return <String> $comments
+	 * @param string $moduleName
+	 * @param string $fieldName
+	 * @param string $fieldValue
+	 * @return string $comments
 	 */
 	public function getComments($moduleName, $fieldName, $fieldValue) {
 		global $adb, $log, $current_user;
@@ -398,7 +398,7 @@ class VTSimpleTemplate{
 
 	/**
 	 * Function to get the record owner id of the current record
-	 * @return <integer> $ownerId
+	 * @return int $ownerId
 	 */
 	function getOwnerId() {
 		$referenceId = $this->parent->get('assigned_user_id');

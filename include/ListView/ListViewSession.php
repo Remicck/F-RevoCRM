@@ -230,8 +230,8 @@ class ListViewSession {
 
 	/**
 	 * Function that sets the module filter in session
-	 * @param <String> $module - module name
-	 * @param <Integer> $viewId - filter id
+	 * @param string $module - module name
+	 * @param int $viewId - filter id
 	 */
 	public static function setCurrentView($module, $viewId) {
 		$_SESSION['lvs'][$module]['viewname'] = $viewId;
@@ -239,8 +239,8 @@ class ListViewSession {
 
 	/**
 	 * Function that reads current module filter
-	 * @param <String> $module - module name
-	 * @return <Integer>
+	 * @param string $module - module name
+	 * @return int
 	 */
 	public static function getCurrentView($module) {
 		if(!empty($_SESSION['lvs'][$module]['viewname'])) {

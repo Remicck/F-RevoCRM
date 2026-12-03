@@ -14,7 +14,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to get headers for detail view
-	 * @return <Array> headers list
+	 * @return array headers list
 	 */
 	public function getHeaders() {
 		return array('Potentials' => 'Potentials', 'Type' => 'Type', 'Projects' => 'Projects');
@@ -22,7 +22,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to get list of detail view link models
-	 * @return <Array> list of detail view link models <Vtiger_Link_Model>
+	 * @return array list of detail view link models <Vtiger_Link_Model>
 	 */
 	public function getDetailViewLinks() {
 		return array(Vtiger_Link_Model::getInstanceFromValues(array(
@@ -35,7 +35,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to get list of mapping link models
-	 * @return <Array> list of mapping link models <Vtiger_Link_Model>
+	 * @return array list of mapping link models <Vtiger_Link_Model>
 	 */
 	public function getMappingLinks() {
 		return array(Vtiger_Link_Model::getInstanceFromValues(array(
@@ -48,7 +48,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to get mapping details
-	 * @return <Array> list of mapping details
+	 * @return array list of mapping details
 	 */
 	public function getMapping($editable = false) {
 		if (!$this->mapping) {
@@ -89,7 +89,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to save the mapping info
-	 * @param <Array> $mapping info
+	 * @param array $mapping info
 	 */
 	public function save($mapping) {
 		$db = PearDatabase::getInstance();
@@ -151,7 +151,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to get restricted field ids list
-	 * @return <Array> list of field ids
+	 * @return array list of field ids
 	 */
 	public static function getRestrictedFieldIdsList() {
 		$db = PearDatabase::getInstance();
@@ -170,7 +170,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to get mapping supported modules list
-	 * @return <Array>
+	 * @return array
 	 */
 	public static function getSupportedModulesList() {
 		return array('Project');
@@ -178,7 +178,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to delate the mapping
-	 * @param <Array> $mappingIdsList
+	 * @param array $mappingIdsList
 	 */
 	public static function deleteMapping($mappingIdsList) {
 		$db = PearDatabase::getInstance();
@@ -187,8 +187,8 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
     
     /**
 	 * Function to get instance
-	 * @param <Boolean> true/false
-	 * @return <Settings_Potentials_Mapping_Model>
+	 * @param bool $editable true/false
+	 * @return Settings_Potentials_Mapping_Model
 	 */
 	public static function getInstance($editable = false) {
 		$instance = new self();
@@ -198,7 +198,7 @@ class Settings_Potentials_Mapping_Model extends Settings_Leads_Mapping_Model {
 
 	/**
 	 * Function to get instance
-	 * @return <Settings_Potentials_Mapping_Model>
+	 * @return Settings_Potentials_Mapping_Model
 	 */
 	public static function getCleanInstance() {
 		return new self();

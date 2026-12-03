@@ -12,7 +12,7 @@ class Accounts_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the details of Accounts Hierarchy
-	 * @return <Array>
+	 * @return array
 	 */
 	function getAccountHierarchy() {
 		$focus = CRMEntity::getInstance($this->getModuleName());
@@ -34,7 +34,7 @@ class Accounts_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url for create event
-	 * @return <String>
+	 * @return string
 	 */
 	function getCreateEventUrl() {
 		$calendarModuleModel = Vtiger_Module_Model::getInstance('Calendar');
@@ -52,7 +52,7 @@ class Accounts_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to check duplicate exists or not
-	 * @return <boolean>
+	 * @return bool
 	 */
 	public function checkDuplicate() {
 		$db = PearDatabase::getInstance();
@@ -75,7 +75,7 @@ class Accounts_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get List of Fields which are related from Accounts to Inventory Record.
-	 * @return <array>
+	 * @return array
 	 */
 	public function getInventoryMappingFields() {
 		return array(

@@ -15,8 +15,8 @@ class ModComments_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of listview links for the module
-	 * @param <Array> $linkParams
-	 * @return <Array> - Associate array of Link Type to List of Vtiger_Link_Model instances
+	 * @param array $linkParams
+	 * @return array - Associate array of Link Type to List of Vtiger_Link_Model instances
 	 */
 	public function getListViewLinks($linkParams) {
 		$links = parent::getListViewLinks($linkParams);
@@ -41,8 +41,8 @@ class ModComments_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of Mass actions for the module
-	 * @param <Array> $linkParams
-	 * @return <Array> - empty array
+	 * @param array $linkParams
+	 * @return array - empty array
 	 */
 	public function getListViewMassActions($linkParams) {
 		return array();

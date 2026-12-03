@@ -13,7 +13,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 
 /**
 	 * Function returns the Entity Name of Record Model
-	 * @return <String>
+	 * @return string
 	 */
 	function getName() {
 		$name = $this->get('subject');
@@ -25,9 +25,9 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to insert details about reminder in to Database
-	 * @param <Date> $reminderSent
-	 * @param <integer> $recurId
-	 * @param <String> $reminderMode like edit/delete
+	 * @param string $reminderSent
+	 * @param int $recurId
+	 * @param string $reminderMode like edit/delete
 	 */
 	public function setActivityReminder($reminderSent = 0, $recurId = '', $reminderMode = '') {
 		$moduleInstance = CRMEntity::getInstance($this->getModuleName());
@@ -36,7 +36,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the Module Name based on the activity type
-	 * @return <String>
+	 * @return string
 	 */
 	function getType() {
 		$activityType = $this->get('activitytype');
@@ -48,7 +48,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Detail View url for the record
-	 * @return <String> - Record Detail View Url
+	 * @return string - Record Detail View Url
 	 */
 	public function getDetailViewUrl() {
 		$module = $this->getModule();
@@ -57,7 +57,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns recurring information for EditView
-	 * @return <Array> - which contains recurring Information
+	 * @return array - which contains recurring Information
 	 */
 	public function getRecurrenceInformation($request = false) {
 		$recurringObject = $this->getRecurringObject();
@@ -143,7 +143,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get recurring information for the current record in detail view
-	 * @return <Array> - which contains Recurring Information
+	 * @return array - which contains Recurring Information
 	 */
 	public function getRecurringDetails() {
 		$recurringObject = $this->getRecurringObject();

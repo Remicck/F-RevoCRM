@@ -13,7 +13,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the id of the folder
-	 * @return <Number>
+	 * @return int|float
 	 */
 	function getId() {
 		return $this->get('folderid');
@@ -21,7 +21,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to set the if for the folder
-	 * @param <Number>
+	 * @param int|float $value
 	 */
 	function setId($value) {
 		$this->set('folderid', $value);
@@ -29,7 +29,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the name of the folder
-	 * @return <String>
+	 * @return string
 	 */
 	function getName() {
 		return $this->get('foldername');
@@ -37,7 +37,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns the instance of Folder model
-	 * @return <Reports_Folder_Model>
+	 * @return Reports_Folder_Model
 	 */
 	public static function getInstance() {
 		return new self();
@@ -72,8 +72,8 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns Report Models for the folder
-	 * @param <Vtiger_Paging_Model> $pagingModel
-	 * @return <Reports_Record_Model>
+	 * @param Vtiger_Paging_Model $pagingModel
+	 * @return Reports_Record_Model
 	 */
 	function getReports($pagingModel) {
 		$paramsList = array(
@@ -124,7 +124,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the description of the folder
-	 * @return <String>
+	 * @return string
 	 */
 	function getDescription() {
 		return $this->get('description');
@@ -132,7 +132,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the url for edit folder from list view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	function getEditUrl() {
 		return 'index.php?module=Reports&view=EditFolder&folderid='.$this->getId();
@@ -140,7 +140,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the url for delete folder from list view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	function getDeleteUrl() {
 		return 'index.php?module=Reports&action=Folder&mode=delete&folderid='.$this->getId();
@@ -148,8 +148,8 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns the instance of Folder model
-	 * @param FolderId
-	 * @return <Reports_Folder_Model>
+	 * @param mixed $folderId FolderId
+	 * @return Reports_Folder_Model
 	 */
 	public static function getInstanceById($folderId) {
 		$folderModel = Vtiger_Cache::get('reportsFolder',$folderId);
@@ -170,7 +170,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns the instance of Folder model
-	 * @return <Reports_Folder_Model>
+	 * @return Reports_Folder_Model
 	 */
 	public static function getAll() {
 		$db = PearDatabase::getInstance();
@@ -256,7 +256,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to check whether folder is editable or not
-	 * @return <boolean>
+	 * @return bool
 	 */
 	public function isEditable() {
 		if ($this->isDefault()) {
@@ -267,7 +267,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get check whether folder is deletable or not
-	 * @return <boolean>
+	 * @return bool
 	 */
 	public function isDeletable() {
 		if ($this->isDefault()) {
@@ -278,7 +278,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to calculate number of reports in this folder
-	 * @return <Integer>
+	 * @return int
 	 */
 	public function getReportsCount() {
 		$db = PearDatabase::getInstance();
@@ -344,9 +344,9 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all Report Record Models
-	 * @param <Array> $allReportsList
-	 * @param <Vtiger_Module_Model> - Reports Module Model
-	 * @return <Array> Reports Record Models
+	 * @param array $allReportsList
+	 * @param Vtiger_Module_Model $reportModuleModel - Reports Module Model
+	 * @return array Reports Record Models
 	 */
 	public function getAllReportModels($allReportsList, $reportModuleModel){
 		$allReportModels = array();
@@ -363,8 +363,8 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	 /**
 	 * Function which provides the records for the current view
-	 * @param <Boolean> $skipRecords - List of the RecordIds to be skipped
-	 * @return <Array> List of RecordsIds
+	 * @param bool $skipRecords - List of the RecordIds to be skipped
+	 * @return array List of RecordsIds
 	 */
 	public function getRecordIds($skipRecords=false, $module, $searchParams = array()) {
 		$db = PearDatabase::getInstance();
@@ -387,7 +387,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns Report Models for the folder
-	 * @return <Reports_Record_Model>
+	 * @return Reports_Record_Model
 	 */
 	function getListViewQuery($folderId, $searchParams = array()) {
 		$sql = "select vtiger_report.*, vtiger_reportmodules.*, vtiger_reportfolder.folderid from vtiger_report 

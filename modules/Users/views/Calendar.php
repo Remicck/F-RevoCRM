@@ -32,8 +32,8 @@ class Users_Calendar_View extends Vtiger_Detail_View {
 
 	/**
 	 * Function to returns the preProcess Template Name
-	 * @param <type> $request
-	 * @return <String>
+	 * @param mixed $request
+	 * @return string
 	 */
 	public function preProcessTplName(Vtiger_Request $request) {
 		// 編集画面ではヘッダーを表示しない

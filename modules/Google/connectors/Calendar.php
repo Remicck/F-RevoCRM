@@ -59,8 +59,8 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
     /**
      * Tarsform Google Records to Vtiger Records
-     * @param <array> $targetRecords 
-     * @return <array> tranformed Google Records
+     * @param array $targetRecords 
+     * @return array tranformed Google Records
      */
     public function transformToSourceRecord($targetRecords, $user = false) {
         $entity = array();
@@ -107,8 +107,8 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
     /**
      * Pull the events from google
-     * @param <object> $SyncState
-     * @return <array> google Records
+     * @param object $SyncState
+     * @return array google Records
      */
     public function pull($SyncState, $user = false) {
         try {
@@ -120,8 +120,8 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
     
     /**
      * Function to convert datetime to RFC 3339 timestamp
-     * @param <String> $date
-     * @return <DateTime>
+     * @param string $date
+     * @return mixed
      */
     function googleFormat($date) {
         $datTime = new DateTime($date);
@@ -133,8 +133,8 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
     /**
      * Pull the events from google
-     * @param <object> $SyncState
-     * @return <array> google Records
+     * @param object $SyncState
+     * @return array google Records
      */
     public function getCalendar($SyncState, $user = false) {
         if($this->apiConnection->isTokenExpired()) {
@@ -242,8 +242,8 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
     /**
      * Push the vtiger records to google
-     * @param <array> $records vtiger records to be pushed to google
-     * @return <array> pushed records
+     * @param array $records vtiger records to be pushed to google
+     * @return array pushed records
      */
     public function push($records,$user) {
         //TODO : use batch requests        
@@ -300,8 +300,8 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
     /**
      * Tarsform  Vtiger Records to Google Records
-     * @param <array> $vtEvents 
-     * @return <array> tranformed vtiger Records
+     * @param array $vtEvents 
+     * @return array tranformed vtiger Records
      */
     // 親（WSAPP_TargetConnector::transformToTargetRecord）は引数 1 つのため、追加の引数は省略可能にしないと
     // PHP 8 ではシグネチャ不一致の致命的エラーになる。呼び出し元（SynchronizeController）は常に $user を渡す。
@@ -381,7 +381,7 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
     /**
      * returns if more records exits or not
-     * @return <boolean> true or false
+     * @return bool true or false
      */
     public function moreRecordsExits() {
         return ($this->totalRecords - $this->createdRecords > 0) ? true : false;

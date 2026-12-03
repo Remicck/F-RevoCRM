@@ -1195,7 +1195,7 @@ function insertIntoRecurringTable(& $recurObj)
 	/**
 	 * this function sets the status flag of activity to true or false depending on the status passed to it
 	 * @param string $status - the status of the activity flag to set
-	 * @return:: true if successful; false otherwise
+	 * @return mixed :: true if successful; false otherwise
 	 */
 	function setActivityReminder($status){
 		global $adb;
@@ -1366,7 +1366,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * @param mixed $user
 	 * @param mixed $parent_roles
 	 * @param mixed $groups
-	 * @return $query
+	 * @return mixed $query
 	 */
 	public function getReportsNonAdminAccessControlQuery($tableName, $tabId, $user, $parent_roles,$groups){
 		$sharedUsers = $this->getListViewAccessibleUsers($user->id);

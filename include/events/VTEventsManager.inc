@@ -59,7 +59,7 @@
 
 		/**
 		 * Set an event handler as inactive
-		 * @param The handler class to set as inactive
+		 * @param mixed $handlerClass The handler class to set as inactive
 		 *
 		 */
 		function setHandlerInActive($handlerClass){
@@ -72,7 +72,7 @@
 		/**
 		 * Set an event handler as active
 		 *
-		 * @param The handler class to set as active
+		 * @param mixed $handlerClass The handler class to set as active
 		 */
 		function setHandlerActive($handlerClass){
 			$adb = $this->adb;
@@ -121,8 +121,8 @@
 		/**
 		 * Set the module the handler belongs to
 		 *
-		 * @param moduleName - The name of the module
-		 * @param handlerClass - The name of the handler class
+		 * @param moduleName $moduleName - The name of the module
+		 * @param mixed $handlerClass handlerClass - The name of the handler class
 		 */
 		function setModuleForHandler($moduleName, $handlerClass){
 			$adb = $this->adb;
@@ -139,7 +139,7 @@
 		/**
 		 * List handler classes for a module
 		 *
-		 * @param moduleName - The name of the module
+		 * @param moduleName $moduleName - The name of the module
 		 */
 		function listHandlersForModule($moduleName){
 		  $adb = $this->adb;

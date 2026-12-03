@@ -14,7 +14,7 @@ function GetRelatedList($module,$relatedmodule,$focus,$query,$button,$returnset,
 
 /**
  * Function that returns Activity History Query
- * @return <String>
+ * @return string
  */
 function GetHistory($parentmodule,$query,$id){
     return array('query' => $query);

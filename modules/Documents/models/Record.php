@@ -12,7 +12,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Display Name for the record
-	 * @return <String> - Entity Display Name for the record
+	 * @return string - Entity Display Name for the record
 	 */
 	function getDisplayName() {
 		return Vtiger_Util_Helper::getRecordName($this->getId());

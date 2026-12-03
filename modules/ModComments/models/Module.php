@@ -12,8 +12,8 @@ class ModComments_Module_Model extends Vtiger_Module_Model{
 
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param <Array> $linkParams
-	 * @return <Array> List of Vtiger_Link_Model instances
+	 * @param array $linkParams
+	 * @return array List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$links = parent::getSideBarLinks($linkParams);
@@ -23,8 +23,8 @@ class ModComments_Module_Model extends Vtiger_Module_Model{
 
 	/**
 	 * Function to get the create url with parent id set
-	 * @param <type> $parentRecord	- parent record for which comment need to be added
-	 * @return <string> Url
+	 * @param mixed $parentRecord	- parent record for which comment need to be added
+	 * @return string Url
 	 */
 	public function getCreateRecordUrlWithParent($parentRecord) {
 		$createRecordUrl = $this->getCreateRecordUrl();
@@ -34,7 +34,7 @@ class ModComments_Module_Model extends Vtiger_Module_Model{
 
 	/**
 	 * Function to get Settings links
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getSettingLinks(){
 		vimport('~~modules/com_vtiger_workflow/VTWorkflowUtils.php');

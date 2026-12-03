@@ -29,8 +29,8 @@ class RelatedModuleMeta {
 
 	/**
 	 *
-	 * @param <type> $module
-	 * @param <type> $relatedModule
+	 * @param mixed $module
+	 * @param mixed $relatedModule
 	 * @return RelatedModuleMeta 
 	 */
 	public static function getInstance($module, $relatedModule) {

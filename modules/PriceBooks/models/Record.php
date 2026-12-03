@@ -15,7 +15,7 @@ class PriceBooks_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function return the url to fetch List Price of the Product for the current PriceBook
-	 * @return <String>
+	 * @return string
 	 */
 	function getProductListPriceURL() {
 		$url = 'module=PriceBooks&action=ProductListPrice&record=' . $this->getId();
@@ -28,8 +28,8 @@ class PriceBooks_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * Function returns the List Price for PriceBook-Product/Service relation
-	 * @param <Integer> $relatedRecordId - Product/Service Id
-	 * @return <Integer>
+	 * @param int $relatedRecordId - Product/Service Id
+	 * @return int
 	 */
 	function getProductsListPrice($relatedRecordId) {
 		$db = PearDatabase::getInstance();
@@ -45,8 +45,8 @@ class PriceBooks_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function updates ListPrice for PriceBook-Product/Service relation
-	 * @param <Integer> $relatedRecordId - Product/Service Id
-	 * @param <Integer> $price - listprice
+	 * @param int $relatedRecordId - Product/Service Id
+	 * @param int $price - listprice
 	 */
 	function updateListPrice($relatedRecordId, $price) {
 		$db = PearDatabase::getInstance();
@@ -64,7 +64,7 @@ class PriceBooks_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function deletes the List Price for PriceBooks-Product/Services relationship
-	 * @param <Integer> $relatedRecordId - Product/Service Id
+	 * @param int $relatedRecordId - Product/Service Id
 	 */
 	function deleteListPrice($relatedRecordId) {
 		$db = PearDatabase::getInstance();

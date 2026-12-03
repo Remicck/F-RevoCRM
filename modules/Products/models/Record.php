@@ -12,7 +12,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Taxes Url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	function getTaxesURL() {
 		return 'index.php?module=Inventory&action=GetTaxes&record='. $this->getId();
@@ -23,7 +23,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * Function to get available taxes for this record
-	 * @return <Array> List of available taxes
+	 * @return array List of available taxes
 	 */
 	function getTaxes() {
 		$db = PearDatabase::getInstance();
@@ -56,7 +56,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get values of more currencies listprice
-	 * @return <Array> of listprice values
+	 * @return array of listprice values
 	 */
 	static function getListPriceValues($id) {
 		$db = PearDatabase::getInstance();
@@ -70,7 +70,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get subproducts for this record
-	 * @return <Array> of subproducts
+	 * @return array of subproducts
 	 */
 	function getSubProducts($active = false) {
 		$db = PearDatabase::getInstance();
@@ -99,7 +99,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Url to Create a new Quote from this record
-	 * @return <String> Url to Create new Quote
+	 * @return string Url to Create new Quote
 	 */
 	function getCreateQuoteUrl() {
 		$quotesModuleModel = Vtiger_Module_Model::getInstance('Quotes');
@@ -110,7 +110,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Url to Create a new Invoice from this record
-	 * @return <String> Url to Create new Invoice
+	 * @return string Url to Create new Invoice
 	 */
 	function getCreateInvoiceUrl() {
 		$invoiceModuleModel = Vtiger_Module_Model::getInstance('Invoice');
@@ -121,7 +121,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Url to Create a new PurchaseOrder from this record
-	 * @return <String> Url to Create new PurchaseOrder
+	 * @return string Url to Create new PurchaseOrder
 	 */
 	function getCreatePurchaseOrderUrl() {
 		$purchaseOrderModuleModel = Vtiger_Module_Model::getInstance('PurchaseOrder');
@@ -132,7 +132,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Url to Create a new SalesOrder from this record
-	 * @return <String> Url to Create new SalesOrder
+	 * @return string Url to Create new SalesOrder
 	 */
 	function getCreateSalesOrderUrl() {
 		$salesOrderModuleModel = Vtiger_Module_Model::getInstance('SalesOrder');
@@ -144,8 +144,8 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function get details of taxes for this record
 	 * Function calls from Edit/Create view of Inventory Records
-	 * @param <Object> $focus
-	 * @return <Array> List of individual taxes
+	 * @param object $focus
+	 * @return array List of individual taxes
 	 */
 	function getDetailsForInventoryModule($focus) {
 		$productId = $this->getId();
@@ -215,7 +215,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Tax Class Details for this record(Product)
-	 * @return <Array> List of Taxes
+	 * @return array List of Taxes
 	 */
 	public function getTaxClassDetails() {
 		$taxClassDetails = $this->get('taxClassDetails');
@@ -277,7 +277,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get all taxes
-	 * @return <Array> List of taxes
+	 * @return array List of taxes
 	 */
 	public function getAllTaxes() {
 		$allTaxesList = $this->get('alltaxes');
@@ -299,7 +299,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get price details
-	 * @return <Array> List of prices
+	 * @return array List of prices
 	 */
 	public function getPriceDetails() {
 		$priceDetails = $this->get('priceDetails');
@@ -313,7 +313,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get base currency details
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getBaseCurrencyDetails() {
 		$baseCurrencyDetails = $this->get('baseCurrencyDetails');
@@ -339,7 +339,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Image Details
-	 * @return <array> Image Details List
+	 * @return array Image Details List
 	 */
 	public function getImageDetails() {
         global $site_URL;
@@ -389,8 +389,8 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get images lists of given product records
-	 * @param <Array> $recordIdsList
-	 * @return <Array> List of images of given products
+	 * @param array $recordIdsList
+	 * @return array List of images of given products
 	 */
 	public static function getProductsImageDetails($recordIdsList = false) {
 		$db = PearDatabase::getInstance();
@@ -438,8 +438,8 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Static Function to get the list of records matching the search key
-	 * @param <String> $searchKey
-	 * @return <Array> - List of Vtiger_Record_Model or Module Specific Record Model instances
+	 * @param string $searchKey
+	 * @return array - List of Vtiger_Record_Model or Module Specific Record Model instances
 	 */
 	public static function getSearchResult($searchKey, $module=false) {
 		$db = PearDatabase::getInstance();
@@ -513,9 +513,9 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function updates ListPrice for Product/Service-PriceBook relation
-	 * @param <Integer> $relatedRecordId - PriceBook Id
-	 * @param <Integer> $price - listprice
-	 * @param <Integer> $currencyId - currencyId
+	 * @param int $relatedRecordId - PriceBook Id
+	 * @param int $price - listprice
+	 * @param int $currencyId - currencyId
 	 */
 	function updateListPrice($relatedRecordId, $price, $currencyId) {
 		$db = PearDatabase::getInstance();
@@ -535,7 +535,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get whether product is bundle or not
-	 * @return <boolean> True/False
+	 * @return bool True/False
 	 */
 	public function isBundle() {
 		$db = PearDatabase::getInstance();
@@ -549,7 +549,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to update show bundles option
-	 * @param <Boolean> true/false
+	 * @param bool $value true/false
 	 */
 	public function updateShowBundlesOption($value) {
 		$db = PearDatabase::getInstance();
@@ -574,8 +574,8 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to update subproduct quantity
-	 * @param <Number> $subProductId
-	 * @param <Number> $quantity
+	 * @param int|float $subProductId
+	 * @param int|float $quantity
 	 */
 	public function updateSubProductQuantity($subProductId, $quantity) {
 		$db = PearDatabase::getInstance();
@@ -589,7 +589,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get subproducts costs and total cost in user currency
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getSubProductsCostsAndTotalCostInUserCurrency() {
 		$subProductsTotalCost = 0;

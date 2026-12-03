@@ -12,7 +12,7 @@ class Faq_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Instance of Faq Record Model using TroubleTicket RecordModel
-	 * @param  HelpDesk_Record_Model
+	 * @param  HelpDesk_Record_Model $parentRecordModel
 	 * @return Faq_Record_Model
 	 */
 	public static function getInstanceFromHelpDesk($parentRecordModel) {
@@ -49,7 +49,7 @@ class Faq_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function get List of Fields which are mapping from Truoble Tickets to FAQ
-	 * @return <array>
+	 * @return array
 	 */
 	public static function getTicketToFAQMappingFields() {
 		return array(

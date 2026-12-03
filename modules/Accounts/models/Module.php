@@ -12,8 +12,8 @@ class Accounts_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param <Array> $linkParams
-	 * @return <Array> List of Vtiger_Link_Model instances
+	 * @param array $linkParams
+	 * @return array List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$parentQuickLinks = parent::getSideBarLinks($linkParams);
@@ -38,11 +38,11 @@ class Accounts_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get list view query for popup window
-	 * @param <String> $sourceModule Parent module
-	 * @param <String> $field parent fieldname
-	 * @param <Integer> $record parent id
-	 * @param <String> $listQuery
-	 * @return <String> Listview Query
+	 * @param string $sourceModule Parent module
+	 * @param string $field parent fieldname
+	 * @param int $record parent id
+	 * @param string $listQuery
+	 * @return string Listview Query
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		if (($sourceModule == 'Accounts' && $field == 'account_id' && $record)
@@ -78,10 +78,10 @@ class Accounts_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get relation query for particular module with function name
-	 * @param <record> $recordId
-	 * @param <String> $functionName
+	 * @param mixed $recordId
+	 * @param string $functionName
 	 * @param Vtiger_Module_Model $relatedModule
-	 * @return <String>
+	 * @return string
 	 */
 	public function getRelationQuery($recordId, $functionName, $relatedModule, $relationId) {
 		if ($functionName === 'get_activities') {
@@ -140,11 +140,11 @@ class Accounts_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the Calendar Events for the module
-	 * @param <String> $mode - upcoming/overdue mode
-	 * @param <Vtiger_Paging_Model> $pagingModel - $pagingModel
-	 * @param <String> $user - all/userid
-	 * @param <String> $recordId - record id
-	 * @return <Array>
+	 * @param string $mode - upcoming/overdue mode
+	 * @param Vtiger_Paging_Model $pagingModel - $pagingModel
+	 * @param string $user - all/userid
+	 * @param string $recordId - record id
+	 * @return array
 	 */
 	function getCalendarActivities($mode, $pagingModel, $user, $recordId = false) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();

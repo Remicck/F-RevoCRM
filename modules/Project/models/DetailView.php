@@ -12,7 +12,7 @@ class Project_DetailView_Model extends Vtiger_DetailView_Model {
 
 	/**
 	 * Function to get the detail view widgets
-	 * @return <Array> - List of widgets , where each widget is an Vtiger_Link_Model
+	 * @return array - List of widgets , where each widget is an Vtiger_Link_Model
 	 */
 	public function getWidgets() {
 		$userPrivilegesModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
@@ -85,7 +85,7 @@ class Project_DetailView_Model extends Vtiger_DetailView_Model {
 
 	/**
 	 * Function to get the detail view related links
-	 * @return <array> - list of links parameters
+	 * @return array - list of links parameters
 	 */
 	public function getDetailViewRelatedLinks() {
 		$relatedLinks = parent::getDetailViewRelatedLinks();

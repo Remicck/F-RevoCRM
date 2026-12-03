@@ -16,7 +16,7 @@ class SalesOrder_DetailRecordStructure_Model extends Vtiger_DetailRecordStructur
 	/**
 	 * Function to get the values in stuctured format
 	 * FieldModelにenableRecurringフラグをセットして、isAjaxEditable()で参照可能にする
-	 * @return <array> - values in structure array('block'=>array(fieldinfo));
+	 * @return array - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
 		if(!empty($this->structuredValues)) {

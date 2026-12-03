@@ -14,7 +14,7 @@ class PriceBooks_Detail_View extends Vtiger_Detail_View {
 	/**
 	 * Function returns related records
 	 * @param Vtiger_Request $request
-	 * @return <type>
+	 * @return mixed
 	 */
 	function showRelatedList(Vtiger_Request $request) {
 		$moduleName = $request->getModule();

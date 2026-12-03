@@ -34,7 +34,7 @@ class Settings_Profiles_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for default view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	public function getDefaultUrl() {
 		return 'index.php?module=Profiles&parent=Settings&view=List';
@@ -42,7 +42,7 @@ class Settings_Profiles_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for create view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	public function getCreateRecordUrl() {
 		return 'index.php?module=Profiles&parent=Settings&view=Edit';
@@ -50,7 +50,7 @@ class Settings_Profiles_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get non visible modules list
-	 * @return <Array> list of modules
+	 * @return array list of modules
 	 */
 	public static function getNonVisibleModulesList() {
         return array('ModTracker', 'Webmails', 'Users', 'Mobile', 'Integration', 'WSAPP', 'ConfigEditor',

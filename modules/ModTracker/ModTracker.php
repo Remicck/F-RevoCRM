@@ -28,8 +28,8 @@ class ModTracker {
 	
    /**
 	* Invoked when special actions are performed on the module.
-	* @param String Module name
-	* @param String Event Type
+	* @param String $moduleName Module name
+	* @param String $eventType Event Type
 	*/	
 	function vtlib_handler($moduleName, $eventType) {
  		global $adb, $currentModule;
@@ -239,9 +239,9 @@ class ModTracker {
 
     /**
      * Get the list of changed record after $mtime
-     * @param <type> $mtime
-     * @param <type> $user
-     * @param <type> $limit 
+     * @param mixed $mtime
+     * @param mixed $user
+     * @param mixed $limit 
      */
     function getChangedRecords($uniqueId, $mtime, $limit = 100) {
         global $current_user, $adb;

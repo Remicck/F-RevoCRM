@@ -12,8 +12,8 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param <Array> $linkParams
-	 * @return <Array> List of Vtiger_Link_Model instances
+	 * @param array $linkParams
+	 * @return array List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$parentQuickLinks = parent::getSideBarLinks($linkParams);
@@ -38,8 +38,8 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns number of Open Potentials in each of the sales stage
-	 * @param <Integer> $owner - userid
-	 * @return <Array>
+	 * @param int $owner - userid
+	 * @return array
 	 */
 	public function getPotentialsCountBySalesStage($owner, $dateFilter) {
 		$db = PearDatabase::getInstance();
@@ -87,8 +87,8 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns number of Open Potentials for each of the sales person
-	 * @param <Integer> $owner - userid
-	 * @return <Array>
+	 * @param int $owner - userid
+	 * @return array
 	 */
 	public function getPotentialsCountBySalesPerson() {
 		$db = PearDatabase::getInstance();
@@ -124,7 +124,7 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Potentials Amount for each Sales Person
-	 * @return <Array>
+	 * @return array
 	 */
 	function getPotentialsPipelinedAmountPerSalesPerson() {
 		$db = PearDatabase::getInstance();
@@ -154,7 +154,7 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Total Revenue for each Sales Person
-	 * @return <Array>
+	 * @return array
 	 */
 	function getTotalRevenuePerSalesPerson($dateFilter) {
 		$db = PearDatabase::getInstance();
@@ -184,7 +184,7 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Top Potentials
-	 * @return <Array of Vtiger_Record_Model>
+	 * @return array of Vtiger_Record_Model>
 	 */
 	function getTopPotentials($pagingModel) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -210,7 +210,7 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Potentials Forecast Amount
-	 * @return <Array>
+	 * @return array
 	 */
 	function getForecast($closingdateFilter,$dateFilter) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -248,10 +248,10 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get relation query for particular module with function name
-	 * @param <record> $recordId
-	 * @param <String> $functionName
+	 * @param mixed $recordId
+	 * @param string $functionName
 	 * @param Vtiger_Module_Model $relatedModule
-	 * @return <String>
+	 * @return string
 	 */
 	public function getRelationQuery($recordId, $functionName, $relatedModule, $relationId) {
 		if ($functionName === 'get_activities') {
@@ -293,7 +293,7 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Potentials Amount for each Sales Stage
-	 * @return <Array>
+	 * @return array
 	 */
 	function getPotentialTotalAmountBySalesStage() {
 		//$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -323,11 +323,11 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get list view query for popup window
-	 * @param <String> $sourceModule Parent module
-	 * @param <String> $field parent fieldname
-	 * @param <Integer> $record parent id
-	 * @param <String> $listQuery
-	 * @return <String> Listview Query
+	 * @param string $sourceModule Parent module
+	 * @param string $field parent fieldname
+	 * @param int $record parent id
+	 * @param string $listQuery
+	 * @return string Listview Query
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		if (in_array($sourceModule, array('Products', 'Services'))) {
@@ -354,10 +354,10 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns query for module record's search
-	 * @param <String> $searchValue - part of record name (label column of crmentity table)
-	 * @param <Integer> $parentId - parent record id
-	 * @param <String> $parentModule - parent module name
-	 * @return <String> - query
+	 * @param string $searchValue - part of record name (label column of crmentity table)
+	 * @param int $parentId - parent record id
+	 * @param string $parentModule - parent module name
+	 * @return string - query
 	 */
 	public function getSearchRecordsQuery($searchValue,$searchFields, $parentId=false, $parentModule=false) {
         $db = PearDatabase::getInstance();

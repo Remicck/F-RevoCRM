@@ -31,7 +31,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns url to get child comments
-	 * @return <String> - url
+	 * @return string - url
 	 */
 	public function getChildCommentsUrl() {
 		return $this->getDetailViewUrl().'&mode=showChildComments';
@@ -136,7 +136,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to create an instance of ModComment_Record_Model
-	 * @param <Integer> $record
+	 * @param int $record
 	 * @return ModComment_Record_Model
 	 */
 	public static function getInstanceById($record, $module=null) {
@@ -156,7 +156,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the parent Comment Model
-	 * @return <Vtiger_Record_Model>
+	 * @return Vtiger_Record_Model
 	 */
 	public function getParentCommentModel() {
 		$recordId = $this->get('parent_comments');
@@ -168,7 +168,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the parent Record Model(Contacts, Accounts etc)
-	 * @return <Vtiger_Record_Model>
+	 * @return Vtiger_Record_Model
 	 */
 	public function getParentRecordModel() {
 		$parentRecordId = $this->get('related_to');
@@ -180,7 +180,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the commentor Model (Users Model)
-	 * @return <Vtiger_Record_Model>
+	 * @return Vtiger_Record_Model
 	 */
 	public function getCommentedByModel() {
 		$customer = $this->get('customer');
@@ -206,7 +206,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the commented time
-	 * @return <String>
+	 * @return string
 	 */
 	public function getCommentedTime() {
 		$commentTime = $this->get('createdtime');
@@ -215,7 +215,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the commented time
-	 * @return <String>
+	 * @return string
 	 */
 	public function getModifiedTime() {
 		$commentTime = $this->get('modifiedtime');
@@ -223,8 +223,8 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * Function returns latest comments for parent record
-	 * @param <Integer> $parentRecordId - parent record for which latest comment need to retrieved
-	 * @param <Vtiger_Paging_Model> - paging model
+	 * @param int $parentRecordId - parent record for which latest comment need to retrieved
+	 * @param Vtiger_Paging_Model $pagingModel - paging model
 	 * @return ModComments_Record_Model if exits or null
 	 */
 	public static function getRecentComments($parentRecordId, $pagingModel = false){
@@ -261,7 +261,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns all the parent comments model
-	 * @param <Integer> $parentId
+	 * @param int $parentId
 	 * @return ModComments_Record_Model(s)
 	 */
 	public static function getAllParentComments($parentId) {
@@ -287,7 +287,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns all the child comment count
-	 * @return <type>
+	 * @return mixed
 	 */
 	public function getChildCommentsCount() {
 		$db = PearDatabase::getInstance();
@@ -304,7 +304,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Returns child comments models for a comment
-	 * @return ModComment_Record_Model(s)
+	 * @return mixed ModComment_Record_Model(s)
 	 */
 	public function getChildComments() {
 		$db = PearDatabase::getInstance();
@@ -339,7 +339,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get details for user have the permissions to do actions
-	 * @return <Boolean> - true/false
+	 * @return bool - true/false
 	 */
 	public function isEditable() {
 		return false;
@@ -347,7 +347,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get details for user have the permissions to do actions
-	 * @return <Boolean> - true/false
+	 * @return bool - true/false
 	 */
 	public function isDeletable() {
 		return false;
@@ -373,7 +373,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get all comments related to record $parentId
-	 * @param <Integer> $parentId
+	 * @param int $parentId
 	 * @return ModComments_Record_Model(s)
 	 */
 	static function getAllComments($parentId) {

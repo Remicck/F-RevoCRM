@@ -602,7 +602,7 @@ function updateInventoryProductRel($entity) {
 }
 
 /**	Function used to save the Inventory product details for the passed entity
- *	@param object reference $focus - object reference to which we want to save the product details from REQUEST values where as the entity will be Purchase Order, Sales Order, Quotes or Invoice
+ *	@param object $focus reference $focus - object reference to which we want to save the product details from REQUEST values where as the entity will be Purchase Order, Sales Order, Quotes or Invoice
  *	@param string $module - module name
  *	@param $update_prod_stock - true or false (default), if true we have to update the stock for PO only
  *	@return void
@@ -988,7 +988,7 @@ function getInventorySHTaxPercent($id, $taxname)
 }
 
 /**	Function used to get the list of all Currencies as a array
- *  @param string available - if 'all' returns all the currencies, default value 'available' returns only the currencies which are available for use.
+ *  @param string $available available - if 'all' returns all the currencies, default value 'available' returns only the currencies which are available for use.
  *	return array $currency_details - return details of all the currencies as a array
  */
 function getAllCurrencies($available='available') {
@@ -1660,7 +1660,7 @@ function getInventoryImportableMandatoryFeilds($module) {
 
 /**
  * Function to get all charges
- * @return <Array>
+ * @return array
  */
 function getAllCharges() {
 	$db = PearDatabase::getInstance();
@@ -1687,7 +1687,7 @@ function getAllCharges() {
 
 /**
  * Function to get all regions
- * @return <Array>
+ * @return array
  */
 function getAllRegions() {
 	$db = PearDatabase::getInstance();
@@ -1702,9 +1702,9 @@ function getAllRegions() {
 
 /**
  * Function to get existing compound taxes for an inventory record
- * @param <Number> $recordId
- * @param <String> $moduleName
- * @return <Array>
+ * @param int|float $recordId
+ * @param string $moduleName
+ * @return array
  */
 function getCompoundTaxesInfoForInventoryRecord($recordId, $moduleName) {
 	$compoundTaxesInfo = array();

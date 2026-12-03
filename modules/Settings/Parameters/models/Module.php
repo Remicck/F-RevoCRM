@@ -18,7 +18,7 @@ class Settings_Parameters_Module_Model extends Settings_Vtiger_Module_Model{
 
     /**
      * Function to get editable fields from this module
-     * @return <Array> List of fieldNames
+     * @return array List of fieldNames
      */
     public function getEditableFieldsList() {
         return array();
@@ -33,7 +33,7 @@ class Settings_Parameters_Module_Model extends Settings_Vtiger_Module_Model{
      */
     /**
      * Function to check if create button should be shown
-     * @return <Boolean> false to hide add button
+     * @return bool false to hide add button
      */
     public function hasCreatePermissions() {
         return false;

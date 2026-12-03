@@ -12,7 +12,7 @@ class Campaigns_RelationListView_Model extends Vtiger_RelationListView_Model {
 
 	/**
 	 * Function to get the links for related list
-	 * @return <Array> List of action models <Vtiger_Link_Model>
+	 * @return array List of action models <Vtiger_Link_Model>
 	 */
 	public function getLinks() {
 		$relatedLinks = parent::getLinks();
@@ -37,8 +37,8 @@ class Campaigns_RelationListView_Model extends Vtiger_RelationListView_Model {
 
 	/**
 	 * Function to get list of record models in this relation
-	 * @param <Vtiger_Paging_Model> $pagingModel
-	 * @return <array> List of record models <Vtiger_Record_Model>
+	 * @param Vtiger_Paging_Model $pagingModel
+	 * @return array List of record models <Vtiger_Record_Model>
 	 */
 	public function getEntries($pagingModel) {
 		$relationModel = $this->getRelationModel();

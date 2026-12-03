@@ -53,7 +53,7 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get Edit view Url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getEditViewUrl() {
 		return 'index.php?module=Vtiger&parent=Settings&view=CompanyDetailsEdit';
@@ -70,7 +70,7 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get Index view Url
-	 * @return <String> URL
+	 * @return string URL
 	 */
 	public function getIndexViewUrl() {
 		$menuItem = $this->getMenuItem();
@@ -79,7 +79,7 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get fields
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getFields() {
 		return $this->fields;
@@ -87,7 +87,7 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get Logo path to display
-	 * @return <String> path
+	 * @return string path
 	 */
 	public function getLogoPath() {
 		$logoPath = $this->logoPath;
@@ -151,7 +151,7 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get the instance of Company details module model
-	 * @return <Settings_Vtiger_CompanyDetais_Model> $moduleModel
+	 * @return mixed $moduleModel
 	 */
 	public static function getInstance($name = '') {
 		$moduleModel = new self();

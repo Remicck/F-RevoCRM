@@ -29,7 +29,7 @@ class CurrencyField {
 
     /**
      * Decimal Separator for example (dot, comma, space)
-     * @var <type>
+     * @var mixed
      */
     var $decimalSeparator = '.';
 

@@ -17,8 +17,8 @@ class Google_Module_Model extends Vtiger_Module_Model {
     
     /**
      * Function to delete google synchronization completely. Deletes all mapping information stored.
-     * @param <string> $module - Module Name
-     * @param <integer> $user - User Id
+     * @param string $module - Module Name
+     * @param int $user - User Id
      */
     public function deleteSync($module, $user) {
         $module = str_replace("Google", '', $module);

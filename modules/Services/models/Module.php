@@ -12,11 +12,11 @@ class Services_Module_Model extends Products_Module_Model {
 	
 	/**
 	 * Function to get list view query for popup window
-	 * @param <String> $sourceModule Parent module
-	 * @param <String> $field parent fieldname
-	 * @param <Integer> $record parent id
-	 * @param <String> $listQuery
-	 * @return <String> Listview Query
+	 * @param string $sourceModule Parent module
+	 * @param string $field parent fieldname
+	 * @param int $record parent id
+	 * @param string $listQuery
+	 * @return string Listview Query
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		$supportedModulesList = array('Leads', 'Accounts', 'HelpDesk', 'Potentials');
@@ -50,9 +50,9 @@ class Services_Module_Model extends Products_Module_Model {
 	
 	/**
 	 * Function returns query for Services-PriceBooks Relationship
-	 * @param <Vtiger_Record_Model> $recordModel
-	 * @param <Vtiger_Record_Model> $relatedModuleModel
-	 * @return <String>
+	 * @param Vtiger_Record_Model $recordModel
+	 * @param Vtiger_Record_Model $relatedModuleModel
+	 * @return string
 	 */
 	function get_service_pricebooks($recordModel, $relatedModuleModel) {
 		$query = 'SELECT vtiger_pricebook.pricebookid, vtiger_pricebook.bookname, vtiger_pricebook.active, vtiger_crmentity.crmid, 

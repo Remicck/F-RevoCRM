@@ -75,9 +75,9 @@ class Settings_Picklist_Field_Model extends Vtiger_Field_Model {
 
     /**
 	 * Function to get instance
-	 * @param <String> $value - fieldname or fieldid
-	 * @param <type> $module - optional - module instance
-	 * @return <Vtiger_Field_Model>
+	 * @param string $value - fieldname or fieldid
+	 * @param mixed $module - optional - module instance
+	 * @return Vtiger_Field_Model
 	 */
 	public static function  getInstance($value, $module = false) {
 		$fieldObject = parent::getInstance($value, $module);

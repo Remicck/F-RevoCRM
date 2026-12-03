@@ -13,7 +13,7 @@ class Google_Contacts_Model extends WSAPP_SyncRecordModel {
     
     /**
      * return id of Google Record
-     * @return <string> id
+     * @return string id
      */
     public function getId() {
         return $this->data['entity']['id']['$t'];
@@ -21,7 +21,7 @@ class Google_Contacts_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return modified time of Google Record
-     * @return <date> modified time 
+     * @return string modified time 
      */
     public function getModifiedTime() {
         return $this->vtigerFormat($this->data['entity']['updated']['$t']);
@@ -34,7 +34,7 @@ class Google_Contacts_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return first name of Google Record
-     * @return <string> $first name
+     * @return string $first name
      */
     function getFirstName() {
         $fname = $this->data['entity']['gd$name']['gd$givenName']['$t'];
@@ -43,7 +43,7 @@ class Google_Contacts_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return Lastname of Google Record
-     * @return <string> Last name
+     * @return string Last name
      */
     function getLastName() {
         $lname = $this->data['entity']['gd$name']['gd$familyName']['$t'];
@@ -52,7 +52,7 @@ class Google_Contacts_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return Emails of Google Record
-     * @return <array> emails
+     * @return array emails
      */
     function getEmails() {
         $arr = $this->data['entity']['gd$email'];
@@ -71,7 +71,7 @@ class Google_Contacts_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return Phone number of Google Record
-     * @return <array> phone numbers
+     * @return array phone numbers
      */
     function getPhones() {
         $arr = $this->data['entity']['gd$phoneNumber'];
@@ -91,7 +91,7 @@ class Google_Contacts_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return Addresss of Google Record
-     * @return <array> Addresses
+     * @return array Addresses
      */
     function getAddresses() {
         $arr = $this->data['entity']['gd$structuredPostalAddress'];
@@ -216,7 +216,7 @@ class Google_Contacts_Model extends WSAPP_SyncRecordModel {
 
     /**
      * Returns the Google_Contacts_Model of Google Record
-     * @param <array> $recordValues
+     * @param array $recordValues
      * @return Google_Contacts_Model
      */
     public static function getInstanceFromValues($recordValues) {
@@ -226,8 +226,8 @@ class Google_Contacts_Model extends WSAPP_SyncRecordModel {
 
     /**
      * converts the Google Format date to 
-     * @param <date> $date Google Date
-     * @return <date> Vtiger date Format
+     * @param string $date Google Date
+     * @return string Vtiger date Format
      */
     public function vtigerFormat($date) {
         list($date, $timestring) = explode('T', $date);

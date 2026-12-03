@@ -12,7 +12,7 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to set parent to this model
-	 * @param Vtiger_Record_Model
+	 * @param Vtiger_Record_Model $parent
 	 */
 	public function setParent($parent) {
 		$this->parent = $parent;
@@ -29,7 +29,7 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to set Field instance
-	 * @param Vtiger_Field_Model
+	 * @param Vtiger_Field_Model $fieldModel
 	 */
 	public function setFieldInstance($fieldModel) {
 		$this->fieldInstance = $fieldModel;
@@ -46,7 +46,7 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Old value of this Field
-	 * @return <String>
+	 * @return string
 	 */
 	public function getOldValue() {
 		return $this->getDisplayValue($this->get('prevalue'));
@@ -54,7 +54,7 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get new(updated) value of this Field
-	 * @return <String>
+	 * @return string
 	 */
 	public function getNewValue() {
 		return $this->getDisplayValue($this->get('postvalue'));
@@ -62,7 +62,7 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get name
-	 * @return <type>
+	 * @return mixed
 	 */
 	public function getName() {
 		return $this->getFieldInstance()->get('label');
@@ -70,8 +70,8 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Display Value
-	 * @param <type> $value
-	 * @return <String>
+	 * @param mixed $value
+	 * @return string
 	 */
 	public function getDisplayValue($value, $record=false) {
 		return $this->getFieldInstance()->getDisplayValue($value);
@@ -79,7 +79,7 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the module name of the field
-	 * @return <String>
+	 * @return string
 	 */
 	public function getModuleName() {
 		return $this->getParent()->getParent()->getModule()->getName();

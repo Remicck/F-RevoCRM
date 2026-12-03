@@ -495,7 +495,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Gets the Mail To Email Addresses
-	 * @return Email(s)
+	 * @return mixed Email(s)
 	 */
 	public function to($maxlen = 0) {
 		$toString =  $this->_to;
@@ -507,7 +507,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Gets the Mail CC Email Addresses
-	 * @return Email(s)
+	 * @return mixed Email(s)
 	 */
 	public function cc() {
 		return $this->_cc;
@@ -515,7 +515,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Gets the Mail BCC Email Addresses
-	 * @return Email(s)
+	 * @return mixed Email(s)
 	 */
 	public function bcc() {
 		return $this->_bcc;

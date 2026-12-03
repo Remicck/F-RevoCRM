@@ -72,7 +72,7 @@ class PBXManager_PBXManager_Connector {
 
     /**
      * Function to set server parameters
-     * @param <array>  authdetails
+     * @param array $serverModel authdetails
      */
     public function setServerParameters($serverModel) {
         $this->webappurl = $serverModel->get('webappurl');
@@ -103,7 +103,7 @@ class PBXManager_PBXManager_Connector {
 
     /**
      * Function to handle the dial call event
-     * @param <Vtiger_Request> $details 
+     * @param Vtiger_Request $details 
      */
     public function handleDialCall($details) {
         $callid = $details->get('callUUID');
@@ -133,7 +133,7 @@ class PBXManager_PBXManager_Connector {
     
     /**
      * Function to handle the EndCall event
-     * @param <Vtiger_Request> $details 
+     * @param Vtiger_Request $details 
      */
     public function handleEndCall($details) {
         $callid = $details->get('callUUID');
@@ -149,7 +149,7 @@ class PBXManager_PBXManager_Connector {
     
     /**
      * Function to handle the hangup call event
-     * @param <Vtiger_Request> $details 
+     * @param Vtiger_Request $details 
      */
     public function handleHangupCall($details) {
         $callid = $details->get('callUUID');
@@ -185,7 +185,7 @@ class PBXManager_PBXManager_Connector {
     
     /**
      * Function to handle record event
-     * @param <Vtiger_Request> $details 
+     * @param Vtiger_Request $details 
      */
     public function handleRecording($details) {
         $callid = $details->get('callUUID');
@@ -196,7 +196,7 @@ class PBXManager_PBXManager_Connector {
     
     /**
      * Function to handle AGI event
-     * @param <Vtiger_Request> $details 
+     * @param Vtiger_Request $details 
      */
     public function handleStartupCall($details, $userInfo, $customerInfo) {
         global $current_user;
@@ -230,7 +230,7 @@ class PBXManager_PBXManager_Connector {
     
     /**
      * Function to respond for incoming calls
-     * @param <Vtiger_Request> $details 
+     * @param Vtiger_Request $details 
      */
     public function respondToIncomingCall($details) {
         global $current_user;
@@ -276,7 +276,7 @@ class PBXManager_PBXManager_Connector {
     
     /**
      * Function to respond for outgoing calls
-     * @param <Vtiger_Request> $details 
+     * @param Vtiger_Request $details 
      */
     public function respondToOutgoingCall($to) {
         header("Content-type: text/xml; charset=utf-8");
@@ -303,8 +303,8 @@ class PBXManager_PBXManager_Connector {
 
     /**
      * Function to make outbound call 
-     * @param <string> $number (Customer)
-     * @param <string> $recordid
+     * @param string $number (Customer)
+     * @param string $recordid
      */
     function call($number, $record) {
         $user = Users_Record_Model::getCurrentUserModel();

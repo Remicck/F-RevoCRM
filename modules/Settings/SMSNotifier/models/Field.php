@@ -12,7 +12,7 @@ class Settings_SMSNotifier_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get field data type
-	 * @return <String> data type
+	 * @return string data type
 	 */
 	public function getFieldDataType() {
 		return $this->get('type');
@@ -20,8 +20,8 @@ class Settings_SMSNotifier_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get instance of this model
-	 * @param <Array> $rowData
-	 * @return <Settings_SMSNotifier_Field_Model> field model
+	 * @param array $rowData
+	 * @return Settings_SMSNotifier_Field_Model field model
 	 */
 	public static function getInstanceByRow($rowData) {
 		$fieldModel = new self();

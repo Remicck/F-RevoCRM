@@ -12,7 +12,7 @@ class Emails_Module_Model extends Vtiger_Module_Model{
 
 	/**
 	 * Function to check whether the module is an entity type module or not
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isQuickCreateSupported() {
 		//emails module is not enabled for quick create
@@ -25,7 +25,7 @@ class Emails_Module_Model extends Vtiger_Module_Model{
 
 	/**
 	 * Function to check whether the module is summary view supported
-	 * @return <Boolean> - true/false
+	 * @return bool - true/false
 	 */
 	public function isSummaryViewSupported() {
 		return false;
@@ -33,7 +33,7 @@ class Emails_Module_Model extends Vtiger_Module_Model{
 	
 	/**
 	 * Function to get emails related modules
-	 * @return <Array> - list of modules 
+	 * @return array - list of modules 
 	 */	
 	public function getEmailRelatedModules() {
 		$userPrivModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
@@ -59,8 +59,8 @@ class Emails_Module_Model extends Vtiger_Module_Model{
 
 	/**
 	 * Function to search emails for send email
-	 * @param <String> $searchValue
-	 * @return <Array> Result of searched emails
+	 * @param string $searchValue
+	 * @return array Result of searched emails
 	 */
 	public function searchEmails($searchValue, $moduleName = false) {
 		global $current_user;

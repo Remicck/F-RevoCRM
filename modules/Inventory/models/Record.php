@@ -219,8 +219,8 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to set record module field values
-	 * @param parent record model
-	 * @return <Model> returns Vtiger_Record_Model
+	 * @param mixed $parentRecordModel parent record model
+	 * @return mixed returns Vtiger_Record_Model
 	 */
 	function setRecordFieldValues($parentRecordModel) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -242,7 +242,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get inventoy terms and conditions
-	 * @return <String>
+	 * @return string
 	 */
 	function getInventoryTermsAndConditions() {
 		return getTermsAndConditions($this->getModuleName());
@@ -275,8 +275,8 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get related line items of parent record
-	 * @param <Vtiger_Record_Model> $parentRecordModel
-	 * @return <Array>
+	 * @param Vtiger_Record_Model $parentRecordModel
+	 * @return array
 	 */
 	public function getParentRecordRelatedLineItems($parentRecordModel) {
 		$userCurrencyInfo = Vtiger_Util_Helper::getUserCurrencyInfo();
@@ -332,7 +332,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get charges
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getCharges() {
 		if (!$this->chargesAndItsTaxes) {
@@ -351,7 +351,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get deduct taxes
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getDeductTaxes() {
 		$deductTaxes = $this->get('deductTaxes');
@@ -401,7 +401,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get regions list
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getRegionsList() {
 		$recordId = $this->getId();

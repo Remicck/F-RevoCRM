@@ -21,7 +21,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Id of this record instance
-	 * @return <Integer> Id
+	 * @return int Id
 	 */
 	public function getId() {
 		return $this->get('ruleid');
@@ -36,7 +36,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get List of fields for this record
-	 * @return <Array> List of fields
+	 * @return array List of fields
 	 */
 	public function getFields() {
 		return array('fromaddress', 'toaddress', 'cc', 'bcc', 'subjectop', 'subject', 'bodyop', 'body', 'matchusing');
@@ -44,7 +44,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Scanner id of this record
-	 * @return <Integer> Scanner id
+	 * @return int Scanner id
 	 */
 	public function getScannerId() {
 		return $this->get('scannerid');
@@ -52,7 +52,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Default url of this record
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getDefaultUrl() {
 		return 'index.php?module=MailConverter&parent=Settings&record='. $this->getId() .'&scannerId='. $this->getScannerId();
@@ -60,7 +60,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Edit view url of this record
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getEditViewUrl() {
 		$url = $this->getDefaultUrl(). '&view=EditRule';
@@ -69,7 +69,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Delete Url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getDeleteUrl() {
 		$url = $this->getDefaultUrl(). '&action=DeleteRule';
@@ -78,7 +78,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get record links
-	 * @return <Array> List of link models <Vtiger_Link_Model>
+	 * @return array List of link models <Vtiger_Link_Model>
 	 */
 	public function getRecordLinks() {
 		$qualifiedModuleName = 'Settings::MailConverter';
@@ -105,7 +105,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Actions of this record
-	 * @return <Array> List of actions <Vtiger_MailScannerAction>
+	 * @return array List of actions <Vtiger_MailScannerAction>
 	 */
 	public function getActions() {
 		$ruleId = $this->getId();
@@ -167,8 +167,8 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Clean instance
-	 * @param <Integer> $scannerId
-	 * @return <Settings_MailConverter_RuleRecord_Model>
+	 * @param int $scannerId
+	 * @return Settings_MailConverter_RuleRecord_Model
 	 */
 	public static function getCleanInstance($scannerId) {
 		$recordModel = new self();
@@ -177,8 +177,8 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Instance of this class using by record id
-	 * @param <Integer> $recordId
-	 * @return <Settings_MailConverter_RuleRecord_Model>
+	 * @param int $recordId
+	 * @return Settings_MailConverter_RuleRecord_Model
 	 */
 	public static function getInstanceById($recordId) {
 		$db = PearDatabase::getInstance();
@@ -194,8 +194,8 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get List of mail scanner rule records
-	 * @param <Integer> $scannerId
-	 * @return <Array> List of rule record models <Settings_MailConverter_RuleRecord_Model>
+	 * @param int $scannerId
+	 * @return array List of rule record models <Settings_MailConverter_RuleRecord_Model>
 	 */
 	public static function getAll($scannerId) {
 		$db = PearDatabase::getInstance();
@@ -218,8 +218,8 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get mail scanner rule record
-	 * @param <Integer> $scannerId
-	 * @return <Array> List of rule record models <Settings_MailConverter_RuleRecord_Model>
+	 * @param int $scannerId
+	 * @return array List of rule record models <Settings_MailConverter_RuleRecord_Model>
 	 */
 	public static function getRule($scannerId, $ruleId) {
 		$db = PearDatabase::getInstance();
@@ -239,7 +239,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 	
 	/**
 	 * Function to get Default conditions
-	 * @return <Array> List of default conditions
+	 * @return array List of default conditions
 	 */
 	public static function getDefaultConditions() {
 		return array('Contains', 'Not Contains', 'Equals', 'Not Equals', 'Begins With', 'Ends With', 'Regex');
@@ -247,7 +247,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Default actions
-	 * @return <Array> List of default actions
+	 * @return array List of default actions
 	 */
 	public static function getDefaultActions() {
 		return array('CREATE_HelpDesk_FROM', 'UPDATE_HelpDesk_SUBJECT', 'LINK_Contacts_FROM', 'LINK_Contacts_TO', 'LINK_Leads_FROM', 'LINK_Leads_TO', 'LINK_Accounts_FROM', 'LINK_Accounts_TO');

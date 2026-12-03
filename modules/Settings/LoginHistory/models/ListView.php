@@ -53,7 +53,7 @@ class Settings_LoginHistory_ListView_Model extends Settings_Vtiger_ListView_Mode
 	
 	/** 
 	 * Function which will get the list view count  
-	 * @return - number of records 
+	 * @return mixed - number of records 
 	 */
 
 	public function getListViewCount() {

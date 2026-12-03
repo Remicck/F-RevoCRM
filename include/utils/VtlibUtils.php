@@ -730,8 +730,8 @@ function vtlib_purify($input, $ignore = false) {
 
 /**
  * To purify malicious html event attributes
- * @param <String> $value
- * @return <String>
+ * @param string $value
+ * @return string
  */
 function purifyHtmlEventAttributes($value,$replaceAll = false){
 	
@@ -831,9 +831,9 @@ function purifyJavascriptAlert($value){
 
 /**
  * Function to return the valid SQl input.
- * @param <String> $string
- * @param <Boolean> $skipEmpty Skip the check if string is empty.
- * @return <String> $string/false
+ * @param string $string
+ * @param bool $skipEmpty Skip the check if string is empty.
+ * @return string $string/false
  */
 function vtlib_purifyForSql($string, $skipEmpty=true) {
 	$pattern = "/^[_a-zA-Z0-9.:\-]+$/";
@@ -846,7 +846,7 @@ function vtlib_purifyForSql($string, $skipEmpty=true) {
 /**
  * Process the UI Widget requested
  * @param Vtiger_Link $widgetLinkInfo
- * @param Current Smarty Context $context
+ * @param mixed $context Current Smarty Context $context
  * @return
  */
 function vtlib_process_widget($widgetLinkInfo, $context = false) {

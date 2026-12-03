@@ -65,7 +65,7 @@ class Rss_List_View extends Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return <Array> - List of Vtiger_JsScript_Model instances
+	 * @return array - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -89,7 +89,7 @@ class Rss_List_View extends Vtiger_Index_View {
 
 		/**
 	 * Function to get the list view header
-	 * @return <Array> - List of Vtiger_Field_Model instances
+	 * @return array - List of Vtiger_Field_Model instances
 	 */
 	public function getListViewRssHeaders($module) {
 		$headerFieldModels = array();

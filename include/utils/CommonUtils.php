@@ -191,7 +191,7 @@ function getParentTab() {
 
 /**
  * This function is used to set the Object values from the REQUEST values.
- * @param  object reference $focus - reference of the object
+ * @param  object $focus reference $focus - reference of the object
  */
 function setObjectValuesFromRequest($focus) {
 	return Vtiger_Deprecated::copyValuesFromRequest($focus);
@@ -410,7 +410,7 @@ function isFileAccessible($filepath) {
 }
 
 /** Function to get the ActivityType for the given entity id
- *  @param entityid : Type Integer
+ *  @param mixed $id entityid : Type Integer
  *  return the activity type for the given id
  */
 function getActivityType($id) {

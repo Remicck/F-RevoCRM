@@ -61,8 +61,8 @@ class VTEntityMethodManager{
 
 	/**
 	 * Function to remove workflowtasks entity method 
-	 * @param <String> Module Name
-	 * @param <String> Entity Method Name.
+	 * @param string $moduleName Module Name
+	 * @param string $methodName Entity Method Name.
 	 */
 	function removeEntityMethod($moduleName, $methodName){
 		$adb = $this->adb;

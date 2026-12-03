@@ -87,7 +87,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Id of the Sharing Access Rule
-	 * @return <Number> Id
+	 * @return int|float Id
 	 */
 	public function getId() {
 		return $this->get('shareid');
@@ -114,7 +114,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Group Name
-	 * @return <String>
+	 * @return string
 	 */
 	public function getModule() {
 		return $this->module;
@@ -260,7 +260,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	
 	/**
 	 * Function to get the list view actions for the record
-	 * @return <Array> - Associate array of Vtiger_Link_Model instances
+	 * @return array - Associate array of Vtiger_Link_Model instances
 	 */
 	public function getRecordLinks() {
 
@@ -352,7 +352,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the rules
-	 * @return <Array> - Array of Settings_Groups_Record_Model instances
+	 * @return array - Array of Settings_Groups_Record_Model instances
 	 */
 	public static function getInstance($moduleModel, $ruleId) {
 		$db = PearDatabase::getInstance();
@@ -371,7 +371,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the rules
-	 * @return <Array> - Array of Settings_Groups_Record_Model instances
+	 * @return array - Array of Settings_Groups_Record_Model instances
 	 */
 	public static function getAllByModule($moduleModel) {
 		$db = PearDatabase::getInstance();

@@ -286,7 +286,7 @@ class Invoice extends CRMEntity {
 
 	/**	Function used to get the Status history of the Invoice
 	 *	@param $id - invoice id
-	 *	@return $return_data - array with header and the entries in format Array('header'=>$header,'entries'=>$entries_list) where as $header and $entries_list are arrays which contains header values and all column values of all entries
+	 *	@return mixed $return_data - array with header and the entries in format Array('header'=>$header,'entries'=>$entries_list) where as $header and $entries_list are arrays which contains header values and all column values of all entries
 	 */
 	function get_invoicestatushistory($id)
 	{
@@ -582,7 +582,7 @@ class Invoice extends CRMEntity {
 	}
 
 	/** Function to export the lead records in CSV Format
-	* @param reference variable - where condition is passed when the query is executed
+	* @param mixed $where reference variable - where condition is passed when the query is executed
 	* Returns Export Invoice Query.
 	*/
 	function create_export_query($where)

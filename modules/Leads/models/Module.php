@@ -11,8 +11,8 @@
 class Leads_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param <Array> $linkParams
-	 * @return <Array> List of Vtiger_Link_Model instances
+	 * @param array $linkParams
+	 * @return array List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$links = parent::getSideBarLinks($linkParams);
@@ -63,8 +63,8 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
     /**
 	 * Function to get the list of recently visisted records
-	 * @param <Number> $limit
-	 * @return <Array> - List of Vtiger_Record_Model or Module Specific Record Model instances
+	 * @param int|float $limit
+	 * @return array - List of Vtiger_Record_Model or Module Specific Record Model instances
 	 */
 	public function getRecentRecords($limit=10) {
 		$db = PearDatabase::getInstance();
@@ -91,7 +91,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function returns the Number of Leads created per week
 	 * @param mixed $data
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getLeadsCreated($owner, $dateFilter) {
 		$db = PearDatabase::getInstance();
@@ -126,7 +126,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function returns Leads grouped by Status
 	 * @param mixed $data
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getLeadsByStatus($owner,$dateFilter) {
 		$db = PearDatabase::getInstance();
@@ -177,7 +177,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function returns Leads grouped by Source
 	 * @param mixed $data
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getLeadsBySource($owner,$dateFilter) {
 		$db = PearDatabase::getInstance();
@@ -227,7 +227,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function returns Leads grouped by Industry
 	 * @param mixed $data
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getLeadsByIndustry($owner,$dateFilter) {
 		$db = PearDatabase::getInstance();
@@ -276,10 +276,10 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get relation query for particular module with function name
-	 * @param <record> $recordId
-	 * @param <String> $functionName
+	 * @param mixed $recordId
+	 * @param string $functionName
 	 * @param Vtiger_Module_Model $relatedModule
-	 * @return <String>
+	 * @return string
 	 */
 	public function getRelationQuery($recordId, $functionName, $relatedModule, $relationId) {
 		if ($functionName === 'get_activities') {
@@ -321,8 +321,8 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Converted Information for selected records
-	 * @param <array> $recordIdsList
-	 * @return <array> converted Info
+	 * @param array $recordIdsList
+	 * @return array converted Info
 	 */
 	public static function getConvertedInfo($recordIdsList = array()) {
 		$convertedInfo = array();
@@ -341,11 +341,11 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get list view query for popup window
-	 * @param <String> $sourceModule Parent module
-	 * @param <String> $field parent fieldname
-	 * @param <Integer> $record parent id
-	 * @param <String> $listQuery
-	 * @return <String> Listview Query
+	 * @param string $sourceModule Parent module
+	 * @param string $field parent fieldname
+	 * @param int $record parent id
+	 * @param string $listQuery
+	 * @return string Listview Query
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		if (in_array($sourceModule, array('Campaigns', 'Products', 'Services', 'Emails'))) {

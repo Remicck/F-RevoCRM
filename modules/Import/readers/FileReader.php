@@ -144,7 +144,7 @@ class Import_FileReader_Reader {
 	/** Function returns the database column type of the field
 	 * @param $fieldObject <Vtiger_Field_Model>
 	 * @param $fieldTypes <Array> - fieldnames with column type
-	 * @return <String> - column name with type for sql creation of table
+	 * @return string - column name with type for sql creation of table
 	 */	
 	public function getDBColumnType($fieldObject,$fieldTypes){
 		$columnsListQuery = '';
@@ -172,7 +172,7 @@ class Import_FileReader_Reader {
 	}
 
 	/** Function returns array of columnnames and their column datatype
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getModuleFieldDBColumnType($specificModuleModel = null) {
 		$moduleModel = $this->moduleModel;

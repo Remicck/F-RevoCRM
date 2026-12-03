@@ -76,8 +76,8 @@ class VTSendNotificationTask extends VTEmailTask {
 
 	/**
 	 * Function to get contents of this task
-	 * @param <Object> $entity
-	 * @return <Array> contents
+	 * @param object $entity
+	 * @return array contents
 	 */
 	public function getContents($entity, $entityCache=false) {
 		if (!$this->contents) {

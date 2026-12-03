@@ -26,7 +26,7 @@ class SMSNotifier_MobileMessenger_Provider implements SMSNotifier_ISMSProvider_M
 
 	/**
 	 * Function to get provider name
-	 * @return <String> provider name
+	 * @return string provider name
 	 */
 	public function getName() {
 		return 'MobileMessenger';

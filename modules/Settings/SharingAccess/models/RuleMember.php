@@ -19,7 +19,7 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Qualified Id of the Group RuleMember
-	 * @return <Number> Id
+	 * @return int|float Id
 	 */
 	public function getId() {
 		return $this->get('id');
@@ -47,7 +47,7 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Group Name
-	 * @return <String>
+	 * @return string
 	 */
 	public function getName() {
 		return $this->get('name');
@@ -55,7 +55,7 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Group Name
-	 * @return <String>
+	 * @return string
 	 */
 	public function getQualifiedName() {
 		return self::$ruleTypeLabel[$this->getType()].' - '.$this->get('name');
@@ -123,7 +123,7 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the rule members
-	 * @return <Array> - Array of Settings_SharingAccess_RuleMember_Model instances
+	 * @return array - Array of Settings_SharingAccess_RuleMember_Model instances
 	 */
 	public static function getAll() {
 		$rules = array();

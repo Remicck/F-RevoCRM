@@ -137,7 +137,7 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns an instance of Folder Model
-	 * @param foldername
+	 * @param mixed $folderId foldername
 	 * @return Documents_Folder_Model
 	 */
 	public static function getInstanceById($folderId) {
@@ -155,7 +155,7 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns an instance of Folder Model
-	 * @param <Array> row
+	 * @param array $row row
 	 * @return Documents_Folder_Model
 	 */
 	public static function getInstanceByArray($row) {
@@ -165,7 +165,7 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns Folder's Delete url
-	 * @return <String> - Delete Url
+	 * @return string - Delete Url
 	 */
 	public function getDeleteUrl() {
 		$folderName = $this->getName();
@@ -174,7 +174,7 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the id of the folder
-	 * @return <Number>
+	 * @return int|float
 	 */
 	public function getId() {
 		return $this->get('folderid');
@@ -182,7 +182,7 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the name of the folder
-	 * @return <String>
+	 * @return string
 	 */
 	public function getName() {
 		return $this->get('foldername');
@@ -190,7 +190,7 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the description of the folder
-	 * @return <String>
+	 * @return string
 	 */
 	function getDescription() {
 		return $this->get('description');

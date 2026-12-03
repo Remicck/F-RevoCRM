@@ -16,7 +16,7 @@ class Reports_RecordStructure_Model extends Vtiger_RecordStructure_Model {
 
 	/**
 	 * Function to get the values in stuctured format
-	 * @return <array> - values in structure array('block'=>array(fieldinfo));
+	 * @return array - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
             list($moduleName) = func_get_args();
@@ -86,7 +86,7 @@ class Reports_RecordStructure_Model extends Vtiger_RecordStructure_Model {
 
 	/**
 	 * Function returns the Primary Module Record Structure
-	 * @return <Vtiger_RecordStructure_Model>
+	 * @return Vtiger_RecordStructure_Model
 	 */
 	function getPrimaryModuleRecordStructure() {
 		$primaryModule = $this->getRecord()->getPrimaryModule();
@@ -96,7 +96,7 @@ class Reports_RecordStructure_Model extends Vtiger_RecordStructure_Model {
 
 	/**
 	 * Function returns the Secondary Modules Record Structure
-	 * @return <Array of Vtiger_RecordSructure_Models>
+	 * @return array of Vtiger_RecordSructure_Models>
 	 */
 	function getSecondaryModuleRecordStructure() {
 		$recordStructureInstances = array();

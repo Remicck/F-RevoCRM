@@ -12,7 +12,7 @@ class Install_Utils_Model {
 
 	/**
 	 * variable has all the files and folder that should be writable
-	 * @var <Array>
+	 * @var array
 	 */
 	public static $writableFilesAndFolders = array (
 		'Configuration File' => './config.inc.php',
@@ -37,7 +37,7 @@ class Install_Utils_Model {
 
 	/**
 	 * Function returns all the files and folder that are not writable
-	 * @return <Array>
+	 * @return array
 	 */
 	public static function getFailedPermissionsFiles() {
 		$writableFilesAndFolders = self::$writableFilesAndFolders;
@@ -53,7 +53,7 @@ class Install_Utils_Model {
 
 	/**
 	 * Function returns the php.ini file settings required for installing vtigerCRM
-	 * @return <Array>
+	 * @return array
 	 */
 	static function getCurrentDirectiveValue() {
 		$directiveValues = array();
@@ -87,7 +87,7 @@ class Install_Utils_Model {
 
 	/**
 	 * Variable has the recommended php settings for smooth running of vtigerCRM
-	 * @var <Array>
+	 * @var array
 	 */
 	public static $recommendedDirectives = array (
 		'safe_mode' => 'Off',
@@ -117,7 +117,7 @@ class Install_Utils_Model {
 
 	/**
 	 * Function checks for vtigerCRM installation prerequisites
-	 * @return <Array>
+	 * @return array
 	 */
 	public static function getSystemPreInstallParameters() {
 		$preInstallConfig = array();
@@ -154,7 +154,7 @@ class Install_Utils_Model {
 	
 	/**
 	 * Function that provides default configuration based on installer setup
-	 * @return <Array>
+	 * @return array
 	 */
 	public static function getDefaultPreInstallParameters() {
 		include 'config.db.php';
@@ -301,7 +301,7 @@ class Install_Utils_Model {
 
 	/**
 	 * Returns list of currencies
-	 * @return <Array>
+	 * @return array
 	 */
 	public static function getCurrencyList() {
 		require_once 'modules/Utilities/Currencies.php';
@@ -313,7 +313,7 @@ class Install_Utils_Model {
 	 * Returns an array with the list of languages which are available in source
 	 * Note: the DB has not been initialized at this point, so we have to look at
 	 * the contents of the `languages/` directory.
-	 * @return <Array>
+	 * @return array
 	 */
 	public static function getLanguageList() {
 		$languageFolder = 'languages/';
@@ -380,16 +380,16 @@ class Install_Utils_Model {
 
 	/**
 	 * Function checks the database connection
-	 * @param <String> $db_type
-	 * @param <String> $db_hostname
-	 * @param <String> $db_username
-	 * @param <String> $db_password
-	 * @param <String> $db_name
-	 * @param <String> $create_db
-	 * @param <String> $create_utf8_db
-	 * @param <String> $root_user
-	 * @param <String> $root_password
-	 * @return <Array>
+	 * @param string $db_type
+	 * @param string $db_hostname
+	 * @param string $db_username
+	 * @param string $db_password
+	 * @param string $db_name
+	 * @param string $create_db
+	 * @param string $create_utf8_db
+	 * @param string $root_user
+	 * @param string $root_password
+	 * @return array
 	 */
 	public static function checkDbConnection($db_type, $db_hostname, $db_username, $db_password, $db_name, $create_db=false, $create_utf8_db=true, $root_user='', $root_password='') {
 		$dbCheckResult = array();

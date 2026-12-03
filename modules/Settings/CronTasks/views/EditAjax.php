@@ -32,7 +32,7 @@ class Settings_CronTasks_EditAjax_View extends Settings_Vtiger_IndexAjax_View {
 
 	/**
 	 * 毎週実行するときに選べる曜日。値は PHP の date('w') と同じ 0=日曜 〜 6=土曜。
-	 * @return <Array>
+	 * @return array
 	 */
 	protected function getWeekdayChoices() {
 		return array(
@@ -52,7 +52,7 @@ class Settings_CronTasks_EditAjax_View extends Settings_Vtiger_IndexAjax_View {
 	 * 月末は月の長さが変わっても最後の日に追従する。1〜31 のうちその月に無い日を
 	 * 指定した場合はその月の末日に寄せる（実行しない月を作らないため）。
 	 *
-	 * @return <Array>
+	 * @return array
 	 */
 	protected function getDayChoices() {
 		$days = array(array('value' => Vtiger_Cron::RUN_ON_LAST_DAY_OF_MONTH,
@@ -67,7 +67,7 @@ class Settings_CronTasks_EditAjax_View extends Settings_Vtiger_IndexAjax_View {
 
 	/**
 	 * 毎日実行する時刻に選べる「時」。
-	 * @return <Array>
+	 * @return array
 	 */
 	protected function getHourChoices() {
 		$hours = array();
@@ -83,8 +83,8 @@ class Settings_CronTasks_EditAjax_View extends Settings_Vtiger_IndexAjax_View {
 	 * 一覧から選ばせるため 5 分刻みに絞る。ただし既に 5 分刻みでない値が
 	 * 設定されている場合は、開いただけで値が変わってしまわないよう候補に含める。
 	 *
-	 * @param <Settings_CronTasks_Record_Model> $recordModel
-	 * @return <Array>
+	 * @param Settings_CronTasks_Record_Model $recordModel
+	 * @return array
 	 */
 	protected function getMinuteChoices($recordModel) {
 		$minutes = array();

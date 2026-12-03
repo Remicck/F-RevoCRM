@@ -12,7 +12,7 @@ class Settings_SMSNotifier_ProviderField_Model extends Settings_SMSNotifier_Fiel
 	
 	/**
 	 * Function to get all provider field models
-	 * @return <Array> field models list 
+	 * @return array field models list 
 	 */
 	public static function getAll() {
 		$providers = SMSNotifier_Provider_Model::getAll();
@@ -30,8 +30,8 @@ class Settings_SMSNotifier_ProviderField_Model extends Settings_SMSNotifier_Fiel
 	
 	/**
 	 * Function to get all provider field models
-	 * @param <Object> provider instance
-	 * @return <Array> field Info 
+	 * @param object $provider provider instance
+	 * @return array field Info 
 	 */
 	public static function getInstanceByProvider($provider) {
 		$fieldsInfo = $provider->getRequiredParams();
@@ -48,8 +48,8 @@ class Settings_SMSNotifier_ProviderField_Model extends Settings_SMSNotifier_Fiel
 
 	/**
 	 * Function returns all the field instance for a provider
-	 * @param <Object> $provider
-	 * @return <Array of Objects>
+	 * @param object $provider
+	 * @return array of Objects>
 	 */
 	public static function getFieldInstanceByProvider($provider) {
 		$fieldsInfo = self::getInstanceByProvider($provider);

@@ -14,7 +14,7 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get Create record url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getCreateRecordUrl() {
 		return 'index.php?module=MailConverter&parent=Settings&view=Edit&mode=step1&create=new';
@@ -22,7 +22,7 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get List of fields for mail converter record
-	 * @return <Array> List of fields
+	 * @return array List of fields
 	 */
 	public function getFields() {
 		$fields =  array(
@@ -52,7 +52,7 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the field of setup Rules
-	 *  @return <Array> List of setup rule fields
+	 *  @return array List of setup rule fields
 	 */
 
 	public function getSetupRuleFields() {
@@ -79,7 +79,7 @@ class Settings_MailConverter_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get Default url for this module
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getDefaultUrl() {
 		return 'index.php?module='.$this->getName().'&parent='.$this->getParentName().'&view=List';

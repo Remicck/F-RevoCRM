@@ -11,11 +11,11 @@
 class Users_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to get list view query for popup window
-	 * @param <String> $sourceModule Parent module
-	 * @param <String> $field parent fieldname
-	 * @param <Integer> $record parent id
-	 * @param <String> $listQuery
-	 * @return <String> Listview Query
+	 * @param string $sourceModule Parent module
+	 * @param string $field parent fieldname
+	 * @param int $record parent id
+	 * @param string $listQuery
+	 * @return string Listview Query
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		if($sourceModule == 'Users' && $field == 'reports_to_id') {
@@ -32,10 +32,10 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function searches the records in the module, if parentId & parentModule
 	 * is given then searches only those records related to them.
-	 * @param <String> $searchValue - Search value
-	 * @param <Integer> $parentId - parent recordId
-	 * @param <String> $parentModule - parent module name
-	 * @return <Array of Users_Record_Model>
+	 * @param string $searchValue - Search value
+	 * @param int $parentId - parent recordId
+	 * @param string $parentModule - parent module name
+	 * @return array of Users_Record_Model>
 	 */
 	public function searchRecord($searchValue, $parentId=false, $parentModule=false, $relatedModule=false) {
 		if(!empty($searchValue)) {
@@ -60,7 +60,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the default column for Alphabetic search
-	 * @return <String> columnname
+	 * @return string columnname
 	 */
 	public function getAlphabetSearchField(){
 		return 'last_name';
@@ -68,7 +68,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for the Create Record view of the module
-	 * @return <String> - url
+	 * @return string - url
 	 */
 	public function getCreateRecordUrl() {
 		return 'index.php?module=' . $this->get('name') . '&parent=Settings&view=' . $this->getEditViewName();
@@ -102,7 +102,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for list view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	public function getListViewUrl() {
 		return 'index.php?module='.$this->get('name').'&parent=Settings&view='.$this->getListViewName();
@@ -110,7 +110,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* Function to update Base Currency of Product
-	* @param- $_REQUEST array
+	* @param mixed $currencyName - $_REQUEST array
 	*/
 	public function updateBaseCurrency($currencyName) {
 		$db = PearDatabase::getInstance();
@@ -131,7 +131,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* Function to update Config file
-	* @param- $_REQUEST array
+	* @param mixed $currencyName - $_REQUEST array
 	*/
 	public function updateConfigFile($currencyName) {
 		$currencyName = '$currency_name = \''.$currencyName.'\'';
@@ -154,7 +154,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get user setup status
-	 * @return-is First User or not
+	 * @return mixed -is First User or not
 	 */
 	public static function insertEntryIntoCRMSetup($userId) {
 		$db = PearDatabase::getInstance();
@@ -243,7 +243,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to save packages info
-	 * @param <type> $packagesList
+	 * @param mixed $packagesList
 	 */
 	public static function savePackagesInfo($packagesList) {
 		$adb = PearDatabase::getInstance();
@@ -390,7 +390,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Settings links
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getSettingLinks() {
 		$settingsLinks = array();

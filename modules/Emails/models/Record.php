@@ -12,7 +12,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Detail View url for the record
-	 * @return <String> - Record Detail View Url
+	 * @return string - Record Detail View Url
 	 */
 	public function getDetailViewUrl($parentId = false) {
 		if(!$parentId) {
@@ -249,9 +249,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * メールのテキスト版 (AltBody) の本文を、HTML 版の本文と署名から組み立てる
-	 * @param <String> $description - HTML 版の本文
-	 * @param <String> $signature - 付ける署名。付けないときは空文字
-	 * @return <String> - テキスト版の本文 (UTF-8)
+	 * @param string $description - HTML 版の本文
+	 * @param string $signature - 付ける署名。付けないときは空文字
+	 * @return string - テキスト版の本文 (UTF-8)
 	 */
 	public static function buildPlainTextBody($description, $signature) {
 		$plainBody = decode_emptyspace_html($description);
@@ -267,7 +267,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Returns the From Email address that will be used for the sent mails
-	 * @return <String> - from email address
+	 * @return string - from email address
 	 */
 	public static function getFromEmailAddress() {
 		$db = PearDatabase::getInstance();
@@ -284,7 +284,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the attachment details for a email
-	 * @return <Array> List of attachments
+	 * @return array List of attachments
 	 */
 	function getAttachmentDetails() {
 		$db = PearDatabase::getInstance();
@@ -340,7 +340,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the document details for a email
-	 * @return <Array> List of Documents
+	 * @return array List of Documents
 	 */
 	public function getRelatedDocuments() {
 		$db = PearDatabase::getInstance();
@@ -373,8 +373,8 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get File size
-	 * @param <Integer> $filesize
-	 * @return <String> filesize
+	 * @param int $filesize
+	 * @return string filesize
 	 */
 	public function getFormattedFileSize($filesize) {
 		if($filesize < 1024) {
@@ -404,7 +404,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function which will remove all the exising document links with email
-	 * @param <Array> $idList - array of ids
+	 * @param array $idList - array of ids
 	 */
 	public function deleteDocumentLink($idList = array()){
 		$db = PearDatabase::getInstance();
@@ -419,7 +419,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function which will delete the existing attachments for the emails
-	 * @param <Array> $emailAttachmentDetails - array of value which will be having fileid key as attachement id which need to be deleted
+	 * @param array $emailAttachmentDetails - array of value which will be having fileid key as attachement id which need to be deleted
 	 */
 	public function deleteAttachment($emailAttachmentDetails = array()) {
 		$db = PearDatabase::getInstance();
@@ -441,8 +441,8 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to check the total size of files is morethan max upload size or not
-	 * @param <Array> $documentIds
-	 * @return <Boolean> true/false
+	 * @param array $documentIds
+	 * @return bool true/false
 	 */
 	public function checkUploadSize($documentIds = false) {
 		$totalFileSize = 0;
@@ -471,9 +471,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Track image details
-	 * @param <Integer> $crmId
-	 * @param <boolean> $emailTrack true/false
-	 * @return <String>
+	 * @param int $crmId
+	 * @param bool $emailTrack true/false
+	 * @return string
 	 */
 	public function getTrackImageDetails($crmId, $emailTrack = true) {
 		// return open tracking shorturl only if email tracking is enabled in configuration editor
@@ -489,7 +489,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function check email track enabled or not
-	 * @return <boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isEmailTrackEnabled() {
 		$emailTracking = vglobal("email_tracking");
@@ -502,7 +502,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to update Email track(opens) details.
-	 * @param <String> $parentId
+	 * @param string $parentId
 	 */
 	public function updateTrackDetails($parentId) {
 		$db = PearDatabase::getInstance();
@@ -538,8 +538,8 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Access count value
-	 * @param <String> $parentId
-	 * @return <String>
+	 * @param string $parentId
+	 * @return string
 	 */
 	public function getAccessCountValue($parentId) {
 		$db = PearDatabase::getInstance();
@@ -649,7 +649,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Functiont to track clicks
-	 * @param <int> $parentId
+	 * @param int $parentId
 	 */
 	public function trackClicks($parentId) {
 		$db = PearDatabase::getInstance();
@@ -675,7 +675,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Sender Name for the email
-	 * @return <String> Sender Name or Email
+	 * @return string Sender Name or Email
 	 */
 	public function getSenderName($relatedModule = false, $relatedRecordId = false) {
 			$db = PearDatabase::getInstance();
@@ -832,8 +832,8 @@ class Emails_Record_Model extends Vtiger_Record_Model {
         
         /**
 	 * Function to check if email is opened within 1 hour.
-	 * @param <Integer> $parentId Parent record id
-	 * @return <Boolean> Returns TRUE if opened within 1 hr else FALSE.
+	 * @param int $parentId Parent record id
+	 * @return bool Returns TRUE if opened within 1 hr else FALSE.
 	 */
 	function isEmailOpenedRecently($parentId) {
 		$db = PearDatabase::getInstance();

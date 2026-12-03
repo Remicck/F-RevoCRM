@@ -73,7 +73,7 @@ class CustomView extends CRMEntity {
 
 	/**
 	 *
-	 * @param String:ModuleName $module
+	 * @param String $module :ModuleName $module
 	 * @return EntityMeta
 	 */
 	public function getMeta($module, $user) {
@@ -2163,7 +2163,7 @@ class CustomView extends CRMEntity {
 
 	/**
 	 * This Function checks if the list is shared.
-	 * @return <Boolean> true or false
+	 * @return bool true or false
 	 */
 	function isPermittedSharedList($record_id) {
 		global $adb;

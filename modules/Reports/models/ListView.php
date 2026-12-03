@@ -15,7 +15,7 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of listview links for the module
-	 * @return <Array> - Associate array of Link Type to List of Vtiger_Link_Model instances
+	 * @return array - Associate array of Link Type to List of Vtiger_Link_Model instances
 	 */
 	public function getListViewLinks($linkParams = false) {
 		$moduleModel = $this->getModule();
@@ -25,8 +25,8 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of Mass actions for the module
-	 * @param <Array> $linkParams
-	 * @return <Array> - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
+	 * @param array $linkParams
+	 * @return array - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
 	 */
 	public function getListViewMassActions($linkParams = false) {
 		$currentUserModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
@@ -71,7 +71,7 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 	
 	/**
 	 * Function to get the list view header
-	 * @return <Array> - List of Vtiger_Field_Model instances
+	 * @return array - List of Vtiger_Field_Model instances
 	 */
 	public function getListViewHeaders() {
             list($folderId) = func_get_args();
@@ -90,7 +90,7 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return <Array> - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel) {
 		$reportFolderModel = Reports_Folder_Model::getInstance();
@@ -118,7 +118,7 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list view entries count
-	 * @return <Integer>
+	 * @return int
 	 */
 	public function getListViewCount() {
 		$reportFolderModel = Reports_Folder_Model::getInstance();

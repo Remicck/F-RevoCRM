@@ -14,7 +14,7 @@ class Inventory_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check whether the module is an entity type module or not
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isQuickCreateSupported(){
 		//SalesOrder module is not enabled for quick create
@@ -23,7 +23,7 @@ class Inventory_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Function to check whether the module is summary view supported
-	 * @return <Boolean> - true/false
+	 * @return bool - true/false
 	 */
 	public function isSummaryViewSupported() {
 		return true;
@@ -57,10 +57,10 @@ class Inventory_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get relation query for particular module with function name
-	 * @param <record> $recordId
-	 * @param <String> $functionName
+	 * @param mixed $recordId
+	 * @param string $functionName
 	 * @param Vtiger_Module_Model $relatedModule
-	 * @return <String>
+	 * @return string
 	 */
 	public function getRelationQuery($recordId, $functionName, $relatedModule, $relationId) {
 		if ($functionName === 'get_activities') {
@@ -102,8 +102,8 @@ class Inventory_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Function returns export query
-	 * @param <String> $where
-	 * @return <String> export query
+	 * @param string $where
+	 * @return string export query
 	 */
 	public function getExportQuery($focus, $query) {
 		$baseTableName = $focus->table_name;

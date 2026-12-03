@@ -18,8 +18,8 @@ class Google {
 
     /**
      * Invoked when special actions are to be performed on the module.
-     * @param String Module name
-     * @param String Event Type
+     * @param String $moduleName Module name
+     * @param String $eventType Event Type
      */
     function vtlib_handler($moduleName, $eventType) {
         $adb = PearDatabase::getInstance();

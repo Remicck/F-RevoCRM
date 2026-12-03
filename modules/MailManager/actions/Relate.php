@@ -211,8 +211,8 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	/**
 	 *
 	 * @global PearDataBase $db
-	 * @param <type> $modulewsid
-	 * @return <type>
+	 * @param mixed $modulewsid
+	 * @return mixed
 	 */
 	public static function ws_modulename($modulewsid) {
 		$db = PearDatabase::getInstance();

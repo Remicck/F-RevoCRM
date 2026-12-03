@@ -32,7 +32,7 @@ class Settings_Webforms_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get Create view url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getCreateRecordUrl() {
 		return "index.php?module=".$this->getName()."&parent=".$this->getParentName()."&view=Edit";
@@ -40,7 +40,7 @@ class Settings_Webforms_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get List view url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getListViewUrl() {
 		return "index.php?module=".$this->getName()."&parent=".$this->getParentName()."&view=List";
@@ -48,7 +48,7 @@ class Settings_Webforms_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get list of Blocks
-	 * @return <Array> list of Block models <Settings_Webforms_Block_Model>
+	 * @return array list of Block models <Settings_Webforms_Block_Model>
 	 */
 	public function getBlocks() {
 		if(empty($this->blocks)) {
@@ -59,7 +59,7 @@ class Settings_Webforms_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get list of fields
-	 * @return <Array> list of Field models <Settings_Webforms_Field_Model>
+	 * @return array list of Field models <Settings_Webforms_Field_Model>
 	 */
 	public function getFields() {
 		if (!$this->fields) {
@@ -75,8 +75,8 @@ class Settings_Webforms_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get field using field name
-	 * @param <String> $fieldName
-	 * @return <Settings_Webforms_Field_Model>
+	 * @param string $fieldName
+	 * @return Settings_Webforms_Field_Model
 	 */
 	public function getField($fieldName) {
 		$fields = $this->getFields();
@@ -85,8 +85,8 @@ class Settings_Webforms_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to delete record
-	 * @param <Settings_Webforms_Record_Model> $recordModel
-	 * @return <boolean> true
+	 * @param Settings_Webforms_Record_Model $recordModel
+	 * @return bool true
 	 */
 	public function deleteRecord($recordModel) {
 		$recordId = $recordModel->getId();

@@ -29,8 +29,8 @@ class Settings_Vtiger_Extension_View extends Settings_Vtiger_Index_View {
 
 	/**
 	 * Function to get extension view instance from view name and module
-	 * @param <Vtiger_Request> $request
-	 * @return $extensionViewClass
+	 * @param Vtiger_Request $request
+	 * @return mixed $extensionViewClass
 	 */
 	function getExtensionViewInstance(Vtiger_Request $request) {
 		$extensionModule = $request->get('extensionModule');
@@ -43,8 +43,8 @@ class Settings_Vtiger_Extension_View extends Settings_Vtiger_Index_View {
 
 	/**
 	 * Function to get the extension links for a module
-	 * @param <string> $module
-	 * @return <array> $links
+	 * @param string $module
+	 * @return array $links
 	 */
 	static function getExtensionLinks($module) {
 		$linkParams = array('MODULE' => $module, 'ACTION' => 'LIST');
@@ -73,7 +73,7 @@ class Settings_Vtiger_Extension_View extends Settings_Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return <Array> - List of Vtiger_JsScript_Model instances
+	 * @return array - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);

@@ -103,7 +103,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to get Fields
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getFields() {
 		return $this->fields;
@@ -111,9 +111,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to get the mapped value
-	 * @param <Array> $valueSet
-	 * @param <Array> $mapping
-	 * @return <Mixed>
+	 * @param array $valueSet
+	 * @param array $mapping
+	 * @return mixed
 	 */
 	public function getMappedValue($valueSet,$mapping) {
 		$key = $mapping['google_field_type'];
@@ -124,9 +124,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to get field value of google field
-	 * @param <Array> $googleFieldDetails
-	 * @param <Google_Contacts_Model> $user
-	 * @return <Mixed>
+	 * @param array $googleFieldDetails
+	 * @param Google_Contacts_Model $user
+	 * @return mixed
 	 */
 	public function getGoogleFieldValue($googleFieldDetails, $googleRecord, $user) {
 		$googleFieldValue = '';
@@ -178,8 +178,8 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Tarsform Google Records to Vtiger Records
-	 * @param <array> $targetRecords 
-	 * @return <array> tranformed Google Records
+	 * @param array $targetRecords 
+	 * @return array tranformed Google Records
 	 */
 	public function transformToSourceRecord($targetRecords, $user = false) {
 		$entity = array();
@@ -248,8 +248,8 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Pull the contacts from google
-	 * @param <object> $SyncState
-	 * @return <array> google Records
+	 * @param object $SyncState
+	 * @return array google Records
 	 */
 	public function pull($SyncState, $user = false) {
 		return $this->getContacts($SyncState, $user);
@@ -257,11 +257,11 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Helper to send http request using NetClient
-	 * @param <String> $url
-	 * @param <Array> $headers
-	 * @param <Array> $params
-	 * @param <String> $method
-	 * @return <Mixed>
+	 * @param string $url
+	 * @param array $headers
+	 * @param array $params
+	 * @param string $method
+	 * @return mixed
 	 */
 	protected function fireRequest($url,$headers,$params=array(),$method='POST') {
 		$httpClient = new Vtiger_Net_Client($url);
@@ -301,8 +301,8 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Pull the contacts from google
-	 * @param <object> $SyncState
-	 * @return <array> google Records
+	 * @param object $SyncState
+	 * @return array google Records
 	 */
 	public function getContacts($SyncState, $user = false) {
 		if(!$user) $user = Users_Record_Model::getCurrentUserModel();
@@ -384,8 +384,8 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to send a batch request
-	 * @param <String> <Xml> $batchFeed
-	 * @return <Mixed>
+	 * @param string $batchFeed <Xml> $batchFeed
+	 * @return mixed
 	 */
 	protected function sendBatchRequest($batchFeed) {
 		if($this->apiConnection->isTokenExpired()) $this->apiConnection->refreshToken();
@@ -408,9 +408,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to add detail to entry element
-	 * @param <SimpleXMLElement> $entry
-	 * @param <Google_Contacts_Model> $entity
-	 * @param <Users_Record_Model> $user
+	 * @param mixed $entry
+	 * @param Google_Contacts_Model $entity
+	 * @param Users_Record_Model $user
 	 */
 	protected function addEntityDetailsToAtomEntry(&$entry,$entity,$user) {
 		$gdNS = $this->NS['gd'];
@@ -524,9 +524,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to add update entry to the atomfeed
-	 * @param <SimpleXMLElement> $feed
-	 * @param <Google_Contacts_Model> $entity
-	 * @param <Users_Record_Model> $user
+	 * @param mixed $feed
+	 * @param Google_Contacts_Model $entity
+	 * @param Users_Record_Model $user
 	 */
 	protected function addUpdateContactEntry(&$feed,$entity,$user,$contactsGroupMap=array()) {
 		$batchNS = $this->NS['batch'];
@@ -560,8 +560,8 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to add delete contact entry to atom feed
-	 * @param <SimpleXMLElement> $feed
-	 * @param <Google_Contacts_Model> $entity
+	 * @param mixed $feed
+	 * @param Google_Contacts_Model $entity
 	 */
 	protected function addDeleteContactEntry(&$feed,$entity) {  
 		$batchNS = $this->NS['batch'];
@@ -577,9 +577,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to add create entry to the atomfeed
-	 * @param <SimpleXMLElement> $feed
-	 * @param <Google_Contacts_Model> $entity
-	 * @param <Users_Record_Model> $user
+	 * @param mixed $feed
+	 * @param Google_Contacts_Model $entity
+	 * @param Users_Record_Model $user
 	 */
 	protected function addCreateContactEntry(&$feed,$entity,$user) {
 		$entry = $feed->addChild("entry");
@@ -606,9 +606,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to add Retreive entry to atomfeed
-	 * @param <SimpleXMLElement> $feed
-	 * @param <Google_Contacts_Model> $entity
-	 * @param <Users_Record_Model> $user
+	 * @param mixed $feed
+	 * @param Google_Contacts_Model $entity
+	 * @param Users_Record_Model $user
 	 */
 	protected function addRetrieveContactEntry(&$feed, $entity, $user) {
 		$entryId = $entity->get('_id');
@@ -624,9 +624,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	/**
 	 * Function to get GoogleContacts-ContactsGroup map for the supplied records
 	 * @global  $default_charset
-	 * @param <Array> $records
-	 * @param <Users_Record_Model> $user
-	 * @return <Array>
+	 * @param array $records
+	 * @param Users_Record_Model $user
+	 * @return array
 	 */
 	protected function googleContactsGroupMap($records,$user) {
 		global $default_charset;
@@ -683,9 +683,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 	 * Function to push records in a batch
 	 * https://developers.google.com/google-apps/contacts/v3/index#batch_operations
 	 * @global <String> $default_charset
-	 * @param <Array> $records
-	 * @param <Users_Record_Model> $user
-	 * @return <Array> - pushedRecords
+	 * @param array $records
+	 * @param Users_Record_Model $user
+	 * @return array - pushedRecords
 	 */
 	protected function pushChunk($records,$user) {
 		global $default_charset;
@@ -731,9 +731,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to push records in batch of maxBatchSize
-	 * @param <Array Google_Contacts_Model> $records
-	 * @param <Users_Record_Model> $user
-	 * @return <Array> - pushed records
+	 * @param array $records Google_Contacts_Model> $records
+	 * @param Users_Record_Model $user
+	 * @return array - pushed records
 	 */
 	protected function batchPush($records,$user) {
 		$chunks = array_chunk($records, $this->maxBatchSize);
@@ -747,8 +747,8 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Push the vtiger records to google
-	 * @param <array> $records vtiger records to be pushed to google
-	 * @return <array> pushed records
+	 * @param array $records vtiger records to be pushed to google
+	 * @return array pushed records
 	 */
 	public function push($records, $user = false) {
 		if(!$user) $user = Users_Record_Model::getCurrentUserModel();
@@ -809,8 +809,8 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Tarsform  Vtiger Records to Google Records
-	 * @param <array> $vtContacts 
-	 * @return <array> tranformed vtiger Records
+	 * @param array $vtContacts 
+	 * @return array tranformed vtiger Records
 	 */
 	public function transformToTargetRecord($vtContacts) {
 		$records = array();
@@ -826,7 +826,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * returns if more records exits or not
-	 * @return <boolean> true or false
+	 * @return bool true or false
 	 */
 	public function moreRecordsExits() {
 		return ($this->totalRecords - $this->createdRecords > 0) ? true : false;
@@ -834,8 +834,8 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to pull contact groups for user
-	 * @param <Boolean> $onlyIds
-	 * @return <Array>
+	 * @param bool $onlyIds
+	 * @return array
 	 */
 	public function pullGroups($onlyIds = FALSE) {
 		//max-results: If you want to receive all of the groups, rather than only the default maximum.
@@ -871,7 +871,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 
 	/**
 	 * Function to get user profile info
-	 * @return <Mixed>
+	 * @return mixed
 	 */
 	public function getUserProfileInfo() {
 		if($this->apiConnection->isTokenExpired()) $this->apiConnection->refreshToken();

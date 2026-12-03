@@ -17,7 +17,7 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url for create event
-	 * @return <String>
+	 * @return string
 	 */
 	function getCreateEventUrl() {
 		$calendarModuleModel = Vtiger_Module_Model::getInstance('Calendar');
@@ -26,7 +26,7 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url for create todo
-	 * @return <String>
+	 * @return string
 	 */
 	function getCreateTaskUrl() {
 		$calendarModuleModel = Vtiger_Module_Model::getInstance('Calendar');
@@ -35,7 +35,7 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get List of Fields which are related from Contacts to Inventyory Record
-	 * @return <array>
+	 * @return array
 	 */
 	public function getInventoryMappingFields() {
 		return array(
@@ -46,7 +46,7 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url for create quote
-	 * @return <String>
+	 * @return string
 	 */
 	public function getCreateQuoteUrl() {
 		$quoteModuleModel = Vtiger_Module_Model::getInstance('Quotes');
@@ -55,7 +55,7 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the url for create Sales Order
-	 * @return <String>
+	 * @return string
 	 */
 	public function getCreateSalesOrderUrl() {
 		$salesOrderModuleModel = Vtiger_Module_Model::getInstance('SalesOrder');
@@ -73,7 +73,7 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the fields required for Potential Convert
-	 * @return <Array of Vtiger_Field_Model>
+	 * @return array of Vtiger_Field_Model>
 	 */
 	function getConvertPotentialFields() {
 		$convertFields = array();
@@ -119,8 +119,8 @@ class Potentials_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns field mapped to Potentials field, used in Potential Convert for settings the field values
-	 * @param <String> $fieldName
-	 * @return <String>
+	 * @param string $fieldName
+	 * @return string
 	 */
 	function getConvertPotentialMappedField($fieldName, $moduleName) {
 		$mappingFields = $this->get('mappingFields');

@@ -106,7 +106,7 @@ class Potentials extends CRMEntity {
 	}
 
 	/** Function to create list query
-	* @param reference variable - where condition is passed when the query is executed
+	* @param mixed $order_by reference variable - where condition is passed when the query is executed
 	* Returns Query.
 	*/
 	function create_list_query($order_by, $where)
@@ -143,8 +143,8 @@ class Potentials extends CRMEntity {
 	}
 
 	/** Function to export the Opportunities records in CSV Format
-	* @param reference variable - order by is passed when the query is executed
-	* @param reference variable - where condition is passed when the query is executed
+	* @param mixed $where reference variable - order by is passed when the query is executed
+	* @param mixed reference variable - where condition is passed when the query is executed
 	* Returns Export Potentials Query.
 	*/
 	function create_export_query($where)
@@ -597,9 +597,9 @@ class Potentials extends CRMEntity {
 
 	/**
 	 * Move the related records of the specified list of id's to the given record.
-	 * @param String This module name
-	 * @param Array List of Entity Id's from which related records need to be transfered
-	 * @param Integer Id of the the Record to which the related records are to be moved
+	 * @param String $module This module name
+	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
+	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;
@@ -816,8 +816,8 @@ class Potentials extends CRMEntity {
 
 	/**
 	 * Invoked when special actions are to be performed on the module.
-	 * @param String Module name
-	 * @param String Event Type
+	 * @param String $moduleName Module name
+	 * @param String $eventType Event Type
 	 */
 	function vtlib_handler($moduleName, $eventType) {
 		if ($moduleName == 'Potentials') {

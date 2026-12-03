@@ -12,7 +12,7 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function get field is viewable or not
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isViewable() {
 		return true;
@@ -20,8 +20,8 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get instance of Field by using array of data
-	 * @param <Array> $rowData
-	 * @return <Settings_Webforms_Field_Model> FieldModel
+	 * @param array $rowData
+	 * @return Settings_Webforms_Field_Model FieldModel
 	 */
 	static public function getInstanceByRow($rowData) {
 		$fieldModel = new self();
@@ -33,7 +33,7 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to check whether this field editable or not
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isEditable() {
 		if (($this->getName() === 'publicid') || ($this->getName() === 'posturl')) {
@@ -51,8 +51,8 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
     
     /**
 	 * Function to get the value of a given property
-	 * @param <String> $propertyName
-	 * @return <Object>
+	 * @param string $propertyName
+	 * @return object
 	 * @throws Exception
 	 */
     public function get($propertyName) {
@@ -65,7 +65,7 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 	
     /**
 	 * Function to get Picklist values
-	 * @return <Array> Picklist values
+	 * @return array Picklist values
 	 */
 	public function getPicklistValues() {
 		if ($this->getName() === 'targetmodule') {
@@ -76,7 +76,7 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
     
     /**
 	 * Function to get Editable Picklist values
-	 * @return <Array> Editable Picklist values
+	 * @return array Editable Picklist values
 	 */
 	public function getEditablePicklistValues() {
 		return $this->getPicklistValues();
@@ -106,7 +106,7 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get the field details
-	 * @return <Array> - array of field values
+	 * @return array - array of field values
 	 */
 	public function getFieldInfo() {
 		$currentUser = Users_Record_Model::getCurrentUserModel();

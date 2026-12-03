@@ -12,7 +12,7 @@ class Vendors_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check whether the module is summary view supported
-	 * @return <Boolean> - true/false
+	 * @return bool - true/false
 	 */
 	public function isSummaryViewSupported() {
 		return false;

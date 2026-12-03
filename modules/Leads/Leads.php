@@ -105,7 +105,7 @@ class Leads extends CRMEntity {
 	// Mike Crowe Mod --------------------------------------------------------Default ordering for us
 
 	/** Function to export the lead records in CSV Format
-	* @param reference variable - where condition is passed when the query is executed
+	* @param mixed $where reference variable - where condition is passed when the query is executed
 	* Returns Export Leads Query.
 	*/
 	function create_export_query($where)
@@ -516,9 +516,9 @@ class Leads extends CRMEntity {
 
 	/**
 	 * Move the related records of the specified list of id's to the given record.
-	 * @param String This module name
-	 * @param Array List of Entity Id's from which related records need to be transfered
-	 * @param Integer Id of the the Record to which the related records are to be moved
+	 * @param String $module This module name
+	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
+	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb,$log;
@@ -739,8 +739,8 @@ class Leads extends CRMEntity {
 
 	/**
 	 * Invoked when special actions are to be performed on the module.
-	 * @param String Module name
-	 * @param String Event Type
+	 * @param String $moduleName Module name
+	 * @param String $eventType Event Type
 	 */
 	function vtlib_handler($moduleName, $eventType) {
 		if ($moduleName == 'Leads') {

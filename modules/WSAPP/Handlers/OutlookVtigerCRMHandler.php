@@ -296,7 +296,7 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
      * @global type $adb
      * @param mixed $records
      * @param mixed $user
-     * @return $records
+     * @return mixed $records
      */
     function removeMandatoryEmptyFields($records,$user){
         foreach ($records as $index => $record) {

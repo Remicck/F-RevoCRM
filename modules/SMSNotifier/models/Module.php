@@ -12,7 +12,7 @@ class SMSNotifier_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check whether the module is an entity type module or not
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isQuickCreateSupported() {
 		//SMSNotifier module is not enabled for quick create
@@ -21,7 +21,7 @@ class SMSNotifier_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check whether the module is summary view supported
-	 * @return <Boolean> - true/false
+	 * @return bool - true/false
 	 */
 	public function isSummaryViewSupported() {
 		return false;
@@ -29,8 +29,8 @@ class SMSNotifier_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the module is permitted to specific action
-	 * @param <String> $actionName
-	 * @return <boolean>
+	 * @param string $actionName
+	 * @return bool
 	 */
 	public function isPermitted($actionName) {
 		if ($actionName === 'EditView' || $actionName === 'CreateView') {
@@ -42,7 +42,7 @@ class SMSNotifier_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Settings links
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getSettingLinks(){
 		vimport('~~modules/com_vtiger_workflow/VTWorkflowUtils.php');
@@ -72,8 +72,8 @@ class SMSNotifier_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check if duplicate option is allowed in DetailView
-	 * @param <string> $action, $recordId 
-	 * @return <boolean> 
+	 * @param string $action, $recordId 
+	 * @return bool 
 	 */
 	public function isDuplicateOptionAllowed($action, $recordId) { 
 		return false; 

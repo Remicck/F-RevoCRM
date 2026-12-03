@@ -169,7 +169,7 @@ class VTWorkflowManager{
 	 *
 	 * Returns null if the workflow doesn't exist.
 	 *
-	 * @param The id of the workflow
+	 * @param mixed $id The id of the workflow
 	 * @return A workflow object.
 	 */
 	function retrieve($id){
@@ -267,8 +267,8 @@ class VTWorkflowManager{
 
 	/**
 	 * Function to get workflows modules those are supporting comments
-	 * @param <String> $moduleName
-	 * @return <Array> list of Workflow models
+	 * @param string $moduleName
+	 * @return array list of Workflow models
 	 */
 	public function getWorkflowsForModuleSupportingComments($moduleName) {
 		$adb = $this->adb;
@@ -546,7 +546,7 @@ class Workflow{
 	 * get next trigger Time For weekly
 	 * @param mixed $scheduledDaysOfWeek
 	 * @param mixed $scheduledTime
-	 * @return <time>
+	 * @return mixed
 	 */
 	function getNextTriggerTimeForWeekly($scheduledDaysOfWeek, $scheduledTime) {
 		$weekDays = array('1' => 'Monday', '2' => 'Tuesday', '3' => 'Wednesday', '4' => 'Thursday', '5' => 'Friday', '6' => 'Saturday', '7' => 'Sunday');
@@ -601,7 +601,7 @@ class Workflow{
 	 * get next triggertime for monthly
 	 * @param mixed $scheduledDayOfMonth
 	 * @param mixed $scheduledTime
-	 * @return <time>
+	 * @return mixed
 	 */
 	function getNextTriggerTimeForMonthlyByDate($scheduledDayOfMonth, $scheduledTime){
 		$currentDayOfMonth = date('j', time());
@@ -645,7 +645,7 @@ class Workflow{
 	 * to get next trigger time for weekday of the month
 	 * @param mixed $scheduledWeekDayOfMonth
 	 * @param mixed $scheduledTime
-	 * @return <time>
+	 * @return mixed
 	 */
 	function getNextTriggerTimeForMonthlyByWeekDay($scheduledWeekDayOfMonth, $scheduledTime){
 		$currentTime = time();
@@ -669,7 +669,7 @@ class Workflow{
 	 * to get next trigger time
 	 * @param mixed $annualDates
 	 * @param mixed $scheduledTime
-	 * @return <time>
+	 * @return mixed
 	 */
 	function getNextTriggerTimeForAnnualDates($annualDates, $scheduledTime){
 		if($annualDates) {

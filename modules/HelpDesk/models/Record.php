@@ -12,7 +12,7 @@ class HelpDesk_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Display Name for the record
-	 * @return <String> - Entity Display Name for the record
+	 * @return string - Entity Display Name for the record
 	 */
 	public function getDisplayName() {
 		return Vtiger_Util_Helper::getRecordName($this->getId());
@@ -20,7 +20,7 @@ class HelpDesk_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get URL for Convert FAQ
-	 * @return <String>
+	 * @return string
 	 */
 	public function getConvertFAQUrl() {
 		return "index.php?module=".$this->getModuleName()."&action=ConvertFAQ&record=".$this->getId();
@@ -28,7 +28,7 @@ class HelpDesk_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Comments List of this Record
-	 * @return <String>
+	 * @return string
 	 */
 	public function getCommentsList() {
 		$db = PearDatabase::getInstance();

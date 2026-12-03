@@ -73,7 +73,7 @@ class PriceBooks_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 
 	/**
 	 * Function to delete the relation for specified source record id and related record id list
-	 * @param <array> $request
+	 * @param array $request
 	 */
 	function deleteRelation($request) {
 		$sourceModule = $request->getModule();

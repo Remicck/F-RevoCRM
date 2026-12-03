@@ -23,7 +23,7 @@ class Settings_EmailTemplates_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function returns all the Email Template Models
-	 * @return <Array of EmailTemplates_Record_Model>
+	 * @return array of EmailTemplates_Record_Model>
 	 */
 	function getAll() {
 		$db = PearDatabase::getInstance();

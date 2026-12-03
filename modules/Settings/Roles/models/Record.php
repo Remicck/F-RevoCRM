@@ -15,7 +15,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Id
-	 * @return <Number> Role Id
+	 * @return int|float Role Id
 	 */
 	public function getId() {
 		return $this->get('roleid');
@@ -23,7 +23,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Role Name
-	 * @return <String>
+	 * @return string
 	 */
 	public function getName() {
 		return $this->get('rolename');
@@ -31,7 +31,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the depth of the role
-	 * @return <Number>
+	 * @return int|float
 	 */
 	public function getDepth() {
 		return $this->get('depth');
@@ -39,7 +39,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Parent Role hierarchy as a string
-	 * @return <String>
+	 * @return string
 	 */
 	public function getParentRoleString() {
 		return $this->get('parentrole');
@@ -47,7 +47,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to set the immediate parent role
-	 * @return <Settings_Roles_Record_Model> instance
+	 * @return Settings_Roles_Record_Model instance
 	 */
 	public function setParent($parentRole) {
 		$this->parent = $parentRole;
@@ -56,7 +56,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the immediate parent role
-	 * @return <Settings_Roles_Record_Model> instance
+	 * @return Settings_Roles_Record_Model instance
 	 */
 	public function getParent() {
 		if(!$this->parent) {
@@ -75,7 +75,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the immediate children roles
-	 * @return <Array> - List of Settings_Roles_Record_Model instances
+	 * @return array - List of Settings_Roles_Record_Model instances
 	 */
 	public function getChildren() {
 		$db = PearDatabase::getInstance();
@@ -123,7 +123,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get all the children roles
-	 * @return <Array> - List of Settings_Roles_Record_Model instances
+	 * @return array - List of Settings_Roles_Record_Model instances
 	 */
 	public function getAllChildren() {
 		$db = PearDatabase::getInstance();
@@ -144,7 +144,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
     
 	/**
 	 * Function returns profiles related to the current role
-	 * @return <Array> - profile ids
+	 * @return array - profile ids
 	 */
     public function getProfileIdList(){
         
@@ -189,7 +189,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Edit View Url for the Role
-	 * @return <String>
+	 * @return string
 	 */
 	public function getEditViewUrl() {
 		return 'index.php?module=Roles&parent=Settings&view=Edit&record='.$this->getId();
@@ -201,7 +201,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Create Child Role Url for the current role
-	 * @return <String>
+	 * @return string
 	 */
 	public function getCreateChildUrl() {
 		return '?module=Roles&parent=Settings&view=Edit&parent_roleid='.$this->getId();
@@ -209,7 +209,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Delete Action Url for the current role
-	 * @return <String>
+	 * @return string
 	 */
 	public function getDeleteActionUrl() {
 		return '?module=Roles&parent=Settings&view=DeleteAjax&record='.$this->getId();
@@ -217,7 +217,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Popup Window Url for the current role
-	 * @return <String>
+	 * @return string
 	 */
 	public function getPopupWindowUrl() {
 		return 'module=Roles&parent=Settings&view=Popup&src_record='.$this->getId();
@@ -225,7 +225,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get all the profiles associated with the current role
-	 * @return <Array> Settings_Profiles_Record_Model instances
+	 * @return array Settings_Profiles_Record_Model instances
 	 */
 	public function getProfiles() {
 		if(!$this->profiles) {
@@ -236,7 +236,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to add a child role to the current role
-	 * @param <Settings_Roles_Record_Model> $role
+	 * @param Settings_Roles_Record_Model $role
 	 * @return Settings_Roles_Record_Model instance
 	 */
 	public function addChildRole($role) {
@@ -247,7 +247,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to move the current role and all its children nodes to the new parent role
-	 * @param <Settings_Roles_Record_Model> $newParentRole
+	 * @param Settings_Roles_Record_Model $newParentRole
 	 */
 	public function moveTo($newParentRole) {
 		$currentDepth = $this->getDepth();
@@ -333,7 +333,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to delete the role
-	 * @param <Settings_Roles_Record_Model> $transferToRole
+	 * @param Settings_Roles_Record_Model $transferToRole
 	 */
 	public function delete($transferToRole) {
 		require_once('modules/Users/CreateUserPrivilegeFile.php');
@@ -381,7 +381,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the list view actions for the record
-	 * @return <Array> - Associate array of Vtiger_Link_Model instances
+	 * @return array - Associate array of Vtiger_Link_Model instances
 	 */
 	public function getRecordLinks() {
 
@@ -411,8 +411,8 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the instance of Roles record model from query result
-	 * @param <Object> $result
-	 * @param <Number> $rowNo
+	 * @param object $result
+	 * @param int|float $rowNo
 	 * @return Settings_Roles_Record_Model instance
 	 */
 	public static function getInstanceFromQResult($result, $rowNo) {
@@ -424,8 +424,8 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get all the roles
-	 * @param <Boolean> $baseRole
-	 * @return <Array> list of Role models <Settings_Roles_Record_Model>
+	 * @param bool $baseRole
+	 * @return array list of Role models <Settings_Roles_Record_Model>
 	 */
 	public static function getAll($baseRole = false) {
 		$db = PearDatabase::getInstance();
@@ -451,7 +451,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the instance of Role model, given role id
-	 * @param <Integer> $roleId
+	 * @param int $roleId
 	 * @return Settings_Roles_Record_Model instance, if exists. Null otherwise
 	 */
 	public static function getInstanceById($roleId) {
@@ -510,7 +510,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
    /**
     * Function to get Users who are from this role
-    * @return <Array> User record models list <Users_Record_Model>
+    * @return array User record models list <Users_Record_Model>
     */
    public function getUsers() {
 	   $db = PearDatabase::getInstance();
@@ -527,7 +527,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	* Function to get Users who are from this role
-	* @return <Array> User record models list <Users_Record_Model>
+	* @return array User record models list <Users_Record_Model>
 	*/
 	public function getUserNameList() {
 		global $adb;

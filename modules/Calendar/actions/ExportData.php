@@ -18,7 +18,7 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 	/**
 	 * Function that generates Export Query based on the mode
 	 * @param Vtiger_Request $request
-	 * @return <String> export query
+	 * @return string export query
 	 */
 	public function getExportQueryForIcal(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -30,7 +30,7 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 	/**
 	 * Function returns the export type - This can be extended to support different file exports
 	 * @param Vtiger_Request $request
-	 * @return <String>
+	 * @return string
 	 */
 	public function getExportContentType(Vtiger_Request $request) {
 		if ($request->get('type') == 'csv') {
@@ -66,7 +66,7 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 	/**
 	 * Function that create the exported file
 	 * @param Vtiger_Request $request
-	 * @param <Array> $result
+	 * @param array $result
 	 * @param Vtiger_Module_Model $moduleModel
 	 */
 	public function outputIcal($request, $result, $moduleModel) {

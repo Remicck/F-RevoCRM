@@ -48,7 +48,7 @@ class Events_Field_Model extends Calendar_Field_Model {
 
 	/**
 	 * Function to check whether field is ajax editable'
-	 * @return <Boolean>
+	 * @return bool
 	 */
 	public function isAjaxEditable() {
 		if(!$this->isEditable() || $this->get('uitype') == 30) {

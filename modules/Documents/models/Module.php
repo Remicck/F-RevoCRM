@@ -215,7 +215,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check whether the module is summary view supported
-	 * @return <Boolean> - true/false
+	 * @return bool - true/false
 	 */
 	public function isSummaryViewSupported() {
 		return false;
@@ -235,7 +235,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns list of folders
-	 * @return <Array> folder list
+	 * @return array folder list
 	 */
 	public static function getAllFolders() {
 		$db = PearDatabase::getInstance();
@@ -251,11 +251,11 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get list view query for popup window
-	 * @param <String> $sourceModule Parent module
-	 * @param <String> $field parent fieldname
-	 * @param <Integer> $record parent id
-	 * @param <String> $listQuery
-	 * @return <String> Listview Query
+	 * @param string $sourceModule Parent module
+	 * @param string $field parent fieldname
+	 * @param int $record parent id
+	 * @param string $listQuery
+	 * @return string Listview Query
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		if($sourceModule === 'Emails' && $field === 'composeEmail') {
@@ -277,7 +277,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Funtion that returns fields that will be showed in the record selection popup
-	 * @return <Array of fields>
+	 * @return array of fields>
 	 */
 	public function getPopupViewFieldsList() { 
 		$popupFileds = $this->getSummaryViewFieldsList();
@@ -295,7 +295,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for add folder from list view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	public function getAddFolderUrl() {
 		return 'index.php?module='.$this->getName().'&view=AddFolder';
@@ -310,7 +310,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 	
 	/**
      * Function that returns related list header fields that will be showed in the Related List View
-     * @return <Array> returns related fields list.
+     * @return array returns related fields list.
      */
 	public function getRelatedListFields() {
 		$relatedListFields = parent::getRelatedListFields();

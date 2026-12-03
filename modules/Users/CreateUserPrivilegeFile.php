@@ -1097,8 +1097,8 @@ function getUserModuleSharingObjects($module,$userid,$def_org_share,$current_use
   * @param $userid -- user id:: Type integer
   * @param $def_org_share -- default organization sharing permission array:: Type array
   * @param $mod_sharingrule_members -- Sharing Rule Members array:: Type array
-  * @param $$mod_share_read_per -- Sharing Module Read Permission array:: Type array
-  * @param $$mod_share_write_per -- Sharing Module Write Permission array:: Type array
+  * @param mixed $def_org_share $$mod_share_read_per -- Sharing Module Read Permission array:: Type array
+  * @param mixed $$mod_share_write_per -- Sharing Module Write Permission array:: Type array
   * @returns $related_mod_sharing_permission; -- array which contains the id of roles,group and users related module data to be shared 
  */
 function getRelatedModuleSharingArray($par_mod,$share_mod,$mod_sharingrule_members,$mod_share_read_per,$mod_share_write_per,$def_org_share)

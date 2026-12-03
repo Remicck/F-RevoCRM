@@ -32,7 +32,7 @@ class Google_Index_View extends Vtiger_ExtensionViews_View {
 
 	/**
 	 * Function to check if sync is ready
-	 * @return <boolean> true/false
+	 * @return bool true/false
 	 */
 	function checkIsSyncReady() {
 		$oauth2 = new Google_Oauth2_Connector('Contacts');

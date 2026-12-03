@@ -17,7 +17,7 @@ class Settings_SMSNotifier_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get editable fields from this module
-	 * @return <Array> list of editable fields
+	 * @return array list of editable fields
 	 */
 	public function getEditableFields() {
 		$fieldsList = array(
@@ -34,7 +34,7 @@ class Settings_SMSNotifier_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get Create view url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getCreateRecordUrl() {
 		return 'javascript:Settings_SMSNotifier_List_Js.triggerEdit(event, "index.php?module='.$this->getName().'&parent='.$this->getParentName().'&view=Edit")';
@@ -42,7 +42,7 @@ class Settings_SMSNotifier_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get List view url
-	 * @return <String> Url
+	 * @return string Url
 	 */
 	public function getListViewUrl() {
 		return "index.php?module=".$this->getName()."&parent=".$this->getParentName()."&view=List";
@@ -50,7 +50,7 @@ class Settings_SMSNotifier_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get list of all providers
-	 * @return <Array> list of all providers <SMSNotifier_Provider_Model>
+	 * @return array list of all providers <SMSNotifier_Provider_Model>
 	 */
 	public function getAllProviders() {
 		if (!$this->allProviders) {
@@ -61,8 +61,8 @@ class Settings_SMSNotifier_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to delete records
-	 * @param <Array> $recordIdsList
-	 * @return <Boolean> true/false
+	 * @param array $recordIdsList
+	 * @return bool true/false
 	 */
 	public static function deleteRecords($recordIdsList = array()) {
 		if ($recordIdsList) {

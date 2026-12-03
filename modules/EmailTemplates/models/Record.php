@@ -12,7 +12,7 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get the id of the record
-	 * @return <Number> - Record Id
+	 * @return int|float - Record Id
 	 */
 	public function getId() {
 		return $this->get('templateid');
@@ -20,8 +20,8 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to set the id of the record
-	 * @param <type> $value - id value
-	 * @return <Object> - current instance
+	 * @param mixed $value - id value
+	 * @return object - current instance
 	 */
 	public function setId($value) {
 		return $this->set('templateid',$value);
@@ -46,7 +46,7 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get template fields
 	 * To get the fields from module, which has the email field
-	 * @return <arrray> template fields
+	 * @return mixed template fields
 	 */
 	public function getEmailTemplateFields(){
 		return $this->getModule()->getAllModuleEmailTemplateFields();
@@ -55,7 +55,7 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get the Email Template Record
 	 * @param mixed $record
-	 * @return <EmailTemplate_Record_Model>
+	 * @return mixed
 	 */
 	
 	public function getTemplateData($record){
@@ -64,7 +64,7 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get the Detail View url for the record
-	 * @return <String> - Record Detail View Url
+	 * @return string - Record Detail View Url
 	 */
 	public function getDetailViewUrl() {
 		$module = $this->getModule();
@@ -84,7 +84,7 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get the instance of Custom View module, given custom view id
-	 * @param <Integer> $cvId
+	 * @param int $cvId
 	 * @return CustomView_Record_Model instance, if exists. Null otherwise
 	 */
 	public static function getInstanceById($templateId, $module=null) {

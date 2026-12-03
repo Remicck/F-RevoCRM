@@ -363,7 +363,7 @@ class Users extends CRMEntity {
 
 	/**
 	 * Load a user based on the user_name in $this
-	 * @return -- this if load was successul and null if load failed.
+	 * @return mixed -- this if load was successul and null if load failed.
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
@@ -565,7 +565,7 @@ class Users extends CRMEntity {
 	}
 
 	/**
-	 * @return -- returns a list of all users in the system.
+	 * @return mixed -- returns a list of all users in the system.
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
@@ -1451,7 +1451,7 @@ class Users extends CRMEntity {
 
 	/**
 	 * This function should be overridden in each module.  It marks an item as deleted.
-	 * @param <type> $id
+	 * @param mixed $id
 	 */
 	function mark_deleted($id) {
 		global $log, $current_user, $adb;
@@ -1496,7 +1496,7 @@ class Users extends CRMEntity {
 
 	/**
 	* Function to set the user time zone and language
-	* @param- $_REQUEST array
+	* @param mixed $requestArray - $_REQUEST array
 	*/
 	public function setUserPreferences($requestArray) {
 		global $adb;
@@ -1521,8 +1521,8 @@ class Users extends CRMEntity {
 
 	/**
 	 * Function to set the Company Logo
-	 * @param- $_REQUEST array
-	 * @param- $_FILE array
+	 * @param mixed $requestArray - $_REQUEST array
+	 * @param mixed $fileArray - $_FILE array
 	 */
 	public function uploadOrgLogo($requestArray, $fileArray) {
 		global $adb;
@@ -1550,7 +1550,7 @@ class Users extends CRMEntity {
 
 	/**
 	* Function to update Base Currency of Product
-	* @param- $_REQUEST array
+	* @param mixed $requestArray - $_REQUEST array
 	*/
 	public function updateBaseCurrency($requestArray) {
 		global $adb;
@@ -1574,7 +1574,7 @@ class Users extends CRMEntity {
 
 	/**
 	* Function to update Config file
-	* @param- $_REQUEST array
+	* @param mixed $requestArray - $_REQUEST array
 	*/
 	public function updateConfigFile($requestArray) {
 	   if (isset ($requestArray['currency_name'])) {
@@ -1630,7 +1630,7 @@ class Users extends CRMEntity {
    //Specific to VAS
    /**
 	* Function to get the od-account owner object
-	* @return <Object> User
+	* @return object User
 	*/
    public function retrieveAccountOwnerInfo(){
 	   return $this->retrieve_entity_info($this->getAccountOwnerId(), $this->module_name);
@@ -1927,8 +1927,8 @@ class Users_CRMSetup {
 
 	/**
 	 * Function to get user setup status
-	 * @param- User id
-	 * @return-is First User or not
+	 * @param mixed $user - User id
+	 * @return mixed -is First User or not
 	 */
 	public static function isFirstUser($user) {
 		global $adb;
@@ -1947,7 +1947,7 @@ class Users_CRMSetup {
 
 	/**
 	 * Function to get user setup status
-	 * @return-is First User or not
+	 * @return mixed -is First User or not
 	 */
 	public static function insertEntryIntoCRMSetup($id) {
 		global $adb;
@@ -1959,8 +1959,8 @@ class Users_CRMSetup {
 	}
 	/**
 	 * Function to get user setup status
-	 * @param- User id
-	 * @return-Setup Status of user
+	 * @param mixed $id - User id
+	 * @return mixed -Setup Status of user
 	 */
 	public static function getUserSetupStatus($id) {
 		global $adb;
@@ -1980,7 +1980,7 @@ class Users_CRMSetup {
 
 	/**
 	 * Function to get packages list from CRM
-	 * @return <Array> List of packages
+	 * @return array List of packages
 	 */
 	public static function getPackagesList() {
 		$restrictedModulesList = array('Emails', 'ModComments', 'Rss', 'Portal', 'Integration', 'PBXManager', 'Dashboard', 'Home');

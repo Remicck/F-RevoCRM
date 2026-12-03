@@ -27,8 +27,8 @@ class Users_PreferenceDetail_View extends Vtiger_Detail_View {
 
 	/**
 	 * Function to returns the preProcess Template Name
-	 * @param <type> $request
-	 * @return <String>
+	 * @param mixed $request
+	 * @return string
 	 */
 	public function preProcessTplName(Vtiger_Request $request) {
 		return 'PreferenceDetailViewPreProcess.tpl';
@@ -36,7 +36,7 @@ class Users_PreferenceDetail_View extends Vtiger_Detail_View {
 
 	/**
 	 * Function shows basic detail for the record
-	 * @param <type> $request
+	 * @param mixed $request
 	 */
 	public function showModuleBasicView($request) {
 		return $this->showModuleDetailView($request);

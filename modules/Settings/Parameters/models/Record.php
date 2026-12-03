@@ -14,7 +14,7 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
 
     /**
      * Function to get Id of this record instance
-     * @return <Integer> id
+     * @return int id
      */
     public function getId() {
         return $this->get('id');
@@ -50,7 +50,7 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
 
     /**
      * Function to get module instance of this record
-     * @return <type>
+     * @return mixed
      */
     public function getModule() {
         return $this->module;
@@ -58,8 +58,8 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
 
     /**
      * Function to set module to this record instance
-     * @param <Settings_Parameters_Record_Model> $moduleModel
-     * @return <Settings_Parameters_Record_Model> record model
+     * @param Settings_Parameters_Record_Model $moduleModel
+     * @return Settings_Parameters_Record_Model record model
      */
     public function setModule($moduleModel) {
         $this->module = $moduleModel;
@@ -68,8 +68,8 @@ class Settings_Parameters_Record_Model extends Settings_Vtiger_Record_Model {
 
     /**
      * Function to get display value of every field from this record
-     * @param <String> $fieldName
-     * @return <String>
+     * @param string $fieldName
+     * @return string
      */
     public function getDisplayValue($fieldName) {
         $fieldValue = $this->get($fieldName);

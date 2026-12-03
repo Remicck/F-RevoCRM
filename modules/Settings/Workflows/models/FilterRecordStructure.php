@@ -12,7 +12,7 @@ class Settings_Workflows_FilterRecordStructure_Model extends Settings_Workflows_
 
 	/**
 	 * Function to get the values in stuctured format
-	 * @return <array> - values in structure array('block'=>array(fieldinfo));
+	 * @return array - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
 		if(!empty($this->structuredValues)) {

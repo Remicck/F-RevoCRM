@@ -23,7 +23,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Id
-	 * @return <Number> Custom View Id
+	 * @return int|float Custom View Id
 	 */
 	public function getId() {
 		return $this->get('cvid');
@@ -31,7 +31,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Owner Id
-	 * @return <Number> Id of the User who created the Custom View
+	 * @return int|float Id of the User who created the Custom View
 	 */
 	public function getOwnerId() {
 		return $this->get('userid');
@@ -39,7 +39,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Owner Name
-	 * @return <String> Custom View creator User Name
+	 * @return string Custom View creator User Name
 	 */
 	public function getOwnerName() {
 		$ownerId = $this->getOwnerId();
@@ -57,7 +57,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to set the Module to which the record belongs
-	 * @param <String> $moduleName
+	 * @param string $moduleName
 	 * @return Vtiger_Record_Model or Module Specific Record Model instance
 	 */
 	public function setModule($moduleName) {
@@ -67,7 +67,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to set the Module to which the record belongs from the Module model instance
-	 * @param <Vtiger_Module_Model> $module
+	 * @param Vtiger_Module_Model $module
 	 * @return Vtiger_Record_Model or Module Specific Record Model instance
 	 */
 	public function setModuleFromInstance($module) {
@@ -77,7 +77,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to check if the view is marked as default
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isDefault() {
 		$db = PearDatabase::getInstance();
@@ -117,7 +117,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to check if the view is created by the current user or is default view
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isMine() {
 		$userPrivilegeModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
@@ -126,7 +126,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to check if the view is approved to be Public
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isPublic() {
 		return (!$this->isMine() && $this->get('status') == self::CV_STATUS_PUBLIC);
@@ -134,7 +134,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to check if the view is marked as Private
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isPrivate() {
 		return ($this->get('status') == self::CV_STATUS_PRIVATE);
@@ -142,7 +142,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to check if the view is requested to be Public and is awaiting for Approval
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isPending() {
 		return (!$this->isMine() && $this->get('status') == self::CV_STATUS_PENDING);
@@ -150,7 +150,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to check if the view is created by one of the users, who is below the current user in the role hierarchy
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isOthers() {
 		return (!$this->isMine() && $this->get('status') != self::CV_STATUS_PUBLIC);
@@ -158,7 +158,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function which checks if a view is set to Public by the user which may/may not be approved.
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isSetPublic() {
 		return ($this->get('status') == self::CV_STATUS_PUBLIC || $this->get('status') == self::CV_STATUS_PENDING);
@@ -197,8 +197,8 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function which provides the records for the current view
-	 * @param <Boolean> $skipRecords - List of the RecordIds to be skipped
-	 * @return <Array> List of RecordsIds
+	 * @param bool $skipRecords - List of the RecordIds to be skipped
+	 * @return array List of RecordsIds
 	 */
 	public function getRecordIds($skipRecords=false, $module= false) {
 		$db = PearDatabase::getInstance();
@@ -263,7 +263,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	 */
 	/**
 	 * Function to get list of sort conditions for this custom view
-	 * @return <Array> Array of array('field' => string, 'order' => 'ASC'|'DESC')
+	 * @return array Array of array('field' => string, 'order' => 'ASC'|'DESC')
 	 */
 	public function getSortConditions() {
 		$orderby = $this->get('orderby');
@@ -273,8 +273,8 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * ソート条件から、リスト編集画面で選択できない項目（モジュールに存在しない項目など）を除外する
-	 * @param <Array> $sortConditions Array of array('field' => string, 'order' => 'ASC'|'DESC')
-	 * @return <Array>
+	 * @param array $sortConditions Array of array('field' => string, 'order' => 'ASC'|'DESC')
+	 * @return array
 	 */
 	public function filterSortConditionsBySelectableFields($sortConditions) {
 		if (empty($sortConditions)) {
@@ -606,7 +606,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the list of selected fields for the current custom view
-	 * @return <Array> List of Field Column Names
+	 * @return array List of Field Column Names
 	 */
 	public function getSelectedFields() {
 		$db = PearDatabase::getInstance();
@@ -702,7 +702,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Standard filter condition for the current custom view
-	 * @return <Array> Standard filter condition
+	 * @return array Standard filter condition
 	 */
 	public function getStandardCriteria() {
 		$db = PearDatabase::getInstance();
@@ -745,7 +745,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the list of advanced filter conditions for the current custom view
-	 * @return <Array> - All the advanced filter conditions for the custom view, grouped by the condition grouping
+	 * @return array - All the advanced filter conditions for the custom view, grouped by the condition grouping
 	 */
 	public function getAdvancedCriteria() {
 		$db = PearDatabase::getInstance();
@@ -876,7 +876,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns standard filter sql
-	 * @return <String>
+	 * @return string
 	 */
 	public function getCVStdFilterSQL() {
 		$customView = new CustomView();
@@ -885,7 +885,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns Advanced filter sql
-	 * @return <String>
+	 * @return string
 	 */
 	public function getCVAdvFilterSQL() {
 		$customView = new CustomView();
@@ -956,8 +956,8 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	}
 	/**
 	 * Function to get the date values for the given type of Standard filter
-	 * @param <String> $type
-	 * @return <Array> - 2 date values representing the range for the given type of Standard filter
+	 * @param string $type
+	 * @return array - 2 date values representing the range for the given type of Standard filter
 	 */
 	protected static function getDateForStdFilterBytype($type) {
 		$today = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d"), date("Y")));
@@ -1112,7 +1112,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the date filter type informations
-	 * @return <Array>
+	 * @return array
 	 */
 	public static function getDateFilterTypes() {
 		$dateFilters = Array('custom' => array('label' => 'LBL_CUSTOM'),
@@ -1153,7 +1153,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the supported advanced filter operations
-	 * @return <Array>
+	 * @return array
 	 */
 	public static function getAdvancedFilterOptions() {
 		return array(
@@ -1176,7 +1176,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the advanced filter option names by Field type
-	 * @return <Array>
+	 * @return array
 	 */
 	public static function getAdvancedFilterOpsByFieldType() {
 		return array(
@@ -1194,8 +1194,8 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the accessible Custom Views, for a given module if specified
-	 * @param <String> $moduleName
-	 * @return <Array> - Array of Vtiger_CustomView_Record models
+	 * @param string $moduleName
+	 * @return array - Array of Vtiger_CustomView_Record models
 	 */
 	public static function getAll($moduleName='') {
 		require('config.customize.php');
@@ -1271,7 +1271,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the instance of Custom View module, given custom view id
-	 * @param <Integer> $cvId
+	 * @param int $cvId
 	 * @return CustomView_Record_Model instance, if exists. Null otherwise
 	 */
 	public static function getInstanceById($cvId) {
@@ -1290,8 +1290,8 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the custom views, of a given module if specified, grouped by their status
-	 * @param <String> $moduleName
-	 * @return <Array> - Associative array of Status label to an array of Vtiger_CustomView_Record models
+	 * @param string $moduleName
+	 * @return array - Associative array of Status label to an array of Vtiger_CustomView_Record models
 	 */
 	public static function getAllByGroup($moduleName='', $listMode = true) {
 		$customViews = self::getAll($moduleName);
@@ -1328,9 +1328,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * function to check duplicates from database
-	 * @param <type> $viewName
-	 * @param <type> module name entity type in database
-	 * @return <boolean> true/false
+	 * @param mixed $viewName
+	 * @param mixed module name entity type in database
+	 * @return bool true/false
 	 */
 	public function checkDuplicate() {
 		$db = PearDatabase::getInstance();
@@ -1358,7 +1358,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	 * filter and other with ANY(OR) condition, this functions tranforms the older
 	 * filter with 'AND' condition between filters of a group and will be placed under
 	 * match ALL conditions group and the rest of it will be placed under match Any group.
-	 * @return <Array>
+	 * @return array
 	 */
 	function transformToNewAdvancedFilter() {
 		$standardFilter = $this->transformStandardFilter();
@@ -1433,8 +1433,8 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function gives default custom view for a module
-	 * @param <String> $module
-	 * @return <CustomView_Record_Model>
+	 * @param string $module
+	 * @return CustomView_Record_Model
 	 */
 	public static function getAllFilterByModule($module) {
 		$instance = Vtiger_Cache::get("AllCustomViewInstance", $module);

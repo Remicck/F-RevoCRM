@@ -21,7 +21,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for the Create Record view of the module
-	 * @return <String> - url
+	 * @return string - url
 	 */
 	public function getCreateRecordUrl() {
 		return 'index.php?module=' . $this->get('name') . '&view=' . $this->getEditViewName();
@@ -30,7 +30,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 	/**
 	* Function to save a given record model of the current module
 	* @param PDFTemplates_Record_Model $recordModel
-	* @return <integer> template id
+	* @return int template id
 	*/
 	public function saveRecord(Vtiger_Record_Model $recordModel) {
 		$db = PearDatabase::getInstance();
@@ -83,7 +83,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get PDF template fields from modules
-	 * @return <array> template fields
+	 * @return array template fields
 	 */
 	public function getAllModulePDFTemplateFields() {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -223,7 +223,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 	 * Function to get module fields
 	 * @param mixed $module
 	 * @param mixed $currentUserModel
-	 * @return <arrau>
+	 * @return mixed
 	 */
 	function getRelatedFields($module, $currentUserModel) {
 		$handler = vtws_getModuleHandlerFromName($module, $currentUserModel);
@@ -312,8 +312,8 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param <Array> $linkParams
-	 * @return <Array> List of Vtiger_Link_Model instances
+	 * @param array $linkParams
+	 * @return array List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$linkTypes = array('SIDEBARLINK', 'SIDEBARWIDGET');

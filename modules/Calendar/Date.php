@@ -380,7 +380,7 @@ class vt_DateTime
 
 	/**
 	 * Function to get formatted date in users time zone
-	 * @return <Date>
+	 * @return string
 	 */
 	function get_userTimezone_formatted_date(){
 		$dateTimeInUserFormat = DateTimeField::convertToUserTimeZone($this->get_DB_formatted_date(). ' ' .$this->get_formatted_time());

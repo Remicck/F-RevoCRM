@@ -149,10 +149,10 @@ function vtws_populateConvertPotentialEntities($entityvalue, $entity, $entityHan
 
 /**
  * function to handle the transferring of related records for Potential
- * @param <Array> $potentialIdComponents - Exploded Webservice Id
- * @param <Array> $entityIds - Converted Project Id
- * @param <Array> $entityvalues - Mapped Potential and Project values
- * @return <Boolean>  
+ * @param array $potentialIdComponents - Exploded Webservice Id
+ * @param array $entityIds - Converted Project Id
+ * @param array $entityvalues - Mapped Potential and Project values
+ * @return bool  
  */
 function vtws_convertPotentialTransferHandler($potentialIdComponents, $entityIds, $entityvalues) {
 	try {

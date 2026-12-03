@@ -44,7 +44,7 @@ class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for default view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	public static function getDefaultUrl() {
 		return 'index.php?module=Workflows&parent=Settings&view=List';
@@ -52,7 +52,7 @@ class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the url for create view of the module
-	 * @return <string> - url
+	 * @return string - url
 	 */
 	public static function getCreateViewUrl() {
 		return "javascript:Settings_Workflows_List_Js.triggerCreate('index.php?module=Workflows&parent=Settings&view=Edit')";
@@ -106,7 +106,7 @@ class Settings_Workflows_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get the count of active workflows
-	 * @return <Integer> count of active workflows
+	 * @return int count of active workflows
 	 */
 	public static function getActiveWorkflowCount($moduleCount = false){
 		$db = PearDatabase::getInstance();

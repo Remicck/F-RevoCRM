@@ -34,7 +34,7 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function checks if the sharing access for the module is enabled or not
-	 * @return <Boolean>
+	 * @return bool
 	 */
 	public function isSharingEditable() {
 		return ($this->get('editstatus') == self::EDITABLE);
@@ -82,7 +82,7 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Static Function to get the instance of Vtiger Module Model for the given id or name
-	 * @param mixed id or name of the module
+	 * @param mixed $value id or name of the module
 	 */
 	public static function getInstance($value) {
 		$db = PearDatabase::getInstance();
@@ -107,7 +107,7 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Static Function to get the instance of Vtiger Module Model for all the modules
-	 * @return <Array> - List of Vtiger Module Model or sub class instances
+	 * @return array - List of Vtiger Module Model or sub class instances
 	 */
 	public static function getAll($presence = array(), $restrictedModulesList = array(), $editable=false) {
 		$db = PearDatabase::getInstance();
@@ -135,7 +135,7 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Static Function to get the instance of Vtiger Module Model for all the modules
-	 * @return <Array> - List of Vtiger Module Model or sub class instances
+	 * @return array - List of Vtiger Module Model or sub class instances
 	 */
 	public static function getDependentModules() {
 		$dependentModulesList = array();

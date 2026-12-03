@@ -599,8 +599,8 @@ static public $yy_action = array(
      * Outputs:
      * 
      * - None.
-     * @param resource
-     * @param string
+     * @param resource $TraceFILE
+     * @param string $zTracePrompt
      */
     static function Trace($TraceFILE, $zTracePrompt)
     {
@@ -717,7 +717,7 @@ static public $yy_action = array(
     /**
      * This function returns the symbolic name associated with a token
      * value.
-     * @param int
+     * @param int $tokenType
      * @return string
      */
     function tokenName($tokenType)
@@ -735,8 +735,8 @@ static public $yy_action = array(
     /**
      * The following function deletes the value associated with a
      * symbol.  The symbol can be either a terminal or nonterminal.
-     * @param int the symbol code
-     * @param mixed the symbol's value
+     * @param int $yymajor the symbol code
+     * @param mixed $yypminor the symbol's value
      */
     static function yy_destructor($yymajor, $yypminor)
     {
@@ -762,7 +762,7 @@ static public $yy_action = array(
      * is popped from the stack, then call it.
      *
      * Return the major token number for the symbol popped.
-     * @param VTQL_ParseryyParser
+     * @param mixed VTQL_ParseryyParser
      * @return int
      */
     function yy_pop_parser_stack()
@@ -799,7 +799,7 @@ static public $yy_action = array(
     /**
      * Based on the current state and parser stack, get a list of all
      * possible lookahead tokens
-     * @param int
+     * @param int $token
      * @return array
      */
     function yy_get_expected_tokens($token)
@@ -874,7 +874,7 @@ static public $yy_action = array(
      * 
      * The parser will convert the token value to an error token if not.  This
      * catches some unusual edge cases where the parser would fail.
-     * @param int
+     * @param int $token
      * @return bool
      */
     function yy_is_expected_token($token)
@@ -953,7 +953,7 @@ static public $yy_action = array(
      * If the look-ahead token is YYNOCODE, then check to see if the action is
      * independent of the look-ahead.  If it is, return the action, otherwise
      * return YY_NO_ACTION.
-     * @param int The look-ahead token
+     * @param int $iLookAhead The look-ahead token
      */
     function yy_find_shift_action($iLookAhead)
     {
@@ -996,8 +996,8 @@ static public $yy_action = array(
      * If the look-ahead token is self::YYNOCODE, then check to see if the action is
      * independent of the look-ahead.  If it is, return the action, otherwise
      * return self::YY_NO_ACTION.
-     * @param int Current state number
-     * @param int The look-ahead token
+     * @param int $stateno Current state number
+     * @param int $iLookAhead The look-ahead token
      */
     function yy_find_reduce_action($stateno, $iLookAhead)
     {
@@ -1024,9 +1024,9 @@ static public $yy_action = array(
 
     /**
      * Perform a shift action.
-     * @param int The new state to shift in
-     * @param int The major token to shift in
-     * @param mixed the minor token to shift in
+     * @param int $yyNewState The new state to shift in
+     * @param int $yyMajor The major token to shift in
+     * @param mixed $yypMinor the minor token to shift in
      */
     function yy_shift($yyNewState, $yyMajor, $yypMinor)
     {
@@ -1412,7 +1412,7 @@ if($firstTable!=$table){
      * (B, blah, and C in our example rule), and then push the result of the action
      * back on to the stack with the resulting state reduced to (as described in the .out
      * file)
-     * @param int Number of the rule by which to reduce
+     * @param int $yyruleno Number of the rule by which to reduce
      */
     function yy_reduce($yyruleno)
     {
@@ -1491,8 +1491,8 @@ if($firstTable!=$table){
      * The following code executes when a syntax error first occurs.
      * 
      * %syntax_error code is inserted here
-     * @param int The major type of the error token
-     * @param mixed The minor type of the error token
+     * @param int $yymajor The major type of the error token
+     * @param mixed $TOKEN The minor type of the error token
      */
     function yy_syntax_error($yymajor, $TOKEN)
     {
@@ -1537,8 +1537,8 @@ if($firstTable!=$table){
      * The first argument is the major token number.  The second is
      * the token value string as scanned from the input.
      *
-     * @param int the token number
-     * @param mixed the token value
+     * @param int $yymajor the token number
+     * @param mixed $yytokenvalue the token value
      * @param mixed any extra arguments that should be passed to handlers
      */
     function doParse($yymajor, $yytokenvalue)

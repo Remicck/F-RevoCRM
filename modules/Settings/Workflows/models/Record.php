@@ -116,7 +116,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Functions returns the Custom Entity Methods that are supported for a module
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getEntityMethods() {
 		$db = PearDatabase::getInstance();
@@ -127,7 +127,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the list view actions for the record
-	 * @return <Array> - Associate array of Vtiger_Link_Model instances
+	 * @return array - Associate array of Vtiger_Link_Model instances
 	 */
 	public function getRecordLinks() {
 
@@ -227,7 +227,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 	/**
 	 * Functions transforms workflow filter to advanced filter
-	 * @return <Array>
+	 * @return array
 	 */
 	function transformToAdvancedFilterCondition() {
 		$conditions = $this->get('conditions');
@@ -272,7 +272,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function returns valuetype of the field filter
-	 * @return <String>
+	 * @return string
 	 */
 	function getFieldFilterValueType($fieldname) {
 		$conditions = $this->get('conditions');
@@ -314,7 +314,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function returns all the related modules for workflows create entity task
-	 * @return <JSON>
+	 * @return string
 	 */
 	public function getDependentModules() {
 		$modulesList = Settings_LayoutEditor_Module_Model::getEntityModulesList();
@@ -339,8 +339,8 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get reference field name
-	 * @param <String> $relatedModule
-	 * @return <String> fieldname
+	 * @param string $relatedModule
+	 * @return string fieldname
 	 */
 	public function getReferenceFieldName($relatedModule) {
 		if ($relatedModule) {
@@ -397,7 +397,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	 * Function to get the update field task ids from modulename and fieldname
 	 * @param mixed $moduleName
 	 * @param mixed $fieldName
-	 * @return $ids
+	 * @return mixed $ids
 	 */
 	public static function getUpdateFieldTaskIdsForModule($moduleName, $fieldName) {
 		$ids = array();

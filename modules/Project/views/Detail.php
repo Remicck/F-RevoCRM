@@ -37,7 +37,7 @@ class Project_Detail_View extends Vtiger_Detail_View {
 	/**
 	 * Function returns related records based on related moduleName
 	 * @param Vtiger_Request $request
-	 * @return <type>
+	 * @return mixed
 	 */
 	function showRelatedRecords(Vtiger_Request $request) {
 		$parentId = $request->get('record');

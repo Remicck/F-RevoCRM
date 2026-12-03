@@ -12,7 +12,7 @@ class Settings_Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get fields of this model
-	 * @return <Array> list of field models <Settings_Leads_Field_Model>
+	 * @return array list of field models <Settings_Leads_Field_Model>
 	 */
 	public function getFields($blockInstance=false) {
 		if (!$this->fields) {
@@ -30,7 +30,7 @@ class Settings_Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get mapping supported field ids list
-	 * @return <Array> list of field ids
+	 * @return array list of field ids
 	 */
 	public function getMappingSupportedFieldIdsList() {
 		if (!$this->supportedFieldIdsList) {
@@ -62,7 +62,7 @@ class Settings_Leads_Module_Model extends Vtiger_Module_Model {
     
     /**
      * Function to get the Restricted Ui Types
-     * @return <array> Restricted ui types
+     * @return array Restricted ui types
      */
     public function getRestrictedUitypes() {
         return array(4, 51, 52, 53, 57, 58, 70, 999);
@@ -70,8 +70,8 @@ class Settings_Leads_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get instance of module
-	 * @param <String> $moduleName
-	 * @return <Settings_Leads_Module_Model>
+	 * @param string $moduleName
+	 * @return Settings_Leads_Module_Model
 	 */
 	public static function getInstance($moduleName) {
 		$moduleModel = parent::getInstance($moduleName);

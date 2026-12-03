@@ -213,8 +213,8 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 
 	/**
 	 * Function returns sql column for group by fields
-	 * @param <Array> $selectedfields - field info report format
-	 * @return <String>
+	 * @param array $selectedfields - field info report format
+	 * @return string
 	 */
 	function getReportColumnSQL($selectedfields) {
 		$reportRunObject = $this->getReportRunObject();
@@ -230,8 +230,8 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 
 	/**
 	 * Function returns sql column for data fields
-	 * @param <Array> $fieldInfo - field info report format
-	 * @return <string>
+	 * @param array $fieldInfo - field info report format
+	 * @return string
 	 */
 	function getReportTotalColumnSQL($fieldInfo) {
 		$primaryModule = $this->getPrimaryModule();
@@ -256,7 +256,7 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 	/**
 	 * Function returns translated label for the field from report label
 	 * Report label format MODULE_FIELD_LABEL eg:Leads_Lead_Source
-	 * @param <String> $column
+	 * @param string $column
 	 */
 	function getTranslatedLabelFromReportLabel($column) {
 		$columnLabelInfo = explode('_', trim($column, '`'));
@@ -266,7 +266,7 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 
 	/**
 	 * Function returns primary module of the report
-	 * @return <String>
+	 * @return string
 	 */
 	function getPrimaryModule() {
 		$chartModel = $this->getParent();
@@ -277,7 +277,7 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 
 	/**
 	 * Function returns list view url of the Primary module
-	 * @return <String>
+	 * @return string
 	 */
 	function getBaseModuleListViewURL() {
 		$primaryModule = $this->getPrimaryModule();
@@ -347,9 +347,9 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 
 	/**
 	 * Function generate links
-	 * @param <String> $field - fieldname
-	 * @param <Decimal> $value - value
-	 * @return <String>
+	 * @param string $field - fieldname
+	 * @param mixed $value - value
+	 * @return string
 	 */
 	function generateLink($field, $value) {
 		$reportRunObject= $this->getReportRunObject();
@@ -438,7 +438,7 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 
 	/**
 	 * Function generates graph label
-	 * @return <String>
+	 * @return string
 	 */
 	function getGraphLabel() {
 		return $this->getReportModel()->getName();

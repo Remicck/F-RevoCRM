@@ -15,7 +15,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get Current portal user
-	 * @return <Interger> userId
+	 * @return mixed userId
 	 */
 	public function getCurrentPortalUser() {
 		$db = PearDatabase::getInstance();
@@ -29,7 +29,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get current default assignee from portal
-	 * @return <Integer> userId
+	 * @return int userId
 	 */
 	public function getCurrentDefaultAssignee() {
 		$db = PearDatabase::getInstance();
@@ -43,7 +43,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get list of portal modules
-	 * @return <Array> list of portal modules <Vtiger_Module_Model>
+	 * @return array list of portal modules <Vtiger_Module_Model>
 	 */
 	public function getModulesList() {
 		if (!$this->portalModules) {
@@ -74,7 +74,7 @@ class Settings_CustomerPortal_Module_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get list of Contact Related Modules LIst
-	 * @return <Array> list of Contact Related Modules <Vtiger_Module_Model>
+	 * @return array list of Contact Related Modules <Vtiger_Module_Model>
 	 */
 	public function getContactRelatedModulesList() {
 		$contacModuleModel = Vtiger_Module_Model::getInstance('Contacts');

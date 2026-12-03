@@ -12,11 +12,11 @@ class Products_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get list view query for popup window
-	 * @param <String> $sourceModule Parent module
-	 * @param <String> $field parent fieldname
-	 * @param <Integer> $record parent id
-	 * @param <String> $listQuery
-	 * @return <String> Listview Query
+	 * @param string $sourceModule Parent module
+	 * @param string $field parent fieldname
+	 * @param int $record parent id
+	 * @param string $listQuery
+	 * @return string Listview Query
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		$supportedModulesList = array($this->getName(), 'Vendors', 'Leads', 'Accounts', 'Contacts', 'Potentials');
@@ -54,8 +54,8 @@ class Products_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Specific Relation Query for this Module
-	 * @param <type> $relatedModule
-	 * @return <type>
+	 * @param mixed $relatedModule
+	 * @return mixed
 	 */
 	public function getSpecificRelationQuery($relatedModule) {
 		if ($relatedModule === 'Leads') {
@@ -67,9 +67,9 @@ class Products_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get prices for specified products with specific currency
-	 * @param <Integer> $currenctId
-	 * @param <Array> $productIdsList
-	 * @return <Array>
+	 * @param int $currenctId
+	 * @param array $productIdsList
+	 * @return array
 	 */
 	public function getPricesForProducts($currencyId, $productIdsList, $skipActualPrice = false) {
 		return getPricesForProducts($currencyId, $productIdsList, $this->getName(), $skipActualPrice);
@@ -77,7 +77,7 @@ class Products_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Function to check whether the module is summary view supported
-	 * @return <Boolean> - true/false
+	 * @return bool - true/false
 	 */
 	public function isSummaryViewSupported() {
 		return false;
@@ -86,10 +86,10 @@ class Products_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function searches the records in the module, if parentId & parentModule
 	 * is given then searches only those records related to them.
-	 * @param <String> $searchValue - Search value
-	 * @param <Integer> $parentId - parent recordId
-	 * @param <String> $parentModule - parent module name
-	 * @return <Array of Vtiger_Record_Model>
+	 * @param string $searchValue - Search value
+	 * @param int $parentId - parent recordId
+	 * @param string $parentModule - parent module name
+	 * @return array of Vtiger_Record_Model>
 	 */
 	public function searchRecord($searchValue, $parentId=false, $parentModule=false, $relatedModule=false) {
 		if(!empty($searchValue) && empty($parentId) && empty($parentModule) && (in_array($relatedModule, getInventoryModules()))) {
@@ -103,9 +103,9 @@ class Products_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Function returns query for Product-PriceBooks relation
-	 * @param <Vtiger_Record_Model> $recordModel
-	 * @param <Vtiger_Record_Model> $relatedModuleModel
-	 * @return <String>
+	 * @param Vtiger_Record_Model $recordModel
+	 * @param Vtiger_Record_Model $relatedModuleModel
+	 * @return string
 	 */
 	function get_product_pricebooks($recordModel, $relatedModuleModel) {
 		$query = 'SELECT vtiger_pricebook.pricebookid, vtiger_pricebook.bookname, vtiger_pricebook.active, vtiger_crmentity.crmid, 
@@ -125,8 +125,8 @@ class Products_Module_Model extends Vtiger_Module_Model {
     
     /**
 	 * Function returns export query which included currency_id field
-	 * @param <String> $where
-	 * @return <String> export query
+	 * @param string $where
+	 * @return string export query
 	 */
 	public function getExportQuery($focus, $query) {
 		$baseTableName = $focus->table_name;
@@ -144,9 +144,9 @@ class Products_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to search records based on sequence number
-	 * @param <String> $searchValue
-	 * @param <String> $relatedModule
-	 * @return <Array> $matchedRecordModels
+	 * @param string $searchValue
+	 * @param string $relatedModule
+	 * @return array $matchedRecordModels
 	 */
 	public function searchRecordsOnSequenceNumber($searchValue, $relatedModule) {
 		if (in_array($relatedModule, getInventoryModules())) {
@@ -189,8 +189,8 @@ class Products_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check the passed products are child products or not
-	 * @param <Array> $productIdsList
-	 * @return <Array>
+	 * @param array $productIdsList
+	 * @return array
 	 */
 	public function areChildProducts($productIdsList = array()) {
 		if ($productIdsList) {

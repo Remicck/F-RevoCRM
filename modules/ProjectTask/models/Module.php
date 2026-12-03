@@ -53,7 +53,7 @@ class ProjectTask_Module_Model extends Vtiger_Module_Model {
 }
 	/**
 	 * Function to check whether the module is summary view supported
-	 * @return <Boolean> - true/false
+	 * @return bool - true/false
 	 */
 	public function isSummaryViewSupported() {
 		return false;
@@ -61,7 +61,7 @@ class ProjectTask_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Function to get list of field for related list
-	 * @return <Array> empty array
+	 * @return array empty array
 	 */
 	public function getConfigureRelatedListFields(){
 		$relatedListFields = parent::getConfigureRelatedListFields();

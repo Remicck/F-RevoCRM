@@ -23,7 +23,7 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
 	 * Function to get the id of the Record
-	 * @return <Number> - Report Id
+	 * @return int|float - Report Id
 	 */
 	public function getId() {
 		return $this->get('rssid');
@@ -31,8 +31,8 @@ class Rss_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to set the id of the Record
-	 * @param <type> $value - id value
-	 * @return <Object> - current instance
+	 * @param mixed $value - id value
+	 * @return object - current instance
 	 */
 	public function setId($value) {
 		return $this->set('rssid', $value);
@@ -40,7 +40,7 @@ class Rss_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Fuction to get the Name of the Record
-	 * @return <String>
+	 * @return string
 	 */
 	function getName() {
 		return $this->get('rsstitle');
@@ -48,7 +48,7 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function to get Rss fetched object
-     * @return <object> - Rss Object
+     * @return object - Rss Object
      */
     public function getRssObject() { 
         return $this->get('rss');
@@ -56,7 +56,7 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function to set Rss Object
-     * @param <object> $rss - rss fetched object
+     * @param object $rss - rss fetched object
      */
     public function setRssObject($rss) {
         return $this->set('rss',$rss->items);
@@ -64,7 +64,7 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function to set Rss values
-     * @param <object> $rss - Rss fetched object
+     * @param object $rss - Rss fetched object
      */
     public function setRssValues($rss) {
         $this->set('rsstitle', $rss->channel["title"]);
@@ -124,9 +124,9 @@ class Rss_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get record instance by using id and moduleName
-	 * @param <Integer> $recordId
-	 * @param <String> $qualifiedModuleName
-	 * @return <Rss_Record_Model> RecordModel
+	 * @param int $recordId
+	 * @param string $qualifiedModuleName
+	 * @return Rss_Record_Model RecordModel
 	 */
 	static public function getInstanceById($recordId, $qualifiedModuleName = null) {
 		$db = PearDatabase::getInstance();
@@ -151,8 +151,8 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function to set the sender address to the record
-     * @param <array> $rssItems
-     * @return <array> $items
+     * @param array $rssItems
+     * @return array $items
      */
     public function setSenderInfo($rssItems) {
         $items = array();
@@ -166,8 +166,8 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
 	 * Function to get clean record instance by using moduleName
-	 * @param <String> $qualifiedModuleName
-	 * @return <Settings_SMSNotifier_Record_Model>
+	 * @param string $qualifiedModuleName
+	 * @return Settings_SMSNotifier_Record_Model
 	 */
 	static public function getCleanInstance($qualifiedModuleName) {
 		$recordModel = new self();
@@ -176,8 +176,8 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function to validate the rss url
-     * @param <string> $url
-     * @return <boolean> 
+     * @param string $url
+     * @return bool 
      */
     public function validateRssUrl($url) {
         $rss = fetch_feed_and_transform($url);
@@ -209,8 +209,8 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function to get html contents from feed
-     * @param <string> $url
-     * @return <string> html contents of url
+     * @param string $url
+     * @return string html contents of url
      */
     public function getHtmlFromUrl($url) {
         $html = file_get_html($url);

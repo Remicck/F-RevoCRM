@@ -2178,7 +2178,7 @@ class ReportRun extends CRMEntity {
 	 * @param mixed $module
 	 * @param mixed $user
 	 * @param mixed $scope
-	 * @return $query
+	 * @return mixed $query
 	 */
 	function getReportsNonAdminAccessControlQuery($module, $user, $scope = '') {
 		require('user_privileges/user_privileges_' . $user->id . '.php');

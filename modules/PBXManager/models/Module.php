@@ -12,7 +12,7 @@ class PBXManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check whether the module is an entity type module or not
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	public function isQuickCreateSupported() {
 		//PBXManager module is not enabled for quick create
@@ -41,7 +41,7 @@ class PBXManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Settings links
-	 * @return <Array>
+	 * @return array
 	 */
 	public function getSettingLinks(){
 		if(!$this->isEntityModule()) {
@@ -88,7 +88,7 @@ class PBXManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check whether the module is an entity type module or not
-	 * @return <Boolean> true/false
+	 * @return bool true/false
 	 */
 	function getUtilityActionsNames() {
 		return array('Import', 'Export', 'Merge');

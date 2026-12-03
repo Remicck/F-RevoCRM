@@ -20,14 +20,14 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Id
-	 * @return <Number> Profile Id
+	 * @return int|float Profile Id
 	 */
 	public function getId() {
 		return $this->get('profileid');
 	}
 	/**
 	 * Function to get the Id
-	 * @return <Number> Profile Id
+	 * @return int|float Profile Id
 	 */
 	protected function setId($id) {
 		$this->set('profileid', $id);
@@ -36,7 +36,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Profile Name
-	 * @return <String>
+	 * @return string
 	 */
 	public function getName() {
 		return $this->get('profilename');
@@ -44,7 +44,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the description of the Profile
-	 * @return <String>
+	 * @return string
 	 */
 	public function getDescription() {
 		return $this->get('description');
@@ -52,7 +52,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Edit View Url for the Profile
-	 * @return <String>
+	 * @return string
 	 */
 	public function getEditViewUrl() {
 		return '?module=Profiles&parent=Settings&view=Edit&record='.$this->getId();
@@ -60,7 +60,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Edit View Url for the Profile
-	 * @return <String>
+	 * @return string
 	 */
 	public function getDuplicateViewUrl() {
 		return '?module=Profiles&parent=Settings&view=Edit&from_record='.$this->getId();
@@ -68,7 +68,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Detail Action Url for the Profile
-	 * @return <String>
+	 * @return string
 	 */
 	public function getDeleteAjaxUrl() {
 		return '?module=Profiles&parent=Settings&action=DeleteAjax&record='.$this->getId();
@@ -76,7 +76,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Delete Action Url for the current profile
-	 * @return <String>
+	 * @return string
 	 */
 	public function getDeleteActionUrl() {
 		return 'index.php?module=Profiles&parent=Settings&view=DeleteAjax&record='.$this->getId();
@@ -654,7 +654,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the list view actions for the record
-	 * @return <Array> - Associate array of Vtiger_Link_Model instances
+	 * @return array - Associate array of Vtiger_Link_Model instances
 	 */
 	public function getRecordLinks() {
 
@@ -696,8 +696,8 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get all the profiles linked to the given role
-	 * @param <String> - $roleId
-	 * @return <Array> - Array of Settings_Profiles_Record_Model instances
+	 * @param string $roleId - $roleId
+	 * @return array - Array of Settings_Profiles_Record_Model instances
 	 */
 	public static function getAllByRole($roleId) {
 		$db = PearDatabase::getInstance();
@@ -721,7 +721,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get all the profiles
-	 * @return <Array> - Array of Settings_Profiles_Record_Model instances
+	 * @return array - Array of Settings_Profiles_Record_Model instances
 	 */
 	public static function getAll() {
 		$db = PearDatabase::getInstance();
@@ -740,7 +740,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the instance of Profile model, given profile id
-	 * @param <Integer> $profileId
+	 * @param int $profileId
 	 * @return Settings_Profiles_Record_Model instance, if exists. Null otherwise
 	 */
 	public static function getInstanceById($profileId) {
@@ -776,7 +776,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Detail Url for the current group
-	 * @return <String>
+	 * @return string
 	 */
     public function getDetailViewUrl() {
         return '?module=Profiles&parent=Settings&view=Detail&record=' . $this->getId();
@@ -812,8 +812,8 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get Users list from this Profile
-	 * @param <Boolean> $allUsers
-	 * @return <Array> list of user ids
+	 * @param bool $allUsers
+	 * @return array list of user ids
 	 */
 	public function getUsersList($allUsers = false) {
 		$db = PearDatabase::getInstance();

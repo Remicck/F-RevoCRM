@@ -348,7 +348,7 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Static Function to get the instance of Vtiger Module Model for the given id or name
-	 * @param mixed id or name of the module
+	 * @param mixed $value id or name of the module
 	 */
 	public static function getInstance($value) {
 		//TODO : add caching
@@ -462,9 +462,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the picklist value color
-	 * @param <string> $pickListFieldName
-	 * @param <integer> $pickListId
-	 * @return <string> $color
+	 * @param string $pickListFieldName
+	 * @param int $pickListId
+	 * @return string $color
 	 */
 	public static function getPicklistColor($pickListFieldName, $pickListId) {
 		$db = PearDatabase::getInstance();
@@ -483,8 +483,8 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the accesable picklist values for current user
-	 * @param <string> $name - picklist field name
-	 * @return <array> $picklistValues
+	 * @param string $name - picklist field name
+	 * @return array $picklistValues
 	 */
 	public static function getAccessiblePicklistValues($name) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -499,9 +499,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the picklist color map of all the picklist values for a field
-	 * @param <string> $fieldName - Picklist field name
-	 * @param <boolean> $key - to change key of the array
-	 * @return <array> $pickListColorMap
+	 * @param string $fieldName - Picklist field name
+	 * @param bool $key - to change key of the array
+	 * @return array $pickListColorMap
 	 */
 	public static function getPicklistColorMap($fieldName, $key = false) {
 		$db = PearDatabase::getInstance();
@@ -539,9 +539,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the picklist color for a picklist value
-	 * @param <string> $fieldName - picklist field name
-	 * @param <string> $fieldValue - picklist value
-	 * @return <string> $color
+	 * @param string $fieldName - picklist field name
+	 * @param string $fieldValue - picklist value
+	 * @return string $color
 	 */
 	public static function getPicklistColorByValue($fieldName, $fieldValue) {
 		$db = PearDatabase::getInstance();

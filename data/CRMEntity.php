@@ -855,8 +855,8 @@ class CRMEntity {
 
 	/**
 	 * Function returns the column alias for a field
-	 * @param <Array> $fieldinfo - field information
-	 * @return <String> field value
+	 * @param array $fieldinfo - field information
+	 * @return string field value
 	 */
 	protected function createColumnAliasForField($fieldinfo) {
 		return strtolower($fieldinfo['tablename'] . $fieldinfo['fieldname']);
@@ -864,8 +864,8 @@ class CRMEntity {
 
 	/**
 	 * Retrieve record information of the module
-	 * @param <Integer> $record - crmid of record
-	 * @param <String> $module - module name
+	 * @param int $record - crmid of record
+	 * @param string $module - module name
 	 */
 	function retrieve_entity_info($record, $module, $allowDeleted = false) {
 		global $adb, $log, $app_strings, $current_user;
@@ -1872,10 +1872,10 @@ class CRMEntity {
 
 	/**
 	 * Save the related module record information. Triggered from CRMEntity->saveentity method or updateRelations.php
-	 * @param String This module name
-	 * @param Integer This module record number
-	 * @param String Related module name
-	 * @param mixed Integer or Array of related module record number
+	 * @param String $module This module name
+	 * @param Integer $crmid This module record number
+	 * @param String $with_module Related module name
+	 * @param mixed $with_crmid Integer or Array of related module record number
 	 */
 	function save_related_module($module, $crmid, $with_module, $with_crmid) {
 		global $adb;
@@ -1904,10 +1904,10 @@ class CRMEntity {
 
 	/**
 	 * Delete the related module record information. Triggered from updateRelations.php
-	 * @param String This module name
-	 * @param Integer This module record number
-	 * @param String Related module name
-	 * @param mixed Integer or Array of related module record number
+	 * @param String $module This module name
+	 * @param Integer $crmid This module record number
+	 * @param String $with_module Related module name
+	 * @param mixed $with_crmid Integer or Array of related module record number
 	 */
 	function delete_related_module($module, $crmid, $with_module, $with_crmid) {
 		global $adb;
@@ -2181,9 +2181,9 @@ class CRMEntity {
 
 	/**
 	 * Move the related records of the specified list of id's to the given record.
-	 * @param String This module name
-	 * @param Array List of Entity Id's from which related records need to be transfered
-	 * @param Integer Id of the the Record to which the related records are to be moved
+	 * @param String $module This module name
+	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
+	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb, $log;
@@ -2784,7 +2784,7 @@ class CRMEntity {
 	/**
 	 * This function handles the import for uitype 10 fieldtype
 	 * @param string $module - the current module name
-	 * @param string fieldname - the related to field name
+	 * @param string $fieldname fieldname - the related to field name
 	 */
 	function add_related_to($module, $fieldname) {
 		global $adb, $imported_ids, $current_user;
@@ -2990,10 +2990,10 @@ class CRMEntity {
 
 	/**
 	 *
-	 * @param <type> $module
-	 * @param <type> $user
-	 * @param <type> $parentRole
-	 * @param <type> $userGroups
+	 * @param mixed $module
+	 * @param mixed $user
+	 * @param mixed $parentRole
+	 * @param mixed $userGroups
 	 */
 	function getNonAdminAccessQuery($module, $user, $parentRole, $userGroups) {
 		$query = $this->getNonAdminUserAccessQuery($user, $parentRole, $userGroups);
@@ -3008,9 +3008,9 @@ class CRMEntity {
 
 	/**
 	 *
-	 * @param <type> $user
-	 * @param <type> $parentRole
-	 * @param <type> $userGroups
+	 * @param mixed $user
+	 * @param mixed $parentRole
+	 * @param mixed $userGroups
 	 */
 	function getNonAdminUserAccessQuery($user, $parentRole, $userGroups) {
 		$query = "(SELECT $user->id as id) UNION (SELECT vtiger_user2role.userid AS userid FROM " .
@@ -3025,7 +3025,7 @@ class CRMEntity {
 
 	/**
 	 *Function to get all the users under groups
-	 * @param <type> $userGroups
+	 * @param mixed $userGroups
 	 */
 	function getNonAdminUserGroupAccessQuery($userGroups) {
 		$query .= " UNION (SELECT groupid FROM vtiger_groups WHERE groupid IN (".implode(",", $userGroups)."))";
@@ -3034,8 +3034,8 @@ class CRMEntity {
 
 	/**
 	 *
-	 * @param <type> $module
-	 * @param <type> $user
+	 * @param mixed $module
+	 * @param mixed $user
 	 */
 	function getNonAdminModuleAccessQuery($module, $user) {
 		require('user_privileges/sharing_privileges_' . $user->id . '.php');
@@ -3056,10 +3056,10 @@ class CRMEntity {
 
 	/**
 	 *
-	 * @param <type> $module
-	 * @param <type> $user
-	 * @param <type> $parentRole
-	 * @param <type> $userGroups
+	 * @param mixed $module
+	 * @param mixed $user
+	 * @param mixed $parentRole
+	 * @param mixed $userGroups
 	 */
 	protected function setupTemporaryTable($tableName, $tabId, $user, $parentRole, $userGroups) {
 		$module = null;
@@ -3243,11 +3243,11 @@ class CRMEntity {
 
 	/**
 	 * Function which will give the basic query to find duplicates
-	 * @param <String> $module
-	 * @param <String> $tableColumns
-	 * @param <String> $selectedColumns
-	 * @param <Boolean> $ignoreEmpty
-	 * @param <Array> $requiredTables
+	 * @param string $module
+	 * @param string $tableColumns
+	 * @param string $selectedColumns
+	 * @param bool $ignoreEmpty
+	 * @param array $requiredTables
 	 * @return string
 	 */
 	function getQueryForDuplicates($module, $tableColumns, $selectedColumns = '', $ignoreEmpty = false,$requiredTables = array()) {

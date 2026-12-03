@@ -261,7 +261,7 @@
          * Function to attach the image/file ids in retrieve/query operations
          * @param mixed $row
          * @param mixed $meta
-         * @return <array>
+         * @return array
          */
         static function sanitizeFileFieldsForIds($row, $meta) {
             $moduleFields = $meta->getModuleFields();

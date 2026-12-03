@@ -22,7 +22,7 @@ class Settings_Tags_Record_Model extends Settings_Vtiger_Record_Model {
     
     /**
 	 * Function to get the list view actions for the record
-	 * @return <Array> - Associate array of Vtiger_Link_Model instances
+	 * @return array - Associate array of Vtiger_Link_Model instances
 	 */
 	public function getRecordLinks() {
 

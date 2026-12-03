@@ -574,8 +574,8 @@ class Vtiger_MailScannerAction {
 
 	/**
 	 * Function to get Mail Sender's Name
-	 * @param <Vtiger_MailRecord Object> $mailrecord
-	 * @return <Array> containing First Name and Last Name
+	 * @param Vtiger_MailRecord $mailrecord Object> $mailrecord
+	 * @return array containing First Name and Last Name
 	 */
 	function getName($mailrecord) {
 		$name = $mailrecord->_fromname;

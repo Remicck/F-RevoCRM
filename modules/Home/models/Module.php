@@ -12,7 +12,7 @@ class Home_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the default view for the Home module
-	 * @return <String>
+	 * @return string
 	 */
 	public function getDefaultViewName() {
 		return 'DashBoard';
@@ -20,8 +20,8 @@ class Home_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns latest comments across CRM
-	 * @param <Vtiger_Paging_Model> $pagingModel
-	 * @return <Array>
+	 * @param Vtiger_Paging_Model $pagingModel
+	 * @return array
 	 */
 	public function getComments($pagingModel, $user, $dateFilter='') {
 		$db = PearDatabase::getInstance();
@@ -80,9 +80,9 @@ class Home_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns comments and recent activities across CRM
-	 * @param <Vtiger_Paging_Model> $pagingModel
-	 * @param <String> $type - comments, updates or all
-	 * @return <Array>
+	 * @param Vtiger_Paging_Model $pagingModel
+	 * @param string $type - comments, updates or all
+	 * @return array
 	 */
 	public function getHistory($pagingModel, $type='', $userId='', $dateFilter='') {
 		if(!$userId)	$userId	= 'all';
@@ -169,11 +169,11 @@ class Home_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the Calendar Events for the module
-	 * @param <String> $mode - upcoming/overdue mode
-	 * @param <Vtiger_Paging_Model> $pagingModel - $pagingModel
-	 * @param <String> $user - all/userid
-	 * @param <String> $recordId - record id
-	 * @return <Array>
+	 * @param string $mode - upcoming/overdue mode
+	 * @param Vtiger_Paging_Model $pagingModel - $pagingModel
+	 * @param string $user - all/userid
+	 * @param string $recordId - record id
+	 * @return array
 	 */
 	function getCalendarActivities($mode, $pagingModel, $user,$recordId=null) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();

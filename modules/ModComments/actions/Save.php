@@ -38,8 +38,8 @@ class ModComments_Save_Action extends Vtiger_Save_Action {
 	
 	/**
 	 * Function to save record
-	 * @param <Vtiger_Request> $request - values of the record
-	 * @return <RecordModel> - record Model of saved record
+	 * @param Vtiger_Request $request - values of the record
+	 * @return mixed - record Model of saved record
 	 */
 	public function saveRecord($request) {
 		$recordModel = $this->getRecordModelFromRequest($request);

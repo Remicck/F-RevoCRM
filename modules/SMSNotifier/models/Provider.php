@@ -12,8 +12,8 @@ class SMSNotifier_Provider_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get instance of provider model
-	 * @param <String> $providerName
-	 * @return <SMSNotifier_Provider_Model> provider object
+	 * @param string $providerName
+	 * @return SMSNotifier_Provider_Model provider object
 	 */
 	public static function getInstance($providerName) {
 		if(!empty($providerName)) {
@@ -26,7 +26,7 @@ class SMSNotifier_Provider_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get All providers
-	 * @return <Array> list of all providers <SMSNotifier_Provider_Model>
+	 * @return array list of all providers <SMSNotifier_Provider_Model>
 	 */
 	public static function getAll() {
 		$providers = array();

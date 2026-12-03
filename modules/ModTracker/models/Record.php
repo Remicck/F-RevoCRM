@@ -19,9 +19,9 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the history of updates on a record
-	 * @param <type> $record - Record model
-	 * @param <type> $limit - number of latest changes that need to retrieved
-	 * @return <array> - list of  ModTracker_Record_Model
+	 * @param mixed $record - Record model
+	 * @param mixed $limit - number of latest changes that need to retrieved
+	 * @return array - list of  ModTracker_Record_Model
 	 */
 	public static function getUpdates($parentRecordId, $pagingModel,$moduleName) {
 		if($moduleName == 'Calendar') {

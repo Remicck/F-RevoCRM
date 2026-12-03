@@ -379,7 +379,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	 * Returns the Parent for Tickets module
 	 * @global Users Instance $currentUserModel
 	 * @param Integer $parent - crmid of Parent
-	 * @param Email Address $from - Email Address of the received mail
+	 * @param mixed $from Email Address $from - Email Address of the received mail
 	 * @return Integer - Parent(crmid)
 	 */
 	public function setParentForHelpDesk($parent, $from) {
@@ -516,7 +516,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	 * Returns the List of Matching records with the Email Address
 	 * @global Users Instance $currentUserModel
 	 * @param String $module
-	 * @param Email Address $email
+	 * @param mixed $email Email Address $email
 	 * @return Array
 	 */
 	public function lookupModuleRecordsWithEmail($module, $email) {
@@ -571,8 +571,8 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 
 	/**
 	 * Function to lookup rel records(which supports emails only) of records
-	 * @param <string> $wsId
-	 * @return <array> $results
+	 * @param string $wsId
+	 * @return array $results
 	 */
 	public function lookupRelModuleRecords($wsId) {
 		$currentUser = vglobal('current_user');
