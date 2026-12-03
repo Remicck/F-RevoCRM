@@ -64,7 +64,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to delete the pdf template
-	 * @param type $recordIds
+	 * @param mixed $recordIds
 	 */
 	public function deleteRecord(Vtiger_Record_Model $recordModel) {
 		$recordId = $recordModel->getId();
@@ -74,7 +74,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to delete all the pdf templates
-	 * @param type $recordIds
+	 * @param mixed $recordIds
 	 */
 	public function deleteAllRecords() {
 		$db = PearDatabase::getInstance();
@@ -221,8 +221,8 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get module fields
-	 * @param type $module
-	 * @param type $currentUserModel
+	 * @param mixed $module
+	 * @param mixed $currentUserModel
 	 * @return <arrau>
 	 */
 	function getRelatedFields($module, $currentUserModel) {
@@ -258,8 +258,8 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get related module fields
-	 * @param type $relModule
-	 * @param type $user
+	 * @param mixed $relModule
+	 * @param mixed $user
 	 * @return null
 	 */
 
@@ -292,7 +292,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get module list which has the pdf field.
-	 * @return type
+	 * @return mixed
 	 */
 	public function getAllModuleList(){
 		$restrictedModulesList = array(

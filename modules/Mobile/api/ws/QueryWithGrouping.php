@@ -15,7 +15,9 @@ class Mobile_WS_QueryWithGrouping extends Mobile_WS_Query {
 	
 	private $queryModule;
 	
-	function processQueryResultRecord($record, $user) {
+	// 親（Mobile_WS_Query::processQueryResultRecord）と同じく参照渡しにしないと
+	// PHP 8 ではシグネチャ不一致の致命的エラーになる。
+	function processQueryResultRecord(&$record, $user) {
 		parent::processQueryResultRecord($record, $user);
 
 		if ($this->cachedDescribeInfo() === false) {

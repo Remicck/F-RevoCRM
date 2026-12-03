@@ -242,7 +242,7 @@ return $this->token."";
                     // skip this token
                     continue;
                 } else {                    $yy_yymore_patterns = array(
-        1 => "^([ \t\r\n]+)",
+        1 => "/^([ \t\r\n]+)/",
         4 => "",
     );
 

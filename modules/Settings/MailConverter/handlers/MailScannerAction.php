@@ -365,8 +365,8 @@ class Vtiger_MailScannerAction {
 	/**
 	 * Function to link email record to contact/account/lead
 	 * record if exists with same email id
-	 * @param type $mailscanner
-	 * @param type $mailrecord
+	 * @param mixed $mailscanner
+	 * @param mixed $mailrecord
 	 */
 	function linkMail($mailscanner, $mailrecord, $relatedTo) {
 		$fromemail = $mailrecord->_from[0];

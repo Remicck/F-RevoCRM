@@ -409,8 +409,8 @@ class Reports extends CRMEntity{
 	/**
 	 * Function returns the query object after joining necessary shared tables (users,groups,roles,rs) 
 	 * for a non admin user
-	 * @param type $queryObj
-	 * @return type
+	 * @param mixed $queryObj
+	 * @return mixed
 	 */
 	static function getReportSharingQuery($queryObj,$rpt_fldr_id = false){
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -731,7 +731,7 @@ class Reports extends CRMEntity{
 	/**
 	 *
 	 * @param String $module
-	 * @param type $blockIdList
+	 * @param mixed $blockIdList
 	 * @param Array $currentFieldList
 	 * @return Array
 	 */

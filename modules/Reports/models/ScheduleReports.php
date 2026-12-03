@@ -257,7 +257,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 	/**
 	 * Function gets the next trigger for the workflows
 	 * @global <String> $default_timezone
-	 * @return type
+	 * @return mixed
 	 */
 	function getNextTriggerTime() {
 		require_once 'modules/com_vtiger_workflow/VTWorkflowManager.inc';

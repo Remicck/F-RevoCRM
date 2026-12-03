@@ -145,8 +145,8 @@ class Emails extends CRMEntity {
 	/**
 	 * Function to get the array of record ids from a string pattern like "2@71|17@-1|120@15"
 	 * This will filter user record ids
-	 * @param type $recordIdsStr
-	 * @return type
+	 * @param mixed $recordIdsStr
+	 * @return mixed
 	 */
 	function getCRMIdsFromStringPattern($recordIdsStr) {
 		$recordIds = array();

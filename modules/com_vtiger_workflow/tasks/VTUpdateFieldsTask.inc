@@ -566,7 +566,7 @@ class VTUpdateFieldsTask extends VTTask {
 	/**
 	 * Function to calculate Product Unit Price.
 	 * Product Unit Price value converted with based product currency
-	 * @param type $fieldValue
+	 * @param mixed $fieldValue
 	 */
 	public function calculateProductUnitPrice($fieldValue) {
 		$currency_details = getAllCurrencies('all');

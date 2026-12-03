@@ -368,8 +368,8 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * function to delete the update workflow related to a field
-	 * @param type $moduleName
-	 * @param type $fieldName
+	 * @param mixed $moduleName
+	 * @param mixed $fieldName
 	 */
 	public static function deleteUpadateFieldWorkflow($moduleName, $fieldName) {
 		$ids = Settings_Workflows_Record_Model::getUpdateFieldTaskIdsForModule($moduleName, $fieldName);
@@ -395,8 +395,8 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the update field task ids from modulename and fieldname
-	 * @param type $moduleName
-	 * @param type $fieldName
+	 * @param mixed $moduleName
+	 * @param mixed $fieldName
 	 * @return $ids
 	 */
 	public static function getUpdateFieldTaskIdsForModule($moduleName, $fieldName) {

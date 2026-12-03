@@ -46,8 +46,8 @@ class Google_Map_Helper {
 
 	/**
 	 * get the location for the record based on the module type
-	 * @param type $request
-	 * @return type
+	 * @param mixed $request
+	 * @return mixed
 	 */
 	static function getLocation($request) {
 		$result = array();
@@ -70,8 +70,8 @@ class Google_Map_Helper {
 	/**
 	 * get location values for:
 	 * street, city, country
-	 * @param type $module
-	 * @return type
+	 * @param mixed $module
+	 * @return mixed
 	 */
     static function getLocationFields($module) {
         self::initializeSchema();

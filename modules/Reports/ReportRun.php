@@ -2175,9 +2175,9 @@ class ReportRun extends CRMEntity {
 	 * Fix for Case :- Report with One Primary Module, and Two Secondary modules, let's say for one of the
 	 * secondary module, non-admin user don't have permission, then reports is not showing the record even
 	 * the user has permission for another seconday module.
-	 * @param type $module
-	 * @param type $user
-	 * @param type $scope
+	 * @param mixed $module
+	 * @param mixed $user
+	 * @param mixed $scope
 	 * @return $query
 	 */
 	function getReportsNonAdminAccessControlQuery($module, $user, $scope = '') {

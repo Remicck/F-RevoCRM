@@ -840,7 +840,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to save user fields in vtiger_profile2field table
 	 * We need user field values to generating the Email Templates variable valuues.
-	 * @param type $profileId
+	 * @param mixed $profileId
 	 */
 	public function saveUserAccessbleFieldsIntoProfile2Field(){
 		$profileId = $this->getId();

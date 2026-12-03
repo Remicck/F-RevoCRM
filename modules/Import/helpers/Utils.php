@@ -234,8 +234,8 @@ class Import_Utils_Helper {
 
 	/**
 	 * To remove carriage return(\r) in end of every line and make the file neutral
-	 * @param type $uploadedFileName
-	 * @param type $temporaryFileName
+	 * @param mixed $uploadedFileName
+	 * @param mixed $temporaryFileName
 	 * @return boolean
 	 */
 	public static function neutralizeAndMoveFile($uploadedFileName, $temporaryFileName, $delimiter = ','){

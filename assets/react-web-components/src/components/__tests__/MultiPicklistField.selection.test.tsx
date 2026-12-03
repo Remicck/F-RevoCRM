@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { describe, it, expect, vi, beforeAll, afterEach } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { MultiPicklistField } from "../MultiPicklistField";

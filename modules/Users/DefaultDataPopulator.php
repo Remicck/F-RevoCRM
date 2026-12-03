@@ -17,6 +17,12 @@ require_once('include/utils/utils.php');
  */
 class DefaultDataPopulator extends CRMEntity {
 
+	/**
+	 * 宣言せずに代入していた（PHP 8.2 以降は動的プロパティとして非推奨）。
+	 * @var PearDatabase
+	 */
+	public $db;
+
         function __construct() {
             $this->log = Logger::getLogger('DefaultDataPopulator');
             $this->db = PearDatabase::getInstance();

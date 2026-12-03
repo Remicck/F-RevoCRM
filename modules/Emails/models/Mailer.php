@@ -29,8 +29,8 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 
 	/**
 	 * Function to replace space with %20 to make image url as valid
-	 * @param type $htmlContent
-	 * @return type
+	 * @param mixed $htmlContent
+	 * @return mixed
 	 */
 	public static function makeImageURLValid($htmlContent) {
 		$doc = new DOMDocument();
@@ -69,7 +69,7 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 
 	/**
 	 * Function generates randomId with host details
-	 * @return type
+	 * @return mixed
 	 */
 	public static function generateMessageID() {
 		$generateId = sprintf("<%s.%s@%s>", base_convert(microtime(), 10, 36), base_convert(bin2hex(openssl_random_pseudo_bytes(8)), 16, 36), gethostname());
@@ -79,7 +79,7 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 	/**
 	 * Function inserts new message for a crmid which was not present in 
 	 * below table
-	 * @param type $crmId
+	 * @param mixed $crmId
 	 */
 	public static function updateMessageIdByCrmId($messageId, $crmId) {
 		$db = PearDatabase::getInstance();

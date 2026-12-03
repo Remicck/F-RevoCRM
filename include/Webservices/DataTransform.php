@@ -259,8 +259,8 @@
         
         /**
          * Function to attach the image/file ids in retrieve/query operations
-         * @param type $row
-         * @param type $meta
+         * @param mixed $row
+         * @param mixed $meta
          * @return <array>
          */
         static function sanitizeFileFieldsForIds($row, $meta) {

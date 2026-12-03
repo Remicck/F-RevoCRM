@@ -1,0 +1,17 @@
+<?php
+
+// PHPStan 用の stub（解析時だけ読み込まれ、実行時には使われない）。
+// コア（includes/ vtlib/ modules/Vtiger/）は改変しない方針のため、コアの PHPDoc が
+// 誤っていて解析を誤らせるものは、ここで正しい型を与えて上書きする。
+// 宣言（引数の数・既定値）は本体と同じにし、型の PHPDoc だけを変えること。
+
+/**
+ * グローバル変数を取得・設定する（includes/runtime/Globals.php）。
+ * 本体の PHPDoc は `@param type $key`（テンプレートの書き残し）で、
+ * 「type クラスを渡せ」と解釈されて正しい呼び出しまで指摘されていた。
+ *
+ * @param string $key
+ * @param mixed $value
+ * @return mixed
+ */
+function vglobal($key, $value = null) {}

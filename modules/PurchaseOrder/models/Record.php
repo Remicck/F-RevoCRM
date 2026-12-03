@@ -15,7 +15,7 @@ class PurchaseOrder_Record_Model extends Inventory_Record_Model {
 	
 	/**
 	 * This Function adds the specified product quantity to the Product Quantity in Stock
-	 * @param type $recordId
+	 * @param mixed $recordId
 	 */
 	function addStockToProducts($recordId) {
 		$db = PearDatabase::getInstance();
@@ -36,7 +36,7 @@ class PurchaseOrder_Record_Model extends Inventory_Record_Model {
 	
 	/**
 	 * This Function returns the current status of the specified Purchase Order.
-	 * @param type $purchaseOrderId
+	 * @param mixed $purchaseOrderId
 	 * @return <String> PurchaseOrderStatus
 	 */
 	function getPurchaseOrderStatus($purchaseOrderId){

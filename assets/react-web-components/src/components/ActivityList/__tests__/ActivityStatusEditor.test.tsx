@@ -1,6 +1,5 @@
-import React from "react";
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ActivityStatusEditor } from "../ActivityStatusEditor";
 import { StatusOption } from "@/types/activity";
@@ -334,10 +333,8 @@ describe("ActivityStatusEditor", () => {
 
     it("shows loading spinner while saving", async () => {
       const user = userEvent.setup();
-      let resolveSave: () => void;
-      const savePromise = new Promise<void>((resolve) => {
-        resolveSave = resolve;
-      });
+      // 解決しない Promise を返し、保存中のままにする
+      const savePromise = new Promise<void>(() => {});
       mockOnSave.mockReturnValue(savePromise);
 
       render(

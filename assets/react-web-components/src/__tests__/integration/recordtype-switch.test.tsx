@@ -4,25 +4,19 @@
  * RecordTypeフィールドの選択によるフィールド表示切り替えの
  * 統合テスト
  */
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import {
-  render,
-  screen,
-  fireEvent,
-  waitFor,
-  act,
-} from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { describe, it, expect, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
 import { FieldRenderer } from "../../components/FieldRenderer";
-import { UI_TYPES, FieldDefinition } from "../../types/field";
+import { UI_TYPES, type FieldInfo } from "../../types/field";
 
 // RecordTypeフィールドのモック
-const mockRecordTypeField: FieldDefinition = {
+const mockRecordTypeField: FieldInfo = {
   name: "record_type",
   label: "レコードタイプ",
   uitype: UI_TYPES.PICKLIST,
   mandatory: true,
   readonly: false,
+  fieldinfo: { type: "string" },
   picklistValues: [
     { value: "type_a", label: "タイプA" },
     { value: "type_b", label: "タイプB" },
@@ -31,13 +25,14 @@ const mockRecordTypeField: FieldDefinition = {
 };
 
 // タイプ別フィールド定義
-const typeAFields: FieldDefinition[] = [
+const typeAFields: FieldInfo[] = [
   {
     name: "field_a1",
     label: "タイプAフィールド1",
     uitype: UI_TYPES.STRING,
     mandatory: true,
     readonly: false,
+    fieldinfo: { type: "string" },
   },
   {
     name: "field_a2",
@@ -45,16 +40,18 @@ const typeAFields: FieldDefinition[] = [
     uitype: UI_TYPES.NUMBER,
     mandatory: false,
     readonly: false,
+    fieldinfo: { type: "string" },
   },
 ];
 
-const typeBFields: FieldDefinition[] = [
+const typeBFields: FieldInfo[] = [
   {
     name: "field_b1",
     label: "タイプBフィールド1",
     uitype: UI_TYPES.DATE,
     mandatory: true,
     readonly: false,
+    fieldinfo: { type: "string" },
   },
   {
     name: "field_b2",
@@ -62,16 +59,18 @@ const typeBFields: FieldDefinition[] = [
     uitype: UI_TYPES.BOOLEAN,
     mandatory: false,
     readonly: false,
+    fieldinfo: { type: "string" },
   },
 ];
 
-const typeCFields: FieldDefinition[] = [
+const typeCFields: FieldInfo[] = [
   {
     name: "field_c1",
     label: "タイプCフィールド1",
     uitype: UI_TYPES.TEXTAREA,
     mandatory: false,
     readonly: false,
+    fieldinfo: { type: "string" },
   },
 ];
 
@@ -98,7 +97,7 @@ const RecordTypeForm = ({
   };
 
   // 選択されたRecordTypeに応じたフィールド
-  const getFieldsForType = (): FieldDefinition[] => {
+  const getFieldsForType = (): FieldInfo[] => {
     switch (recordType) {
       case "type_a":
         return typeAFields;
@@ -187,7 +186,7 @@ describe("RecordType 切り替え統合テスト", () => {
       render(<RecordTypeForm onRecordTypeChange={onRecordTypeChange} />);
 
       // 直接状態を変更するテスト（ピックリストの内部実装に依存しない）
-      const dynamicFields = screen.getByTestId("dynamic-fields");
+      screen.getByTestId("dynamic-fields");
 
       // コンポーネントの再レンダリングをシミュレート
       // 実際のテストではuseStateの更新をトリガー

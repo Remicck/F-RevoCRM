@@ -3,25 +3,23 @@
  *
  * フォーム入力からAPI保存までのエンドツーエンドテスト
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import {
-  render,
-  screen,
-  fireEvent,
-  waitFor,
-  act,
-} from "@testing-library/react";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import type { FieldInfo } from "@/types/field";
+import type { UseQuickCreateSaveResult } from "@/types/quickcreate";
+import type { UseQuickCreateFieldsResultExtended } from "@/components/QuickCreate/hooks/useQuickCreateFields";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QuickCreate } from "../../components/QuickCreate";
 
 // モックフィールドデータ
-const mockFields = [
+const mockFields: FieldInfo[] = [
   {
     name: "accountname",
     label: "顧客企業名",
     uitype: "1",
     mandatory: true,
     readonly: false,
+    fieldinfo: { type: "string" },
     maxlength: 100,
   },
   {
@@ -30,6 +28,7 @@ const mockFields = [
     uitype: "11",
     mandatory: false,
     readonly: false,
+    fieldinfo: { type: "string" },
   },
   {
     name: "website",
@@ -37,23 +36,27 @@ const mockFields = [
     uitype: "17",
     mandatory: false,
     readonly: false,
+    fieldinfo: { type: "string" },
   },
 ];
 
 // useQuickCreateFieldsのモック
-const mockUseQuickCreateFields = vi.fn(() => ({
-  fields: mockFields,
-  loading: false,
-  error: null,
-  editViewUrl: "index.php?module=Accounts&view=Edit",
-  moduleLabel: "顧客企業",
-  picklistDependency: undefined,
-}));
+// QuickCreate は refetch を使わないため、モックでは省く
+const mockUseQuickCreateFields = vi.fn(
+  (): Omit<UseQuickCreateFieldsResultExtended, "refetch"> => ({
+    fields: mockFields,
+    loading: false,
+    error: null,
+    editViewUrl: "index.php?module=Accounts&view=Edit",
+    moduleLabel: "顧客企業",
+    picklistDependency: undefined,
+  }),
+);
 
 // useQuickCreateSaveのモック
 const mockSave = vi.fn();
 const mockClearError = vi.fn();
-const mockUseQuickCreateSave = vi.fn(() => ({
+const mockUseQuickCreateSave = vi.fn((): UseQuickCreateSaveResult => ({
   save: mockSave,
   isSaving: false,
   error: null,
@@ -363,13 +366,14 @@ describe("複数モジュール間のQuickCreate", () => {
     expect(screen.getByText("クイック作成 顧客企業")).toBeInTheDocument();
 
     // Contactsモジュールに切り替え
-    const contactFields = [
+    const contactFields: FieldInfo[] = [
       {
         name: "firstname",
         label: "名",
         uitype: "1",
         mandatory: false,
         readonly: false,
+        fieldinfo: { type: "string" },
       },
       {
         name: "lastname",
@@ -377,6 +381,7 @@ describe("複数モジュール間のQuickCreate", () => {
         uitype: "1",
         mandatory: true,
         readonly: false,
+        fieldinfo: { type: "string" },
       },
     ];
 

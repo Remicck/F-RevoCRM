@@ -17,7 +17,7 @@ class DateTimeField {
 
 	/**
 	 *
-	 * @param type $value
+	 * @param mixed $value
 	 */
 	public function __construct($value) {
 		if(empty($value)) {
@@ -161,9 +161,9 @@ class DateTimeField {
 	/**
 	 *
 	 * @global Users $current_user
-	 * @param type $date
+	 * @param mixed $date
 	 * @param Users $user
-	 * @return type
+	 * @return mixed
 	 */
 	public static function convertToUserFormat($date, $user = null) {
 		global $current_user;
@@ -179,8 +179,8 @@ class DateTimeField {
 
     /**
      *
-     * @param type $date
-     * @param type $format
+     * @param mixed $date
+     * @param mixed $format
      *
      * @return string
      */
@@ -232,7 +232,7 @@ class DateTimeField {
 	/**
 	 *
 	 * @global Users $current_user
-	 * @param type $value
+	 * @param mixed $value
 	 * @param Users $user
 	 */
 	public static function convertToUserTimeZone($value, $user = null ) {
@@ -247,7 +247,7 @@ class DateTimeField {
 	/**
 	 *
 	 * @global Users $current_user
-	 * @param type $value
+	 * @param mixed $value
 	 * @param Users $user
 	 */
 	public static function convertToDBTimeZone( $value, $user = null ) {
@@ -262,9 +262,9 @@ class DateTimeField {
 
 	/**
 	 *
-	 * @param type $time
-	 * @param type $sourceTimeZoneName
-	 * @param type $targetTimeZoneName
+	 * @param mixed $time
+	 * @param mixed $sourceTimeZoneName
+	 * @param mixed $targetTimeZoneName
 	 * @return DateTime
 	 */
 	public static function convertTimeZone($time, $sourceTimeZoneName, $targetTimeZoneName) {

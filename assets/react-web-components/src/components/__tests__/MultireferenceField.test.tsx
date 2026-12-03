@@ -253,7 +253,7 @@ describe("MultireferenceField", () => {
     const onChange = vi.fn();
 
     // 最初のレコードを選択済み状態で開始
-    const { rerender } = render(
+    render(
       <MultireferenceField
         {...defaultProps}
         value="1"

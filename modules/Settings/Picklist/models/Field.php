@@ -22,9 +22,9 @@ class Settings_Picklist_Field_Model extends Vtiger_Field_Model {
 
     /**
      * Function which will give the picklistvalues for given roleids
-     * @param type $roleIdList -- array of role ids
-     * @param type $groupMode -- Intersection/Conjuction , intersection will give only picklist values that exist for all roles
-     * @return type -- array
+     * @param mixed $roleIdList -- array of role ids
+     * @param mixed $groupMode -- Intersection/Conjuction , intersection will give only picklist values that exist for all roles
+     * @return mixed -- array
      */
     public function getPicklistValues() {
         list($roleIdList, $groupMode) = func_get_args();
@@ -103,8 +103,8 @@ class Settings_Picklist_Field_Model extends Vtiger_Field_Model {
 
 	/**
      * Function which will give the editable picklist values for a field
-     * @param type $fieldName -- string
-     * @return type -- array of values
+     * @param mixed $fieldName -- string
+     * @return mixed -- array of values
      */
 	public function getEditablePicklistValues(){
             list($fieldName) = func_get_args();
@@ -130,8 +130,8 @@ class Settings_Picklist_Field_Model extends Vtiger_Field_Model {
 
 	/**
      * Function which will give the non editable picklist values for a field
-     * @param type $fieldName -- string
-     * @return type -- array of values
+     * @param mixed $fieldName -- string
+     * @return mixed -- array of values
      */
 	public static function getNonEditablePicklistValues($fieldName){
 		$cache = Vtiger_Cache::getInstance();

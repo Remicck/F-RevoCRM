@@ -135,7 +135,7 @@ class Reports_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function is a callback from Vtiger_Link model to check permission for the links
-	 * @param type $linkData
+	 * @param mixed $linkData
 	 */
 	public static function checkLinkAccess($linkData) {
 		$privileges = Users_Privileges_Model::getCurrentUserPrivilegesModel();

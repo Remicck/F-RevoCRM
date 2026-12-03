@@ -21,7 +21,7 @@ class Inventory_ProductsPopup_View extends Vtiger_Popup_View {
 	
 	/**
 	 * Function returns module name for which Popup will be initialized
-	 * @param type $request
+	 * @param mixed $request
 	 */
 	function getModule($request) {
 		return 'Products';

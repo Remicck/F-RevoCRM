@@ -102,7 +102,7 @@ class Google_Utils_Helper {
     /**
      * To get users currently in sync with Google
      * @global type $adb
-     * @return type
+     * @return mixed
      */
     public static function getSyncUsers(){
         global $adb;

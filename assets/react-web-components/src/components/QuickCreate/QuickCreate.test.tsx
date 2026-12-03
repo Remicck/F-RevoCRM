@@ -1,16 +1,20 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import type { FieldInfo } from "@/types/field";
+import type { UseQuickCreateSaveResult } from "@/types/quickcreate";
+import type { UseQuickCreateFieldsResultExtended } from "./hooks/useQuickCreateFields";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QuickCreate } from "./QuickCreate";
 
 // モックフィールドデータ
-const mockFields = [
+const mockFields: FieldInfo[] = [
   {
     name: "accountname",
     label: "顧客企業名",
     uitype: "1",
     mandatory: true,
     readonly: false,
+    fieldinfo: { type: "string" },
     maxlength: 100,
   },
   {
@@ -19,6 +23,7 @@ const mockFields = [
     uitype: "11",
     mandatory: false,
     readonly: false,
+    fieldinfo: { type: "string" },
   },
   {
     name: "email1",
@@ -26,23 +31,27 @@ const mockFields = [
     uitype: "13",
     mandatory: false,
     readonly: false,
+    fieldinfo: { type: "string" },
   },
 ];
 
 // useQuickCreateFieldsのモック
-const mockUseQuickCreateFields = vi.fn(() => ({
-  fields: mockFields,
-  loading: false,
-  error: null,
-  editViewUrl: "index.php?module=Accounts&view=Edit",
-  moduleLabel: "顧客企業",
-  picklistDependency: undefined,
-}));
+// QuickCreate は refetch を使わないため、モックでは省く
+const mockUseQuickCreateFields = vi.fn(
+  (): Omit<UseQuickCreateFieldsResultExtended, "refetch"> => ({
+    fields: mockFields,
+    loading: false,
+    error: null,
+    editViewUrl: "index.php?module=Accounts&view=Edit",
+    moduleLabel: "顧客企業",
+    picklistDependency: undefined,
+  }),
+);
 
 // useQuickCreateSaveのモック
 const mockSave = vi.fn();
 const mockClearError = vi.fn();
-const mockUseQuickCreateSave = vi.fn(() => ({
+const mockUseQuickCreateSave = vi.fn((): UseQuickCreateSaveResult => ({
   save: mockSave,
   isSaving: false,
   error: null,

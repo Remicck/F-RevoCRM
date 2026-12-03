@@ -58,7 +58,7 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Tickets grouped by Status
-	 * @param type $data
+	 * @param mixed $data
 	 * @return <Array>
 	 */
 	public function getOpenTickets() {
@@ -87,7 +87,7 @@ class HelpDesk_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns Tickets grouped by Status
-	 * @param type $data
+	 * @param mixed $data
 	 * @return <Array>
 	 */
 	public function getTicketsByStatus($owner, $dateFilter) {

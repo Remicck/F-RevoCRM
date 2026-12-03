@@ -166,7 +166,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to store the login history
-	 * @param type $username
+	 * @param mixed $username
 	 */
 	public function saveLoginHistory($username, $isCustomerPortal = false, $loginType = 'password'){
 		$adb = PearDatabase::getInstance();
@@ -191,7 +191,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to store the logout history
-	 * @param type $username
+	 * @param mixed $username
 	 */
 	public function saveLogoutHistory($isCustomerPortal = false){
 		$adb = PearDatabase::getInstance();
@@ -217,7 +217,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to store the login error history
-	 * @param type $username
+	 * @param mixed $username
 	 */
 	public function saveLoginErrorHistory($username, $isCustomerPortal = false){
 		$adb = PearDatabase::getInstance();
@@ -350,7 +350,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get active block name of module
-	 * @return type
+	 * @return mixed
 	 */
 	public function getSettingsActiveBlock($viewName) {
 		$blocksList = array('Edit'			=> array('block' => 'LBL_USER_MANAGEMENT', 'menu' => 'LBL_USERS'),

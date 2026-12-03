@@ -67,7 +67,7 @@ describe("TranslationContext", () => {
 
     it("API成功時に翻訳データを表示", async () => {
       vi.mocked(fetchTranslations).mockResolvedValue({
-        success: true,
+        timestamp: "2026-01-01 00:00:00",
         module: "Vtiger",
         language: "ja_jp",
         translations: {
@@ -151,7 +151,7 @@ describe("TranslationContext", () => {
 
     it("language プロパティを設定可能", async () => {
       vi.mocked(fetchTranslations).mockResolvedValue({
-        success: true,
+        timestamp: "2026-01-01 00:00:00",
         module: "Vtiger",
         language: "en_us",
         translations: {
@@ -174,7 +174,7 @@ describe("TranslationContext", () => {
 
     it("module プロパティでAPIリクエストを制御", async () => {
       vi.mocked(fetchTranslations).mockResolvedValue({
-        success: true,
+        timestamp: "2026-01-01 00:00:00",
         module: "Potentials",
         language: "ja_jp",
         translations: { Vtiger: {}, Potentials: {} },
@@ -321,7 +321,7 @@ describe("TranslationContext", () => {
       vi.mocked(fetchTranslations).mockImplementation(() => {
         callCount++;
         return Promise.resolve({
-          success: true,
+          timestamp: "2026-01-01 00:00:00",
           module: "Vtiger",
           language: "ja_jp",
           translations: {

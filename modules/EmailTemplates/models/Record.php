@@ -29,7 +29,7 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to delete the email template
-	 * @param type $recordIds
+	 * @param mixed $recordIds
 	 */
 	public function delete(){
 		$this->getModule()->deleteRecord($this);
@@ -37,7 +37,7 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to delete all the email templates
-	 * @param type $recordIds
+	 * @param mixed $recordIds
 	 */
 	public function deleteAllRecords(){
 		$this->getModule()->deleteAllRecords();
@@ -54,7 +54,7 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get the Email Template Record
-	 * @param type $record
+	 * @param mixed $record
 	 * @return <EmailTemplate_Record_Model>
 	 */
 	

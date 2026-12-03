@@ -11,7 +11,7 @@ class Settings_LoginHistory_ListView_Model extends Settings_Vtiger_ListView_Mode
 
 	/**
 	 * Funtion to get the Login history basic query
-	 * @return type
+	 * @return mixed
 	 */
     public function getBasicListQuery() {
         $db = PearDatabase::getInstance();

@@ -13,7 +13,7 @@ class PriceBooks_Relation_Model extends Vtiger_Relation_Model{
 	/**
 	 * Function returns the Query for the relationhips
 	 * @param <Vtiger_Record_Model> $recordModel
-	 * @param type $actions
+	 * @param mixed $actions
 	 * @return <String>
 	 */
 	public function getQuery($recordModel, $actions=false){

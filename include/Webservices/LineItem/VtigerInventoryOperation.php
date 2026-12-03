@@ -219,8 +219,8 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 	/**
 	 * function to display discounts,taxes and adjustments
-	 * @param type $element
-	 * @return type
+	 * @param mixed $element
+	 * @return mixed
 	 */
 	protected function sanitizeInventoryForInsert($element) {
 

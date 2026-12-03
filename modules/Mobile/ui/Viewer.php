@@ -13,7 +13,9 @@ include_once 'includes/runtime/Viewer.php';
 class Mobile_UI_Viewer extends Vtiger_Viewer{
 
 	private $parameters = array();
-	function assign($key, $value) {
+	// 親（Vtiger_Viewer::assign）と引数をそろえないと PHP 8 ではシグネチャ不一致の致命的エラーになる。
+	// $nocache はここでは使わない。
+	function assign($key, $value = null, $nocache = false) {
 		$this->parameters[$key] = $value;
 	}
 

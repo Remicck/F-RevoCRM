@@ -1,0 +1,109 @@
+name: PHPStan
+
+# PR 時と手動実行で、PHP の静的解析 (PHPStan, level 9) を回す。
+# 既存コードの指摘は phpstan-baseline.php に記録して許容し、次の場合に落とす。
+#   1. 新しい指摘が増えた (baseline に無い指摘が出た)
+#   2. 直した指摘が baseline に残っている (`composer phpstan:baseline` で作り直す)
+#   3. baseline の指摘件数が base ブランチより増えた (新しい指摘を baseline に足して黙らせていないか)
+# 型を付けて指摘を直し、baseline の件数を減らしていく。0 件になれば level 9 (strict) で通る状態。
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# 同一 PR で新しい push があったら古い実行はキャンセルする
+concurrency:
+  group: phpstan-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phpstan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # 解析するだけなので読み取りのみ (PHPUnit: .github/workflows/phpunit.yml と同じ方針)
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # composer.json の config.platform.php (8.3.0) と phpstan.neon の phpVersion (80300) に合わせる。
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, imap, mbstring, intl, zip, gd
+          coverage: none
+
+      # ダウンロード済みパッケージをキャッシュする (理由は phpunit.yml の同じステップを参照)
+      - name: composer のキャッシュディレクトリを取得
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache composer downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-php83-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-php83-
+
+      - name: composer install
+        run: composer install --no-interaction --no-progress
+
+      # phpstan.neon の bootstrapFiles (vtlib/Vtiger/Utils.php) が config.inc.php を読むため、
+      # テンプレートから生成する。解析で DB には接続しないため接続情報はダミーで良い。
+      # (phpunit.yml の同じステップと同じ内容)
+      - name: config.inc.php を生成
+        run: |
+          sed -e "s#_DBC_SERVER_#127.0.0.1#g" \
+              -e "s#_DBC_PORT_#3306#g" \
+              -e "s#_DBC_USER_#ci#g" \
+              -e "s#_DBC_PASS_#ci#g" \
+              -e "s#_DBC_NAME_#frevocrm#g" \
+              -e "s#_DBC_TYPE_#mysqli#g" \
+              -e "s#_DB_STAT_#true#g" \
+              -e "s#_SITE_URL_#http://localhost#g" \
+              -e "s#_VT_ROOTDIR_#${GITHUB_WORKSPACE}/#g" \
+              -e "s#_VT_CACHEDIR_#cache/#g" \
+              -e "s#_VT_TMPDIR_#cache/images/#g" \
+              -e "s#_VT_UPLOADDIR_#storage/#g" \
+              -e "s#_MASTER_CURRENCY_#Japan, Yen#g" \
+              -e "s#_VT_CHARSET_#UTF-8#g" \
+              -e "s#_VT_DEFAULT_LANGUAGE_#ja_jp#g" \
+              -e "s#_VT_APP_UNIQKEY_#0123456789abcdef0123456789abcdef#g" \
+              -e "s#_USER_SUPPORT_EMAIL_#support@example.com#g" \
+              config.template.php > config.inc.php
+
+      # --error-format=github で、指摘が PR の該当行に注釈として表示される
+      - name: PHPStan 実行
+        run: composer phpstan -- --no-progress --error-format=github
+
+      - name: baseline の件数が増えていないか確認
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          count_baseline() {
+            php -r '$b = require $argv[1]; echo array_sum(array_column($b["parameters"]["ignoreErrors"], "count"));' "$1"
+          }
+          head_count="$(count_baseline phpstan-baseline.php)"
+          git fetch --no-tags --depth=1 origin "$BASE_REF"
+          if ! git show "origin/${BASE_REF}:phpstan-baseline.php" > "$RUNNER_TEMP/base-baseline.php" 2>/dev/null; then
+            echo "base ブランチに phpstan-baseline.php が無いため比較しません (導入時)。"
+            echo "## PHPStan baseline: ${head_count} 件 (base との比較なし)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          base_count="$(count_baseline "$RUNNER_TEMP/base-baseline.php")"
+          diff=$((head_count - base_count))
+          if [ "$diff" -gt 0 ]; then icon="❌"; elif [ "$diff" -lt 0 ]; then icon="🎉"; else icon="✅"; fi
+          {
+            echo "## ${icon} PHPStan baseline"
+            echo ""
+            echo "| base (${BASE_REF}) | この PR | 差 |"
+            echo "|---:|---:|---:|"
+            echo "| ${base_count} | ${head_count} | ${diff} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$diff" -gt 0 ]; then
+            echo "::error file=phpstan-baseline.php::baseline の指摘件数が ${BASE_REF} より ${diff} 件増えています (${base_count} → ${head_count})。新しい指摘は baseline に足さず、コードを直してください。"
+            exit 1
+          fi

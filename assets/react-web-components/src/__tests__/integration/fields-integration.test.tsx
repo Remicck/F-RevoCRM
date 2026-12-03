@@ -4,16 +4,10 @@
  * APIレスポンスからFieldRendererでのフィールド描画までの
  * エンドツーエンドの統合テスト
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import {
-  render,
-  screen,
-  act,
-  waitFor,
-  fireEvent,
-} from "@testing-library/react";
+import { describe, it, expect, vi } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { FieldRenderer } from "../../components/FieldRenderer";
-import { UI_TYPES, FieldDefinition } from "../../types/field";
+import type { FieldInfo } from "../../types/field";
 
 // モックAPIレスポンス（実際のGetFields APIレスポンス形式）
 const mockGetFieldsResponse = {
@@ -93,8 +87,8 @@ const mockGetFieldsResponse = {
   ],
 };
 
-// APIフィールド→FieldDefinition変換関数（useQuickCreateFieldsと同等のロジック）
-const convertApiFieldToDefinition = (apiField: any): FieldDefinition => ({
+// APIフィールド→FieldInfo変換関数（useQuickCreateFieldsと同等のロジック）
+const convertApiFieldToDefinition = (apiField: any): FieldInfo => ({
   name: apiField.name,
   label: apiField.label,
   uitype: apiField.uitype,
@@ -216,7 +210,7 @@ describe("GetFields API + FieldRenderer 統合テスト", () => {
       const values: Record<string, any> = {};
       const onChange = vi.fn();
 
-      const { container } = render(
+      render(
         <div>
           {fields.map((field) => (
             <FieldRenderer

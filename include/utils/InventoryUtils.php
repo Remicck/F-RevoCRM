@@ -1615,7 +1615,7 @@ function getCurrencyId($fieldValue) {
 /**
  * Function used to get the lineitems fields
  * @global type $adb
- * @return type <array> - list of lineitem fields
+ * @return mixed <array> - list of lineitem fields
  */
 function getLineItemFields(){
 	global $adb;

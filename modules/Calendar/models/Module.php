@@ -773,7 +773,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to delete shared users
-	 * @param type $currentUserId
+	 * @param mixed $currentUserId
 	 */
 	public function deleteSharedUsers($currentUserId){
 		$db = PearDatabase::getInstance();
@@ -783,8 +783,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to insert shared users
-	 * @param type $currentUserId
-	 * @param type $sharedIds
+	 * @param mixed $currentUserId
+	 * @param mixed $sharedIds
 	 */
 	public function insertSharedUsers($currentUserId, $sharedIds, $sharedType = FALSE){
 		$db = PearDatabase::getInstance();
@@ -798,8 +798,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get shared type
-	 * @param type $currentUserId
-	 * @param type $sharedIds
+	 * @param mixed $currentUserId
+	 * @param mixed $sharedIds
 	 */
 	public static function getSharedType($currentUserId){
 		$db = PearDatabase::getInstance();

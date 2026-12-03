@@ -51,7 +51,7 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 	/**
 	 * Function to extract operation argument from request.
 	 * @param Vtiger_Request $request
-	 * @return type
+	 * @return mixed
 	 */
 	public function getOperationArg(Vtiger_Request $request) {
 		return $request->get('_operationarg');

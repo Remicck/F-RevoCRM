@@ -294,8 +294,8 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
      * Function to remove empty mandatory fields from record as vtws_revise will
      * fail if we have empty mandaoty fields in record
      * @global type $adb
-     * @param type $records
-     * @param type $user
+     * @param mixed $records
+     * @param mixed $user
      * @return $records
      */
     function removeMandatoryEmptyFields($records,$user){

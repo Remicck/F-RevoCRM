@@ -313,8 +313,8 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
     
     /**
      * Function to get the file content
-     * @param type $id
-     * @return type
+     * @param mixed $id
+     * @return mixed
      * @throws WebServiceException
      */
     public function file_retrieve($crmid, $elementType, $attachmentId=false){

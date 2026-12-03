@@ -19,7 +19,7 @@ class Inventory_ProductsPopupAjax_View extends Inventory_ProductsPopup_View {
 	
 	/**
 	 * Function returns module name for which Popup will be initialized
-	 * @param type $request
+	 * @param mixed $request
 	 */
 	public function getModule($request) {
 		return 'Products';

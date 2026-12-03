@@ -470,7 +470,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the users based on Roles
-	 * @param type $roles
+	 * @param mixed $roles
 	 * @return <array>
 	 */
 	public function getAllUsersOnRoles($roles) {
@@ -571,7 +571,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Day Starts picklist values
-	 * @param type $name Description
+	 * @param mixed $name Description
 	 */
 	public static function getDayStartsPicklistValues($stucturedValues){
 		$fieldModel = $stucturedValues['LBL_CALENDAR_SETTINGS'];
@@ -621,7 +621,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get user groups
-	 * @param type $userId
+	 * @param mixed $userId
 	 * @return <array> - groupId's
 	 */
 	public static function getUserGroups($userId){

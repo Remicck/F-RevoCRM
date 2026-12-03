@@ -26,7 +26,7 @@ class Google_MapAjax_Action extends Vtiger_BasicAjax_Action {
     /**
      * get address for the record, based on the module type.
      * @param Vtiger_Request $request
-     * @return type 
+     * @return mixed 
      */
     function getLocation(Vtiger_Request $request) {
         $result = Google_Map_Helper::getLocation($request);

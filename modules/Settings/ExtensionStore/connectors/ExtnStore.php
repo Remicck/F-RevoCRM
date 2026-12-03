@@ -24,7 +24,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	/**
 	 * Function to get connector instance either pro or free version
 	 * @staticvar null $singletons
-	 * @param type $url
+	 * @param mixed $url
 	 * @return \self
 	 */
 	public static function getInstance($url) {
@@ -69,10 +69,10 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to perform client request to get response
-	 * @param type $uri
-	 * @param type $method
-	 * @param type $params
-	 * @param type $auth
+	 * @param mixed $uri
+	 * @param mixed $method
+	 * @param mixed $params
+	 * @param mixed $auth
 	 * @return json response
 	 * @throws Exception
 	 */
@@ -124,8 +124,8 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get net client instance for free version
-	 * @param type $method
-	 * @param type $uri
+	 * @param mixed $method
+	 * @param mixed $uri
 	 * @return \Settings_ExtensionStore_NetClient
 	 */
 	protected function getNetClientInstance($method, $uri) {
@@ -135,9 +135,9 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to generate suth params for free version
-	 * @param type $username
-	 * @param type $password
-	 * @return type array
+	 * @param mixed $username
+	 * @param mixed $password
+	 * @return mixed array
 	 */
 	protected function prepareAuthParams($username, $password) {
 		return array('username' => $username,
@@ -146,7 +146,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get session identifier name
-	 * @return type string
+	 * @return mixed string
 	 */
 	public function getSessionIdentifier() {
 		return $this->identifier_name;
@@ -154,7 +154,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get extension table name
-	 * @return type string
+	 * @return mixed string
 	 */
 	public function getExtensionTable() {
 		return $this->user_table;
@@ -175,9 +175,9 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get basic listings based on type of listing
-	 * @param type $id
-	 * @param type $type
-	 * @return type json reponse
+	 * @param mixed $id
+	 * @param mixed $type
+	 * @return mixed json reponse
 	 */
 	public function getListings($id = null, $type = 'Extension') {
 		global $vtiger_current_version;
@@ -196,9 +196,9 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get specified listing based on type of listing
-	 * @param type $term
-	 * @param type $type
-	 * @return type json response
+	 * @param mixed $term
+	 * @param mixed $type
+	 * @return mixed json response
 	 */
 	public function findListings($term = null, $type = 'Extension') {
 		$q = array('term' => $term, 'type' => $type);
@@ -212,8 +212,8 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to download listing
-	 * @param type $downloadurl
-	 * @return type
+	 * @param mixed $downloadurl
+	 * @return mixed
 	 */
 	public function download($downloadurl) {
 		try {
@@ -226,8 +226,8 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get customer reviews of listing
-	 * @param type $extensionId
-	 * @return type json response
+	 * @param mixed $extensionId
+	 * @return mixed json response
 	 */
 	public function getCustomerReviews($extensionId) {
 		$q = $extensionId ? array('listing' => $extensionId) : null;
@@ -240,8 +240,8 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get author information of listing
-	 * @param type $extensionId
-	 * @return type json response
+	 * @param mixed $extensionId
+	 * @return mixed json response
 	 */
 	public function getListingAuthor($extensionId) {
 		$q = $extensionId ? array('listing' => $extensionId) : null;
@@ -254,10 +254,10 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to post review for listing
-	 * @param type $listing
-	 * @param type $comment
-	 * @param type $rating
-	 * @return type json response
+	 * @param mixed $listing
+	 * @param mixed $comment
+	 * @param mixed $rating
+	 * @return mixed json response
 	 */
 	public function postReview($listing, $comment, $rating) {
 		$listing = $listing ? array('listing' => $listing) : null;
@@ -272,8 +272,8 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get screen shots of listing
-	 * @param type $extensionId
-	 * @return type json response
+	 * @param mixed $extensionId
+	 * @return mixed json response
 	 */
 	public function getScreenShots($extensionId) {
 		$q = $extensionId ? array('listing' => $extensionId) : null;
@@ -299,7 +299,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to retrieve profile of loged in user
-	 * @return type
+	 * @return mixed
 	 */
 	public function getProfile() {
 		try {
@@ -311,11 +311,11 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to create card details for logged in user in pro version
-	 * @param type $number
-	 * @param type $expmonth
-	 * @param type $expyear
-	 * @param type $cvc
-	 * @return type json response
+	 * @param mixed $number
+	 * @param mixed $expmonth
+	 * @param mixed $expyear
+	 * @param mixed $cvc
+	 * @return mixed json response
 	 */
 	public function createCard($number, $expmonth, $expyear, $cvc) {
 		$cardDetails = array('number' => $number, 'expmonth' => $expmonth, 'expyear' => $expyear, 'cvc' => $cvc);
@@ -329,12 +329,12 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to update card details for logged in user
-	 * @param type $number
-	 * @param type $expmonth
-	 * @param type $expyear
-	 * @param type $cvc
-	 * @param type $customerId
-	 * @return type json response
+	 * @param mixed $number
+	 * @param mixed $expmonth
+	 * @param mixed $expyear
+	 * @param mixed $cvc
+	 * @param mixed $customerId
+	 * @return mixed json response
 	 */
 	public function updateCard($number, $expmonth, $expyear, $cvc, $customerId) {
 		$cardDetails = array('number' => $number, 'expmonth' => $expmonth, 'expyear' => $expyear, 'cvc' => $cvc, 'id' => $customerId);
@@ -349,7 +349,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	/**
 	 * Function to get Customer Card Details
 	 * @param array $cardId
-	 * @return type array
+	 * @return mixed array
 	 */
 	public function getCardDetails($cardId) {
 		$cardId = array('id' => $cardId);
@@ -362,13 +362,13 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to signup for marketplace
-	 * @param type $username
-	 * @param type $password
-	 * @param type $confirmPassword
-	 * @param type $firstName
-	 * @param type $lastName
-	 * @param type $companyName
-	 * @return type json result
+	 * @param mixed $username
+	 * @param mixed $password
+	 * @param mixed $confirmPassword
+	 * @param mixed $firstName
+	 * @param mixed $lastName
+	 * @param mixed $companyName
+	 * @return mixed json result
 	 */
 	public function signUp($username, $password, $confirmPassword, $firstName, $lastName, $companyName) {
 		$signupParams = $this->prepareSignUpParams($username, $password, $confirmPassword, $firstName, $lastName, $companyName);
@@ -385,13 +385,13 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to prepare signup params for signup operation
-	 * @param type $username
-	 * @param type $password
-	 * @param type $confirmPassword
-	 * @param type $firstName
-	 * @param type $lastName
-	 * @param type $companyName
-	 * @return type array
+	 * @param mixed $username
+	 * @param mixed $password
+	 * @param mixed $confirmPassword
+	 * @param mixed $firstName
+	 * @param mixed $lastName
+	 * @param mixed $companyName
+	 * @return mixed array
 	 */
 	protected function prepareSignUpParams($username, $password, $confirmPassword, $firstName, $lastName, $companyName) {
 		return array('email' => $username,
@@ -417,9 +417,9 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to persist login based on status of $persistLogin
-	 * @param type $userName
-	 * @param type $password
-	 * @param type $persistLogin
+	 * @param mixed $userName
+	 * @param mixed $password
+	 * @param mixed $persistLogin
 	 */
 	protected function persistLogin($userName, $password, $rememberPassword) {
 		$db = PearDatabase::getInstance();
@@ -438,10 +438,10 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to login to market place and persist data based on $persistLogin
-	 * @param type $userName
-	 * @param type $password
-	 * @param type $persistLogin
-	 * @return type
+	 * @param mixed $userName
+	 * @param mixed $password
+	 * @param mixed $persistLogin
+	 * @return mixed
 	 */
 	public function login($userName, $password, $persistLogin) {
 		try {
