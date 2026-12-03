@@ -47,6 +47,12 @@ parameters:
             - modules/MailManager/third-party
             - modules/Mobile/third-party
             - modules/Settings/ExtensionStore/libraries
+        # テスト用に本物と同名のクラス（Vtiger_Record_Model・Users_Record_Model など）を
+        # class_exists() で無いときだけ定義するスタブ。解析・クラス探索に含めると、PHPStan が
+        # 本物の代わりにこちらを使い、アプリ全体で「未定義のメソッド」などの誤った指摘が出る。
+        analyseAndScan:
+            - tests/Support/ModTrackerTestStubs.php
+            - tests/Support/ParametersApiTestSupport.php
     # クラス・関数を「ファイルを読むだけで」見つけるための探索先。
     # これが無いと PHPStan は実行時の自動読み込み（Vtiger_Loader::autoLoad）でクラスを探し、
     # アプリのファイルを実際に include して先頭の処理まで実行してしまい、解析が落ちる。
