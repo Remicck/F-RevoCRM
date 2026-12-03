@@ -38,6 +38,7 @@ class Documents_HistoryLog {
      * ModTracker の status と操作種別の対応
      *
      * 関連付け・関連解除（4 / 5）は項目の履歴ではないため扱わない。
+     * @var array<int, string>
      */
     private static $statusToAction = array(
         '0' => 'update',
@@ -50,6 +51,7 @@ class Documents_HistoryLog {
     const DEDUP_WINDOW_SECONDS = 2;
 
     /** ModTracker と重複し得る操作種別（ModTracker が記録する種別と同じ） */
+    /** @var list<string> */
     private static $overlappingActions = array('create', 'update', 'delete', 'restore');
 
     /**
@@ -63,10 +65,10 @@ class Documents_HistoryLog {
     /**
      * 統合した変更履歴を返す
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @param int $page ページ番号（1始まり）
      * @param int $limit 1ページの件数
-     * @return array ['records' => array, 'total' => int]
+     * @return array{records: list<array<string, mixed>>, total: int} ['records' => array, 'total' => int]
      */
     public static function getHistory($notesId, $page = 1, $limit = 20) {
         $notesId = (int) $notesId;
@@ -90,8 +92,8 @@ class Documents_HistoryLog {
     /**
      * 新しい順に並べる（同時刻なら記録IDの大きい順）
      *
-     * @param array $a
-     * @param array $b
+     * @param array<string, mixed> $a
+     * @param array<string, mixed> $b
      * @return int
      */
     private static function compareByTimeDesc($a, $b) {
@@ -104,8 +106,8 @@ class Documents_HistoryLog {
     /**
      * ModTracker の履歴を取得する
      *
-     * @param int $notesId
-     * @return array
+     * @param int|string $notesId
+     * @return list<array<string, mixed>>
      */
     private static function fetchModTrackerEntries($notesId) {
         $db = PearDatabase::getInstance();
@@ -126,6 +128,7 @@ class Documents_HistoryLog {
         $ids = array();
         $numRows = $db->num_rows($result);
         for ($i = 0; $i < $numRows; $i++) {
+            /** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
             $row = $db->query_result_rowdata($result, $i);
             $status = (string) $row['status'];
             if (!isset(self::$statusToAction[$status])) {
@@ -157,8 +160,8 @@ class Documents_HistoryLog {
     /**
      * ModTracker の項目変更を各履歴へ付ける
      *
-     * @param array $entries 参照で更新する（キーは vtiger_modtracker_basic.id）
-     * @param array $ids
+     * @param array<int, array<string, mixed>> $entries 参照で更新する（キーは vtiger_modtracker_basic.id）
+     * @param list<int> $ids
      * @return void
      */
     private static function attachChanges(&$entries, $ids) {
@@ -178,6 +181,7 @@ class Documents_HistoryLog {
         $changesById = array();
         $numRows = $db->num_rows($result);
         for ($i = 0; $i < $numRows; $i++) {
+            /** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
             $row = $db->query_result_rowdata($result, $i);
             if (!isset($fieldMeta[$row['fieldname']])) {
                 continue;
@@ -207,8 +211,8 @@ class Documents_HistoryLog {
     /**
      * 監査ログの履歴を取得する
      *
-     * @param int $notesId
-     * @return array
+     * @param int|string $notesId
+     * @return list<array<string, mixed>>
      */
     private static function fetchAuditEntries($notesId) {
         // 件数は統合後に数えるため、監査ログは全件取る（1レコード分なので件数は限られる）
@@ -228,9 +232,9 @@ class Documents_HistoryLog {
      *
      * ModTracker が持ち得ない情報を含むものは、種別が重なっていても残す。
      *
-     * @param array $auditEntries
-     * @param array $trackerEntries
-     * @return array
+     * @param list<array<string, mixed>> $auditEntries
+     * @param list<array<string, mixed>> $trackerEntries
+     * @return list<array<string, mixed>>
      */
     private static function dropDuplicates($auditEntries, $trackerEntries) {
         $kept = array();
@@ -246,7 +250,7 @@ class Documents_HistoryLog {
     /**
      * ModTracker では表せない記録かどうか
      *
-     * @param array $entry
+     * @param array<string, mixed> $entry
      * @return bool
      */
     private static function isUniqueToAuditLog($entry) {
@@ -263,12 +267,14 @@ class Documents_HistoryLog {
     /**
      * 同じ操作を指す ModTracker の履歴があるか
      *
-     * @param array $entry
-     * @param array $trackerEntries
+     * @param array<string, mixed> $entry
+     * @param list<array<string, mixed>> $trackerEntries
      * @return bool
      */
     private static function hasMatchingTrackerEntry($entry, $trackerEntries) {
-        $at = strtotime($entry['performed_at']);
+        /** @var string|null $entryAt DB の日時（vtiger_notes_audit_log.performed_at） */
+        $entryAt = $entry['performed_at'];
+        $at = strtotime((string) $entryAt);
         if ($at === false) {
             return false;
         }
@@ -276,7 +282,9 @@ class Documents_HistoryLog {
             if ($tracker['action_type'] !== $entry['action_type']) {
                 continue;
             }
-            $trackerAt = strtotime($tracker['performed_at']);
+            /** @var string|null $trackerPerformedAt DB の日時（vtiger_modtracker_basic.changedon） */
+            $trackerPerformedAt = $tracker['performed_at'];
+            $trackerAt = strtotime((string) $trackerPerformedAt);
             if ($trackerAt !== false
                 && abs($trackerAt - $at) <= self::DEDUP_WINDOW_SECONDS) {
                 return true;

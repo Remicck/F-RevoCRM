@@ -21,12 +21,15 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 	public static function getEffectiveMaxUploadSizeInBytes() {
 		$limits = array();
 
-		$vtigerLimit = (int) vglobal('upload_maxsize');
+		/** @var int|string|null $uploadMaxsize config.inc.php の値 */
+		$uploadMaxsize = vglobal('upload_maxsize');
+		$vtigerLimit = (int) $uploadMaxsize;
 		if ($vtigerLimit > 0) {
 			$limits[] = $vtigerLimit;
 		}
 		foreach (array('upload_max_filesize', 'post_max_size') as $iniKey) {
-			$iniLimit = self::parseIniSize(ini_get($iniKey));
+			// 設定が無いとき（false）は空文字として扱われていた
+			$iniLimit = self::parseIniSize((string) ini_get($iniKey));
 			if ($iniLimit > 0) {
 				$limits[] = $iniLimit;
 			}
@@ -83,6 +86,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 	 * @return int 0 以下は無制限
 	 */
 	public static function getPreviewMaxSizeInBytes() {
+		/** @var int|string|false|null $configured config.customize.php の値 */
 		$configured = vglobal('documents_preview_maxsize');
 		if ($configured === null || $configured === '' || $configured === false) {
 			return self::DEFAULT_PREVIEW_MAXSIZE;
@@ -167,6 +171,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 	 * @return int
 	 */
 	public static function getChunkUploadMaxSizeInBytes() {
+		/** @var int|string|false|null $configured config.customize.php の値 */
 		$configured = vglobal('documents_upload_maxsize');
 		if (!empty($configured) && (int) $configured > 0) {
 			return (int) $configured;
@@ -181,8 +186,8 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 	 * ごみ箱からの完全削除も許可しない。
 	 * ごみ箱（RecycleBin）から呼ばれる。
 	 *
-	 * @param array $recordIds
-	 * @return array 削除を許可しないレコードID
+	 * @param array<int|string, int|string> $recordIds
+	 * @return list<int> 削除を許可しないレコードID
 	 */
 	public static function getNonDeletableRecordIds($recordIds) {
 		if (empty($recordIds)) {
@@ -238,7 +243,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns list of folders
-	 * @return array folder list
+	 * @return list<Documents_Folder_Model> folder list
 	 */
 	public static function getAllFolders() {
 		$db = PearDatabase::getInstance();
@@ -246,6 +251,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 
 		$folderList = array();
 		for($i=0; $i<$db->num_rows($result); $i++) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, $i);
 			$folderList[] = Documents_Folder_Model::getInstanceByArray($row);
 		}
@@ -270,6 +276,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 		}
 		$pos = stripos($listQuery, 'where');
 		if($pos) {
+			/** @var list<string> $split パターンは固定なので失敗しない */
 			$split = preg_split('/where/i', $listQuery);
 			$overRideQuery = $split[0] . ' WHERE ' . $split[1] . ' AND ' . $condition;
 		} else {
@@ -280,7 +287,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Funtion that returns fields that will be showed in the record selection popup
-	 * @return array of fields>
+	 * @return list<int|string> of fields>
 	 */
 	public function getPopupViewFieldsList() { 
 		$popupFileds = $this->getSummaryViewFieldsList();
@@ -314,7 +321,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 	
 	/**
      * Function that returns related list header fields that will be showed in the Related List View
-     * @return array returns related fields list.
+     * @return array<string, string> returns related fields list.
      */
 	public function getRelatedListFields() {
 		$relatedListFields = parent::getRelatedListFields();
@@ -328,9 +335,11 @@ class Documents_Module_Model extends Vtiger_Module_Model {
     
     /**
 	* Function is used to give links in the All menu bar
-	* @return list<Vtiger_Link_Model>
+	* @return list<Vtiger_Link_Model>|null 作成権限が無ければ null
 	*/
 	public function getQuickMenuModels() {
+		$basicListViewLinks = array();
+		$links = null;
 		if($this->isEntityModule()) {
 			$moduleName = $this->getName();
             
@@ -353,11 +362,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 		}
 		if($basicListViewLinks) {
 			foreach($basicListViewLinks as $basicListViewLink) {
-				if(is_array($basicListViewLink)) {
-					$links[] = Vtiger_Link_Model::getInstanceFromValues($basicListViewLink);
-				} else if(is_a($basicListViewLink, 'Vtiger_Link_Model')) {
-					$links[] = $basicListViewLink;
-				}
+				$links[] = Vtiger_Link_Model::getInstanceFromValues($basicListViewLink);
 			}
 		}
 		return $links;
@@ -373,6 +378,9 @@ class Documents_Module_Model extends Vtiger_Module_Model {
         return array('Export');
     }
 
+	/**
+	 * @return array<string, string> 列名 => 項目名
+	 */
 	public function getConfigureRelatedListFields() {
 		$showRelatedFieldModel = $this->getHeaderAndSummaryViewFieldsList();
 		$relatedListFields = array();

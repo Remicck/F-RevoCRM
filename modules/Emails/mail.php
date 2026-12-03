@@ -25,12 +25,21 @@ require_once 'include/utils/VTCacheUtils.php';
   *   $bcc		-- add email ids with comma seperated. - optional.
   *   $attachment	-- whether we want to attach the currently selected file or all vtiger_files.[values = current,all] - optional
   *   $emailid		-- id of the email object which will be used to get the vtiger_attachments
+  * @param string $module
+  * @param string $to_email
+  * @param string $from_name
+  * @param string $from_email
+  * @param string $subject
+  * @param string $contents
+  * @param string $cc
+  * @param string $bcc
   * @param string $attachment
   * @param string $emailid
   * @param string|int $logo
   * @param bool $useGivenFromEmailAddress
-  * @param string $module
-  * @return bool|int|string
+  * @param string $useSignature
+  * @param string $inReplyToMessageId
+  * @return bool|int|string|null 成功は 1、失敗はエラーの種類（getMailError()）
   */
 function send_mail($module,$to_email,$from_name,$from_email,$subject,$contents,$cc='',$bcc='',$attachment='',$emailid='',$logo='', $useGivenFromEmailAddress=false,$useSignature = 'Yes',$inReplyToMessageId='')
 {
@@ -106,7 +115,7 @@ function send_mail($module,$to_email,$from_name,$from_email,$subject,$contents,$
 
 	if($mail_status != 1)
 	{
-		$mail_error = getMailError($mail,$mail_status,$mailto);
+		$mail_error = getMailError($mail,$mail_status,$to_email);
 	}
 	else
 	{
@@ -120,6 +129,8 @@ function send_mail($module,$to_email,$from_name,$from_email,$subject,$contents,$
   *	$name -- column name of the vtiger_users vtiger_table
   *	$val  -- column value
   * @param string $name
+  * @param int|string $val
+  * @return string|null
   */
 function getUserEmailId($name,$val)
 {
@@ -152,6 +163,10 @@ function getUserEmailId($name,$val)
 /**	Funtion to add the user's signature with the content passed
   *	$contents -- where we want to add the signature
   *	$fromname -- which user's signature will be added to the contents
+  * @param string $contents
+  * @param string $fromname
+  * @param string $fromEmail
+  * @return string
   */
 function addSignature($contents, $fromname, $fromEmail = '') {
 	global $adb;
@@ -193,6 +208,10 @@ function addSignature($contents, $fromname, $fromEmail = '') {
 				[values = current,all] - optional
   *	$emailid	-- id of the email object which will be used to get the vtiger_attachments - optional
   * @param PHPMailer $mail
+  * @param string $subject
+  * @param string $contents
+  * @param string $from_email
+  * @param string $from_name
   * @param string $to_email
   * @param string $attachment
   * @param string $emailid
@@ -213,7 +232,7 @@ function setMailerProperties($mail,$subject,$contents,$from_email,$from_name,$to
 	//$mail->Body = html_entity_decode(nl2br($contents));	//if we get html tags in mail then we will use this line
 	$plainBody = decode_html($contents);
 	$plainBody = preg_replace(array("/<p>/i","/<br>/i","/<br \/>/i"),array("\n","\n","\n"),$plainBody);
-	$plainBody = strip_tags($plainBody);
+	$plainBody = strip_tags((string) $plainBody);
 	$plainBody = Emails_Mailer_Model::convertToAscii($plainBody);
 	$mail->AltBody = $plainBody;
 
@@ -243,15 +262,9 @@ function setMailerProperties($mail,$subject,$contents,$from_email,$from_name,$to
 
 	if($to_email != '')
 	{
-		if(is_array($to_email)) {
-			for($j=0,$num=php7_count($to_email);$j<$num;$j++) {
-				$mail->addAddress($to_email[$j]);
-			}
-		} else {
-			$_tmp = explode(",",$to_email);
-			for($j=0,$num=php7_count($_tmp);$j<$num;$j++) {
-				$mail->addAddress($_tmp[$j]);
-			}
+		$_tmp = explode(",",$to_email);
+		for($j=0,$num=php7_count($_tmp);$j<$num;$j++) {
+			$mail->addAddress($_tmp[$j]);
 		}
 	}
 
@@ -263,9 +276,12 @@ function setMailerProperties($mail,$subject,$contents,$from_email,$from_name,$to
 	if($attachment == 'current' && $emailid != '')
 	{
 		if (isset($_REQUEST['filename_hidden'])) {
+			/** @var string $file_name */
 			$file_name = $_REQUEST['filename_hidden'];
 		} else {
-			$file_name = $_FILES['filename']['name'];
+			/** @var array{name: string} $uploadedFile */
+			$uploadedFile = $_FILES['filename'];
+			$file_name = $uploadedFile['name'];
 		}
 		addAttachment($mail,$file_name,$emailid);
 	}
@@ -361,6 +377,7 @@ function setMailServerProperties($mail)
   *	$filename -- filename which is going to added with the mail
   *	$record -- id of the record - optional
   * @param PHPMailer $mail
+  * @param string $filename
   * @param string $record
   * @return void
   */
@@ -417,6 +434,7 @@ function addAllAttachments($mail,$record)
   *	$cc_val -- addresss with comma seperated to set as CC or BCC in the mail
   * @param PHPMailer $mail
   * @param string $cc_mod
+  * @param string $cc_val
   * @return void
   */
 function setCCAddress($mail,$cc_mod,$cc_val)
@@ -434,7 +452,7 @@ function setCCAddress($mail,$cc_mod,$cc_val)
 		for($i=0;$i<php7_count($ccmail);$i++)
 		{
 			$addr = $ccmail[$i];
-			$cc_name = preg_replace('/([^@]+)@(.*)/', '$1', $addr); // First Part Of Email
+			$cc_name = (string) preg_replace('/([^@]+)@(.*)/', '$1', $addr); // First Part Of Email
 			if(stripos($addr, '<')) {
 				$name_addr_pair = explode("<",$ccmail[$i]);
 				$cc_name = $name_addr_pair[0];
@@ -470,7 +488,9 @@ function MailSend($mail)
 /**	Function to get the Parent email id from HelpDesk to send the details about the ticket via email
   *	$returnmodule -- Parent module value. Contact or Account for send email about the ticket details
   *	$parentid -- id of the parent ie., contact or vtiger_account
+  * @param string $parentmodule
   * @param int|string $parentid
+  * @return string|null
   */
 function getParentMailId($parentmodule,$parentid)
 {
@@ -491,6 +511,8 @@ function getParentMailId($parentmodule,$parentid)
 		$first_email = 'email1';
 		$second_email = 'email2';
 		}
+	$mailid = null;
+	$mailid2 = null;
 	if($parentid != '')
 	{
 		//$query = 'select * from '.$tablename.' where '.$idname.' = '.$parentid;
@@ -512,7 +534,8 @@ function getParentMailId($parentmodule,$parentid)
   *	return -- Mail error occured during the mail sending process
   * @param PHPMailer $mail
   * @param int|string $mail_status
-  * @return bool|int|string
+  * @param string $to
+  * @return int|string|false|null 送信エラーの種類（connect_host など）。当てはまらなければ null
   */
 function getMailError($mail,$mail_status,$to)
 {
@@ -527,16 +550,17 @@ function getMailError($mail,$mail_status,$to)
 
 	$msg = array_search($mail_status,$mail->getTranslations());
 	$adb->println("Error message ==> ".$msg);
+	$error_msg = null;
 
 	if($msg == 'connect_host')
 	{
 		$error_msg =  $msg;
 	}
-	elseif(strstr($msg,'from_failed'))
+	elseif(strstr((string) $msg,'from_failed'))
 	{
 		$error_msg = $msg;
 	}
-	elseif(strstr($msg,'recipients_failed'))
+	elseif(strstr((string) $msg,'recipients_failed'))
 	{
 		$error_msg = $msg;
 	}
@@ -563,6 +587,7 @@ function getMailErrorString($mail_status_str)
 
 	$mail_status_str = trim($mail_status_str,"&&&");
 	$mail_status_array = explode("&&&",$mail_status_str);
+	$mail_error_str = '';
 	$adb->println("All Mail status ==>\n".$mail_status_str."\n");
 
 	foreach($mail_status_array as $key => $val)
@@ -585,6 +610,7 @@ function getMailErrorString($mail_status_str)
 /**	Function to parse the error string
   *	$mail_error_str -- base64 encoded string which contains the mail sending errors as concatenated with &&&
   *	return - Error message to display
+  * @param string $mail_error_str
   * @return string
   */
 function parseEmailErrorString($mail_error_str)
@@ -596,6 +622,7 @@ function parseEmailErrorString($mail_error_str)
 	$mail_error = base64_decode($mail_error_str);
 	$adb->println("Original error string => ".$mail_error);
 	$mail_status = explode("&&&",trim($mail_error,"&&&"));
+	$errorstr = '';
 	foreach($mail_status as $key => $val)
 	{
 		$status_str = explode("=",$val);
@@ -648,6 +675,7 @@ function isUserInitiated() {
 /**
  * Function to get the group users Email ids
  * @param int|string $groupId
+ * @return list<string|null>
  */
 function getDefaultAssigneeEmailIds($groupId) {
 	global $adb;

@@ -11,9 +11,14 @@
 include_once 'modules/Users/Users.php';
 require_once 'include/events/include.inc';
 vimport('includes.runtime.LanguageHandler');
+/**
+ * method・record・parentId と、クリック時は redirectUrl を持つ
+ * @phpstan-type TrackerData array<string, int|string>
+ */
 class Emails_Tracker_Handler {
     
     /**
+     * @param TrackerData $data 短縮 URL に保存した handler_data（Vtiger_Functions::generateTrackingURL()）
      * @return void
      */
     public function process($data = array()) {
@@ -28,12 +33,21 @@ class Emails_Tracker_Handler {
         }
     }
 	
+    /**
+     * @param TrackerData $data
+     * @return void
+     */
     protected function clickHandler($data = []) {
-        $redirectUrl = rawurldecode($data['redirectUrl']);
-        $redirectLinkName = rawurldecode($data['linkName']);
-        if((strpos($_SERVER['HTTP_REFERER'], vglobal('site_URL')) !== false) || (empty($_SERVER['HTTP_REFERER']) && $_REQUEST['fromcrm'])) {
+        $redirectUrl = rawurldecode((string) $data['redirectUrl']);
+        $redirectLinkName = rawurldecode((string) $data['linkName']);
+        /** @var string|null $httpReferer */
+        $httpReferer = $_SERVER['HTTP_REFERER'];
+        /** @var string $siteUrl */
+        $siteUrl = vglobal('site_URL');
+        if((strpos((string) $httpReferer, $siteUrl) !== false) || (empty($_SERVER['HTTP_REFERER']) && $_REQUEST['fromcrm'])) {
             if (!empty($redirectUrl)) {
-                return Vtiger_Functions::redirectUrl($redirectUrl);
+                Vtiger_Functions::redirectUrl($redirectUrl);
+                return;
             }
             exit;
         }
@@ -52,27 +66,35 @@ class Emails_Tracker_Handler {
             if (!$db->num_rows($result)) {
                 $this->openHandler(array('record' => $recordId, 'parentId' => $parentId));
             }
+            /** @var Emails_Record_Model $recordModel */
             $recordModel = Emails_Record_Model::getInstanceById($recordId);
             $recordModel->trackClicks($parentId);
         }
 		
         if(!empty($redirectUrl)) {
-                return Vtiger_Functions::redirectUrl($redirectUrl);
+                Vtiger_Functions::redirectUrl($redirectUrl);
+                return;
         }
     }
     
     /**
+     * @param TrackerData $data
      * @return void
      */
     protected function openHandler($data = array()) {
         $recordId = $data['record'];
         $parentId = $data['parentId'];
         if($recordId && $parentId){
-            if((strpos($_SERVER['HTTP_REFERER'], vglobal('site_URL')) !== false) || (empty($_SERVER['HTTP_REFERER']) && $_REQUEST['fromcrm'])) {
+            /** @var string|null $httpReferer */
+            $httpReferer = $_SERVER['HTTP_REFERER'];
+            /** @var string $siteUrl */
+            $siteUrl = vglobal('site_URL');
+            if((strpos((string) $httpReferer, $siteUrl) !== false) || (empty($_SERVER['HTTP_REFERER']) && $_REQUEST['fromcrm'])) {
                 // If a email is opened from CRM then we no need to track but need to be redirected
                 Vtiger_ShortURL_Helper::sendTrackerImage();
                 exit;
             }
+            /** @var Emails_Record_Model $recordModel */
             $recordModel = Emails_Record_Model::getInstanceById($recordId);
 			
 			//If email is opened in last 1 hr, not tracking email open again.

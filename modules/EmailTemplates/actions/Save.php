@@ -10,6 +10,9 @@
 
 class EmailTemplates_Save_Action extends Vtiger_Save_Action {
 
+    /**
+     * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}

@@ -18,12 +18,18 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 		return Vtiger_Util_Helper::getRecordName($this->getId());
 	}
 
+	/**
+	 * @param int|string|false $attachmentId 使っていない（親クラスと引数をそろえている）
+	 * @return string|null 内部ファイルはダウンロード URL、外部リンクは filename の URL
+	 */
 	function getDownloadFileURL($attachmentId = false) {
 		if ($this->get('filelocationtype') == 'I') {
 			$fileDetails = $this->getFileDetails();
 			return 'index.php?module='. $this->getModuleName() .'&action=DownloadFile&record='. $this->getId() .'&fileid='. $fileDetails['attachmentsid'].'&name='. $fileDetails['name'];
 		} else {
-			return $this->get('filename');
+			/** @var string|null $fileUrl */
+			$fileUrl = $this->get('filename');
+			return $fileUrl;
 		}
 	}
 
@@ -58,6 +64,10 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 		return $returnValue;
 	}
 
+	/**
+	 * @param int|string|false $attachmentId 使っていない（親クラスと引数をそろえている）
+	 * @return array<int|string, string|null> 添付が無ければ空配列
+	 */
 	function getFileDetails($attachmentId = false) {
 		$db = PearDatabase::getInstance();
 		$fileDetails = array();
@@ -67,12 +77,14 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 							WHERE crmid = ?", array($this->get('id')));
 
 		if($db->num_rows($result)) {
+			/** @var array<int|string, string|null> $fileDetails 行は num_rows の範囲内 */
 			$fileDetails = $db->query_result_rowdata($result);
 		}
 		return $fileDetails;
 	}
 
 	/**
+	 * @param int|string|false $attachmentId 使っていない（親クラスと引数をそろえている）
 	 * @return void
 	 */
 	function downloadFile($attachmentId = false) {
@@ -121,7 +133,8 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 			Documents_AuditLogger::logDownload($recordId);
 		} catch (Exception $e) {
 			global $log;
-			if (isset($log) && is_object($log)) {
+			/** @var Logger|null $log */
+			if (isset($log)) {
 				$log->error("Documents download audit log failed for record {$recordId}: "
 					. $e->getMessage());
 			}
@@ -136,7 +149,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 	 *
 	 * @param string $path 実ファイルのパス
 	 * @param string $downloadName ダウンロード時のファイル名
-	 * @param string $mimeType Content-Type
+	 * @param string|null $mimeType Content-Type（null は空として出す）
 	 * @return bool 出力した場合true
 	 */
 	public static function streamFile($path, $downloadName, $mimeType = 'application/octet-stream') {
@@ -208,7 +221,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * ヘッダーに出力する値から改行を取り除く
 	 *
-	 * @param string $value
+	 * @param string|null $value
 	 * @return string
 	 */
 	private static function sanitizeHeaderValue($value) {
@@ -232,7 +245,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 		$notesId = $this->get('id');
 
 		$result = $db->pquery("SELECT filedownloadcount FROM vtiger_notes WHERE notesid = ?", array($notesId));
-		$downloadCount = $db->query_result($result, 0, 'filedownloadcount') + 1;
+		$downloadCount = (int) $db->query_result($result, 0, 'filedownloadcount') + 1;
 
 		$db->pquery("UPDATE vtiger_notes SET filedownloadcount = ? WHERE notesid = ?", array($downloadCount, $notesId));
 	}
@@ -269,6 +282,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 		if (!isset($_FILES[$fieldName]) || !is_array($_FILES[$fieldName])) {
 			return;
 		}
+		/** @var array{name?: string|list<string>, type?: string, tmp_name?: string, error?: int, size?: int, chunk_upload?: bool} $file chunk_upload は Documents_Save_Action が付ける */
 		$file = $_FILES[$fieldName];
 		// 複数ファイル形式（配列）はこのモジュールでは扱わない
 		if (isset($file['name']) && is_array($file['name'])) {
@@ -357,7 +371,8 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 			Documents_AuditLogger::logFieldChanges($recordId, $beforeSnapshot, $afterSnapshot);
 		} catch (Exception $e) {
 			global $log;
-			if (isset($log) && is_object($log)) {
+			/** @var Logger|null $log */
+			if (isset($log)) {
 				$log->error("Documents audit log failed for record {$recordId}: " . $e->getMessage());
 			}
 		}
@@ -387,7 +402,8 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 			}
 		} catch (Exception $e) {
 			global $log;
-			if (isset($log) && is_object($log)) {
+			/** @var Logger|null $log */
+			if (isset($log)) {
 				$log->error("Documents compliance check failed for record {$recordId}: "
 					. $e->getMessage());
 			}
@@ -413,7 +429,8 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 			$this->set('input_deadline_status', $deadline['input_deadline_status']);
 		} catch (Exception $e) {
 			global $log;
-			if (isset($log) && is_object($log)) {
+			/** @var Logger|null $log */
+			if (isset($log)) {
 				$log->error("Documents input deadline calculation failed for record {$recordId}: "
 					. $e->getMessage());
 			}
@@ -504,7 +521,9 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 		}
 
 		// 保存先のフォルダ（新規登録・フォルダ変更）に書き込めること
-		$targetFolderId = (int) $this->get('folderid');
+		/** @var int|string|null $rawTargetFolderId */
+		$rawTargetFolderId = $this->get('folderid');
+		$targetFolderId = (int) $rawTargetFolderId;
 		if ($targetFolderId > 0
 			&& !Documents_FolderPermission::canEditFolder($targetFolderId)) {
 			$this->throwReadOnly();
@@ -564,12 +583,14 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 			);
 			$recordData = array();
 			if ($result !== false && $db->num_rows($result) > 0) {
+				/** @var array<int|string, string|null> $recordData 行は num_rows の範囲内 */
 				$recordData = $db->query_result_rowdata($result, 0);
 			}
 			Documents_AuditLogger::logDelete($recordId, $recordData);
 		} catch (Exception $e) {
 			global $log;
-			if (isset($log) && is_object($log)) {
+			/** @var Logger|null $log */
+			if (isset($log)) {
 				$log->error("Documents delete audit log failed for record {$recordId}: "
 					. $e->getMessage());
 			}
@@ -579,7 +600,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * ハッシュ検証を実行する
 	 *
-	 * @return array ['valid' => bool, 'stored_hash' => string|null, 'current_hash' => string|null, 'message' => string]
+	 * @return array{valid: bool, stored_hash: string|null, current_hash: string|null, message: string}
 	 */
 	function verifyFileHash() {
 		require_once 'modules/Documents/utils/FileHasher.php';

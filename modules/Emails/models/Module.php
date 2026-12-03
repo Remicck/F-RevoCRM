@@ -36,7 +36,7 @@ class Emails_Module_Model extends Vtiger_Module_Model{
 	
 	/**
 	 * Function to get emails related modules
-	 * @return array - list of modules 
+	 * @return list<string> - list of modules 
 	 */	
 	public function getEmailRelatedModules() {
 		$userPrivModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
@@ -64,7 +64,7 @@ class Emails_Module_Model extends Vtiger_Module_Model{
 	 * Function to search emails for send email
 	 * @param string $searchValue
 	 * @param string|bool $moduleName
-	 * @return array Result of searched emails
+	 * @return array<string, array<int|string, list<array{value: mixed, label: string, name: string}>>> Result of searched emails
 	 */
 	public function searchEmails($searchValue, $moduleName = false) {
 		global $current_user;
@@ -115,6 +115,7 @@ class Emails_Module_Model extends Vtiger_Module_Model{
                 $result = $db->pquery($query, $params);
                 $isAdmin = is_admin($current_user);
                 while ($row = $db->fetchByAssoc($result)) {
+                    /** @var array{setype: string, crmid: string, value: string|null, label: string|null} $row setype・crmid は NOT NULL */
                     if (!$isAdmin) {
                         $recordPermission = Users_Privileges_Model::isPermitted($row['setype'], 'DetailView', $row['crmid']);
                         if (!$recordPermission) {
@@ -156,6 +157,7 @@ class Emails_Module_Model extends Vtiger_Module_Model{
                         $result = $db->pquery($userQuery, array());
                         $numOfRows = $db->num_rows($result);
                         for($i=0; $i<$numOfRows; $i++) {
+                            /** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
                             $row = $db->query_result_rowdata($result, $i);
                             foreach ($emailFields as $emailField) {
                                     $emailFieldValue = decode_html($row[$emailField]);
@@ -177,13 +179,17 @@ class Emails_Module_Model extends Vtiger_Module_Model{
             return $emailsResult;
 	}
     
-    /*
+    /**
      * Function to get supported utility actions for a module
+     * @return array<int, string>
      */
     function getUtilityActionsNames() {
         return array();
     }
 	
+	/**
+	 * @return list<string|null>
+	 */
 	function getEmailOptOutRecordIds() {
 		$emailOptOutIds = array();
 		$db = PearDatabase::getInstance();
@@ -209,6 +215,7 @@ class Emails_Module_Model extends Vtiger_Module_Model{
 	/**
 	 * Function to save a given record model of the current module
 	 * @param Vtiger_Record_Model $recordModel
+	 * @return Vtiger_Record_Model
 	 */
 	public function saveRecord(Vtiger_Record_Model $recordModel) {
 		$moduleName = $this->get('name');
@@ -223,7 +230,9 @@ class Emails_Module_Model extends Vtiger_Module_Model{
 				$focus->column_fields[$fieldName] = $value;
 			}
 		}
-		$focus->mode = $recordModel->get('mode');
+		/** @var string|null $mode */
+		$mode = $recordModel->get('mode');
+		$focus->mode = $mode;
 		$focus->id = $recordModel->getId();
 		$focus->save($moduleName);
 

@@ -11,16 +11,24 @@
 class EmailTemplates_List_View extends Vtiger_Index_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $listViewCount;
+	/** @var array<int|string, EmailTemplates_Record_Model>|null */
 	public $listViewEntries;
+	/** @var list<EmailTemplates_Field_Model>|null */
 	public $listViewHeaders;
+	/** @var array<string, list<Vtiger_Link_Model>>|null */
 	public $listViewLinks;
+	/** @var Vtiger_Paging_Model|null */
 	public $pagingModel;
 
 	function __construct() {
 		parent::__construct();
 	}
 
+    /**
+     * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -35,6 +43,7 @@ class EmailTemplates_List_View extends Vtiger_Index_View {
     }
     
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
@@ -43,6 +52,7 @@ class EmailTemplates_List_View extends Vtiger_Index_View {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
 
+		/** @var EmailTemplates_ListView_Model $listViewModel このビューのモジュールは EmailTemplates */
 		$listViewModel = EmailTemplates_ListView_Model::getInstance($moduleName);
 
 		$linkParams = array('MODULE' => $moduleName, 'ACTION' => $request->get('view'));
@@ -168,6 +178,7 @@ class EmailTemplates_List_View extends Vtiger_Index_View {
 			$pageNumber = '1';
 		}
 
+		/** @var EmailTemplates_ListView_Model $listViewModel このビューのモジュールは EmailTemplates */
 		$listViewModel = EmailTemplates_ListView_Model::getInstance($moduleName, $cvId);
 		$linkParams = array('MODULE' => $moduleName, 'ACTION' => $request->get('view'), 'CVID' => $cvId);
 		$linkModels = $listViewModel->getListViewMassActions($linkParams);
@@ -277,6 +288,7 @@ class EmailTemplates_List_View extends Vtiger_Index_View {
 	/**
 	 * Function to get listView count
 	 * @param Vtiger_Request $request
+	 * @return string|null
 	 */
 	function getListViewCount(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -284,6 +296,7 @@ class EmailTemplates_List_View extends Vtiger_Index_View {
 		$searchValue = $request->get('search_value');
 		$sourceModule = $request->get('sourceModule');
 
+		/** @var EmailTemplates_ListView_Model $listViewModel このビューのモジュールは EmailTemplates */
 		$listViewModel = EmailTemplates_ListView_Model::getInstance($moduleName);
 		$listViewModel->set('search_key', $searchKey);
 		$listViewModel->set('search_value', $searchValue);
@@ -315,7 +328,7 @@ class EmailTemplates_List_View extends Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -336,6 +349,9 @@ class EmailTemplates_List_View extends Vtiger_Index_View {
 		return $headerScriptInstances;
 	}
 
+		 /**
+		  * @return array<int|string, Vtiger_CssScript_Model>
+		  */
 		 public function getHeaderCss(Vtiger_Request $request) {
 			$headerCssInstances = parent::getHeaderCss($request);
 

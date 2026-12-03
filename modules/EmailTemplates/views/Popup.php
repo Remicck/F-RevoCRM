@@ -11,9 +11,14 @@
 class EmailTemplates_Popup_View extends Vtiger_Popup_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $listViewCount;
+	/** @var array<string, list<Vtiger_Link_Model>>|null */
 	public $listViewLinks;
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -46,6 +51,7 @@ class EmailTemplates_Popup_View extends Vtiger_Popup_View {
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 		$recordStructureInstance = Vtiger_RecordStructure_Model::getInstanceForModule($moduleModel);
 
+		/** @var EmailTemplates_ListView_Model $listViewModel このビューのモジュールは EmailTemplates */
 		$listViewModel = EmailTemplates_ListView_Model::getInstance($moduleName, $cvId);
 		//add body to select clause so that we can retrive data after click in the popup
 		$listViewModel->addColumnToSelectClause('body');
@@ -133,12 +139,14 @@ class EmailTemplates_Popup_View extends Vtiger_Popup_View {
 	/**
 	 * Function to get listView count
 	 * @param Vtiger_Request $request
+	 * @return string|null
 	 */
 	function getListViewCount(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$searchKey = $request->get('search_key');
 		$searchValue = $request->get('search_value');
 
+		/** @var EmailTemplates_ListView_Model $listViewModel このビューのモジュールは EmailTemplates */
 		$listViewModel = EmailTemplates_ListView_Model::getInstance($moduleName);
 		$listViewModel->set('search_key', $searchKey);
 		$listViewModel->set('search_value', $searchValue);

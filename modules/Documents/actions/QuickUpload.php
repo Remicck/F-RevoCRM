@@ -2,6 +2,9 @@
 
 class Documents_QuickUpload_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'CreateView');
@@ -27,6 +30,7 @@ class Documents_QuickUpload_Action extends Vtiger_Action_Controller {
 				throw new Exception('No files uploaded');
 			}
 
+			/** @var array{name: string|list<string>, type: string|list<string>, tmp_name: string|list<string>, error: int|list<int>, size: int|list<int>} $files */
 			$files = $_FILES['files'];
 			// 複数ファイル対応
 			if (!is_array($files['name'])) {
@@ -38,6 +42,8 @@ class Documents_QuickUpload_Action extends Vtiger_Action_Controller {
 					'size' => array($files['size']),
 				);
 			}
+			// files[] で送られたときは、どの項目もファイルごとの配列になっている
+			/** @var array{name: list<string>, type: list<string>, tmp_name: list<string>, error: list<int>, size: list<int>} $files */
 
 			$fileCount = count($files['name']);
 			if ($fileCount > 10) {
@@ -111,6 +117,10 @@ class Documents_QuickUpload_Action extends Vtiger_Action_Controller {
 		$response->emit();
 	}
 
+	/**
+	 * @param int $errorCode UPLOAD_ERR_* の値
+	 * @return string
+	 */
 	private function getUploadErrorMessage($errorCode) {
 		switch ($errorCode) {
 			case UPLOAD_ERR_INI_SIZE:

@@ -10,6 +10,7 @@
 
 class EmailTemplates_Field_Model extends Vtiger_Field_Model {
 
+	/** @var array<int|string, list<EmailTemplates_Field_Model>>|false ブロック ID => 項目 */
 	public static $allFields = false;
 
 	/**
@@ -21,6 +22,7 @@ class EmailTemplates_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * @param Vtiger_Module_Model $moduleModel
+	 * @return array<int|string, list<EmailTemplates_Field_Model>> ブロック ID => 項目
 	 */
 	public static function getAllForModule($moduleModel){
 		if(empty(self::$allFields)) {
@@ -56,6 +58,9 @@ class EmailTemplates_Field_Model extends Vtiger_Field_Model {
 		return false;
 	}
     
+    /**
+     * @return array<mixed>|null
+     */
     public function getEditablePicklistValues() {
     	return $this->getPicklistValues();
     }

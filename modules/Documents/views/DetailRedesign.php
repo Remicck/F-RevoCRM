@@ -4,6 +4,9 @@ require_once 'modules/Documents/utils/FolderPermission.php';
 
 class Documents_DetailRedesign_View extends Vtiger_Index_View {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
@@ -19,6 +22,7 @@ class Documents_DetailRedesign_View extends Vtiger_Index_View {
 
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 		parent::preProcess($request, $display);
@@ -26,6 +30,8 @@ class Documents_DetailRedesign_View extends Vtiger_Index_View {
 
 	/**
 	 * 新UIではReact側にアクションボタンがあるため、ヘッダーの旧ボタンを非表示にする
+	 * @param Vtiger_Request $request
+	 * @param Vtiger_Module_Model $moduleModel
 	 * @return void
 	 */
 	public function setModuleInfo($request, $moduleModel) {

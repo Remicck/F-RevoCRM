@@ -12,11 +12,12 @@ class Documents_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of listview links for the module
-	 * @param array $linkParams
-	 * @return array - Associate array of Link Type to List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> - Associate array of Link Type to List of Vtiger_Link_Model instances
 	 */
 	public function getListViewLinks($linkParams) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
+		/** @var Documents_Module_Model $moduleModel */
 		$moduleModel = $this->getModule();
 
 		$linkTypes = array('LISTVIEWBASIC', 'LISTVIEW', 'LISTVIEWSETTING');
@@ -84,8 +85,8 @@ class Documents_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of Mass actions for the module
-	 * @param array $linkParams
-	 * @return array - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
 	 */
 	public function getListViewMassActions($linkParams) {
 		$currentUserModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
@@ -131,7 +132,7 @@ class Documents_ListView_Model extends Vtiger_ListView_Model {
     /**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array<int|string, Vtiger_Record_Model> - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel) {
 
@@ -139,11 +140,15 @@ class Documents_ListView_Model extends Vtiger_ListView_Model {
 
 		$moduleName = $this->getModule()->get('name');
 		$moduleFocus = CRMEntity::getInstance($moduleName);
+		/** @var Vtiger_Module_Model $moduleModel */
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 
+		/** @var QueryGenerator $queryGenerator */
 		$queryGenerator = $this->get('query_generator');
+		/** @var ListViewController $listViewContoller */
 		$listViewContoller = $this->get('listview_controller');
 
+        /** @var string $folderKey */
         $folderKey = $this->get('folder_id');
         $folderValue = $this->get('folder_value');
         if(!empty($folderValue)) {
@@ -155,6 +160,7 @@ class Documents_ListView_Model extends Vtiger_ListView_Model {
             $queryGenerator->addCondition($folderKey,$folderValue,'e',$glue);
         }
 
+        /** @var array<int, array{columns: array<int|string, array<string, mixed>>, condition?: string|null}>|null $searchParams */
         $searchParams = $this->get('search_params');
         if(empty($searchParams)) {
             $searchParams = array();
@@ -184,17 +190,23 @@ class Documents_ListView_Model extends Vtiger_ListView_Model {
         $queryGenerator->setFields($listViewFields);
 		$listQuery = $this->getQuery();
 
+		/** @var string|null $sourceModule */
 		$sourceModule = $this->get('src_module');
 		if(!empty($sourceModule)) {
 			if(method_exists($moduleModel, 'getQueryByModuleField')) {
-				$overrideQuery = $moduleModel->getQueryByModuleField($sourceModule, $this->get('src_field'), $this->get('src_record'), $listQuery);
+				/** @var string $srcField */
+				$srcField = $this->get('src_field');
+				/** @var int $srcRecord */
+				$srcRecord = $this->get('src_record');
+				$overrideQuery = $moduleModel->getQueryByModuleField($sourceModule, $srcField, $srcRecord, $listQuery);
 				if(!empty($overrideQuery)) {
 					$listQuery = $overrideQuery;
 				}
 			}
             //allow source module to modify the query
+            /** @var Vtiger_Module_Model|false $sourceModuleModel */
             $sourceModuleModel = Vtiger_Module_Model::getInstance($sourceModule);
-            if(method_exists($sourceModuleModel, 'getQueryByModuleField')) {
+            if($sourceModuleModel && method_exists($sourceModuleModel, 'getQueryByModuleField')) {
                 $sourceOverrideQuery = $sourceModuleModel->getQueryByModuleField($moduleModel->getName(),$this->get('src_field'),$this->get('src_record'),$listQuery);
                 if(!empty($sourceOverrideQuery)) {
                     $listQuery = $sourceOverrideQuery;
@@ -207,8 +219,10 @@ class Documents_ListView_Model extends Vtiger_ListView_Model {
 
 		$listQuery .= $this->getOrderBySql($queryGenerator, $sortConditions, $moduleFocus);
 
+		/** @var int|string|null $viewid */
 		$viewid = ListViewSession::getCurrentView($moduleName);
         if(empty($viewid)){
+            /** @var int|string $viewid */
             $viewid = $pagingModel->get('viewid');
         }
         $_SESSION['lvs'][$moduleName][$viewid]['start'] = $pagingModel->get('page');
@@ -232,6 +246,7 @@ class Documents_ListView_Model extends Vtiger_ListView_Model {
 
 		$index = 0;
 		foreach($listViewEntries as $recordId => $record) {
+			/** @var array<int|string, string|null> $rawData 行は num_rows の範囲内 */
 			$rawData = $db->query_result_rowdata($listResult, $index++);
 			$record['id'] = $recordId;
 			$listViewRecordModels[$recordId] = $moduleModel->getRecordFromArray($record, $rawData);

@@ -17,6 +17,7 @@ class EmailTemplates_ListAjax_View extends EmailTemplates_List_View {
 	}
 
 	/**
+	 * @param bool $display
 	 * @return bool
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {

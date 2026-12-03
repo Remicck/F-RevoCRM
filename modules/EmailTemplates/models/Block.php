@@ -10,13 +10,17 @@
 
 class EmailTemplates_Block_Model extends Vtiger_Block_Model {
 
+	/**
+	 * @return array<string, EmailTemplates_Field_Model> 項目名 => 項目
+	 */
 	public function getFields() {
 		if (empty($this->fields)) {
 			$moduleFields = EmailTemplates_Field_Model::getAllForModule($this->module);
 			$this->fields = array();
 			$fieldsList = $moduleFields[$this->id];
 			// if block does not contains any fields 
-			if (!is_array($moduleFields[$this->id])) {
+			// 値はいつも配列なので、配列でないのは項目が無いブロックだけ
+			if (!isset($moduleFields[$this->id])) {
 				$moduleFields[$this->id] = array();
 			}
 

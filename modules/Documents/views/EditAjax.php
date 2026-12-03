@@ -11,13 +11,15 @@
 class Documents_EditAjax_View extends Vtiger_QuickCreateAjax_View {
 
 	/**
-	 * @return list<string>|null
+	 * @param string|null $documentType I（内部）・E（外部）・W（Web）
+	 * @return list<string>|null 種類が不明なら null
 	 */
 	public function getFields($documentType){
 		switch($documentType){
 			case 'I' : case 'E' : return array('filename','assigned_user_id','folderid');
 			case 'W' : return array('notes_title','assigned_user_id','folderid','filename','fileversion');
 		}
+		return null;
 	}
 
 	/**
@@ -34,6 +36,7 @@ class Documents_EditAjax_View extends Vtiger_QuickCreateAjax_View {
 		$allFields = $moduleModel->getFields();
 		if($documentType == 'W') {
 			$documentType = 'I';
+			/** @var list<string> $fieldNames 種類 W の項目 */
 			//To Add Custom fields for webdocument create view
 			$fieldsToEliminate = array('document_source','createdtime','modifiedtime','filetype','filesize','filedownloadcount','folderid','note_no','modifiedby','created_user_id');
 			$fieldsToEliminate = array_merge($fieldNames,$fieldsToEliminate);
@@ -43,6 +46,10 @@ class Documents_EditAjax_View extends Vtiger_QuickCreateAjax_View {
 			//Add note content as the last field
 			$fieldNames[] = 'notecontent';
 		}
+		// 以下は条件によって未定義のまま使われていた。null で始めても動きは同じ
+		$requestFieldList = null;
+		$relationFieldName = null;
+		$fieldModel = null;
 		if($request->get('relationOperation')=='true'){
 				$requestFieldList = array_intersect_key($request->getAll(), $allFields);
 		}
@@ -87,6 +94,9 @@ class Documents_EditAjax_View extends Vtiger_QuickCreateAjax_View {
 	}
 
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$jsFileNames = array(

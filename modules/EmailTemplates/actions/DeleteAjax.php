@@ -10,6 +10,9 @@
 
 class EmailTemplates_DeleteAjax_Action extends Vtiger_Delete_Action {
 
+    /**
+     * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}

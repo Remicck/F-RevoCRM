@@ -12,8 +12,8 @@ class EmailTemplates_DetailView_Model extends Vtiger_DetailView_Model {
 	
 	/**
 	 * Function to get the detail view links (links and widgets)
-	 * @param array $linkParams - parameters which will be used to calicaulate the params
-	 * @return array - array of link models in the format as below
+	 * @param array<string, mixed> $linkParams - parameters which will be used to calicaulate the params
+	 * @return array<string, list<Vtiger_Link_Model>> - array of link models in the format as below
 	 *                   array('linktype'=>list of link models);
 	 */
 	public function getDetailViewLinks($linkParams) {
@@ -66,8 +66,8 @@ class EmailTemplates_DetailView_Model extends Vtiger_DetailView_Model {
 	
 	/**
 	 * Function to get the Quick Links for the Detail view of the module
-	 * @param array $linkParams
-	 * @return array List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$linkTypes = array('SIDEBARLINK', 'SIDEBARWIDGET');
@@ -101,6 +101,7 @@ class EmailTemplates_DetailView_Model extends Vtiger_DetailView_Model {
 	 */
 	public static function getInstance($moduleName,$recordId) {
 		$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'DetailView', $moduleName);
+		/** @var Vtiger_DetailView_Model $instance */
 		$instance = new $modelClassName();
 
 		$moduleModel = EmailTemplates_Module_Model::getInstance($moduleName);

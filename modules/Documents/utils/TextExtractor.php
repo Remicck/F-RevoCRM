@@ -25,12 +25,13 @@ class Documents_TextExtractor {
 	/**
 	 * 抽出テキストの最大文字数を返す
 	 *
-	 * @return int 1以上
+	 * @return positive-int 1以上
 	 */
 	public static function getMaxTextLength() {
 		// vglobal() は includes/runtime/Globals.php に依存する。
 		// この utility は再インデックス用スクリプト（Globals を読まない）からも
 		// 使うため、$GLOBALS を直接見る（vglobal 自体も $GLOBALS を読んでいる）
+		/** @var int|string|false|null $configured config で設定する値（未設定は null） */
 		$configured = isset($GLOBALS['documents_index_max_length'])
 			? $GLOBALS['documents_index_max_length'] : null;
 		if ($configured === null || $configured === '' || $configured === false) {
@@ -100,7 +101,7 @@ class Documents_TextExtractor {
 
 	/**
 	 * レコードIDからテキストを抽出
-	 * @param int $recordId ドキュメントのnotesid
+	 * @param int|string $recordId ドキュメントのnotesid
 	 * @return string|null
 	 */
 	public static function extractFromRecord($recordId) {
@@ -118,16 +119,17 @@ class Documents_TextExtractor {
 			return null;
 		}
 
+		/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 		$row = $db->query_result_rowdata($result, 0);
 		$storedName = !empty($row['storedname']) ? $row['storedname'] : $row['name'];
 		$filePath = $row['path'] . $row['attachmentsid'] . '_' . $storedName;
 
-		return self::extract($filePath, $row['type'], $row['name']);
+		return self::extract($filePath, (string) $row['type'], $row['name']);
 	}
 
 	/**
 	 * 抽出したテキストをDBに保存
-	 * @param int $recordId
+	 * @param int|string $recordId
 	 * @param string|null $text
 	 * @return void
 	 */
@@ -144,7 +146,7 @@ class Documents_TextExtractor {
 
 	/**
 	 * レコードのテキスト抽出→DB保存を一括実行
-	 * @param int $recordId
+	 * @param int|string $recordId
 	 * @return string|null 抽出されたテキスト
 	 */
 	public static function indexRecord($recordId) {
@@ -203,7 +205,7 @@ class Documents_TextExtractor {
 	 */
 	private static function raiseMemoryLimit($limit) {
 		$current = ini_get('memory_limit');
-		if ($current === false || $current === '') {
+		if ($current === '') {
 			return null;
 		}
 		$currentBytes = self::parseMemoryLimit($current);
@@ -236,7 +238,8 @@ class Documents_TextExtractor {
 			return true;
 		}
 		global $log;
-		if (isset($log) && is_object($log)) {
+		/** @var Logger|null $log */
+		if (isset($log)) {
 			$log->debug('TextExtractor: memory_limit を ' . $previous
 				. ' に戻せませんでした（使用量 '
 				. round(memory_get_usage(true) / 1024 / 1024, 1) . 'MB）');
@@ -425,9 +428,9 @@ class Documents_TextExtractor {
 	 * sheet1, sheet3 のように連番が飛んでいるファイルでも取りこぼさないよう、
 	 * 「1から順に開いて失敗したら打ち切る」のではなく実在する項目を列挙する。
 	 *
-	 * @param $zip ZipArchive
+	 * @param ZipArchive $zip
 	 * @param string $pattern 1つ目のキャプチャに番号を含む正規表現
-	 * @return array 項目名の配列（番号の昇順）
+	 * @return list<string> 項目名の配列（番号の昇順）
 	 */
 	private static function listEntries($zip, $pattern) {
 		$entries = array();
@@ -442,23 +445,13 @@ class Documents_TextExtractor {
 	}
 
 	/**
-	 * XMLタグを除去してテキストのみ抽出
-	 * @return string
-	 */
-	private static function stripXmlTags($xmlContent) {
-		// XMLをパースしてテキストノードを抽出
-		$text = strip_tags($xmlContent);
-		return $text;
-	}
-
-	/**
 	 * ZIP 内の項目をストリームで読み、タグを除いたテキストを集める
 	 *
 	 * getFromName() は展開後の全内容をメモリに載せるため、大きなファイルでは
 	 * memory_limit を超えて致命的エラーになる（50MBの添付で数百MB）。
 	 * 使うのは先頭の一定文字数だけなので、少しずつ読んで足りたら止める。
 	 *
-	 * @param $zip ZipArchive
+	 * @param ZipArchive $zip
 	 * @param string $entryName ZIP 内の項目名
 	 * @param int $budget 集める文字数の上限
 	 * @return string タグを除いたテキスト（項目が無ければ空文字）

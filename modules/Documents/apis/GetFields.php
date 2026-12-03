@@ -21,6 +21,9 @@ class Documents_GetFields_Api extends Vtiger_GetFields_Api {
     /** 読み取り専用項目も返す表示モード */
     const VIEW_DETAIL = 'detail';
 
+    /**
+     * @return Vtiger_Response
+     */
     protected function processApi(Vtiger_Request $request) {
         if ($request->get('view') !== self::VIEW_DETAIL) {
             return parent::processApi($request);

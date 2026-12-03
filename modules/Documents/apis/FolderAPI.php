@@ -1,6 +1,9 @@
 <?php
 require_once 'modules/Documents/utils/FolderPermission.php';
 
+/**
+ * @phpstan-type PermissionRow array{permission_type: string, target_type: string, target_id: mixed}
+ */
 class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 
 	function __construct() {
@@ -14,12 +17,18 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 		$this->exposeMethod('getPermissionTargets');
 	}
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
 		return $permissions;
 	}
 
+	/**
+	 * @return Vtiger_Response
+	 */
 	protected function processApi(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if (!empty($mode)) {
@@ -29,6 +38,9 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 		}
 	}
 
+	/**
+	 * @return Vtiger_Response
+	 */
 	public function tree(Vtiger_Request $request) {
 		$db = PearDatabase::getInstance();
 
@@ -83,6 +95,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 		$isAdmin = $currentUser->isAdminUser();
 		$userId = $currentUser->getId();
 		// オーナーのフォルダはまとめて引く（フォルダごとに問い合わせると件数分のクエリになる）
+		/** @var list<int> $ownedFolderIds 管理者でない実行ユーザーなら配列が返る（null は管理者のときだけ） */
 		$ownedFolderIds = $isAdmin ? array() : Documents_FolderPermission::getOwnedFolderIds($userId);
 
 		// 実行ユーザーがスターを付けたドキュメント数
@@ -105,6 +118,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 		$folders = array();
 		$numRows = $db->num_rows($result);
 		for ($i = 0; $i < $numRows; $i++) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, $i);
 			$fid = (int) $row['folderid'];
 
@@ -143,7 +157,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * @param Vtiger_Request $request
-	 * @return void
+	 * @return Vtiger_Response
 	 */
 	public function save($request) {
 		$moduleName = $request->getModule();
@@ -202,7 +216,8 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 			if (is_string($permissions)) {
 				$permissions = json_decode($permissions, true);
 			}
-			$this->addDefaultFolderPermission($db, $folderModel->getId(),
+			// 保存で採番した ID（int）が入っている
+			$this->addDefaultFolderPermission($db, (int) $folderModel->getId(),
 				is_array($permissions) ? $permissions : null);
 		}
 
@@ -231,7 +246,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	 * 上から順にたどり、同じ親に同名フォルダがあれば再利用し、無ければ作成する。
 	 *
 	 * @param Vtiger_Request $request path（JSON配列）, parent_folderid
-	 * @return array folderid（末端）, created（新規作成したフォルダID）
+	 * @return Vtiger_Response folderid（末端）, created（新規作成したフォルダID）
 	 */
 	public function ensurePath($request) {
 		$moduleName = $request->getModule();
@@ -291,7 +306,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	 *
 	 * @param mixed $rawPath JSON文字列または配列
 	 * @param string $moduleName
-	 * @return array フォルダ名の配列
+	 * @return list<string> フォルダ名の配列
 	 * @throws Exception 深すぎる／名前が不正な場合
 	 */
 	private function parsePathSegments($rawPath, $moduleName) {
@@ -338,7 +353,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * @param Vtiger_Request $request
-	 * @return void
+	 * @return Vtiger_Response
 	 */
 	public function delete($request) {
 		$moduleName = $request->getModule();
@@ -385,6 +400,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	/**
 	 * フォルダの権限設定を取得する
 	 * @param Vtiger_Request $request
+	 * @return Vtiger_Response
 	 */
 	public function getPermissions($request) {
 		$db = PearDatabase::getInstance();
@@ -417,6 +433,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 		if ($result !== false) {
 			$numRows = $db->num_rows($result);
 			for ($i = 0; $i < $numRows; $i++) {
+				/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 				$row = $db->query_result_rowdata($result, $i);
 				$targetName = $row['target_name'] ? decode_html($row['target_name']) : null;
 				// 役割名を翻訳
@@ -439,6 +456,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	/**
 	 * フォルダの権限設定を保存する（全件置換方式）
 	 * @param Vtiger_Request $request
+	 * @return Vtiger_Response
 	 */
 	public function savePermissions($request) {
 		$db = PearDatabase::getInstance();
@@ -489,8 +507,8 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	 * 不正な種別・対象未指定は落とし、同じ内容の重複はまとめる
 	 * （target_id が NULL の行は UNIQUE 制約でも重複を防げないため）。
 	 *
-	 * @param array $permissions
-	 * @return array 正規化した行の配列
+	 * @param array<mixed> $permissions 画面から送られた権限
+	 * @return list<PermissionRow> 正規化した行の配列
 	 */
 	private function normalizePermissionRows($permissions) {
 		$validTypes = array('view', 'edit', 'owner');
@@ -499,6 +517,10 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 		$seen = array();
 
 		foreach ($permissions as $perm) {
+			// 配列でない要素は、下の isset がすべて偽になり読み飛ばされていたものと同じ
+			if (!is_array($perm)) {
+				continue;
+			}
 			$permType = isset($perm['permission_type']) ? $perm['permission_type'] : '';
 			$targetType = isset($perm['target_type']) ? $perm['target_type'] : '';
 			$targetId = isset($perm['target_id']) ? $perm['target_id'] : null;
@@ -537,7 +559,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	 *
 	 * @param PearDatabase $db
 	 * @param int $folderId
-	 * @param array $rows
+	 * @param list<PermissionRow> $rows
 	 * @return int 保存した件数
 	 */
 	private function insertPermissionRows($db, $folderId, $rows) {
@@ -553,7 +575,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	/**
 	 * オーナーの行が含まれているか
 	 *
-	 * @param array $rows 正規化済みの権限行
+	 * @param list<PermissionRow> $rows 正規化済みの権限行
 	 * @return bool
 	 */
 	private function hasOwnerRow($rows) {
@@ -568,6 +590,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	/**
 	 * 権限付与先の候補を取得する（ユーザー/役割/グループ一覧）
 	 * @param Vtiger_Request $request
+	 * @return Vtiger_Response
 	 */
 	public function getPermissionTargets($request) {
 		$db = PearDatabase::getInstance();
@@ -712,7 +735,7 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 	 *
 	 * @param PearDatabase $db
 	 * @param int $folderId
-	 * @param array|null $permissions 画面から送られた権限（未指定は null）
+	 * @param array<mixed>|null $permissions 画面から送られた権限（未指定は null）
 	 * @return void
 	 */
 	private function addDefaultFolderPermission($db, $folderId, $permissions = null) {

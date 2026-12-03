@@ -54,7 +54,7 @@ class Documents_ListAPI_Api extends Vtiger_Api_Controller {
 	/**
 	 * ページ番号を正規化する（1未満は1）
 	 *
-	 * @param mixed $page
+	 * @param int|string|null $page
 	 * @return int
 	 */
 	public static function normalizePage($page) {
@@ -67,7 +67,7 @@ class Documents_ListAPI_Api extends Vtiger_Api_Controller {
 	 *
 	 * 指定が無い・不正なら既定の20件、上限を超える指定は上限に丸める。
 	 *
-	 * @param mixed $pageLimit
+	 * @param int|string|null $pageLimit
 	 * @return int
 	 */
 	public static function normalizePageLimit($pageLimit) {
@@ -78,12 +78,18 @@ class Documents_ListAPI_Api extends Vtiger_Api_Controller {
 		return ($pageLimit > self::MAX_PAGE_LIMIT) ? self::MAX_PAGE_LIMIT : $pageLimit;
 	}
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
 		return $permissions;
 	}
 
+	/**
+	 * @return Vtiger_Response
+	 */
 	protected function processApi(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		if ($mode === 'columns') {
@@ -95,6 +101,9 @@ class Documents_ListAPI_Api extends Vtiger_Api_Controller {
 		return $this->sendSuccess($result);
 	}
 
+	/**
+	 * @return array<string, mixed> 一覧のレコードと件数
+	 */
 	private function getDocumentsList(Vtiger_Request $request) {
 		$db = PearDatabase::getInstance();
 		$moduleName = 'Documents';
@@ -284,7 +293,9 @@ class Documents_ListAPI_Api extends Vtiger_Api_Controller {
 		$records = array();
 		$numRows = $db->num_rows($result);
 		for ($i = 0; $i < $numRows; $i++) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, $i);
+			/** @var string $recordId 主キーは NULL にならない */
 			$recordId = $row['notesid'];
 
 			// ダウンロードURL生成
@@ -292,7 +303,7 @@ class Documents_ListAPI_Api extends Vtiger_Api_Controller {
 			if ($row['filelocationtype'] === 'I' && !empty($row['filename']) && $row['filestatus']) {
 				$fileDetails = $this->getFileDetailsForRecord($db, $recordId);
 				if (!empty($fileDetails)) {
-					$downloadUrl = 'index.php?module=Documents&action=DownloadFile&record=' . $recordId . '&fileid=' . $fileDetails['attachmentsid'] . '&name=' . urlencode($fileDetails['name']);
+					$downloadUrl = 'index.php?module=Documents&action=DownloadFile&record=' . $recordId . '&fileid=' . $fileDetails['attachmentsid'] . '&name=' . urlencode((string) $fileDetails['name']);
 				}
 			}
 
@@ -355,6 +366,7 @@ class Documents_ListAPI_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * 利用可能なカラム一覧を返す（リスト表示のカラム設定用）
+	 * @return array{columns: list<array<string, mixed>>}
 	 */
 	private function getAvailableColumns(Vtiger_Request $request) {
 		$moduleModel = Vtiger_Module_Model::getInstance('Documents');
@@ -402,6 +414,7 @@ class Documents_ListAPI_Api extends Vtiger_Api_Controller {
 	/**
 	 * @param PearDatabase $db
 	 * @param int|string $recordId
+	 * @return array<int|string, string|null>|null 添付が無ければ null
 	 */
 	private function getFileDetailsForRecord($db, $recordId) {
 		$result = $db->pquery(
@@ -412,7 +425,9 @@ class Documents_ListAPI_Api extends Vtiger_Api_Controller {
 			array($recordId)
 		);
 		if ($db->num_rows($result) > 0) {
-			return $db->query_result_rowdata($result, 0);
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
+			$row = $db->query_result_rowdata($result, 0);
+			return $row;
 		}
 		return null;
 	}

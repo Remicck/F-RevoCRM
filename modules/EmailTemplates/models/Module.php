@@ -9,8 +9,13 @@
  * All Rights Reserved.
  * *********************************************************************************** */
 
+/**
+ * @phpstan-type MergeTagField array{module: string, fieldname: string, columnname: string, fieldlabel: string}
+ * @phpstan-type MergeTagModuleField array{module: string, fieldname: string, columnname: string, fieldlabel: string, referencelist: list<list<MergeTagField>>}
+ */
 class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
+	/** @var string */
 	public static $BROWSER_MERGE_TAG = '$custom-viewinbrowser$';
 	/**
 	 * Function to get Alphabet Search Field 
@@ -50,12 +55,18 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 				$sql = "UPDATE vtiger_emailtemplates SET templatename=?, subject=?, description=?, module=?, body=?, deleted=?, systemtemplate=? WHERE templateid = ?";
 			}
 		}
+		/** @var string $templateName */
+		$templateName = $recordModel->get('templatename');
+		/** @var string $templateSubject */
+		$templateSubject = $recordModel->get('subject');
+		/** @var string $templateDescription */
+		$templateDescription = $recordModel->get('description');
 		if(!empty($recordId) && $systemtemplate) {
-			$params = array(decode_html($recordModel->get('templatename')), decode_html($recordModel->get('description')),
+			$params = array(decode_html($templateName), decode_html($templateDescription),
 				$recordModel->get('module'),$recordModel->get('body'), 0, $systemtemplate, $templateid);
 		} else {
-			$params = array(decode_html($recordModel->get('templatename')), decode_html($recordModel->get('subject')),
-				decode_html($recordModel->get('description')), $recordModel->get('module'),$recordModel->get('body'), 0, 
+			$params = array(decode_html($templateName), decode_html($templateSubject),
+				decode_html($templateDescription), $recordModel->get('module'),$recordModel->get('body'), 0, 
 				$systemtemplate, $templateid);
 		}
 		$db->pquery($sql, $params);
@@ -64,7 +75,7 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to delete the email template
-	 * @param mixed $recordIds
+	 * @param Vtiger_Record_Model $recordModel
 	 * @return void
 	 */
 	public function deleteRecord(Vtiger_Record_Model $recordModel) {
@@ -75,7 +86,6 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to delete all the email templates
-	 * @param mixed $recordIds
 	 * @return void
 	 */
 	public function deleteAllRecords() {
@@ -85,12 +95,13 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Email template fields from modules
-	 * @return array template fields
+	 * @return array<string, list<array{string, string}>> template fields
 	 */
 	public function getAllModuleEmailTemplateFields() {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$allModuleList = $this->getAllModuleList();
 		$allRelFields = array();
+		$allOptions = array();
 		foreach ($allModuleList as $index => $module) {
 			if($module == 'Users'){
 				$fieldList = $this->getRelatedModuleFieldList($module, $currentUserModel);
@@ -117,10 +128,8 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 				}
 			}
 			}
-			if(is_array($allFields) && is_array($allRelFields)){
-				$allFields = array_merge($allFields, $allRelFields);
-				$allRelFields= array();
-			}
+			$allFields = array_merge($allFields, $allRelFields);
+			$allRelFields= array();
 			$allOptions[$module] = $allFields;
 			$allFields = array();
 		}
@@ -129,10 +138,11 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/** 
 	* Function retrives all company details merge tags and add to field array 
-	 * @return string 
+	 * @return list<array{string, string}> 
 	 */ 
 	function getCompanyMergeTagsInfo(){ 
 		global $site_URL; 
+		/** @var Settings_Vtiger_CompanyDetails_Model $companyModuleModel */
 		$companyModuleModel = Settings_Vtiger_CompanyDetails_Model::getInstance(); 
 		$basicFields = $companyModuleModel->companyBasicFields; 
 		$socialFields = $companyModuleModel->companySocialLinks; 
@@ -150,6 +160,7 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 		} 
 		// Social links will be having hyperlink redirected to URL mentioned 
 		foreach($socialFields as $columnName => $value){ 
+			/** @var string|null $url */
 			$url = $companyModuleModel->get($columnName); 
 			if($columnName == 'website'){ 
 				$websiteURL = $url;
@@ -166,7 +177,7 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns custom merge tags	
-	 * @return array
+	 * @return list<array{string, string}>
 	 */
 	function getCustomMergeTags(){
 		$customMergeTags = array(
@@ -182,9 +193,9 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get module fields
-	 * @param mixed $module
-	 * @param mixed $currentUserModel
-	 * @return mixed
+	 * @param string $module
+	 * @param Users_Record_Model $currentUserModel
+	 * @return list<MergeTagModuleField>
 	 */
 	function getRelatedFields($module, $currentUserModel) {
 		$handler = vtws_getModuleHandlerFromName($module, $currentUserModel);
@@ -219,9 +230,9 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get related module fields
-	 * @param mixed $relModule
-	 * @param mixed $user
-	 * @return null
+	 * @param string $relModule
+	 * @param Users_Record_Model $user
+	 * @return list<MergeTagField>
 	 */
 
 	function getRelatedModuleFieldList($relModule, $user) {
@@ -252,7 +263,7 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get module list which has the email field.
-	 * @return mixed
+	 * @return list<string>
 	 */
 	public function getAllModuleList(){
 		$db = PearDatabase::getInstance();
@@ -271,15 +282,17 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 		$num_rows = $db->num_rows($result);
 		$moduleList = array();
 		for($i=0; $i<$num_rows; $i++){
-			$moduleList[] = $db->query_result($result, $i, 'modulename');
+			/** @var string $moduleNameValue vtiger_tab.name は NOT NULL で、行は num_rows の範囲内 */
+			$moduleNameValue = $db->query_result($result, $i, 'modulename');
+			$moduleList[] = $moduleNameValue;
 		}
 		return $moduleList;
 	}
 
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param array $linkParams
-	 * @return array List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$linkTypes = array('SIDEBARLINK', 'SIDEBARWIDGET');
@@ -299,6 +312,10 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 		return $links;
 	}
 
+	/**
+	 * @param array<int, int|string> $skipRecords
+	 * @return list<string|null>
+	 */
 	public function getRecordIds($skipRecords){
 		$db = PearDatabase::getInstance();
 
@@ -306,7 +323,7 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 		$result = $db->pquery($query, $skipRecords);
 		$num_rows = $db->num_rows($result);
 		$recordIds = array();
-		for($i; $i<$num_rows; $i++){
+		for($i=0; $i<$num_rows; $i++){
 			$recordIds[] = $db->query_result($result, $i, 'templateid');
 		}
 		return $recordIds;
@@ -327,6 +344,9 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 		return 'module=EmailTemplates&view=Popup';
 	}
 
+	/**
+	 * @return array<string, Vtiger_Block_Model>
+	 */
 	public function getBlocks() {
 		if(empty($this->blocks)) {
 			$blockLabelKeys = array('SINGLE_EmailTemplates', 'LBL_EMAIL_TEMPLATE');
@@ -341,8 +361,9 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 		return parent::getBlocks();
 	}
 
-	/*
+	/**
 	 * Function to get supported utility actions for a module
+	 * @return array<int, string>
 	 */
 	function getUtilityActionsNames() {
 		return array();
@@ -350,11 +371,12 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Module Header Links (for Vtiger7)
-	 * @return array
+	 * @return list<array<string, string>>|null 作成権限が無いときは null
 	 */
 	public function getModuleBasicLinks(){
 		$createPermission = Users_Privileges_Model::isPermitted($this->getName(), 'CreateView');
 		$moduleName = $this->getName();
+		$basicLinks = null;
 		if($createPermission) {
 			$basicLinks[] = array(
 				'linktype' => 'BASIC',

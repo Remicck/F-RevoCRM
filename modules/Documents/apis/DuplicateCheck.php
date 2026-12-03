@@ -18,12 +18,18 @@ class Documents_DuplicateCheck_Api extends Vtiger_Api_Controller {
 	/** 一度に問い合わせできるファイル名の上限 */
 	const MAX_FILENAMES = 1000;
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
 		return $permissions;
 	}
 
+	/**
+	 * @return Vtiger_Response
+	 */
 	protected function processApi(Vtiger_Request $request) {
 		$folderId = (int) $request->get('folderid');
 		if ($folderId <= 0) {
@@ -56,6 +62,7 @@ class Documents_DuplicateCheck_Api extends Vtiger_Api_Controller {
 		if ($result !== false) {
 			$numRows = $db->num_rows($result);
 			for ($i = 0; $i < $numRows; $i++) {
+				/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 				$row = $db->query_result_rowdata($result, $i);
 				$duplicates[] = array(
 					'filename' => decode_html($row['filename']),
@@ -72,7 +79,7 @@ class Documents_DuplicateCheck_Api extends Vtiger_Api_Controller {
 	 * filenames パラメータをファイル名の配列に整える
 	 *
 	 * @param mixed $raw JSON文字列または配列
-	 * @return array
+	 * @return list<string>
 	 */
 	private function parseFileNames($raw) {
 		$decoded = $raw;

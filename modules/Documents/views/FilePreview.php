@@ -12,6 +12,9 @@ require_once 'modules/Documents/utils/FolderPermission.php';
 
 class Documents_FilePreview_View extends Vtiger_IndexAjax_View {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		
@@ -78,6 +81,8 @@ class Documents_FilePreview_View extends Vtiger_IndexAjax_View {
 		$contents = $fileContent;
 		$filename = $fileDetails['name'];
 		$parts = explode('.',$filename);
+		// 条件に合わないときは未定義のまま使われていた。null で始めても動きは同じ
+		$downloadUrl = null;
 		if ($recordModel->get('filestatus') && $recordModel->get('filename') && $recordModel->get('filelocationtype') === 'I') {
 			$downloadUrl =  $recordModel->getDownloadFileURL();
 		}

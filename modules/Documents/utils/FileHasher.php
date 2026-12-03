@@ -25,7 +25,7 @@ class Documents_FileHasher {
     /**
      * ドキュメントIDからファイルのハッシュ値を計算する
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @return string|false ハッシュ値、失敗時はfalse
      */
     public static function calculateHashForRecord($notesId) {
@@ -39,7 +39,7 @@ class Documents_FileHasher {
     /**
      * ドキュメントIDに紐づくファイルのパスを取得する
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @return string|false ファイルパス、取得失敗時はfalse
      */
     public static function getFilePathForRecord($notesId) {
@@ -54,6 +54,7 @@ class Documents_FileHasher {
         if ($result === false || $db->num_rows($result) === 0) {
             return false;
         }
+        /** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
         $row = $db->query_result_rowdata($result, 0);
         $storedName = !empty($row['storedname']) ? $row['storedname'] : $row['name'];
         $filePath = $row['path'] . $row['attachmentsid'] . '_' . $storedName;
@@ -66,8 +67,8 @@ class Documents_FileHasher {
     /**
      * 保存済みハッシュ値と実ファイルのハッシュ値を照合する
      *
-     * @param int $notesId ドキュメントID
-     * @return array ['valid' => bool, 'stored_hash' => string|null, 'current_hash' => string|null, 'message' => string]
+     * @param int|string $notesId ドキュメントID
+     * @return array{valid: bool, stored_hash: string|null, current_hash: string|null, message: string} ['valid' => bool, 'stored_hash' => string|null, 'current_hash' => string|null, 'message' => string]
      */
     public static function verifyHash($notesId) {
         $db = PearDatabase::getInstance();
@@ -105,7 +106,7 @@ class Documents_FileHasher {
     /**
      * ドキュメントのハッシュ値をDBに保存する
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @param string $hash ハッシュ値
      * @return bool 成功時true
      */
@@ -121,7 +122,7 @@ class Documents_FileHasher {
     /**
      * ファイルアップロード時にハッシュを計算して保存する
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @return string|false 計算されたハッシュ値、失敗時はfalse
      */
     public static function computeAndSave($notesId) {

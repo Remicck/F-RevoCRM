@@ -10,14 +10,20 @@
 
 class Documents_ListLegacy_View extends Vtiger_List_View {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<mixed>|null */
 	public $allUserTags;
+	/** @var array<string, array<string, Vtiger_Field_Model>>|null */
 	public $moduleFieldStructure;
+	/** @var array<mixed>|null */
 	public $tags;
 
 	function __construct() {
 		parent::__construct();
 	}
 	
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		
@@ -31,6 +37,7 @@ class Documents_ListLegacy_View extends Vtiger_List_View {
 	}
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	function preProcess (Vtiger_Request $request, $display=true) {
 		$viewer = $this->getViewer ($request);
@@ -203,6 +210,7 @@ class Documents_ListLegacy_View extends Vtiger_List_View {
 		$listViewModel->set('search_params',$transformedSearchParams);
 
 
+		/** @var array<int|string, array<int|string, array<int|string, string>>> $searchParams 検索条件（[項目名, 比較, 値] の組） */
 		//To make smarty to get the details easily accesible
 		foreach($searchParams as $fieldListGroup){
 			foreach($fieldListGroup as $fieldSearchInfo){
@@ -261,7 +269,8 @@ class Documents_ListLegacy_View extends Vtiger_List_View {
 
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		if(!$this->tags) {
-			$this->tags = Vtiger_Tag_Model::getAllAccessible($currentUser->id, $moduleName);
+			// Users_Record_Model に id プロパティは無く、常に null（公開タグだけ）になっていたため getId() にした
+			$this->tags = Vtiger_Tag_Model::getAllAccessible($currentUser->getId(), $moduleName);
 		}
 		if(!$this->allUserTags) {
 			$this->allUserTags = Vtiger_Tag_Model::getAllUserTags($currentUser->getId());

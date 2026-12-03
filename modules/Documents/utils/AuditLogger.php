@@ -4,12 +4,16 @@
  *
  * ドキュメントの訂正・削除履歴を vtiger_notes_audit_log に記録する。
  * 電帳法の「訂正削除の履歴確保」要件を満たすための機能。
+ *
+ * @phpstan-type FieldMeta array{table: string, column: string, label: string, uitype: int}
+ * @phpstan-type FieldChange array{field: string, old_value?: string|null, new_value?: string|null}
  */
 class Documents_AuditLogger {
 
     /**
      * 変更履歴の追跡対象外カラム
      * システムが自動更新する項目（ハッシュ・適合状態・自動計算値など）はノイズになるため除外する。
+     * @var list<string>
      */
     private static $untrackedColumns = array(
         'modifiedtime', 'modifiedby', 'createdtime', 'smcreatorid', 'viewedtime',
@@ -23,15 +27,18 @@ class Documents_AuditLogger {
     /** action_detail に保存する値の最大文字数 */
     const MAX_VALUE_LENGTH = 255;
 
-    /** Documentsモジュールのフィールドメタ情報キャッシュ */
+    /**
+     * Documentsモジュールのフィールドメタ情報キャッシュ
+     * @var array<string, FieldMeta>|null
+     */
     private static $fieldMetaCache = null;
 
     /**
      * 監査ログを記録する
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @param string $actionType 操作種別 (create, update, delete, restore, download, verify)
-     * @param array $options オプション情報
+     * @param array<string, mixed> $options オプション情報
      *   - action_detail: string|array 操作詳細（配列の場合はJSON化）
      *   - file_hash_before: string 変更前ハッシュ
      *   - file_hash_after: string 変更後ハッシュ
@@ -57,7 +64,9 @@ class Documents_AuditLogger {
 
         // IPアドレスとUser-Agent
         $ipAddress = self::getClientIp();
-        $userAgent = isset($_SERVER['HTTP_USER_AGENT']) ? substr($_SERVER['HTTP_USER_AGENT'], 0, 500) : null;
+        /** @var string|null $rawUserAgent */
+        $rawUserAgent = isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : null;
+        $userAgent = $rawUserAgent !== null ? substr($rawUserAgent, 0, 500) : null;
 
         $result = $db->pquery(
             "INSERT INTO vtiger_notes_audit_log
@@ -72,9 +81,9 @@ class Documents_AuditLogger {
     /**
      * ドキュメント新規登録ログ
      *
-     * @param int $notesId ドキュメントID
-     * @param array $initialData 初期データ
-     * @param string|null $fileHash ファイルハッシュ
+     * @param int|string $notesId ドキュメントID
+     * @param array<string, mixed> $initialData 初期データ
+     * @param string|false|null $fileHash ファイルハッシュ（計算に失敗したときは false）
      * @return bool
      */
     public static function logCreate($notesId, $initialData = array(), $fileHash = null) {
@@ -87,8 +96,8 @@ class Documents_AuditLogger {
     /**
      * フィールド変更ログ
      *
-     * @param int $notesId ドキュメントID
-     * @param array $changes 変更内容 [['field' => '...', 'old_value' => '...', 'new_value' => '...'], ...]
+     * @param int|string $notesId ドキュメントID
+     * @param list<FieldChange> $changes 変更内容 [['field' => '...', 'old_value' => '...', 'new_value' => '...'], ...]
      * @param string|null $reason 変更理由
      * @return bool
      */
@@ -105,7 +114,7 @@ class Documents_AuditLogger {
     /**
      * Documentsモジュールのフィールドメタ情報を取得する
      *
-     * @return array フィールド名 => ['table' => ..., 'column' => ..., 'label' => ..., 'uitype' => int]
+     * @return array<string, FieldMeta> フィールド名 => ['table' => ..., 'column' => ..., 'label' => ..., 'uitype' => int]
      */
     public static function getFieldMeta() {
         if (self::$fieldMetaCache !== null) {
@@ -116,10 +125,16 @@ class Documents_AuditLogger {
             $moduleModel = Vtiger_Module_Model::getInstance('Documents');
             if ($moduleModel) {
                 foreach ($moduleModel->getFields() as $fieldName => $fieldModel) {
+                    /** @var string $fieldTable */
+                    $fieldTable = $fieldModel->get('table');
+                    /** @var string $fieldColumn */
+                    $fieldColumn = $fieldModel->get('column');
+                    /** @var string $fieldLabel */
+                    $fieldLabel = $fieldModel->get('label');
                     $meta[$fieldName] = array(
-                        'table'  => $fieldModel->get('table'),
-                        'column' => $fieldModel->get('column'),
-                        'label'  => $fieldModel->get('label'),
+                        'table'  => $fieldTable,
+                        'column' => $fieldColumn,
+                        'label'  => $fieldLabel,
                         'uitype' => (int) $fieldModel->get('uitype'),
                     );
                 }
@@ -134,7 +149,7 @@ class Documents_AuditLogger {
     /**
      * 変更履歴の追跡対象フィールドを取得する
      *
-     * @return array フィールド名 => メタ情報
+     * @return array<string, FieldMeta> フィールド名 => メタ情報
      */
     public static function getTrackedFields() {
         $tracked = array();
@@ -159,8 +174,8 @@ class Documents_AuditLogger {
      *
      * 保存処理の前後で呼び出し、差分を logFieldChanges() に渡して使用する。
      *
-     * @param int $notesId ドキュメントID
-     * @return array フィールド名 => 値
+     * @param int|string $notesId ドキュメントID
+     * @return array<string, string|null> フィールド名 => 値
      */
     public static function snapshotFields($notesId) {
         $notesId = (int) $notesId;
@@ -178,7 +193,9 @@ class Documents_AuditLogger {
         foreach ($tables as $table => $keyColumn) {
             $result = $db->pquery("SELECT * FROM $table WHERE $keyColumn = ?", array($notesId));
             if ($result !== false && $db->num_rows($result) > 0) {
-                $rows[$table] = $db->query_result_rowdata($result, 0);
+                /** @var array<int|string, string|null> $tableRow 行は num_rows の範囲内 */
+                $tableRow = $db->query_result_rowdata($result, 0);
+                $rows[$table] = $tableRow;
             }
         }
 
@@ -197,9 +214,9 @@ class Documents_AuditLogger {
     /**
      * スナップショットの差分を算出する
      *
-     * @param array $before 変更前スナップショット
-     * @param array $after 変更後スナップショット
-     * @return array [['field' => ..., 'old_value' => ..., 'new_value' => ...], ...]
+     * @param array<string, string|null> $before 変更前スナップショット
+     * @param array<string, string|null> $after 変更後スナップショット
+     * @return list<array{field: string, old_value: string, new_value: string}> [['field' => ..., 'old_value' => ..., 'new_value' => ...], ...]
      */
     public static function diffSnapshots($before, $after) {
         $changes = array();
@@ -224,9 +241,9 @@ class Documents_AuditLogger {
     /**
      * 項目値の変更を監査ログに記録する
      *
-     * @param int $notesId ドキュメントID
-     * @param array $before 変更前スナップショット
-     * @param array $after 変更後スナップショット
+     * @param int|string $notesId ドキュメントID
+     * @param array<string, string|null> $before 変更前スナップショット
+     * @param array<string, string|null> $after 変更後スナップショット
      * @param string|null $reason 変更理由
      * @return bool 記録した場合true（差分が無い場合はfalse）
      */
@@ -241,7 +258,7 @@ class Documents_AuditLogger {
     /**
      * 比較用に値を正規化する
      *
-     * @param mixed $value
+     * @param string|null $value
      * @return string
      */
     private static function normalizeValue($value) {
@@ -258,7 +275,7 @@ class Documents_AuditLogger {
     /**
      * 監査ログに保存する値を最大長で切り詰める
      *
-     * @param mixed $value
+     * @param string|null $value
      * @return string
      */
     private static function truncateValue($value) {
@@ -281,8 +298,8 @@ class Documents_AuditLogger {
      * ModTracker の項目変更にも同じ付け方をするため、外部からも使う
      * （Documents_HistoryLog）。
      *
-     * @param array $changes
-     * @return array
+     * @param array<int|string, mixed> $changes 監査ログの JSON から読んだものも渡るため、要素の型は確かめてから使う
+     * @return list<mixed>
      */
     public static function decorateChanges($changes) {
         $fieldMeta = self::getFieldMeta();
@@ -292,6 +309,7 @@ class Documents_AuditLogger {
                 $decorated[] = $change;
                 continue;
             }
+            /** @var FieldChange $change diffSnapshots()・Documents_HistoryLog が書き込む形 */
             $fieldName = $change['field'];
             $meta = isset($fieldMeta[$fieldName]) ? $fieldMeta[$fieldName] : null;
             $change['label'] = $meta ? vtranslate($meta['label'], 'Documents') : $fieldName;
@@ -307,8 +325,8 @@ class Documents_AuditLogger {
     /**
      * 項目値を表示用の文字列に変換する
      *
-     * @param mixed $value
-     * @param array|null $meta フィールドメタ情報
+     * @param string|null $value
+     * @param FieldMeta|null $meta フィールドメタ情報
      * @return string
      */
     private static function getDisplayValue($value, $meta) {
@@ -353,7 +371,7 @@ class Documents_AuditLogger {
     /**
      * フォルダ名を取得する
      *
-     * @param int $folderId
+     * @param int|string $folderId
      * @return string
      */
     private static function getFolderName($folderId) {
@@ -371,7 +389,7 @@ class Documents_AuditLogger {
     /**
      * ファイル差替えログ
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @param string|null $hashBefore 変更前ハッシュ
      * @param string|null $hashAfter 変更後ハッシュ
      * @param string|null $reason 変更理由
@@ -392,8 +410,8 @@ class Documents_AuditLogger {
     /**
      * 削除ログ
      *
-     * @param int $notesId ドキュメントID
-     * @param array $recordData 削除時点のデータ
+     * @param int|string $notesId ドキュメントID
+     * @param array<int|string, mixed> $recordData 削除時点のデータ
      * @return bool
      */
     public static function logDelete($notesId, $recordData = array()) {
@@ -407,7 +425,7 @@ class Documents_AuditLogger {
      *
      * 削除と対で残さないと、消えたのか戻したのかが履歴から追えない。
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @return bool
      */
     public static function logRestore($notesId) {
@@ -417,7 +435,7 @@ class Documents_AuditLogger {
     /**
      * ダウンロードログ
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @return bool
      */
     public static function logDownload($notesId) {
@@ -427,7 +445,7 @@ class Documents_AuditLogger {
     /**
      * ハッシュ検証ログ
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @param bool $isValid 検証結果
      * @param string $message 検証メッセージ
      * @return bool
@@ -444,10 +462,10 @@ class Documents_AuditLogger {
     /**
      * 監査ログを取得する
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @param int $page ページ番号
      * @param int $limit 1ページあたりの件数
-     * @return array ['records' => [...], 'total' => int]
+     * @return array{records: list<array<string, mixed>>, total: int} ['records' => [...], 'total' => int]
      */
     public static function getAuditLog($notesId, $page = 1, $limit = 20) {
         $db = PearDatabase::getInstance();
@@ -481,6 +499,7 @@ class Documents_AuditLogger {
         $records = array();
         $numRows = $db->num_rows($result);
         for ($i = 0; $i < $numRows; $i++) {
+            /** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
             $row = $db->query_result_rowdata($result, $i);
             $detail = $row['action_detail'];
             if (!empty($detail)) {
@@ -514,11 +533,11 @@ class Documents_AuditLogger {
     /**
      * 現在のユーザーIDを取得する
      *
-     * @return int
+     * @return int|string|null
      */
     private static function getCurrentUserId() {
         $currentUser = Users_Record_Model::getCurrentUserModel();
-        return $currentUser ? $currentUser->getId() : 0;
+        return $currentUser->getId();
     }
 
     /**
@@ -528,12 +547,18 @@ class Documents_AuditLogger {
      */
     private static function getClientIp() {
         if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-            $ips = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']);
+            /** @var string $forwardedFor */
+            $forwardedFor = $_SERVER['HTTP_X_FORWARDED_FOR'];
+            $ips = explode(',', $forwardedFor);
             return trim($ips[0]);
         }
         if (!empty($_SERVER['HTTP_X_REAL_IP'])) {
-            return $_SERVER['HTTP_X_REAL_IP'];
+            /** @var string $realIp */
+            $realIp = $_SERVER['HTTP_X_REAL_IP'];
+            return $realIp;
         }
-        return isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '0.0.0.0';
+        /** @var string $remoteAddr */
+        $remoteAddr = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '0.0.0.0';
+        return $remoteAddr;
     }
 }

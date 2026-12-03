@@ -27,6 +27,9 @@ vimport('includes.runtime.LanguageHandler');
 
 class Emails_TrackAccess_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
@@ -44,7 +47,11 @@ class Emails_TrackAccess_Action extends Vtiger_Action_Controller {
 		if (vglobal('application_unique_key') !== $request->get('applicationKey')) {
 			exit;
 		}
-		if((strpos($_SERVER['HTTP_REFERER'], vglobal('site_URL')) !== false)) {
+		/** @var string|null $httpReferer */
+		$httpReferer = $_SERVER['HTTP_REFERER'];
+		/** @var string $siteUrl */
+		$siteUrl = vglobal('site_URL');
+		if((strpos((string) $httpReferer, $siteUrl) !== false)) {
 			exit;
 		}
 
@@ -58,6 +65,7 @@ class Emails_TrackAccess_Action extends Vtiger_Action_Controller {
 			$recordId = $request->get('record');
 
 			if ($parentId && $recordId) {
+				/** @var Emails_Record_Model $recordModel */
 				$recordModel = Emails_Record_Model::getInstanceById($recordId);
 				$recordModel->updateTrackDetails($parentId);
 				Vtiger_ShortURL_Helper::sendTrackerImage();
@@ -65,18 +73,23 @@ class Emails_TrackAccess_Action extends Vtiger_Action_Controller {
 		}
 	}
 	
+	/**
+	 * @return void
+	 */
 	public function clickHandler(Vtiger_Request $request) {
 		$parentId = $request->get('parentId');
 		$recordId = $request->get('record');
 
 		if ($parentId && $recordId) {
+			/** @var Emails_Record_Model $recordModel */
 			$recordModel = Emails_Record_Model::getInstanceById($recordId);
 			$recordModel->trackClicks($parentId);
 		}
 		
 		$redirectUrl = $request->get('redirectUrl');
 		if(!empty($redirectUrl)) {
-			return Vtiger_Functions::redirectUrl(rawurldecode($redirectUrl));
+			Vtiger_Functions::redirectUrl(rawurldecode($redirectUrl));
+			return;
 		}
 	}
 }

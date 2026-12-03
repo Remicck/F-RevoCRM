@@ -11,8 +11,12 @@
 class EmailTemplates_Detail_View extends Vtiger_Index_View {
 
     // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    /** @var Vtiger_DetailView_Model|null */
     public $record;
 
+    /**
+     * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -27,6 +31,7 @@ class EmailTemplates_Detail_View extends Vtiger_Index_View {
     }
     
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
@@ -92,6 +97,9 @@ class EmailTemplates_Detail_View extends Vtiger_Index_View {
 		$viewer->view('DetailViewFullContents.tpl', $moduleName);
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 

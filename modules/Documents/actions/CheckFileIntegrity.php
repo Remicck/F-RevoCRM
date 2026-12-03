@@ -12,6 +12,9 @@ require_once 'modules/Documents/utils/FolderPermission.php';
 
 class Documents_CheckFileIntegrity_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -31,6 +34,7 @@ class Documents_CheckFileIntegrity_Action extends Vtiger_Action_Controller {
 		$moduleName = $request->getModule();
 		$recordId = $request->get('record');
 
+		/** @var Documents_Record_Model $documentRecordModel */
 		$documentRecordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 		$resultVal = $documentRecordModel->checkFileIntegrity();
 

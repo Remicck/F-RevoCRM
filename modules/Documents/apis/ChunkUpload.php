@@ -22,12 +22,18 @@ require_once 'modules/Documents/utils/ChunkUploadStore.php';
 
 class Documents_ChunkUpload_Api extends Vtiger_Api_Controller {
 
+    /**
+     * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+     */
     public function requiresPermission(Vtiger_Request $request) {
         $permissions = parent::requiresPermission($request);
         $permissions[] = array('module_parameter' => 'module', 'action' => 'CreateView');
         return $permissions;
     }
 
+    /**
+     * @return Vtiger_Response
+     */
     protected function processApi(Vtiger_Request $request) {
         $mode = $request->get('mode');
         switch ($mode) {
@@ -60,6 +66,7 @@ class Documents_ChunkUpload_Api extends Vtiger_Api_Controller {
 
     /**
      * アップロードを開始する
+     * @return array{upload_id: string, chunk_size: int, file_name: string, file_size: int}
      */
     private function initUpload(Vtiger_Request $request) {
         $fileName = trim((string) $request->get('filename'));
@@ -80,6 +87,7 @@ class Documents_ChunkUpload_Api extends Vtiger_Api_Controller {
 
     /**
      * チャンクを追記する
+     * @return array{upload_id: string, received_bytes: int, file_size: int, next_chunk_index: int, completed: bool}
      */
     private function appendChunk(Vtiger_Request $request) {
         $uploadId = (string) $request->get('upload_id');
@@ -88,6 +96,7 @@ class Documents_ChunkUpload_Api extends Vtiger_Api_Controller {
         if (!isset($_FILES['chunk']) || !is_array($_FILES['chunk'])) {
             throw new Exception(vtranslate('LBL_UPLOAD_ERR_NO_FILE', 'Documents'));
         }
+        /** @var array{name: string, type: string, tmp_name: string, error?: int, size: int} $chunk 単一ファイルとして送られる */
         $chunk = $_FILES['chunk'];
         if (isset($chunk['error']) && (int) $chunk['error'] !== UPLOAD_ERR_OK) {
             // 1リクエストの上限を超えた場合など（chunk_size の想定が合っていない）
@@ -123,6 +132,6 @@ class Documents_ChunkUpload_Api extends Vtiger_Api_Controller {
      */
     private function getCurrentUserId() {
         $currentUser = Users_Record_Model::getCurrentUserModel();
-        return $currentUser ? (int) $currentUser->getId() : 0;
+        return (int) $currentUser->getId();
     }
 }

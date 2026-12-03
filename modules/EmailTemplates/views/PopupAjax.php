@@ -18,6 +18,7 @@ class EmailTemplates_PopupAjax_View extends EmailTemplates_Popup_View {
 	}
 
 	/**
+	 * @param bool $display
 	 * @return bool
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {

@@ -10,6 +10,9 @@
 
 class Documents_InRelation_View extends Vtiger_RelatedList_View {
 
+	/**
+	 * @return string|bool 一覧の HTML（テンプレートが無いときは false）
+	 */
 	function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$parentId = $request->get('record');

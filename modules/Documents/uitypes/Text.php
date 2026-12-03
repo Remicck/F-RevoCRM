@@ -14,6 +14,7 @@ class Documents_Text_UIType extends Vtiger_Text_UIType {
 	 * Function to get the Display Value, for the current field type with given DB Insert Value
 	 * @param object $value
 	 * @param int|string|bool $record
+	 * @param Vtiger_Record_Model|false $recordInstance
 	 * @param bool $removeTags
 	 * @return object
 	 */

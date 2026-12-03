@@ -17,7 +17,7 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 	 * 別階層の同名フォルダ（例: 2024/請求書 と 2025/請求書）は重複としない。
 	 * 親は parent_folderid に設定された値を使う（未設定はルート = 0）。
 	 *
-	 * @return true if duplicate records exists else false
+	 * @return bool true if duplicate records exists else false
 	 */
 	public function checkDuplicate() {
 		$db = PearDatabase::getInstance();
@@ -25,7 +25,9 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 		// 新規作成時は ID が無い。NULL のまま比較すると `folderid != NULL` が NULL となり
 		// 1件も該当せず（＝重複を検知できず）同名フォルダが作れてしまうため 0 にする
 		$folderId = (int) $this->getId();
-		$parentFolderId = (int) $this->get('parent_folderid');
+		/** @var int|string|null $rawParentFolderId */
+		$rawParentFolderId = $this->get('parent_folderid');
+		$parentFolderId = (int) $rawParentFolderId;
 		//added folder id check to support folder edit feature
 		$result = $db->pquery(
 			"SELECT 1 FROM vtiger_attachmentsfolder
@@ -62,7 +64,7 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns whether documents are exist or not in that folder
-	 * @return true if exists else false
+	 * @return bool true if exists else false
 	 */
 	public function hasDocuments() {
 		$db = PearDatabase::getInstance();
@@ -95,8 +97,8 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 
 		if($this->get('mode') != 'edit') {
 			$result = $db->pquery("SELECT max(sequence) AS max, max(folderid) AS max_folderid FROM vtiger_attachmentsfolder", array());
-			$sequence = $db->query_result($result, 0, 'max') + 1;
-			$folderId = $db->query_result($result,0,'max_folderid') + 1;
+			$sequence = (int) $db->query_result($result, 0, 'max') + 1;
+			$folderId = (int) $db->query_result($result,0,'max_folderid') + 1;
 			$params = array($folderId,$folderName, $folderDesc, $currentUserId, $sequence);
 
 			$result = $db->pquery("INSERT INTO vtiger_attachmentsfolder(folderid,foldername, description, createdby, sequence) VALUES(?, ?, ?, ?, ?)", $params);
@@ -147,6 +149,7 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 		$result = $db->pquery("SELECT * FROM vtiger_attachmentsfolder WHERE folderid = ?", array($folderId));
 		$num_rows = $db->num_rows($result);
 		if ($num_rows > 0) {
+			/** @var array<int|string, string|null> $values 行は num_rows の範囲内 */
 			$values = $db->query_result_rowdata($result, 0);
 			$folderModel->setData($values);
 		}
@@ -155,7 +158,7 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns an instance of Folder Model
-	 * @param array $row row
+	 * @param array<string, mixed> $row row
 	 * @return Documents_Folder_Model
 	 */
 	public static function getInstanceByArray($row) {
@@ -174,10 +177,12 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the id of the folder
-	 * @return int|float
+	 * @return int|string|null 保存前は null。DB から読んだときは文字列
 	 */
 	public function getId() {
-		return $this->get('folderid');
+		/** @var int|string|null $folderId */
+		$folderId = $this->get('folderid');
+		return $folderId;
 	}
 
 	/**
@@ -185,7 +190,9 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 	 * @return string
 	 */
 	public function getName() {
-		return $this->get('foldername');
+		/** @var string $folderName */
+		$folderName = $this->get('foldername');
+		return $folderName;
 	}
 
 	/**
@@ -193,12 +200,14 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 	 * @return string
 	 */
 	function getDescription() {
-		return $this->get('description');
+		/** @var string $description */
+		$description = $this->get('description');
+		return $description;
 	}
 
 	/**
 	 * Function to get info array while saving a folder
-	 * @return Array  info array
+	 * @return array{folderName: string, folderid: int|string|null, folderDesc: string}  info array
 	 */
 	public function getInfoArray() {
 		return array(

@@ -9,6 +9,9 @@
  *************************************************************************************/
 
 class Emails_InRelation_View extends Vtiger_RelatedList_View {
+	/**
+	 * @return string|bool 一覧の HTML（テンプレートが無いときは false）
+	 */
 	function process(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$relatedModuleName = $request->get('relatedModule');
@@ -44,6 +47,7 @@ class Emails_InRelation_View extends Vtiger_RelatedList_View {
 		}
 		$models = $relationListView->getEntries($pagingModel);
 		$modelIds = array();
+		$trackingInfo = null;
 		foreach ($models as $model) {
 			$modelIds[] = $model->getId();
 		}

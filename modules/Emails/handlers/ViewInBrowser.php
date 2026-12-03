@@ -33,7 +33,7 @@ class Emails_ViewInBrowser_Handler {
 	 * by replacing merge tags with appropriate values.
 	 * @global type $current_user
 	 * @global type $site_URL
-	 * @param mixed $data
+	 * @param array{emailId: int|string, parentModule: string} $data 短縮 URL に保存した handler_data（Emails_Record_Model::getTrackingShortUrl()）
 	 * @return void
 	 */
 	function viewInBrowser($data) {
@@ -53,8 +53,10 @@ class Emails_ViewInBrowser_Handler {
 			$shorturlId = $request->get('id');
 			$recipientIdWithModule = $request->get('rid');
 			$recipientId = substr($recipientIdWithModule, 1);
+			/** @var Emails_Record_Model $recordModel */
 			$recordModel = Emails_Record_Model::getInstanceById($emailId);
 			$recordModel->updateTrackDetails($recipientId); // Function increases track access count to 1
+			/** @var string $description */
 			$description = $recordModel->get('description');
 			$urlParameters = array();
 			$urlParameters['rid'] = $recipientIdWithModule;
@@ -73,7 +75,7 @@ class Emails_ViewInBrowser_Handler {
 	/**
 	 * Function to add doctype if not exist
 	 * @staticvar string $DEFAULT_DOCTYPE
-	 * @param mixed $htmlContent
+	 * @param string $htmlContent
 	 * @return string
 	 */
 	static function addDoctypeIfNotExist($htmlContent) {

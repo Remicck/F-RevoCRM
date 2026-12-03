@@ -12,6 +12,9 @@ require_once 'modules/Documents/utils/FolderPermission.php';
 
 class Documents_ComplianceAPI_Api extends Vtiger_Api_Controller {
 
+    /**
+     * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+     */
     public function requiresPermission(Vtiger_Request $request) {
         $permissions = parent::requiresPermission($request);
         $mode = $request->get('mode');
@@ -23,6 +26,9 @@ class Documents_ComplianceAPI_Api extends Vtiger_Api_Controller {
         return $permissions;
     }
 
+    /**
+     * @return Vtiger_Response
+     */
     protected function processApi(Vtiger_Request $request) {
         $mode = $request->get('mode');
         switch ($mode) {
@@ -47,6 +53,7 @@ class Documents_ComplianceAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * 電帳法メタデータの保存
+     * @return array<string, mixed>
      */
     private function saveCompliance(Vtiger_Request $request) {
         $notesId = $this->getAccessibleNotesId($request);
@@ -123,6 +130,7 @@ class Documents_ComplianceAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * 関連レコードチェック
+     * @return array{has_related: bool, related_records: list<array{id: int, module: string|null, label: string}>, modules: list<string>}
      */
     private function checkRelated(Vtiger_Request $request) {
         $notesId = $this->getAccessibleNotesId($request);
@@ -152,6 +160,7 @@ class Documents_ComplianceAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * ハッシュ検証
+     * @return array{valid: bool, stored_hash: string|null, current_hash: string|null, message: string}
      */
     private function verifyHash(Vtiger_Request $request) {
         $notesId = $this->getAccessibleNotesId($request);
@@ -166,8 +175,10 @@ class Documents_ComplianceAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * 一括ハッシュ検証
+     * @return array{total: int, valid: int, invalid: int, errors: int, results: list<array<string, mixed>>}
      */
     private function batchVerifyHash(Vtiger_Request $request) {
+        /** @var array<int|string, string>|string|null $notesIds notesids[] で送られた ID */
         $notesIds = $request->get('notesids');
         if (!is_array($notesIds)) {
             throw new Exception('notesids array is required');
@@ -209,6 +220,7 @@ class Documents_ComplianceAPI_Api extends Vtiger_Api_Controller {
      * 変更履歴取得
      *
      * vtiger 標準の更新履歴（ModTracker）と電帳法の監査ログを1本にまとめて返す。
+     * @return array{records: list<array<string, mixed>>, total: int}
      */
     private function getAuditLog(Vtiger_Request $request) {
         $notesId = $this->getAccessibleNotesId($request);
@@ -244,6 +256,7 @@ class Documents_ComplianceAPI_Api extends Vtiger_Api_Controller {
             throw new Exception(vtranslate('LBL_REPORT_GENERATION_FAILED', 'Documents'));
         }
 
+        /** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
         $row = $db->query_result_rowdata($result, 0);
         return array(
             'total' => (int) $row['total'],
@@ -255,6 +268,7 @@ class Documents_ComplianceAPI_Api extends Vtiger_Api_Controller {
 
     /**
      * 適合チェック実行
+     * @return array{status: string|null, issues: list<string>}
      */
     private function checkCompliance(Vtiger_Request $request) {
         $notesId = $this->getAccessibleNotesId($request);

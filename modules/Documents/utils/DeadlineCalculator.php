@@ -73,7 +73,10 @@ class Documents_DeadlineCalculator {
     /** 既定の警告営業日数（期限まで3営業日以内で「期限間近」） */
     const DEFAULT_WARNING_DAYS = 3;
 
-    /** 設定値のキャッシュ（未読込は null） */
+    /**
+     * 設定値のキャッシュ（未読込は null）
+     * @var array<string, string|null>|null
+     */
     private static $settings = null;
 
     /**
@@ -118,8 +121,8 @@ class Documents_DeadlineCalculator {
      *
      * 渡された項目だけを更新する。値の妥当性は呼び出し側（設定画面のAPI）で検証する。
      *
-     * @param array $settings 設定名 => 値
-     * @return array 保存後の設定値
+     * @param array<string, int|string> $settings 設定名 => 値
+     * @return array<string, int|string> 保存後の設定値
      */
     public static function saveSettings($settings) {
         $allowed = array(
@@ -169,7 +172,7 @@ class Documents_DeadlineCalculator {
     /**
      * 入力期限の設定をまとめて返す
      *
-     * @return array
+     * @return array<string, int|string>
      */
     public static function getSettings() {
         return array(
@@ -186,7 +189,7 @@ class Documents_DeadlineCalculator {
      * 方針や日数を変更した場合、既存ドキュメントの期限は古い設定のままになるため、
      * 設定画面から明示的に再計算できるようにする。
      *
-     * @return array ['checked' => int, 'updated' => int]
+     * @return array{checked: int, updated: int} ['checked' => int, 'updated' => int]
      */
     public static function recalculateAll() {
         $db = PearDatabase::getInstance();
@@ -207,6 +210,7 @@ class Documents_DeadlineCalculator {
         $updated = 0;
         $count = $db->num_rows($result);
         for ($i = 0; $i < $count; $i++) {
+            /** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
             $row = $db->query_result_rowdata($result, $i);
             $checked++;
             $before = self::normalizeDate($row['input_deadline']);
@@ -223,7 +227,7 @@ class Documents_DeadlineCalculator {
     /**
      * 受領日から入力期限を計算する
      *
-     * @param string $receiptDate 受領日 'Y-m-d'
+     * @param string|null $receiptDate 受領日 'Y-m-d'
      * @param string|null $policy 方針（省略時は設定値）
      * @return string|null 入力期限 'Y-m-d'（受領日が未入力の場合は null）
      * @throws InvalidArgumentException 受領日が日付として解釈できない場合
@@ -250,7 +254,7 @@ class Documents_DeadlineCalculator {
     /**
      * 入力期限から期限状態を判定する
      *
-     * @param string $deadline 入力期限 'Y-m-d'
+     * @param string|null $deadline 入力期限 'Y-m-d'
      * @param string|null $today 基準日 'Y-m-d'（省略時は当日）
      * @return string|null within / warning / overdue（期限が未入力の場合は null）
      * @throws InvalidArgumentException 日付として解釈できない場合
@@ -278,8 +282,8 @@ class Documents_DeadlineCalculator {
      *
      * スキャナ保存で受領日がある場合のみ計算し、対象外になった場合は値を消す。
      *
-     * @param int $notesId ドキュメントID
-     * @return array ['input_deadline' => string|null, 'input_deadline_status' => string|null]
+     * @param int|string $notesId ドキュメントID
+     * @return array{input_deadline: string|null, input_deadline_status: string|null} ['input_deadline' => string|null, 'input_deadline_status' => string|null]
      */
     public static function recalculate($notesId) {
         $notesId = (int) $notesId;
@@ -297,6 +301,7 @@ class Documents_DeadlineCalculator {
         if ($result === false || $db->num_rows($result) === 0) {
             return $empty;
         }
+        /** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
         $row = $db->query_result_rowdata($result, 0);
 
         $deadline = null;
@@ -337,7 +342,7 @@ class Documents_DeadlineCalculator {
      * 次の起動で必ず洗い替えるようにする。
      *
      * @param string|null $today 基準日 'Y-m-d'（省略時は当日）
-     * @return array ['updated' => int, 'skipped' => bool]
+     * @return array{updated: int, skipped: bool} ['updated' => int, 'skipped' => bool]
      */
     public static function updateStatusesIfDateChanged($today = null) {
         $today = self::resolveToday($today);
@@ -363,7 +368,7 @@ class Documents_DeadlineCalculator {
      * UPDATE_CHUNK_SIZE 件ずつに分けて実行する。
      *
      * @param string|null $today 基準日 'Y-m-d'（省略時は当日）
-     * @return array ['updated' => int]
+     * @return array{updated: int} ['updated' => int]
      */
     public static function updateStatuses($today = null) {
         $today = self::resolveToday($today);
@@ -420,7 +425,7 @@ class Documents_DeadlineCalculator {
      *
      * @param string $status 設定する状態
      * @param string $rangeSql 期限日の範囲条件（'AND vtiger_notes.input_deadline ...'）
-     * @param array $rangeParams 範囲条件のパラメータ
+     * @param list<string> $rangeParams 範囲条件のパラメータ
      * @return int 更新した件数
      */
     private static function applyStatus($status, $rangeSql, $rangeParams) {
@@ -526,7 +531,7 @@ class Documents_DeadlineCalculator {
      * @return string 'Y-m-d'
      */
     private static function addMonths($date, $months) {
-        $timestamp = strtotime($date);
+        $timestamp = (int) strtotime($date);
         $year = (int) date('Y', $timestamp);
         $month = (int) date('n', $timestamp) + (int) $months;
         $day = (int) date('j', $timestamp);
@@ -576,9 +581,10 @@ class Documents_DeadlineCalculator {
     /**
      * 設定値を返す（未設定なら既定値）
      *
+     * @template T
      * @param string $name 設定名
-     * @param mixed $default 既定値
-     * @return mixed
+     * @param T $default 既定値
+     * @return string|T|null
      */
     private static function getSetting($name, $default) {
         if (self::$settings === null) {
@@ -590,7 +596,7 @@ class Documents_DeadlineCalculator {
     /**
      * 設定テーブルを読み込む（テーブルが無ければ空配列）
      *
-     * @return array 設定名 => 値
+     * @return array<string, string|null> 設定名 => 値
      */
     private static function loadSettings() {
         $db = PearDatabase::getInstance();
@@ -606,8 +612,9 @@ class Documents_DeadlineCalculator {
         $settings = array();
         $count = $db->num_rows($result);
         for ($i = 0; $i < $count; $i++) {
+            /** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
             $row = $db->query_result_rowdata($result, $i);
-            $settings[$row['name']] = $row['value'];
+            $settings[(string) $row['name']] = $row['value'];
         }
         return $settings;
     }

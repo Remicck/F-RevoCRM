@@ -2,6 +2,9 @@
 
 class Documents_ListRedesign_View extends Vtiger_Index_View {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
@@ -14,6 +17,7 @@ class Documents_ListRedesign_View extends Vtiger_Index_View {
 
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 		parent::preProcess($request, $display);
@@ -21,6 +25,8 @@ class Documents_ListRedesign_View extends Vtiger_Index_View {
 
 	/**
 	 * 新UIではReact側に登録ボタンがあるため、ヘッダーの旧登録ドロップダウンを非表示にする
+	 * @param Vtiger_Request $request
+	 * @param Vtiger_Module_Model $moduleModel
 	 * @return void
 	 */
 	public function setModuleInfo($request, $moduleModel) {
@@ -49,6 +55,9 @@ class Documents_ListRedesign_View extends Vtiger_Index_View {
 		$viewer->view('ListRedesign.tpl', $moduleName);
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScripts = parent::getHeaderScripts($request);
 		return $headerScripts;

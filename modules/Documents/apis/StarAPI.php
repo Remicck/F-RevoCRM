@@ -10,12 +10,18 @@ require_once 'modules/Documents/utils/FolderPermission.php';
 
 class Documents_StarAPI_Api extends Vtiger_Api_Controller {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
 		return $permissions;
 	}
 
+	/**
+	 * @return Vtiger_Response
+	 */
 	protected function processApi(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		if (empty($recordId)) {
@@ -47,7 +53,10 @@ class Documents_StarAPI_Api extends Vtiger_Api_Controller {
 		$focus = CRMEntity::getInstance($module);
 		$focus->mode = "edit";
 		$focus->id = $recordId;
-		$focus->column_fields->startTracking();
+		// CRMEntity::getInstance() が column_fields を TrackableObject で初期化している
+		/** @var TrackableObject $columnFields */
+		$columnFields = $focus->column_fields;
+		$columnFields->startTracking();
 		$focus->column_fields['starred'] = $starredValue;
 		$userSpecificTable = Vtiger_Functions::getUserSpecificTableName($module);
 		$focus->insertIntoEntityTable($userSpecificTable, $module);

@@ -18,12 +18,18 @@ require_once 'modules/Documents/utils/AuditLogger.php';
 
 class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
 		return $permissions;
 	}
 
+	/**
+	 * @return Vtiger_Response
+	 */
 	protected function processApi(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		switch ($mode) {
@@ -43,7 +49,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 	 * 削除の記録（監査ログ）は電帳法対象のドキュメントに残す。
 	 *
 	 * @param Vtiger_Request $request
-	 * @return array ['deleted' => int, 'denied' => int, 'failed' => int, 'total' => int]
+	 * @return array{total: int, deleted: int, denied: int, failed: int, blocked: int}
 	 */
 	private function deleteRecords(Vtiger_Request $request) {
 		$recordIds = $this->getRecordIds($request);
@@ -91,7 +97,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 	 * 変更内容は各ドキュメントの変更履歴に残す。
 	 *
 	 * @param Vtiger_Request $request
-	 * @return array ['moved' => int, 'denied' => int, 'skipped' => int, 'failed' => int, 'total' => int]
+	 * @return array<string, int> moved・denied・skipped・failed・total の件数
 	 */
 	private function moveRecords(Vtiger_Request $request) {
 		$folderId = (int) $request->get('folderid');
@@ -149,7 +155,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 	 * 件数で切り捨てず、指定されたものはすべて処理する。
 	 *
 	 * @param Vtiger_Request $request
-	 * @return array 重複を除いたドキュメントIDの配列
+	 * @return list<int> 重複を除いたドキュメントIDの配列
 	 * @throws Exception 1件も指定が無い場合
 	 */
 	private function getRecordIds(Vtiger_Request $request) {
@@ -160,6 +166,10 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 
 		$recordIds = array();
 		foreach ($raw as $value) {
+			// 配列などは下の判定でも 0 になり読み飛ばされていた
+			if (!is_scalar($value)) {
+				continue;
+			}
 			$recordId = (int) trim((string) $value);
 			if ($recordId > 0 && !in_array($recordId, $recordIds, true) && $this->isDocument($recordId)) {
 				$recordIds[] = $recordId;
@@ -251,7 +261,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 	 */
 	private function getCurrentUserId() {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
-		return $currentUser ? (int) $currentUser->getId() : 0;
+		return (int) $currentUser->getId();
 	}
 
 	/**
@@ -262,7 +272,8 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 	 */
 	private function logError($message, $exception) {
 		global $log;
-		if (isset($log) && is_object($log)) {
+		/** @var Logger|null $log */
+		if (isset($log)) {
 			$log->error($message . ': ' . $exception->getMessage());
 		}
 	}

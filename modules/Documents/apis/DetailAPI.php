@@ -4,12 +4,18 @@ require_once 'modules/Documents/utils/FolderPermission.php';
 
 class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
 		return $permissions;
 	}
 
+	/**
+	 * @return Vtiger_Response
+	 */
 	protected function processApi(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		if (empty($recordId)) {
@@ -22,6 +28,7 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 
 	/**
 	 * @param int|string $recordId
+	 * @return array<string, mixed> 画面に返すドキュメントの詳細
 	 */
 	private function getDocumentDetail($recordId) {
 		$db = PearDatabase::getInstance();
@@ -62,6 +69,7 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 			throw new Exception('Document not found');
 		}
 
+		/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 		$row = $db->query_result_rowdata($result, 0);
 
 		// ファイル詳細
@@ -77,10 +85,11 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 				array($recordId)
 			);
 			if ($attachResult !== false && $db->num_rows($attachResult) > 0) {
+				/** @var array<int|string, string|null> $fileDetails 行は num_rows の範囲内 */
 				$fileDetails = $db->query_result_rowdata($attachResult, 0);
 				$downloadUrl = 'index.php?module=Documents&action=DownloadFile&record=' . $recordId
 					. '&fileid=' . $fileDetails['attachmentsid']
-					. '&name=' . urlencode($fileDetails['name']);
+					. '&name=' . urlencode((string) $fileDetails['name']);
 				$previewUrl = 'index.php?module=Documents&view=FilePreview&record=' . $recordId;
 			}
 		}
@@ -102,7 +111,9 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 		if ($relResult !== false) {
 			$relRows = $db->num_rows($relResult);
 			for ($i = 0; $i < $relRows; $i++) {
+				/** @var array<int|string, string|null> $relRow 行は num_rows の範囲内 */
 				$relRow = $db->query_result_rowdata($relResult, $i);
+				/** @var string $moduleName vtiger_crmentity.setype は NOT NULL */
 				$moduleName = $relRow['setype'];
 				$moduleLabel = $this->getModuleLabel($moduleName);
 				$summary = $this->getTransactionSummary($db, (int) $relRow['crmid'], $moduleName);
@@ -209,6 +220,7 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 			if ($versionResult !== false) {
 				$vRows = $db->num_rows($versionResult);
 				for ($v = 0; $v < $vRows; $v++) {
+					/** @var array<int|string, string|null> $vRow 行は num_rows の範囲内 */
 					$vRow = $db->query_result_rowdata($versionResult, $v);
 					// バージョン別ダウンロードURL生成（DownloadVersionアクション経由）
 					$versionNum = (int) $vRow['version_number'];
@@ -280,6 +292,7 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 	/**
 	 * モジュールの日本語ラベルを取得する
 	 * @param string $moduleName
+	 * @return string
 	 */
 	private function getModuleLabel($moduleName) {
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -294,6 +307,7 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 	 * @param int $crmId
 	 * @param PearDatabase $db
 	 * @param string $moduleName
+	 * @return array{date: string|null, amount: string|null, currency_symbol: string}|null 取引系でなければ null
 	 */
 	private function getTransactionSummary($db, $crmId, $moduleName) {
 		$fieldMap = array(
@@ -334,6 +348,7 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 			return null;
 		}
 
+		/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 		$row = $db->query_result_rowdata($result, 0);
 		return array(
 			'date' => $row['tx_date'],
@@ -349,6 +364,7 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 	 * 止まるよう、たどったフォルダを記録して二度目は打ち切る。
 	 * @param int $folderId
 	 * @param PearDatabase $db
+	 * @return list<array{id: int, name: string}>
 	 */
 	private function getFolderPath($db, $folderId) {
 		$path = array();
@@ -364,6 +380,7 @@ class Documents_DetailAPI_Api extends Vtiger_Api_Controller {
 			);
 			if ($result === false || $db->num_rows($result) === 0) break;
 
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, 0);
 			array_unshift($path, array(
 				'id' => (int) $row['folderid'],

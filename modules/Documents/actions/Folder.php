@@ -18,6 +18,9 @@ class Documents_Folder_Action extends Vtiger_Action_Controller {
 		$this->exposeMethod('delete');
 	}
 	
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
@@ -77,14 +80,13 @@ class Documents_Folder_Action extends Vtiger_Action_Controller {
 
 			if ($folderModel->checkDuplicate()) {
 				throw new AppException(vtranslate('LBL_FOLDER_EXISTS', $moduleName));
-				exit;
 			}
 
 			$folderModel->save();
 			if ($saveMode != 'edit') {
 				// 新UIの作成と同じく既定の権限（オーナー＝作成者 / 編集＝全員）を入れる。
 				// 入れないと、権限行の無いフォルダとして作成者以外から見えなくなる
-				Documents_FolderPermission::applyDefaultPermissions($folderModel->getId());
+				Documents_FolderPermission::applyDefaultPermissions((int) $folderModel->getId());
 			}
 			$result = array('success'=>true, 'message'=>vtranslate('LBL_FOLDER_SAVED', $moduleName), 'info'=>$folderModel->getInfoArray());
 

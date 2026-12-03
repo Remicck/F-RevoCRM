@@ -42,7 +42,9 @@ class EmailTemplates_ShowTemplateContent_Action extends Vtiger_Action_Controller
 		$response = new Vtiger_Response();
 		$recordId = $request->get('record');
 		$recordModel = EmailTemplates_Record_Model::getInstanceById($recordId);
-		$response->setResult(array("content" => decode_html($recordModel->get('body'))));
+		/** @var string $body */
+		$body = $recordModel->get('body');
+		$response->setResult(array("content" => decode_html($body)));
 		$response->emit();
 	}
 

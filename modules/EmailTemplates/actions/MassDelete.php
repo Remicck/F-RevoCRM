@@ -10,6 +10,9 @@
 
 class EmailTemplates_MassDelete_Action extends Vtiger_Mass_Action {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -53,7 +56,8 @@ class EmailTemplates_MassDelete_Action extends Vtiger_Mass_Action {
 			$recordModel->deleteAllRecords();
 		}else{
 			$recordIds = $this->getRecordsListFromRequest($request, $recordModel);
-			foreach($recordIds as $recordId) {
+			// 選択も除外も無いときは null が返る（以前は foreach で警告が出るだけで何もしなかった）
+			foreach((array) $recordIds as $recordId) {
 				$recordModel = EmailTemplates_Record_Model::getInstanceById($recordId);
 				if($recordModel->isSystemTemplate()) {
                     $systemTemplate = true;
@@ -78,13 +82,14 @@ class EmailTemplates_MassDelete_Action extends Vtiger_Mass_Action {
 	 * (必須引数のままだと PHP 8 で「must be compatible」の Fatal error になり
 	 *  一括削除が一切動かなくなる)。
 	 * @param EmailTemplates_Record_Model|null $recordModel
+	 * @return array<int|string, int|string|null>|null 選択されたレコード ID（指定が無ければ null）
 	 */
 	public function getRecordsListFromRequest(Vtiger_Request $request, $recordModel = null) {
 		$selectedIds = $request->get('selected_ids');
 		$excludedIds = $request->get('excluded_ids');
 		
 		if(!empty($selectedIds) && $selectedIds != 'all') {
-			if(!empty($selectedIds) && count($selectedIds) > 0) {
+			if(count($selectedIds) > 0) {
 				return $selectedIds;
 			}
 		}
@@ -94,5 +99,6 @@ class EmailTemplates_MassDelete_Action extends Vtiger_Mass_Action {
 			$recordIds  = $moduleModel->getRecordIds($excludedIds);
 			return $recordIds;
 		}
+		return null;
 	}
 }

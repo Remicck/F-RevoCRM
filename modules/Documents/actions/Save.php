@@ -12,6 +12,7 @@ require_once 'modules/Documents/utils/FolderPermission.php';
 class Documents_Save_Action extends Vtiger_Save_Action {
 
 	/** 展開した分割アップロードのID（保存後に一時ファイルを削除する） */
+	/** @var string|null */
 	private $chunkUploadId = null;
 
 	/**
@@ -52,7 +53,7 @@ class Documents_Save_Action extends Vtiger_Save_Action {
 		}
 
 		$currentUser = Users_Record_Model::getCurrentUserModel();
-		$userId = $currentUser ? (int) $currentUser->getId() : 0;
+		$userId = (int) $currentUser->getId();
 		$file = Documents_ChunkUploadStore::getAssembledFile($uploadId, $userId);
 
 		// 大容量ファイルの保存（storage へのコピーとハッシュ計算）は

@@ -6,6 +6,8 @@
  * 超えられないため、クライアントでファイルを分割して送信し、サーバー側で結合する。
  * 結合中のファイルと受信状況は storage 配下の一時ディレクトリで管理する
  * （storage/.htaccess で外部からのアクセスは禁止されている）。
+ *
+ * @phpstan-type ChunkMeta array{upload_id: string, file_name: string, file_type: string, file_size: int, user_id: int, received_bytes: int, next_chunk_index: int, created_at: string}
  */
 class Documents_ChunkUploadStore {
 
@@ -25,7 +27,7 @@ class Documents_ChunkUploadStore {
      * @param string $fileType MIMEタイプ
      * @param int $fileSize 合計サイズ
      * @param int $userId 実行ユーザーID
-     * @return array ['upload_id' => string, 'chunk_size' => int]
+     * @return array{upload_id: string, chunk_size: int} ['upload_id' => string, 'chunk_size' => int]
      * @throws Exception
      */
     public static function create($fileName, $fileType, $fileSize, $userId) {
@@ -44,6 +46,7 @@ class Documents_ChunkUploadStore {
         self::cleanupStale();
 
         $uploadId = bin2hex(random_bytes(16));
+        /** @var string $dir bin2hex() で作った ID は常に正しい形なので null にならない */
         $dir = self::getUploadDir($uploadId);
         if (!mkdir($dir, 0755, true)) {
             throw new Exception(vtranslate('LBL_UPLOAD_ERR_CANT_WRITE', 'Documents'));
@@ -79,7 +82,7 @@ class Documents_ChunkUploadStore {
      * @param int $chunkIndex 0始まりの連番
      * @param string $tmpFilePath アップロードされた一時ファイル
      * @param int $userId 実行ユーザーID
-     * @return array 受信状況
+     * @return array{upload_id: string, received_bytes: int, file_size: int, next_chunk_index: int, completed: bool} 受信状況
      * @throws Exception
      */
     public static function appendChunk($uploadId, $chunkIndex, $tmpFilePath, $userId) {
@@ -135,7 +138,7 @@ class Documents_ChunkUploadStore {
      *
      * @param string $uploadId
      * @param int $userId 実行ユーザーID
-     * @return array ['name' =>, 'type' =>, 'tmp_name' =>, 'error' => 0, 'size' =>]
+     * @return array{name: string, type: string, tmp_name: string, error: int, size: int} ['name' =>, 'type' =>, 'tmp_name' =>, 'error' => 0, 'size' =>]
      * @throws Exception 受信が完了していない場合
      */
     public static function getAssembledFile($uploadId, $userId) {
@@ -237,6 +240,7 @@ class Documents_ChunkUploadStore {
     /**
      * メタ情報を書き込む
      * @param string $uploadId
+     * @param ChunkMeta $meta
      * @return void
      */
     private static function writeMeta($uploadId, $meta) {
@@ -251,7 +255,7 @@ class Documents_ChunkUploadStore {
      *
      * @param string $uploadId
      * @param int $userId
-     * @return array
+     * @return ChunkMeta
      * @throws Exception
      */
     private static function loadMeta($uploadId, $userId) {
@@ -260,10 +264,11 @@ class Documents_ChunkUploadStore {
         if ($path === null || !file_exists($path)) {
             throw new Exception(vtranslate('LBL_UPLOAD_ERR_SESSION_NOT_FOUND', 'Documents'));
         }
-        $meta = json_decode(file_get_contents($path), true);
+        $meta = json_decode((string) file_get_contents($path), true);
         if (!is_array($meta) || !isset($meta['user_id'])) {
             throw new Exception(vtranslate('LBL_UPLOAD_ERR_SESSION_NOT_FOUND', 'Documents'));
         }
+        /** @var ChunkMeta $meta create()・writeMeta() が書いた形 */
         // 他ユーザーの一時ファイルは参照させない
         if ((int) $meta['user_id'] !== (int) $userId) {
             throw new Exception(vtranslate('LBL_UPLOAD_ERR_SESSION_NOT_FOUND', 'Documents'));

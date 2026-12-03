@@ -33,7 +33,10 @@ class Documents_ComplianceChecker {
     /** 書類区分ごとの取引モジュールを保持する設定名 */
     const SETTING_CATEGORY_MODULES = 'compliance_transaction_modules';
 
-    /** 設定値のキャッシュ（未読込は null） */
+    /**
+     * 設定値のキャッシュ（未読込は null）
+     * @var array<string, list<string>>|null
+     */
     private static $categoryModules = null;
 
     /** 書類区分の有効値 */
@@ -85,7 +88,7 @@ class Documents_ComplianceChecker {
     /**
      * ドキュメントが電帳法対象かどうかを判定する
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @return bool
      */
     public static function isComplianceTarget($notesId) {
@@ -104,7 +107,7 @@ class Documents_ComplianceChecker {
     /**
      * 書類区分ごとに取引レコードとみなすモジュールの設定を返す
      *
-     * @return array 書類区分 => モジュール名の配列
+     * @return array<string, list<string>> 書類区分 => モジュール名の配列
      */
     public static function getCategoryTransactionModules() {
         if (self::$categoryModules !== null) {
@@ -135,7 +138,7 @@ class Documents_ComplianceChecker {
      * 指定した書類区分で取引レコードとみなすモジュールを返す
      *
      * @param string|null $category 書類区分（未設定なら全区分の和集合）
-     * @return array モジュール名の配列
+     * @return list<string> モジュール名の配列
      */
     public static function getTransactionModules($category = null) {
         $categoryModules = self::getCategoryTransactionModules();
@@ -161,8 +164,8 @@ class Documents_ComplianceChecker {
     /**
      * 設定を保存する
      *
-     * @param array $categoryModules 書類区分 => モジュール名の配列
-     * @return array 保存後の設定
+     * @param array<string, list<string>> $categoryModules 書類区分 => モジュール名の配列
+     * @return array<string, list<string>> 保存後の設定
      */
     public static function saveCategoryTransactionModules($categoryModules) {
         $db = PearDatabase::getInstance();
@@ -222,9 +225,9 @@ class Documents_ComplianceChecker {
     /**
      * 関連レコードの有無をチェックする
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @param string|null $category 書類区分（省略時はドキュメントの書類区分を使う）
-     * @return array ['has_related' => bool, 'related_records' => array, 'modules' => array]
+     * @return array{has_related: bool, related_records: list<array{id: int, module: string|null, label: string}>, modules: list<string>} ['has_related' => bool, 'related_records' => array, 'modules' => array]
      */
     public static function checkRelatedRecords($notesId, $category = null) {
         $db = PearDatabase::getInstance();
@@ -254,6 +257,7 @@ class Documents_ComplianceChecker {
         if ($result !== false) {
             $numRows = $db->num_rows($result);
             for ($i = 0; $i < $numRows; $i++) {
+                /** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
                 $row = $db->query_result_rowdata($result, $i);
                 $relatedRecords[] = array(
                     'id' => (int) $row['crmid'],
@@ -273,8 +277,8 @@ class Documents_ComplianceChecker {
     /**
      * ドキュメントの適合チェックを実行し、ステータスを更新する
      *
-     * @param int $notesId ドキュメントID
-     * @return array ['status' => string, 'issues' => array]
+     * @param int|string $notesId ドキュメントID
+     * @return array{status: string|null, issues: list<string>} ['status' => string, 'issues' => array]
      */
     public static function check($notesId) {
         $db = PearDatabase::getInstance();
@@ -300,6 +304,7 @@ class Documents_ComplianceChecker {
                 'issues' => array(vtranslate('LBL_ISSUE_RECORD_NOT_FOUND', 'Documents')),
             );
         }
+        /** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
         $row = $db->query_result_rowdata($result, 0);
 
         // 1. 関連レコードチェック（書類区分ごとに対象モジュールが異なる）
@@ -345,9 +350,9 @@ class Documents_ComplianceChecker {
      * 翻訳キーで保存された不適合理由を現在の言語に翻訳する。
      * 過去に日本語のまま保存された値はキーに一致しないため、そのまま返る。
      *
-     * @param string|array $notes 「; 」区切りの文字列またはキーの配列
+     * @param string|list<string>|null $notes 「; 」区切りの文字列またはキーの配列
      * @param bool $asArray true なら配列で返す
-     * @return string|array
+     * @return ($asArray is true ? list<string> : string)
      */
     public static function translateNotes($notes, $asArray = true) {
         if ($notes === null || $notes === '') {
@@ -371,7 +376,7 @@ class Documents_ComplianceChecker {
      * 電帳法対象でないドキュメント（書類区分が未設定・空文字）は判定せず、
      * 適合・不適合のどちらにも数えない。
      *
-     * @return array ['checked' => int, 'compliant' => int, 'non_compliant' => int, 'skipped' => int]
+     * @return array{checked: int, compliant: int, non_compliant: int, skipped: int} ['checked' => int, 'compliant' => int, 'non_compliant' => int, 'skipped' => int]
      */
     public static function batchCheck() {
         $db = PearDatabase::getInstance();
@@ -393,13 +398,15 @@ class Documents_ComplianceChecker {
 
         $numRows = $db->num_rows($result);
         for ($i = 0; $i < $numRows; $i++) {
+            /** @var string $notesId 行は num_rows の範囲内で、notesid は NOT NULL */
             $notesId = $db->query_result($result, $i, 'notesid');
             try {
                 $checkResult = self::check($notesId);
             } catch (InvalidArgumentException $e) {
                 // 値が不正で判定できないドキュメントで全体を止めない（不適合として数える）
                 global $log;
-                if (isset($log) && is_object($log)) {
+                /** @var Logger|null $log */
+                if (isset($log)) {
                     $log->error("Documents compliance check failed for record {$notesId}: "
                         . $e->getMessage());
                 }

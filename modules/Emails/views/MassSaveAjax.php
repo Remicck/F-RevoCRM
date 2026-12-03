@@ -14,6 +14,9 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 		$this->exposeMethod('massSave');
 	}
 	
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
@@ -58,9 +61,11 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 		$recordId = $request->get('record');
 
 		if(!empty($recordId)) {
+			/** @var Emails_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId,$moduleName);
 			$recordModel->set('mode', 'edit');
 		}else{
+			/** @var Emails_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 			$recordModel->set('mode', '');
 		}
@@ -68,6 +73,7 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 		$parentEmailId = $request->get('parent_id',null);
 		$attachmentsWithParentEmail = array();
 		if(!empty($parentEmailId) && !empty ($recordId)) {
+			/** @var Emails_Record_Model $parentEmailModel */
 			$parentEmailModel = Vtiger_Record_Model::getInstanceById($parentEmailId);
 			$attachmentsWithParentEmail = $parentEmailModel->getAttachmentDetails();
 		}
@@ -80,6 +86,7 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 				 */
 				$documentIds = $documentIds ? $documentIds : array();
 				foreach ($existingAttachments as $index =>  $existingAttachInfo) {
+					/** @var array<string, string> $existingAttachInfo 画面から送られた添付の情報 */
 					$existingAttachInfo['tmp_name'] = $existingAttachInfo['name'];
 					$existingAttachments[$index] = $existingAttachInfo;
 					if(array_key_exists('docid',$existingAttachInfo)) {
@@ -130,6 +137,7 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 		// This will be used for sending mails to each individual
 		$toMailInfo = $request->get('toemailinfo');
 
+		/** @var list<string>|string|null $to */
 		$to = $request->get('to');
 		if(is_array($to)) {
 			$to = implode(',',$to);
@@ -151,6 +159,7 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 		$recordModel->set('signature',$signature);
 
 		$recordModel->set('toemailinfo', $toMailInfo);
+		$parentIds = '';
 		foreach($toMailInfo as $recordId=>$emailValueList) {
 			if($recordModel->getEntityType($recordId) == 'Users'){
 				$parentIds .= $recordId.'@-1|';
@@ -164,6 +173,7 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 		$_REQUEST['parent_id'] = $parentIds;
 
 		$success = false;
+		$message = null;
 		$viewer = $this->getViewer($request);
 		if ($recordModel->checkUploadSize($documentIds)) {
 			// Fix content format acceptable to be preserved in table.
@@ -194,6 +204,7 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 			$date_var = date("Y-m-d H:i:s");
 			if(is_array($existingAttachments)) {
 				foreach ($existingAttachments as $index =>  $existingAttachInfo) {
+					/** @var array<string, string> $existingAttachInfo 画面から送られた添付の情報 */
 					/**
 					 * For download or send email filename should not be in encoded format (md5)
 					 * Ex: for PDF: if filename - abc_md5(abc).pdf then raw filename - abc.pdf
@@ -269,7 +280,7 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 	/**
 	 * Function returns the record Ids selected in the current filter
 	 * @param Vtiger_Request $request
-	 * @return int
+	 * @return array<mixed>
 	 */
 	public function getRecordsListFromRequest(Vtiger_Request $request) {
 		$cvId = $request->get('viewname');
@@ -277,7 +288,7 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 		$excludedIds = $request->get('excluded_ids');
 
 		if(!empty($selectedIds) && $selectedIds != 'all') {
-			if(!empty($selectedIds) && php7_count($selectedIds) > 0) {
+			if(php7_count($selectedIds) > 0) {
 				return $selectedIds;
 			}
 		}
@@ -286,6 +297,7 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 			$sourceRecord = $request->get('sourceRecord');
 			$sourceModule = $request->get('sourceModule');
 			if ($sourceRecord && $sourceModule) {
+				/** @var Campaigns_Record_Model $sourceRecordModel 一括送信の元レコードはキャンペーン（getSelectedIdsList を持つ） */
 				$sourceRecordModel = Vtiger_Record_Model::getInstanceById($sourceRecord, $sourceModule);
 				return $sourceRecordModel->getSelectedIdsList($request->get('parentModule'), $excludedIds);
 			}

@@ -15,6 +15,9 @@ require_once 'modules/Documents/utils/FolderPermission.php';
 
 class Documents_RelationAPI_Api extends Vtiger_Api_Controller {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		// 関連付けの操作は親レコードの詳細とドキュメントの詳細を見られることが前提
@@ -27,6 +30,9 @@ class Documents_RelationAPI_Api extends Vtiger_Api_Controller {
 		return $permissions;
 	}
 
+	/**
+	 * @return Vtiger_Response
+	 */
 	protected function processApi(Vtiger_Request $request) {
 		$mode = $request->get('mode');
 		switch ($mode) {
@@ -44,7 +50,7 @@ class Documents_RelationAPI_Api extends Vtiger_Api_Controller {
 	 *
 	 * @param Vtiger_Request $request
 	 * @param bool $link true なら関連付け、false なら解除
-	 * @return array
+	 * @return array{success: bool, parent_module: mixed, parent_id: int, linked: int, unlinked: int, skipped: int, denied: int}
 	 * @throws Exception
 	 */
 	private function updateRelation(Vtiger_Request $request, $link) {
@@ -128,7 +134,8 @@ class Documents_RelationAPI_Api extends Vtiger_Api_Controller {
 			}
 		} catch (Exception $e) {
 			global $log;
-			if (isset($log) && is_object($log)) {
+			/** @var Logger|null $log */
+			if (isset($log)) {
 				$log->error("Documents compliance recheck failed for record {$recordId}: "
 					. $e->getMessage());
 			}
@@ -144,7 +151,7 @@ class Documents_RelationAPI_Api extends Vtiger_Api_Controller {
 	 * 1リクエストで送れる件数は PHP の max_input_vars / post_max_size に従う。
 	 *
 	 * @param Vtiger_Request $request
-	 * @return array 重複を除いたドキュメントIDの配列
+	 * @return list<int> 重複を除いたドキュメントIDの配列
 	 */
 	private function getRecordIds(Vtiger_Request $request) {
 		$raw = $request->get('records');
@@ -157,6 +164,10 @@ class Documents_RelationAPI_Api extends Vtiger_Api_Controller {
 
 		$recordIds = array();
 		foreach ($raw as $value) {
+			// 配列などは下の判定でも 0 になり読み飛ばされていた
+			if (!is_scalar($value)) {
+				continue;
+			}
 			$recordId = (int) trim((string) $value);
 			if ($recordId > 0 && !in_array($recordId, $recordIds, true)) {
 				$recordIds[] = $recordId;

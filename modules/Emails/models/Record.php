@@ -8,9 +8,13 @@
  * All Rights Reserved.
  *************************************************************************************/
 
+/**
+ * @phpstan-type EmailAttachment array{attachment: string, fileid: string|null, storedname: string, path: string|null, filenamewithpath: string, size: int|string|false, type: string|null, cid?: string|null, name?: string|null, docid?: string|null}
+ */
 class Emails_Record_Model extends Vtiger_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $trackURL;
 
 	/**
@@ -20,7 +24,10 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	 */
 	public function getDetailViewUrl($parentId = false) {
 		if(!$parentId) {
-			list($parentId, $status) = explode('@', reset(array_filter(explode('|', $this->get('parent_id')))));
+			/** @var string $parentIdValue */
+			$parentIdValue = $this->get('parent_id');
+			$parentIdList = array_filter(explode('|', $parentIdValue));
+			list($parentId, $status) = explode('@', (string) reset($parentIdList));
 		}
 		return 'Javascript:Vtiger_Index_Js.showEmailPreview("'.$this->getId().'","'.$parentId.'")';
 	}
@@ -49,10 +56,12 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function sends mail
+	 * @param bool $addToQueue
 	 * @return bool|string
 	 */
 	public function send($addToQueue = false) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
+		/** @var string $rootDirectory */
 		$rootDirectory = vglobal('root_directory');
 
 		$mailer = Emails_Mailer_Model::getInstance();
@@ -63,7 +72,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		$userName = $currentUserModel->getName();
 
 		// To eliminate the empty value of an array
-		$toEmailInfo = array_filter($this->get('toemailinfo'));
+		/** @var array<int|string, array<int|string, string>> $toEmailInfoValue */
+		$toEmailInfoValue = $this->get('toemailinfo');
+		$toEmailInfo = array_filter($toEmailInfoValue);
 		$emailsInfo = array();
 		foreach ($toEmailInfo as $id => $emails) {
 			foreach($emails as $key => $value){
@@ -72,8 +83,11 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		}
 
         $allEligibleEmails = array();
+		/** @var array<int|string, array<int|string, string>> $toEmailInfo */
 		$toEmailInfo = array_map("unserialize", array_unique(array_map("serialize", array_map("array_unique", $toEmailInfo))));
-		$toFieldData = array_diff(explode(',', $this->get('saved_toid')), $emailsInfo);
+		/** @var string $savedToId */
+		$savedToId = $this->get('saved_toid');
+		$toFieldData = array_diff(explode(',', $savedToId), $emailsInfo);
 		$toEmailsData = array();
 		$i = 1;
 		foreach ($toFieldData as $value) {
@@ -81,10 +95,15 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		}
 		$attachments = $this->getAttachmentDetails();
 		$status = false;
+		$logo = false;
 
 		// Merge Users module merge tags based on current user.
-		$mergedDescription = getMergedDescription($this->get('description'), $currentUserModel->getId(), 'Users');
-		$mergedSubject = getMergedDescription($this->get('subject'),$currentUserModel->getId(), 'Users');
+		/** @var string $rawDescription */
+		$rawDescription = $this->get('description');
+		/** @var string $rawSubject */
+		$rawSubject = $this->get('subject');
+		$mergedDescription = getMergedDescription($rawDescription, $currentUserModel->getId(), 'Users');
+		$mergedSubject = getMergedDescription($rawSubject,$currentUserModel->getId(), 'Users');
         $selectedIds = array();
         
         // push all emails to one single array
@@ -93,11 +112,6 @@ class Emails_Record_Model extends Vtiger_Record_Model {
             // Pushing all ids to one single array
             if($selectedId){
                 array_push($selectedIds,$selectedId);
-            }
-            
-            // If selected emails is not an array, then make it as array
-            if(!is_array($selectedEmails)){
-                $selectedEmails = array($selectedEmails);
             }
             
             // For selectedEmails check and push to emails array
@@ -114,8 +128,8 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 			$mailer->reinitialize();
 			$mailer->ConfigSenderInfo($fromEmail, $userName, $replyTo);
 			$old_mod_strings = vglobal('mod_strings');
-			$description = $this->get('description');
-			$subject = $this->get('subject');
+			$description = $rawDescription;
+			$subject = $rawSubject;
 			$parentModule = $this->getEntityType($id);
 			if ($parentModule) {
 				$currentLanguage = Vtiger_Language_Handler::getLanguage();
@@ -165,13 +179,15 @@ class Emails_Record_Model extends Vtiger_Record_Model {
             $mailer->Body = $description;
             if ($parentModule) {
                 $mailer->Body = $this->convertUrlsToTrackUrls($mailer->Body, $id);;
-                $mailer->Body .= $this->getTrackImageDetails($id, $this->isEmailTrackEnabled($parentModule));
+                $mailer->Body .= $this->getTrackImageDetails($id, $this->isEmailTrackEnabled());
             }
             //Checking whether user requested to add signature or not
             // テキスト版にも同じ署名を付けるため、付ける署名を $signature に持っておく
             $signature = '';
             if($this->get('signature') == 'Yes'){
-                $mailer->Signature = $currentUserModel->get('signature');
+                /** @var string|null $userSignature */
+                $userSignature = $currentUserModel->get('signature');
+                $mailer->Signature = $userSignature;
                 $signature = $mailer->Signature;
                 if($signature != '') {
                     $mailer->Body.= '<br><br>'.decode_html($signature);
@@ -185,23 +201,27 @@ class Emails_Record_Model extends Vtiger_Record_Model {
      //       $mailer->AddAddress($email);
 
             //Adding attachments to mail
-            if(is_array($attachments)) {
-                foreach($attachments as $attachment) {
-                    $fileNameWithPath = $rootDirectory.$attachment['filenamewithpath'];
-                    if(is_file($fileNameWithPath)) {
-                        $mailer->AddAttachment($fileNameWithPath, $attachment['attachment']);
-                    }
+            foreach($attachments as $attachment) {
+                $fileNameWithPath = $rootDirectory.$attachment['filenamewithpath'];
+                if(is_file($fileNameWithPath)) {
+                    $mailer->AddAttachment($fileNameWithPath, $attachment['attachment']);
                 }
             }
             if ($logo) {
                 $companyDetails = Vtiger_CompanyDetails_Model::getInstanceById();
                 $companyLogoDetails = $companyDetails->getLogo();
                 //While sending email template and which has '$logo$' then it should replace with company logo
-                $mailer->AddEmbeddedImage($companyLogoDetails->get('imagepath'), 'companyLogo', 'attachment', 'base64', 'image/jpg');
+                /** @var string $companyLogoPath */
+                $companyLogoPath = $companyLogoDetails->get('imagepath');
+                $mailer->AddEmbeddedImage($companyLogoPath, 'companyLogo', 'attachment', 'base64', 'image/jpg');
             }
 
-            $ccs = array_filter(explode(',',$this->get('ccmail')));
-            $bccs = array_filter(explode(',',$this->get('bccmail')));
+            /** @var string|null $ccMail */
+            $ccMail = $this->get('ccmail');
+            /** @var string|null $bccMail */
+            $bccMail = $this->get('bccmail');
+            $ccs = array_filter(explode(',',(string) $ccMail));
+            $bccs = array_filter(explode(',',(string) $bccMail));
 
             if(!empty($ccs)) {
                 foreach($ccs as $cc) {
@@ -236,6 +256,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 					$mailer->updateMessageIdByCrmId($generatedMessageId,$id);
 				}
 
+				/** @var string $mailString */
 				$mailString=$mailer->getMailString();
 				$mailBoxModel = MailManager_Mailbox_Model::activeInstance();
 				$folderName = $mailBoxModel->folder();
@@ -256,7 +277,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * メールのテキスト版 (AltBody) の本文を、HTML 版の本文と署名から組み立てる
 	 * @param string $description - HTML 版の本文
-	 * @param string $signature - 付ける署名。付けないときは空文字
+	 * @param string|null $signature - 付ける署名。付けないときは空文字
 	 * @return string - テキスト版の本文 (UTF-8)
 	 */
 	public static function buildPlainTextBody($description, $signature) {
@@ -268,7 +289,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		$plainBody = preg_replace(array("/<p>/i","/<br>/i","/<br \/>/i"),array("\n","\n","\n"),$plainBody);
 		// 本文は UTF-8 のまま扱う (ISO-8859-1 からの変換や ASCII 変換をすると日本語が文字化けする)
 		// strip_tags を先にするのは、デコードで出てくる "<" ">" をタグとして消さないため
-		return html_entity_decode(strip_tags($plainBody), ENT_QUOTES, 'UTF-8');
+		return html_entity_decode(strip_tags((string) $plainBody), ENT_QUOTES, 'UTF-8');
 	}
 
 	/**
@@ -284,13 +305,16 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		if ($db->num_rows($result)) {
 			$fromEmail = decode_html($db->query_result($result, 0, 'from_email_field'));
 		}
-		if (empty($fromEmail)) $fromEmail = $currentUserModel->get('email1');
+		if (empty($fromEmail)) {
+			/** @var string $fromEmail */
+			$fromEmail = $currentUserModel->get('email1');
+		}
 		return $fromEmail;
 	}
 
 	/**
 	 * Function returns the attachment details for a email
-	 * @return array List of attachments
+	 * @return array<int, EmailAttachment> List of attachments
 	 */
 	function getAttachmentDetails() {
 		$db = PearDatabase::getInstance();
@@ -346,7 +370,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the document details for a email
-	 * @return array List of Documents
+	 * @return array<int, EmailAttachment> List of Documents
 	 */
 	public function getRelatedDocuments() {
 		$db = PearDatabase::getInstance();
@@ -363,7 +387,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		if($numOfRows) {
 			for($i=0; $i<$numOfRows; $i++) {
 				$documentsList[$i]['name'] = $db->query_result($documentRes, $i, 'filename');
-				$filesize = $db->query_result($documentRes, $i, 'filesize');
+				$filesize = (int) $db->query_result($documentRes, $i, 'filesize');
 				$documentsList[$i]['size'] = $this->getFormattedFileSize($filesize);
 				$documentsList[$i]['docid'] = $db->query_result($documentRes, $i, 'notesid');
 				$documentsList[$i]['path'] = $db->query_result($documentRes, $i, 'path');
@@ -380,7 +404,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get File size
 	 * @param int $filesize
-	 * @return string filesize
+	 * @return int|string filesize
 	 */
 	public function getFormattedFileSize($filesize) {
 		if($filesize < 1024) {
@@ -401,7 +425,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		$db = PearDatabase::getInstance();
 		$record = $this->getId();
 
-		$documentIds = array_unique($this->get('documentids'));
+		/** @var array<int, int|string> $documentIdList */
+		$documentIdList = $this->get('documentids');
+		$documentIds = array_unique($documentIdList);
 
 		$count = php7_count($documentIds);
 		for ($i=0; $i<$count; $i++) {
@@ -411,7 +437,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function which will remove all the exising document links with email
-	 * @param array $idList - array of ids
+	 * @param array<int, int|string|null> $idList - array of ids
 	 * @return void
 	 */
 	public function deleteDocumentLink($idList = array()){
@@ -427,7 +453,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function which will delete the existing attachments for the emails
-	 * @param array $emailAttachmentDetails - array of value which will be having fileid key as attachement id which need to be deleted
+	 * @param array<int|string, array<string, mixed>> $emailAttachmentDetails - array of value which will be having fileid key as attachement id which need to be deleted
 	 * @return void
 	 */
 	public function deleteAttachment($emailAttachmentDetails = array()) {
@@ -450,13 +476,14 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to check the total size of files is morethan max upload size or not
-	 * @param array $documentIds
+	 * @param array<int, int|string>|string|false|null $documentIds
 	 * @return bool true/false
 	 */
 	public function checkUploadSize($documentIds = false) {
 		$totalFileSize = 0;
 		if (!empty ($_FILES)) {
 			foreach ($_FILES as $fileDetails) {
+				/** @var array{size: int} $fileDetails */
 				$totalFileSize = $totalFileSize + (int) $fileDetails['size'];
 			}
 		}
@@ -465,7 +492,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 			for ($i=0; $i<$count; $i++) {
 				try {
 					$documentRecordModel = Vtiger_Record_Model::getInstanceById($documentIds[$i], 'Documents');
-					$totalFileSize = $totalFileSize + (int) $documentRecordModel->get('filesize');
+					/** @var int|string|null $documentFileSize */
+					$documentFileSize = $documentRecordModel->get('filesize');
+					$totalFileSize = $totalFileSize + (int) $documentFileSize;
 				} catch(Exception $ex) {
 					continue;
 				}
@@ -480,9 +509,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Track image details
-	 * @param int $crmId
+	 * @param int|string $crmId
 	 * @param bool $emailTrack true/false
-	 * @return string
+	 * @return string|null
 	 */
 	public function getTrackImageDetails($crmId, $emailTrack = true) {
 		// return open tracking shorturl only if email tracking is enabled in configuration editor
@@ -511,7 +540,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to update Email track(opens) details.
-	 * @param string $parentId
+	 * @param int|string $parentId
 	 * @return void
 	 */
 	public function updateTrackDetails($parentId) {
@@ -536,12 +565,14 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		$record = $this->getId();
 		$moduleName = $this->getModuleName();
 
+		/** @var Emails $focus */
 		$focus = new $moduleName();
 		$focus->setEmailAccessCountValue($record);
 	}
 
 	/**
 	 * @param int|string $parentId
+	 * @return string|null
 	 */
 	public function getClickCountValue($parentId){
 		$db = PearDatabase::getInstance();
@@ -553,7 +584,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get Access count value
 	 * @param string $parentId
-	 * @return string
+	 * @return string|null
 	 */
 	public function getAccessCountValue($parentId) {
 		$db = PearDatabase::getInstance();
@@ -563,7 +594,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param int|string|array<int, int|string> $emailIds
 	 * @param int|string $parentId
+	 * @return array<int|string, array{access_count: string|null, click_count: string|null}>
 	 */
 	public static function getTrackingInfo($emailIds,$parentId) {
 		if(!is_array($emailIds)) {
@@ -581,6 +614,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		$numRows = $db->num_rows($result);
 		if($numRows > 0) {
 			for($i=0;$i<$numRows;$i++){
+				/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 				$row = $db->query_result_rowdata($result,$i);
 				$trackingInfo[$row['mailid']] = array('access_count' => $row['access_count'],'click_count' => $row['click_count']);
 			}
@@ -588,6 +622,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		return $trackingInfo;
 	}
 
+	/**
+	 * @return mixed email_flag の値（DB に行が無いときは false）
+	 */
 	public function getEmailFlag() {
 		if(!array_key_exists('email_flag', $this->getData())) {
 			$db = PearDatabase::getInstance();
@@ -603,9 +640,11 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * @param int|string $id
+	 * @return string|null
 	 */
 	function getEntityType($id) {
 		$db = PearDatabase::getInstance();
+		/** @var Emails_Module_Model $moduleModel */
 		$moduleModel = $this->getModule();
 		$emailRelatedModules = $moduleModel->getEmailRelatedModules();
 		$relatedModule = '';
@@ -627,8 +666,8 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function stores emailid,parentmodule and generates shorturl 
-	 * @param mixed $parentModule 
-	 * @return mixed 
+	 * @param string $parentModule 
+	 * @return string 
 	 */
 	public function getTrackingShortUrl($parentModule) {
 		$options = array(
@@ -646,10 +685,10 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to replace browser merge tag with value 
-	 * @param mixed $mergedDescription 
-	 * @param mixed $parentModule 
-	 * @param mixed $recipientId 
-	 * @return mixed 
+	 * @param string $mergedDescription 
+	 * @param string $parentModule 
+	 * @param int|string $recipientId 
+	 * @return string 
 	 */
 	public function replaceBrowserMergeTagWithValue($mergedDescription, $parentModule, $recipientId) {
 		global $application_unique_key;
@@ -673,7 +712,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Functiont to track clicks
-	 * @param int $parentId
+	 * @param int|string $parentId
 	 * @return void
 	 */
 	public function trackClicks($parentId) {
@@ -690,7 +729,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 			
 			//If click is unique (i.e first click on mail), then also increase open count to 1
 			if($accessCount == 0)
-				$updatedAccessCount = $accessCount+1;
+				$updatedAccessCount = (int) $accessCount+1;
 			
 			$db->pquery("UPDATE vtiger_email_track SET click_count = click_count+1,access_count=? WHERE crmid = ? AND mailid = ?", array($updatedAccessCount, $parentId, $recordId));
 		} else {
@@ -700,8 +739,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Sender Name for the email
-	 * @param string|bool $relatedModule
-	 * @return string Sender Name or Email
+	 * @param string|false $relatedModule
+	 * @param int|string|false $relatedRecordId
+	 * @return mixed Sender Name or Email（設定値 HELPDESK_SUPPORT_NAME・送信元アドレス・宛先の名前。メールが無いときは false）
 	 */
 	public function getSenderName($relatedModule = false, $relatedRecordId = false) {
 			$db = PearDatabase::getInstance();
@@ -713,8 +753,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 				if ($fromEmail == $supportEmail && !empty($supportName)) {
 					return $supportName;
 				}
+				/** @var Emails_Module_Model $moduleModel */
 				$moduleModel = $this->getModule();
-				$emails = $moduleModel->searchEmails($fromEmail);
+				$emails = $moduleModel->searchEmails((string) $fromEmail);
 				if ($emails) {
 					if (!empty($emails[$relatedModule][$relatedRecordId])) {
 						return $emails[$relatedModule][$relatedRecordId][0]['name'];
@@ -735,8 +776,10 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param string $type
+	 * @param string $content
 	 * @param int|string $crmid
+	 * @param string $type
+	 * @return string
 	 */
 	public function convertUrlsToTrackUrls($content, $crmid, $type = 'html') {
 		if ($this->isEmailTrackEnabled()) {
@@ -751,7 +794,11 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param string $content
+	 * @param string $toReplace
+	 * @param string $search
 	 * @param string $type
+	 * @return string
 	 */
 	public function replaceLinkWithShortUrl($content, $toReplace, $search, $type) {
 		if ($type == 'html') {
@@ -770,6 +817,9 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * @param int|string $parentId
+	 * @param string|false $redirectUrl
+	 * @param string|false $linkName
+	 * @return string
 	 */
 	public function getTrackUrlForClicks($parentId, $redirectUrl = false, $linkName = false) {
                 $params = array();
@@ -784,9 +834,8 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to save email lookup value for searching
-	 * @param mixed $fieldName
-	 * @param mixed $values
 	 * @param int|string $fieldId
+	 * @param array<int|string, mixed> $values
 	 * @return void
 	 */
 	function recieveEmailLookup($fieldId, $values) {
@@ -835,8 +884,12 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$entityType = $this->getEntityType($id);
 
-		$description = getMergedDescription($this->get('description'), $currentUserModel->getId(), 'Users');
-		$subject = getMergedDescription($this->get('subject'), $currentUserModel->getId(), 'Users');
+		/** @var string $rawDescription */
+		$rawDescription = $this->get('description');
+		/** @var string $rawSubject */
+		$rawSubject = $this->get('subject');
+		$description = getMergedDescription($rawDescription, $currentUserModel->getId(), 'Users');
+		$subject = getMergedDescription($rawSubject, $currentUserModel->getId(), 'Users');
 
 		$description = getMergedDescription($description, $id, $entityType);
 		$subject = getMergedDescription($subject, $id, $entityType);
@@ -849,10 +902,14 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		$this->set('subject', strip_tags($subject));
 	}
 
+	/**
+	 * @return string
+	 */
 	function getReplyToEmail() {
 		$db = PearDatabase::getInstance();
 		$defaultReplyTo = vglobal('default_reply_to');
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
+		/** @var string $replyTo */
 		$replyTo = $currentUserModel->get('email1');
 
 		if ($defaultReplyTo == 'outgoing_server_from_email') {
@@ -864,6 +921,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 				$replyTo = $fromEmail;
 			}
 		} else if ($defaultReplyTo == 'hepldesk_support_email') {
+			/** @var string $helpDeskEmail */
 			$helpDeskEmail = vglobal('HELPDESK_SUPPORT_EMAIL_ID');
 			if (!empty($helpDeskEmail)) {
 				$replyTo = $helpDeskEmail;
@@ -876,7 +934,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
         
         /**
 	 * Function to check if email is opened within 1 hour.
-	 * @param int $parentId Parent record id
+	 * @param int|string $parentId Parent record id
 	 * @return bool Returns TRUE if opened within 1 hr else FALSE.
 	 */
 	function isEmailOpenedRecently($parentId) {

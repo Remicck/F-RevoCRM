@@ -29,9 +29,13 @@ class Emails extends CRMEntity {
 	var $table_index = 'activityid';
 	// Stored vtiger_fields
 	// added to check email save from plugin or not
+	/** @var bool */
 	var $plugin_save = false;
+	/** @var string */
 	var $rel_users_table = "vtiger_salesmanactivityrel";
+	/** @var string */
 	var $rel_contacts_table = "vtiger_cntactivityrel";
+	/** @var string */
 	var $rel_serel_table = "vtiger_seactivityrel";
 	var $tab_name = Array('vtiger_crmentity', 'vtiger_activity', 'vtiger_emaildetails');
 	var $tab_name_index = Array('vtiger_crmentity' => 'crmid', 'vtiger_activity' => 'activityid',
@@ -63,6 +67,7 @@ class Emails extends CRMEntity {
 	var $default_sort_order = 'DESC';
 	// Used when enabling/disabling the mandatory fields for the module.
 	// Refers to vtiger_field.fieldname values.
+	/** @var list<string> */
 	var $mandatory_fields = Array('subject', 'assigned_user_id');
 
 	/** This function will set the columnfields for Email module
@@ -96,6 +101,7 @@ class Emails extends CRMEntity {
 			} else {
 				$actid = $_REQUEST['record'];
 			}
+			/** @var string $parentid */
 			$parentid = $_REQUEST['parent_id'];
 			if ($_REQUEST['module'] != 'Emails' && $_REQUEST['module'] != 'Webmails') {
 				if (!$parentid) {
@@ -152,8 +158,8 @@ class Emails extends CRMEntity {
 	/**
 	 * Function to get the array of record ids from a string pattern like "2@71|17@-1|120@15"
 	 * This will filter user record ids
-	 * @param mixed $recordIdsStr
-	 * @return mixed
+	 * @param string $recordIdsStr
+	 * @return list<string>
 	 */
 	function getCRMIdsFromStringPattern($recordIdsStr) {
 		$recordIds = array();
@@ -182,6 +188,7 @@ class Emails extends CRMEntity {
 		$file_saved = false;
 
 		//Added to send generated Invoice PDF with mail
+		/** @var string $pdfAttached */
 		$pdfAttached = $_REQUEST['pdf_attachment'];
 		//created Invoice pdf is attached with the mail
 		if (isset($_REQUEST['pdf_attachment']) && $_REQUEST['pdf_attachment'] != '') {
@@ -191,15 +198,20 @@ class Emails extends CRMEntity {
 		if ($_FILES) {
 			//This is to added to store the existing attachment id of the contact where we should delete this when we give new image
 			foreach ($_FILES as $fileindex => $files) {
+				/** @var array{name: string, type: string, tmp_name: string, error: int, size: int, original_name?: string|null} $files */
 				if ($files['name'] != '' && $files['size'] > 0) {
-					$files['original_name'] = vtlib_purify($_REQUEST[$fileindex . '_hidden']);
+					/** @var string $originalName */
+					$originalName = vtlib_purify($_REQUEST[$fileindex . '_hidden']);
+					$files['original_name'] = $originalName;
 					$file_saved = $this->uploadAndSaveFile($id, $module, $files);
 				}
 			}
 		}
 
 		if ($module == 'Emails' && isset($_REQUEST['att_id_list']) && $_REQUEST['att_id_list'] != '') {
-			$att_lists = explode(";", $_REQUEST['att_id_list'], -1);
+			/** @var string $attIdList */
+			$attIdList = $_REQUEST['att_id_list'];
+			$att_lists = explode(";", $attIdList, -1);
 			$id_cnt = php7_count($att_lists);
 			if ($id_cnt != 0) {
 				for ($i = 0; $i < $id_cnt; $i++) {
@@ -235,6 +247,7 @@ class Emails extends CRMEntity {
 	/**
 	 * @param int|string|null $id
 	 * @param string $module
+	 * @param array<string, mixed> $file_details
 	 * @return bool
 	 */
 	function saveForwardAttachments($id, $module, $file_details) {
@@ -283,7 +296,6 @@ class Emails extends CRMEntity {
 		$sql3 = 'insert into vtiger_seattachmentsrel values(?,?)';
 		$adb->pquery($sql3, array($id, $current_id));
 		return true;
-		$log->debug("exiting from  saveforwardattachment function.");
 	}
 
 	/** Returns a list of the associated contacts
@@ -293,15 +305,18 @@ class Emails extends CRMEntity {
 	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
+	 * @param string|list<string>|false $actions
 	 * @return array<string, string>
 	 */
 	function get_contacts($id, $cur_tab_id, $rel_tab_id, $actions=false) {
-		global $log, $singlepane_view, $currentModule, $current_user;
+		global $log, $singlepane_view, $currentModule, $current_user, $adb;
 		$log->debug("Entering get_contacts(" . $id . ") method ...");
 		$this_module = $currentModule;
 
+		/** @var string $related_module 関連タブはモジュールとして登録済み */
 		$related_module = vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
+		/** @var CRMEntity $other */
 		$other = new $related_module();
 		vtlib_setup_modulevars($related_module, $other);
 		$singular_modname = vtlib_toSingular($related_module);
@@ -345,10 +360,14 @@ class Emails extends CRMEntity {
 	function getSortOrder() {
 		global $log;
 		$log->debug("Entering getSortOrder() method ...");
-		if (isset($_REQUEST['sorder']))
-			$sorder = $this->db->sql_escape_string($_REQUEST['sorder']);
-		else
+		if (isset($_REQUEST['sorder'])) {
+			/** @var string $requestSortOrder */
+			$requestSortOrder = $_REQUEST['sorder'];
+			$sorder = $this->db->sql_escape_string($requestSortOrder);
+		} else {
+			/** @var string $sorder */
 			$sorder = (($_SESSION['EMAILS_SORT_ORDER'] != '') ? ($_SESSION['EMAILS_SORT_ORDER']) : ($this->default_sort_order));
+		}
 
 		$log->debug("Exiting getSortOrder method ...");
 		return $sorder;
@@ -368,10 +387,14 @@ class Emails extends CRMEntity {
 			$use_default_order_by = $this->default_order_by;
 		}
 
-		if (isset($_REQUEST['order_by']))
-			$order_by = $this->db->sql_escape_string($_REQUEST['order_by']);
-		else
+		if (isset($_REQUEST['order_by'])) {
+			/** @var string $requestOrderBy */
+			$requestOrderBy = $_REQUEST['order_by'];
+			$order_by = $this->db->sql_escape_string($requestOrderBy);
+		} else {
+			/** @var string $order_by */
 			$order_by = (($_SESSION['EMAILS_ORDER_BY'] != '') ? ($_SESSION['EMAILS_ORDER_BY']) : ($use_default_order_by));
+		}
 
 		$log->debug("Exiting getOrderBy method ...");
 		return $order_by;
@@ -383,6 +406,8 @@ class Emails extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param int|string $id
+	 * @return array<string, mixed>
 	 */
 	function get_users($id) {
 		global $log;
@@ -391,6 +416,7 @@ class Emails extends CRMEntity {
 		global $mod_strings;
 		global $app_strings;
 
+		/** @var string $id */
 		$id = $_REQUEST['record'];
 
 		$button = '<input title="' . getTranslatedString('LBL_BULK_MAILS') . '" accessykey="F" class="crmbutton small create"
@@ -412,6 +438,11 @@ class Emails extends CRMEntity {
 		$header [] = $app_strings['LBL_EMAIL'];
 
 		$header [] = $app_strings['LBL_PHONE'];
+		$email = '';
+		$phone = '';
+		$entries = array();
+		$entries_list = null;
+		$return_data = null;
 		while ($row = $adb->fetch_array($result)) {
 
 			global $current_user;
@@ -459,6 +490,7 @@ class Emails extends CRMEntity {
 
 	/**
 	 * Returns a list of the Emails to be exported
+	 * @param string $order_by
 	 * @param string $where
 	 * @return string
 	 */
@@ -504,6 +536,8 @@ class Emails extends CRMEntity {
 
 	/**
 	 * Used to releate email and contacts -- Outlook Plugin
+	 * @param int|string $email_id
+	 * @param int|string $contact_id
 	 * @return void
 	 */
 	function set_emails_contact_invitee_relationship($email_id, $contact_id) {
@@ -516,6 +550,8 @@ class Emails extends CRMEntity {
 
 	/**
 	 * Used to releate email and salesentity -- Outlook Plugin
+	 * @param int|string $email_id
+	 * @param int|string $contact_id
 	 * @return void
 	 */
 	function set_emails_se_invitee_relationship($email_id, $contact_id) {
@@ -528,6 +564,7 @@ class Emails extends CRMEntity {
 
 	/**
 	 * Used to releate email and Users -- Outlook Plugin
+	 * @param int|string $email_id
 	 * @param int|string $user_id
 	 * @return void
 	 */
@@ -561,6 +598,13 @@ class Emails extends CRMEntity {
 	public function getNonAdminAccessControlQuery($module, $user, $scope='') {
 		require('user_privileges/user_privileges_' . $user->id . '.php');
 		require('user_privileges/sharing_privileges_' . $user->id . '.php');
+		/**
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 * @var array<int, int> $defaultOrgSharingPermission
+		 * @var string $current_user_parent_role_seq
+		 * @var array<int, int> $current_user_groups
+		 */
 		$query = ' ';
 		$tabId = getTabid($module);
 		if ($is_admin == false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2]
@@ -583,7 +627,10 @@ class Emails extends CRMEntity {
 
 	/**
 	 * @param string $tableName
-	 * @param int|string $tabId
+	 * @param int|string|null $tabId
+	 * @param Users $user
+	 * @param string $parentRole
+	 * @param array<int, int|string> $userGroups
 	 * @return bool
 	 */
 	protected function setupTemporaryTable($tableName, $tabId, $user, $parentRole, $userGroups) {
@@ -675,6 +722,7 @@ class Emails extends CRMEntity {
 	 * @param - $mailid
 	 */
 	/**
+	 * @param int|string $mailid
 	 * @return void
 	 */
 	function setEmailAccessCountValue($mailid) {
@@ -699,8 +747,11 @@ class Emails extends CRMEntity {
 
 //added for attach the generated pdf with email
 /**
- * @param int|string|null $id
+ * @param CRMEntity $obj
  * @param string $module
+ * @param string $file_name
+ * @param int|string|null $id
+ * @param string $filePath
  * @return bool
  */
 function pdfAttach($obj, $module, $file_name, $id, $filePath = 'storage/') {
@@ -749,6 +800,7 @@ function pdfAttach($obj, $module, $file_name, $id, $filePath = 'storage/') {
 //this function check email fields profile permission as well as field access permission
 /**
  * @param string $fieldname
+ * @param string $mode
  * @return string
  */
 function emails_checkFieldVisiblityPermission($fieldname, $mode='readonly') {

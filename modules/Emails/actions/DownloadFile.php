@@ -10,6 +10,9 @@
 
 class Emails_DownloadFile_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
@@ -33,6 +36,7 @@ class Emails_DownloadFile_Action extends Vtiger_Action_Controller {
 
         if($db->num_rows($result) == 1)
         {
+            /** @var array<int|string, string|null> $row 行は 1 件ある */
             $row = $db->fetchByAssoc($result, 0);
             $fileType = $row["type"];
             $name = $row["name"];
@@ -40,6 +44,8 @@ class Emails_DownloadFile_Action extends Vtiger_Action_Controller {
             $name = decode_html($name);
             $storedFileName = $row['storedname'];
             if (!empty($name)) {
+                // storedname が空文字のときは未定義のまま使われていた（空文字と同じ）
+                $saved_filename = '';
                 if(!empty($storedFileName)){
                     $saved_filename = $attachmentId."_". $storedFileName;
                 }else if(is_null($storedFileName)){

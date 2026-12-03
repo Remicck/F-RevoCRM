@@ -10,6 +10,9 @@
 
 class EmailTemplates_Delete_Action extends Vtiger_Delete_Action {
 	
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -34,7 +37,7 @@ class EmailTemplates_Delete_Action extends Vtiger_Delete_Action {
 		$recordModel = EmailTemplates_Record_Model::getInstanceById($recordId);
 		$moduleModel = $recordModel->getModule();
 
-		$recordModel->delete($recordId);
+		$recordModel->delete();
 
 		$listViewUrl = $moduleModel->getListViewUrl();
 		$response = new Vtiger_Response();

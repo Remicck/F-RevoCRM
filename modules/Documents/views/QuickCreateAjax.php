@@ -10,6 +10,9 @@
 
 class Documents_QuickCreateAjax_View extends Vtiger_IndexAjax_View {
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		
@@ -38,6 +41,8 @@ class Documents_QuickCreateAjax_View extends Vtiger_IndexAjax_View {
 		$recordStructureInstance = Vtiger_RecordStructure_Model::getInstanceFromRecordModel($recordModel, Vtiger_RecordStructure_Model::RECORD_STRUCTURE_MODE_QUICKCREATE);
 		$recordStructure = $recordStructureInstance->getStructure();
 		foreach($fields as $docType => $specificFields){
+			// 該当項目が無いときは未定義（unset 後）のまま使われていた。null と同じ
+			$specificFieldModels = null;
 			foreach($specificFields as $specificFieldName){
 				if(in_array($specificFieldName,  array_keys($recordStructure)))
 					$specificFieldModels[] = $recordStructure[$specificFieldName];
@@ -59,6 +64,7 @@ class Documents_QuickCreateAjax_View extends Vtiger_IndexAjax_View {
         }
 
 		$fieldsInfo = array();
+		$relationFieldName = null;
 		foreach ($fieldList as $name => $model) {
 			if ($relationOperation && array_key_exists($name, $requestFieldList)) {
 				$relationFieldName = $name;
@@ -115,6 +121,9 @@ class Documents_QuickCreateAjax_View extends Vtiger_IndexAjax_View {
 		return $fields;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
 		$jsFileNames = array(

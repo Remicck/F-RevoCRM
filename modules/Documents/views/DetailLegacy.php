@@ -23,6 +23,7 @@ class Documents_DetailLegacy_View extends Vtiger_Detail_View {
 
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		$viewer = $this->getViewer($request);
@@ -41,7 +42,8 @@ class Documents_DetailLegacy_View extends Vtiger_Detail_View {
 
 	/**
 	 * Function shows basic detail for the record
-	 * @param mixed $request
+	 * @param Vtiger_Request $request
+	 * @return string|bool 詳細の HTML
 	 */
 	function showModuleBasicView($request) {
 		return $this->showModuleDetailView($request);

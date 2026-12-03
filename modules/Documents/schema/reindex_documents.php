@@ -57,6 +57,7 @@ if ($total === 0) {
 if (!$execute) {
 	echo "[DRY-RUN] 以下のドキュメントがインデックス対象です:\n\n";
 	for ($i = 0; $i < $total; $i++) {
+		/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 		$row = $db->query_result_rowdata($result, $i);
 		echo "  ID:{$row['notesid']} | {$row['title']} | {$row['filename']} | {$row['filetype']}\n";
 	}
@@ -71,7 +72,9 @@ $failed = 0;
 $skipped = 0;
 
 for ($i = 0; $i < $total; $i++) {
+	/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 	$row = $db->query_result_rowdata($result, $i);
+	/** @var string $recordId 主キーは NULL にならない */
 	$recordId = $row['notesid'];
 	$title = $row['title'];
 

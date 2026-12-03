@@ -12,10 +12,12 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get the id of the record
-	 * @return int|float - Record Id
+	 * @return int|string|null - Record Id
 	 */
 	public function getId() {
-		return $this->get('templateid');
+		/** @var int|string|null $templateId */
+		$templateId = $this->get('templateid');
+		return $templateId;
 	}
 	
 	/**
@@ -29,7 +31,6 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to delete the email template
-	 * @param mixed $recordIds
 	 * @return void
 	 */
 	public function delete(){
@@ -38,20 +39,23 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to delete all the email templates
-	 * @param mixed $recordIds
 	 * @return void
 	 */
 	public function deleteAllRecords(){
-		$this->getModule()->deleteAllRecords();
+		/** @var EmailTemplates_Module_Model $moduleModel */
+		$moduleModel = $this->getModule();
+		$moduleModel->deleteAllRecords();
 	}
 	
 	/**
 	 * Function to get template fields
 	 * To get the fields from module, which has the email field
-	 * @return mixed template fields
+	 * @return array<string, list<array{string, string}>> template fields
 	 */
 	public function getEmailTemplateFields(){
-		return $this->getModule()->getAllModuleEmailTemplateFields();
+		/** @var EmailTemplates_Module_Model $moduleModel */
+		$moduleModel = $this->getModule();
+		return $moduleModel->getAllModuleEmailTemplateFields();
 	}
 	
 	/**
@@ -73,8 +77,13 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 		return 'index.php?module='.$this->getModuleName().'&view='.$module->getDetailViewName().'&record='.$this->getId();
 	}
     
+    /**
+     * @return string
+     */
     public function getName(){
-        return $this->get('subject');
+        /** @var string $subject */
+        $subject = $this->get('subject');
+        return $subject;
     }
 	
 	/**
@@ -89,10 +98,10 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get the instance of Custom View module, given custom view id
-	 * @param int $cvId
+	 * @param int|string|null $templateId
 	 * @param string|null $module
-	 * @param int|string $templateId
-	 * @return CustomView_Record_Model instance, if exists. Null otherwise
+	 * @return EmailTemplates_Record_Model
+	 * @throws Exception 見つからないとき
 	 */
 	public static function getInstanceById($templateId, $module=null) {
 		$db = PearDatabase::getInstance();
@@ -100,15 +109,18 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 		$params = array($templateId);
 		$result = $db->pquery($sql, $params);
 		if($db->num_rows($result) > 0) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, 0);
 			$recordModel = new self();
-			return $recordModel->setData($row)->setModule('EmailTemplates');
+			$recordModel->setData($row)->setModule('EmailTemplates');
+			return $recordModel;
 		}
 		throw new Exception(vtranslate('LBL_RECORD_DELETE', 'Vtiger'), 1);
 	}
     
     /**
      * @param string $moduleName
+     * @return array<int|string, EmailTemplates_Record_Model> テンプレート ID => レコード
      */
     public static function getAllForEmailTask($moduleName) {
         $db = PearDatabase::getInstance();
@@ -119,15 +131,18 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
         $recordModels = array();
 		if($numRows > 0) {
             for($i=0;$i<$numRows;$i++) {
+                /** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
                 $row = $db->query_result_rowdata($result, $i);
                 $recordModel = new self();
-                $recordModels[$row['templateid']] = $recordModel->setData($row)->setModule('EmailTemplates');
+                $recordModel->setData($row)->setModule('EmailTemplates');
+                $recordModels[$row['templateid']] = $recordModel;
             }
 		}
         return $recordModels;
     }
 	
 	/**
+	 * @param string $subject
 	 * @return EmailTemplates_Record_Model|null
 	 */
 	public static function getSystemTemplateBySubject($subject) {
@@ -137,11 +152,13 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 		$result = $db->pquery($sql, $params);
         $numRows = $db->num_rows($result);
 		if($numRows > 0) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, 0);
 			$recordModel = new self();
 			$recordModel->setData($row)->setModule('EmailTemplates');
 			return $recordModel;
 		}
+		return null;
     }
 
 	/**
@@ -156,6 +173,7 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param string $imageName
 	 * @return void
 	 */
 	public function updateImageName($imageName) {

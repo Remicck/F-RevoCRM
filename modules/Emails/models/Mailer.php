@@ -16,7 +16,9 @@ include_once 'include/database/PearDatabase.php';
 class Emails_Mailer_Model extends Vtiger_Mailer {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $Signature;
+	/** @var DOMDocument|null */
 	public $dom;
 
 	/**
@@ -36,8 +38,8 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 
 	/**
 	 * Function to replace space with %20 to make image url as valid
-	 * @param mixed $htmlContent
-	 * @return mixed
+	 * @param string $htmlContent
+	 * @return string
 	 */
 	public static function makeImageURLValid($htmlContent) {
 		$doc = new DOMDocument();
@@ -56,6 +58,10 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 		return $htmlContent;
 	}
 
+	/**
+	 * @param string $content
+	 * @return string
+	 */
 	public static function convertCssToInline($content) {
 		if (preg_match('/<style[^>]+>(?<css>[^<]+)<\/style>/s', $content)) {
 			$instyle = new InStyle();
@@ -68,6 +74,10 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 		return $content;
 	}
 
+	/**
+	 * @param int|string $crmId
+	 * @return string|null
+	 */
 	public static function retrieveMessageIdFromMailroom($crmId) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT messageid FROM vtiger_mailscanner_ids WHERE crmid=?', array($crmId));
@@ -76,7 +86,7 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 
 	/**
 	 * Function generates randomId with host details
-	 * @return mixed
+	 * @return string
 	 */
 	public static function generateMessageID() {
 		$generateId = sprintf("<%s.%s@%s>", base_convert(microtime(), 10, 36), base_convert(bin2hex(openssl_random_pseudo_bytes(8)), 16, 36), gethostname());
@@ -86,7 +96,8 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 	/**
 	 * Function inserts new message for a crmid which was not present in 
 	 * below table
-	 * @param mixed $crmId
+	 * @param string $messageId
+	 * @param int|string $crmId
 	 * @return void
 	 */
 	public static function updateMessageIdByCrmId($messageId, $crmId) {
@@ -109,7 +120,8 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 	}
 
 	/**
-	 * @param string $htmlContent
+	 * @param string|null $htmlContent
+	 * @return string
 	 */
 	public function convertToValidURL($htmlContent) {
 		// 本文空 → DOMDocument::loadHTML が PHP8 で ValueError スロー。空はそのまま返す
@@ -137,7 +149,10 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 	}
 
 	/**
+	 * @param string $htmlContent
+	 * @param string $searchURL
 	 * @param string $replaceWithURL
+	 * @return string
 	 */
 	public function replaceURLWithValidURLInContent($htmlContent, $searchURL, $replaceWithURL) {
 		$search = '"' . $searchURL . '"';
@@ -151,11 +166,12 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 	}
 
 	/**
+	 * @param string $content
 	 * @return string
 	 */
 	public static function getProcessedContent($content) {
 		// remove script tags from whole html content
-		$processedContent = preg_replace('#<script(.*?)>(.*?)</script>#is', '', $content);
+		$processedContent = (string) preg_replace('#<script(.*?)>(.*?)</script>#is', '', $content);
         $processedContent = purifyHtmlEventAttributes($processedContent,TRUE);
 		return $processedContent;
 	}

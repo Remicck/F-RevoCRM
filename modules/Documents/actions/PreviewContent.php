@@ -20,6 +20,9 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 	/** プレビューで表示するスライドの上限 */
 	const MAX_SLIDES = 50;
 
+	/**
+	 * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+	 */
 	public function requiresPermission(Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
@@ -57,9 +60,11 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 				throw new Exception(vtranslate('LBL_FILE_NOT_FOUND', 'Documents'));
 			}
 
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, 0);
 			$storedName = !empty($row['storedname']) ? $row['storedname'] : $row['name'];
 			$filePath = $row['path'] . $row['attachmentsid'] . '_' . $storedName;
+			/** @var string $fileName vtiger_attachments.name は NOT NULL */
 			$fileName = $row['name'];
 			$ext = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
 
@@ -97,6 +102,7 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 	/**
 	 * XLSXをHTMLテーブルに変換
 	 * @param string $filePath
+	 * @param string $fileName
 	 * @return string
 	 */
 	private function convertXlsx($filePath, $fileName) {
@@ -199,13 +205,16 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 
 					$vNodes = $cell->getElementsByTagName('v');
 					$value = '';
-					if ($vNodes->length > 0) {
-						$value = $vNodes->item(0)->textContent;
+					// length > 0 と item(0) が null でないことは同じ
+					$vNode = $vNodes->item(0);
+					if ($vNode !== null) {
+						$value = $vNode->textContent;
 					} else {
 						// インラインストリング
 						$isNodes = $cell->getElementsByTagName('is');
-						if ($isNodes->length > 0) {
-							$tNodes = $isNodes->item(0)->getElementsByTagName('t');
+						$isNode = $isNodes->item(0);
+						if ($isNode !== null) {
+							$tNodes = $isNode->getElementsByTagName('t');
 							foreach ($tNodes as $t) {
 								$value .= $t->textContent;
 							}
@@ -264,9 +273,9 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 	/**
 	 * ZIP 内の該当する項目を番号順に列挙する
 	 *
-	 * @param $zip ZipArchive
+	 * @param ZipArchive $zip
 	 * @param string $pattern 1つ目のキャプチャに番号を含む正規表現
-	 * @return array 項目名の配列（番号の昇順）
+	 * @return list<string> 項目名の配列（番号の昇順）
 	 */
 	private function listEntries($zip, $pattern) {
 		$entries = array();
@@ -283,6 +292,7 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 	/**
 	 * PPTXをHTMLに変換
 	 * @param string $filePath
+	 * @param string $fileName
 	 * @return string
 	 */
 	private function convertPptx($filePath, $fileName) {
@@ -366,6 +376,7 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 	/**
 	 * DOCXをHTMLに変換
 	 * @param string $filePath
+	 * @param string $fileName
 	 * @return string
 	 */
 	private function convertDocx($filePath, $fileName) {
@@ -395,10 +406,13 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 
 			// スタイル判定
 			$pPrNodes = $p->getElementsByTagName('pPr');
-			if ($pPrNodes->length > 0) {
-				$pStyleNodes = $pPrNodes->item(0)->getElementsByTagName('pStyle');
-				if ($pStyleNodes->length > 0) {
-					$styleVal = $pStyleNodes->item(0)->getAttribute('w:val');
+			// length > 0 と item(0) が null でないことは同じ
+			$pPrNode = $pPrNodes->item(0);
+			if ($pPrNode !== null) {
+				$pStyleNodes = $pPrNode->getElementsByTagName('pStyle');
+				$pStyleNode = $pStyleNodes->item(0);
+				if ($pStyleNode !== null) {
+					$styleVal = $pStyleNode->getAttribute('w:val');
 					if (strpos($styleVal, 'Heading') !== false || strpos($styleVal, 'heading') !== false) {
 						$isHeading = true;
 					}

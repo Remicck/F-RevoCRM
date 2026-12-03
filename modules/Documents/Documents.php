@@ -15,6 +15,7 @@ class Documents extends CRMEntity {
 	var $db;
 	var $table_name = "vtiger_notes";
 	var $table_index= 'notesid';
+	/** @var list<string> */
 	var $default_note_name_dom = array('Meeting vtiger_notes', 'Reminder');
 
 	var $tab_name = Array('vtiger_crmentity','vtiger_notes','vtiger_notescf');
@@ -30,6 +31,7 @@ class Documents extends CRMEntity {
 	var $sortby_fields = Array('title','modifiedtime','filename','createdtime','lastname','filedownloadcount','smownerid');
 
 	// This is used to retrieve related vtiger_fields from form posts.
+	/** @var list<string> */
 	var $additional_column_fields = Array('', '', '', '');
 
 	// This is the list of vtiger_fields that are in the lists.
@@ -48,6 +50,7 @@ class Documents extends CRMEntity {
 					'Folder Name' => 'folderid'
 					 );
 
+	/** @var array<string, array<string, string>> */
 	var $search_fields = Array(
 					'Title' => Array('notes'=>'notes_title'),
 					'File Name' => Array('notes'=>'filename'),
@@ -55,6 +58,7 @@ class Documents extends CRMEntity {
 					'Folder Name' => Array('attachmentsfolder'=>'foldername')
 		);
 
+	/** @var array<string, string> */
 	var $search_fields_name = Array(
 					'Title' => 'notes_title',
 					'File Name' => 'filename',
@@ -62,9 +66,11 @@ class Documents extends CRMEntity {
 					'Folder Name' => 'folderid'
 	);
 	var $list_link_field= 'notes_title';
+	/** @var string */
 	var $old_filename = '';
 	//var $groupTable = Array('vtiger_notegrouprelation','notesid');
 
+	/** @var list<string> */
 	var $mandatory_fields = Array('notes_title','createdtime' ,'modifiedtime','filename','filesize','filetype','filedownloadcount','assigned_user_id','document_source','notecontent','filelocationtype','folderid');
 
 	//Added these variables which are used as default order by and sortorder in ListView
@@ -102,19 +108,27 @@ class Documents extends CRMEntity {
 		}
 		$filetype_fieldname = $this->getFileTypeFieldName();
 		$filename_fieldname = $this->getFile_FieldName();
+		// 以下のファイル情報は、どの分岐にも当てはまらないときは未定義のまま（null として）保存していた
+		$filename = null;
+		$filetype = null;
+		$filesize = null;
+		$filedownloadcount = null;
+		$filelocationtype = null;
+		/** @var array<string, array{name: string, type: string, tmp_name: string, error: int, size: int}> $uploadedFiles */
+		$uploadedFiles = $_FILES;
 		if($this->column_fields[$filetype_fieldname] == 'I' ){
-			if($_FILES[$filename_fieldname]['name'] != ''){
-				$errCode=$_FILES[$filename_fieldname]['error'];
+			if($uploadedFiles[$filename_fieldname]['name'] != ''){
+				$errCode=$uploadedFiles[$filename_fieldname]['error'];
 					if($errCode == 0){
-						foreach($_FILES as $fileindex => $files)
+						foreach($uploadedFiles as $fileindex => $files)
 						{
 							if($files['name'] != '' && $files['size'] > 0){
-								$filename = $_FILES[$filename_fieldname]['name'];
-								$filename = from_html(preg_replace('/\s+/', '_', $filename));
-								$filetype = $_FILES[$filename_fieldname]['type'];
-								$filesize = $_FILES[$filename_fieldname]['size'];
+								$filename = $uploadedFiles[$filename_fieldname]['name'];
+								$filename = from_html((string) preg_replace('/\s+/', '_', $filename));
+								$filetype = $uploadedFiles[$filename_fieldname]['type'];
+								$filesize = $uploadedFiles[$filename_fieldname]['size'];
 								$filelocationtype = 'I';
-								$binFile = sanitizeUploadFileName($filename, $upload_badext);
+								$binFile = sanitizeUploadFileName((string) $filename, $upload_badext);
 								$filename = ltrim(basename(" ".$binFile)); //allowed filename like UTF-8 characters
 							}
 						}
@@ -145,7 +159,9 @@ class Documents extends CRMEntity {
 					$filelocationtype = $adb->query_result($fileres, 0, 'filelocationtype');
 				}
 			}elseif($this->column_fields[$filename_fieldname]) {
+				/** @var string $filename */
 				$filename = $this->column_fields[$filename_fieldname];
+				/** @var int|string|null $filesize */
 				$filesize = $this->column_fields['filesize'];
 				$filetype = $this->column_fields['filetype'];
 				$filelocationtype = $this->column_fields[$filetype_fieldname];
@@ -158,6 +174,7 @@ class Documents extends CRMEntity {
 			}
 		} else if($this->column_fields[$filetype_fieldname] == 'E' ){
 			$filelocationtype = 'E';
+			/** @var string|null $filename */
 			$filename = $this->column_fields[$filename_fieldname];
 			// If filename does not has the protocol prefix, default it to http://
 			// Protocol prefix could be like (https://, smb://, file://, \\, smb:\\,...)
@@ -259,12 +276,14 @@ class Documents extends CRMEntity {
 	 * ファイルバージョンを記録する
 	 * @param int|string|null $notesId
 	 * @param string $fileHash
+	 * @param int|string|null $fileSize
+	 * @param string|null $insertionMode
 	 * @return void
 	 */
 	private function recordFileVersion($notesId, $fileHash, $fileSize, $insertionMode) {
 		global $adb;
 		$currentUser = Users_Record_Model::getCurrentUserModel();
-		$userId = $currentUser ? $currentUser->getId() : 0;
+		$userId = $currentUser->getId();
 
 		// 現行バージョンフラグをリセット
 		$adb->pquery("UPDATE vtiger_notes_file_versions SET is_current = 0 WHERE notesid = ?", array($notesId));
@@ -308,9 +327,9 @@ class Documents extends CRMEntity {
 
 	/**
 	 *      This function is used to add the vtiger_attachments. This will call the function uploadAndSaveFile which will upload the attachment into the server and save that attachment information in the database.
-	 *      @param int $id  - entity id to which the vtiger_files to be uploaded
+	 *      @param int|string|null $id  - entity id to which the vtiger_files to be uploaded
 	 *      @param string $module  - the current module name
-	* @return bool|null
+	* @return false|null
 	*/
 	function insertIntoAttachment($id,$module)
 	{
@@ -321,9 +340,12 @@ class Documents extends CRMEntity {
 
 		foreach($_FILES as $fileindex => $files)
 		{
+			/** @var array{name: string, type: string, tmp_name: string, error: int, size: int, original_name?: string|null} $files */
 			if($files['name'] != '' && $files['size'] > 0)
 			{
-				$files['original_name'] = vtlib_purify($_REQUEST[$fileindex.'_hidden']);
+				/** @var string $originalName */
+				$originalName = vtlib_purify($_REQUEST[$fileindex.'_hidden']);
+				$files['original_name'] = $originalName;
 				$file_saved = $this->uploadAndSaveFile($id,$module,$files);
                                 if(!$file_saved){
                                     $log->debug('file upload failed');
@@ -333,6 +355,7 @@ class Documents extends CRMEntity {
 		}
 
 		$log->debug("Exiting from insertIntoAttachment($id,$module) method.");
+		return null;
 	}
 
 	/**    Function used to get the sort order for Documents listview
@@ -342,10 +365,14 @@ class Documents extends CRMEntity {
 	{
 		global $log;
 		$log->debug("Entering getSortOrder() method ...");
-		if(isset($_REQUEST['sorder']))
-			$sorder = $this->db->sql_escape_string($_REQUEST['sorder']);
-		else
+		if(isset($_REQUEST['sorder'])) {
+			/** @var string $requestSortOrder */
+			$requestSortOrder = $_REQUEST['sorder'];
+			$sorder = $this->db->sql_escape_string($requestSortOrder);
+		} else {
+			/** @var string $sorder */
 			$sorder = (($_SESSION['NOTES_SORT_ORDER'] != '')?($_SESSION['NOTES_SORT_ORDER']):($this->default_sort_order));
+		}
 		$log->debug("Exiting getSortOrder() method ...");
 		return $sorder;
 	}
@@ -363,10 +390,14 @@ class Documents extends CRMEntity {
 			$use_default_order_by = $this->default_order_by;
 		}
 
-		if (isset($_REQUEST['order_by']))
-			$order_by = $this->db->sql_escape_string($_REQUEST['order_by']);
-		else
+		if (isset($_REQUEST['order_by'])) {
+			/** @var string $requestOrderBy */
+			$requestOrderBy = $_REQUEST['order_by'];
+			$order_by = $this->db->sql_escape_string($requestOrderBy);
+		} else {
+			/** @var string $order_by */
 			$order_by = (($_SESSION['NOTES_ORDER_BY'] != '')?($_SESSION['NOTES_ORDER_BY']):($use_default_order_by));
+		}
 		$log->debug("Exiting getOrderBy method ...");
 		return $order_by;
 	}
@@ -378,9 +409,12 @@ class Documents extends CRMEntity {
 	 */
 	function getSortOrderForFolder($folderId) {
 		if(isset($_REQUEST['sorder']) && $_REQUEST['folderid'] == $folderId) {
-			$sorder = $this->db->sql_escape_string($_REQUEST['sorder']);
+			/** @var string $requestSortOrder */
+			$requestSortOrder = $_REQUEST['sorder'];
+			$sorder = $this->db->sql_escape_string($requestSortOrder);
 		} elseif(is_array($_SESSION['NOTES_FOLDER_SORT_ORDER']) &&
 					!empty($_SESSION['NOTES_FOLDER_SORT_ORDER'][$folderId])) {
+				/** @var string $sorder */
 				$sorder = $_SESSION['NOTES_FOLDER_SORT_ORDER'][$folderId];
 		} else {
 			$sorder = $this->default_sort_order;
@@ -399,9 +433,12 @@ class Documents extends CRMEntity {
 			$use_default_order_by = $this->default_order_by;
 		}
 		if (isset($_REQUEST['order_by'])  && $_REQUEST['folderid'] == $folderId) {
-			$order_by = $this->db->sql_escape_string($_REQUEST['order_by']);
+			/** @var string $requestOrderBy */
+			$requestOrderBy = $_REQUEST['order_by'];
+			$order_by = $this->db->sql_escape_string($requestOrderBy);
 		} elseif(is_array($_SESSION['NOTES_FOLDER_ORDER_BY']) &&
 				!empty($_SESSION['NOTES_FOLDER_ORDER_BY'][$folderId])) {
+			/** @var string $order_by */
 			$order_by = $_SESSION['NOTES_FOLDER_ORDER_BY'][$folderId];
 		} else {
 			$order_by = ($use_default_order_by);
@@ -410,7 +447,7 @@ class Documents extends CRMEntity {
 	}
 
 	/** Function to export the notes in CSV Format
-	* @param mixed $where reference variable - where condition is passed when the query is executed
+	* @param string $where reference variable - where condition is passed when the query is executed
 	* Returns Export Documents Query.
 	* @return string
 	*/
@@ -471,6 +508,7 @@ class Documents extends CRMEntity {
 	}
 
 	/**
+	 * @param int|string $relid
 	 * @param int|string|null $id
 	 * @return void
 	 */
@@ -636,6 +674,9 @@ class Documents extends CRMEntity {
 
 // Function to get fieldname for uitype 27 assuming that documents have only one file type field
 
+	/**
+	 * @return string|null
+	 */
 	function getFileTypeFieldName(){
 		global $adb,$log;
 		$query = 'SELECT fieldname from vtiger_field where tabid = ? and uitype = ?';
@@ -655,6 +696,9 @@ class Documents extends CRMEntity {
 
 //	Function to get fieldname for uitype 28 assuming that doc has only one file upload type
 
+	/**
+	 * @return string|null
+	 */
 	function getFile_FieldName(){
 		global $adb,$log;
 		$query = 'SELECT fieldname from vtiger_field where tabid = ? and uitype = ?';
@@ -709,7 +753,8 @@ class Documents extends CRMEntity {
 			Documents_AuditLogger::logRestore($id);
 		} catch (Exception $e) {
 			global $log;
-			if (isset($log) && is_object($log)) {
+			/** @var Logger|null $log */
+			if (isset($log)) {
 				$log->error("Documents restore audit log failed for record {$id}: "
 					. $e->getMessage());
 			}
@@ -720,6 +765,7 @@ class Documents extends CRMEntity {
 	 * @param string $module
 	 * @param string $fieldname
 	 * @param int|string $srcrecord
+	 * @param string $query
 	 * @return string|null
 	 */
 	function getQueryByModuleField($module, $fieldname, $srcrecord, $query) {
@@ -733,11 +779,13 @@ class Documents extends CRMEntity {
 			}
 			return $query;
 		}
+		return null;
 	}
 
 	/**
 	 * Function to check the module active and user action permissions before showing as link in other modules
 	 * like in more actions of detail view.
+	 * @param array<string, mixed> $linkData
 	 * @return bool
 	 */
 	static function isLinkPermitted($linkData) {
@@ -756,6 +804,7 @@ class Documents extends CRMEntity {
 	 * @return array<string, string>
 	 */
 	function get_related_list($id, $cur_tab_id, $rel_tab_id,$actions = false) {
+		/** @var string $related_module 関連タブはモジュールとして登録済み */
 		$related_module = vtlib_getModuleNameById($rel_tab_id);
 		$other = CRMEntity::getInstance($related_module);
 		vtlib_setup_modulevars('Documents', $this);
@@ -767,6 +816,7 @@ class Documents extends CRMEntity {
 
 		$userNameSql = getSqlForNameInDisplayFormat(array('first_name'=>'vtiger_users.first_name', 'last_name' => 'vtiger_users.last_name'), 'Users');
 
+		$more_relation = '';
 		if (!empty($other->related_tables)) {
 			foreach ($other->related_tables as $tname => $relmap) {
 				$query .= ", $tname.*";

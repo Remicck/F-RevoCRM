@@ -9,6 +9,9 @@ require_once 'modules/Documents/utils/FolderPermission.php';
 
 class Documents_DownloadVersion_Action extends Vtiger_Action_Controller {
 
+    /**
+     * @return array<int, array<string, string>> 確認する権限（module_parameter・action・record_parameter）
+     */
     public function requiresPermission(\Vtiger_Request $request) {
         $permissions = parent::requiresPermission($request);
         $permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -62,6 +65,7 @@ class Documents_DownloadVersion_Action extends Vtiger_Action_Controller {
             throw new Exception('Attachment record not found');
         }
 
+        /** @var array<int|string, string|null> $fileDetails 行は num_rows の範囲内 */
         $fileDetails = $db->query_result_rowdata($attResult, 0);
         $filePath = $fileDetails['path'];
         $fileName = html_entity_decode(decode_html($fileDetails['name']), ENT_QUOTES, vglobal('default_charset'));

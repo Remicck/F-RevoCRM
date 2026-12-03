@@ -19,6 +19,7 @@ class Documents_ListAjax_View extends Documents_List_View {
 
 	/**
 	 * @return bool
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return true;

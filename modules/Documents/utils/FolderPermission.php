@@ -38,18 +38,21 @@ class Documents_FolderPermission {
     const TYPE_OWNER = 'owner';
 
     /** 参照可否のキャッシュ（ドキュメントは 'userId:notesId'、フォルダは 'userId:fFolderId'） */
+    /** @var array<string, bool> */
     private static $cache = array();
 
     /** 編集可否のキャッシュ（'userId:folderId' => bool） */
+    /** @var array<string, bool> */
     private static $editCache = array();
 
     /** 権限設定可否のキャッシュ（'userId:folderId' => bool） */
+    /** @var array<string, bool> */
     private static $ownerCache = array();
 
     /**
      * 指定ユーザーがドキュメントを参照できるか
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @param int|null $userId 省略時は実行ユーザー
      * @return bool 存在しない・削除済みのドキュメントは false
      */
@@ -60,7 +63,7 @@ class Documents_FolderPermission {
         }
         $currentUser = Users_Record_Model::getCurrentUserModel();
         if ($userId === null) {
-            $userId = ($currentUser === false || empty($currentUser)) ? 0 : (int) $currentUser->getId();
+            $userId = (int) $currentUser->getId();
         }
         $userId = (int) $userId;
 
@@ -76,8 +79,7 @@ class Documents_FolderPermission {
         }
 
         // 管理者はすべてのフォルダを参照できる
-        $isAdmin = ($currentUser !== false && !empty($currentUser)
-            && (int) $currentUser->getId() === $userId && $currentUser->isAdminUser());
+        $isAdmin = ((int) $currentUser->getId() === $userId && $currentUser->isAdminUser());
         if ($isAdmin) {
             self::$cache[$cacheKey] = true;
             return true;
@@ -90,9 +92,9 @@ class Documents_FolderPermission {
     /**
      * 参照できるドキュメントIDだけを取り出す
      *
-     * @param array $notesIds ドキュメントIDの配列
+     * @param array<int|string, int|string> $notesIds ドキュメントIDの配列
      * @param int|null $userId
-     * @return array 参照できるIDの配列（順序は維持する）
+     * @return list<int> 参照できるIDの配列（順序は維持する）
      */
     public static function filterAccessibleDocuments($notesIds, $userId = null) {
         $accessible = array();
@@ -111,7 +113,7 @@ class Documents_FolderPermission {
      * 閲覧・ダウンロードのみで、変更（編集・差し替え・削除・移動・
      * 電帳法情報の保存）はできない。
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @param int|null $userId 省略時は実行ユーザー
      * @return bool 存在しない・削除済みのドキュメントは false
      */
@@ -145,13 +147,12 @@ class Documents_FolderPermission {
         }
         $currentUser = Users_Record_Model::getCurrentUserModel();
         if ($userId === null) {
-            $userId = ($currentUser === false || empty($currentUser)) ? 0 : (int) $currentUser->getId();
+            $userId = (int) $currentUser->getId();
         }
         $userId = (int) $userId;
 
         // 管理者はすべてのフォルダを変更できる
-        $isAdmin = ($currentUser !== false && !empty($currentUser)
-            && (int) $currentUser->getId() === $userId && $currentUser->isAdminUser());
+        $isAdmin = ((int) $currentUser->getId() === $userId && $currentUser->isAdminUser());
         if ($isAdmin) {
             return true;
         }
@@ -181,13 +182,12 @@ class Documents_FolderPermission {
         }
         $currentUser = Users_Record_Model::getCurrentUserModel();
         if ($userId === null) {
-            $userId = ($currentUser === false || empty($currentUser)) ? 0 : (int) $currentUser->getId();
+            $userId = (int) $currentUser->getId();
         }
         $userId = (int) $userId;
 
         // 管理者はすべてのフォルダの権限を変更できる
-        $isAdmin = ($currentUser !== false && !empty($currentUser)
-            && (int) $currentUser->getId() === $userId && $currentUser->isAdminUser());
+        $isAdmin = ((int) $currentUser->getId() === $userId && $currentUser->isAdminUser());
         if ($isAdmin) {
             return true;
         }
@@ -217,13 +217,12 @@ class Documents_FolderPermission {
         }
         $currentUser = Users_Record_Model::getCurrentUserModel();
         if ($userId === null) {
-            $userId = ($currentUser === false || empty($currentUser)) ? 0 : (int) $currentUser->getId();
+            $userId = (int) $currentUser->getId();
         }
         $userId = (int) $userId;
 
         // 管理者はすべてのフォルダを参照できる
-        $isAdmin = ($currentUser !== false && !empty($currentUser)
-            && (int) $currentUser->getId() === $userId && $currentUser->isAdminUser());
+        $isAdmin = ((int) $currentUser->getId() === $userId && $currentUser->isAdminUser());
         if ($isAdmin) {
             return true;
         }
@@ -243,7 +242,7 @@ class Documents_FolderPermission {
      * 入口から呼ぶ。可否の判定（can*）と止め方をここに揃えることで、
      * 入口ごとにメッセージや戻り値の扱いがばらつかないようにする。
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @param int|null $userId 省略時は実行ユーザー
      * @return void
      * @throws AppException 参照できない場合
@@ -257,7 +256,7 @@ class Documents_FolderPermission {
     /**
      * 変更できなければ例外を投げる
      *
-     * @param int $notesId ドキュメントID
+     * @param int|string $notesId ドキュメントID
      * @param int|null $userId 省略時は実行ユーザー
      * @return void
      * @throws AppException 変更できない場合
@@ -348,7 +347,7 @@ class Documents_FolderPermission {
         }
         if ($userId === null) {
             $currentUser = Users_Record_Model::getCurrentUserModel();
-            $userId = ($currentUser === false || empty($currentUser)) ? 0 : (int) $currentUser->getId();
+            $userId = (int) $currentUser->getId();
         }
 
         $db = PearDatabase::getInstance();
@@ -374,7 +373,7 @@ class Documents_FolderPermission {
      * まとめて取得して突き合わせる。
      *
      * @param int|null $userId 省略時は実行ユーザー
-     * @return array|null フォルダIDの配列。管理者は null（すべて変更できる）
+     * @return list<int>|null フォルダIDの配列。管理者は null（すべて変更できる）
      */
     public static function getOwnedFolderIds($userId = null) {
         return self::getFolderIdsByPermission(self::TYPE_OWNER, $userId);
@@ -387,7 +386,7 @@ class Documents_FolderPermission {
      * まとめて取得して突き合わせる。
      *
      * @param int|null $userId 省略時は実行ユーザー
-     * @return array|null フォルダIDの配列。管理者は null（すべて変更できる）
+     * @return list<int>|null フォルダIDの配列。管理者は null（すべて変更できる）
      */
     public static function getEditableFolderIds($userId = null) {
         return self::getFolderIdsByPermission(self::TYPE_EDIT, $userId);
@@ -398,17 +397,16 @@ class Documents_FolderPermission {
      *
      * @param string $permissionType self::TYPE_EDIT または self::TYPE_OWNER
      * @param int|null $userId 省略時は実行ユーザー
-     * @return array|null フォルダIDの配列。管理者は null（すべて対象）
+     * @return list<int>|null フォルダIDの配列。管理者は null（すべて対象）
      */
     private static function getFolderIdsByPermission($permissionType, $userId = null) {
         $currentUser = Users_Record_Model::getCurrentUserModel();
         if ($userId === null) {
-            $userId = ($currentUser === false || empty($currentUser)) ? 0 : (int) $currentUser->getId();
+            $userId = (int) $currentUser->getId();
         }
         $userId = (int) $userId;
 
-        $isAdmin = ($currentUser !== false && !empty($currentUser)
-            && (int) $currentUser->getId() === $userId && $currentUser->isAdminUser());
+        $isAdmin = ((int) $currentUser->getId() === $userId && $currentUser->isAdminUser());
         if ($isAdmin) {
             return null;
         }
@@ -504,7 +502,7 @@ class Documents_FolderPermission {
      * @param string $folderColumn 判定に使うフォルダIDの列。
      *   SQL にそのまま埋め込むため、呼び出し側が定数で渡すこと（入力値を渡さない）
      * @param int|null $userId 省略時は実行ユーザー
-     * @return array ['sql' => string, 'params' => array]
+     * @return array{sql: string, params: list<int|string|null>} ['sql' => string, 'params' => array]
      *   sql は " AND EXISTS (...)" 形式。制限しない場合は空文字
      */
     public static function buildAccessibleCondition(
@@ -512,13 +510,12 @@ class Documents_FolderPermission {
         $currentUser = Users_Record_Model::getCurrentUserModel();
         $isCurrentUser = ($userId === null);
         if ($isCurrentUser) {
-            $userId = ($currentUser === false || empty($currentUser)) ? 0 : (int) $currentUser->getId();
+            $userId = (int) $currentUser->getId();
         }
         $userId = (int) $userId;
 
         // 管理者はすべてのフォルダを参照できる
-        $isAdmin = ($currentUser !== false && !empty($currentUser)
-            && (int) $currentUser->getId() === $userId && $currentUser->isAdminUser());
+        $isAdmin = ((int) $currentUser->getId() === $userId && $currentUser->isAdminUser());
         if ($isAdmin) {
             return array('sql' => '', 'params' => array());
         }
@@ -573,7 +570,7 @@ class Documents_FolderPermission {
     /**
      * ドキュメントが入っているフォルダIDを返す
      *
-     * @param int $notesId
+     * @param int|string $notesId
      * @return int|null 存在しない・削除済みの場合は null
      */
     private static function getDocumentFolderId($notesId) {
@@ -721,7 +718,7 @@ class Documents_FolderPermission {
      * ユーザーの所属グループIDを取得する
      *
      * @param int $userId
-     * @return array
+     * @return list<string|null>
      */
     private static function getUserGroupIds($userId) {
         require_once 'include/utils/GetUserGroups.php';
