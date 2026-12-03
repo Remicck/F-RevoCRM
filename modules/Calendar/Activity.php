@@ -791,7 +791,7 @@ function insertIntoRecurringTable(& $recurObj)
 //Function Call for Related List -- Start
 	/**
 	 * Function to get Activity related Contacts
-	 * @param  integer   $id      - activityid
+	 * @param int $id - activityid
 	 * returns related Contacts record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
@@ -835,7 +835,7 @@ function insertIntoRecurringTable(& $recurObj)
 
 	/**
 	 * Function to get Activity related Users
-	 * @param  integer   $id      - activityid
+	 * @param int $id - activityid
 	 * returns related Users record in array format
 	 * @return array<string, string>
 	 */
@@ -1026,10 +1026,10 @@ function insertIntoRecurringTable(& $recurObj)
 
 		/**
 	 * Function to get reminder for activity
-	 * @param  integer   $activity_id     - activity id
+	 * @param int $activity_id - activity id
 	 * @param  string    $reminder_time   - reminder time
-	 * @param  integer   $reminder_sent   - 0 or 1
-	 * @param  integer   $recurid         - recuring eventid
+	 * @param int $reminder_sent - 0 or 1
+	 * @param int $recurid - recuring eventid
 	 * @param  string    $remindermode    - string like 'edit'
 	 * @return void
 	 */

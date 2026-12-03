@@ -5,7 +5,7 @@ class MailAttachmentMIME extends mimetype {
 	/**
 	 * Detect the MIME type based on extension in the filename.
 	 * @param string $filename
-	 * @return MIME type text.
+	 * Returns: MIME type text.
 	 */
 	static function detect($filename) {
 		$mime = new mimetype();

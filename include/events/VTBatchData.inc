@@ -12,7 +12,7 @@
 
 		/**
 		 * Gets the array of data from the entity object as an array.
-		 * @return An array representation VTEntityData
+		 * Returns: An array representation VTEntityData
 		 */
 		function getData(){
 			return $this->data;
@@ -30,7 +30,7 @@
 
 		/**
 		 * Get the name of the module triggering the event
-		 * @return The module name.
+		 * Returns: The module name.
 		 */
 		function getModuleName(){
 			return $this->moduleName;

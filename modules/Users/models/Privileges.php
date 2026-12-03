@@ -93,7 +93,7 @@ class Users_Privileges_Model extends Users_Record_Model {
 	/**
 	 * Static Function to get the instance of the User Privileges model from the given list of key-value array
 	 * @param array $valueMap
-	 * @return Users_Privilege_Model object
+	 * @return Users_Privileges_Model object
 	 */
 	public static function getInstance($valueMap) {
 		$instance = new self();
@@ -108,7 +108,7 @@ class Users_Privileges_Model extends Users_Record_Model {
 	 * Static Function to get the instance of the User Privileges model, given the User id
 	 * @param int|float $userId
 	 * @param string|null $module
-	 * @return Users_Privilege_Model object
+	 * @return Users_Privileges_Model object
 	 */
 	public static function getInstanceById($userId, $module = NULL) {
 		if (empty($userId))
@@ -142,7 +142,7 @@ class Users_Privileges_Model extends Users_Record_Model {
 
 	/**
 	 * Static function to get the User Privileges Model for the current user
-	 * @return Users_Privilege_Model object
+	 * @return Users_Privileges_Model object
 	 */
 	public static function getCurrentUserPrivilegesModel() {
 		//TODO : Remove the global dependency
@@ -156,7 +156,7 @@ class Users_Privileges_Model extends Users_Record_Model {
 	 * @param string $moduleName
 	 * @param string $actionName
 	 * @param int|float $record
-	 * @return Boolean
+	 * @return bool
 	 */
 	public static function isPermitted($moduleName, $actionName, $record=false) {
 		$permission = isPermitted($moduleName, $actionName, $record);
@@ -180,7 +180,7 @@ class Users_Privileges_Model extends Users_Record_Model {
 	/**
 	 * Function to check permission for current user to change username 
 	 * @param int $targetUserId
-	 * @return boolean
+	 * @return bool
 	 * 
 	 * ::Rules::
 	 * 1. Admin can only change the username

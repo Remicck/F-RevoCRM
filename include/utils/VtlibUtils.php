@@ -685,7 +685,7 @@ $__htmlpurifier_instance = false;
  * Purify (Cleanup) malicious snippets of code from the input
  *
  * @param String $value
- * @param Boolean $ignore Skip cleaning of the input
+ * @param bool $ignore Skip cleaning of the input
  * @return String
  */
 function vtlib_purify($input, $ignore = false) {
@@ -920,7 +920,7 @@ function vtlib_mime_content_type($filename) {
  * @param string $linkName
  * @param string $linkURL
  * @param string $blockName
- * @return boolean true/false
+ * @return bool true/false
  */
 function vtlib_addSettingsLink($linkName, $linkURL, $blockName = false) {
 	$success = true;

@@ -175,7 +175,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function which will specify whether the active option is disabled
-	 * @return boolean
+	 * @return bool
 	 */
 	public function isActiveOptionDisabled() {
 		if($this->isUneditableFields()){
@@ -189,7 +189,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function which will specify whether the quickcreate option is disabled
-	 * @return boolean
+	 * @return bool
 	 */
 	public function isQuickCreateOptionDisabled() {
 		if($this->isUneditableFields()){
@@ -208,7 +208,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function which will specify whether the mass edit option is disabled
-	 * @return boolean
+	 * @return bool
 	 */
 	public function isMassEditOptionDisabled() {
 		//uitypes for which mandatory switch is disabled
@@ -230,7 +230,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function which will specify whether the default value option is disabled
-	 * @return boolean
+	 * @return bool
 	 */
 	public function isDefaultValueOptionDisabled() {
 		if($this->isUneditableFields()){

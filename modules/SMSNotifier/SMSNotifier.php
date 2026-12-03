@@ -29,7 +29,7 @@ class SMSNotifier extends SMSNotifierBase {
 	 *
 	 * @param String $message
 	 * @param Array $tonumbers
-	 * @param Integer $ownerid User id to assign the SMS record
+	 * @param int $ownerid User id to assign the SMS record
 	 * @param mixed $linktoids List of CRM record id to link SMS record
 	 * @param String $linktoModule Modulename of CRM record to link with (if not provided lookup it will be calculated)
 	 * @return int|string|null

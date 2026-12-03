@@ -23,7 +23,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 
 	/**
 	 * Used to check the MailBox connection
-	 * @var Boolean
+	 * @var bool
 	 */
 	protected $skipConnection = false;
 
@@ -45,7 +45,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	 * @global PearDataBase Instance $adb
 	 * @global String $currentModule
 	 * @param Vtiger_Request $request
-	 * @return boolean
+	 * @return bool
 	 */
 	public function process(Vtiger_Request $request) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -378,9 +378,9 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	/**
 	 * Returns the Parent for Tickets module
 	 * @global Users Instance $currentUserModel
-	 * @param Integer $parent - crmid of Parent
+	 * @param int $parent - crmid of Parent
 	 * @param mixed $from Email Address $from - Email Address of the received mail
-	 * @return Integer - Parent(crmid)
+	 * @return int - Parent(crmid)
 	 */
 	public function setParentForHelpDesk($parent, $from) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();

@@ -158,7 +158,7 @@ class Leads extends CRMEntity {
 
 
 	/** Returns a list of the associated tasks
-	 * @param  integer   $id      - leadid
+	 * @param int $id - leadid
 	 * returns related Task or Event record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
@@ -349,7 +349,7 @@ class Leads extends CRMEntity {
 
 
 		/** Returns a list of the associated emails
-		 * @param  integer   $id      - leadid
+		 * @param int $id - leadid
 		 * returns related emails record in array format
 		* @param int|string $cur_tab_id
 		* @param int|string $rel_tab_id
@@ -410,7 +410,7 @@ class Leads extends CRMEntity {
 
 	/**
 	 * Function to get Lead related Task & Event which have activity type Held, Completed or Deferred.
-	 * @param  integer   $id      - leadid
+	 * @param int $id - leadid
 	 * returns related Task or Event record in array format
 	 * @return string
 	 */
@@ -441,7 +441,7 @@ class Leads extends CRMEntity {
 
 	/**
 	* Function to get lead related Products
-	* @param  integer   $id      - leadid
+	* @param int $id - leadid
 	* returns related Products record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
@@ -543,7 +543,7 @@ class Leads extends CRMEntity {
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
-	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {

@@ -51,7 +51,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	 * idがグループか判定する
 	 *
 	 * @param string $id
-	 * @return boolean
+	 * @return bool
 	 */
 	private function isUsersGroup(string $id) : bool
 	{
@@ -96,7 +96,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	 * 期間重複を確認するユーザのIDを取得
 	 * formからの入力を優先する 
 	 * 
-	 * @param Vtigerrequest $request
+	 * @param Vtiger_Request $request
 	 * @return array
 	 */
 	private function getTargetUserIds(Vtiger_Request $request) :array
@@ -361,7 +361,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	/**
 	 * 繰り返し活動の日付を取得
 	 * 
-	 * @param Vtigerrequest $request
+	 * @param Vtiger_Request $request
 	 * @return array
 	 */
 	private function getRecurringType(Vtiger_Request $request) :array
@@ -540,7 +540,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 	/**
 	 * 活動期間が重なる活動を取得する
 	 * 
-	 * @param Vtigerrequest $request
+	 * @param Vtiger_Request $request
 	 * @param array $checkOverlapUserIds
 	 * @param array $recurringDays
 	 * @return array 

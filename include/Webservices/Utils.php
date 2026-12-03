@@ -473,7 +473,7 @@ function vtws_preserveGlobal($name,$value){
  * @param int $preLogin 0 if the operation need the user to authorised to access the webservice and
  * 	1 if the operation is called before login operation hence the there will be no user authorisation happening
  * 	for the operation.
- * @return Integer operationId of successful or null upon failure.
+ * @return int operationId of successful or null upon failure.
  */
 function vtws_addWebserviceOperation($name,$handlerFilePath,$handlerMethodName,$requestType,$preLogin = 0){
 	global $adb;
@@ -517,7 +517,7 @@ function vtws_deleteWebServiceOperation($oprationId) {
  * @param $paramType type of the parameter, it can either 'string','datetime' or 'encoded'
  * 	encoded type is used for input which will be encoded in JSON or XML(NOT SUPPORTED).
  * @param int $sequence sequence of the parameter in the definition in the handler method.
- * @return Boolean true if the parameter was added successfully, false otherwise
+ * @return bool true if the parameter was added successfully, false otherwise
  */
 function vtws_addWebserviceOperationParam($operationId,$paramName,$paramType,$sequence){
 	global $adb;
@@ -686,8 +686,8 @@ function vtws_getConvertLeadFieldMapping(){
 }
 
 /**	Function used to get the lead related Notes and Attachments with other entities Account, Contact and Potential
- *	@param integer $id - leadid
- *	@param integer $relatedId -  related entity id (accountid / contactid)
+ *	@param int $id - leadid
+ *	@param int $relatedId -  related entity id (accountid / contactid)
  * @return bool
  */
 function vtws_getRelatedNotesAttachments($id,$relatedId) {
@@ -809,10 +809,10 @@ function vtws_getFieldfromFieldId($fieldId, $fieldObjectList){
 }
 
 /**	Function used to get the lead related activities with other entities Account and Contact
- *	@param integer $leadId - lead entity id
- *	@param integer $accountId - related account id
- *	@param integer $contactId -  related contact id
- *	@param integer $relatedId - related entity id to which the records need to be transferred
+ *	@param int $leadId - lead entity id
+ *	@param int $accountId - related account id
+ *	@param int $contactId -  related contact id
+ *	@param int $relatedId - related entity id to which the records need to be transferred
  * @return bool
  */
 function vtws_getRelatedActivities($leadId,$accountId,$contactId,$relatedId) {
@@ -876,7 +876,7 @@ function vtws_getRelatedActivities($leadId,$accountId,$contactId,$relatedId) {
  * @param $setype - related module(Accounts/Contacts)
  * @param string $relatedId
  * @param string $leadId
- * @return Boolean true on success, false otherwise.
+ * @return bool true on success, false otherwise.
  */
 function vtws_saveLeadRelatedCampaigns($leadId, $relatedId, $seType) {
 	global $adb;
@@ -1234,8 +1234,8 @@ function vtws_transferPotentialRelatedRecords($potentialId, $relatedId, $seType)
 }
 
 /** 	Function used to get the potential related activities and transfer to Project
- * 	@param integer $entityId - potential entity id
- * 	@param integer $relatedId - related entity id to which the records need to be transferred
+ * 	@param int $entityId - potential entity id
+ * 	@param int $relatedId - related entity id to which the records need to be transferred
  * @return bool
  */
 function vtws_transferRelatedPotentialActivities($entityId, $relatedId) {
@@ -1299,7 +1299,7 @@ function vtws_transferRelatedPotentialActivities($entityId, $relatedId) {
  * Function To Transfer Related Quotes From Parent Record to Related Record
  * @param int $entityId - Parent Id
  * @param int $relatedId - Related Id
- * @return boolean
+ * @return bool
  */
 function vtws_transferRelatedPotentialQuotes($entityId, $relatedId) {
 	$db = PearDatabase::getInstance();
@@ -1354,7 +1354,7 @@ function vtws_transferRelatedPotentialQuotes($entityId, $relatedId) {
  * Function To Transfer Related Documents From Parent Record to Related Record
  * @param int $entityId - Parent Id
  * @param int $relatedId - Related Id
- * @return boolean
+ * @return bool
  */
 function vtws_transferRelatedPotentialDocuments($entityId, $relatedId) {
 	$db = PearDatabase::getInstance();

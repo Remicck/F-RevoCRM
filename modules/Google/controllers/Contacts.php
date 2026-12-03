@@ -13,7 +13,7 @@ class Google_Contacts_Controller extends WSAPP_SynchronizeController {
 
     /**
      * Returns the connector of the google contacts
-     * @return Google_Contacts_Connector
+     * Returns: Google_Contacts_Connector
      */
     public function getTargetConnector() {
         $oauth2Connector = new Google_Oauth2_Connector($this->getSourceType(),$this->user->id); 

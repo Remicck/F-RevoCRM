@@ -1013,7 +1013,7 @@ class Products extends CRMEntity {
 
 	/**
 	* Function to get Product's related Products
-	* @param  integer   $id      - productid
+	* @param int $id - productid
 	* returns related Products record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
@@ -1078,7 +1078,7 @@ class Products extends CRMEntity {
 
 	/**
 	* Function to get Product's related Products
-	* @param  integer   $id      - productid
+	* @param int $id - productid
 	* returns related Products record in array format
 	* @return array<string, string>
 	*/
@@ -1118,7 +1118,7 @@ class Products extends CRMEntity {
 	}
 
 	/**	function used to get the export query for product
-	 *	@param reference $where - reference of the where variable which will be added with the query
+	 *	@param $where reference - reference of the where variable which will be added with the query
 	 *	@return string $query - return the query which will give the list of products to export
 	 */
 	function create_export_query($where)
@@ -1174,7 +1174,7 @@ class Products extends CRMEntity {
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
-	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {

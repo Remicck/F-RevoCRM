@@ -289,7 +289,7 @@ function validateImageFile($file_details) {
 
 /**
  * 	This function is used to get the Email Template Details like subject and content for particular template.
- * 	@param integer $templateid  - Template Id for an Email Template
+ * 	@param int $templateid - Template Id for an Email Template
  * 	return array $returndata - Returns Subject, Body of Template of the the particular email template.
  */
 function getTemplateDetails($templateid) {
@@ -299,7 +299,7 @@ function getTemplateDetails($templateid) {
 /**
  * 	This function is used to merge the Template Details with the email description
  *  @param string $description  -body of the mail(ie template)
- * 	@param integer $tid  - Id of the entity
+ * 	@param int $tid - Id of the entity
  *  @param string $parent_type - module of the entity
  * 	return string $description - Returns description, merged with the input template.
  * @param int|string $id
@@ -365,7 +365,7 @@ function makeRandomPassword() {
 /**
  * This function is used to get cvid of default "all" view for any module.
  * @param string $module
- * @return a cvid of a module
+ * Returns: a cvid of a module
  */
 function getCvIdOfAll($module) {
 	return Vtiger_Deprecated::getIdOfCustomViewByNameAll($module);
@@ -483,7 +483,7 @@ function checkFileAccess($filepath) {
  * and it exists.
  * @global String $root_directory vtiger root directory as given in config.inc.php file.
  * @param String $filepath relative path to the file which need to be verified
- * @return Boolean true if file is a valid file within vtiger root directory, false otherwise.
+ * @return bool true if file is a valid file within vtiger root directory, false otherwise.
  */
 function isFileAccessible($filepath) {
 	return Vtiger_Deprecated::isFileAccessible($filepath);

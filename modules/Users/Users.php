@@ -456,7 +456,7 @@ class Users extends CRMEntity {
 	 * @param string $user_password - Must be non null and at least 1 character.
 	 * @param string $new_password - Must be non null and at least 1 character.
 	 * @param bool $dieOnError
-	 * @return boolean - If passwords pass verification and query succeeds, return true, else return false.
+	 * @return bool - If passwords pass verification and query succeeds, return true, else return false.
 	 * @desc Verify that the current password is correct and write the new password to the DB.
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
@@ -1412,7 +1412,7 @@ class Users extends CRMEntity {
 	 * @param $input_value -- Input value for the column taken from the User
 	 * @param string $datatype
 	 * @param string $fieldname
-	 * @return Column value of the field.
+	 * Returns: Column value of the field.
 	 */
 	function get_column_value($columname, $fldvalue, $fieldname, $uitype, $datatype='') {
 		if (is_uitype($uitype, "_date_") && $fldvalue == '') {
@@ -1536,7 +1536,7 @@ class Users extends CRMEntity {
 
 	/**
 	 * Function to get the user if of the active admin user.
-	 * @return Integer - Active Admin User ID
+	 * @return int - Active Admin User ID
 	 */
 	public static function getActiveAdminId() {
 		global $adb;
@@ -1722,7 +1722,7 @@ class Users extends CRMEntity {
    /**
 	* Function to retrieve account owner id
 	* @global type $adb
-	* @return user id
+	* Returns: user id
 	*/
    public function getAccountOwnerId(){
 	   global $adb;

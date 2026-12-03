@@ -92,7 +92,7 @@ class Campaigns extends CRMEntity {
 	// Mike Crowe Mod --------------------------------------------------------Default ordering for us
 	/**
 	 * Function to get Campaign related Accouts
-	 * @param  integer   $id      - campaignid
+	 * @param int $id - campaignid
 	 * returns related Accounts record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
@@ -193,7 +193,7 @@ class Campaigns extends CRMEntity {
 
 	/**
 	 * Function to get Campaign related Contacts
-	 * @param  integer   $id      - campaignid
+	 * @param int $id - campaignid
 	 * returns related Contacts record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
@@ -294,7 +294,7 @@ class Campaigns extends CRMEntity {
 
 	/**
 	 * Function to get Campaign related Leads
-	 * @param  integer   $id      - campaignid
+	 * @param int $id - campaignid
 	 * returns related Leads record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
@@ -391,7 +391,7 @@ class Campaigns extends CRMEntity {
 
 	/**
 	 * Function to get Campaign related Potentials
-	 * @param  integer   $id      - campaignid
+	 * @param int $id - campaignid
 	 * returns related potentials record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
@@ -454,7 +454,7 @@ class Campaigns extends CRMEntity {
 
 	/**
 	 * Function to get Campaign related Activities
-	 * @param  integer   $id      - campaignid
+	 * @param int $id - campaignid
 	 * returns related activities record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id

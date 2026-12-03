@@ -158,7 +158,7 @@ class Contacts extends CRMEntity {
 
 	// Mike Crowe Mod --------------------------------------------------------Default ordering for us
 	/** Function to get the number of Contacts assigned to a particular User.
-	*  @param varchar $user name - Assigned to User
+	*  @param string $user name - Assigned to User
 	*  Returns the count of contacts assigned to user.
 	* @param string $user_name
 	*/
@@ -178,9 +178,9 @@ class Contacts extends CRMEntity {
 
 	// This function doesn't seem to be used anywhere. Need to check and remove it.
 	/** Function to get the Contact Details assigned to a particular User based on the starting count and the number of subsequent records.
-	*  @param varchar $user_name - Assigned User
-	*  @param integer $from_index - Initial record number to be displayed
-	*  @param integer $offset - Count of the subsequent records to be displayed.
+	*  @param string $user_name - Assigned User
+	*  @param int $from_index - Initial record number to be displayed
+	*  @param int $offset - Count of the subsequent records to be displayed.
 	*  Returns Query.
 	*/
     function get_contacts($user_name,$from_index,$offset)
@@ -462,7 +462,7 @@ class Contacts extends CRMEntity {
 	}
 	/**
 	* Function to get Contact related Task & Event which have activity type Held, Completed or Deferred.
-	* @param  integer   $id      - contactid
+	* @param int $id - contactid
 	* returns related Task or Event record in array format
 	* @return string
 	*/
@@ -495,7 +495,7 @@ class Contacts extends CRMEntity {
 	}
 	/**
 	* Function to get Contact related Tickets.
-	* @param  integer   $id      - contactid
+	* @param int $id - contactid
 	* returns related Ticket records in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
@@ -556,7 +556,7 @@ class Contacts extends CRMEntity {
     
     /**
 	  * Function to get Contact related Quotes
-	  * @param  integer   $id  - contactid
+	  * @param int $id - contactid
 	  * returns related Quotes record in array format
 	  * @param int|string $cur_tab_id
 	  * @param int|string $rel_tab_id
@@ -607,7 +607,7 @@ class Contacts extends CRMEntity {
 	  }
 	/**
 	 * Function to get Contact related SalesOrder
- 	 * @param  integer   $id  - contactid
+ 	 * @param int $id - contactid
 	 * returns related SalesOrder record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
@@ -658,7 +658,7 @@ class Contacts extends CRMEntity {
 	 }
 	 /**
 	 * Function to get Contact related Products
-	 * @param  integer   $id  - contactid
+	 * @param int $id - contactid
 	 * returns related Products record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
@@ -725,7 +725,7 @@ class Contacts extends CRMEntity {
 
 	/**
 	 * Function to get Contact related PurchaseOrder
- 	 * @param  integer   $id  - contactid
+ 	 * @param int $id - contactid
 	 * returns related PurchaseOrder record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
@@ -899,7 +899,7 @@ class Contacts extends CRMEntity {
 
 	/**
 	* Function to get Contact related Invoices
-	* @param  integer   $id      - contactid
+	* @param int $id - contactid
 	* returns related Invoices record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
@@ -974,7 +974,7 @@ class Contacts extends CRMEntity {
 
     /**
 	* Function to get Contact related vendors.
-	* @param  integer   $id      - contactid
+	* @param int $id - contactid
 	* returns related vendor records in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
@@ -1112,8 +1112,8 @@ function getColumnNames()
 }
 //End
 /** Function to get the Contacts assigned to a user with a valid email address.
-* @param varchar $username - User Name
-* @param varchar $emailaddress - Email Addr for each contact.
+* @param string $username - User Name
+* @param string $emailaddress - Email Addr for each contact.
 * Used By vtigerCRM Outlook Plugin
 * Returns the Query
 */
@@ -1156,7 +1156,7 @@ function get_searchbyemailid($username,$emailaddress)
 }
 
 /** Function to get the Contacts associated with the particular User Name.
-*  @param varchar $user_name - User Name
+*  @param string $user_name - User Name
 *  Returns query
 * @return string
 */
@@ -1285,7 +1285,7 @@ function get_contactsforol($user_name)
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
-	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {

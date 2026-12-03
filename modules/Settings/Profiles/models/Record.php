@@ -840,7 +840,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to check whether the profiles is directly related to role
-	 * @return Boolean
+	 * @return bool
 	 */
     public function isDirectlyRelated() {
 		$isDirectlyRelated = $this->get('directly_related_to_role');

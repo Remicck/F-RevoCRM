@@ -567,7 +567,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to check whether bundle is viewable or not
-	 * @return boolean
+	 * @return bool
 	 */
 	public function isBundleViewable() {
 		$db = PearDatabase::getInstance();

@@ -189,7 +189,7 @@ function getNonEditablePicklistValues($fieldName, $lang, $adb){
 /**
  * this function returns all the assigned picklist values for the given tablename for the given roleid
  * @param string $tableName - the picklist tablename
- * @param integer $roleid - the roleid of the role for which you want data
+ * @param int $roleid - the roleid of the role for which you want data
  * @param object $adb - the peardatabase object
  * @return array $val - the assigned picklist values in array format
  */

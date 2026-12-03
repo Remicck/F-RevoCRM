@@ -361,8 +361,8 @@ class Install_Utils_Model {
 
 	/**
 	 * Function to check sql_mode configuration
-	 * @param DbConnection $conn 
-	 * @return boolean
+	 * @param $conn DbConnection
+	 * @return bool
 	 */
 	public static function isMySQLSqlModeFriendly($conn) {
 		$rs = $conn->Execute("SHOW VARIABLES LIKE 'sql_mode'");

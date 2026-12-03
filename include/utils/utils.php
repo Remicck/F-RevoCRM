@@ -1201,7 +1201,7 @@ function is_uitype($uitype, $reqtype) {
 /**
  * Function to escape quotes
  * @param $value - String in which single quotes have to be replaced.
- * @return Input string with single quotes escaped.
+ * Returns: Input string with single quotes escaped.
   */
 function escape_single_quotes($value) {
 	if (isset($value)) $value = str_replace("'", "\'", $value);
@@ -1921,7 +1921,7 @@ function updateVtlibModuleWithoutFiles($module, $packagepath) {
  * this function checks if a given column exists in a given table or not
  * @param string $columnName - the columnname
  * @param string $tableName - the tablename
- * @return boolean $status - true if column exists; false otherwise
+ * @return bool $status - true if column exists; false otherwise
  */
 function columnExists($columnName, $tableName){
 	global $adb;
@@ -1957,7 +1957,7 @@ function com_vtGetModules($adb) {
 
 /**
  * Function to check if a given record exists (not deleted)
- * @param integer $recordId - record id
+ * @param int $recordId - record id
  * @return bool
  */
 function isRecordExists($recordId) {
@@ -2102,7 +2102,7 @@ function getTabInfo($tabId) {
 }
 
 /** Function to return block name
- * @param Integer $blockid -- $blockid
+ * @param int $blockid -- $blockid
  * @return String - Block Name
  */
 function getBlockName($blockid) {
@@ -2268,7 +2268,7 @@ function initUpdateVtlibModule($module, $packagepath) {
 
 /**
  * Function to get the list of Contacts related to an activity
- * @param Integer $activityId
+ * @param int $activityId
  * @return Array $contactsList - List of Contact ids, mapped to Contact Names
  */
 function getActivityRelatedContacts($activityId) {

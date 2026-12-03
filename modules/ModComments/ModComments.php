@@ -59,8 +59,8 @@ class ModComments extends ModCommentsCore {
 
 	/**
 	 * Add widget to other module.
-	 * @param unknown_type $moduleNames
-	 * @return unknown_type
+	 * @param $moduleNames unknown_type
+	 * Returns: unknown_type
 	 */
 	static function addWidgetTo($moduleNames, $widgetType='DETAILVIEWWIDGET', $widgetName='DetailViewBlockCommentWidget') {
 		if (empty($moduleNames)) return;
@@ -89,10 +89,10 @@ class ModComments extends ModCommentsCore {
 
 	/**
 	 * Remove widget from other modules.
-	 * @param unknown_type $moduleNames
-	 * @param unknown_type $widgetType
-	 * @param unknown_type $widgetName
-	 * @return unknown_type
+	 * @param $moduleNames unknown_type
+	 * @param $widgetType unknown_type
+	 * @param $widgetName unknown_type
+	 * Returns: unknown_type
 	 */
 	static function removeWidgetFrom($moduleNames, $widgetType='DETAILVIEWWIDGET', $widgetName='DetailViewBlockCommentWidget') {
 		if (empty($moduleNames)) return;

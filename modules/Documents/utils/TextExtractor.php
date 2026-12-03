@@ -425,7 +425,7 @@ class Documents_TextExtractor {
 	 * sheet1, sheet3 のように連番が飛んでいるファイルでも取りこぼさないよう、
 	 * 「1から順に開いて失敗したら打ち切る」のではなく実在する項目を列挙する。
 	 *
-	 * @param ZipArchive $zip
+	 * @param $zip ZipArchive
 	 * @param string $pattern 1つ目のキャプチャに番号を含む正規表現
 	 * @return array 項目名の配列（番号の昇順）
 	 */
@@ -458,7 +458,7 @@ class Documents_TextExtractor {
 	 * memory_limit を超えて致命的エラーになる（50MBの添付で数百MB）。
 	 * 使うのは先頭の一定文字数だけなので、少しずつ読んで足りたら止める。
 	 *
-	 * @param ZipArchive $zip
+	 * @param $zip ZipArchive
 	 * @param string $entryName ZIP 内の項目名
 	 * @param int $budget 集める文字数の上限
 	 * @return string タグを除いたテキスト（項目が無ければ空文字）

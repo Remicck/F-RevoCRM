@@ -197,7 +197,7 @@ class MailManager_Connector_Connector {
 
 	/**
 	 * Updates the mail box's folder
-	 * @param MailManager_Model_Folder $folder - folder instance
+	 * @param MailManager_Folder_Model $folder - folder instance
 	 * @param $options imap_status flags like SA_UNSEEN, SA_MESSAGES etc
 	 * @return void
 	 */
@@ -225,8 +225,8 @@ class MailManager_Connector_Connector {
 	/**
 	 * Sets a list of mails with paging
 	 * @param String $folder - MailManager_Model_Folder Instance
-	 * @param Integer $start  - Page number
-	 * @param Integer $maxLimit - Number of mails
+	 * @param int $start - Page number
+	 * @param int $maxLimit - Number of mails
 	 * @return void
 	 */
 	public function folderMails($folder, $start, $maxLimit) {
@@ -338,7 +338,7 @@ class MailManager_Connector_Connector {
 	/**
 	 * Creates an instance of Message
 	 * @param String $msgno - Message number
-	 * @return MailManager_Model_Message
+	 * Returns: MailManager_Model_Message
 	 */
 	public function openMail($msgno, $folder) {
 		$this->clearDBCache();
@@ -371,9 +371,9 @@ class MailManager_Connector_Connector {
 	/**
 	 * Searches the Mail Box with the query
 	 * @param String $query - imap search format
-	 * @param MailManager_Model_Folder $folder - folder instance
-	 * @param Integer $start - Page number
-	 * @param Integer $maxLimit - Number of mails
+	 * @param MailManager_Folder_Model $folder - folder instance
+	 * @param int $start - Page number
+	 * @param int $maxLimit - Number of mails
 	 * @return void
 	 */
 	public function searchMails($query, $folder, $start, $maxLimit) {

@@ -32,7 +32,7 @@ class Users_PublicKeyCredentialSourceRepository_Model implements PublicKeyCreden
     }
 
     /**
-     * @return PublicKeyCredentialSource[]
+     * Returns: PublicKeyCredentialSource[]
      */
     public function findAllForUserEntity(PublicKeyCredentialUserEntity $publicKeyCredentialUserEntity): array
     {

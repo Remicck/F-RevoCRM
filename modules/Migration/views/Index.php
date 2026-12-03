@@ -395,7 +395,7 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	 * 単一のF-RevoCRMマイグレーションファイルを実行する
 	 * 
 	 * @param string $migrationPath マイグレーションファイルの絶対パス
-	 * @return boolean|null true=実行成功, false=スキップ, null=エラー
+	 * @return (bool | null) true=実行成功, false=スキップ, null=エラー
 	 */
 	protected function executeSingleFRMigration($migrationPath) {
 		if (!file_exists($migrationPath)) {

@@ -61,7 +61,7 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to get CompanyDetails Menu item
-	 * @return menu item Model
+	 * Returns: menu item Model
 	 */
 	public function getMenuItem() {
 		$menuItem = Settings_Vtiger_MenuItem_Model::getInstance('LBL_COMPANY_DETAILS');

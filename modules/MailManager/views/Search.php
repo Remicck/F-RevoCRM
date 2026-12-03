@@ -14,7 +14,7 @@ class MailManager_Search_View extends MailManager_Relation_View {
 	 * Processes the request for search Operation
 	 * @global <type> $currentUserModel
 	 * @param Vtiger_Request $request
-	 * @return boolean
+	 * @return bool
 	 */
 	public function process(Vtiger_Request $request) {
 

@@ -47,7 +47,7 @@
 		 * Initialize Event Trigger Cache for the required event types.
 		 *
 		 * @param Object $for Optional String or Array of event_names for initializing.
-		 * @param Boolean $force Optional Force the initialization of cache?
+		 * @param bool $force Optional Force the initialization of cache?
 		 * @return void
 		 */
 		function initTriggerCache($for = false, $force = false) {
@@ -111,7 +111,7 @@
 		 * Get an event triger instance
 		 *
 		 * @param string $triggerName The name of the event.
-		 * @return The trigger object for the event.
+		 * Returns: The trigger object for the event.
 		 */
 		function getTrigger($triggerName){
 			$adb=$this->adb;
@@ -122,7 +122,7 @@
 		 * Trigger an event
 		 *
 		 * @param string $triggerName The name of the event.
-		 * @return The trigger object for the event.
+		 * Returns: The trigger object for the event.
 		 */
 		function triggerEvent($triggerName, $data){
 			$this->getTrigger($triggerName)->trigger($data);
@@ -166,7 +166,7 @@
 		/**
 		 * List active events.
 		 *
-		 * @return A list of registered events.
+		 * Returns: A list of registered events.
 		 */
 		function listActiveEventHandlers(){
 			$adb = $this->adb;

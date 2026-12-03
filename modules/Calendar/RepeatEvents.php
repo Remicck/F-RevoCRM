@@ -151,7 +151,7 @@ class Calendar_RepeatEvents {
 	 * 呼び出し側でも系列の各回に対する編集・削除権限は確認していない。
 	 *
 	 * @param int|string $recordId
-	 * @return array{parentId: int|null, recordId: int|null, records: list<int>}
+	 * Returns: array{parentId: (int | null), recordId: (int | null), records: list<int>}
 	 */
 	static function resolveSeries($recordId) {
 		$adb = PearDatabase::getInstance();
@@ -199,7 +199,7 @@ class Calendar_RepeatEvents {
 	 *
 	 * @param array<string, mixed>|null $oldData 保存前のフィールド値
 	 * @param array<string, mixed> $newData 保存後のフィールド値
-	 * @return array<string, array{oldValue: mixed, currentValue: mixed}>
+	 * Returns: array<string, array{oldValue: mixed, currentValue: mixed}>
 	 */
 	static function computeDeltaFromSnapshot($oldData, $newData) {
 		$delta = array();
@@ -260,7 +260,7 @@ class Calendar_RepeatEvents {
 	 *
 	 * @param int|string $recordId
 	 * @param array<string, mixed>|null $preSaveData
-	 * @return array<string, array{oldValue: mixed, currentValue: mixed}>
+	 * Returns: array<string, array{oldValue: mixed, currentValue: mixed}>
 	 */
 	private static function resolveEntityDelta($recordId, $preSaveData) {
 		if (is_array($preSaveData)) {

@@ -180,8 +180,8 @@ function getTaxPercentage($type)
 
 /**	function to get the product's taxpercentage
  *	@param string $type       - tax type (VAT or Sales or Service)
- *	@param id  $productid     - productid to which we want the tax percentage
- *	@param id  $default       - if 'default' then first look for product's tax percentage and product's tax is empty then it will return the default configured tax percentage, else it will return the product's tax (not look for default value)
+ *	@param $productid id - productid to which we want the tax percentage
+ *	@param $default id - if 'default' then first look for product's tax percentage and product's tax is empty then it will return the default configured tax percentage, else it will return the product's tax (not look for default value)
  *	return int $taxpercentage - taxpercentage corresponding to the Tax type from vtiger_inventorytaxinfo vtiger_table
  */
 function getProductTaxPercentage($type,$productid,$default='')
@@ -1031,7 +1031,7 @@ function getAllCurrencies($available='available') {
 
 /**	Function used to get all the price details for different currencies which are associated to the given product
  *	@param int $productid - product id to which we want to get all the associated prices
- *  @param decimal $unit_price - Unit price of the product
+ *  @param $unit_price decimal - Unit price of the product
  *  @param string $available - available or available_associated where as default is available, if available then the prices in the currencies which are available now will be returned, otherwise if the value is available_associated then prices of all the associated currencies will be retruned
  *	@return array $price_details - price details as a array with productid, curid, curname
  */
@@ -1170,7 +1170,7 @@ function getProductBaseCurrency($productid,$module='Products') {
  *	@param int $productid - product id for which we want to get the conversion rate of the base currency
  *  @param string $mode - Mode in which the function is called
  * @param string $module
- *  @return number $conversion_rate - conversion rate of the base currency for the given product based on the CRM base currency
+ *  @return int|float $conversion_rate - conversion rate of the base currency for the given product based on the CRM base currency
  */
 function getBaseConversionRateForProduct($productid, $mode='edit', $module='Products') {
 	global $adb, $log, $current_user;

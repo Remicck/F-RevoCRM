@@ -46,7 +46,7 @@
 		 * The method fetches task id/entity id where the when timestamp
 		 * is less than the current time when the method was called.
 		 *
-		 * @return A list of pairs of the form array(taskId, entityId)
+		 * Returns: A list of pairs of the form array(taskId, entityId)
 		 */
 		public function getReadyTasks(){
 			$adb = $this->adb;

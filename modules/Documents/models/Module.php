@@ -207,7 +207,7 @@ class Documents_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Functions tells if the module supports workflow
-	 * @return boolean
+	 * @return bool
 	 */
 	public function isWorkflowSupported() {
 		return true;

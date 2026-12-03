@@ -30,7 +30,7 @@ class EmailTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* Function to save a given record model of the current module
-	* @param EmailtTemplates_Record_Model $recordModel
+	* @param $recordModel EmailtTemplates_Record_Model
 	* @return int template id
 	*/
 	public function saveRecord(Vtiger_Record_Model $recordModel) {

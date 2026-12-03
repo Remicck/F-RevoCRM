@@ -53,7 +53,7 @@ class VTWorkflowEntity{
 	/**
 	 * Get the data from the entity object as an array.
 	 *
-	 * @return An array representation of the module data.
+	 * Returns: An array representation of the module data.
 	 */
 	function getData(){
 		return $this->data;
@@ -62,7 +62,7 @@ class VTWorkflowEntity{
 	/**
 	 * Get the entity id.
 	 *
-	 * @return The entity id.
+	 * Returns: The entity id.
 	 */
 	function getId(){
 		return $this->data['id'];
@@ -71,7 +71,7 @@ class VTWorkflowEntity{
 	/**
 	 * Get the name of the module represented by the entity data object.
 	 *
-	 * @return The module name.
+	 * Returns: The module name.
 	 */
 	function getModuleName(){
 		$cache = Vtiger_Cache::getInstance();

@@ -171,7 +171,7 @@ abstract class WebserviceEntityOperation{
 	}
 	
 	/**
-	 * @return Intance of EntityMeta class.
+	 * Returns: Intance of EntityMeta class.
 	 *
 	 */
 	abstract public function getMeta();

@@ -42,7 +42,7 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function checks if the module is Private
-	 * @return Boolean
+	 * @return bool
 	 */
 	public function isPrivate() {
 		return ((int)$this->get('permission') == self::SHARING_ACCESS_PRIVATE);
@@ -50,7 +50,7 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function checks if the module is Public
-	 * @return Boolean
+	 * @return bool
 	 */
 	public function isPublic() {
 		return ($this->get('editstatus') == self::SHARING_ACCESS_PUBLIC);

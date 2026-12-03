@@ -455,7 +455,7 @@ class Assets extends CRMEntity {
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
-	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {

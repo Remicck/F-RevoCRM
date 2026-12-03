@@ -41,7 +41,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	/**
 	 * Function to intialize basic auth based on data in database or session
 	 * @global type $currentModule
-	 * @return auth
+	 * Returns: auth
 	 * @throws Exception
 	 */
 	protected function initializeAuth() {
@@ -73,7 +73,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	 * @param mixed $method
 	 * @param mixed $params
 	 * @param mixed $auth
-	 * @return json response
+	 * @return string response
 	 * @throws Exception
 	 */
 	protected function api($uri, $method, $params, $auth) {
@@ -404,7 +404,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to retrieve persistence status of login 
-	 * @return boolean
+	 * @return bool
 	 */
 	protected function getPersistenceStatus() {
 		$db = PearDatabase::getInstance();

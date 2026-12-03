@@ -130,7 +130,7 @@ class MailManager {
 	 * function to check the read access for the current user
 	 * @global Users Instance $current_user
 	 * @param String $module - Name of the module
-	 * @return Boolean
+	 * @return bool
 	 */
 	static function checkModuleReadAccessForCurrentUser($module) {
 		global $current_user;

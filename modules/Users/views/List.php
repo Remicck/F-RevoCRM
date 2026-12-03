@@ -246,7 +246,7 @@ class Users_List_View extends Settings_Vtiger_List_View {
 
 	/**
 	 * Function to get the page count for list
-	 * @return total number of pages
+	 * Returns: total number of pages
 	 */
 	function getPageCount(Vtiger_Request $request){
 		$listViewCount = $this->getListViewCount($request);

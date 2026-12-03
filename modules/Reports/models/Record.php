@@ -40,7 +40,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function deletes the Report
-	 * @return Boolean
+	 * @return bool
 	 */
 	function delete() {
 		return $this->getModule()->deleteRecord($this);
@@ -245,7 +245,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function checks if the Report is editable
-	 * @return boolean
+	 * @return bool
 	 */
 	function isEditable() {
 		return ($this->report->isEditable());
@@ -962,7 +962,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function to check whether report is custom report or not
-     * @return boolean
+     * @return bool
      */
     function isCustom(){
         $handlerClass = $this->get('handler_class');
@@ -1217,7 +1217,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		/**
 	 * Function is used for Inventory reports, filters should show line items fields only if they are selected in
 	 * calculation otherwise it should not be shown
-	 * @return boolean
+	 * @return bool
 	 */
 	function showLineItemFieldsInFilter($calculationFields=false) {
 		if($calculationFields == false) $calculationFields = $this->getSelectedCalculationFields();

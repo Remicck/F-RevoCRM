@@ -1978,7 +1978,7 @@ class CustomView extends CRMEntity {
 	/**
 	 * Get the userid, status information of this custom view.
 	 *
-	 * @param Integer $viewid
+	 * @param int $viewid
 	 * @return Array
 	 */
 	protected static $cvStatusAndUser = array();

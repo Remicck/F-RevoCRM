@@ -24,7 +24,7 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	 * @param  MailManager_Message_Model $mailrecord
 	 * @param String $module
 	 * @param CRMEntity $linkfocus
-	 * @return Integer
+	 * @return int
 	 */
 	public function __CreateNewEmail($mailrecord, $module, $linkfocus) {
 		$site_URL = vglobal('site_URL');
@@ -142,7 +142,7 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	 *
 	 * @global Users $current_user
 	 * @param MailManager_Message_Model $mailrecord
-	 * @param Integer $linkto
+	 * @param int $linkto
 	 * @return Array
 	 */
 	public static function associate($mailrecord, $linkto) {
@@ -169,7 +169,7 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	/**
 	 * Returns the information about the Parent
 	 * @param String $module
-	 * @param Integer $record
+	 * @param int $record
 	 * @param String $label
 	 * @return Array
 	 */
@@ -182,7 +182,7 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	/**
 	 * Returns the related entity for a Mail
 	 * @global PearDataBase $db
-	 * @param integer $mailuid - Mail Number
+	 * @param int $mailuid - Mail Number
 	 * @return Array
 	 */
 	public static function associatedLink($mailuid) {
@@ -196,7 +196,7 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	/**
 	 * Returns the information about the Parent
 	 * @global PearDataBase $db
-	 * @param Integer $crmid
+	 * @param int $crmid
 	 * @return Array
 	 */
 	public static function getSalesEntityInfo($crmid) {
@@ -225,8 +225,8 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	/**
 	 * Related an attachment to a Email record
 	 * @global PearDataBase $db
-	 * @param Integer $crmId
-	 * @param Integer $attachId
+	 * @param int $crmId
+	 * @param int $attachId
 	 * @return void
 	 */
 	public function relateAttachment($crmId, $attachId) {

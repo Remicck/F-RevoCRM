@@ -1396,7 +1396,7 @@ class Install_InitSchema_Model {
 	 * 単一のF-RevoCRMマイグレーションファイルを実行する
 	 * 
 	 * @param string $migrationPath マイグレーションファイルの絶対パス
-	 * @return boolean|null true=実行成功, false=スキップ, null=エラー
+	 * @return (bool | null) true=実行成功, false=スキップ, null=エラー
 	 */
 	private static function executeSingleFRMigration($migrationPath) {
 		if (!file_exists($migrationPath)) {

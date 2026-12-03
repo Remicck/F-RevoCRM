@@ -41,7 +41,7 @@ class VTWorkflowTemplateManager{
 	 * Retrieve a template given it's id
 	 *
 	 * @param int|string $templateId The id of the template
-	 * @return The template object
+	 * Returns: The template object
 	 */
 	public function retrieveTemplate($templateId){
 		$adb = $this->adb;
@@ -62,7 +62,7 @@ class VTWorkflowTemplateManager{
 	 * The new workflow will also be added to the database.
 	 *
 	 * @param VTWorkflowTemplate $template The template to use
-	 * @return A workflow object.
+	 * Returns: A workflow object.
 	 */
 	public function createWorkflow($template){
 		$adb = $this->adb;
@@ -74,7 +74,7 @@ class VTWorkflowTemplateManager{
 	 * Get template objects for a particular module.
 	 *
 	 * @param string $moduleName The name of the module
-	 * @return An array containing template objects
+	 * Returns: An array containing template objects
 	 */
 	public function getTemplatesForModule($moduleName){
 		$adb = $this->adb;
@@ -87,7 +87,7 @@ class VTWorkflowTemplateManager{
 	 * 
 	 * Get all the templates as an array
 	 *
-	 * @return An array containing template objects.
+	 * Returns: An array containing template objects.
 	 */
 	public function getTemplates(){
 		$adb = $this->adb;
@@ -145,7 +145,7 @@ class VTWorkflowTemplateManager{
 	 * This can be used for exporting templates from one 
 	 * machine to another
 	 *
-	 * @return The string dump of the templates.
+	 * Returns: The string dump of the templates.
 	 */
 	public function dumpAllTemplates(){
 		$adb = $this->adb;

@@ -57,7 +57,7 @@ class FR_CronDispatcher {
 	/**
 	 * 同時実行数の上限。config.inc.php の $cron_max_parallel で変更できる。
 	 * 1 以下を指定すると並列実行を行わず、従来通りの逐次実行にフォールバックする。
-	 * @return integer
+	 * @return int
 	 */
 	public static function getMaxParallel() {
 		global $cron_max_parallel;
@@ -85,7 +85,7 @@ class FR_CronDispatcher {
 	/**
 	 * retry_timeout が未設定のタスクに適用するタイムアウト秒数。
 	 * config.inc.php の $cron_default_retry_timeout で変更できる。
-	 * @return integer
+	 * @return int
 	 */
 	public static function getDefaultRetryTimeout() {
 		global $cron_default_retry_timeout;
@@ -104,7 +104,7 @@ class FR_CronDispatcher {
 	 * 解放することで、自動復帰させつつ二重起動を防ぐ。
 	 *
 	 * false にした場合は警告を出すだけで再実行もしない。原因調査を優先したい場合に使う。
-	 * @return boolean
+	 * @return bool
 	 */
 	public static function shouldKillTimedOut() {
 		global $cron_kill_timed_out;
@@ -136,7 +136,7 @@ class FR_CronDispatcher {
 	 * 起動を試みる前にここで確かめることで、$cron_php_binary の設定誤りや、cron の
 	 * 実行ユーザーの PATH に php が無い環境を、静かに失敗させずに報告できるようにする。
 	 *
-	 * @return boolean
+	 * @return bool
 	 */
 	public static function isPhpBinaryExecutable() {
 		$php = self::getPhpBinary();
@@ -170,7 +170,7 @@ class FR_CronDispatcher {
 	}
 
 	/**
-	 * @return boolean Windows 環境か
+	 * @return bool Windows 環境か
 	 */
 	public static function isWindows() {
 		return strtoupper(substr(PHP_OS, 0, 3)) === 'WIN';
@@ -181,7 +181,7 @@ class FR_CronDispatcher {
 	 *
 	 * 共有ホスティング等で exec()/popen() が無効化されている場合は false を返し、
 	 * 呼び出し側は従来通りの逐次実行へフォールバックする。
-	 * @return boolean
+	 * @return bool
 	 */
 	public static function isSupported() {
 		if (self::getMaxParallel() <= 1) {
@@ -202,7 +202,7 @@ class FR_CronDispatcher {
 	 * runForeground() は popen() と exec() のどちらでも待ち合わせられるため、
 	 * バックグラウンド実行（isSupported）より条件が緩い。
 	 *
-	 * @return boolean
+	 * @return bool
 	 */
 	public static function isChildLaunchable() {
 		return self::isFunctionUsable('popen') || self::isFunctionUsable('exec');
@@ -212,7 +212,7 @@ class FR_CronDispatcher {
 	 * 関数が存在し、かつ disable_functions で無効化されていないか。
 	 *
 	 * @param string $function
-	 * @return boolean
+	 * @return bool
 	 */
 	protected static function isFunctionUsable($function) {
 		if (!function_exists($function)) {
@@ -236,7 +236,7 @@ class FR_CronDispatcher {
 	 * 同じプロセスで実行した場合と変わらない。
 	 *
 	 * @param Vtiger_Cron $cronTask
-	 * @return integer|null 子プロセスの終了コード。起動できなかった場合は null
+	 * @return (int | null) 子プロセスの終了コード。起動できなかった場合は null
 	 */
 	public function runForeground($cronTask) {
 		if (!self::isPhpBinaryExecutable()) {
@@ -285,7 +285,7 @@ class FR_CronDispatcher {
 	 * 保持するのは「実行対象の選定と子プロセスの起動」の間だけで、タスクの実行時間中は
 	 * 保持しない。そのため次回の cron 起動がこのロックで待たされることはない。
 	 *
-	 * @return boolean 取得できたか（他のディスパッチャが処理中なら false）
+	 * @return bool 取得できたか（他のディスパッチャが処理中なら false）
 	 */
 	public function acquireLock() {
 		global $adb;
@@ -364,7 +364,7 @@ class FR_CronDispatcher {
 	 * 停止したとみなし、他のサーバーがタスクを引き継ぐ。
 	 *
 	 * cron の起動間隔（1 分）の数回分を見込んだ値にしておくこと。
-	 * @return integer
+	 * @return int
 	 */
 	public static function getHeartbeatTimeout() {
 		global $cron_heartbeat_timeout;
@@ -393,7 +393,7 @@ class FR_CronDispatcher {
 	 * 時計のずれで「開始したばかりのタスク」をタイムアウトと誤判定しないため。
 	 *
 	 * @param Vtiger_Cron $cronTask
-	 * @return boolean 実行権を獲得できたか
+	 * @return bool 実行権を獲得できたか
 	 */
 	public static function claim($cronTask) {
 		global $adb;
@@ -462,7 +462,7 @@ class FR_CronDispatcher {
 	 * 直列化されているので、この件数を基準にすれば同時実行数の上限が全サーバー合計で効く。
 	 *
 	 * @param array $names 対象を特定のタスク名に絞る場合に指定する
-	 * @return integer
+	 * @return int
 	 */
 	public static function countRunning($names = null) {
 		global $adb;
@@ -585,7 +585,7 @@ class FR_CronDispatcher {
 	 * このタスクのログファイルを新しい順に返す。
 	 *
 	 * @param Vtiger_Cron $cronTask
-	 * @param integer $limit 返す最大件数
+	 * @param int $limit 返す最大件数
 	 * @return array ファイルパスの配列（新しい順）
 	 */
 	public static function findLogFiles($cronTask, $limit = 10) {
@@ -620,7 +620,7 @@ class FR_CronDispatcher {
 	 *
 	 * タスクごとの指定（スケジューラー画面）があればそちらが優先される。
 	 *
-	 * @return integer
+	 * @return int
 	 */
 	public static function getLogRetentionCount() {
 		global $cron_log_retention_count;
@@ -636,7 +636,7 @@ class FR_CronDispatcher {
 	 * タスク側が未設定なら全体の既定値を使う。
 	 *
 	 * @param Vtiger_Cron $cronTask
-	 * @return integer
+	 * @return int
 	 */
 	public static function getEffectiveLogRetentionCount($cronTask) {
 		$configured = $cronTask->getLogRetentionCount();
@@ -743,8 +743,8 @@ class FR_CronDispatcher {
 	 * 恐れがあるので、末尾から一定バイトだけ読み、そこから必要な行数を取り出す。
 	 *
 	 * @param string|null $file 読み出すログファイル。未指定・存在しない場合は空を返す
-	 * @param integer $lines 取り出す行数
-	 * @param integer $maxBytes 末尾から読むバイト数の上限
+	 * @param int $lines 取り出す行数
+	 * @param int $maxBytes 末尾から読むバイト数の上限
 	 * @return array truncated / content / size / modified をキーに持つ配列
 	 */
 	public static function tailLogFile($file, $lines = 200, $maxBytes = 262144) {
@@ -785,7 +785,7 @@ class FR_CronDispatcher {
 	 * retry_timeout が未設定のタスクには既定値を使う。
 	 *
 	 * @param Vtiger_Cron $cronTask
-	 * @return integer
+	 * @return int
 	 */
 	public static function getEffectiveRetryTimeout($cronTask) {
 		$configured = $cronTask->getRetryTimeout();
@@ -797,7 +797,7 @@ class FR_CronDispatcher {
 	 * 超過している場合は実行権を取り直せる（claim() の条件と揃えてある）。
 	 *
 	 * @param Vtiger_Cron $cronTask
-	 * @return boolean
+	 * @return bool
 	 */
 	public static function hasExceededRetryTimeout($cronTask) {
 		if ($cronTask->getLastStart() <= 0) {
@@ -810,7 +810,7 @@ class FR_CronDispatcher {
 	 * ハートビートが途絶えているか（＝担当サーバーが落ちたとみなせるか）。
 	 *
 	 * @param Vtiger_Cron $cronTask
-	 * @return boolean
+	 * @return bool
 	 */
 	public static function hasStaleHeartbeat($cronTask) {
 		$heartbeat = $cronTask->getLastHeartbeat();
@@ -825,7 +825,7 @@ class FR_CronDispatcher {
 	 * このタスクを実行しているのが自分のサーバーか。
 	 *
 	 * @param Vtiger_Cron $cronTask
-	 * @return boolean
+	 * @return bool
 	 */
 	public static function isOwnedByThisHost($cronTask) {
 		$owner = $cronTask->getOwnerHost();
@@ -835,7 +835,7 @@ class FR_CronDispatcher {
 	/**
 	 * 指定した PID のコマンドラインを取得する。
 	 *
-	 * @param integer $pid
+	 * @param int $pid
 	 * @return string|false|null コマンドライン / false=プロセス不在 / null=判定できない環境
 	 */
 	protected static function readProcessCommandLine($pid) {
@@ -878,9 +878,9 @@ class FR_CronDispatcher {
 	 * 無関係なプロセスを「実行中のタスク」と誤認し、強制終了の対象にしてしまう。
 	 * コマンドラインを照合し、確かに自分たちが起動した子プロセスである場合だけ true を返す。
 	 *
-	 * @param integer $pid
+	 * @param int $pid
 	 * @param string $taskName
-	 * @return boolean|null true=このタスクの子プロセスが稼働中 / false=いない / null=判定できない環境
+	 * @return (bool | null) true=このタスクの子プロセスが稼働中 / false=いない / null=判定できない環境
 	 */
 	public static function isTaskProcessRunning($pid, $taskName) {
 		if ($pid <= 0) {
@@ -905,9 +905,9 @@ class FR_CronDispatcher {
 	 * 終了させる直前にもう一度コマンドラインを照合する。判定から終了までの間に
 	 * プロセスが入れ替わっていた場合に、無関係なプロセスを巻き込まないため。
 	 *
-	 * @param integer $pid
+	 * @param int $pid
 	 * @param string $taskName
-	 * @return boolean
+	 * @return bool
 	 */
 	public static function killTaskProcess($pid, $taskName) {
 		if (self::isTaskProcessRunning($pid, $taskName) !== true) {
@@ -1038,7 +1038,7 @@ class FR_CronDispatcher {
 	 * CHILD_STARTUP_GRACE 経過後に検出して解放する。
 	 *
 	 * @param Vtiger_Cron $cronTask
-	 * @return boolean 起動コマンドを発行できたか
+	 * @return bool 起動コマンドを発行できたか
 	 */
 	public function spawn($cronTask) {
 		// バックグラウンド実行では起動の失敗を終了コードから知れないため、先に確かめる

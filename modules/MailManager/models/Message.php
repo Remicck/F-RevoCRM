@@ -20,27 +20,27 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Marks the mail Read/UnRead
-	 * @var Boolean
+	 * @var bool
 	 */
 	protected $mRead = false;
 
 	/**
 	 * Sets the Mail Message Number
-	 * @var Integer
+	 * @var int
 	 */
 	protected $mMsgNo;
 
 	/**
 	 * Sets the Mail Unique Number
-	 * @var Integer
+	 * @var int
 	 */
 	protected $mUid;
 
 	/**
 	 * Constructor which gets the Mail details from the server
 	 * @param String $mBox - Mail Box Connection string
-	 * @param Integer $msgno - Mail Message Number
-	 * @param Boolean $fetchbody - Used to save the mail information to DB
+	 * @param int $msgno - Mail Message Number
+	 * @param bool $fetchbody - Used to save the mail information to DB
 	 */
 	public function __construct($mBox=false, $msgno=false, $fetchbody=false, $folder = '') {
 		if ($mBox && $msgno) {
@@ -72,9 +72,9 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	/**
 	 * Gets the Mail Body and Attachments
 	 * @param String $imap - Mail Box connection string
-	 * @param Integer $messageid - Mail Number
+	 * @param int $messageid - Mail Number
 	 * @param Object $p
-	 * @param Integer $partno
+	 * @param int $partno
 	 * @return void
 	 */
 	// Modified: http://in2.php.net/manual/en/function.imap-fetchstructure.php#85685
@@ -157,7 +157,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	 * Clears the cache data
 	 * @global PearDataBase Instance $db
 	 * @global Users Instance $currentUserModel
-	 * @param Integer $waybacktime
+	 * @param int $waybacktime
 	 * @return void
 	 */
 	public static function pruneOlderInDB($waybacktime) {
@@ -177,7 +177,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	 * Used to remove the saved attachments
 	 * @global Users Instance $currentUserModel
 	 * @global PearDataBase Instance $db
-	 * @param Integer $waybacktime - timestamp
+	 * @param int $waybacktime - timestamp
 	 * @return void
 	 */
 	public static function removeSavedAttachmentFiles($waybacktime) {
@@ -203,8 +203,8 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	 * Reads the Mail information from the Database
 	 * @global PearDataBase Instance $db
 	 * @global User Instance $currentUserModel
-	 * @param Integer $uid
-	 * @return Boolean
+	 * @param int $uid
+	 * @return bool
 	 */
 
 	public function readFromDB($uid, $folder = false) {
@@ -248,9 +248,9 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	 * @global PearDataBase Instance$db
 	 * @global Users Instance $currentUserModel
 	 * @global Array $upload_badext - List of bad extensions
-	 * @param Boolean $withContent - Used to load the Attachments with/withoud content
+	 * @param bool $withContent - Used to load the Attachments with/withoud content
 	 * @param String $aName - Attachment Name
-	 * @param Integer $aId - Attachment Id (to eliminate friction with same Attachment Name)
+	 * @param int $aId - Attachment Id (to eliminate friction with same Attachment Name)
 	 * @return void
 	 */
 	protected function loadAttachmentsFromDB($withContent, $aName=false, $aId=false) {
@@ -299,8 +299,8 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	 * Save the Mail information to DB
 	 * @global PearDataBase Instance $db
 	 * @global Users Instance $currentUserModel
-	 * @param Integer $uid - Mail Unique Number
-	 * @return Boolean
+	 * @param int $uid - Mail Unique Number
+	 * @return bool
 	 */
 	protected function saveToDB($uid, $folder = '') {
 		$db = PearDatabase::getInstance();
@@ -370,7 +370,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	 * @global Users Instance $currentUserModel
 	 * @global Array $upload_badext
 	 * @param String $filename - name of the file
-	 * @param Text $filecontent
+	 * @param $filecontent Text
 	 * @return Array with attachment information
 	 */
 	public function __SaveAttachmentFile($filename, $filecontent) {
@@ -408,9 +408,9 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Gets the Mail Attachments
-	 * @param Boolean $withContent
+	 * @param bool $withContent
 	 * @param String $aName
-	 * @param Integer $aId
+	 * @param int $aId
 	 * @return List of Attachments
 	 */
 	public function attachments($withContent=true, $aName=false, $aId=false) {
@@ -424,7 +424,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Gets the Mail Subject
-	 * @param Boolean $safehtml
+	 * @param bool $safehtml
 	 * @return String
 	 */
 	public function subject($safehtml=true) {
@@ -447,7 +447,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Gets the Mail Body
-	 * @param Boolean $safehtml
+	 * @param bool $safehtml
 	 * @return String
 	 */
 	public function body($safehtml=true) {
@@ -456,7 +456,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Gets the Mail Body
-	 * @param Boolean $safehtml
+	 * @param bool $safehtml
 	 * @return String
 	 */
 	public function getBodyHTML($safehtml=true) {
@@ -469,7 +469,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Gets the Mail From
-	 * @param Integer $maxlen
+	 * @param int $maxlen
 	 * @return string
 	 */
 	public function from($maxlen = 0) {
@@ -482,7 +482,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Sets the Mail From Email Address
-	 * @param Email $from
+	 * @param $from Email
 	 * @return void
 	 */
 	public function setFrom($from) {
@@ -492,7 +492,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 	
 	/**
 	 * Sets the Mail To Email Address
-	 * @param Email $to
+	 * @param $to Email
 	 * @return void
 	 */
 	public function setTo($to) {
@@ -538,7 +538,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Gets the Mail Unique Number
-	 * @return Integer
+	 * @return int
 	 */
 	public function muid() {
 		// unique message sequence id = imap_uid($msgno)
@@ -547,8 +547,8 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Gets the Mail Date
-	 * @param Boolean $format
-	 * @return Date
+	 * @param bool $format
+	 * @return string
 	 */
 	public function date($format = false) {
 		$date = $this->_date;
@@ -572,7 +572,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Sets the Mail Date
-	 * @param Date $date
+	 * @param string $date
 	 * @return void
 	 */
 	public function setDate($date) {
@@ -581,7 +581,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Checks if the Mail is read
-	 * @return Boolean
+	 * @return bool
 	 */
 	public function isRead() {
 		return $this->mRead;
@@ -589,7 +589,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Sets if the Mail is read
-	 * @param Boolean $read
+	 * @param bool $read
 	 * @return void
 	 */
 	public function setRead($read) {
@@ -598,8 +598,8 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Gets the Mail Message Number
-	 * @param Integer $offset
-	 * @return Integer
+	 * @param int $offset
+	 * @return int
 	 */
 	public function msgNo($offset=0) {
 		return $this->mMsgNo + $offset;
@@ -607,7 +607,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 
 	/**
 	 * Sets the Mail Message Number
-	 * @param Integer $msgno
+	 * @param int $msgno
 	 * @return void
 	 */
 	public function setMsgNo($msgno) {

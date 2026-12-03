@@ -105,7 +105,7 @@ class VTWorkflowManager{
 
 	/**
 	 * Function to get the number of scheduled workflows
-	 * @return Integer
+	 * @return int
 	 */
 	function getScheduledWorkflowsCount() {
 		$adb=$this->adb;
@@ -189,7 +189,7 @@ class VTWorkflowManager{
 	 * Returns null if the workflow doesn't exist.
 	 *
 	 * @param mixed $id The id of the workflow
-	 * @return A workflow object.
+	 * Returns: A workflow object.
 	 */
 	function retrieve($id){
 		$adb=$this->adb;
@@ -263,7 +263,7 @@ class VTWorkflowManager{
 	 * Import a json encoded string as a workflow object
 	 *
 	 * @param string $str
-	 * @return The Workflow instance representing the imported workflow.
+	 * Returns: The Workflow instance representing the imported workflow.
 	 */
 	public function deserializeWorkflow($str){
 		$data =  Zend_Json::decode($str);
@@ -588,7 +588,7 @@ class Workflow{
 	/**
 	 * get next trigger time for daily
 	 * @param mixed $schTime
-	 * @return time
+	 * Returns: time
 	 */
 	function getNextTriggerTimeForDaily($scheduledTime) {
 		$now = strtotime(date("Y-m-d H:i:s"));

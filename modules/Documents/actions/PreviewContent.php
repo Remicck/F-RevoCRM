@@ -264,7 +264,7 @@ class Documents_PreviewContent_Action extends Vtiger_Action_Controller {
 	/**
 	 * ZIP 内の該当する項目を番号順に列挙する
 	 *
-	 * @param ZipArchive $zip
+	 * @param $zip ZipArchive
 	 * @param string $pattern 1つ目のキャプチャに番号を含む正規表現
 	 * @return array 項目名の配列（番号の昇順）
 	 */

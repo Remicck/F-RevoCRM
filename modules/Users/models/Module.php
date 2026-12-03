@@ -302,7 +302,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
-	* @return an array with the list of currencies which are available in source
+	* Returns: an array with the list of currencies which are available in source
 	*/
 	public function getCurrenciesList() {
 		$adb = PearDatabase::getInstance();
@@ -320,7 +320,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
-	 * @return an array with the list of time zones which are availables in source
+	 * Returns: an array with the list of time zones which are availables in source
 	 */
 	public function getTimeZonesList() {
 		$adb = PearDatabase::getInstance();
@@ -336,7 +336,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
-	 * @return an array with the list of languages which are available in source
+	 * Returns: an array with the list of languages which are available in source
 	 */
 	public function getLanguagesList() {
 		$adb = PearDatabase::getInstance();

@@ -487,7 +487,7 @@ class Accounts extends CRMEntity {
 
 	/**
 	 * Function to get Account related Task & Event which have activity type Held, Completed or Deferred.
- 	 * @param  integer   $id      - accountid
+ 	 * @param int $id - accountid
  	 * returns related Task or Event record in array format
  	 * @return string
  	 */
@@ -597,7 +597,7 @@ class Accounts extends CRMEntity {
 
 	/**
 	* Function to get Account related Quotes
-	* @param  integer   $id      - accountid
+	* @param int $id - accountid
 	* returns related Quotes record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
@@ -669,7 +669,7 @@ class Accounts extends CRMEntity {
 	}
 	/**
 	* Function to get Account related Invoices
-	* @param  integer   $id      - accountid
+	* @param int $id - accountid
 	* returns related Invoices record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
@@ -742,7 +742,7 @@ class Accounts extends CRMEntity {
 
 	/**
 	* Function to get Account related SalesOrder
-	* @param  integer   $id      - accountid
+	* @param int $id - accountid
 	* returns related SalesOrder record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
@@ -815,7 +815,7 @@ class Accounts extends CRMEntity {
 	}
 	/**
 	* Function to get Account related Tickets
-	* @param  integer   $id      - accountid
+	* @param int $id - accountid
 	* returns related Ticket record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
@@ -883,7 +883,7 @@ class Accounts extends CRMEntity {
 	}
 	/**
 	* Function to get Account related Products
-	* @param  integer   $id      - accountid
+	* @param int $id - accountid
 	* returns related Products record in array format
 	* @param int|string $cur_tab_id
 	* @param int|string $rel_tab_id
@@ -1032,7 +1032,7 @@ class Accounts extends CRMEntity {
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
-	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
@@ -1188,7 +1188,7 @@ class Accounts extends CRMEntity {
 
 	/**
 	* Function to get Account hierarchy of the given Account
-	* @param  integer   $id      - accountid
+	* @param int $id - accountid
 	* returns Account hierarchy in array format
 	*/
 	function getAccountHierarchy($id) {
@@ -1256,7 +1256,7 @@ class Accounts extends CRMEntity {
 
 	/**
 	* Function to Recursively get all the upper accounts of a given Account
-	* @param  integer   $id      		- accountid
+	* @param int $id - accountid
 	* @param  array   $parent_accounts   - Array of all the parent accounts
 	* returns All the parent accounts of the given accountid in array format
 	*/
@@ -1317,9 +1317,9 @@ class Accounts extends CRMEntity {
 
 	/**
 	* Function to Recursively get all the child accounts of a given Account
-	* @param  integer   $id      		- accountid
+	* @param int $id - accountid
 	* @param  array   $child_accounts   - Array of all the child accounts
-	* @param  integer   $depth          - Depth at which the particular account has to be placed in the hierarchy
+	* @param int $depth - Depth at which the particular account has to be placed in the hierarchy
 	* returns All the child accounts of the given accountid in array format
 	*/
 	function __getChildAccounts($id, &$child_accounts, $depth) {

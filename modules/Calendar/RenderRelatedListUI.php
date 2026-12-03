@@ -72,8 +72,8 @@ require_once('include/utils/UserInfoUtil.php');
 	/**
 	  * Function to status availability of user
 	  * @param string     $owner                   -   ownername
-	  * @param integer    $userid                  -   userid
-	  * @param integer    $activity_id             -   activityid
+	  * @param int $userid -   userid
+	  * @param int $activity_id -   activityid
 	  * @param string     $avail_date              -   date in string format
 	  * @param string     $activity_start_time     -   time string 
 	  * @param string     $activity_end_time       -   time string 

@@ -67,7 +67,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 
 	/**
 	 * returns tabid of the current object.
-	 * @return Integer
+	 * @return int
 	 */
 	public function getTabId(){
 		if($this->tabId == null){
@@ -79,7 +79,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 	/**
 	 * returns tabid that can be consumed for database lookup purpose generally, events and
 	 * calendar are treated as the same module
-	 * @return Integer
+	 * @return int
 	 */
 	public function getEffectiveTabId() {
 		return getTabid($this->getTabName());

@@ -620,7 +620,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get charge tax models list
-	 * @param Integer $chargeId
+	 * @param int $chargeId
 	 * @return Array
 	 */
 	public function getChargeTaxModelsList($chargeId) {

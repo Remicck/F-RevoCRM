@@ -20,7 +20,7 @@ class VTEntityData{
 	 * @param PearDatabase $adb Pear database instance.
 	 * @param int|string $entityId The id of the entity to load.
 	 * @param string $moduleName - module name of the record.
-	 * @return The new entity data object.
+	 * Returns: The new entity data object.
 	 */
 	static function fromEntityId($adb, $entityId, $moduleName=''){
 		$obj = new VTEntityData();
@@ -52,7 +52,7 @@ class VTEntityData{
 	 * Get an entity data object.
 	 * @param PearDatabase $adb Pear database instance.
 	 * @param string $userId The id of the entity to load.
-	 * @return The new entity data object.
+	 * Returns: The new entity data object.
 	 */
 	static function fromUserId($adb,$userId){
 		$obj = new VTEntityData();
@@ -75,7 +75,7 @@ class VTEntityData{
 	 * Get an entity data object from a crmentity object
 	 *
 	 * @param $crmEntity The CRMEntity instance.
-	 * @return The new entity data object.
+	 * Returns: The new entity data object.
 	 */
 	static function fromCRMEntity($crmEntity){
 		$obj = new VTEntityData();
@@ -99,7 +99,7 @@ class VTEntityData{
 	/**
 	 * Get the data from the entity object as an array.
 	 *
-	 * @return An array representation of the module data.
+	 * Returns: An array representation of the module data.
 	 */
 	function getData(){
 		return $this->focus->column_fields;
@@ -108,7 +108,7 @@ class VTEntityData{
 	/**
 	 * Get the entity id.
 	 *
-	 * @return The entity id.
+	 * Returns: The entity id.
 	 */
 	function getId(){
 		return $this->focus->id;
@@ -117,7 +117,7 @@ class VTEntityData{
 	/**
 	 * Get the name of the module represented by the entity data object.
 	 *
-	 * @return The module name.
+	 * Returns: The module name.
 	 */
 	function getModuleName(){
 		$className =  get_class($this->focus);
@@ -180,7 +180,7 @@ class VTEntityData{
 
 	/**
 	 * Returns the label of the record
-	 * @return boolean
+	 * @return bool
 	 */
 	function getName() {
 		if ($this->focus->column_fields['label']) {

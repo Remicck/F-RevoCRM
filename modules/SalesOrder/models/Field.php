@@ -17,7 +17,7 @@ class SalesOrder_Field_Model extends Vtiger_Field_Model {
 	 * 繰り返し請求関連フィールドのAjax編集可否を制御
 	 * enable_recurringがOFFの場合、Recurring Invoice Informationブロック内の
 	 * フィールド（enable_recurring自身を除く）はAjax編集不可
-	 * @return boolean
+	 * @return bool
 	 */
 	public function isAjaxEditable() {
 		if ($this->block

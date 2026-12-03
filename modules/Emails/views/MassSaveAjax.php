@@ -269,7 +269,7 @@ class Emails_MassSaveAjax_View extends Vtiger_Footer_View {
 	/**
 	 * Function returns the record Ids selected in the current filter
 	 * @param Vtiger_Request $request
-	 * @return integer
+	 * @return int
 	 */
 	public function getRecordsListFromRequest(Vtiger_Request $request) {
 		$cvId = $request->get('viewname');

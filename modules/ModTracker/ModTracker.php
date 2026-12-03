@@ -106,7 +106,7 @@ class ModTracker {
 
 	/**
 	 *Invoked to disable tracking for the module.
-	 * @param Integer $tabid
+	 * @param int $tabid
 	 * @return void
 	 */
 	static function disableTrackingForModule($tabid){
@@ -126,7 +126,7 @@ class ModTracker {
 
 	/**
 	 *Invoked to enable tracking for the module.
-	 * @param Integer $tabid
+	 * @param int $tabid
 	 * @return void
 	 */
 	static function enableTrackingForModule($tabid){
@@ -178,7 +178,7 @@ class ModTracker {
 
 	/**
 	 *Invoked to check if the module is present in the table or not.
-	 * @param Integer $tabid
+	 * @param int $tabid
 	 * @return bool
 	 */
 	static function isModulePresent($tabid){
@@ -199,7 +199,7 @@ class ModTracker {
 
 	/**
 	 *Invoked to check if ModTracker links are enabled for the module.
-	 * @param Integer $tabid
+	 * @param int $tabid
 	 * @return bool
 	 */
 	static function isModtrackerLinkPresent($tabid){
@@ -215,8 +215,8 @@ class ModTracker {
 
 	/**
 	 *Invoked to update cache.
-	 * @param Integer $tabid
-	 * @param Boolean $visible
+	 * @param int $tabid
+	 * @param bool $visible
 	 * @return void
 	 */
 	static function updateCache($tabid,$visible){
@@ -228,7 +228,7 @@ class ModTracker {
 
 	/**
 	 *Invoked to check the ModTracker cache.
-	 * @param Integer $tabid
+	 * @param int $tabid
 	 * @return bool
 	 */
 	static function checkModuleInModTrackerCache($tabid){
@@ -240,7 +240,7 @@ class ModTracker {
 
 	/**
 	 *Invoked to fetch the visibility for the module from the cache.
-	 * @param Integer $tabid
+	 * @param int $tabid
 	 */
 	static function getVisibilityForModule($tabid){
 		if (isset(self::$__cache_modtracker[$tabid])) {

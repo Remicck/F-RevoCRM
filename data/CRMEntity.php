@@ -1375,7 +1375,7 @@ class CRMEntity {
 	 * @param $fldvalue -- Input value for the field taken from the User
 	 * @param string $fieldname -- Name of the Field
 	 * @param $uitype -- UI type of the field
-	 * @return Column value of the field.
+	 * Returns: Column value of the field.
 	 */
 	function get_column_value($columnname, $fldvalue, $fieldname, $uitype, $datatype = '') {
 		global $log;
@@ -2031,7 +2031,7 @@ class CRMEntity {
 	/**
 	 * Save the related module record information. Triggered from CRMEntity->saveentity method or updateRelations.php
 	 * @param String $module This module name
-	 * @param Integer $crmid This module record number
+	 * @param int $crmid This module record number
 	 * @param String $with_module Related module name
 	 * @param mixed $with_crmid Integer or Array of related module record number
 	 * @return void
@@ -2064,7 +2064,7 @@ class CRMEntity {
 	/**
 	 * Delete the related module record information. Triggered from updateRelations.php
 	 * @param String $module This module name
-	 * @param Integer $crmid This module record number
+	 * @param int $crmid This module record number
 	 * @param String $with_module Related module name
 	 * @param mixed $with_crmid Integer or Array of related module record number
 	 * @return void
@@ -2358,7 +2358,7 @@ class CRMEntity {
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
-	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {

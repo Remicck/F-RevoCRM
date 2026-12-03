@@ -27,7 +27,7 @@
 		 *
 		 * @param $summary A summary of the task instance.
 		 * @param $task The task instance to save.
-		 * @return The id of the task
+		 * Returns: The id of the task
 		 */
 		public function saveTask($task){
 			$adb = $this->adb;

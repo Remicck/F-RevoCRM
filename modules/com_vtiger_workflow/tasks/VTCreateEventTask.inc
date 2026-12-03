@@ -287,7 +287,7 @@ class VTCreateEventTask extends VTTask{
 	/**
 	 * To convert time_start & time_end values to db format
 	 * @param mixed $timeStr
-	 * @return time
+	 * Returns: time
 	 */
 	static function convertToDBFormat($timeStr){
 		$date = new DateTime();

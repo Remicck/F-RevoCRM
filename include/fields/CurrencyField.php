@@ -35,13 +35,13 @@ class CurrencyField {
 
     /**
      * Number of Decimal Numbers
-     * @var Integer
+     * @var int
      */
     var $numberOfDecimal = 3;
 
 	/**
 	 * Currency Id
-	 * @var Integer
+	 * @var int
 	 */
 	var $currencyId = 1;
 
@@ -58,24 +58,24 @@ class CurrencyField {
 
 	/**
 	 * Currency Conversion Rate
-	 * @var Number
+	 * @var int|float
 	 */
 	var $conversionRate = 1;
 
     /**
      * Value to be converted
-     * @param Number $value
+     * @param int|float $value
      */
     var $value = null;
 
 	/**
 	 * Maximum Number Of Currency Decimals
-	 * @var Number
+	 * @var int|float
 	 */
 	var $maxNumberOfDecimals = 5;
     /**
      * Constructor
-     * @param Number $value
+     * @param int|float $value
      */
     public function  __construct($value) {
         $this->value = $value;
@@ -123,7 +123,7 @@ class CurrencyField {
      * Returns the Formatted Currency value for the User
      * @global Users $current_user
      * @param Users $user
-	 * @param Boolean $skipConversion
+	 * @param bool $skipConversion
      * @param bool $skipFormatting
      * @return String - Formatted Currency
      */
@@ -142,9 +142,9 @@ class CurrencyField {
     /**
      * Function that converts the Number into Users Currency
      * @param Users $user
-	 * @param Boolean $skipConversion
+	 * @param bool $skipConversion
      * @param bool $skipFormatting
-     * @return Formatted Currency
+     * Returns: Formatted Currency
      */
     public function getDisplayValue($user=null, $skipConversion=false, $skipFormatting=false) {
         global $current_user;
@@ -167,8 +167,8 @@ class CurrencyField {
 	/**
      * Function that converts the Number into Users Currency along with currency symbol
      * @param Users $user
-	 * @param Boolean $skipConversion
-     * @return Formatted Currency
+	 * @param bool $skipConversion
+     * Returns: Formatted Currency
      */
     public function getDisplayValueWithSymbol($user=null, $skipConversion=false) {
         $formattedValue = $this->getDisplayValue($user, $skipConversion);
@@ -177,10 +177,10 @@ class CurrencyField {
 
 	/**
      * Static Function that appends the currency symbol to a given currency value, based on the preferred symbol placement
-	 * @param Number $currencyValue
+	 * @param int|float $currencyValue
 	 * @param String $currencySymbol
 	 * @param String $currencySymbolPlacement
-     * @return Currency value appended with the currency symbol
+     * Returns: Currency value appended with the currency symbol
      */
 	public static function appendCurrencySymbol($currencyValue, $currencySymbol, $currencySymbolPlacement='') {
 		global $current_user;
@@ -199,8 +199,8 @@ class CurrencyField {
 
     /**
      * Function that formats the Number based on the User configured Pattern, Currency separator and Decimal separator
-     * @param Number $value
-     * @return Formatted Currency
+     * @param int|float $value
+     * Returns: Formatted Currency
      */
 	private function _formatCurrencyValue($value) {
         if(empty($value)) {
@@ -344,8 +344,8 @@ class CurrencyField {
      * Returns the Currency value without formatting for DB Operations
      * @global Users $current_user
      * @param Users $user
-	 * @param Boolean $skipConversion
-     * @return Number
+	 * @param bool $skipConversion
+     * @return int|float
      */
     public function getDBInsertedValue($user=null, $skipConversion=false) {
         global $current_user;
@@ -374,10 +374,10 @@ class CurrencyField {
 
     /**
      * Returns the Currency value without formatting for DB Operations
-     * @param Number $value
+     * @param int|float $value
      * @param Users $user
-	 * @param Boolean $skipConversion
-     * @return Number
+	 * @param bool $skipConversion
+     * @return int|float
      */
 	public static function convertToDBFormat($value, $user=null, $skipConversion=false) {
         $self = new self($value);
@@ -386,7 +386,7 @@ class CurrencyField {
 
 	/**
 	 * Function to get the default CRM currency
-	 * @return Integer Default system currency id
+	 * @return int Default system currency id
 	 */
 	public static function getDBCurrencyId() {
 		$adb = PearDatabase::getInstance();
@@ -401,7 +401,7 @@ class CurrencyField {
 	
     /**
 	 * Function to get the currencyInfo with currencyName
-	 * @return CurrencyId
+	 * Returns: CurrencyId
 	 */
 	public static function getCurrencyInfoFromName($currencyName) {
 		$db = PearDatabase::getInstance();

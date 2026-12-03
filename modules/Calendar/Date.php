@@ -99,7 +99,7 @@ class vt_DateTime
 
 	/**
 	 * function to get date and time using index
-	 * @param integer       $index - number between 0 to 23
+	 * @param int $index - number between 0 to 23
 	 * @param string        $day   - date
 	 * @param string        $month - month
 	 * @param string        $year  - year
@@ -130,7 +130,7 @@ class vt_DateTime
 	
 	/**
 	 * function to get days in week using index
-	 * @param integer       $index - number between 1 to 7
+	 * @param int $index - number between 1 to 7
 	 * return vt_DateTime obj  $datetimevalue
 	 * @return vt_DateTime
 	 */
@@ -152,7 +152,7 @@ class vt_DateTime
 	 * This function will be deprecated.
 	 * The newer version is getThisMonthsDayByIndex() and should be used wherever possible
 	 *
-	 * @param integer       $index - number between 0 to 42
+	 * @param int $index - number between 0 to 42
 	 * @param string        $day   - date
 	 * @param string        $month - month
 	 * @param string        $year  - year
@@ -178,7 +178,7 @@ class vt_DateTime
 
 	/**
 	 * function to get months in year using index
-	 * @param integer       $index - number between 0 to 11
+	 * @param int $index - number between 0 to 11
 	 * return vt_DateTime obj  $datetimevalue
 	 * @return vt_DateTime
 	 */
@@ -313,7 +313,7 @@ class vt_DateTime
 
 	/**
 	 * function to set values for vt_DateTime object
-	 * @param integer   $ts  - Time stamp
+	 * @param int $ts - Time stamp
 	 * @return void
 	 */
 	function setDateTime($ts){
@@ -401,7 +401,7 @@ class vt_DateTime
 	
 	/**
 	 *
-	 * @return Date
+	 * @return string
 	 */
 	function get_DB_formatted_date() {
 		return $this->year."-".$this->z_month."-".$this->z_day;
@@ -546,7 +546,7 @@ class vt_DateTime
 	 * This is the newer version of the function getThismonthDaysbyIndex().
 	 * This should be used whereever possible
 	 *
-	 * @param integer       $index - number between 0 to 42
+	 * @param int $index - number between 0 to 42
 	 * @param string        $day   - date
 	 * @param string        $month - month
 	 * @param string        $year  - year

@@ -45,7 +45,7 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 	/**
 	 * Function which gets the template handler
 	 * @global String $currentModule
-	 * @return MailManager_Viewer
+	 * @return Vtiger_Viewer
 	 */
 	public function getViewer(Vtiger_Request $request) {
 		$viewer = parent::getViewer($request);
@@ -65,7 +65,7 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 
 	/**
 	 * Mail Manager Connector
-	 * @var MailManager_Connector
+	 * @var MailManager_Connector_Connector
 	 */
 	protected $mConnector = false;
 
@@ -94,7 +94,7 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 
 	/**
 	 * Checks if the current users has provided Mail Server details
-	 * @return Boolean
+	 * @return bool
 	 */
 	protected function hasMailboxModel() {
 		$model = $this->getMailboxModel();
@@ -104,7 +104,7 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 	/**
 	 * Returns a Connector to either MailBox or Internal Drafts
 	 * @param String $folder - Name of the folder
-	 * @return MailManager_Connector
+	 * @return MailManager_Connector_Connector
 	 */
 	protected function getConnector($folder='') {
 		if (!$this->mConnector || ($this->mFolder != $folder)) {

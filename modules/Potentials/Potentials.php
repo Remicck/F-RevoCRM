@@ -343,7 +343,7 @@ class Potentials extends CRMEntity {
 
 	 /**
 	 * Function to get Contact related Products
-	 * @param  integer   $id  - contactid
+	 * @param int $id - contactid
 	 * returns related Products record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
@@ -465,7 +465,7 @@ class Potentials extends CRMEntity {
 
 	/**
 	* Function to get Potential related Task & Event which have activity type Held, Completed or Deferred.
-	* @param  integer   $id
+	* @param int $id
 	* returns related Task or Event record in array format
 	* @return string
 	*/
@@ -497,7 +497,7 @@ class Potentials extends CRMEntity {
 
 	  /**
 	  * Function to get Potential related Quotes
-	  * @param  integer   $id  - potentialid
+	  * @param int $id - potentialid
 	  * returns related Quotes record in array format
 	  * @param int|string $cur_tab_id
 	  * @param int|string $rel_tab_id
@@ -559,7 +559,7 @@ class Potentials extends CRMEntity {
 
 	/**
 	 * Function to get Potential related SalesOrder
- 	 * @param  integer   $id  - potentialid
+ 	 * @param int $id - potentialid
 	 * returns related SalesOrder record in array format
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
@@ -627,7 +627,7 @@ class Potentials extends CRMEntity {
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
 	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
-	 * @param Integer $entityId Id of the the Record to which the related records are to be moved
+	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {

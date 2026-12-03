@@ -1133,7 +1133,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 *
 	 * @deprecated Use isLoginAttemptLocked() instead
 	 * @param string $type 認証タイプ（例: 'totp', 'passkey'）
-	 * @return boolean true: 制限を超えた、false: 制限内/ロックしない
+	 * @return bool true: 制限を超えた、false: 制限内/ロックしない
 	 */
 	public function isLoginLockedByMFA()
 	{
@@ -1144,7 +1144,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * ログイン試行回数が制限を超えたかどうかを確認
 	 * MFA・通常ログイン両方に対応
 	 *
-	 * @return boolean true: 制限超過、false: 制限内
+	 * @return bool true: 制限超過、false: 制限内
 	 */
 	public function isLoginAttemptLocked()
 	{
@@ -1200,7 +1200,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * ユーザーのロック時間が経過しているかどうかを確認するメソッド
 	 * ロック時間が設定されていない場合は、ロックされていないとみなす
 	 *
-	 * @return boolean true: ロック時間が経過している、false: ロックされていない
+	 * @return bool true: ロック時間が経過している、false: ロックされていない
 	 */
 	public function isLocked()
 	{
@@ -1266,7 +1266,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 *
 	 * @param int $userid ユーザーID
 	 * @param string $device_name デバイス名
-	 * @param PublicKeyCredentialSource $publicKeyCredentialSource 登録するパブリックキー認証情報
+	 * @param $publicKeyCredentialSource PublicKeyCredentialSource 登録するパブリックキー認証情報
 	 * @return bool 成功した場合はtrue、失敗した場合はfalse
 	 */
 	public function passkeyRegisterUserCredential($device_name, $publicKeyCredentialSource) {

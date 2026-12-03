@@ -159,7 +159,7 @@ class Vtiger_MailBox {
 	 * Get the mails based on searchquery.
 	 * @param $folder Folder in which mails to be read.
 	 * @param $searchQuery IMAP query, (default false: fetches mails newer from lastscan)
-	 * @return imap_search records or false
+	 * Returns: imap_search records or false
 	 */
 	function search($folder, $searchQuery=false) {
 		if(!$searchQuery) {

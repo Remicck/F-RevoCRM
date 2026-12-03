@@ -163,7 +163,7 @@ class Settings_Roles_Record_Model extends Settings_Vtiger_Record_Model {
     
     /**
      * Function to get the profile id if profile is directly related to role
-     * @return id
+     * Returns: id
      */
     public function getDirectlyRelatedProfileId() {
         //TODO : see if you need cache the result

@@ -58,7 +58,7 @@ class MailManager_UploadFileXHR extends qqUploadedFileXhr {
 	 * @global PearDataBase $db
 	 * @global Array $upload_badext
 	 * @global Users $current_user
-	 * @return Integer
+	 * @return int
 	 */
 	public function saveAttachment() {
 		$db = PearDatabase::getInstance();
@@ -111,7 +111,7 @@ class MailManager_UploadFileForm extends qqUploadedFileForm {
 	 * Saves the uploaded file
 	 * @global String $root_directory
 	 * @param String $path
-	 * @return Boolean
+	 * @return bool
 	 */
 	public function save($path) {
 		global $root_directory;
@@ -220,7 +220,7 @@ class MailManager_Upload_Action extends qqFileUploader {
 	/**
 	 * Constructor used to invoke the Uploading Handler
 	 * @param Array $allowedExtensions
-	 * @param Integer $sizeLimit
+	 * @param int $sizeLimit
 	 */
 	public function __construct($allowedExtensions, $sizeLimit) {
 
@@ -240,7 +240,7 @@ class MailManager_Upload_Action extends qqFileUploader {
 	/**
 	 * Function used to handle the upload
 	 * @param String $uploadDirectory
-	 * @param Boolean $replaceOldFile
+	 * @param bool $replaceOldFile
 	 * @return Array
 	 */
 	public function handleUpload($uploadDirectory, $replaceOldFile = FALSE) {
