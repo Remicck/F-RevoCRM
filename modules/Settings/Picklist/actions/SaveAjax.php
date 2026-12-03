@@ -32,6 +32,9 @@ class Settings_Picklist_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
      * @function updates user tables with new picklist value for default event and status fields
      */
 	/**
+	 * @param string $pickListFieldName
+	 * @param string|list<string> $oldValue 削除時は選択肢の値の配列
+	 * @param string $newValue
 	 * @return void
 	 */
 	public function updateDefaultPicklistValues($pickListFieldName,$oldValue,$newValue) {
@@ -65,6 +68,7 @@ class Settings_Picklist_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
             $result = $db->pquery($queryToGetId, $params);
             $rowCount =  $db->num_rows($result);
             for($i=0; $i<$rowCount; $i++) {
+                /** @var array<string, string|null> $recordId $i は num_rows 未満なので行は必ずある */
                 $recordId = $db->query_result_rowdata($result, $i);
                 $recordId = $recordId['id'];
                 $record = Vtiger_Record_Model::getInstanceById($recordId, 'Users');
@@ -83,7 +87,13 @@ class Settings_Picklist_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
         $moduleName = $request->get('source_module');
         $selectedColor = $request->get('selectedColor');
         $moduleModel = Settings_Picklist_Module_Model::getInstance($moduleName);
+        if (!$moduleModel) {
+        	throw new Error('Module not found: '.$moduleName);
+        }
         $fieldModel = Settings_Picklist_Field_Model::getInstance($pickListName, $moduleModel);
+        if (!$fieldModel) {
+        	throw new Error('Picklist field not found: '.$pickListName);
+        }
         $rolesSelected = array();
         if($fieldModel->isRoleBased()) {
             $userSelectedRoles = $request->get('rolesSelected',array());
@@ -153,6 +163,9 @@ class Settings_Picklist_SaveAjax_Action extends Settings_Vtiger_Basic_Action {
         $replaceValue = $request->getRaw('replace_value');
         $pickListFieldName = $request->get('picklistName');
         $moduleModel = Settings_Picklist_Module_Model::getInstance($moduleName);
+        if (!$moduleModel) {
+        	throw new Error('Module not found: '.$moduleName);
+        }
         $pickListDeleteValue = $moduleModel->getActualPicklistValues($valueToDelete,$pickListFieldName);
 
 		if($moduleName == 'Events' && ($pickListFieldName == 'activitytype' || $pickListFieldName == 'eventstatus')) {

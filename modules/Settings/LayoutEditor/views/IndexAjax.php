@@ -36,7 +36,7 @@ class Settings_LayoutEditor_IndexAjax_View extends Settings_Vtiger_IndexAjax_Vie
     public function getFieldUI (Vtiger_Request $request) {
         $fieldsList = $request->get('fieldIdList');
         $module = $request->get('sourceModule');
-        $fieldModelList = Settings_LayoutEditor_Field_Model::getInstanceFromFieldId($fieldsList, getTabId($module));
+        $fieldModelList = Settings_LayoutEditor_Field_Model::getInstanceFromFieldId($fieldsList, (string) getTabId($module));
         $viewer = $this->getViewer($request);
         $qualifiedModuleName = $request->getModule(false);
 		$viewer->assign('SELECTED_MODULE_NAME', $module);

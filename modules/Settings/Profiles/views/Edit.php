@@ -36,6 +36,9 @@ Class Settings_Profiles_Edit_View extends Settings_Vtiger_Index_View {
 			$viewer->assign('MODE', 'edit');
 		} elseif(!empty($fromRecord)) {
 			$recordModel = Settings_Profiles_Record_Model::getInstanceById($fromRecord);
+			if (!$recordModel) {
+				throw new Error('Profile not found: '.$fromRecord);
+			}
 			$recordModel->getModulePermissions();
             $recordModel->getGlobalPermissions();
 			$recordModel->set('profileid', '');
@@ -44,6 +47,9 @@ Class Settings_Profiles_Edit_View extends Settings_Vtiger_Index_View {
 		} else {
 			$recordModel = new Settings_Profiles_Record_Model();
 			$viewer->assign('MODE', '');
+		}
+		if (!$recordModel) {
+			throw new Error('Profile not found: '.$record);
 		}
 		$viewer->assign('ALL_PROFILES',$recordModel->getAll());
 		$viewer->assign('QUALIFIED_MODULE', $qualifiedModuleName);
@@ -59,7 +65,7 @@ Class Settings_Profiles_Edit_View extends Settings_Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);

@@ -52,7 +52,9 @@ class Settings_Vtiger_Index_View extends Vtiger_Basic_View {
 		} elseif(!empty($moduleName) && $moduleName != 'Vtiger') {
 			$fieldItem = Settings_Vtiger_Index_View::getSelectedFieldFromModule($menuModels,$moduleName);
 			if($fieldItem){
-				$selectedMenu = Settings_Vtiger_Menu_Model::getInstanceById($fieldItem->get('blockid'));
+				/** @var string $blockId vtiger_settings_field.blockid */
+				$blockId = $fieldItem->get('blockid');
+				$selectedMenu = Settings_Vtiger_Menu_Model::getInstanceById($blockId);
 				$fieldId = $fieldItem->get('fieldid');
 			} else {
 				reset($menuModels);
@@ -69,7 +71,9 @@ class Settings_Vtiger_Index_View extends Vtiger_Basic_View {
 		foreach($menuModels as $menuModel) {
 			$menuItems = $menuModel->getMenuItems();
 			foreach($menuItems as $menuItem) {
-				$settingsMenItems[$menuItem->get('name')] = $menuItem;
+				/** @var string $menuItemName vtiger_settings_field.name */
+				$menuItemName = $menuItem->get('name');
+				$settingsMenItems[$menuItemName] = $menuItem;
 			}
 		}
 		$viewer->assign('SETTINGS_MENU_ITEMS', $settingsMenItems);
@@ -84,6 +88,9 @@ class Settings_Vtiger_Index_View extends Vtiger_Basic_View {
 				$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 			}else {
 				$moduleModel = Settings_Vtiger_Module_Model::getInstance($qualifiedModuleName);
+			}
+			if (!$moduleModel) {
+				throw new Error('Module not found: '.$moduleName);
 			}
 			$this->setModuleInfo($request, $moduleModel);
 		}
@@ -146,7 +153,7 @@ class Settings_Vtiger_Index_View extends Vtiger_Basic_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -168,7 +175,9 @@ class Settings_Vtiger_Index_View extends Vtiger_Basic_View {
 	}
 
 	/**
+	 * @param array<int|string, Settings_Vtiger_Menu_Model> $menuModels
 	 * @param string $moduleName
+	 * @return Settings_Vtiger_MenuItem_Model|false
 	 */
 	public static function getSelectedFieldFromModule($menuModels,$moduleName) {
 		if($menuModels) {
@@ -188,8 +197,8 @@ class Settings_Vtiger_Index_View extends Vtiger_Basic_View {
 
 	/**
 	 * Setting module related Information to $viewer (for Vtiger7)
-	 * @param mixed $request
-	 * @param mixed $moduleModel
+	 * @param Vtiger_Request $request
+	 * @param Vtiger_Module_Model|Settings_Vtiger_Module_Model $moduleModel
 	 * @return void
 	 */
 	public function setModuleInfo($request, $moduleModel){
@@ -214,6 +223,9 @@ class Settings_Vtiger_Index_View extends Vtiger_Basic_View {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getPageTitle(Vtiger_Request $request) {
 		$pageTitle = parent::getPageTitle($request);
 

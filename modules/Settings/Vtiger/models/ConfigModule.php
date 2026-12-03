@@ -10,13 +10,16 @@
 
 class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 
+	/** @var string */
 	var $fileName = 'config.inc.php';
+	/** @var string|false|null 設定ファイルの中身（読み込み前は null、読めなければ false） */
 	var $completeData;
+	/** @var null どこからも代入されない */
 	var $data;
 
 	/**
 	 * Function to read config file
-	 * @return array The data of config file
+	 * @return string|false The data of config file
 	 */
 	public function readFile() {
 		if (!$this->completeData) {
@@ -28,7 +31,7 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 	/**
 	 * Function to get CompanyDetails Menu item
 	 * Returns: menu item Model
-	 * @return Settings_Vtiger_MenuItem_Model
+	 * @return Settings_Vtiger_MenuItem_Model|false
 	 */
 	public function getMenuItem() {
 		$menuItem = Settings_Vtiger_MenuItem_Model::getInstance('Configuration Editor');
@@ -41,7 +44,14 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 	 */
 	public function getEditViewUrl() {
 		$menuItem = $this->getMenuItem();
-		return '?module=Vtiger&parent=Settings&view=ConfigEditorEdit&block='.$menuItem->get('blockid').'&fieldid='.$menuItem->get('fieldid');
+		if (!$menuItem) {
+			throw new Error('Settings menu item not found: Configuration Editor');
+		}
+		/** @var string $blockId */
+		$blockId = $menuItem->get('blockid');
+		/** @var string $fieldId */
+		$fieldId = $menuItem->get('fieldid');
+		return '?module=Vtiger&parent=Settings&view=ConfigEditorEdit&block='.$blockId.'&fieldid='.$fieldId;
 	}
 
 	/**
@@ -50,19 +60,26 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 	 */
 	public function getDetailViewUrl() {
 		$menuItem = $this->getMenuItem();
-		return '?module=Vtiger&parent=Settings&view=ConfigEditorDetail&block='.$menuItem->get('blockid').'&fieldid='.$menuItem->get('fieldid');
+		if (!$menuItem) {
+			throw new Error('Settings menu item not found: Configuration Editor');
+		}
+		/** @var string $blockId */
+		$blockId = $menuItem->get('blockid');
+		/** @var string $fieldId */
+		$fieldId = $menuItem->get('fieldid');
+		return '?module=Vtiger&parent=Settings&view=ConfigEditorDetail&block='.$blockId.'&fieldid='.$fieldId;
 	}
 
 	/**
 	 * Function to get Viewable data of config details
-	 * @return array
+	 * @return array<string, mixed>
 	 */
 	public function getViewableData() {
 		if (!$this->getData()) {
 			$fileContent = $this->readFile();
 			$pattern = '/\$([^=]+)=([^;]+);/';
 			$matches = null;
-			$matchesFound = preg_match_all($pattern, $fileContent, $matches);
+			$matchesFound = preg_match_all($pattern, (string) $fileContent, $matches);
 			$configContents = array();
 			if ($matchesFound) {
 				$configContents = $matches[0];
@@ -76,10 +93,10 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 						$fieldValue = explode(' = ', $configContent);
 						$fieldValue = $fieldValue[1];
 						if ($fieldName === 'upload_maxsize') {
-							$fieldValue = round(number_format($fieldValue / 1048576, 2));
+							$fieldValue = round((float) number_format((float) $fieldValue / 1048576, 2));
 						}
 
-						$data[$fieldName] = str_replace(";", '', str_replace("'", '', $fieldValue));
+						$data[$fieldName] = str_replace(";", '', str_replace("'", '', (string) $fieldValue));
 						break;
 					}
 				}
@@ -92,7 +109,7 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 	/**
 	 * Function to get picklist values
 	 * @param string $fieldName
-	 * @return array list of module names
+	 * @return list<string> list of module names
 	 */
 	public function getPicklistValues($fieldName) {
 		return array('true', 'false');
@@ -100,7 +117,7 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get editable fields
-	 * @return array list of field names
+	 * @return array<string, array{label: string, fieldType: string}> list of field names
 	 */
 	public function getEditableFields() {
 		return array(
@@ -114,10 +131,11 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to save the data
-	 * @return string
+	 * @return string|true 保存できたら true、検証エラーなら翻訳キー
 	 */
 	public function save() {
-		$fileContent = $this->completeData;
+		$fileContent = (string) $this->completeData;
+		/** @var array<string, string> $updatedFields 画面から送られた 項目名 => 値 */
 		$updatedFields = $this->get('updatedFields');
 		$validationInfo = $this->validateFieldValues($updatedFields);
         $editableFields = $this->getEditableFields();
@@ -128,17 +146,20 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
                 }
 				$patternString = "\$%s = '%s';";
 				if ($fieldName === 'upload_maxsize') {
-					$fieldValue = $fieldValue * 1048576; //(1024 * 1024)
+					$fieldValue = (int) $fieldValue * 1048576; //(1024 * 1024) validateFieldValues() で整数か確かめている
 					$patternString = "\$%s = %s;";
 				}
 				if($fieldName==='list_max_entries_per_page' || $fieldName ==='listview_max_textlength'){
 					$fieldValue= intval($fieldValue);
 				}
 				$pattern = '/\$' . $fieldName . '[\s]+=([^;]+);/';
-				$replacement = sprintf($patternString, $fieldName, ltrim($fieldValue, '0'));
-				$fileContent = preg_replace($pattern, $replacement, $fileContent);
+				$replacement = sprintf($patternString, $fieldName, ltrim((string) $fieldValue, '0'));
+				$fileContent = (string) preg_replace($pattern, $replacement, $fileContent);
 			}
 			$filePointer = fopen($this->fileName, 'w');
+			if ($filePointer === false) {
+				throw new Error('Cannot open '.$this->fileName);
+			}
 			fwrite($filePointer, $fileContent);
 			fclose($filePointer);
 		}
@@ -147,8 +168,8 @@ class Settings_Vtiger_ConfigModule_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to validate the field values
-	 * @param array $updatedFields
-	 * @return string True/Error message
+	 * @param array<string, string> $updatedFields
+	 * @return string|true True/Error message
 	 */
 	public function validateFieldValues($updatedFields){
 		if (array_key_exists('HELPDESK_SUPPORT_EMAIL_ID',$updatedFields) && !filter_var($updatedFields['HELPDESK_SUPPORT_EMAIL_ID'], FILTER_VALIDATE_EMAIL)) {

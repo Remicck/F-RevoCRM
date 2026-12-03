@@ -27,6 +27,9 @@ Class Settings_SharingAccess_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 
 		foreach($modulePermissions as $tabId => $permission) {
 			$moduleModel = Settings_SharingAccess_Module_Model::getInstance($tabId);
+			if (!$moduleModel) {
+				throw new Error('Module not found: '.$tabId);
+			}
 			$moduleModel->set('permission', $permission);
 
 			try {

@@ -134,8 +134,9 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 
 		if(empty($sourceModule)) {
 			//To get the first element
-			$moduleInstance = reset($supportedModulesList);
-			$sourceModule = $moduleInstance->getName();
+			// 元は reset() の値（表示名の文字列）に getName() を呼んでいてエラーになっていた。先頭のキー（モジュール名）を使う
+			reset($supportedModulesList);
+			$sourceModule = (string) key($supportedModulesList);
 		}
 		$moduleModel = Settings_LayoutEditor_Module_Model::getInstanceByName($sourceModule);
 		$relatedModuleModels = $moduleModel->getRelations();
@@ -187,6 +188,9 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 		$sourceModule = $request->get('sourceModule');
 		$fieldId = $request->get('fieldid');
 		$fieldInstance = Settings_LayoutEditor_Field_Model::getInstance($fieldId);
+		if (!$fieldInstance) {
+			throw new Error('Field not found: '.$fieldId);
+		}
 		$moduleModel = Settings_LayoutEditor_Module_Model::getInstanceByName($sourceModule);
 
 		$fieldModels = $moduleModel->getFields();
@@ -260,7 +264,7 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -277,9 +281,9 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 
 	/**
 	 * Setting module related Information to $viewer (for Vtiger7)
-	 * @param mixed $request
-	 * @param mixed $moduleModel
-	 * @param Settings_LayoutEditor_Field_Model|bool $cleanFieldModel
+	 * @param Vtiger_Request $request
+	 * @param Vtiger_Module_Model|Settings_Vtiger_Module_Model $moduleModel
+	 * @param Settings_LayoutEditor_Field_Model|false $cleanFieldModel
 	 * @return void
 	 */
 	public function setModuleInfo($request, $moduleModel, $cleanFieldModel = false) {
@@ -311,6 +315,9 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 		}
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$cssFileNames = array(

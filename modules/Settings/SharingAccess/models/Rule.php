@@ -14,7 +14,9 @@
 class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Settings_SharingAccess_Module_Model|false|null */
 	public $module;
+	/** @var array{source_member: Settings_SharingAccess_RuleMember_Model|false, target_member: Settings_SharingAccess_RuleMember_Model|false, permission: string|null}|null */
 	public $rule_details;
 
 	const RULE_TYPE_GROUPS = 'GRP';
@@ -24,17 +26,20 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	const READ_ONLY_PERMISSION = 0;
 	const READ_WRITE_PERMISSION = 1;
 
+	/** @var array<int, string> */
 	static $allPermissions = array (
 		self::READ_ONLY_PERMISSION => 'Read Only',
 		self::READ_WRITE_PERMISSION => 'Read Write'
 	);
 
+	/** @var array<string, string> ルールの種類（GRP・ROLE・RS）=> メンバーの種類 */
 	static $ruleMemberToRelationMapping = array (
 		self::RULE_TYPE_GROUPS => Settings_SharingAccess_RuleMember_Model::RULE_MEMBER_TYPE_GROUPS,
 		self::RULE_TYPE_ROLE => Settings_SharingAccess_RuleMember_Model::RULE_MEMBER_TYPE_ROLES,
 		self::RULE_TYPE_ROLE_AND_SUBORDINATES => Settings_SharingAccess_RuleMember_Model::RULE_MEMBER_TYPE_ROLE_AND_SUBORDINATES
 	);
 
+	/** @var array<string, array<string, array{table: string, source_id: string, target_id: string}>> 共有元の種類 => 共有先の種類 => テーブル情報 */
 	static $dataShareTableColArr = array (
 		self::RULE_TYPE_GROUPS => array (
 			self::RULE_TYPE_GROUPS => array (
@@ -91,12 +96,18 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Id of the Sharing Access Rule
-	 * @return int|float Id
+	 * @return int|string|null Id（DB から読んだときは文字列、新規保存時は採番した int、未保存は null）
 	 */
 	public function getId() {
-		return $this->get('shareid');
+		/** @var int|string|null $id */
+		$id = $this->get('shareid');
+		return $id;
 	}
 
+	/**
+	 * 注意: getIdComponents() はこのクラスに無いため、呼ぶとエラーになる（呼び出し元は無い）
+	 * @return string|false
+	 */
 	public function getRuleType() {
 		$idComponents = $this->getIdComponents();
 		if($idComponents && php7_count($idComponents) > 0) {
@@ -106,7 +117,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	}
 
 	/**
-	 * @param string $moduleName
+	 * @param int|string $moduleName
 	 * @return $this
 	 */
 	public function setModule($moduleName) {
@@ -116,7 +127,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	}
 
 	/**
-	 * @param bool|Settings_SharingAccess_Module_Model $module
+	 * @param Settings_SharingAccess_Module_Model|false $module
 	 * @return $this
 	 */
 	public function setModuleFromInstance($module) {
@@ -126,17 +137,22 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Group Name
-	 * @return string
+	 * @return Settings_SharingAccess_Module_Model|false|null
 	 */
 	public function getModule() {
 		return $this->module;
 	}
 
+	/**
+	 * @return array{source_member: Settings_SharingAccess_RuleMember_Model|false, target_member: Settings_SharingAccess_RuleMember_Model|false, permission: string|null}|null
+	 */
 	protected function getRuleComponents() {
 		if(!$this->rule_details && $this->getId()) {
 			$db = PearDatabase::getInstance();
 
-			$relationTypeComponents = explode('::', $this->get('relationtype'));
+			/** @var string $relationType vtiger_datashare_module_rel.relationtype（'GRP::ROLE' など） */
+			$relationType = $this->get('relationtype');
+			$relationTypeComponents = explode('::', $relationType);
 			$sourceType = $relationTypeComponents[0];
 			$targetType = $relationTypeComponents[1];
 
@@ -153,43 +169,87 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 				$sourceMemberType = self::$ruleMemberToRelationMapping[$sourceType];
 				$qualifiedSourceId = Settings_SharingAccess_RuleMember_Model::getQualifiedId($sourceMemberType, $sourceId);
 				$sourceMember = Settings_SharingAccess_RuleMember_Model::getInstance($qualifiedSourceId);
-				$this->rule_details['source_member'] = $sourceMember;
 
 				$targetId = $db->query_result($result, 0, $targetColumnName);
 				$targetMemberType = self::$ruleMemberToRelationMapping[$targetType];
 				$qualifiedTargetId = Settings_SharingAccess_RuleMember_Model::getQualifiedId($targetMemberType, $targetId);
 				$targetMember = Settings_SharingAccess_RuleMember_Model::getInstance($qualifiedTargetId);
-				$this->rule_details['target_member'] = $targetMember;
 
-				$this->rule_details['permission'] = $db->query_result($result, 0, 'permission');;
+				$this->rule_details = array(
+					'source_member' => $sourceMember,
+					'target_member' => $targetMember,
+					'permission' => $db->query_result($result, 0, 'permission'),
+				);
 			}
 
 		}
 		return $this->rule_details;
 	}
 
+	/**
+	 * @return Settings_SharingAccess_RuleMember_Model|false|null
+	 */
 	public function getSourceMember() {
 		if($this->getId()) {
 			$ruleComponents = $this->getRuleComponents();
-			return $ruleComponents['source_member'];
+			return $ruleComponents['source_member'] ?? null;
 		}
 		return false;
 	}
 
+	/**
+	 * @return Settings_SharingAccess_RuleMember_Model|false|null
+	 */
 	public function getTargetMember() {
 		if($this->getId()) {
 			$ruleComponents = $this->getRuleComponents();
-			return $ruleComponents['target_member'];
+			return $ruleComponents['target_member'] ?? null;
 		}
 		return false;
 	}
 
+	/**
+	 * @return string|false|null
+	 */
 	public function getPermission() {
 		if($this->getId()) {
 			$ruleComponents = $this->getRuleComponents();
-			return $ruleComponents['permission'];
+			return $ruleComponents['permission'] ?? null;
 		}
 		return false;
+	}
+
+	/**
+	 * @return Settings_SharingAccess_Module_Model
+	 */
+	private function getModuleOrFail() {
+		$module = $this->getModule();
+		if (!$module) {
+			throw new Error('Sharing access module is not set');
+		}
+		return $module;
+	}
+
+	/**
+	 * @return Settings_SharingAccess_RuleMember_Model
+	 */
+	private function getSourceMemberOrFail() {
+		$member = $this->getSourceMember();
+		if (!$member) {
+			throw new Error('Source member of the sharing rule not found');
+		}
+		return $member;
+	}
+
+	/**
+	 * @return Settings_SharingAccess_RuleMember_Model
+	 */
+	private function getTargetMemberOrFail() {
+		$member = $this->getTargetMember();
+		if (!$member) {
+			throw new Error('Target member of the sharing rule not found');
+		}
+		return $member;
 	}
 
 	/**
@@ -218,14 +278,14 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	 * @return string
 	 */
 	public function getEditViewUrl() {
-		return '?module=SharingAccess&parent=Settings&view=IndexAjax&mode=editRule&for_module='.$this->getModule()->getId().'&record='.$this->getId();
+		return '?module=SharingAccess&parent=Settings&view=IndexAjax&mode=editRule&for_module='.$this->getModuleOrFail()->getId().'&record='.$this->getId();
 	}
 
 	/**
 	 * @return string
 	 */
 	public function getDeleteActionUrl() {
-		return '?module=SharingAccess&parent=Settings&action=IndexAjax&mode=deleteRule&for_module='.$this->getModule()->getId().'&record='.$this->getId();
+		return '?module=SharingAccess&parent=Settings&action=IndexAjax&mode=deleteRule&for_module='.$this->getModuleOrFail()->getId().'&record='.$this->getId();
 	}
 	
 	/**
@@ -234,7 +294,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	 * @return string|null
 	 */
 	public function getSourceDetailViewUrl() {
-		$sourceMember = $this->getSourceMember()->getId();
+		$sourceMember = $this->getSourceMemberOrFail()->getId();
 		$sourceMemberDetails = explode(':', $sourceMember);
 		
 		if($sourceMemberDetails[0] == 'Groups') {
@@ -244,6 +304,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 		} else if($sourceMemberDetails[0] == 'RoleAndSubordinates') {
 			return 'index.php?parent=Settings&module=Roles&view=Edit&record='.$sourceMemberDetails[1];
 		}
+		return null;
 	}
 	
 	/**
@@ -252,7 +313,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	 * @return string|null
 	 */
 	public function getTargetDetailViewUrl() {
-		$targetMember = $this->getTargetMember()->getId();
+		$targetMember = $this->getTargetMemberOrFail()->getId();
 		$targetMemberDetails = explode(':', $targetMember);
 		
 		if($targetMemberDetails[0] == 'Groups'){
@@ -262,6 +323,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 		} else if($targetMemberDetails[0] == 'RoleAndSubordinates') {
 			return 'index.php?parent=Settings&module=Roles&view=Edit&record='.$targetMemberDetails[1];
 		}
+		return null;
 	}
 	
 	/**
@@ -270,7 +332,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	 * @return string
 	 */
 	public function getSourceMemberName() {
-		$sourceMember = $this->getSourceMember()->getId();
+		$sourceMember = $this->getSourceMemberOrFail()->getId();
 		$sourceMemberDetails = explode(':', $sourceMember);
 		return $sourceMemberDetails[0];
 	}
@@ -281,14 +343,14 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	 * @return string
 	 */
 	public function getTargetMemberName() {
-		$targetMember = $this->getTargetMember()->getId();
+		$targetMember = $this->getTargetMemberOrFail()->getId();
 		$targetMemberDetails = explode(':', $targetMember);
 		return $targetMemberDetails[0];
 	}
 	
 	/**
 	 * Function to get the list view actions for the record
-	 * @return array - Associate array of Vtiger_Link_Model instances
+	 * @return list<Vtiger_Link_Model> - Associate array of Vtiger_Link_Model instances
 	 */
 	public function getRecordLinks() {
 
@@ -326,9 +388,11 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 			$this->set('shareid', $ruleId);
 
 			$db->pquery("INSERT INTO vtiger_datashare_module_rel(shareid, tabid) VALUES(?,?)",
-					array($ruleId, $this->getModule()->getId()));
+					array($ruleId, $this->getModuleOrFail()->getId()));
 		} else {
-			$relationTypeComponents = explode('::', $this->get('relationtype'));
+			/** @var string $relationType vtiger_datashare_module_rel.relationtype（'GRP::ROLE' など） */
+			$relationType = $this->get('relationtype');
+			$relationTypeComponents = explode('::', $relationType);
 			$sourceType = $relationTypeComponents[0];
 			$targetType = $relationTypeComponents[1];
 
@@ -340,11 +404,15 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 			$db->pquery("DELETE FROM $tableName WHERE shareid=?", array($ruleId));
 		}
 
+		/** @var string $sourceId 'Groups:3' のような修飾 ID */
 		$sourceId = $this->get('source_id');
 		$sourceIdComponents = Settings_SharingAccess_RuleMember_Model::getIdComponentsFromQualifiedId($sourceId);
+		/** @var string $sourceType 画面のメンバーは Groups・Roles・RoleAndSubordinates のどれかなので見つかる */
 		$sourceType = array_search($sourceIdComponents[0], self::$ruleMemberToRelationMapping);
+		/** @var string $targetId 'Roles:H2' のような修飾 ID */
 		$targetId = $this->get('target_id');
 		$targetIdComponents = Settings_SharingAccess_RuleMember_Model::getIdComponentsFromQualifiedId($targetId);
+		/** @var string $targetType 画面のメンバーは Groups・Roles・RoleAndSubordinates のどれかなので見つかる */
 		$targetType = array_search($targetIdComponents[0], self::$ruleMemberToRelationMapping);
 		$tableColumnName = self::$dataShareTableColArr[$sourceType][$targetType];
 		$tableName = $tableColumnName['table'];
@@ -373,7 +441,9 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 
 		$ruleId = $this->getId();
 
-		$relationTypeComponents = explode('::', $this->get('relationtype'));
+		/** @var string $relationType vtiger_datashare_module_rel.relationtype（'GRP::ROLE' など） */
+		$relationType = $this->get('relationtype');
+		$relationTypeComponents = explode('::', $relationType);
 		$sourceType = $relationTypeComponents[0];
 		$targetType = $relationTypeComponents[1];
 		$tableColumnInfo = self::$dataShareTableColArr[$sourceType][$targetType];
@@ -386,17 +456,22 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the rules
-	 * @param bool|Settings_SharingAccess_Module_Model $moduleModel
-	 * @return array - Array of Settings_Groups_Record_Model instances
+	 * @param Settings_SharingAccess_Module_Model|false $moduleModel
+	 * @param int|string $ruleId
+	 * @return Settings_SharingAccess_Rule_Model|false
 	 */
 	public static function getInstance($moduleModel, $ruleId) {
 		$db = PearDatabase::getInstance();
+		if (!$moduleModel) {
+			throw new Error('Sharing access module not found');
+		}
 
 		$sql = 'SELECT * FROM vtiger_datashare_module_rel WHERE tabid = ? AND shareid = ?';
 		$params = array($moduleModel->getId(), $ruleId);
 		$result = $db->pquery($sql, $params);
 
 		if($db->num_rows($result)) {
+			/** @var array<int|string, string|null> $row num_rows > 0 なので行は必ずある */
 			$row = $db->query_result_rowdata($result, 0);
 			$ruleModel = new self();
 			return $ruleModel->setData($row)->setModuleFromInstance($moduleModel);
@@ -406,8 +481,8 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the rules
-	 * @param Vtiger_Module_Model $moduleModel
-	 * @return array - Array of Settings_Groups_Record_Model instances
+	 * @param Settings_SharingAccess_Module_Model $moduleModel
+	 * @return array<string, Settings_SharingAccess_Rule_Model> - shareid => ルール
 	 */
 	public static function getAllByModule($moduleModel) {
 		$db = PearDatabase::getInstance();
@@ -419,6 +494,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 
 		$ruleModels = array();
 		for($i=0; $i<$noOfRules; ++$i) {
+			/** @var array<string, string> $row $i は num_rows 未満なので行は必ずある */
 			$row = $db->query_result_rowdata($result, $i);
 			$ruleModel = new self();
             $ruleModel->setData($row)->setModuleFromInstance($moduleModel);

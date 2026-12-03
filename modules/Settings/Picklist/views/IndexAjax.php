@@ -38,6 +38,9 @@ class Settings_Picklist_IndexAjax_View extends Settings_Vtiger_IndexAjax_View {
         $module = $request->get('source_module');
         $pickListFieldId = $request->get('pickListFieldId');
         $fieldModel = Settings_Picklist_Field_Model::getInstance($pickListFieldId);
+        if (!$fieldModel) {
+        	throw new Error('Picklist field not found: '.$pickListFieldId);
+        }
         $valueToEdit = $request->getRaw('fieldValue');
 
 		$selectedFieldEditablePickListValues = $fieldModel->getEditablePicklistValues($fieldModel->getName());
@@ -65,6 +68,9 @@ class Settings_Picklist_IndexAjax_View extends Settings_Vtiger_IndexAjax_View {
         $module = $request->get('source_module');
         $pickListFieldId = $request->get('pickListFieldId');
         $fieldModel = Settings_Picklist_Field_Model::getInstance($pickListFieldId);
+        if (!$fieldModel) {
+        	throw new Error('Picklist field not found: '.$pickListFieldId);
+        }
         $valueToDelete = $request->get('fieldValue');
 
 		$selectedFieldEditablePickListValues = $fieldModel->getEditablePicklistValues($fieldModel->getName());
@@ -95,6 +101,9 @@ class Settings_Picklist_IndexAjax_View extends Settings_Vtiger_IndexAjax_View {
     public function getPickListDetailsForModule(Vtiger_Request $request) {
         $sourceModule = $request->get('source_module');
         $moduleModel = Settings_Picklist_Module_Model::getInstance($sourceModule);
+        if (!$moduleModel) {
+        	throw new Error('Module not found: '.$sourceModule);
+        }
         //TODO: see if you needs to optimize this , since its will gets all the fields and filter picklist fields
         $pickListFields = $moduleModel->getFieldsByType(array('picklist','multipicklist'));
         // Usersモジュールの場合は標準の選択肢項目をすべて選択できないようにする
@@ -121,6 +130,9 @@ class Settings_Picklist_IndexAjax_View extends Settings_Vtiger_IndexAjax_View {
         $pickFieldId = $request->get('pickListFieldId');
         if(!empty($pickFieldId)){
             $fieldModel = Settings_Picklist_Field_Model::getInstance($pickFieldId);
+            if (!$fieldModel) {
+            	throw new Error('Picklist field not found: '.$pickFieldId);
+            }
 
             $moduleName = $request->getModule();
             $qualifiedName = $request->getModule(false);
@@ -145,6 +157,9 @@ class Settings_Picklist_IndexAjax_View extends Settings_Vtiger_IndexAjax_View {
         $sourceModule = $request->get('source_module');
         $pickFieldId = $request->get('pickListFieldId');
         $fieldModel = Settings_Picklist_Field_Model::getInstance($pickFieldId);
+        if (!$fieldModel) {
+        	throw new Error('Picklist field not found: '.$pickFieldId);
+        }
         $moduleName = $request->getModule();
         $qualifiedName = $request->getModule(false);
 
@@ -174,6 +189,9 @@ class Settings_Picklist_IndexAjax_View extends Settings_Vtiger_IndexAjax_View {
 		$sourceModule = $request->get('source_module');
         $pickFieldId = $request->get('pickListFieldId');
         $fieldModel = Settings_Picklist_Field_Model::getInstance($pickFieldId);
+        if (!$fieldModel) {
+        	throw new Error('Picklist field not found: '.$pickFieldId);
+        }
 
 		$moduleName = $request->getModule();
         $qualifiedName = $request->getModule(false);

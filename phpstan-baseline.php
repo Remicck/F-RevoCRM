@@ -6596,7 +6596,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$roleid of function getAssignedPicklistValues expects int, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$roleid of function getAssignedPicklistValues expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
@@ -7202,6 +7202,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/CalendarActions.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot call method getUserNameList\\(\\) on Settings_Groups_Record_Model\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/actions/CalendarUserActions.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getUserNameList\\(\\) on Settings_Roles_Record_Model\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/actions/CalendarUserActions.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 2,
@@ -7230,6 +7242,18 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getName\\(\\) on Settings_Groups_Record_Model\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Calendar_Feed_Action\\:\\:getInviteeNames\\(\\) should return array\\<int\\|string, string\\> but returns array\\<string\\|null\\>\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Calendar_Feed_Action\\:\\:queryForRecords\\(\\) should return list\\<array\\<string, mixed\\>\\> but returns list\\<array\\<string, mixed\\>\\>\\|string\\.$#',
@@ -7265,12 +7289,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$user of class QueryGenerator constructor expects Users, Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$group in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
 ];
 $ignoreErrors[] = [
@@ -14486,13 +14504,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/610_to_620.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method addPickListValues\\(\\) on bool\\|Vtiger_Module_Model\\.$#',
+	'message' => '#^Cannot call method addPickListValues\\(\\) on Settings_Picklist_Module_Model\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Migration/schema/620_to_630.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method updateSequence\\(\\) on bool\\|Vtiger_Module_Model\\.$#',
+	'message' => '#^Cannot call method updateSequence\\(\\) on Settings_Picklist_Module_Model\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/620_to_630.php',
@@ -14608,6 +14626,18 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$test on Workflow\\|null\\.$#',
 	'identifier' => 'property.nonObject',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method save\\(\\) on Settings_LayoutEditor_Field_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method set\\(\\) on Settings_LayoutEditor_Field_Model\\|false\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
@@ -18722,6 +18752,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'\\<a target\\=\\\\\'_blank\\\\\'…\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 3,
@@ -18760,30 +18796,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'referencelist\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$companyBasicFields on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$companySocialLinks on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getLogoPath\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
 ];
@@ -18911,6 +18923,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$user of function vtws_getModuleHandlerFromName expects Users\\|Users_Record_Model, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Part \\$websiteURL \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/PDFTemplates/models/Module.php',
 ];
 $ignoreErrors[] = [
@@ -19182,276 +19200,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PDFTemplates/views/PopupAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'fieldname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'fieldvalues\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:checkCyclicDependency\\(\\) has parameter \\$sourceField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:checkCyclicDependency\\(\\) has parameter \\$targetField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:deletePickListDependencies\\(\\) has parameter \\$sourceField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:deletePickListDependencies\\(\\) has parameter \\$targetField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:getAvailablePicklists\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:getDependentPickListModules\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:getDependentPicklistFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:getPickListDependency\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:getPickListDependency\\(\\) has parameter \\$sourceField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:getPickListDependency\\(\\) has parameter \\$targetField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:getPicklistDependencyDatasource\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:getPicklistSourceField\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:getPicklistSourceField\\(\\) has parameter \\$sourceField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:getPicklistSourceField\\(\\) has parameter \\$targetField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DependencyPicklist\\:\\:savePickListDependencies\\(\\) has parameter \\$dependencyMap with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'array.invalidKey',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$modules might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/DependentPickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:fetch_array\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:num_rows\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:pquery\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:query_result\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:sql_escape_string\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAllPickListValues\\(\\) has parameter \\$lang with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAllPickListValues\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAssignedPicklistValues\\(\\) has parameter \\$lang with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAssignedPicklistValues\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEditablePicklistValues\\(\\) has parameter \\$lang with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getEditablePicklistValues\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getNonEditablePicklistValues\\(\\) has parameter \\$lang with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getNonEditablePicklistValues\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getNonEditablePicklistValues\\(\\) should return array but returns list\\<mixed\\>\\|string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getPickListModules\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getUserFldArray\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getUserFldArray\\(\\) has parameter \\$fld_module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_available_module_picklist\\(\\) has parameter \\$picklist_details with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function get_available_module_picklist\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getrole2picklist\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$roleId of function getSubordinateRoleAndUsers expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$roleid of function getAssignedPicklistValues expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldlist might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$module_pick might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$modules might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$role might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PickList/PickListUtils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\-" between mixed and 1 results in an error\\.$#',
@@ -20300,7 +20048,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$fieldValue of static method Settings_Picklist_Module_Model\\:\\:getPicklistColorByValue\\(\\) expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$fieldValue of static method Settings_Picklist_Module_Model\\:\\:getPicklistColorByValue\\(\\) expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/actions/SaveAjax.php',
@@ -22706,7 +22454,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset mixed might not exist on non\\-empty\\-array\\<array\\>\\|null\\.$#',
+	'message' => '#^Offset mixed might not exist on non\\-empty\\-array\\<array\\<int\\|string, string\\>\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
@@ -22742,7 +22490,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\|null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int\\|string, string\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
@@ -23192,7 +22940,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of static method Settings_Groups_Member_Model\\:\\:getIdComponentsFromQualifiedId\\(\\) expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$id of static method Settings_Groups_Member_Model\\:\\:getIdComponentsFromQualifiedId\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
@@ -24746,36 +24494,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_CronTasks_Module_Model\\:\\:\\$baseIndex has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_CronTasks_Module_Model\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_CronTasks_Module_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_CronTasks_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_CronTasks_Module_Model\\:\\:\\$nameFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method object\\:\\:setData\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -25028,24 +24746,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/CronTasks/views/EditAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getListViewEntries\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CronTasks/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getListViewHeaders\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CronTasks/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getModule\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CronTasks/views/List.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_CronTasks_List_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -25064,13 +24764,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/CronTasks/views/LogAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getId\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Currency/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:save\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Settings_Vtiger_Record_Model\\:\\:save\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Currency/actions/SaveAjax.php',
@@ -25094,22 +24788,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Currency/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_Currency_Module_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Currency/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Currency_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Currency/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Result of function transferCurrency \\(void\\) is used\\.$#',
 	'identifier' => 'function.void',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Currency/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'javascript\\:Settings…\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Settings/Currency/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'currencyid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
@@ -25154,24 +24842,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Currency/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Currency_Record_Model\\:\\:getId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Currency/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Currency_Record_Model\\:\\:getInstance\\(\\) should return Settings_Vtiger_Module_Model but returns Settings_Currency_Record_Model\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Currency/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Currency_Record_Model\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Currency/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Currency_Record_Model\\:\\:isDisabledRestricted\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -25210,12 +24880,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Currency_List_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Currency/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Currency_List_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Currency/views/List.php',
 ];
@@ -25352,18 +25016,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/CustomerPortal/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_CustomerPortal_Module_Model\\:\\:\\$max_sequence has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CustomerPortal/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_CustomerPortal_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CustomerPortal/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Settings_CustomerPortal_Module_Model\\:\\:\\$portalModules has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -25452,6 +25104,12 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/CustomerPortal/views/EditAjax.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\+" between int\\|string\\|null and 1 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/CustomerPortal/views/Index.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getContactRelatedModulesList\\(\\)\\.$#',
@@ -25676,12 +25334,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/DocumentsCompliance/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_DocumentsCompliance_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/DocumentsCompliance/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_EmailTemplates_Module_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -25692,24 +25344,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/EmailTemplates/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_EmailTemplates_Record_Model\\:\\:getId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/EmailTemplates/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_EmailTemplates_Record_Model\\:\\:getInstance\\(\\) should return Settings_Vtiger_Module_Model but returns Settings_EmailTemplates_Record_Model\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/EmailTemplates/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_EmailTemplates_Record_Model\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/EmailTemplates/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_EmailTemplates_List_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
@@ -26618,426 +26252,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/ExtensionStore/views/ExtensionStore.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Left side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.leftAlwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/actions/DeleteAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always false\\.$#',
-	'identifier' => 'booleanNot.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/actions/DeleteAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Right side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.rightAlwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/actions/DeleteAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'groupid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'groupname\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'roleid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'rolename\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'userlabel\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getAll\\(\\) has parameter \\$onlyActive with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getAllByGroup\\(\\) has parameter \\$groupModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getAllByGroup\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getAllByTypeForGroup\\(\\) has parameter \\$groupModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getDetailViewUrl\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getId\\(\\) should return float\\|int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Member_Model\\:\\:getName\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Settings_Groups_Record_Model\\:\\:setId\\(\\) expects float\\|int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of static method Settings_Groups_Member_Model\\:\\:getIdComponentsFromQualifiedId\\(\\) expects int\\|string, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$id of static method Settings_Groups_Member_Model\\:\\:getQualifiedId\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Groups_Member_Model\\:\\:\\$cvTables has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Groups_Member_Model\\:\\:\\$groupTables has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Groups_Member_Model\\:\\:\\$reportTables has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$tables might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 12,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Member.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Groups_Module_Model\\:\\:\\$baseIndex has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Groups_Module_Model\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Groups_Module_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Groups_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:isAdminUser\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Record_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Record_Model\\:\\:getDescription\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Record_Model\\:\\:getId\\(\\) should return float\\|int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Record_Model\\:\\:getInstance\\(\\) should return Settings_Groups_Record_Model but returns null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Record_Model\\:\\:getInstanceByName\\(\\) has parameter \\$excludedRecordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Record_Model\\:\\:getMembers\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Record_Model\\:\\:getName\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Record_Model\\:\\:getRecordLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Record_Model\\:\\:getUserNameList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Record_Model\\:\\:getUsersList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Record_Model\\:\\:recalculate\\(\\) has parameter \\$oldUsersList with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always false\\.$#',
-	'identifier' => 'booleanNot.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$value$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$grpId of function deleteGroupRelatedSharingRules expects int\\|string, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Settings_Groups_Record_Model\\:\\:setId\\(\\) expects float\\|int, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of static method Settings_Groups_Member_Model\\:\\:getIdComponentsFromQualifiedId\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$result of method PearDatabase\\:\\:query_result_rowdata\\(\\) expects \'\'\\|ADORecordSet\\|ADORecordSet_empty\\|false\\|null, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$result of static method Settings_Groups_Record_Model\\:\\:getInstanceFromQResult\\(\\) expects object, ADORecordSet\\|ADORecordSet_empty\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$seconds of function set_time_limit expects int, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$row of method PearDatabase\\:\\:query_result_rowdata\\(\\) expects int\\|string, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type float\\|int\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Groups_Record_Model\\:\\:\\$members has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getListViewLinks\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Detail_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$request of method Vtiger_View_Controller\\:\\:getViewer\\(\\) expects Vtiger_Request, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Groups_Detail_View\\:\\:\\$listViewLinks has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$record$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getListViewLinks\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_Edit_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$request of method Vtiger_View_Controller\\:\\:getViewer\\(\\) expects Vtiger_Request, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Groups_Edit_View\\:\\:\\$listViewLinks has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_List_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Groups_List_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Groups/views/List.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'day_type\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -27248,20 +26462,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Holidays/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_Holidays_Module_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Holidays/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Holidays_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Holidays/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type array\\<int\\|string, string\\|null\\>\\|false supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Holidays/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'javascript\\:Settings…\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Settings/Holidays/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot cast mixed to int\\.$#',
+	'identifier' => 'cast.int',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Holidays/models/Record.php',
 ];
@@ -27275,18 +26489,6 @@ $ignoreErrors[] = [
 	'message' => '#^Method Settings_Holidays_Record_Model\\:\\:getDisplayValue\\(\\) should return string but returns mixed\\.$#',
 	'identifier' => 'return.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Holidays/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Holidays_Record_Model\\:\\:getId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Holidays/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Holidays_Record_Model\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Holidays/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -27306,12 +26508,6 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Settings/Holidays/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getId\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LanguageConverter/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$recordModel in empty\\(\\) always exists and is not falsy\\.$#',
@@ -27350,18 +26546,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/LanguageConverter/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_LanguageConverter_Module_Model\\:\\:\\$baseIndex has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LanguageConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_LanguageConverter_Module_Model\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LanguageConverter/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Settings_LanguageConverter_Module_Model\\:\\:\\$cache has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
@@ -27369,24 +26553,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Settings_LanguageConverter_Module_Model\\:\\:\\$isLoaded has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LanguageConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_LanguageConverter_Module_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LanguageConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_LanguageConverter_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LanguageConverter/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_LanguageConverter_Module_Model\\:\\:\\$nameFields has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/LanguageConverter/models/Module.php',
@@ -27400,12 +26566,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_LanguageConverter_Record_Model\\:\\:getId\\(\\) should return int but returns mixed\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LanguageConverter/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LanguageConverter_Record_Model\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/LanguageConverter/models/Record.php',
 ];
@@ -27434,418 +26594,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/LanguageConverter/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Block_Model\\:\\:isAddCustomFieldEnabled\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$beforeBlockId might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Action\\:\\:getCustomFieldsCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Call to function is_array\\(\\) with non\\-falsy\\-string will always evaluate to false\\.$#',
+	'identifier' => 'function.impossibleType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Action\\:\\:replaceBlankColumn\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Action\\:\\:replaceBlankColumn\\(\\) has parameter \\$preSequence with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Action\\:\\:replaceBlankColumn\\(\\) has parameter \\$targetTable with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between mixed and null will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Static method Vtiger_Module_Model\\:\\:getInstance\\(\\) invoked with 2 parameters, 1 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Block_Model\\:\\:getAllForModule\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Block_Model\\:\\:getFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Block_Model\\:\\:getInstance\\(\\) has parameter \\$moduleInstance with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Block_Model\\:\\:getInstance\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Block_Model\\:\\:getLayoutBlockActiveFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Block_Model\\:\\:updateFieldSequenceNumber\\(\\) has parameter \\$blockFieldSequence with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Block.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$moduleInstance \\(false\\) of method Settings_LayoutEditor_Field_Model\\:\\:getInstanceFromBlockIdList\\(\\) is incompatible with type Vtiger_Module_Model\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Deprecated in PHP 8\\.0\\: Required parameter \\$blockId follows optional parameter \\$fieldIdsList\\.$#',
-	'identifier' => 'parameter.requiredAfterOptional',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:getDefaultFieldValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:getDefaultFieldValueToViewInV7FieldsLayOut\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:getDetailsForMove\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:getDetailsForMove\\(\\) has parameter \\$fieldIdsList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:getEditViewDisplayValue\\(\\) has parameter \\$skipConversion with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:getFieldInfo\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:getInstance\\(\\) should return Settings_LayoutEditor_Field_Model but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:getInstanceFromBlockIdList\\(\\) has parameter \\$blockId with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:getInstanceFromBlockIdList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:getInstanceFromFieldId\\(\\) has parameter \\$fieldId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:getInstanceFromFieldId\\(\\) has parameter \\$moduleTabId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:makeFieldActive\\(\\) has parameter \\$fieldIdsList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:move\\(\\) has parameter \\$fieldNewDetails with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Field_Model\\:\\:move\\(\\) has parameter \\$fieldOlderDetails with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_LayoutEditor_Field_Model\\:\\:\\$parentField has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_LayoutEditor_Field_Model\\:\\:\\$uitype_instance has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$blockIdsList might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:addField\\(\\) has parameter \\$fieldType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:addField\\(\\) has parameter \\$params with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:getAddFieldTypeInfo\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:getBlocks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:getEntityModulesList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:getFields\\(\\) has parameter \\$blockInstance with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:getFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:getRelations\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:getSupportedModules\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:getTypeDetailsForAddField\\(\\) has parameter \\$fieldType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:getTypeDetailsForAddField\\(\\) has parameter \\$params with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:isBlockSortableAllowed\\(\\) has parameter \\$blockName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:isFieldsSortableAllowed\\(\\) has parameter \\$blockName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:updateDuplicateHandling\\(\\) has parameter \\$fieldIdsList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:updateDuplicateHandling\\(\\) has parameter \\$rule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Module_Model\\:\\:updateDuplicateHandling\\(\\) has parameter \\$syncActionId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int, string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CRMEntity\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
-	'identifier' => 'isset.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_LayoutEditor_Module_Model\\:\\:\\$relationtype has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_LayoutEditor_Module_Model\\:\\:\\$supportedModules has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$moduleModel$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$type might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$uichekdata might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$uitype might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFieldInfo\\(\\) on Settings_LayoutEditor_Field_Model\\|true\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFields\\(\\) on class\\-string\\|object\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModuleBasicLinks\\(\\) on class\\-string\\|object\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Index_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LayoutEditor_Index_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$object_or_class of function method_exists expects object\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$request of method Vtiger_View_Controller\\:\\:getViewer\\(\\) expects Vtiger_Request, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/views/Index.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Leads_MappingDelete_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
@@ -27986,12 +26738,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Leads/models/Mapping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_Leads_Mapping_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Leads/models/Mapping.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Leads_Module_Model\\:\\:getFields\\(\\) has parameter \\$blockInstance with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -28064,12 +26810,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/LoginHistory/actions/ExportData.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getBasicListQuery\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LoginHistory/actions/ExportData.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'logout_time\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -28112,24 +26852,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/LoginHistory/actions/ExportData.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getListViewCount\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LoginHistory/actions/ListAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_LoginHistory_ListAjax_Action\\:\\:getListViewCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LoginHistory/actions/ListAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Vtiger_Module_Model\\:\\:\\$baseTable\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/Settings/LoginHistory/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of static method Vtiger_Functions\\:\\:realEscapeString\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -28170,30 +26892,6 @@ $ignoreErrors[] = [
 	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/LoginHistory/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_LoginHistory_Module_Model\\:\\:\\$baseIndex has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LoginHistory/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_LoginHistory_Module_Model\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LoginHistory/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_LoginHistory_Module_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LoginHistory/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_LoginHistory_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LoginHistory/models/Module.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_LoginHistory_Record_Model\\:\\:getAccessibleUsers\\(\\) has no return type specified\\.$#',
@@ -28532,12 +27230,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/MenuEditor/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_MenuEditor_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MenuEditor/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$extension on SimpleXMLElement\\|false\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 2,
@@ -28748,6 +27440,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/PBXManager/models/Module.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method Settings_PBXManager_Module_Model\\:\\:getMenuItem\\(\\) should return Settings_Vtiger_MenuItem_Model but returns Settings_Vtiger_MenuItem_Model\\|false\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/PBXManager/models/Module.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Settings_PBXManager_Module_Model\\:\\:getModule\\(\\) has parameter \\$raw with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -28775,18 +27473,6 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'parameters\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/PBXManager/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_PBXManager_Record_Model\\:\\:getId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/PBXManager/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_PBXManager_Record_Model\\:\\:getInstance\\(\\) should return Settings_Vtiger_Module_Model but returns Settings_PBXManager_Record_Model\\.$#',
-	'identifier' => 'return.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Settings/PBXManager/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -28856,36 +27542,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Parameters/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_Parameters_Module_Model\\:\\:\\$baseIndex has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Parameters/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Parameters_Module_Model\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Parameters/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Parameters_Module_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Parameters/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Parameters_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Parameters/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Parameters_Module_Model\\:\\:\\$nameFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Parameters/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Settings_Parameters_Record_Model\\:\\:\\$id\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 4,
@@ -28929,12 +27585,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Parameters_Record_Model\\:\\:getKey\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Parameters/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Parameters_Record_Model\\:\\:getName\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Parameters/models/Record.php',
@@ -29018,6 +27668,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/ListView.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset \'module\' might not exist on array\\{sourcefield\\: string\\|null, sourcefieldlabel\\: string\\|null, targetfield\\: string\\|null, targetfieldlabel\\: string\\|null, module\\?\\: string\\|null\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/ListView.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of static method Vtiger_DependencyPicklist\\:\\:getDependentPicklistFields\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -29026,24 +27682,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_PickListDependency_Module_Model\\:\\:getAvailablePicklists\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_PickListDependency_Module_Model\\:\\:\\$baseIndex has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_PickListDependency_Module_Model\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_PickListDependency_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/Module.php',
 ];
@@ -29068,18 +27706,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_PickListDependency_Record_Model\\:\\:getAllPickListFields\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_PickListDependency_Record_Model\\:\\:getDisplayValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_PickListDependency_Record_Model\\:\\:getDisplayValue\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/Record.php',
 ];
@@ -29180,6 +27806,30 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$sourceField of static method Vtiger_DependencyPicklist\\:\\:deletePickListDependencies\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$sourceField of static method Vtiger_DependencyPicklist\\:\\:getPickListDependency\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$targetField of static method Vtiger_DependencyPicklist\\:\\:deletePickListDependencies\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$targetField of static method Vtiger_DependencyPicklist\\:\\:getPickListDependency\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/PickListDependency/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Part \\$sourceField \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 2,
@@ -29250,654 +27900,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/PickListDependency/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method addPickListValues\\(\\) on bool\\|Vtiger_Module_Model\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getActualPicklistValues\\(\\) on bool\\|Vtiger_Module_Model\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getPickListTableName\\(\\) on bool\\|Vtiger_Module_Model\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method handleLabels\\(\\) on bool\\|Vtiger_Module_Model\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method remove\\(\\) on bool\\|Vtiger_Module_Model\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_SaveAjax_Action\\:\\:updateDefaultPicklistValues\\(\\) has parameter \\$newValue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_SaveAjax_Action\\:\\:updateDefaultPicklistValues\\(\\) has parameter \\$oldValue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_SaveAjax_Action\\:\\:updateDefaultPicklistValues\\(\\) has parameter \\$pickListFieldName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 11,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-list\\<string\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'columnindex\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'cvid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'fieldname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'groupid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'module\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'newvalue\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'oldvalue\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'queryid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'replacevalue\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'targetvalues\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'task\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'task_id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'test\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'value\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'value\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'valuetodelete\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'workflow_id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$field_value_mapping on array\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$data of function unserialize expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function array_key_exists expects array, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, list\\<mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 10,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function array_search expects array, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$oldValue \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$value \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/handlers/PickListHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'rolecount\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Field_Model\\:\\:getInstance\\(\\) should return Vtiger_Field_Model but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$fieldName$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$groupMode$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$roleIdList$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$params of method PearDatabase\\:\\:pquery\\(\\) expects array\\<mixed\\>\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$col of method PearDatabase\\:\\:query_result\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$fieldName \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'columnname\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'picklist_valueid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'tablename\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAllPickListValues invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Left side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.leftAlwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:addPickListValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:addPickListValues\\(\\) has parameter \\$newValue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:addPickListValues\\(\\) has parameter \\$rolesSelected with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:enableOrDisableValuesForRole\\(\\) has parameter \\$picklistFieldName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:enableOrDisableValuesForRole\\(\\) has parameter \\$roleIdList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:enableOrDisableValuesForRole\\(\\) has parameter \\$valuesToDisable with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:enableOrDisableValuesForRole\\(\\) has parameter \\$valuesToEnables with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:getAccessiblePicklistValues\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:getActualPicklistValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:getActualPicklistValues\\(\\) has parameter \\$pickListFieldName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:getActualPicklistValues\\(\\) has parameter \\$valueToDelete with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:getFieldsByType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:getFieldsByType\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:getPicklistColor\\(\\) should return string but returns string\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:getPicklistColorByValue\\(\\) should return string but returns string\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:getPicklistColorMap\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:getTextColor\\(\\) has parameter \\$hexcolor with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:handleLabels\\(\\) has parameter \\$newValues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:handleLabels\\(\\) has parameter \\$oldValues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:remove\\(\\) has parameter \\$pickListFieldName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:remove\\(\\) has parameter \\$replaceValueId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:remove\\(\\) has parameter \\$valueToDeleteId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:renamePickListValues\\(\\) has parameter \\$newValue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:renamePickListValues\\(\\) has parameter \\$oldValue with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:renamePickListValues\\(\\) has parameter \\$pickListFieldName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:renamePickListValues\\(\\) has parameter \\$rolesList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:updatePicklistColor\\(\\) has parameter \\$pickListFieldName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:updateSequence\\(\\) has parameter \\$pickListFieldName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:updateSequence\\(\\) has parameter \\$picklistValues with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Module_Model\\:\\:updateSequence\\(\\) has parameter \\$rolesList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$result of method PearDatabase\\:\\:query_result\\(\\) is passed by reference, so it expects variables only\\.$#',
-	'identifier' => 'argument.byRef',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$stream of function fclose expects resource, resource\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$stream of function fwrite expects resource, resource\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int, string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between \'\'\\|\'0\' and null will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$jsLanguageStrings$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$color might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$columnName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$languageStrings in empty\\(\\) always exists and is always falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$pickListColorMap might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$valueDetail in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFieldsByType\\(\\) on bool\\|Vtiger_Module_Model\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getSettingLinks\\(\\) on bool\\|Vtiger_Module_Model\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Index_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Picklist_Index_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$defaultField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Field_Model\\:\\:getNonEditablePicklistValues\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/views/IndexAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFieldsByType\\(\\) on bool\\|Vtiger_Module_Model\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/views/IndexAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Field_Model\\:\\:getEditablePicklistValues\\(\\) invoked with 1 parameter, 0 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Picklist/views/IndexAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Field_Model\\:\\:getPicklistValues\\(\\) invoked with 2 parameters, 0 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Picklist/views/IndexAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Settings_Potentials_MappingDelete_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
@@ -29996,12 +27998,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Potentials/models/Mapping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Settings_Potentials_Mapping_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Potentials/models/Mapping.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Settings_Potentials_Module_Model\\:\\:getRestrictedUitypes\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -30038,652 +28034,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Potentials/views/MappingEdit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Left side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.leftAlwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/actions/Delete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Right side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.rightAlwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/actions/Delete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Module_Model\\:\\:getNonVisibleModulesList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Profiles_Module_Model\\:\\:\\$baseIndex has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Profiles_Module_Model\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Profiles_Module_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Profiles_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Base_Model\\:\\:getId\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_a\\(\\) with \\*NEVER\\* and \'Vtiger_Module_Model\' will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_object\\(\\) with string will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'fields\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getAllByRole\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getDescription\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getGlobalPermissions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getId\\(\\) should return float\\|int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getInstanceById\\(\\) should return Settings_Profiles_Record_Model but returns Vtiger_Base_Model\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getInstanceById\\(\\) should return Settings_Profiles_Record_Model but returns null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getInstanceByName\\(\\) has parameter \\$excludedRecordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getInstanceByName\\(\\) has parameter \\$profileName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getInstanceFromQResult\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getModuleFieldPermissionValue\\(\\) has parameter \\$field with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getModulePermissions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getName\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getProfileActionPermissions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getProfileTabFieldModel\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getProfileTabFieldModel\\(\\) has parameter \\$field with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getProfileTabFieldPermissions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getProfileTabModel\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getProfileTabPermissions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getProfileUtilityPermissions\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getRecordLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:getUsersList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:hasModuleActionPermission\\(\\) has parameter \\$action with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:hasModuleFieldPermission\\(\\) has parameter \\$field with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:hasModuleFieldWritePermission\\(\\) has parameter \\$field with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:isModuleFieldLocked\\(\\) has parameter \\$field with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:save\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:saveModulePermissions\\(\\) has parameter \\$permissions with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:setId\\(\\) should return float\\|int but returns \\$this\\(Settings_Profiles_Record_Model\\)\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:tranformInputPermissionValue\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$profileId$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Settings_Profiles_Record_Model\\:\\:setId\\(\\) expects int\\|string, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$seconds of function set_time_limit expects int, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Profiles_Record_Model\\:\\:\\$fieldLockedUiTypes has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Profiles_Record_Model\\:\\:\\$global_permissions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Profiles_Record_Model\\:\\:\\$module_permissions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Profiles_Record_Model\\:\\:\\$profile_action_permissions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Profiles_Record_Model\\:\\:\\$profile_tab_field_permissions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Profiles_Record_Model\\:\\:\\$profile_tab_permissions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Profiles_Record_Model\\:\\:\\$profile_utility_permissions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Edit_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_EditAjax_View\\:\\:getContents\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/views/EditAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_EditAjax_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/views/EditAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_List_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_List_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Profiles/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getDefaultUrl\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/actions/Delete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Left side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.leftAlwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/actions/Delete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Right side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.rightAlwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/actions/Delete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getDefaultUrl\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Base_Model\\:\\:save\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Left side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.leftAlwaysTrue',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Roles/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Profiles_Record_Model\\:\\:recalculate\\(\\) invoked with 1 parameter, 0 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Roles_Module_Model\\:\\:\\$baseIndex has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Roles_Module_Model\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Roles_Module_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Roles_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Settings_Roles_Record_Model\\:\\:getListViewEditUrl\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\<0, max\\> on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getAllChildren\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getBaseRole\\(\\) should return Settings_Roles_Record_Model but returns null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getChildren\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getDepth\\(\\) should return float\\|int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getDirectlyRelatedProfileId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getId\\(\\) should return float\\|int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getInstanceById\\(\\) should return Settings_Roles_Record_Model but returns null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getInstanceByName\\(\\) has parameter \\$excludedRecordId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getName\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getParentRoleString\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getProfileIdList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getProfiles\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getRecordLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getSameLevelRoles\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getUserNameList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:getUsers\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Record_Model\\:\\:setParent\\(\\) has parameter \\$parentRole with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$result of method PearDatabase\\:\\:query_result_rowdata\\(\\) expects \'\'\\|ADORecordSet\\|ADORecordSet_empty\\|false\\|null, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$result of static method Settings_Roles_Record_Model\\:\\:getInstanceFromQResult\\(\\) expects object, ADORecordSet\\|ADORecordSet_empty\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 7,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$roleId of function deleteRoleRelatedSharingRules expects string, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$roleId of function getParentRole expects string, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$roleId of static method Settings_Profiles_Record_Model\\:\\:getAllByRole\\(\\) expects string, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$roleId of static method Settings_Roles_Record_Model\\:\\:getInstanceById\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of function createUserPrivilegesfile expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of function createUserSharingPrivilegesfile expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$row of method PearDatabase\\:\\:query_result_rowdata\\(\\) expects int\\|string, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type float\\|int\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Roles_Record_Model\\:\\:\\$children has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Roles_Record_Model\\:\\:\\$parent has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Roles_Record_Model\\:\\:\\$profiles has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Index_View\\:\\:getHeaderCss\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Index_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Roles_Popup_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Roles/views/Popup.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method getEditableFields\\(\\) on Settings_SMSNotifier_Record_Model\\|false\\.$#',
@@ -30788,332 +28142,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/SMSNotifier/views/EditAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method delete\\(\\) on array\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/actions/IndexAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method save\\(\\) on array\\|Settings_SharingAccess_Rule_Model\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/actions/IndexAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method set\\(\\) on array\\|Settings_SharingAccess_Rule_Model\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/actions/IndexAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method save\\(\\) on bool\\|Settings_SharingAccess_Module_Model\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method set\\(\\) on bool\\|Settings_SharingAccess_Module_Model\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Action_Model\\:\\:getAll\\(\\) has parameter \\$configurable with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Action_Model\\:\\:getId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Action_Model\\:\\:getInstance\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Action_Model\\:\\:getInstanceFromQResult\\(\\) has parameter \\$result with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Action_Model\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Action_Model\\:\\:isModuleEnabled\\(\\) has parameter \\$module with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_SharingAccess_Action_Model\\:\\:\\$nonConfigurableActions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Action.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'editstatus\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'permission\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'tabid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Module_Model\\:\\:getAll\\(\\) has parameter \\$editable with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Module_Model\\:\\:getAll\\(\\) has parameter \\$presence with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Module_Model\\:\\:getAll\\(\\) has parameter \\$restrictedModulesList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Module_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Module_Model\\:\\:getDependentModules\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Module_Model\\:\\:getPermissionValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Module_Model\\:\\:getRules\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Module_Model\\:\\:getSharingRules\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$seconds of function set_time_limit expects int, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of function createUserSharingPrivilegesfile expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Settings_SharingAccess_Rule_Model\\:\\:getIdComponents\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'shareid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'source_member\' on 0\\|0\\.0\\|\'\'\\|\'0\'\\|array\\{\\}\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getId\\(\\) on bool\\|Settings_SharingAccess_Module_Model\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getId\\(\\) on string\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getAllByModule\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getId\\(\\) should return float\\|int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getInstance\\(\\) has parameter \\$ruleId with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getInstance\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getInstance\\(\\) should return array but returns Settings_SharingAccess_Rule_Model\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getInstance\\(\\) should return array but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getRecordLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getRuleComponents\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getRuleType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getSourceDetailViewUrl\\(\\) should return string\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getSourceMember\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getTargetDetailViewUrl\\(\\) should return string\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Rule_Model\\:\\:getTargetMember\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of static method Settings_SharingAccess_RuleMember_Model\\:\\:getIdComponentsFromQualifiedId\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of method Settings_SharingAccess_Rule_Model\\:\\:setModuleFromInstance\\(\\) expects bool\\|Settings_SharingAccess_Module_Model, Vtiger_Module_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$id of static method Settings_SharingAccess_RuleMember_Model\\:\\:getQualifiedId\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_SharingAccess_Rule_Model\\:\\:\\$allPermissions has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_SharingAccess_Rule_Model\\:\\:\\$dataShareTableColArr has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_SharingAccess_Rule_Model\\:\\:\\$module has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_SharingAccess_Rule_Model\\:\\:\\$ruleMemberToRelationMapping has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_SharingAccess_Rule_Model\\:\\:\\$rule_details has no type specified\\.$#',
-	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/Rule.php',
 ];
@@ -31130,122 +28160,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'groupid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'groupname\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'roleid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'rolename\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_RuleMember_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_RuleMember_Model\\:\\:getId\\(\\) should return float\\|int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_RuleMember_Model\\:\\:getName\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_RuleMember_Model\\:\\:getQualifiedId\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$id of static method Settings_SharingAccess_RuleMember_Model\\:\\:getQualifiedId\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_Index_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SharingAccess_IndexAjax_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/views/IndexAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$moduleModel of static method Settings_SharingAccess_Rule_Model\\:\\:getAllByModule\\(\\) expects Vtiger_Module_Model, bool\\|Settings_SharingAccess_Module_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SharingAccess/views/IndexAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Tags_Module_Model\\:\\:\\$baseIndex has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Tags/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Tags_Module_Model\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Tags/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Tags_Module_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Tags/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Tags_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Tags/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Tags_Module_Model\\:\\:\\$nameFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Tags/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Tags_Record_Model\\:\\:getId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Tags/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Tags_Record_Model\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Binary operation "\\." between \'index\\.php\\?module…\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Tags/models/Record.php',
 ];
@@ -31274,1600 +28190,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Tags/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'size\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'tmp_name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'type\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getEditViewUrl\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFields\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getIndexViewUrl\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method save\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method saveLogo\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method set\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$filename of function file_get_contents expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$filename of function mime_content_type expects resource\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$saveLogo might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CompanyDetailsSave.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between string and true will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/ConfigEditorSaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_CustomRecordNumberingAjax_Action\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/CustomRecordNumberingAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getListViewCount\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/ListAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ListAjax_Action\\:\\:getListViewCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/ListAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getData\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/OutgoingServerSaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:loadDefaultValues\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/OutgoingServerSaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:save\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/OutgoingServerSaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setData\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/OutgoingServerSaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Response\\:\\:setError\\(\\) invoked with 0 parameters, 1\\-3 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/TaxAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$chargeId of static method Inventory_Charges_Model\\:\\:getChargeModel\\(\\) expects int\\|string\\|false, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/TaxAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of static method Inventory_TaxRecord_Model\\:\\:getInstanceById\\(\\) expects int\\|string, int\\|string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/TaxAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of static method Inventory_TaxRecord_Model\\:\\:getInstanceById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/TaxAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/TaxAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$taxRegionId of static method Inventory_TaxRegion_Model\\:\\:getRegionModel\\(\\) expects int\\|string\\|false, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/TaxAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Static method Settings_Vtiger_TermsAndConditions_Model\\:\\:getInstance\\(\\) invoked with 0 parameters, 1 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/TermsAndConditionsSaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/UpdateCompanyLogo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'size\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/UpdateCompanyLogo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'tmp_name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/UpdateCompanyLogo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'type\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/UpdateCompanyLogo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getIndexViewUrl\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/UpdateCompanyLogo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method save\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/UpdateCompanyLogo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method saveLogo\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/UpdateCompanyLogo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method set\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/UpdateCompanyLogo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$filename of function file_get_contents expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/UpdateCompanyLogo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/UpdateCompanyLogo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/UpdateCompanyLogo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Announcement.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'index\\.php\\?module…\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
+	'message' => '#^Property Settings_Vtiger_CompanyDetails_Model\\:\\:\\$listFields \\(array\\<string, string\\>\\) does not accept default value of type array\\<int, string\\>\\.$#',
+	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \'/\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method Settings_Vtiger_CompanyDetails_Model\\:\\:getFields\\(\\) on a separate line has no effect\\.$#',
-	'identifier' => 'method.resultUnused',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'tmp_name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_CompanyDetails_Model\\:\\:getFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_CompanyDetails_Model\\:\\:saveLogo\\(\\) has parameter \\$logoName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$from of function move_uploaded_file expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_CompanyDetails_Model\\:\\:\\$baseIndex has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_CompanyDetails_Model\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_CompanyDetails_Model\\:\\:\\$companyBasicFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_CompanyDetails_Model\\:\\:\\$companySocialLinks has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_CompanyDetails_Model\\:\\:\\$fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_CompanyDetails_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_CompanyDetails_Model\\:\\:\\$logoPath has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_CompanyDetails_Model\\:\\:\\$logoSupportedFormats has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_CompanyDetails_Model\\:\\:\\$nameFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\*" between mixed and 1048576 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'/\\\\\\\\\\$\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'\\?module\\=Vtiger…\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "/" between string and 1048576 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ConfigModule_Model\\:\\:getEditableFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ConfigModule_Model\\:\\:getPicklistValues\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ConfigModule_Model\\:\\:getViewableData\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ConfigModule_Model\\:\\:readFile\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ConfigModule_Model\\:\\:validateFieldValues\\(\\) has parameter \\$updatedFields with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ConfigModule_Model\\:\\:validateFieldValues\\(\\) should return string but returns true\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$num of function round expects float\\|int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$stream of function fclose expects resource, resource\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$stream of function fwrite expects resource, resource\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function ltrim expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$updatedFields of method Settings_Vtiger_ConfigModule_Model\\:\\:validateFieldValues\\(\\) expects array, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match_all expects string, array given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, float\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_ConfigModule_Model\\:\\:\\$completeData has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_ConfigModule_Model\\:\\:\\$data has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_ConfigModule_Model\\:\\:\\$fileName has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between string and true will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ConfigModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModuleSeqInfo\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CustomRecordNumberingModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method setModuleSeqNumber\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CustomRecordNumberingModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method updateMissingSeqNumber\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CustomRecordNumberingModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_CustomRecordNumberingModule_Model\\:\\:getModuleCustomNumberingData\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CustomRecordNumberingModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_CustomRecordNumberingModule_Model\\:\\:getSupportedModules\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CustomRecordNumberingModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_CustomRecordNumberingModule_Model\\:\\:setModuleSequence\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CustomRecordNumberingModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_CustomRecordNumberingModule_Model\\:\\:updateRecordsWithSequence\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CustomRecordNumberingModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$moduleName of static method Settings_Vtiger_CustomRecordNumberingModule_Model\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CustomRecordNumberingModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$tabId of static method Settings_Vtiger_CustomRecordNumberingModule_Model\\:\\:getInstance\\(\\) expects bool\\|int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CustomRecordNumberingModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_CustomRecordNumberingModule_Model\\:\\:\\$focus has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CustomRecordNumberingModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$modulesModels might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CustomRecordNumberingModule.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \' ORDER BY \' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getBaseTable\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getListFields\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getParentName\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:hasCreatePermissions\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:isPagingSupported\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:getId\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setData\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setModule\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\<1, max\\> on non\\-empty\\-list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ListView_Model\\:\\:getBasicLinks\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ListView_Model\\:\\:getListViewCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ListView_Model\\:\\:getListViewEntries\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ListView_Model\\:\\:getListViewHeaders\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_ListView_Model\\:\\:\\$module has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$moduleModel$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Menu_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Menu.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Menu_Model\\:\\:getId\\(\\) should return float\\|int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Menu.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Menu_Model\\:\\:getInstance\\(\\) should return Settings_Vtiger_Menu_Model but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Menu.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Menu_Model\\:\\:getInstanceById\\(\\) should return Settings_Vtiger_Menu_Model but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Menu.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Menu_Model\\:\\:getInstanceFromArray\\(\\) has parameter \\$valueMap with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Menu.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Menu_Model\\:\\:getItems\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Menu.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Menu_Model\\:\\:getLabel\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Menu.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Menu_Model\\:\\:getMenuItems\\(\\) should return Settings_Vtiger_MenuItem_Model but returns array\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Menu.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$valueMap of static method Settings_Vtiger_Menu_Model\\:\\:getInstanceFromArray\\(\\) expects array, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Menu.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_Menu_Model\\:\\:\\$menuId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Menu.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_Menu_Model\\:\\:\\$menusTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Menu.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined static property Settings_Vtiger_MenuItem_Model\\:\\:\\$itemsId\\.$#',
-	'identifier' => 'staticProperty.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-array will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'blockid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$menuModel \\(false\\) of method Settings_Vtiger_MenuItem_Model\\:\\:getAll\\(\\) is incompatible with type Settings_Vtiger_Menu_Model\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$menuModel \\(false\\) of method Settings_Vtiger_MenuItem_Model\\:\\:getInstance\\(\\) is incompatible with type Settings_Vtiger_Menu_Model\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$menuModel \\(false\\) of method Settings_Vtiger_MenuItem_Model\\:\\:getInstanceById\\(\\) is incompatible with type Settings_Vtiger_Menu_Model\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\!\\= between Settings_Vtiger_Menu_Model and false will always evaluate to true\\.$#',
-	'identifier' => 'notEqual.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_MenuItem_Model\\:\\:getAll\\(\\) has parameter \\$onlyActive with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_MenuItem_Model\\:\\:getAll\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_MenuItem_Model\\:\\:getId\\(\\) should return float\\|int but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_MenuItem_Model\\:\\:getInstance\\(\\) should return Settings_Vtiger_MenuItem_Model but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_MenuItem_Model\\:\\:getInstanceById\\(\\) should return Settings_Vtiger_MenuItem_Model but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_MenuItem_Model\\:\\:getInstanceFromArray\\(\\) has parameter \\$valueMap with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_MenuItem_Model\\:\\:getPinnedItems\\(\\) has parameter \\$fieldList with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_MenuItem_Model\\:\\:getPinnedItems\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$name$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$menuId of method Settings_Vtiger_MenuItem_Model\\:\\:setMenu\\(\\) expects float\\|int, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$pinned of method Settings_Vtiger_MenuItem_Model\\:\\:updatePinStatus\\(\\) expects bool, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$valueMap of static method Settings_Vtiger_MenuItem_Model\\:\\:getInstanceFromArray\\(\\) expects array, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_MenuItem_Model\\:\\:\\$itemId has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_MenuItem_Model\\:\\:\\$itemsTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_MenuItem_Model\\:\\:\\$menu has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/MenuItem.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getActiveBlockName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getBaseIndex\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getBaseTable\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getInstance\\(\\) should return Settings_Vtiger_Module_Model but returns object\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getListFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getMenuItems\\(\\) has parameter \\$menu with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getMenuItems\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getMenus\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getModuleIcon\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getName\\(\\) has parameter \\$includeParentIfExists with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getNameFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getSettingsActiveBlock\\(\\) has parameter \\$viewName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getSettingsMenuItem\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getSettingsMenuListForNonAdmin\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:getUtilityActionsNames\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Module_Model\\:\\:setListFields\\(\\) has parameter \\$fieldNames with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$menuModel of static method Settings_Vtiger_MenuItem_Model\\:\\:getAll\\(\\) expects Settings_Vtiger_Menu_Model, Settings_Vtiger_Menu_Model\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_Module_Model\\:\\:\\$baseIndex has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_Module_Model\\:\\:\\$baseTable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_Module_Model\\:\\:\\$listFieldModels has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_Module_Model\\:\\:\\$listFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_Module_Model\\:\\:\\$max_sequence has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_Module_Model\\:\\:\\$name has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_Module_Model\\:\\:\\$nameFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$whereCondition$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'\\?module\\=Vtiger…\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/OutgoingServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/OutgoingServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_OutgoingServer_Model\\:\\:isDefaultSettingLoaded\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/OutgoingServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_OutgoingServer_Model\\:\\:save\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/OutgoingServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$from_name of function send_mail expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/OutgoingServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_OutgoingServer_Model\\:\\:\\$defaultLoaded has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/OutgoingServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$mail_status might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/OutgoingServer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Empty array passed to foreach\\.$#',
-	'identifier' => 'foreach.emptyArray',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Record_Model\\:\\:getDisplayValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Record_Model\\:\\:getDisplayValue\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Record_Model\\:\\:getId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Record_Model\\:\\:getInstance\\(\\) should return Settings_Vtiger_Module_Model but returns object\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Record_Model\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Record_Model\\:\\:getRecordLinks\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setData\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Systems.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Constant self not found\\.$#',
-	'identifier' => 'constant.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Systems.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Systems_Model\\:\\:getId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Systems.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Systems_Model\\:\\:save\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/Systems.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TaxRecord_Model\\:\\:__construct\\(\\) has parameter \\$values with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TaxRecord_Model\\:\\:addTax\\(\\) with return type void returns int\\|false but should not return anything\\.$#',
-	'identifier' => 'return.void',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TaxRecord_Model\\:\\:checkDuplicate\\(\\) has parameter \\$excludedIds with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TaxRecord_Model\\:\\:checkDuplicate\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TaxRecord_Model\\:\\:getId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TaxRecord_Model\\:\\:getInstanceById\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TaxRecord_Model\\:\\:getName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TaxRecord_Model\\:\\:getTax\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TaxRecord_Model\\:\\:getType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TaxRecord_Model\\:\\:save\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TaxRecord_Model\\:\\:setType\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$sh$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$taxlabel$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$taxvalue$#',
-	'identifier' => 'parameter.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_TaxRecord_Model\\:\\:\\$type has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method Settings_Vtiger_TaxRecord_Model\\:\\:addTax\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'method.void',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TermsAndConditions_Model\\:\\:getText\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TermsAndConditions.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TermsAndConditions_Model\\:\\:getType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TermsAndConditions.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TermsAndConditions_Model\\:\\:setText\\(\\) has parameter \\$text with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/models/TermsAndConditions.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_AnnouncementEdit_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/AnnouncementEdit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_AnnouncementEdit_View\\:\\:getPageTitle\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/AnnouncementEdit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_CompanyDetails_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_CompanyDetails_View\\:\\:getPageTitle\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_CompanyDetailsEdit_View\\:\\:getPageTitle\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/CompanyDetailsEdit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ConfigEditorDetail_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/ConfigEditorDetail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ConfigEditorDetail_View\\:\\:getPageTitle\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/ConfigEditorDetail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ConfigEditorEdit_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/ConfigEditorEdit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ConfigEditorEdit_View\\:\\:getPageTitle\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/ConfigEditorEdit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_CustomRecordNumbering_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/CustomRecordNumbering.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_CustomRecordNumbering_View\\:\\:getPageTitle\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/CustomRecordNumbering.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getHeaderScripts\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Extension.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method process\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Extension.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Extension_View\\:\\:getExtensionLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Extension.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Extension_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Extension.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFields\\(\\) on class\\-string\\|object\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModuleBasicLinks\\(\\) on class\\-string\\|object\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Index_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Index_View\\:\\:getPageTitle\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Index_View\\:\\:getSelectedFieldFromModule\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_Index_View\\:\\:getSelectedFieldFromModule\\(\\) has parameter \\$menuModels with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$object_or_class of function method_exists expects object\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$request of method Vtiger_View_Controller\\:\\:getViewer\\(\\) expects Vtiger_Request, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getListViewCount\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getListViewEntries\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getListViewHeaders\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getListViewLinks\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getModule\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_List_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$request of method Vtiger_View_Controller\\:\\:getViewer\\(\\) expects Vtiger_Request, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_List_View\\:\\:\\$listViewCount has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_List_View\\:\\:\\$listViewEntries has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_List_View\\:\\:\\$listViewHeaders has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_List_View\\:\\:\\$listViewLinks has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Settings_Vtiger_List_View\\:\\:\\$pagingModel has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getListViewCount\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/ListAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ListAjax_View\\:\\:getListViewCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/ListAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ListMenu_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/ListMenu.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_ListUI5_View\\:\\:getUI5EmbedURL\\(\\) should return string\\|null but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/ListUI5.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_OutgoingServerDetail_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/OutgoingServerDetail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_OutgoingServerDetail_View\\:\\:getPageTitle\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/OutgoingServerDetail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_OutgoingServerEdit_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/OutgoingServerEdit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_OutgoingServerEdit_View\\:\\:getPageTitle\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/OutgoingServerEdit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TaxIndex_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/TaxIndex.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TaxIndex_View\\:\\:getPageTitle\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/TaxIndex.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TermsAndConditionsEdit_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/TermsAndConditionsEdit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_Vtiger_TermsAndConditionsEdit_View\\:\\:getPageTitle\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/TermsAndConditionsEdit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_UI5Embed_View\\:\\:getUI5EmbedURL\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/views/UI5Embed.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$remoteip of function recaptcha_check_answer expects string, mixed given\\.$#',
@@ -33178,6 +28510,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Workflows/actions/TaskAjax.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getName\\(\\) on Settings_Groups_Record_Model\\|null\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Workflows/actions/TaskAjax.php',
 ];
@@ -33740,6 +29078,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Workflows/views/EditTask.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot call method getId\\(\\) on Settings_Groups_Record_Model\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Workflows/views/EditTask.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, string\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -33791,6 +29135,12 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 3,
+	'path' => __DIR__ . '/modules/Settings/Workflows/views/EditV7Task.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getId\\(\\) on Settings_Groups_Record_Model\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Workflows/views/EditV7Task.php',
 ];
 $ignoreErrors[] = [
@@ -34562,9 +29912,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method isPrivate\\(\\) on Settings_SharingAccess_Module_Model\\|true\\.$#',
+	'message' => '#^Cannot call method get\\(\\) on Settings_Roles_Record_Model\\|null\\.$#',
 	'identifier' => 'method.nonObject',
-	'count' => 2,
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Users/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getAllChildren\\(\\) on Settings_Roles_Record_Model\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot call method getSameLevelRoles\\(\\) on Settings_Roles_Record_Model\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -34622,12 +29984,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$roleId of static method Settings_Roles_Record_Model\\:\\:getInstanceById\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Users/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<string, mixed\\>\\|TrackableObject given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -34640,10 +29996,46 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of static method Settings_Vtiger_Menu_Model\\:\\:getInstanceById\\(\\) expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/views/Calendar.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/views/Calendar.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Users_ChangePassword_View\\:\\:getUI5EmbedURL\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/views/ChangePassword.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of static method Settings_Vtiger_Menu_Model\\:\\:getInstanceById\\(\\) expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/views/Detail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/views/Detail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of static method Settings_Vtiger_Menu_Model\\:\\:getInstanceById\\(\\) expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/views/Edit.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/views/Edit.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$username of static method Users_MultiFactorAuthentication_Helper\\:\\:getQRcodeUrl\\(\\) expects string, mixed given\\.$#',
@@ -34706,8 +30098,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/views/MultiFactorAuthLogin.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of static method Settings_Vtiger_Menu_Model\\:\\:getInstanceById\\(\\) expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/views/PreferenceDetail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/views/PreferenceDetail.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:getTagCloudStatus\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/views/PreferenceEdit.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of static method Settings_Vtiger_Menu_Model\\:\\:getInstanceById\\(\\) expects int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/views/PreferenceEdit.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/views/PreferenceEdit.php',
 ];

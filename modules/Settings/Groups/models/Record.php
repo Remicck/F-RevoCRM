@@ -16,20 +16,23 @@ require_once 'include/events/include.inc';
 class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, array<string, Settings_Groups_Member_Model>>|null メンバーの種類（Users・Groups・Roles・RoleAndSubordinates）=> 修飾 ID => メンバー */
 	public $members;
 
 	/**
 	 * Function to get the Id
-	 * @return int|float Group Id
+	 * @return int|string|null Group Id（DB から読んだときは文字列、新規保存時は採番した int、未保存は null）
 	 */
 	public function getId() {
-		return $this->get('groupid');
+		/** @var int|string|null $id */
+		$id = $this->get('groupid');
+		return $id;
 	}
 
 	/**
 	 * Function to set the Id
-	 * @param int|float $id Group Id
-	 * @return mixed instance
+	 * @param int|string|false $id Group Id
+	 * @return $this instance
 	 */
 	public function setId($id) {
 		return $this->set('groupid', $id);
@@ -37,18 +40,22 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Group Name
-	 * @return string
+	 * @return string|null
 	 */
 	public function getName() {
-		return $this->get('groupname');
+		/** @var string|null $name */
+		$name = $this->get('groupname');
+		return $name;
 	}
 
 	/**
 	 * Function to get the description of the group
-	 * @return string
+	 * @return string|null
 	 */
 	public function getDescription() {
-		return $this->get('description');
+		/** @var string|null $description */
+		$description = $this->get('description');
+		return $description;
 	}
 
 	/**
@@ -77,7 +84,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get all the members of the groups
-	 * @return array Settings_Profiles_Record_Model instances
+	 * @return array<string, array<string, Settings_Groups_Member_Model>> Settings_Groups_Member_Model instances
 	 */
 	public function getMembers() {
 		if (!$this->members) {
@@ -111,6 +118,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 		}
 		$db->pquery($sql, $params);
 
+		/** @var list<string>|string|null $members 修飾 ID（'Users:5' など）の配列 */
 		$members = $this->get('group_members');
 		if (is_array($members)) {
 			$db->pquery('DELETE FROM vtiger_users2group WHERE groupid=?', array($groupId));
@@ -146,11 +154,13 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to recalculate user priviliges files
-	 * @param array $oldUsersList
+	 * @param array<int|string, Users_Record_Model> $oldUsersList
 	 * @return void
 	 */
 	public function recalculate($oldUsersList) {
-		set_time_limit(vglobal('php_max_execution_time'));
+		/** @var int $maxExecutionTime config.inc.php の $php_max_execution_time */
+		$maxExecutionTime = vglobal('php_max_execution_time');
+		set_time_limit($maxExecutionTime);
 		require_once('modules/Users/CreateUserPrivilegeFile.php');
 
 		$userIdsList = array();
@@ -171,22 +181,28 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to get all users related to this group
 	 * @param bool $nonAdmin true/false
-	 * @return array Users models list <Users_Record_Model>
+	 * @return array<int|string, Users_Record_Model> Users models list <Users_Record_Model>
 	 */
 	public function getUsersList($nonAdmin = false) {
 		$userIdsList = $usersList = array();
+		/** @var array<int|string, string> $userIdsList 数字の ID は int のキーになる */
 		$members = $this->getMembers();
 
 		foreach ($members['Users'] as $memberModel) {
+			/** @var string $userId vtiger_users.id */
 			$userId = $memberModel->get('userId');
 			$userIdsList[$userId] = $userId;
 		}
 
 		foreach ($members['Groups'] as $memberModel) {
 			$groupModel = Settings_Groups_Record_Model::getInstance($memberModel->get('groupId'));
+			if (!$groupModel) {
+				throw new Error('Group not found');
+			}
 			$groupMembers = $groupModel->getMembers();
 
 			foreach ($groupMembers['Users'] as $groupMemberModel) {
+				/** @var string $userId vtiger_users.id */
 				$userId = $groupMemberModel->get('userId');
 				$userIdsList[$userId] = $userId;
 			}
@@ -217,6 +233,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 		}
 
 		foreach ($userIdsList as $userId) {
+			/** @var Users_Record_Model $userRecordModel モジュール名 Users を渡すので Users_Record_Model になる */
 			$userRecordModel = Users_Record_Model::getInstanceById($userId, 'Users');
 			if ($nonAdmin && $userRecordModel->isAdminUser()) {
 				continue;
@@ -227,12 +244,14 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param Settings_Groups_Record_Model $transferToGroup
+	 * @param Settings_Groups_Record_Model|Users_Record_Model $transferToGroup 移行先のグループまたはユーザー
 	 * @return void
 	 */
 	protected function transferOwnership($transferToGroup) {
 		$db = PearDatabase::getInstance();
+		/** @var int|string $groupId 削除するグループは保存済み */
 		$groupId = $this->getId();
+		/** @var int|string $transferGroupId 移行先は保存済みのグループかユーザー */
 		$transferGroupId = $transferToGroup->getId();
 
 		$query = 'UPDATE vtiger_crmentity SET smownerid=? WHERE smownerid=?';
@@ -256,17 +275,21 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 			$newOwnerModel = Users_Record_Model::getInstanceById($transferGroupId, 'Users');
 		}
 		$ownerModel = $this->getInstance($groupId);
+		if (!$ownerModel) {
+			throw new Error('Group not found: '.$groupId);
+		}
 		vtws_transferOwnershipForWorkflowTasks($ownerModel, $newOwnerModel);
         vtws_updateWebformsRoundrobinUsersLists($groupId, $transferGroupId);
 	}
 
 	/**
 	 * Function to delete the group
-	 * @param Settings_Groups_Record_Model $transferToGroup
+	 * @param Settings_Groups_Record_Model|Users_Record_Model $transferToGroup 移行先のグループまたはユーザー
 	 * @return void
 	 */
 	public function delete($transferToGroup) {
 		$db = PearDatabase::getInstance();
+		/** @var int|string $groupId 削除するグループは保存済み */
 		$groupId = $this->getId();
 		$transferGroupId = $transferToGroup->getId();
 
@@ -294,7 +317,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the list view actions for the record
-	 * @return array - Associate array of Vtiger_Link_Model instances
+	 * @return list<Vtiger_Link_Model> - Associate array of Vtiger_Link_Model instances
 	 */
 	public function getRecordLinks() {
 
@@ -322,12 +345,13 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the instance of Groups record model from query result
-	 * @param object $result
-	 * @param int|float $rowNo
+	 * @param ADORecordSet|ADORecordSet_empty|false $result
+	 * @param int $rowNo
 	 * @return Settings_Groups_Record_Model instance
 	 */
 	public static function getInstanceFromQResult($result, $rowNo) {
 		$db = PearDatabase::getInstance();
+		/** @var array<int|string, string|null> $row 呼び出し元は num_rows 未満の行番号を渡す */
 		$row = $db->query_result_rowdata($result, $rowNo);
 		$role = new self();
 		return $role->setData($row);
@@ -335,7 +359,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get all the groups
-	 * @return array - Array of Settings_Groups_Record_Model instances
+	 * @return array<int|string, Settings_Groups_Record_Model> - Array of Settings_Groups_Record_Model instances
 	 */
 	public static function getAll() {
 		$db = PearDatabase::getInstance();
@@ -354,10 +378,11 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the instance of Group model, given group id or name
-	 * @param object $value
-	 * @return Settings_Groups_Record_Model instance, if exists. Null otherwise
+	 * 引数は func_get_args() で受け取る: $value（グループ ID または グループ名）
+	 * @return Settings_Groups_Record_Model|null instance, if exists. Null otherwise
 	 */
 	public static function getInstance() {
+            /** @var int|string|null $value */
             list($value) = func_get_args();
             $db = PearDatabase::getInstance();
 
@@ -380,6 +405,7 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
     */
    /**
     * @param string $name
+    * @param list<int|string> $excludedRecordId
     * @return Settings_Groups_Record_Model|null
     */
    public static function getInstanceByName($name, $excludedRecordId = array()) {
@@ -399,13 +425,18 @@ class Settings_Groups_Record_Model extends Settings_Vtiger_Record_Model {
 	   return null;
    }
 
+	/**
+	 * @return array<int|string, mixed> ユーザー ID => 名前
+	 */
 	public function getUserNameList() {
 		$users = $this->getUsersList(false);//get $this->members before call this.
 		$userNameList = array();
 
-		foreach($this->members['Users'] as $id => $user) {
+		foreach($this->getMembers()['Users'] as $id => $user) {
 			if($user->get('status') == 'Active') {
-				$userNameList[$user->get("userId")] = $user->get('name');
+				/** @var string $memberUserId */
+				$memberUserId = $user->get("userId");
+				$userNameList[$memberUserId] = $user->get('name');
 			}
 		}
 

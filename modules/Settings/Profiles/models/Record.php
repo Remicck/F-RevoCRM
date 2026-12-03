@@ -14,29 +14,38 @@
 class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<int|string, int|string|null>|null globalactionid => globalactionpermission */
 	public $global_permissions;
+	/** @var array<int|string, Vtiger_Module_Model>|null tabid => モジュール（get('permissions') に権限を持つ） */
 	public $module_permissions;
+	/** @var array<int|string, array<int|string, string|null>>|null tabid => operation => permissions */
 	public $profile_action_permissions;
+	/** @var array<int|string, array<int|string, array{visible: string|null, readonly: string|null}>>|null tabid => fieldid => 権限 */
 	public $profile_tab_field_permissions;
+	/** @var array<int|string, string|null>|null tabid => permissions */
 	public $profile_tab_permissions;
+	/** @var array<int|string, array<int|string, string|null>>|null tabid => activityid => permission */
 	public $profile_utility_permissions;
 
 	const PROFILE_FIELD_INACTIVE = 0;
 	const PROFILE_FIELD_READONLY = 1;
 	const PROFILE_FIELD_READWRITE = 2;
+	/** @var list<string> */
 	private static $fieldLockedUiTypes = array('70');
 
 	/**
 	 * Function to get the Id
-	 * @return int|float Profile Id
+	 * @return int|string|null Profile Id（DB から読んだときは文字列、新規保存時は採番した int、未保存は null）
 	 */
 	public function getId() {
-		return $this->get('profileid');
+		/** @var int|string|null $id */
+		$id = $this->get('profileid');
+		return $id;
 	}
 	/**
 	 * Function to get the Id
-	 * @param int|string $id
-	 * @return int|float Profile Id
+	 * @param int|string|false $id
+	 * @return $this
 	 */
 	protected function setId($id) {
 		$this->set('profileid', $id);
@@ -45,18 +54,22 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Profile Name
-	 * @return string
+	 * @return string|null
 	 */
 	public function getName() {
-		return $this->get('profilename');
+		/** @var string|null $name */
+		$name = $this->get('profilename');
+		return $name;
 	}
 
 	/**
 	 * Function to get the description of the Profile
-	 * @return string
+	 * @return string|null
 	 */
 	public function getDescription() {
-		return $this->get('description');
+		/** @var string|null $description */
+		$description = $this->get('description');
+		return $description;
 	}
 
 	/**
@@ -91,6 +104,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return 'index.php?module=Profiles&parent=Settings&view=DeleteAjax&record='.$this->getId();
 	}
 
+	/**
+	 * @return array<int|string, int|string|null>
+	 */
 	public function getGlobalPermissions() {
 		$db = PearDatabase::getInstance();
 
@@ -143,11 +159,15 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param string $module
+	 * @param string|Vtiger_Module_Model $module
 	 * @return bool
 	 */
 	public function hasModulePermission($module) {
 		$moduleModule = $this->getProfileTabModel($module);
+		if (!$moduleModule) {
+			throw new Error('Module not found in profile permissions');
+		}
+		/** @var array{is_permitted: int|string|null, actions: array<int|string, int|string|null>} $modulePermissions */
 		$modulePermissions = $moduleModule->get('permissions');
 		$moduleAccessPermission = $modulePermissions['is_permitted'];
 		if(isset($modulePermissions['is_permitted']) && $moduleAccessPermission == Settings_Profiles_Module_Model::IS_PERMITTED_VALUE) {
@@ -157,12 +177,13 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param string $module
+	 * @param string|Vtiger_Module_Model $module
+	 * @param int|string|Vtiger_Action_Model $action アクション名・ID・モデル
 	 * @return bool
 	 */
 	public function hasModuleActionPermission($module, $action) {
 		$actionId = false;
-		if(is_object($action) && is_a($action, 'Vtiger_Action_Model')) {
+		if($action instanceof Vtiger_Action_Model) {
 			$actionId = $action->getId();
 		} else {
 			$action = Vtiger_Action_Model::getInstance($action);
@@ -173,6 +194,10 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		}
 
 		$moduleModel = $this->getProfileTabModel($module);
+		if (!$moduleModel) {
+			throw new Error('Module not found in profile permissions');
+		}
+		/** @var array{is_permitted: int|string|null, actions: array<int|string, int|string|null>} $modulePermissions */
 		$modulePermissions = $moduleModel->get('permissions');
 		$moduleAccessPermission = $modulePermissions['is_permitted'];
 		if($moduleAccessPermission != Settings_Profiles_Module_Model::IS_PERMITTED_VALUE) {
@@ -187,11 +212,16 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param string $module
+	 * @param string|Vtiger_Module_Model $module
+	 * @param int|string|Vtiger_Field_Model $field 項目名・ID・モデル
 	 * @return bool
 	 */
 	public function hasModuleFieldPermission($module, $field) {
 		$fieldModel = $this->getProfileTabFieldModel($module, $field);
+		if (!$fieldModel) {
+			throw new Error('Field not found in profile permissions');
+		}
+		/** @var array{visible: int|string|null, readonly: int|string|null} $fieldPermissions */
 		$fieldPermissions = $fieldModel->get('permissions');
 		$fieldAccessPermission = $fieldPermissions['visible'];
 		if($fieldModel->isViewEnabled() && $fieldAccessPermission == Settings_Profiles_Module_Model::IS_PERMITTED_VALUE) {
@@ -201,11 +231,16 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param string $module
+	 * @param string|Vtiger_Module_Model $module
+	 * @param int|string|Vtiger_Field_Model $field 項目名・ID・モデル
 	 * @return bool
 	 */
 	public function hasModuleFieldWritePermission($module, $field) {
 		$fieldModel = $this->getProfileTabFieldModel($module, $field);
+		if (!$fieldModel) {
+			throw new Error('Field not found in profile permissions');
+		}
+		/** @var array{visible: int|string|null, readonly: int|string|null} $fieldPermissions */
 		$fieldPermissions = $fieldModel->get('permissions');
 		$fieldAccessPermission = $fieldPermissions['visible'];
 		$fieldReadOnlyPermission = $fieldPermissions['readonly'];
@@ -218,7 +253,8 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param string $module
+	 * @param string|Vtiger_Module_Model $module
+	 * @param int|string|Vtiger_Field_Model $field 項目名・ID・モデル
 	 * @return int
 	 */
 	public function getModuleFieldPermissionValue($module, $field) {
@@ -233,11 +269,15 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param string $module
+	 * @param string|Vtiger_Module_Model $module
+	 * @param int|string|Vtiger_Field_Model $field 項目名・ID・モデル
 	 * @return bool
 	 */
 	public function isModuleFieldLocked($module, $field) {
 		$fieldModel = $this->getProfileTabFieldModel($module, $field);
+		if (!$fieldModel) {
+			throw new Error('Field not found in profile permissions');
+		}
         if(!$fieldModel->isEditable() || $fieldModel->isMandatory()
 				|| in_array($fieldModel->get('uitype'),self::$fieldLockedUiTypes) || $fieldModel->hasCustomLock()) {
 			return true;
@@ -246,11 +286,12 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param string $module
+	 * @param string|Vtiger_Module_Model $module
+	 * @return Vtiger_Module_Model|false
 	 */
 	public function getProfileTabModel($module) {
 		$tabId = false;
-		if(is_object($module) && is_a($module, 'Vtiger_Module_Model')) {
+		if($module instanceof Vtiger_Module_Model) {
 			$tabId = $module->getId();
 		} else {
 			$module = Vtiger_Module_Model::getInstance($module);
@@ -265,12 +306,14 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param string $module
+	 * @param string|Vtiger_Module_Model $module
+	 * @param int|string|Vtiger_Field_Model $field
+	 * @return Vtiger_Field_Model|false
 	 */
 	public function getProfileTabFieldModel($module, $field) {
 		$profileTabModel = $this->getProfileTabModel($module);
 		$fieldId = false;
-		if(is_object($field) && is_a($field, 'Vtiger_Field_Model')) {
+		if($field instanceof Vtiger_Field_Model) {
 			$fieldId = $field->getId();
 		} else {
 			$field = Vtiger_Field_Model::getInstance($field, $profileTabModel);
@@ -279,11 +322,17 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		if(!$fieldId) {
 			return false;
 		}
+		if (!$profileTabModel) {
+			throw new Error('Module not found in profile permissions');
+		}
 		$moduleFields = $profileTabModel->getFields();
 		$fieldModel = $moduleFields[$field->getName()];
 		return $fieldModel;
 	}
 
+	/**
+	 * @return array<int|string, string|null>
+	 */
 	public function getProfileTabPermissions() {
 		$db = PearDatabase::getInstance();
 
@@ -307,11 +356,12 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * @param int|string $tabId
+	 * @return array<int|string, array{visible: string|null, readonly: string|null}>
 	 */
 	public function getProfileTabFieldPermissions($tabId) {
 		$db = PearDatabase::getInstance();
 
-		if(!$this->profile_tab_field_permissions[$tabId]) {
+		if(empty($this->profile_tab_field_permissions[$tabId])) {
 			$profile2TabFieldPermissions = array();
 			if($this->getId()) {
 				$sql = 'SELECT * FROM vtiger_profile2field WHERE profileid=? AND tabid=?';
@@ -331,6 +381,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return $this->profile_tab_field_permissions[$tabId];
 	}
 
+	/**
+	 * @return array<int|string, array<int|string, string|null>>
+	 */
 	public function getProfileActionPermissions() {
 		$db = PearDatabase::getInstance();
 
@@ -353,6 +406,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return $this->profile_action_permissions;
 	}
 
+	/**
+	 * @return array<int|string, array<int|string, string|null>>
+	 */
 	public function getProfileUtilityPermissions() {
 		$db = PearDatabase::getInstance();
 
@@ -375,6 +431,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return $this->profile_utility_permissions;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_Module_Model>
+	 */
 	public function getModulePermissions() {
 		if(!$this->module_permissions) {
 			$allModules = Vtiger_Module_Model::getAll(array(0), Settings_Profiles_Module_Model::getNonVisibleModulesList());
@@ -460,16 +519,20 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		$db->pquery('DELETE FROM vtiger_profile WHERE profileid=?', array($profileId));
 	}
 
+	/**
+	 * @return int|string|false
+	 */
 	public function save() {
 		$db = PearDatabase::getInstance();
 		$modulePermissions = $this->getModulePermissions();
 
 		$profileName = $this->get('profilename');
 		$description = $this->get('description');
+		/** @var array<int|string, array{is_permitted?: int|string, actions?: array<int|string, int|string|null>, fields?: array<int|string, int|string>|null}> $profilePermissions リクエストの permissions（tabid => 権限） */
 		$profilePermissions = $this->get('profile_permissions');
 		$calendarModule = Vtiger_Module_Model::getInstance('Calendar');
 		$eventModule = Vtiger_Module_Model::getInstance('Events');
-		$eventFieldsPermissions = $profilePermissions[$eventModule->getId()]['fields'];
+		$eventFieldsPermissions = $profilePermissions[$eventModule->getId()]['fields'] ?? null;
 		$profilePermissions[$eventModule->getId()] = $profilePermissions[$calendarModule->getId()];
 		$profilePermissions[$eventModule->getId()]['fields'] = $eventFieldsPermissions;
 
@@ -544,6 +607,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * @param Vtiger_Module_Model $moduleModel
+	 * @param array{is_permitted?: int|string, actions?: array<int|string, int|string|null>, fields?: array<int|string, int|string>|null} $permissions
 	 * @return void
 	 */
 	protected function saveModulePermissions($moduleModel, $permissions) {
@@ -556,20 +620,24 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		$db->pquery('DELETE FROM vtiger_profile2tab WHERE profileid=? AND tabid=?', array($profileId, $tabId));
 
 		$actionPermissions = array();
-		$actionPermissions = $permissions['actions'];
+		$actionPermissions = $permissions['actions'] ?? null;
 		$actionEnabled = false;
 		if($moduleModel->isEntityModule() || $moduleModel->isUtilityActionEnabled()) {
 			if($actionPermissions || $moduleModel->isUtilityActionEnabled()) {
 				$actionIdsList = Vtiger_Action_Model::$standardActions;
 				unset($actionIdsList[3]);
 				$availableActionIds = array_keys($actionIdsList);
+				if (!is_array($actionPermissions)) {
+					// null のままでも下の代入で配列になる。先に空配列にしておく
+					$actionPermissions = array();
+				}
 
 				foreach ($availableActionIds as $actionId) {
 					if ($actionId === 0) {
 						//Save action permissions = Permissions of Create/Editview action
-						$actionPermissions[$actionId] = $actionPermissions[1] || $actionPermissions[7];
+						$actionPermissions[$actionId] = ($actionPermissions[1] ?? null) || ($actionPermissions[7] ?? null);
 					} else {
-						$actionPermissions[$actionId] = $actionPermissions[$actionId];
+						$actionPermissions[$actionId] = $actionPermissions[$actionId] ?? null;
 					}
 				}
                 
@@ -670,7 +738,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 		// Enable module permission in profile2tab table only if either its an extension module or the entity module has atleast 1 action enabled
 		if($actionEnabled) {
-			$isModulePermitted = $this->tranformInputPermissionValue($permissions['is_permitted']);
+			$isModulePermitted = $this->tranformInputPermissionValue($permissions['is_permitted'] ?? null);
 		} else {
 			$isModulePermitted = Settings_Profiles_Module_Model::NOT_PERMITTED_VALUE;
 		}
@@ -678,7 +746,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		$params = array($profileId, $tabId, $isModulePermitted);
 		$db->pquery($sql, $params);
 
-		$fieldPermissions = $permissions['fields'];
+		$fieldPermissions = $permissions['fields'] ?? null;
 		if(is_array($fieldPermissions)) {
 			foreach($fieldPermissions as $fieldId => $stateValue) {
 				$db->pquery('DELETE FROM vtiger_profile2field WHERE profileid=? AND tabid=? AND fieldid=?',
@@ -701,6 +769,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param mixed $value 'on'・'1' なら許可（== で比べるだけ）
 	 * @return int
 	 */
 	protected function tranformInputPermissionValue($value) {
@@ -713,7 +782,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the list view actions for the record
-	 * @return array - Associate array of Vtiger_Link_Model instances
+	 * @return list<Vtiger_Link_Model> - Associate array of Vtiger_Link_Model instances
 	 */
 	public function getRecordLinks() {
 
@@ -747,11 +816,13 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param ADORecordSet|ADORecordSet_empty|false $result
 	 * @param int $rowNo
-	 * @return Vtiger_Base_Model
+	 * @return self
 	 */
 	public static function getInstanceFromQResult($result, $rowNo=0) {
 		$db = PearDatabase::getInstance();
+		/** @var array<int|string, string|null> $row 呼び出し元は num_rows 未満の行番号を渡す */
 		$row = $db->query_result_rowdata($result, $rowNo);
 		$profile = new self();
 		return $profile->setData($row);
@@ -759,8 +830,8 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get all the profiles linked to the given role
-	 * @param string $roleId - $roleId
-	 * @return array - Array of Settings_Profiles_Record_Model instances
+	 * @param string|null $roleId - $roleId
+	 * @return array<int|string, Settings_Profiles_Record_Model> - Array of Settings_Profiles_Record_Model instances
 	 */
 	public static function getAllByRole($roleId) {
 		$db = PearDatabase::getInstance();
@@ -784,7 +855,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get all the profiles
-	 * @return array - Array of Settings_Profiles_Record_Model instances
+	 * @return array<int|string, Settings_Profiles_Record_Model> - Array of Settings_Profiles_Record_Model instances
 	 */
 	public static function getAll() {
 		$db = PearDatabase::getInstance();
@@ -803,8 +874,8 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * Function to get the instance of Profile model, given profile id
-	 * @param int $profileId
-	 * @return Settings_Profiles_Record_Model instance, if exists. Null otherwise
+	 * @param int|string $profileId
+	 * @return Settings_Profiles_Record_Model|null instance, if exists. Null otherwise
 	 */
 	public static function getInstanceById($profileId) {
 		$db = PearDatabase::getInstance();
@@ -819,8 +890,10 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
     /**
+     * @param string $profileName
      * @param bool $checkOnlyDirectlyRelated
-     * @return Vtiger_Base_Model|null
+     * @param list<int|string> $excludedRecordId
+     * @return self|null
      */
     public static function getInstanceByName($profileName , $checkOnlyDirectlyRelated=false, $excludedRecordId = array()) {
         $db = PearDatabase::getInstance();
@@ -867,7 +940,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return void
 	 */
 	public function recalculate() {
-		set_time_limit(vglobal('php_max_execution_time'));
+		/** @var int $maxExecutionTime config.inc.php の $php_max_execution_time */
+		$maxExecutionTime = vglobal('php_max_execution_time');
+		set_time_limit($maxExecutionTime);
 		require_once('modules/Users/CreateUserPrivilegeFile.php');
 
 		$userIdsList = $this->getUsersList();
@@ -881,7 +956,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to get Users list from this Profile
 	 * @param bool $allUsers
-	 * @return array list of user ids
+	 * @return list<string> list of user ids
 	 */
 	public function getUsersList($allUsers = false) {
 		$db = PearDatabase::getInstance();
@@ -900,7 +975,7 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 
 		$userIdsList = array();
 		for($i=0; $i<$numOfRows; $i++) {
-			$userIdsList[] = $db->query_result($result, $i, 'id');
+			$userIdsList[] = (string) $db->query_result($result, $i, 'id');
 		}
 		return $userIdsList;
 	}
@@ -908,7 +983,6 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to save user fields in vtiger_profile2field table
 	 * We need user field values to generating the Email Templates variable valuues.
-	 * @param mixed $profileId
 	 * @return void
 	 */
 	public function saveUserAccessbleFieldsIntoProfile2Field(){

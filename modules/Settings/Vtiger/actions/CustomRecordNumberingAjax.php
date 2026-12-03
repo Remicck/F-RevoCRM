@@ -25,6 +25,8 @@ class Settings_Vtiger_CustomRecordNumberingAjax_Action extends Settings_Vtiger_I
 		if(!$sourceModule) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', $qualifiedModuleName));
 		}
+		// 戻り値は呼び出し元（WebUI）で使わない。親クラスに合わせて true を返す
+		return true;
 	}
 
 	/**

@@ -9,6 +9,15 @@
  ************************************************************************************/
 
 class Settings_Vtiger_UI5Embed_View extends Settings_Vtiger_Index_View {
+
+	/**
+	 * 埋め込む画面の URL。子クラス（ListUI5 など）が上書きする
+	 * （元はこのクラスに無く、このビューを直接開くと未定義メソッドのエラーになっていた）
+	 * @return string|null
+	 */
+	protected function getUI5EmbedURL(Vtiger_Request $request) {
+		return null;
+	}
 	
 	/**
 	 * @return void

@@ -13,34 +13,45 @@
  */
 abstract class Settings_Vtiger_Record_Model extends Vtiger_Base_Model {
 
+	/**
+	 * @return mixed 子クラスごとに異なる
+	 */
 	abstract function getId();
+	/**
+	 * @return mixed 子クラスごとに異なる
+	 */
 	abstract function getName();
 
     /**
 	 * Function to get the instance of Settings module model
-	 * @return Settings_Vtiger_Module_Model instance
+	 * @return Settings_Vtiger_Record_Model instance
 	 */
 	 public static function getInstance() {
-                list($name) = func_get_args();
+                /** @var string|null $name 第 1 引数（省略時は Settings:Vtiger） */
+                list($name) = func_get_args() + array(null);
                 if(empty($name)){
                     $name='Settings:Vtiger';
                 }
 		$modelClassName  = Vtiger_Loader::getComponentClassName('Model', 'Record', $name);
-		 return new $modelClassName();
+		/** @var Settings_Vtiger_Record_Model $instance */
+		$instance = new $modelClassName();
+		 return $instance;
 	 }
     
     
+	/**
+	 * 一覧の各行に出すリンク。子クラスが上書きする（このクラスでは空）
+	 * @return list<Vtiger_Link_Model>
+	 */
 	public function getRecordLinks() {
-
-		$links = array();
-		$recordLinks = array();
-		foreach ($recordLinks as $recordLink) {
-			$links[] = Vtiger_Link_Model::getInstanceFromValues($recordLink);
-		}
-
-		return $links;
+		// 元は空の配列を foreach してリンクに変換していた（何も足されない）
+		return array();
 	}
 	
+	/**
+	 * @param string $key
+	 * @return mixed
+	 */
 	public function getDisplayValue($key) {
 		return $this->get($key);
 	}

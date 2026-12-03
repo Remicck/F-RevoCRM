@@ -15,11 +15,12 @@
 class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Settings_Vtiger_Module_Model */
 	public $module;
 
 	/**
 	 * Function to get the Module Model
-	 * @return Vtiger_Module_Model instance
+	 * @return Settings_Vtiger_Module_Model instance
 	 */
 	public function getModule() {
 		return $this->module;
@@ -31,12 +32,14 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 	 */
 	public function setModule($name) {
 		$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'Module', $name);
-		$this->module = new $modelClassName();
+		/** @var Settings_Vtiger_Module_Model $module Settings:<モジュール> の Module モデル */
+		$module = new $modelClassName();
+		$this->module = $module;
 		return $this;
 	}
 
 	/**
-	 * @param string $module
+	 * @param Settings_Vtiger_Module_Model $module
 	 * @return $this
 	 */
 	public function setModuleFromInstance($module) {
@@ -46,7 +49,7 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the list view header
-	 * @return array - List of Vtiger_Field_Model instances
+	 * @return array<int|string, Vtiger_Base_Model> - List of Vtiger_Field_Model instances
 	 */
 	public function getListViewHeaders() {
 		$module = $this->getModule();
@@ -64,7 +67,7 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array<int|string, Settings_Vtiger_Record_Model> - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel) {
 		$db = PearDatabase::getInstance();
@@ -82,15 +85,19 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 		$startIndex = $pagingModel->getStartIndex();
 		$pageLimit = $pagingModel->getPageLimit();
 
+		/** @var string|false $orderBy リクエストの orderby（SQL に使えない値は false） */
 		$orderBy = $this->getForSql('orderby');
 		if (!empty($orderBy) && $orderBy === 'smownerid') { 
-			$fieldModel = Vtiger_Field_Model::getInstance('assigned_user_id', $moduleModel); 
+			// 元は未定義の $moduleModel（= null）を渡していた。同じ動きのまま null を渡す
+			$fieldModel = Vtiger_Field_Model::getInstance('assigned_user_id', null); 
 			if ($fieldModel->getFieldDataType() == 'owner') { 
 				$orderBy = 'COALESCE(CONCAT(vtiger_users.last_name, vtiger_users.first_name),vtiger_groups.groupname)'; 
 			} 
 		}
 		if (!empty($orderBy)) {
-			$listQuery .= ' ORDER BY ' . $orderBy . ' ' . $this->getForSql('sortorder');
+			/** @var string|false $sortOrder */
+			$sortOrder = $this->getForSql('sortorder');
+			$listQuery .= ' ORDER BY ' . $orderBy . ' ' . $sortOrder;
 		}
 		if($module->isPagingSupported()) {
 			$listQuery .= " LIMIT $startIndex, ".($pageLimit+1);
@@ -101,7 +108,9 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 
 		$listViewRecordModels = array();
 		for ($i = 0; $i < $noOfRecords; ++$i) {
+			/** @var array<int|string, string|null> $row $i は num_rows 未満なので行は必ずある */
 			$row = $db->query_result_rowdata($listResult, $i);
+			/** @var Settings_Vtiger_Record_Model $record Settings:<モジュール> の Record モデル */
 			$record = new $recordModelClass();
 			$record->setData($row);
 
@@ -110,7 +119,9 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 				$record->setModule($moduleModel);
 			}
 
-			$listViewRecordModels[$record->getId()] = $record;
+			/** @var int|string $recordId */
+			$recordId = $record->getId();
+			$listViewRecordModels[$recordId] = $record;
 		}
 		if($module->isPagingSupported()) {
 			$pagingModel->calculatePageRange($listViewRecordModels);
@@ -137,14 +148,15 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 		return $links;
 	}
 	
-	/*
+	/**
 	 * Function to get Basic links
-	 * @return array of Basic links
+	 * @return list<array<string, string>> of Basic links
 	 */
 	public function getBasicLinks(){
 		$basicLinks = array();
 		$moduleModel = $this->getModule();
-		if($moduleModel->hasCreatePermissions())
+		// getCreateRecordUrl() を持たない設定モジュールでは、元は未定義メソッドのエラーになっていた
+		if($moduleModel->hasCreatePermissions() && method_exists($moduleModel, 'getCreateRecordUrl'))
 			$basicLinks[] = array(
 					'linktype' => 'LISTVIEWBASIC',
 					'linklabel' => 'LBL_ADD_RECORD',
@@ -155,11 +167,10 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 		return $basicLinks;
 	}
 
-	/*	 * * 
+	/**
 	 * Function which will get the list view count  
-	 * @return - number of records 
+	 * @return string|null - number of records 
 	 */
-
 	public function getListViewCount() {
 		$db = PearDatabase::getInstance();
 
@@ -167,6 +178,7 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 
         $position = stripos($listQuery, ' from ');
 		if ($position) {
+			/** @var list<string> $split 正規表現は固定なので false にならない */
 			$split = preg_split('/ from /i', $listQuery);
 			$splitCount = php7_count($split);
 			$listQuery = 'SELECT count(*) AS count ';
@@ -182,10 +194,11 @@ class Settings_Vtiger_ListView_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get the instance of Settings module model
 	 * @param string $name
-	 * @return Settings_Vtiger_Module_Model instance
+	 * @return Settings_Vtiger_ListView_Model instance
 	 */
 	public static function getInstance($name = 'Settings:Vtiger') {
 		$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'ListView', $name);
+		/** @var Settings_Vtiger_ListView_Model $instance Settings:<モジュール> の ListView モデル */
 		$instance = new $modelClassName();
 		return $instance->setModule($name);
 	}

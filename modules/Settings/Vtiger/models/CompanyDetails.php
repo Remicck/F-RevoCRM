@@ -10,14 +10,17 @@
 
 class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model {
 
+	/** @var list<string> */
 	STATIC $logoSupportedFormats = array('jpeg', 'jpg', 'png', 'gif', 'pjpeg', 'x-png');
 
 	var $baseTable = 'vtiger_organizationdetails';
 	var $baseIndex = 'organization_id';
 	var $listFields = array('organizationname');
 	var $nameFields = array('organizationname');
+	/** @var string */
 	var $logoPath = 'public/logo/';
 
+	/** @var array<string, string> 項目名 => 入力の種類 */
 	var $fields = array(
 		'organizationname' => 'text',
 		'logoname' => 'text',
@@ -33,6 +36,7 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 		'vatid' => 'text' 
 	);
 
+	/** @var array<string, string> 項目名 => 入力の種類 */
 	var $companyBasicFields = array(
 		'organizationname' => 'text',
 		'logoname' => 'text',
@@ -47,6 +51,7 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 		'vatid' => 'text'
 	);
 
+	/** @var array<string, string> 項目名 => 入力の種類 */
 	var $companySocialLinks = array(
 		'website' => 'text',
 	);
@@ -62,7 +67,7 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 	/**
 	 * Function to get CompanyDetails Menu item
 	 * Returns: menu item Model
-	 * @return Settings_Vtiger_MenuItem_Model
+	 * @return Settings_Vtiger_MenuItem_Model|false
 	 */
 	public function getMenuItem() {
 		$menuItem = Settings_Vtiger_MenuItem_Model::getInstance('LBL_COMPANY_DETAILS');
@@ -75,12 +80,19 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 	 */
 	public function getIndexViewUrl() {
 		$menuItem = $this->getMenuItem();
-		return 'index.php?module=Vtiger&parent=Settings&view=CompanyDetails&block='.$menuItem->get('blockid').'&fieldid='.$menuItem->get('fieldid');
+		if (!$menuItem) {
+			throw new Error('Settings menu item not found: LBL_COMPANY_DETAILS');
+		}
+		/** @var string $blockId */
+		$blockId = $menuItem->get('blockid');
+		/** @var string $fieldId */
+		$fieldId = $menuItem->get('fieldid');
+		return 'index.php?module=Vtiger&parent=Settings&view=CompanyDetails&block='.$blockId.'&fieldid='.$fieldId;
 	}
 
 	/**
 	 * Function to get fields
-	 * @return array
+	 * @return array<string, string>
 	 */
 	public function getFields() {
 		return $this->fields;
@@ -93,7 +105,9 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 	public function getLogoPath() {
 		$logoPath = $this->logoPath;
 		$handler = @opendir('public/'.$logoPath);
-		$logoName = decode_html($this->get('logoname'));
+		/** @var string|null $rawLogoName vtiger_organizationdetails.logoname */
+		$rawLogoName = $this->get('logoname');
+		$logoName = decode_html($rawLogoName);
 		if ($logoName && $handler) {
 			while ($file = readdir($handler)) {
 				if($logoName === $file && in_array(str_replace('.', '', strtolower(substr($file, -4))), self::$logoSupportedFormats) && $file != "." && $file!= "..") {
@@ -107,12 +121,17 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 
 	/**
 	 * Function to save the logoinfo
+	 * @param string $logoName
 	 * @return void
 	 */
 	public function saveLogo($logoName) {
-		$uploadDir = vglobal('root_directory'). '/' .$this->logoPath;
+		/** @var string $rootDirectory config.inc.php の $root_directory */
+		$rootDirectory = vglobal('root_directory');
+		$uploadDir = $rootDirectory. '/' .$this->logoPath;
 		$logoName = $uploadDir.$logoName;
-		move_uploaded_file($_FILES["logo"]["tmp_name"], $logoName);
+		/** @var array{tmp_name: string} $logoFile アップロードされたロゴ（呼び出し元で存在を確かめている） */
+		$logoFile = $_FILES["logo"];
+		move_uploaded_file($logoFile["tmp_name"], $logoName);
 		copy($logoName, $uploadDir.'application.ico');
 	}
 
@@ -155,7 +174,7 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 	/**
 	 * Function to get the instance of Company details module model
 	 * @param string $name
-	 * @return mixed $moduleModel
+	 * @return Settings_Vtiger_CompanyDetails_Model $moduleModel
 	 */
 	public static function getInstance($name = '') {
 		$moduleModel = new self();
@@ -163,11 +182,12 @@ class Settings_Vtiger_CompanyDetails_Model extends Settings_Vtiger_Module_Model 
 
 		$result = $db->pquery("SELECT * FROM vtiger_organizationdetails", array());
 		if ($db->num_rows($result) == 1) {
-			$moduleModel->setData($db->query_result_rowdata($result));
+			/** @var array<int|string, string|null> $row num_rows が 1 なので行は必ずある */
+			$row = $db->query_result_rowdata($result);
+			$moduleModel->setData($row);
 			$moduleModel->set('id', $moduleModel->get('organization_id'));
 		}
 
-		$moduleModel->getFields();
 		return $moduleModel;
 	}
 }

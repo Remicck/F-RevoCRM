@@ -42,6 +42,7 @@ class Settings_Vtiger_Announcement_Model extends Vtiger_Base_Model {
         $result = $db->pquery($query,array($user->getId()));
         $instance = new self();
         if($db->num_rows($result) > 0) {
+            /** @var array<int|string, string|null> $row num_rows > 0 なので行は必ずある */
             $row = $db->query_result_rowdata($result,0);
             $instance->setData($row);
         }

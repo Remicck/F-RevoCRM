@@ -12,19 +12,30 @@ class Settings_Vtiger_TermsAndConditions_Model extends Vtiger_Base_Model{
     
     const tableName = 'vtiger_inventory_tandc';
     
+    /**
+     * @return string|null
+     */
     public function getText(){
-        return $this->get('tandc');
+        /** @var string|null $text vtiger_inventory_tandc.tandc */
+        $text = $this->get('tandc');
+        return $text;
     }
     
     /**
+     * @param mixed $text 画面で入力した文章
      * @return Vtiger_Base_Model
      */
     public function setText($text){
         return $this->set('tandc',$text);
     }
     
+    /**
+     * @return string|null モジュール名
+     */
     public function getType() {
-		return $this->get('type');
+		/** @var string|null $type */
+		$type = $this->get('type');
+		return $type;
     }
 
 	/**

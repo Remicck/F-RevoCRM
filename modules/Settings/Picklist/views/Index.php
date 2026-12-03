@@ -23,6 +23,9 @@ class Settings_Picklist_Index_View extends Settings_Vtiger_Index_View {
             $sourceModule = $pickListSupportedModules[0]->name;
         }
         $moduleModel = Settings_Picklist_Module_Model::getInstance($sourceModule);
+        if (!$moduleModel) {
+        	throw new Error('Module not found: '.$sourceModule);
+        }
         $viewer = $this->getViewer($request);
         $qualifiedName = $request->getModule(FALSE);
         
@@ -36,11 +39,13 @@ class Settings_Picklist_Index_View extends Settings_Vtiger_Index_View {
                 unset($pickListFields[$fieldname]);
             }
         }
+        $defaultField = null;
         if(php7_count($pickListFields) > 0) {
             $defaultField = $request->get('fieldname');
             if(!empty($defaultField)) {
                 $selectedPickListFieldModel = $pickListFields[$defaultField];
             } else {
+                /** @var Settings_Picklist_Field_Model $selectedPickListFieldModel 要素数が 1 以上なので reset() は false にならない */
                 $selectedPickListFieldModel = reset($pickListFields);
             }
             $selectedFieldAllPickListValues = Vtiger_Util_Helper::getPickListValues($selectedPickListFieldModel->getName());
@@ -69,6 +74,9 @@ class Settings_Picklist_Index_View extends Settings_Vtiger_Index_View {
 		$viewer->view('Index.tpl',$qualifiedName);
     }
 	
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$moduleName = $request->getModule();
@@ -83,6 +91,9 @@ class Settings_Picklist_Index_View extends Settings_Vtiger_Index_View {
 		return $headerScriptInstances;
 	}
     
+    /**
+     * @return array<int|string, Vtiger_CssScript_Model>
+     */
     public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 

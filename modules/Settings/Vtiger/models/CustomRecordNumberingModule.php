@@ -11,11 +11,12 @@
 class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var CRMEntity|null */
 	public $focus;
 
 	/**
 	 * Function to get focus of this object
-	 * @return mixed
+	 * @return CRMEntity
 	 */
 	public function getFocus() {
 		if (!$this->focus) {
@@ -41,7 +42,7 @@ class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Mo
 
 	/**
 	 * Function to ger Supported modules for Custom record numbering
-	 * @return array list of supported modules <Vtiger_Module_Model>
+	 * @return array<string, Settings_Vtiger_CustomRecordNumberingModule_Model> list of supported modules <Vtiger_Module_Model>（tabid => モデル）
 	 */
 	public static function getSupportedModules() {
 		$db = PearDatabase::getInstance();
@@ -50,9 +51,11 @@ class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Mo
 		$result = $db->pquery($sql, array(1, 0, 4));
 		$numOfRows = $db->num_rows($result);
 
+		// 該当が無いとき、元は未定義の変数（= null）を返し、画面側の reset(null) が TypeError になっていた。空の配列を返す
+		$modulesModels = array();
 		for($i=0; $i<$numOfRows; $i++) {
-			$tabId = $db->query_result($result, $i, 'tabid');
-			$modulesModels[$tabId] = Settings_Vtiger_CustomRecordNumberingModule_Model::getInstance($db->query_result($result, $i, 'name'), $tabId);
+			$tabId = (string) $db->query_result($result, $i, 'tabid');
+			$modulesModels[$tabId] = Settings_Vtiger_CustomRecordNumberingModule_Model::getInstance((string) $db->query_result($result, $i, 'name'), $tabId);
 		}
 
 		return $modulesModels;
@@ -60,7 +63,7 @@ class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Mo
 
 	/**
 	 * Function to get module custom numbering data
-	 * @return array data of custom numbering data
+	 * @return array{prefix: string, sequenceNumber: numeric-string} data of custom numbering data
 	 */
 	public function getModuleCustomNumberingData() {
 		$moduleInfo = $this->getFocus()->getModuleSeqInfo($this->getName());
@@ -72,11 +75,13 @@ class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Mo
 
 	/**
 	 * Function to set Module sequence
-	 * @return array result of success
+	 * @return array{success: bool|string|null, sequenceNumber?: string|null} result of success
 	 */
 	public function setModuleSequence() {
 		$moduleName = $this->getName();
+		/** @var string $prefix 画面で入力した接頭辞 */
 		$prefix = $this->get('prefix');
+		/** @var string $sequenceNumber 画面で入力した開始番号 */
 		$sequenceNumber = $this->get('sequenceNumber');
 
 		$status = $this->getFocus()->setModuleSeqNumber('configure', $moduleName, $prefix, $sequenceNumber);
@@ -93,7 +98,7 @@ class Settings_Vtiger_CustomRecordNumberingModule_Model extends Vtiger_Module_Mo
 
 	/**
 	 * Function to update record sequences which are under this module
-	 * @return array result of success
+	 * @return array<string, int>|null result of success
 	 */
 	public function updateRecordsWithSequence() {
 		return $this->getFocus()->updateMissingSeqNumber($this->getName());

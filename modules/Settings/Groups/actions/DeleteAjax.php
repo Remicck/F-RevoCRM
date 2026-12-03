@@ -24,10 +24,11 @@ class Settings_Groups_DeleteAjax_Action extends Settings_Vtiger_Basic_Action {
 
 		$transferToOwner = Settings_Groups_Record_Model::getInstance($transferRecordId);
 		if(!$transferToOwner){
+			/** @var Users_Record_Model $transferToOwner モジュール名 Users を渡すので Users_Record_Model になる */
 			$transferToOwner = Users_Record_Model::getInstanceById($transferRecordId, 'Users');
 		}
 
-		if($recordModel && $transferToOwner) {
+		if($recordModel) {
 			$recordModel->delete($transferToOwner);
 		}
 

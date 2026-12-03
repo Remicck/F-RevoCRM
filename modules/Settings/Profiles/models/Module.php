@@ -50,7 +50,7 @@ class Settings_Profiles_Module_Model extends Settings_Vtiger_Module_Model {
 
 	/**
 	 * Function to get non visible modules list
-	 * @return array list of modules
+	 * @return list<string> list of modules
 	 */
 	public static function getNonVisibleModulesList() {
         return array('ModTracker', 'Webmails', 'Users', 'Mobile', 'Integration', 'WSAPP', 'ConfigEditor',

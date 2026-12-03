@@ -20,6 +20,9 @@ class Settings_Vtiger_ListMenu_View extends Settings_Vtiger_Index_View {
 		$menuId = $request->get('block');
 
 		$menuModel = Settings_Vtiger_Menu_Model::getInstanceById($menuId);
+		if (!$menuModel) {
+			throw new Error('Settings menu not found: '.$menuId);
+		}
 		$menuItems = $menuModel->getItems();
 
 		$viewer->assign('MODULE', $moduleName);
@@ -33,7 +36,7 @@ class Settings_Vtiger_ListMenu_View extends Settings_Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);

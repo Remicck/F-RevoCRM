@@ -22,15 +22,18 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
     const CUSTOM_VIEW_MODE = 'CV';
 	const REPORTS_VIEW_MODE = 'RP';
     
+    /** @var array<string, array{table: string, index: string, refIndex: string}> */
     public static $groupTables = array(self::MEMBER_TYPE_USERS => array('table'=>'vtiger_users2group','index'=>'groupid','refIndex'=>'userid'),
                                 self::MEMBER_TYPE_GROUPS => array('table'=>'vtiger_group2grouprel','index'=>'groupid','refIndex'=>'containsgroupid'),
                                 self::MEMBER_TYPE_ROLES => array('table'=>'vtiger_group2role' ,'index'=>'groupid','refIndex'=>'roleid'), 
                                 self::MEMBER_TYPE_ROLE_AND_SUBORDINATES => array('table'=>'vtiger_group2rs' ,'index'=>'groupid','refIndex'=>'roleandsubid'));
     
+    /** @var array<string, array{table: string, index: string, refIndex: string}> */
     public static $cvTables = array(self::MEMBER_TYPE_USERS => array('table'=>'vtiger_cv2users','index'=>'cvid','refIndex'=>'userid'),
                                 self::MEMBER_TYPE_GROUPS => array('table'=>'vtiger_cv2group','index'=>'cvid','refIndex'=>'groupid'),
                                 self::MEMBER_TYPE_ROLES => array('table'=>'vtiger_cv2role' ,'index'=>'cvid','refIndex'=>'roleid'), 
                                 self::MEMBER_TYPE_ROLE_AND_SUBORDINATES => array('table'=>'vtiger_cv2rs' ,'index'=>'cvid','refIndex'=>'rsid'));
+	 /** @var array<string, array{table: string, index: string, refIndex: string}> */
 	 public static $reportTables = array(self::MEMBER_TYPE_USERS => array('table'=>'vtiger_report_shareusers','index'=>'reportid','refIndex'=>'userid'),
                                 self::MEMBER_TYPE_GROUPS => array('table'=>'vtiger_report_sharegroups','index'=>'reportid','refIndex'=>'groupid'),
                                 self::MEMBER_TYPE_ROLES => array('table'=>'vtiger_report_sharerole' ,'index'=>'reportid','refIndex'=>'roleid'), 
@@ -38,17 +41,19 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Qualified Id of the Group Member
-	 * @return int|float Id
+	 * @return string Id（'Users:5' のような「種類:ID」の形式）
 	 */
 	public function getId() {
-		return $this->get('id');
+		/** @var string $id */
+		$id = $this->get('id');
+		return $id;
 	}
 
 	/**
 	 * @return list<string>
 	 */
 	public function getIdComponents() {
-		return explode(':', $$this->getId());
+		return explode(':', $this->getId());
 	}
 
 	/**
@@ -75,10 +80,12 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Group Name
-	 * @return string
+	 * @return string|null
 	 */
 	public function getName() {
-		return $this->get('name');
+		/** @var string|null $name */
+		$name = $this->get('name');
+		return $name;
 	}
 
 	/**
@@ -86,11 +93,11 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 	 * @return string
 	 */
 	public function getQualifiedName() {
-		return $this->getMemberType().' - '.$this->get('name');
+		return $this->getMemberType().' - '.$this->getName();
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $id
 	 * @return list<string>
 	 */
 	public static function getIdComponentsFromQualifiedId($id) {
@@ -99,7 +106,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 
 	/**
 	 * @param string $type
-	 * @param int|string $id
+	 * @param int|string|null $id
 	 * @return string
 	 */
 	public static function getQualifiedId($type, $id) {
@@ -107,9 +114,10 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * @param Settings_Groups_Record_Model|CustomView_Record_Model|Reports_Record_Model $groupModel
 	 * @param string $type
-	 * @param string $mode
-	 * @return array<string, Vtiger_Base_Model>
+	 * @param 'GROUPS'|'CV'|'RP' $mode
+	 * @return array<string, Settings_Groups_Member_Model>
 	 */
 	public static function getAllByTypeForGroup($groupModel, $type, $mode = self::GROUP_MODE) {
 		$db = PearDatabase::getInstance();
@@ -118,7 +126,8 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
             $tables = self::$groupTables;
         }else if($mode == 'CV') {
 			$tables = self::$cvTables;
-        } else if($mode == 'RP'){
+        } else {
+			// self::REPORTS_VIEW_MODE（'RP'）。呼び出し元は GROUPS・CV・RP の定数だけを渡す
 			$tables = self::$reportTables;
 		}
 		if($type == self::MEMBER_TYPE_USERS) {
@@ -133,6 +142,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 			$noOfUsers = $db->num_rows($result);
 
 			for($i=0; $i<$noOfUsers; ++$i) {
+				/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 				$row = $db->query_result_rowdata($result, $i);
 				$userId = $row['id'];
 				$qualifiedId = self::getQualifiedId(self::MEMBER_TYPE_USERS, $userId);
@@ -154,6 +164,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 			$noOfGroups = $db->num_rows($result);
 
 			for($i=0; $i<$noOfGroups; ++$i) {
+				/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 				$row = $db->query_result_rowdata($result, $i);
 				$qualifiedId = self::getQualifiedId(self::MEMBER_TYPE_GROUPS, $row['groupid']);
 				$name = $row['groupname'];
@@ -174,6 +185,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 			$noOfRoles = $db->num_rows($result);
 
 			for($i=0; $i<$noOfRoles; ++$i) {
+				/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 				$row = $db->query_result_rowdata($result, $i);
 				$qualifiedId = self::getQualifiedId(self::MEMBER_TYPE_ROLES, $row['roleid']);
 				$name = $row['rolename'];
@@ -194,6 +206,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 			$noOfRoles = $db->num_rows($result);
 
 			for($i=0; $i<$noOfRoles; ++$i) {
+				/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 				$row = $db->query_result_rowdata($result, $i);
 				$qualifiedId = self::getQualifiedId(self::MEMBER_TYPE_ROLE_AND_SUBORDINATES, $row['roleid']);
 				$name = $row['rolename'];
@@ -207,7 +220,7 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get Detail View Url of this member
-	 * return <String> url
+	 * @return string|null url（種類が不明なときは null）
 	 */
 	public function getDetailViewUrl() {
 		list($type, $recordId) = self::getIdComponentsFromQualifiedId($this->getId());
@@ -226,12 +239,14 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 							  $recordModel->setId($recordId);
 							  return $recordModel->getDetailViewUrl();
 		}
+		return null;
 	}
 
 	/**
 	 * Function to get all the groups
-	 * @param string $mode
-	 * @return array - Array of Settings_Groups_Record_Model instances
+	 * @param Settings_Groups_Record_Model|CustomView_Record_Model|Reports_Record_Model $groupModel
+	 * @param 'GROUPS'|'CV'|'RP' $mode
+	 * @return array<string, array<string, Settings_Groups_Member_Model>> - メンバーの種類 => 修飾 ID => メンバー
 	 */
 	public static function getAllByGroup($groupModel,$mode = self::GROUP_MODE) {
 		$db = PearDatabase::getInstance();
@@ -246,7 +261,8 @@ class Settings_Groups_Member_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the groups
-	 * @return array - Array of Settings_Groups_Record_Model instances
+	 * @param bool $onlyActive
+	 * @return array<string, array<string, Settings_Groups_Member_Model>> - メンバーの種類 => 修飾 ID => メンバー
 	 */
 	public static function getAll($onlyActive=true) {
 		$members = array();

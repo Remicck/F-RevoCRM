@@ -48,7 +48,8 @@ class Settings_LayoutEditor_Block_Model extends Vtiger_Block_Model {
     }
 
     /**
-     * @param Vtiger_Module_Model|bool $moduleModel
+     * @param list<array{fieldid: int|string, sequence: int|string, block: int|string}> $blockFieldSequence 画面から送られた項目の並び
+     * @param Vtiger_Module_Model|false $moduleModel
      * @return void
      */
     public static function updateFieldSequenceNumber($blockFieldSequence, $moduleModel = false) {
@@ -85,7 +86,9 @@ class Settings_LayoutEditor_Block_Model extends Vtiger_Block_Model {
     }
 
     /**
-     * @return Vtiger_Block_Model
+     * @param int|string $value ブロック ID またはブロックのラベル
+     * @param Vtiger_Module|false $moduleInstance ラベルで探すときのモジュール
+     * @return Settings_LayoutEditor_Block_Model
      */
     public static function getInstance($value, $moduleInstance = false) {
 		$blockInstance = parent::getInstance($value, $moduleInstance);
@@ -96,7 +99,7 @@ class Settings_LayoutEditor_Block_Model extends Vtiger_Block_Model {
 	/**
 	 * Function to retrieve block instance from Vtiger_Block object
 	 * @param Vtiger_Block $blockObject - vtlib block object
-	 * @return Vtiger_Block_Model
+	 * @return Settings_LayoutEditor_Block_Model
 	 */
 	public static function getInstanceFromBlockObject(Vtiger_Block $blockObject) {
 		$objectProperties = get_object_vars($blockObject);
@@ -110,7 +113,7 @@ class Settings_LayoutEditor_Block_Model extends Vtiger_Block_Model {
     /**
 	 * Function to retrieve block instances for a module
 	 * @param mixed $moduleModel - module instance
-	 * @return array - list of Vtiger_Block_Model
+	 * @return list<Settings_LayoutEditor_Block_Model> - list of Vtiger_Block_Model
 	 */
 	public static function getAllForModule($moduleModel) {
 		$blockObjects = parent::getAllForModule($moduleModel);
@@ -124,6 +127,9 @@ class Settings_LayoutEditor_Block_Model extends Vtiger_Block_Model {
 		return $blockModelList;
 	}
 
+	/**
+	 * @return array<string, Settings_LayoutEditor_Field_Model>
+	 */
 	public function getLayoutBlockActiveFields() {
 		$fields = $this->getFields();
 		$activeFields = array();
@@ -143,13 +149,16 @@ class Settings_LayoutEditor_Block_Model extends Vtiger_Block_Model {
 		$customFieldsCount = 0;
 		$blockFields = $this->getFields();
 		foreach ($blockFields as $fieldName => $fieldModel) {
-			if ($fieldModel && $fieldModel->isCustomField()) {
+			if ($fieldModel->isCustomField()) {
 				$customFieldsCount++;
 			}
 		}
 		return $customFieldsCount;
 	}
 
+	/**
+	 * @return array<string, Settings_LayoutEditor_Field_Model>
+	 */
 	public function getFields() {
 		if (!$this->fields) {
 			$blockFields = parent::getFields();

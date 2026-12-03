@@ -14,23 +14,40 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
     const SHIPPING_AND_HANDLING_TAX = 1;
    
     
+    /**
+     * @param array<int|string, mixed> $values
+     */
     public function __construct($values = array()) {
         parent::__construct($values);
         $this->unMarkDeleted();
     }
     
     
+    /** @var int|string|null PRODUCT_AND_SERVICE_TAX か SHIPPING_AND_HANDLING_TAX */
     private $type;
     
    
+    /**
+     * @return int|string|null
+     */
     public function getId() {
-        return $this->get('taxid');
+        /** @var int|string|null $id */
+        $id = $this->get('taxid');
+        return $id;
     }
     
+    /**
+     * @return string|null
+     */
     public function getName() {
-        return $this->get('taxlabel');
+        /** @var string|null $name */
+        $name = $this->get('taxlabel');
+        return $name;
     }
     
+	/**
+	 * @return mixed
+	 */
 	public function getTax() {
         return $this->get('percentage');
     }
@@ -57,6 +74,7 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
     }
     
     /**
+     * @param int|string|null $type
      * @return $this
      */
     public function setType($type) {
@@ -64,6 +82,9 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
         return $this;
     }
     
+    /**
+     * @return int|string|null
+     */
     public function getType() {
         return $this->type;
     }
@@ -108,6 +129,9 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
         return $tablename;
     }
     
+    /**
+     * @return int|string|false 税の ID
+     */
     public function save() {
         $db = PearDatabase::getInstance();
         
@@ -130,10 +154,8 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
     }
     
     /**	Function used to add the tax type which will do database alterations
-     *	@param string $taxlabel - tax label name to be added
-     *	@param string $taxvalue - tax value to be added
-     *      @param string $sh - sh or empty , if sh passed then the tax will be added in shipping and handling related table
-     *      @return void
+     *	（税の名前・値・種類は、このモデルに設定した値を使う）
+     *      @return int|false 追加した税の ID（採番に失敗したときは false）
      */
     public function addTax() {
         $adb = PearDatabase::getInstance();
@@ -222,6 +244,7 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
     
     /**
      * @param int|string $id
+     * @param int|string $type
      * @return Settings_Vtiger_TaxRecord_Model
      */
     public static function getInstanceById($id, $type = self::PRODUCT_AND_SERVICE_TAX) {
@@ -236,6 +259,7 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
         $result = $db->pquery($query,array($id));
         $taxRecordModel = new self();
         if($db->num_rows($result) > 0) {
+            /** @var array<int|string, string|null> $row num_rows > 0 なので行は必ずある */
             $row = $db->query_result_rowdata($result,0);
             $taxRecordModel->setData($row)->setType($type);
         }
@@ -244,6 +268,8 @@ class Settings_Vtiger_TaxRecord_Model extends Vtiger_Base_Model{
 	
 	/**
 	 * @param string $label
+	 * @param list<int|string>|int|string|null $excludedIds
+	 * @param int|string $type
 	 * @return bool
 	 */
 	public static function checkDuplicate($label, $excludedIds = array(), $type = self::PRODUCT_AND_SERVICE_TAX) {

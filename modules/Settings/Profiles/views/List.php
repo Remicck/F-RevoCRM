@@ -10,6 +10,9 @@
 
 class Settings_Profiles_List_View extends Settings_Vtiger_List_View {
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 
@@ -26,6 +29,9 @@ class Settings_Profiles_List_View extends Settings_Vtiger_List_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$cssFileNames = array(

@@ -19,12 +19,13 @@ class Settings_Vtiger_UpdateCompanyLogo_Action extends Settings_Vtiger_Basic_Act
 		$moduleModel = Settings_Vtiger_CompanyDetails_Model::getInstance();
 
 		$saveLogo = $securityError = false;
+		/** @var array{name: string, type: string, tmp_name: string, size: int} $logoDetails アップロードされたロゴ */
 		$logoDetails = $_FILES['logo'];
 		$fileType = explode('/', $logoDetails['type']);
 		$fileType = $fileType[1];
 
 		$logoContent = file_get_contents($logoDetails['tmp_name']);
-		if (preg_match('(<\?php?(.*?))', $logoContent) != 0) {
+		if (preg_match('(<\?php?(.*?))', (string) $logoContent) != 0) {
 			$securityError = true;
 		}
 
@@ -34,8 +35,13 @@ class Settings_Vtiger_UpdateCompanyLogo_Action extends Settings_Vtiger_Basic_Act
 			}
 
 			if ($saveLogo) {
-				$logoName = ltrim(basename(' '.Vtiger_Util_Helper::sanitizeUploadFileName($logoDetails['name'], vglobal('upload_badext'))));
-				$moduleModel->saveLogo();
+				/** @var list<string> $badFileExtensions config.inc.php の $upload_badext */
+				$badFileExtensions = vglobal('upload_badext');
+				/** @var string $sanitizedFileName */
+				$sanitizedFileName = Vtiger_Util_Helper::sanitizeUploadFileName($logoDetails['name'], $badFileExtensions);
+				$logoName = ltrim(basename(' '.$sanitizedFileName));
+				// 元は引数なしで呼んでいて、PHP 8 では ArgumentCountError になっていた
+				$moduleModel->saveLogo($logoName);
 				$moduleModel->set('logoname', $logoName);
 				$moduleModel->save();
 			}

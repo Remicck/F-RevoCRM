@@ -92,13 +92,16 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 			}
 		}
 
-		$taxRecordModel->set('taxlabel', html_entity_decode($taxRecordModel->get('taxlabel')));
+		/** @var string $taxLabel 画面で入力した税の名前 */
+		$taxLabel = $taxRecordModel->get('taxlabel');
+		$taxRecordModel->set('taxlabel', html_entity_decode($taxLabel));
 		$response = new Vtiger_Response();
 		try {
 			$currentUser = Users_Record_Model::getCurrentUserModel();
 			$taxId = $taxRecordModel->save();
 
-			$recordModel = Inventory_TaxRecord_Model::getInstanceById($taxId, $type);
+			// 採番に失敗した（false）ときは、該当なしの '' で引く（どちらも行が無く、空のモデルになる）
+			$recordModel = Inventory_TaxRecord_Model::getInstanceById($taxId === false ? '' : $taxId, $type);
 			$response->setResult(array_merge($recordModel->getData(), array('taxlabel'=> decode_html($recordModel->getName())), array('_editurl' => $recordModel->getEditTaxUrl(), 'type' => $recordModel->getType(), 'row_type' => $currentUser->get('rowheight'))));
 
 		} catch (Exception $e) {
@@ -121,7 +124,8 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 			$currentUser = Users_Record_Model::getCurrentUserModel();
 			$taxId = $taxRecordModel->updateTaxStatus();
 
-			$recordModel = Inventory_TaxRecord_Model::getInstanceById($taxId, $type);
+			// ID が無い（null）ときは、該当なしの '' で引く（どちらも行が無く、空のモデルになる）
+			$recordModel = Inventory_TaxRecord_Model::getInstanceById($taxId ?? '', $type);
 			$response->setResult(array_merge($recordModel->getData(), array('_editurl' => $recordModel->getEditTaxUrl(), 'type' => $recordModel->getType(), 'row_type' => $currentUser->get('rowheight'))));
 		} catch (Exception $e) {
 			$response->setError($e->getCode(), $e->getMessage());
@@ -142,7 +146,8 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 			$currentUser = Users_Record_Model::getCurrentUserModel();
 			$taxRegionId = $taxRegionModel->save();
 
-			$taxRegionModel = Inventory_TaxRegion_Model::getRegionModel($taxRegionId);
+			// getRegionModel() は null と false を同じく扱う（新しい空のモデルを返す）
+			$taxRegionModel = Inventory_TaxRegion_Model::getRegionModel($taxRegionId ?? false);
 			$response->setResult(array_merge(array('regionid' => $taxRegionId, 'name' => decode_html($taxRegionModel->getName())),
 					array('_editurl' => $taxRegionModel->getEditRegionUrl(), '_deleteurl' => $taxRegionModel->getDeleteRegionUrl(), 'row_type' => $currentUser->get('rowheight'))));
 
@@ -166,7 +171,8 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 				$response->setError($e->getCode(), $e->getMessage());
 			}
 		} else {
-			$response->setError();
+			// 元は引数なしで呼んでいて、PHP 8 では ArgumentCountError になっていた
+			$response->setError('taxRegionId is required');
 		}
 		$response->emit();
 	}
@@ -205,7 +211,9 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 			} else if($chargeId) {
 				$fieldValue = $chargeModel->get($fieldName);
 				if (in_array($fieldName, array('compoundon', 'regions'))) {
-					$fieldValue = Zend_Json::decode(html_entity_decode($fieldValue));
+					/** @var string $jsonValue compoundon・regions は JSON 文字列で保存している */
+					$jsonValue = $fieldValue;
+					$fieldValue = Zend_Json::decode(html_entity_decode($jsonValue));
 				}
 			} else {
 				$fieldValue = $defaultValue;
@@ -226,13 +234,16 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 			$chargeModel->set('taxes', array());
 		}
 
-		$chargeModel->set('name', html_entity_decode($chargeModel->get('name')));
+		/** @var string $chargeName 画面で入力した名前 */
+		$chargeName = $chargeModel->get('name');
+		$chargeModel->set('name', html_entity_decode($chargeName));
 		$response = new Vtiger_Response();
 		try {
 			$currentUser = Users_Record_Model::getCurrentUserModel();
 			$chargeId = $chargeModel->save();
 
-			$recordModel = Inventory_Charges_Model::getChargeModel($chargeId);
+			// getChargeModel() は null と false を同じく扱う（新しい空のモデルを返す）
+			$recordModel = Inventory_Charges_Model::getChargeModel($chargeId ?? false);
 			$recordData = $recordModel->getData();
 
 			$selectedTaxes = '';
@@ -268,7 +279,8 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 				$response->setError($e->getCode(), $e->getMessage());
 			}
 		} else {
-			$response->setError();
+			// 元は引数なしで呼んでいて、PHP 8 では ArgumentCountError になっていた
+			$response->setError('chargeId is required');
 		}
 		$response->emit();
 	}

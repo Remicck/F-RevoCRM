@@ -38,6 +38,9 @@ class Settings_Profiles_Save_Action extends Vtiger_Action_Controller {
 			$recordModel->set('profile_permissions', $request->get('permissions'));
 			$recordModel->save();
 		}
+		if (!$recordModel) {
+			throw new Error('Profile not found: '.$recordId);
+		}
 		
 		$redirectUrl = $recordModel->getDetailViewUrl();
 		header("Location: $redirectUrl");

@@ -30,6 +30,9 @@ class Settings_Groups_Save_Action extends Settings_Vtiger_Index_Action {
 			$recordModel->set('group_members', $request->get('members'));
 			$recordModel->save();
 		}
+		if (!$recordModel) {
+			throw new Error('Group not found: '.$recordId);
+		}
 
 		$redirectUrl = $recordModel->getDetailViewUrl();
 		header("Location: $redirectUrl");

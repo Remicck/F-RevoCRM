@@ -31,6 +31,9 @@ Class Settings_Profiles_EditAjax_View extends Settings_Profiles_Edit_View {
         echo $this->getContents($request);
     }
     
+    /**
+     * @return string|false|null HTML（Smarty の fetch の結果）
+     */
     public function getContents(Vtiger_Request $request) {
         $this->initialize($request);
 		
@@ -44,7 +47,7 @@ Class Settings_Profiles_EditAjax_View extends Settings_Profiles_Edit_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$moduleName = $request->getModule();

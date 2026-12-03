@@ -28,6 +28,9 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 	const SHARING_ACCESS_PUBLIC = 2;
 	const SHARING_ACCESS_PRIVATE = 3;
 
+	/**
+	 * @return mixed vtiger_def_org_share.permission
+	 */
 	public function getPermissionValue() {
 		return $this->get('permission');
 	}
@@ -70,10 +73,16 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 		return '?module=SharingAccess&parent=Settings&view=IndexAjax&mode=editRule&for_module='.$this->getId();
 	}
 
+	/**
+	 * @return array<string, Settings_SharingAccess_Rule_Model>
+	 */
 	public function getSharingRules() {
 		return Settings_SharingAccess_Rule_Model::getAllByModule($this);
 	}
 
+	/**
+	 * @return array<string, Settings_SharingAccess_Rule_Model>
+	 */
 	public function getRules() {
 		return Settings_SharingAccess_Rule_Model::getAllByModule($this);
 	}
@@ -92,7 +101,7 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Static Function to get the instance of Vtiger Module Model for the given id or name
 	 * @param mixed $value id or name of the module
-	 * @return bool|Settings_SharingAccess_Module_Model
+	 * @return Settings_SharingAccess_Module_Model|false
 	 */
 	public static function getInstance($value) {
 		$db = PearDatabase::getInstance();
@@ -106,6 +115,7 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 		}
 		$result = $db->pquery($query, array($value));
 		if($db->num_rows($result)) {
+			/** @var array<string, string|null> $row num_rows > 0 なので行は必ずある */
 			$row = $db->query_result_rowdata($result, 0);
 			$instance = new Settings_SharingAccess_Module_Model();
 			$instance->initialize($row);
@@ -117,7 +127,10 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Static Function to get the instance of Vtiger Module Model for all the modules
-	 * @return array - List of Vtiger Module Model or sub class instances
+	 * @param mixed $presence 使わない（親クラスとの互換のため。Index ビューは true を渡している）
+	 * @param mixed $restrictedModulesList 使わない（親クラスとの互換のため）
+	 * @param bool $editable
+	 * @return array<string, Settings_SharingAccess_Module_Model> - List of Vtiger Module Model or sub class instances
 	 */
 	public static function getAll($presence = array(), $restrictedModulesList = array(), $editable=false) {
 		$db = PearDatabase::getInstance();
@@ -133,6 +146,7 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 		$result = $db->pquery($query, $params);
 		$noOfModules = $db->num_rows($result);
 		for($i=0; $i<$noOfModules; ++$i) {
+			/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 			$row = $db->query_result_rowdata($result, $i);
 			$instance = new Settings_SharingAccess_Module_Model();
 			$instance->initialize($row);
@@ -145,7 +159,7 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 	
 	/**
 	 * Static Function to get the instance of Vtiger Module Model for all the modules
-	 * @return array - List of Vtiger Module Model or sub class instances
+	 * @return array<string, list<string>> - 親モジュール => 依存するモジュール
 	 */
 	public static function getDependentModules() {
 		$dependentModulesList = array();
@@ -158,7 +172,9 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 	 * @return void
 	 */
 	public static function recalculateSharingRules() {
-		set_time_limit(vglobal('php_max_execution_time'));
+		/** @var int $maxExecutionTime config.inc.php の $php_max_execution_time */
+		$maxExecutionTime = vglobal('php_max_execution_time');
+		set_time_limit($maxExecutionTime);
 		$db = PearDatabase::getInstance();
 
 		require_once('modules/Users/CreateUserPrivilegeFile.php');
@@ -166,7 +182,7 @@ class Settings_SharingAccess_Module_Model extends Vtiger_Module_Model {
 		$numOfRows = $db->num_rows($result);
 
 		for($i=0; $i<$numOfRows; $i++) {
-			createUserSharingPrivilegesfile($db->query_result($result, $i, 'id'));
+			createUserSharingPrivilegesfile((string) $db->query_result($result, $i, 'id'));
 		}
 	}
 

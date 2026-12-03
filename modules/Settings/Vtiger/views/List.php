@@ -10,11 +10,16 @@
 
 class Settings_Vtiger_List_View extends Settings_Vtiger_Index_View {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int|string|null */
 	public $listViewCount;
+	/** @var array<string, list<Vtiger_Link_Model>>|null */
 	public $listViewLinks;
+	/** @var Vtiger_Paging_Model|null */
 	public $pagingModel;
 
+	/** @var array<int|string, mixed>|false */
 	protected $listViewEntries = false;
+	/** @var array<int|string, mixed>|false */
 	protected $listViewHeaders = false;
 
 	function __construct() {
@@ -163,7 +168,7 @@ class Settings_Vtiger_List_View extends Settings_Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -184,8 +189,8 @@ class Settings_Vtiger_List_View extends Settings_Vtiger_Index_View {
     
      /**
      * Setting module related Information to $viewer (for Vtiger7)
-     * @param mixed $request
-     * @param mixed $moduleModel
+     * @param Vtiger_Request $request
+     * @param Vtiger_Module_Model|Settings_Vtiger_Module_Model $moduleModel
      * @return void
      */
     public function setModuleInfo($request, $moduleModel){
@@ -195,7 +200,7 @@ class Settings_Vtiger_List_View extends Settings_Vtiger_Index_View {
         $linkParams = array('MODULE'=>$request->getModule(false), 'ACTION'=>$request->get('view'));
 
         if(!$this->listViewLinks){
-            $this->listViewLinks = $listViewModel->getListViewLinks($linkParams);
+            $this->listViewLinks = $listViewModel->getListViewLinks();
         }
         $viewer->assign('LISTVIEW_LINKS', $this->listViewLinks);
         

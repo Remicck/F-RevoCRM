@@ -25,11 +25,12 @@ class Settings_Picklist_Field_Model extends Vtiger_Field_Model {
 
     /**
      * Function which will give the picklistvalues for given roleids
-     * @param mixed $roleIdList -- array of role ids
-     * @param mixed $groupMode -- Intersection/Conjuction , intersection will give only picklist values that exist for all roles
-     * @return mixed -- array
+     * 引数は func_get_args() で受け取る: $roleIdList（ロール ID の配列）, $groupMode（'INTERSECTION' などで、intersection は全ロールにある値だけを返す）
+     * @return array<string, string>
      */
     public function getPicklistValues() {
+        /** @var list<string> $roleIdList */
+        /** @var string|null $groupMode */
         list($roleIdList, $groupMode) = func_get_args();
         if(empty($groupMode)){
             $groupMode='INTERSECTION';
@@ -62,6 +63,7 @@ class Settings_Picklist_Field_Model extends Vtiger_Field_Model {
         $pickListValues = array();
         $num_rows = $db->num_rows($result);
         for($i=0; $i<$num_rows; $i++) {
+            /** @var array<string, string|null> $rowData $i は num_rows 未満なので行は必ずある */
             $rowData = $db->query_result_rowdata($result, $i);
             if($intersectionMode) {
                 //not equal if specify that the picklistvalue is not present for all the roles
@@ -80,7 +82,7 @@ class Settings_Picklist_Field_Model extends Vtiger_Field_Model {
 	 * Function to get instance
 	 * @param string $value - fieldname or fieldid
 	 * @param mixed $module - optional - module instance
-	 * @return Vtiger_Field_Model
+	 * @return self|false
 	 */
 	public static function  getInstance($value, $module = false) {
 		$fieldObject = parent::getInstance($value, $module);
@@ -93,7 +95,7 @@ class Settings_Picklist_Field_Model extends Vtiger_Field_Model {
     /**
 	 * Static Function to get the instance fo Vtiger Field Model from a given Vtiger_Field object
 	 * @param Vtiger_Field $fieldObj - vtlib field object
-	 * @return Vtiger_Field_Model instance
+	 * @return self instance
 	 */
 	public static function getInstanceFromFieldObject(Vtiger_Field $fieldObj) {
 		$objectProperties = get_object_vars($fieldObj);
@@ -106,10 +108,11 @@ class Settings_Picklist_Field_Model extends Vtiger_Field_Model {
 
 	/**
      * Function which will give the editable picklist values for a field
-     * @param mixed $fieldName -- string
-     * @return mixed -- array of values
+     * 引数は func_get_args() で受け取る: $fieldName（選択肢の項目名）
+     * @return array<int|string, string> 選択肢の ID => 値
      */
 	public function getEditablePicklistValues(){
+            /** @var string $fieldName */
             list($fieldName) = func_get_args();
             $cache = Vtiger_Cache::getInstance();
             $EditablePicklistValues = $cache->get('EditablePicklistValues', $fieldName);
@@ -133,8 +136,8 @@ class Settings_Picklist_Field_Model extends Vtiger_Field_Model {
 
 	/**
      * Function which will give the non editable picklist values for a field
-     * @param mixed $fieldName -- string
-     * @return mixed -- array of values
+     * @param string $fieldName
+     * @return array<int|string, string> 選択肢の ID => 値
      */
 	public static function getNonEditablePicklistValues($fieldName){
 		$cache = Vtiger_Cache::getInstance();

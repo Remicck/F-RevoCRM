@@ -11,17 +11,20 @@
 
 class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 
+	/** @var array<string, string>|false モジュール名 => 表示名（未取得なら false） */
 	public static $supportedModules = false;
 	const ONE_TO_ONE = '1:1';
 	const ONE_TO_MANY = '1:N';
 	const MANY_TO_ONE = 'N:1';
 	const MANY_TO_MANY = 'N:N';
 
+	/** @var string|null */
 	public $relationtype = null;
 
 	/**
 	 * Function that returns all the fields for the module
-	 * @return array of Vtiger_Field_Model> - list of field models
+	 * @param mixed $blockInstance 使わない（親クラスとの互換のため）
+	 * @return array<int|string, Vtiger_Field_Model> - list of field models
 	 */
 	public function getFields($blockInstance = false) {
 		if(empty($this->fields)){
@@ -36,7 +39,8 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 				$blockId[] = $block->get('id');
 			}
 			if(php7_count($blockId) > 0) {
-				$fieldList = Settings_LayoutEditor_Field_Model::getInstanceFromBlockIdList($blockId,$moduleModel);
+				// 元は未定義の $moduleModel（= null）を第 2 引数に渡しており、モジュールは設定されていなかった。同じ動きのまま省いた
+				$fieldList = Settings_LayoutEditor_Field_Model::getInstanceFromBlockIdList($blockId);
 			}
 			//To handle special case for invite users
 			if($this->getName() == 'Events') {
@@ -59,7 +63,7 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns all the blocks for the module
-	 * @return array of Vtiger_Block_Model> - list of block models
+	 * @return array<string, Vtiger_Block_Model> - list of block models
 	 */
 	public function getBlocks() {
 		if(empty($this->blocks)) {
@@ -103,7 +107,7 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function whcih will give information about the field types that are supported for add
-	 * @return array
+	 * @return array<string, array<string, mixed>>
 	 */
 	public function getAddFieldTypeInfo() {
 		$fieldTypesInfo = array();
@@ -145,14 +149,18 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string $fieldType
 	 * @param int|string $blockId
+	 * @param array<string, mixed> $params リクエストの値（Vtiger_Request::getAll()）
 	 * @return Settings_LayoutEditor_Field_Model
 	 */
 	public function addField($fieldType, $blockId, $params) {
 
 		$db = PearDatabase::getInstance();
 
-		$label = $params['fieldLabel'] = trim($params['fieldLabel']);
+		/** @var string $fieldLabel 画面の入力値 */
+		$fieldLabel = $params['fieldLabel'];
+		$label = $params['fieldLabel'] = trim($fieldLabel);
 		if($params['fieldType'] !== 'Blank' && $this->checkFieldExists($label)){
 			throw new Exception(vtranslate('LBL_DUPLICATE_FIELD_EXISTS', 'Settings::LayoutEditor'), 513);
 		}
@@ -168,7 +176,8 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 		$moduleName = $this->getName();
 
 		$focus = CRMEntity::getInstance($moduleName);
-		if (isset($focus->customFieldTable)) {
+		// customFieldTable を持たないモジュール（宣言だけで値が null）もあるため確かめる。元の isset() と違うのは空配列のときだけ（元はその場合も壊れたテーブル名になっていた）
+		if (!empty($focus->customFieldTable)) {
 			$tableName=$focus->customFieldTable[0];
 		} else {
 			$tableName= 'vtiger_'.strtolower($moduleName).'cf';
@@ -201,6 +210,7 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 				   ->set('summaryfield',$params['summaryfield'])
 				   ->set('headerfield',$params['headerfield']);
 
+		/** @var string|list<string>|null $defaultValue 画面の入力値（複数選択では配列） */
 		$defaultValue = $params['fieldDefaultValue'];
 		if(strtolower($fieldType) == 'date') {
 			if($defaultValue != 'TODAY'){
@@ -210,13 +220,19 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 		} else if (strtolower($fieldType) == 'time') {
 			$defaultValue = Vtiger_Time_UIType::getTimeValueWithSeconds($defaultValue);
 		} else if (strtolower($fieldType) == 'currency') {
-			$defaultValue = CurrencyField::convertToDBFormat($defaultValue, null, true);
+			/** @var string|null $currencyValue 通貨の初期値は文字列 */
+			$currencyValue = $defaultValue;
+			$defaultValue = CurrencyField::convertToDBFormat($currencyValue, null, true);
 		} else if (strtolower($fieldType) == 'decimal') {
-			$defaultValue = CurrencyField::convertToDBFormat($defaultValue, null, true);
+			/** @var string|null $decimalValue 数値の初期値は文字列 */
+			$decimalValue = $defaultValue;
+			$defaultValue = CurrencyField::convertToDBFormat($decimalValue, null, true);
 		}
 
 		if (is_array($defaultValue)) {
-			$defaultValue = implode(' |##| ', $defaultValue);
+			/** @var list<string> $defaultValues 複数選択の初期値 */
+			$defaultValues = $defaultValue;
+			$defaultValue = implode(' |##| ', $defaultValues);
 		}
 		$fieldModel->set('defaultvalue', $defaultValue);
 
@@ -224,7 +240,8 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 		$blockModel->addField($fieldModel);
 
 		// If the column failed to create then do not add entry to vtiger_field table
-		if(!in_array($columnName, $db->getColumnNames($tableName))) {
+		$columnNames = $db->getColumnNames($tableName);
+		if(!in_array($columnName, is_array($columnNames) ? $columnNames : array())) {
 			// vtiger_fieldには登録されてしまっているので、レコードを削除する
 			$id = $fieldModel->get('id');
 			$db->pquery("DELETE FROM vtiger_field where fieldid = ?", array($id));
@@ -232,16 +249,20 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 		}
 
 		if($fieldType == 'Picklist' || $fieldType == 'MultiSelectCombo') {
-			$pickListValues = explode(',',$params['pickListValues']);
+			/** @var string $pickListValuesText カンマ区切りの選択肢 */
+			$pickListValuesText = $params['pickListValues'];
+			$pickListValues = explode(',',$pickListValuesText);
 			$fieldModel->setPicklistValues($pickListValues);
 		}
 
 		if($fieldType == 'Reference') {
-			$fieldModel->setRelatedModules($params['relationmodule']);
+			/** @var list<string> $relationModules 関連先モジュール名 */
+			$relationModules = $params['relationmodule'];
+			$fieldModel->setRelatedModules($relationModules);
 
 			$db->pquery("DELETE FROM vtiger_relatedlists WHERE relationfieldid = ?", array($fieldModel->getId()));
 			$module = Vtiger_Module::getInstance($fieldModel->getModuleName());
-			foreach($params['relationmodule'] as $relModuleName) {
+			foreach($relationModules as $relModuleName) {
 				$relModule = Vtiger_Module::getInstance($relModuleName);
 				$relModule->setRelatedList($module, vtranslate($fieldModel->getModuleName(),$relModule->name)."_".$fieldModel->get('label'), Array('ADD'), 'get_dependents_list', $fieldModel->getId());
 			}
@@ -250,18 +271,27 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
-	 * @return array<string, int|string>
+	 * @param string $fieldType getAddSupportedFieldTypes() のどれか（addField() で確かめてから呼ぶ）
+	 * @param array<string, mixed> $params
+	 * @return array{uitype: int|null, typeofdata: string|null, dbType: string|null}
 	 */
 	public function getTypeDetailsForAddField($fieldType,$params) {
+		// 対応しない種類では元も未定義変数（= null）を返していた
+		$uitype = null;
+		$uichekdata = null;
+		$type = null;
 		switch ($fieldType) {
 				Case 'Text' :
+							   /** @var numeric-string $fieldLength 画面で入力した桁数 */
 							   $fieldLength = $params['fieldLength'];
 							   $uichekdata='V~O~LE~'.$fieldLength;
 							   $uitype = 1;
 							   $type = "VARCHAR(".$fieldLength.") default ''"; // adodb type
 							   break;
 				Case 'Decimal' :
+							   /** @var numeric-string $fieldLength 画面で入力した桁数 */
 							   $fieldLength = $params['fieldLength'];
+							   /** @var numeric-string $decimal 画面で入力した小数桁数 */
 							   $decimal = $params['decimal'];
 							   $uitype = 7;
 							   //this may sound ridiculous passing decimal but that is the way adodb wants
@@ -276,7 +306,9 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 							   $uichekdata='N~O~2~2';
 							   break;
 			   Case 'Currency' :
+							   /** @var numeric-string $fieldLength 画面で入力した桁数 */
 							   $fieldLength = $params['fieldLength'];
+                               /** @var numeric-string $decimal 画面で入力した小数桁数 */
                                $decimal = $params['decimal'];
                                $uitype = 71;
                                $dbfldlength = $fieldLength + $decimal;
@@ -336,6 +368,7 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 							   $uichekdata='V~O';
 							   break;
 			   Case 'Integer' :
+							   /** @var numeric-string $fieldLength 画面で入力した桁数 */
 							   $fieldLength = $params['fieldLength'];
 							   $uitype = 7;
 							   if ($fieldLength > 10) {
@@ -380,6 +413,9 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 		return ($db->num_rows($result) > 0 ) ? true : false;
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	public static function getSupportedModules() {
 		if(empty(self::$supportedModules)) {
 		   self::$supportedModules = self::getEntityModulesList();
@@ -404,7 +440,7 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Entity module names list
-	 * @return array List of Entity modules
+	 * @return array<string, string> List of Entity modules（モジュール名 => 表示名）
 	 */
 	public static function getEntityModulesList() {
 		$db = PearDatabase::getInstance();
@@ -422,7 +458,7 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 
 		$modulesList = array();
 		for($i=0; $i<$numOfRows; $i++) {
-			$moduleName = $db->query_result($result, $i, 'name');
+			$moduleName = (string) $db->query_result($result, $i, 'name');
 			$modulesList[$moduleName] = vtranslate($moduleName, $moduleName);
 		}
 		// Usersの追加
@@ -440,6 +476,7 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check blocks are sortable for the module
+	 * @param string $blockName
 	 * @return bool true/false
 	 */
 	public function isBlockSortableAllowed($blockName) {
@@ -457,6 +494,7 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to check fields are sortable for the block
+	 * @param string $blockName
 	 * @return bool true/false
 	 */
 	public function isFieldsSortableAllowed($blockName) {
@@ -481,6 +519,9 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 		return true;
 	}
 
+	/**
+	 * @return list<Vtiger_Relation_Model>
+	 */
 	public function getRelations() {
 		if($this->relations === null) {
 			$this->relations = Vtiger_Relation_Model::getAllRelations($this, false);
@@ -514,6 +555,9 @@ class Settings_LayoutEditor_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param int|string $rule vtiger_tab.allowduplicates に入れる値
+	 * @param list<int|string> $fieldIdsList 重複チェックに使う項目 ID
+	 * @param int|string|null $syncActionId
 	 * @return bool
 	 */
 	public function updateDuplicateHandling($rule, $fieldIdsList = array(), $syncActionId = 1) {

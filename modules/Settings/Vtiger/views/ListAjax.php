@@ -61,6 +61,9 @@ class Settings_Vtiger_ListAjax_View extends Settings_Vtiger_List_View {
 		$response->emit();
 	}
     
+    /**
+     * @return int|string|null 件数
+     */
     public function getListViewCount(Vtiger_Request $request) {
 		$qualifiedModuleName = $request->getModule(false);
 		$sourceModule = $request->get('sourceModule');

@@ -30,12 +30,13 @@ class Settings_Vtiger_Extension_View extends Settings_Vtiger_Index_View {
 	/**
 	 * Function to get extension view instance from view name and module
 	 * @param Vtiger_Request $request
-	 * @return mixed $extensionViewClass
+	 * @return Vtiger_View_Controller $extensionViewClass
 	 */
 	function getExtensionViewInstance(Vtiger_Request $request) {
 		$extensionModule = $request->get('extensionModule');
 		$extensionView = $request->get('extensionView');
 		$extensionViewClass = Vtiger_Loader::getComponentClassName('view', $extensionView, $extensionModule);
+		/** @var Vtiger_View_Controller $extensionViewInstance 拡張モジュールのビュー */
 		$extensionViewInstance = new $extensionViewClass();
 
 		return $extensionViewInstance;
@@ -44,10 +45,11 @@ class Settings_Vtiger_Extension_View extends Settings_Vtiger_Index_View {
 	/**
 	 * Function to get the extension links for a module
 	 * @param string $module
-	 * @return array $links
+	 * @return list<Vtiger_Link_Model> $links
 	 */
 	static function getExtensionLinks($module) {
 		$linkParams = array('MODULE' => $module, 'ACTION' => 'LIST');
+		/** @var array<string, list<Vtiger_Link_Model>> $links 種類 => リンク */
 		$links = Vtiger_Link_Model::getAllByType(getTabid($module), array('EXTENSIONLINK'), $linkParams);
 
 		return $links['EXTENSIONLINK'];
@@ -79,7 +81,7 @@ class Settings_Vtiger_Extension_View extends Settings_Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);

@@ -12,6 +12,7 @@ Class Settings_Groups_Detail_View extends Settings_Vtiger_Index_View {
     
     
     // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    /** @var array<string, list<Vtiger_Link_Model>>|null */
     public $listViewLinks;
 
     /**
@@ -27,7 +28,7 @@ Class Settings_Groups_Detail_View extends Settings_Vtiger_Index_View {
         $viewer = $this->getViewer($request);
 
 		$viewer->assign('RECORD_MODEL', $recordModel);
-		$viewer->assign('RECORD_ID', $record);
+		$viewer->assign('RECORD_ID', $groupId);
 		$viewer->assign('MODULE', $qualifiedModuleName);
 		$viewer->assign('USER_MODEL', Users_Record_Model::getCurrentUserModel());
         
@@ -39,7 +40,7 @@ Class Settings_Groups_Detail_View extends Settings_Vtiger_Index_View {
     /**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -56,8 +57,8 @@ Class Settings_Groups_Detail_View extends Settings_Vtiger_Index_View {
     
     /**
      * Setting module related Information to $viewer (for Vtiger7)
-     * @param mixed $request
-     * @param mixed $moduleModel
+     * @param Vtiger_Request $request
+     * @param Vtiger_Module_Model|Settings_Vtiger_Module_Model $moduleModel
      * @return void
      */
     public function setModuleInfo($request, $moduleModel){
@@ -67,7 +68,7 @@ Class Settings_Groups_Detail_View extends Settings_Vtiger_Index_View {
         $linkParams = array('MODULE'=>$request->getModule(false), 'ACTION'=>$request->get('view'));
 
         if(!$this->listViewLinks){
-            $this->listViewLinks = $listViewModel->getListViewLinks($linkParams);
+            $this->listViewLinks = $listViewModel->getListViewLinks();
         }
         $viewer->assign('LISTVIEW_LINKS', $this->listViewLinks);
         

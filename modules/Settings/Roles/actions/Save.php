@@ -29,6 +29,7 @@ class Settings_Roles_Save_Action extends Vtiger_Action_Controller {
 		$roleName = $request->get('rolename');
 		$allowassignedrecordsto = $request->get('allowassignedrecordsto');
 
+		/** @var Settings_Roles_Module_Model $moduleModel Settings:Roles のモジュールモデル */
 		$moduleModel = Settings_Vtiger_Module_Model::getInstance($qualifiedModuleName);
 		if(!empty($recordId)) {
 			$recordModel = Settings_Roles_Record_Model::getInstanceById($recordId);
@@ -50,6 +51,9 @@ class Settings_Roles_Save_Action extends Vtiger_Action_Controller {
                     $profileRecordModel = new Settings_Profiles_Record_Model();
                 }
 			}
+            if (!$profileRecordModel) {
+                throw new Error('Profile not found: '.$profileId);
+            }
             $profileRecordModel->set('directly_related_to_role','1');
 			
             $profileRecordModel->set('profilename', $profileName)
@@ -76,7 +80,10 @@ class Settings_Roles_Save_Action extends Vtiger_Action_Controller {
 			if ($roleProfiles) {
 				foreach ($roleProfiles as $profileId) {
 					$profileRecordModel = Settings_Profiles_Record_Model::getInstanceById($profileId);
-					$profileRecordModel->recalculate(array($recordId));
+					if (!$profileRecordModel) {
+						throw new Error('Profile not found: '.$profileId);
+					}
+					$profileRecordModel->recalculate();
 				}
 			}
 		}

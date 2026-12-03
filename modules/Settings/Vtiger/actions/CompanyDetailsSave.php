@@ -36,10 +36,17 @@ class Settings_Vtiger_CompanyDetailsSave_Action extends Settings_Vtiger_Basic_Ac
 	public function Save(Vtiger_Request $request) {
 		$moduleModel = Settings_Vtiger_CompanyDetails_Model::getInstance();
 		$status = false;
+		// 元は未定義のまま下の判定に進み、会社名が空でも LBL_INVALID_IMAGE（画像エラー）を投げていた。
+		// 会社名が空なら LBL_FIELDS_INFO_IS_EMPTY を投げるよう、true で初期化する
+		$saveLogo = true;
+		$logoDetails = null;
 		if ($request->get('organizationname')) {
 			$saveLogo = $status = true;
 			$logoName = false;
-			if(!empty($_FILES['logo']['name'])) {
+			/** @var array{name?: string}|null $uploadedLogo */
+			$uploadedLogo = $_FILES['logo'] ?? null;
+			if(!empty($uploadedLogo['name'])) {
+				/** @var array{name: string, type: string, tmp_name: string, size: int} $logoDetails アップロードされたロゴ */
 				$logoDetails = $_FILES['logo'];
 				$fileType = explode('/', $logoDetails['type']);
 				$fileType = $fileType[1];
@@ -50,18 +57,22 @@ class Settings_Vtiger_CompanyDetailsSave_Action extends Settings_Vtiger_Basic_Ac
 
 				//mime type check
 				$mimeType = mime_content_type($logoDetails['tmp_name']);
-				$mimeTypeContents = explode('/', $mimeType);
+				$mimeTypeContents = explode('/', (string) $mimeType);
 				if (!$logoDetails['size'] || $mimeTypeContents[0] != 'image' || !in_array($mimeTypeContents[1], Settings_Vtiger_CompanyDetails_Model::$logoSupportedFormats)) {
 					$saveLogo = false;
 				}
 
 				// Check for php code injection
 				$imageContents = file_get_contents($logoDetails["tmp_name"]);
-				if (preg_match('/(<\?php?(.*?))/i', $imageContents) == 1) {
+				if (preg_match('/(<\?php?(.*?))/i', (string) $imageContents) == 1) {
 					$saveLogo = false;
 				}
 				if ($saveLogo) {
-					$logoName = ltrim(basename(' '.Vtiger_Util_Helper::sanitizeUploadFileName($logoDetails['name'], vglobal('upload_badext'))));
+					/** @var list<string> $badFileExtensions config.inc.php の $upload_badext */
+					$badFileExtensions = vglobal('upload_badext');
+					/** @var string $sanitizedFileName */
+					$sanitizedFileName = Vtiger_Util_Helper::sanitizeUploadFileName($logoDetails['name'], $badFileExtensions);
+					$logoName = ltrim(basename(' '.$sanitizedFileName));
 					$moduleModel->saveLogo($logoName);
 				}
 			}else{
@@ -74,7 +85,9 @@ class Settings_Vtiger_CompanyDetailsSave_Action extends Settings_Vtiger_Basic_Ac
 					if (!empty($logoDetails['name']) && $logoName) {
 						$fieldValue = decode_html(ltrim(basename(" " . $logoName)));
 					} else {
-						$fieldValue = decode_html($moduleModel->get($fieldName));
+						/** @var string|null $savedLogoName */
+						$savedLogoName = $moduleModel->get($fieldName);
+						$fieldValue = decode_html($savedLogoName);
 					}
 				}
 				// In OnBoard company detail page we will not be sending all the details
@@ -93,7 +106,6 @@ class Settings_Vtiger_CompanyDetailsSave_Action extends Settings_Vtiger_Basic_Ac
 			throw new Exception('LBL_FIELDS_INFO_IS_EMPTY',103);
 			//$reloadUrl = $moduleModel->getEditViewUrl() . '&error=';
 		}
-		return;
 	}
 
 	/**

@@ -20,5 +20,6 @@ class Settings_Vtiger_ListUI5_View extends Settings_Vtiger_UI5Embed_View {
         } else if($module == 'PDFMaker') {
             return 'index.php?module=PDFMaker&action=index&parenttab=Settings';
         }
+        return null;
 	}
 }

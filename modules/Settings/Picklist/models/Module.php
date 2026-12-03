@@ -18,6 +18,10 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 		return 'vtiger_'.$fieldName;
 	}
 
+	/**
+	 * @param string|list<string> $type
+	 * @return array<string, Settings_Picklist_Field_Model>
+	 */
 	public function getFieldsByType($type) {
 		$presence = array('0','2');
 
@@ -42,7 +46,10 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * @param Vtiger_Field_Model $fieldModel
+	 * @param string $newValue
+	 * @param list<string> $rolesSelected
 	 * @param string $color
+	 * @return array{picklistValueId: int|false, id: int|false}
 	 */
 	public function addPickListValues($fieldModel, $newValue, $rolesSelected = array(), $color = '') {
 		$db = PearDatabase::getInstance();
@@ -75,7 +82,8 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 					   FROM vtiger_role2picklist left join vtiger_$pickListFieldName
 						   on vtiger_$pickListFieldName.picklist_valueid=vtiger_role2picklist.picklistvalueid
 					   WHERE roleid=? and picklistid=?";
-				$sortid = $db->query_result($db->pquery($sql, array($roleid, $picklistid)),0,'sortid');
+				$sortidResult = $db->pquery($sql, array($roleid, $picklistid));
+				$sortid = $db->query_result($sortidResult,0,'sortid');
 
 				$sql = "insert into vtiger_role2picklist values(?,?,?,?)";
 				$db->pquery($sql, array($roleid, $picklist_valueid, $picklistid, $sortid));
@@ -88,9 +96,13 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string $pickListFieldName
+	 * @param string $oldValue
+	 * @param string $newValue
 	 * @param string $moduleName
 	 * @param int|string $id
-	 * @param string $color
+	 * @param list<string>|string|false $rolesList リクエストの rolesList（無いときは ''）
+	 * @param string|null $color 白（#ffffff）を選んだときは null
 	 * @return bool
 	 */
 	public function renamePickListValues($pickListFieldName, $oldValue, $newValue, $moduleName, $id, $rolesList = false, $color = '') {
@@ -113,7 +125,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 
 		$moduleInstance = Vtiger_Module_Model::getInstance($moduleName);
         $fieldModel = Vtiger_Field_Model::getInstance($pickListFieldName, $moduleInstance);
+		$columnName = null;
 		for ($i = 0; $i < $num_rows; $i++) {
+			/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 			$row = $db->query_result_rowdata($result, $i);
 			$tableName = $row['tablename'];
 			$columnName = $row['columnname'];
@@ -152,6 +166,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string $pickListFieldName
+	 * @param int|string|list<int|string> $valueToDeleteId
+	 * @param int|string $replaceValueId
 	 * @param string $moduleName
 	 * @return bool
 	 */
@@ -170,7 +187,7 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 			$pickListValues[] = decode_html($db->query_result($pickListValuesResult,$i,$pickListFieldName));
 		}
 
-		$replaceValueQuery = $db->pquery("SELECT $pickListFieldName FROM ".$this->getPickListTableName($pickListFieldName)." WHERE $primaryKey IN (".generateQuestionMarks($replaceValueId).")",array($replaceValueId));
+		$replaceValueQuery = $db->pquery("SELECT $pickListFieldName FROM ".$this->getPickListTableName($pickListFieldName)." WHERE $primaryKey IN (".generateQuestionMarks((string) $replaceValueId).")",array($replaceValueId));
 		$replaceValue = decode_html($db->query_result($replaceValueQuery,0,$pickListFieldName));
 
 		//As older look utf8 characters are pushed as html-entities,and in new utf8 characters are pushed to database
@@ -182,6 +199,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 		$mergedValuesToDelete = array_merge($pickListValues, $encodedValueToDelete);
 
 		$fieldModel = Settings_Picklist_Field_Model::getInstance($pickListFieldName,$this);
+		if (!$fieldModel) {
+			throw new Error('Picklist field not found: '.$pickListFieldName);
+		}
 		//if role based then we need to delete all the values in role based picklist
 		if($fieldModel->isRoleBased()) {
 			$picklistValueIdToDelete = array();
@@ -221,12 +241,14 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 		$result = $db->pquery($query, array($pickListFieldName));
 		$num_row = $db->num_rows($result);
 
+		$columnName = null;
 		for($i=0; $i<$num_row; $i++) {
+			/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 			$row = $db->query_result_rowdata($result, $i);
 			$tableName = $row['tablename'];
 			$columnName = $row['columnname'];
 
-			if($fieldModel && $fieldModel->getFieldDataType() == 'multipicklist') {
+			if($fieldModel->getFieldDataType() == 'multipicklist') {
                 foreach($pickListValues as $key => $multipicklistValue) {
                     $db->pquery('UPDATE '.$tableName.' SET '.$columnName.' = TRIM(BOTH " |##| " FROM REPLACE(CONCAT(" |##| ",CONCAT('.$columnName.', " |##| ")) , " |##| '.$multipicklistValue.' |##| ", CASE WHEN INSTR(CONCAT(" |##| " ,CONCAT('.$columnName.', " |##| ")), " |##| '.$replaceValue.' |##| ") > 0 THEN " |##| " ELSE " |##| '.$replaceValue.' |##| " END))', array());
                 }
@@ -257,6 +279,10 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string $picklistFieldName
+	 * @param list<int|string> $valuesToEnables 選択肢の ID
+	 * @param list<int|string> $valuesToDisable 選択肢の ID
+	 * @param list<string> $roleIdList
 	 * @return void
 	 */
 	public function enableOrDisableValuesForRole($picklistFieldName, $valuesToEnables, $valuesToDisable, $roleIdList) {
@@ -283,6 +309,7 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 		$num_rows = $db->num_rows($result);
 
 		for($i=0; $i<$num_rows; $i++) {
+			/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 			$row = $db->query_result_rowdata($result,$i);
 
 			$pickListValueDetails[decode_html($row[$primaryKey])] =array('picklistvalueid'=>$row['picklist_valueid'],
@@ -294,9 +321,10 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 			// clearing cache to update with latest values
 			Vtiger_Cache::delete('PicklistRoleBasedValues',$picklistFieldName.$roleId);
 			foreach($valuesToEnables  as $picklistValue) {
-				$valueDetail = $pickListValueDetails[$picklistValue];
-				if(empty($valueDetail)){
-					 $valueDetail = $pickListValueDetails[Vtiger_Util_Helper::toSafeHTML($picklistValue)];
+				if(isset($pickListValueDetails[$picklistValue])){
+					$valueDetail = $pickListValueDetails[$picklistValue];
+				}else{
+					 $valueDetail = $pickListValueDetails[Vtiger_Util_Helper::toSafeHTML((string) $picklistValue)];
 				}
 				$pickListValueId = $valueDetail['picklistvalueid'];
 				$picklistId = $valueDetail['picklistid'];
@@ -304,9 +332,10 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 			}
 
 			foreach($valuesToDisable as $picklistValue) {
-				$valueDetail = $pickListValueDetails[$picklistValue];
-				if(empty($valueDetail)){
-					 $valueDetail = $pickListValueDetails[Vtiger_Util_Helper::toSafeHTML($picklistValue)];
+				if(isset($pickListValueDetails[$picklistValue])){
+					$valueDetail = $pickListValueDetails[$picklistValue];
+				}else{
+					 $valueDetail = $pickListValueDetails[Vtiger_Util_Helper::toSafeHTML((string) $picklistValue)];
 				}
 				$pickListValueId = $valueDetail['picklistvalueid'];
 				$picklistId = $valueDetail['picklistid'];
@@ -328,6 +357,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	}
 
     /**
+     * @param string $pickListFieldName
+     * @param array<int|string, int|string> $picklistValues 選択肢の ID => 並び順
+     * @param list<string>|string|false $rolesList
      * @return void
      */
     public function updateSequence($pickListFieldName , $picklistValues, $rolesList = false) {
@@ -376,7 +408,7 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Static Function to get the instance of Vtiger Module Model for the given id or name
 	 * @param mixed $value id or name of the module
-	 * @return bool|Vtiger_Module_Model
+	 * @return self|false
 	 */
 	public static function getInstance($value) {
 		//TODO : add caching
@@ -391,7 +423,7 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to get the instance of Vtiger Module Model from a given Vtiger_Module object
 	 * @param Vtiger_Module $moduleObj
-	 * @return Vtiger_Module_Model instance
+	 * @return self instance
 	 */
 	public static function getInstanceFromModuleObject(Vtiger_Module $moduleObj){
 		$objectProperties = get_object_vars($moduleObj);
@@ -403,8 +435,10 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
-	 * @param string $mode
 	 * @param string $moduleName
+	 * @param string|list<string> $newValues
+	 * @param string|list<string> $oldValues
+	 * @param string $mode
 	 * @return void
 	 */
 	public function handleLabels($moduleName, $newValues, $oldValues, $mode) {
@@ -425,9 +459,14 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 			$fileName = $langDir . $moduleName . '.php';
 			if (file_exists($fileName)) {
 				require $fileName;
+				/** @var array<string, string> $languageStrings */
+				/** @var array<string, string> $jsLanguageStrings */
 			}
 			if (!isset($languageStrings)) {
 				$languageStrings = array();
+			}
+			if (!isset($jsLanguageStrings)) {
+				$jsLanguageStrings = array();
 			}
 			//If mode is delete and $languageStrings is empty then no need of creating file.
 			if ($mode == 'delete' && empty($languageStrings)) {
@@ -451,6 +490,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 
 			//Write file
 			$fp = fopen($fileName, "w");
+			if ($fp === false) {
+				throw new Error('Cannot open '.$fileName);
+			}
 			if ($languageStrings) {
 				fwrite($fp, "<?php\n\$languageStrings = array(\n");
 				foreach ($languageStrings as $key => $value) {
@@ -475,6 +517,11 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 		}
 	}
 
+	/**
+	 * @param int|string|list<int|string> $valueToDelete 選択肢の ID
+	 * @param string $pickListFieldName
+	 * @return list<string>
+	 */
 	function getActualPicklistValues($valueToDelete, $pickListFieldName) {
 		$db = PearDatabase::getInstance();
 		if (!is_array($valueToDelete)) {
@@ -496,14 +543,15 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to get the picklist value color
 	 * @param string $pickListFieldName
-	 * @param int $pickListId
-	 * @return string $color
+	 * @param int|string $pickListId
+	 * @return string|null $color
 	 */
 	public static function getPicklistColor($pickListFieldName, $pickListId) {
 		$db = PearDatabase::getInstance();
 		$primaryKey = Vtiger_Util_Helper::getPickListId($pickListFieldName);
 		$colums = $db->getColumnNames("vtiger_$pickListFieldName");
-		if(in_array('color',$colums)) {
+		$color = null;
+		if(is_array($colums) && in_array('color',$colums)) {
 			$query = 'SELECT color FROM vtiger_'.$pickListFieldName . ' WHERE '.$primaryKey.' = ?';
 			$result = $db->pquery($query, array($pickListId));
 			if($db->num_rows($result) > 0){
@@ -517,14 +565,14 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to get the accesable picklist values for current user
 	 * @param string $name - picklist field name
-	 * @return array $picklistValues
+	 * @return array<int|string, string> $picklistValues
 	 */
 	public static function getAccessiblePicklistValues($name) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$db = PearDatabase::getInstance();
 		$picklistValues = array();
 		if (vtws_isRoleBasedPicklist($name)) {
-			$picklistValues = getAllPickListValues($name, $currentUser->roleid, $db);
+			$picklistValues = getAllPickListValues($name, $currentUser->roleid);
 		}
 
 		return $picklistValues;
@@ -534,13 +582,14 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	 * Function to get the picklist color map of all the picklist values for a field
 	 * @param string $fieldName - Picklist field name
 	 * @param bool $key - to change key of the array
-	 * @return array $pickListColorMap
+	 * @return array<int|string, string>|null $pickListColorMap 色の列が無いときは null
 	 */
 	public static function getPicklistColorMap($fieldName, $key = false) {
 		$db = PearDatabase::getInstance();
 		$primaryKey = Vtiger_Util_Helper::getPickListId($fieldName);
 		$colums = $db->getColumnNames("vtiger_$fieldName");
-		if(in_array('color',$colums)) {
+		$pickListColorMap = null;
+		if(is_array($colums) && in_array('color',$colums)) {
 			$query = 'SELECT '.$primaryKey.',color,'.$fieldName.' FROM vtiger_'.$fieldName;
 			$result = $db->pquery($query, array());
 			$pickListColorMap = array();
@@ -573,16 +622,17 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to get the picklist color for a picklist value
 	 * @param string $fieldName - picklist field name
-	 * @param string $fieldValue - picklist value
-	 * @return string $color
+	 * @param string|null $fieldValue - picklist value
+	 * @return string|null $color
 	 */
 	public static function getPicklistColorByValue($fieldName, $fieldValue) {
 		$db = PearDatabase::getInstance();
 		$tableName = "vtiger_$fieldName";
+		$color = null;
 		if(Vtiger_Utils::CheckTable($tableName)) {
 			$colums = $db->getColumnNames($tableName);
 			$fieldValue = decode_html($fieldValue);
-			if(in_array('color',$colums)) {
+			if(is_array($colums) && in_array('color',$colums)) {
 				$query = 'SELECT color FROM '.$tableName.' WHERE '.$fieldName.' = ?';
 				$result = $db->pquery($query, array($fieldValue));
 				if($db->num_rows($result) > 0){
@@ -594,10 +644,11 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string|null $hexcolor 色が無い選択肢では null も渡される
 	 * @return string
 	 */
 	public static function getTextColor($hexcolor) {
-		$hexcolor = str_replace('#', '', $hexcolor);
+		$hexcolor = str_replace('#', '', (string) $hexcolor);
 		$r = intval(substr($hexcolor,0,2), 16);
 		$g = intval(substr($hexcolor,2,2), 16);
 		$b = intval(substr($hexcolor,4,2), 16);
@@ -607,8 +658,9 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string $pickListFieldName
 	 * @param int|string $id
-	 * @param string $color
+	 * @param string|null $color 白（#ffffff）を選んだときは null
 	 * @return bool
 	 */
 	public function updatePicklistColor($pickListFieldName, $id, $color = '') {

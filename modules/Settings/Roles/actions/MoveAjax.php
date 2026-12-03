@@ -35,6 +35,10 @@ class Settings_Roles_MoveAjax_Action extends Settings_Vtiger_Basic_Action {
 		$parentRole = Settings_Roles_Record_Model::getInstanceById($parentRoleId);
 		$recordModel = Settings_Roles_Record_Model::getInstanceById($recordId);
 
+		if (!$recordModel || !$parentRole) {
+			throw new Error('Role not found');
+		}
+
 		$response = new Vtiger_Response();
 		$response->setEmitType(Vtiger_Response::$EMIT_JSON);
 		try {

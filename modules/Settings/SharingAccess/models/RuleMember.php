@@ -19,17 +19,19 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Qualified Id of the Group RuleMember
-	 * @return int|float Id
+	 * @return string Id（'Groups:3' のような「種類:ID」の形式）
 	 */
 	public function getId() {
-		return $this->get('id');
+		/** @var string $id */
+		$id = $this->get('id');
+		return $id;
 	}
 
 	/**
 	 * @return list<string>
 	 */
 	public function getIdComponents() {
-		return explode(':', $$this->getId());
+		return explode(':', $this->getId());
 	}
 
 	/**
@@ -56,10 +58,12 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the Group Name
-	 * @return string
+	 * @return string|null
 	 */
 	public function getName() {
-		return $this->get('name');
+		/** @var string|null $name */
+		$name = $this->get('name');
+		return $name;
 	}
 
 	/**
@@ -71,7 +75,7 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $id
 	 * @return list<string>
 	 */
 	public static function getIdComponentsFromQualifiedId($id) {
@@ -79,7 +83,8 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $type
+	 * @param int|string|null $id
 	 * @return string
 	 */
 	public static function getQualifiedId($type, $id) {
@@ -88,7 +93,7 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 
 	/**
 	 * @param string $qualifiedId
-	 * @return bool|Vtiger_Base_Model
+	 * @return Settings_SharingAccess_RuleMember_Model|false
 	 */
 	public static function getInstance($qualifiedId) {
 		$db = PearDatabase::getInstance();
@@ -103,6 +108,7 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 			$result = $db->pquery($sql, $params);
 
 			if($db->num_rows($result)) {
+				/** @var array<string, string|null> $row num_rows > 0 なので行は必ずある */
 				$row = $db->query_result_rowdata($result, 0);
 				$qualifiedId = self::getQualifiedId(self::RULE_MEMBER_TYPE_GROUPS, $row['groupid']);
 				$name = $row['groupname'];
@@ -117,6 +123,7 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 			$result = $db->pquery($sql, $params);
 
 			if($db->num_rows($result)) {
+				/** @var array<string, string|null> $row num_rows > 0 なので行は必ずある */
 				$row = $db->query_result_rowdata($result, 0);
 				$qualifiedId = self::getQualifiedId(self::RULE_MEMBER_TYPE_ROLES, $row['roleid']);
 				$name = $row['rolename'];
@@ -131,6 +138,7 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 			$result = $db->pquery($sql, $params);
 
 			if($db->num_rows($result)) {
+				/** @var array<string, string|null> $row num_rows > 0 なので行は必ずある */
 				$row = $db->query_result_rowdata($result, 0);
 				$qualifiedId = self::getQualifiedId(self::RULE_MEMBER_TYPE_ROLE_AND_SUBORDINATES, $row['roleid']);
 				$name = $row['rolename'];
@@ -144,7 +152,7 @@ class Settings_SharingAccess_RuleMember_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the rule members
-	 * @return array - Array of Settings_SharingAccess_RuleMember_Model instances
+	 * @return array<string, array<string, Settings_SharingAccess_RuleMember_Model>> - メンバーの種類 => 修飾 ID => メンバー
 	 */
 	public static function getAll() {
 		$rules = array();

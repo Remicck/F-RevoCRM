@@ -31,6 +31,9 @@ class Settings_Vtiger_Basic_Action extends Settings_Vtiger_IndexAjax_View {
     public function updateFieldPinnedStatus(Vtiger_Request $request) {
         $fieldId = $request->get('fieldid');
         $menuItemModel = Settings_Vtiger_MenuItem_Model::getInstanceById($fieldId);
+        if (!$menuItemModel) {
+            throw new Error('Settings menu item not found: '.$fieldId);
+        }
         
         $pin = $request->get('pin');
         if($pin == 'true') {

@@ -14,22 +14,27 @@
 class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Settings_Vtiger_Menu_Model|false|null setMenu() で見つからなければ false */
 	public $menu;
 
+	/** @var string */
 	protected static $itemsTable = 'vtiger_settings_field';
+	/** @var string */
 	protected static $itemId = 'fieldid';
 
 	/**
 	 * Function to get the Id of the menu item
-	 * @return int|float - Menu Item Id
+	 * @return int|string - Menu Item Id
 	 */
 	public function getId() {
-		return $this->get(self::$itemId);
+		/** @var int|string $id vtiger_settings_field.fieldid */
+		$id = $this->get(self::$itemId);
+		return $id;
 	}
 
 	/**
 	 * Function to get the Menu to which the Item belongs
-	 * @return Settings_Vtiger_Menu_Model instance
+	 * @return Settings_Vtiger_Menu_Model|false|null instance
 	 */
 	public function getMenu() {
 		return $this->menu;
@@ -37,7 +42,7 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to set the Menu to which the Item belongs, given Menu Id
-	 * @param int|float $menuId
+	 * @param int|string|null $menuId
 	 * @return Settings_Vtiger_MenuItem_Model
 	 */
 	public function setMenu($menuId) {
@@ -60,9 +65,14 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 	 * @return string - Menu Item landing url
 	 */
 	public function getUrl() {
-		$url = decode_html($this->get('linkto'));
+		/** @var string|null $linkTo vtiger_settings_field.linkto */
+		$linkTo = $this->get('linkto');
+		$url = decode_html($linkTo);
 		$menu = $this->getMenu();
-		$url .= '&block='.$this->getMenu()->getId().'&fieldid='.$this->getId();
+		if (!$menu) {
+			throw new Error('Settings menu not found for menu item '.$this->getId());
+		}
+		$url .= '&block='.$menu->getId().'&fieldid='.$this->getId();
 		return $url;
 	}
 
@@ -112,7 +122,7 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
      * @return void
      */
     public function markPinned() {
-        $this->updatePinStatus(1);
+        $this->updatePinStatus(true);
     }
     
     /**
@@ -125,7 +135,7 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the instance of the Menu Item model given the valuemap array
-	 * @param array $valueMap
+	 * @param array<int|string, mixed> $valueMap
 	 * @return Settings_Vtiger_MenuItem_Model instance
 	 */
 	public static function getInstanceFromArray($valueMap) {
@@ -135,8 +145,8 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get the instance of the Menu Item model, given name and Menu instance
 	 * @param string $name
-	 * @param Settings_Vtiger_Menu_Model $menuModel
-	 * @return Settings_Vtiger_MenuItem_Model instance
+	 * @param Settings_Vtiger_Menu_Model|false $menuModel
+	 * @return Settings_Vtiger_MenuItem_Model|false instance
 	 */
 	public static function getInstance($name, $menuModel=false) {
 		$db = PearDatabase::getInstance();
@@ -145,12 +155,13 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 		$params = array($name);
 
 		if($menuModel) {
-			$sql .= ' WHERE blockid = ?';
+			$sql .= ' AND blockid = ?';
 			$params[] = $menuModel->getId();
 		}
 		$result = $db->pquery($sql, $params);
 
 		if($db->num_rows($result) > 0) {
+			/** @var array<int|string, string|null> $rowData num_rows > 0 なので行は必ずある */
 			$rowData = $db->query_result_rowdata($result, 0);
 			$menuItem = Settings_Vtiger_MenuItem_Model::getInstanceFromArray($rowData);
 			if($menuModel) {
@@ -165,10 +176,9 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the instance of the Menu Item model, given item id and Menu instance
-	 * @param string $name
-	 * @param Settings_Vtiger_Menu_Model $menuModel
 	 * @param int|string $id
-	 * @return Settings_Vtiger_MenuItem_Model instance
+	 * @param Settings_Vtiger_Menu_Model|false $menuModel
+	 * @return Settings_Vtiger_MenuItem_Model|false instance
 	 */
 	public static function getInstanceById($id, $menuModel=false) {
 		$db = PearDatabase::getInstance();
@@ -177,12 +187,13 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 		$params = array($id);
 
 		if($menuModel) {
-			$sql .= ' WHERE blockid = ?';
+			$sql .= ' AND blockid = ?';
 			$params[] = $menuModel->getId();
 		}
 		$result = $db->pquery($sql, $params);
 
 		if($db->num_rows($result) > 0) {
+			/** @var array<int|string, string|null> $rowData num_rows > 0 なので行は必ずある */
 			$rowData = $db->query_result_rowdata($result, 0);
 			$menuItem = Settings_Vtiger_MenuItem_Model::getInstanceFromArray($rowData);
 			if($menuModel) {
@@ -197,8 +208,9 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Static function to get the list of all the items of the given Menu, all items if Menu is not specified
-	 * @param Settings_Vtiger_Menu_Model $menuModel
-	 * @return array - List of Settings_Vtiger_MenuItem_Model instances
+	 * @param Settings_Vtiger_Menu_Model|false $menuModel
+	 * @param bool $onlyActive
+	 * @return array<int|string, Settings_Vtiger_MenuItem_Model> - List of Settings_Vtiger_MenuItem_Model instances
 	 */
 	public static function getAll($menuModel=false, $onlyActive=true) {
 		$skipMenuItemList = array('LBL_AUDIT_TRAIL', 'LBL_SYSTEM_INFO', 'LBL_PROXY_SETTINGS', 'LBL_DEFAULT_MODULE_VIEW',
@@ -229,6 +241,7 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 		$menuItemModels = array();
 		for($i=0; $i<$noOfMenus; ++$i) {
 			$fieldId = $db->query_result($result, $i, self::$itemId);
+			/** @var array<int|string, string|null> $rowData $i は num_rows 未満なので行は必ずある */
 			$rowData = $db->query_result_rowdata($result, $i);
 			$menuItem = Settings_Vtiger_MenuItem_Model::getInstanceFromArray($rowData);
 			if($menuModel) {
@@ -243,8 +256,8 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
     
     /**
      * Function to get the pinned items 
-	 * @param array $fieldList of fieldids.
-     * @return array - List of Settings_Vtiger_MenuItem_Model instances
+	 * @param list<int|string>|int|string $fieldList of fieldids.
+     * @return array<int|string, Settings_Vtiger_MenuItem_Model> - List of Settings_Vtiger_MenuItem_Model instances
      */
     public static function getPinnedItems($fieldList = array()) {
 		$skipMenuItemList = array('LBL_AUDIT_TRAIL', 'LBL_SYSTEM_INFO', 'LBL_PROXY_SETTINGS', 'LBL_DEFAULT_MODULE_VIEW',
@@ -258,16 +271,17 @@ class Settings_Vtiger_MenuItem_Model extends Vtiger_Base_Model {
 			if(!is_array($fieldList)){
 				$fieldList = array($fieldList);
 			}
-			$query .=' AND '.self::$itemsId.' IN ('.generateQuestionMarks($fieldList).')';
+			$query .=' AND '.self::$itemId.' IN ('.generateQuestionMarks($fieldList).')';
 		}
 		$query .= ' AND name NOT IN ('.generateQuestionMarks($skipMenuItemList).')';
         
-		$result = $db->pquery($query, array_merge($fieldList, $skipMenuItemList));
+		$result = $db->pquery($query, array_merge(is_array($fieldList) ? $fieldList : array(), $skipMenuItemList));
         $noOfMenus = $db->num_rows($result);
         
         $menuItemModels = array();
 		for($i=0; $i<$noOfMenus; ++$i) {
 			$fieldId = $db->query_result($result, $i, self::$itemId);
+			/** @var array<int|string, string|null> $rowData $i は num_rows 未満なので行は必ずある */
 			$rowData = $db->query_result_rowdata($result, $i);
 			$menuItem = Settings_Vtiger_MenuItem_Model::getInstanceFromArray($rowData);
             $menuItem->setMenu($rowData['blockid']);

@@ -12,8 +12,13 @@ class Settings_Vtiger_Systems_Model extends Vtiger_Base_Model{
 
     const tableName = 'vtiger_systems';
 
+    /**
+     * @return int|string|null
+     */
     public function getId() {
-        return $this->get('id');
+        /** @var int|string|null $id */
+        $id = $this->get('id');
+        return $id;
     }
 
     /**
@@ -26,6 +31,7 @@ class Settings_Vtiger_Systems_Model extends Vtiger_Base_Model{
 
     /**
      * @param Vtiger_Request $request
+     * @return int|string|false 保存した行の ID（新規で採番に失敗したときは false）
      */
     public function save($request) {
         $db = PearDatabase::getInstance();
@@ -62,7 +68,7 @@ class Settings_Vtiger_Systems_Model extends Vtiger_Base_Model{
     /**
      * @param string $type
      * @param string $componentName
-     * @return object
+     * @return Settings_Vtiger_Systems_Model 指定した部品のモデル（Settings_Vtiger_Systems_Model の子クラス）
      */
     public static function getInstanceFromServerType($type,$componentName) {
         $db = PearDatabase::getInstance();
@@ -72,10 +78,13 @@ class Settings_Vtiger_Systems_Model extends Vtiger_Base_Model{
         try{
         $modelClassName = Vtiger_Loader::getComponentClassName('Model', $componentName, 'Settings:Vtiger');
         }catch(Exception $e) {
-            $modelClassName = self;
+            // 元は定数 self を参照していて、PHP 8 では Error（Undefined constant）になっていた
+            $modelClassName = self::class;
         }
+        /** @var Settings_Vtiger_Systems_Model $instance */
         $instance = new $modelClassName();
         if($db->num_rows($result) > 0 ){
+            /** @var array<int|string, string|null> $rowData num_rows > 0 なので行は必ずある */
             $rowData = $db->query_result_rowdata($result,0);
             $instance->setData($rowData);
         }

@@ -14,15 +14,26 @@
 class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, Vtiger_Base_Model>|null */
 	public $listFieldModels;
+	/** @var int|string|null */
 	public $max_sequence;
 
+	/** @var string */
 	var $baseTable = 'vtiger_settings_field';
+	/** @var string */
 	var $baseIndex = 'fieldid';
+	/** @var array<string, string> 列名 => ラベル */
 	var $listFields = array('name' => 'Name', 'description' => 'Description');
+	/** @var list<string> */
 	var $nameFields = array('name');
+	/** @var string */
 	var $name = 'Vtiger';
 
+	/**
+	 * @param bool $includeParentIfExists
+	 * @return string
+	 */
 	public function getName($includeParentIfExists = false) {
 		if($includeParentIfExists) {
 			return  $this->getParentName() .':'. $this->name;
@@ -37,15 +48,22 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 		return 'Settings';
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getBaseTable() {
 		return $this->baseTable;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getBaseIndex() {
 		return $this->baseIndex;
 	}
 
 	/**
+	 * @param array<string, string> $fieldNames 列名 => ラベル
 	 * @return $this
 	 */
 	public function setListFields($fieldNames) {
@@ -53,6 +71,9 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 		return $this;
 	}
 
+	/**
+	 * @return array<string, Vtiger_Base_Model>
+	 */
 	public function getListFields() {
 		if(!$this->listFieldModels) {
 			$fields = $this->listFields;
@@ -67,7 +88,7 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get name fields of this module
-	 * @return array list field names
+	 * @return list<string> list field names
 	 */
 	public function getNameFields() {
 		return $this->nameFields;
@@ -91,7 +112,7 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the Settings menus
-	 * @return array - List of Settings_Vtiger_Menu_Model instances
+	 * @return array<int|string, Settings_Vtiger_Menu_Model> - List of Settings_Vtiger_Menu_Model instances
 	 */
 	public function getMenus() {
 		return Settings_Vtiger_Menu_Model::getAll();
@@ -99,7 +120,8 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the Settings menu items for the given menu
-	 * @return array - List of Settings_Vtiger_MenuItem_Model instances
+	 * @param string|false $menu メニュー（ブロック）のラベル
+	 * @return array<int|string, Settings_Vtiger_MenuItem_Model> - List of Settings_Vtiger_MenuItem_Model instances
 	 */
 	public function getMenuItems($menu=false) {
 		$menuModel = false;
@@ -126,7 +148,9 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
                 $name='Settings:Vtiger';
             }
             $modelClassName = Vtiger_Loader::getComponentClassName('Model', 'Module', $name);
-            return new $modelClassName();
+            /** @var Settings_Vtiger_Module_Model $instance Settings:<モジュール> の Module モデル（無ければ Settings_Vtiger_Module_Model） */
+            $instance = new $modelClassName();
+            return $instance;
 	}
 
 	/**
@@ -137,8 +161,9 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 		return 'index.php?module='.$this->getName().'&parent='.$this->getParentName().'&view=Index';
 	}
 
-	/*
+	/**
 	 * Function to get supported utility actions for a module
+	 * @return list<string>
 	 */
 	function getUtilityActionsNames() {
 		return array();
@@ -146,7 +171,7 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
 	/** 
 	 * Fucntion to get the settings menu item for vtiger7
-	 * @return array $settingsMenItems
+	 * @return array<string, Settings_Vtiger_MenuItem_Model> $settingsMenItems
 	 */
 	static function getSettingsMenuItem() {
 		$settingsModel = Settings_Vtiger_Module_Model::getInstance();
@@ -157,7 +182,9 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 		foreach($menuModels as $menuModel) {
 			$menuItems = $menuModel->getMenuItems();
 			foreach($menuItems as $menuItem) {
-				$settingsMenItems[$menuItem->get('name')] = $menuItem;
+				/** @var string $menuItemName vtiger_settings_field.name */
+				$menuItemName = $menuItem->get('name');
+				$settingsMenItems[$menuItemName] = $menuItem;
 			}
 		}
 
@@ -166,6 +193,7 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
 	/**
 	 * @param Vtiger_Request $request
+	 * @return array<string, string|null>|null
 	 */
 	static function getActiveBlockName($request) {
 		$finalResult = array();
@@ -174,6 +202,7 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 		$qualifiedModuleName = $request->getModule(false);
 
 		$arrayParams = array();
+		$whereCondition = '';
 		$whereCondition .= "linkto LIKE ?  ";
         $arrayParams[] = "%$moduleName%";
  		if ($moduleName != 'LanguageEditor') {
@@ -218,13 +247,17 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 	}
 
 	/**
-	 * @return array<string, string>
+	 * @param string $viewName
+	 * @return array<string, string>|null 該当する画面が無いときは null
 	 */
 	public function getSettingsActiveBlock($viewName) {
 		$blocksList = array('OutgoingServerEdit' => array('block' => 'LBL_CONFIGURATION', 'menu' => 'LBL_MAIL_SERVER_SETTINGS'));
-		return $blocksList[$viewName];
+		return $blocksList[$viewName] ?? null;
 	}
 
+	/**
+	 * @return string HTML
+	 */
 	public function getModuleIcon() {
 		$moduleName = $this->getName();
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -238,6 +271,9 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 		return $moduleIcon;
 	}
 
+	/**
+	 * @return array<string, array<string, string>>
+	 */
 	static function getSettingsMenuListForNonAdmin() {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$myTagSettingsUrl = $currentUser->getMyTagSettingsListUrl();

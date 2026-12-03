@@ -67,6 +67,7 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
 
     /**
      * @param string $moduleName
+     * @return string|null 件数（COUNT の結果）
      */
     private function getCustomFieldsCount($moduleName) {
         global $adb;
@@ -82,6 +83,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
         $fieldId = $request->get('fieldid');
         $fieldInstance = Settings_LayoutEditor_Field_Model::getInstance($fieldId);
+        if (!$fieldInstance) {
+            throw new Error('Field not found: '.$fieldId);
+        }
         
         $fieldLabel = $fieldInstance->get('label');
         $uitype = $fieldInstance->get('uitype');
@@ -119,10 +123,11 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
             $fieldInstance->set('masseditable', $massEditable);
         }
         
-        if(isset($fieldDefaultValue) && $fieldDefaultValue !== null) {
+        if(isset($fieldDefaultValue)) {
             $fieldDataType = $fieldInstance->getFieldDataType();
             $rawDefaultValue = $request->get('fieldDefaultValue');
             if($fieldDataType == 'multipicklist'){
+                /** @var list<string>|string $rawDefaultValue 複数選択では配列 */
                 $defaultValue = decode_html(is_array($rawDefaultValue) ? implode(' |##| ', $rawDefaultValue) : (string)$rawDefaultValue);
             }else{
                 $defaultValue = decode_html($rawDefaultValue);
@@ -134,6 +139,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
         try{
             $fieldInstance->save();
 			$fieldInstance = Settings_LayoutEditor_Field_Model::getInstance($fieldId);
+			if (!$fieldInstance) {
+				throw new Error('Field not found: '.$fieldId);
+			}
 			$fieldLabel = decode_html($request->get('fieldLabel'));
 			$fieldInfo = $fieldInstance->getFieldInfo();
 			$fieldInfo['id'] = $fieldInstance->getId();
@@ -167,6 +175,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
     public function delete(Vtiger_Request $request) {
         $fieldId = $request->get('fieldid');
         $fieldInstance = Settings_LayoutEditor_Field_Model::getInstance($fieldId);
+        if (!$fieldInstance) {
+            throw new Error('Field not found: '.$fieldId);
+        }
         $response = new Vtiger_Response();
 
         if(!$fieldInstance->isCustomField()) {
@@ -241,6 +252,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
 			$responseData = array();
 			foreach($fieldIds as $fieldId) {
 				$fieldModel = Settings_LayoutEditor_Field_Model::getInstance($fieldId);
+				if (!$fieldModel) {
+					throw new Error('Field not found: '.$fieldId);
+				}
 				$fieldInfo = $fieldModel->getFieldInfo();
 				$responseData[] = array_merge(array('id'=>$fieldModel->getId(), 'blockid'=>$fieldModel->get('block')->id, 'customField'=>$fieldModel->isCustomField()),$fieldInfo);
 			}
@@ -282,6 +296,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
     /**
      * @param int|string $blockId
      * @param string $sourceModule
+     * @param int|string $preSequence 削除した項目の並び順
+     * @param string $targetTable 削除した項目のテーブル
+     * @return array<string, mixed> 追加した空白項目の情報
      */
     private function replaceBlankColumn($blockId, $sourceModule, $preSequence, $targetTable)
     {
@@ -313,6 +330,9 @@ class Settings_LayoutEditor_Field_Action extends Settings_Vtiger_Index_Action {
 
         // 追加した空白項目の情報を取得
         $fieldModel = Settings_LayoutEditor_Field_Model::getInstance($blankField->getId());
+        if (!$fieldModel) {
+            throw new Error('Field not found: '.$blankField->getId());
+        }
 
         $fieldInfo = $fieldModel->getFieldInfo();
         $responseData = array_merge(array('id' => $fieldModel->getId(), 'blockid' => $blockId, 'customField' => $fieldModel->isCustomField()), $fieldInfo);

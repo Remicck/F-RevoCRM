@@ -15,6 +15,7 @@ class Vtiger_DependencyPicklist {
 
 	/**
 	 * @param string $module
+	 * @return list<array{sourcefield: string|null, sourcefieldlabel: string|null, targetfield: string|null, targetfieldlabel: string|null, module: string|null}>
 	 */
 	static function getDependentPicklistFields($module='') {
 		global $adb;
@@ -55,6 +56,7 @@ class Vtiger_DependencyPicklist {
 
 	/**
 	 * @param string $module
+	 * @return array<string, string|null> 項目名 => ラベル
 	 */
 	static function getAvailablePicklists($module) {
 		global $adb, $log;
@@ -79,6 +81,7 @@ class Vtiger_DependencyPicklist {
 
 	/**
 	 * @param string $module
+	 * @param array<string, mixed> $dependencyMap sourcefield・targetfield・valuemapping（画面から送られた対応表）
 	 * @return void
 	 */
 	static function savePickListDependencies($module, $dependencyMap) {
@@ -87,6 +90,7 @@ class Vtiger_DependencyPicklist {
 		$sourceField = $dependencyMap['sourcefield'];
 		$targetField = $dependencyMap['targetfield'];
 
+		/** @var list<array<string, mixed>> $valueMapping sourcevalue・targetvalues・optionalsourcefield・optionalsourcevalues を持つ対応の配列 */
 		$valueMapping = $dependencyMap['valuemapping'];
 		for($i=0; $i<php7_count($valueMapping); ++$i) {
 			$mapping = $valueMapping[$i];
@@ -124,6 +128,8 @@ class Vtiger_DependencyPicklist {
 
 	/**
 	 * @param string $module
+	 * @param string $sourceField
+	 * @param string $targetField
 	 * @return void
 	 */
 	static function deletePickListDependencies($module, $sourceField, $targetField) {
@@ -137,9 +143,13 @@ class Vtiger_DependencyPicklist {
 
 	/**
 	 * @param string $module
+	 * @param string $sourceField
+	 * @param string $targetField
+	 * @return array{sourcefield: string, targetfield: string, valuemapping: list<array{sourcevalue: string|null, targetvalues: mixed}>}
 	 */
 	static function getPickListDependency($module, $sourceField, $targetField) {
 		global $adb;
+		/** @var PearDatabase $adb */
 
 		$tabId = getTabid($module);
 		$dependencyMap = array();
@@ -155,13 +165,13 @@ class Vtiger_DependencyPicklist {
 		for($i=0; $i<$noOfMapping; ++$i) {
 			$sourceValue = $adb->query_result($result, $i, 'sourcevalue');
 			$targetValues = $adb->query_result($result, $i, 'targetvalues');
-			$unserializedTargetValues = Zend_Json::decode(decode_html(html_entity_decode($targetValues)));
+			$unserializedTargetValues = Zend_Json::decode(decode_html(html_entity_decode((string) $targetValues)));
 
 			$mapping = array();
 			$mapping['sourcevalue'] = $sourceValue;
 			$mapping['targetvalues'] = $unserializedTargetValues;
 
-			$valueMapping[$i] = $mapping ;
+			$valueMapping[] = $mapping ;
 		}
 		$dependencyMap['valuemapping'] = $valueMapping;
 
@@ -170,6 +180,7 @@ class Vtiger_DependencyPicklist {
 
 	/**
 	 * @param string $module
+	 * @return array<int|string, mixed> 元の項目 => 元の値 => 連動先の項目 => 値の一覧
 	 */
 	static function getPicklistDependencyDatasource($module) {
 		global $adb;
@@ -192,9 +203,11 @@ class Vtiger_DependencyPicklist {
 			$criteria = decode_html($adb->query_result($result, $i, 'criteria'));
 			$unserializedCriteria = Zend_Json::decode(html_entity_decode($criteria));
 
-			if(!empty($unserializedCriteria) && $unserializedCriteria['fieldname'] != null) {
+			if(!empty($unserializedCriteria) && is_array($unserializedCriteria) && $unserializedCriteria['fieldname'] != null) {
+				/** @var string $criteriaFieldName criteria 列の JSON の fieldname */
+				$criteriaFieldName = $unserializedCriteria['fieldname'];
 				$conditionValue = array(
-						"condition" => array($unserializedCriteria['fieldname'] => $unserializedCriteria['fieldvalues']),
+						"condition" => array($criteriaFieldName => $unserializedCriteria['fieldvalues']),
 						"values" => $unserializedTargetValues
 				);
 				$picklistDependencyDatasource[$sourceField][$sourceValue][$targetField][] = $conditionValue;
@@ -222,6 +235,8 @@ class Vtiger_DependencyPicklist {
 
 	/**
 	 * @param string $module
+	 * @param string $sourceField
+	 * @param string $targetField
 	 * @return bool
 	 */
 	static function checkCyclicDependency($module, $sourceField, $targetField) {
@@ -240,8 +255,13 @@ class Vtiger_DependencyPicklist {
 		return false;
 	}
 
+	/**
+	 * @return array<string, string|null> tablabel => モジュール名
+	 */
 	static function getDependentPickListModules() {
 		$adb = PearDatabase::getInstance();
+		// 1 件も無いと ksort(null) が TypeError になるため空配列で始める
+		$modules = array();
 
 		$query = 'SELECT distinct vtiger_field.tabid, vtiger_tab.tablabel, vtiger_tab.name as tabname FROM vtiger_field
 						INNER JOIN vtiger_tab ON vtiger_tab.tabid = vtiger_field.tabid
@@ -262,6 +282,9 @@ class Vtiger_DependencyPicklist {
     
     /**
      * @param string $module
+     * @param string $sourceField
+     * @param string $targetField
+     * @return string|null
      */
     static function getPicklistSourceField($module, $sourceField, $targetField) {
         $adb = PearDatabase::getInstance();
@@ -273,6 +296,7 @@ class Vtiger_DependencyPicklist {
 		if($adb->num_rows($result) > 0) {
 			return $adb->query_result($result, 0, 'sourcefield');
 		}
+		return null;
     }
 
 }

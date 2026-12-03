@@ -12,11 +12,18 @@
 class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Vtiger_Field|null 元にした項目オブジェクト */
 	public $parentField;
+	/** @var Vtiger_Base_UIType|null */
 	public $uitype_instance;
 
+	/**
+	 * @return string|null vtiger_field.defaultvalue（未設定なら ''）
+	 */
 	public function getDefaultFieldValue() {
-		return $this->defaultvalue;
+		/** @var string|null $defaultValue */
+		$defaultValue = $this->defaultvalue;
+		return $defaultValue;
 	}
 
 	/**
@@ -82,8 +89,8 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to Move the field
-	 * @param array $fieldNewDetails
-	 * @param array $fieldOlderDetails
+	 * @param array{blockId: int|string|null, sequence: int|string|null} $fieldNewDetails
+	 * @param array{blockId: int|string|null, sequence: int|string|null} $fieldOlderDetails
 	 * @return void
 	 */
 	public function move($fieldNewDetails, $fieldOlderDetails) {
@@ -126,11 +133,12 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 	}
 
 	/**
+	 * @param list<int|string> $fieldIdsList 必須の引数の前にあるため、PHP 8 では既定値（array()）は使われず必須になっていた
 	 * @param int|string $blockId
 	 * @param string|bool $moduleName
 	 * @return void
 	 */
-	public static function makeFieldActive($fieldIdsList=array(), $blockId, $moduleName = false) {
+	public static function makeFieldActive($fieldIdsList, $blockId, $moduleName = false) {
 		$db = PearDatabase::getInstance();
 		$maxSequenceQuery = "SELECT MAX(sequence) AS maxsequence FROM vtiger_field WHERE block = ? AND presence IN (0,2) ";
 		$res = $db->pquery($maxSequenceQuery,array($blockId));
@@ -313,7 +321,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 	 * Function to get instance
 	 * @param string $value - fieldname or fieldid
 	 * @param mixed $module - optional - module instance
-	 * @return Settings_LayoutEditor_Field_Model
+	 * @return Settings_LayoutEditor_Field_Model|false 見つからなければ false
 	 */
 	public static function getInstance($value, $module = false) {
 		$fieldObject = parent::getInstance($value, $module);
@@ -345,14 +353,19 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 		return $fieldModel;
 	}
 
+	/**
+	 * @param list<int|string> $fieldIdsList
+	 * @return array<string, array{blockId: string|null, sequence: string|null, label: string|null}>|false 項目 ID => 移動前の情報
+	 */
 	public static function getDetailsForMove($fieldIdsList = array()) {
 		if ($fieldIdsList) {
+			$blockIdsList = array();
 			$db = PearDatabase::getInstance();
 			$result = $db->pquery('SELECT fieldid, sequence, block, fieldlabel FROM vtiger_field WHERE fieldid IN ('. generateQuestionMarks($fieldIdsList) .')', $fieldIdsList);
 			$numOfRows = $db->num_rows($result);
 
 			for ($i=0; $i<$numOfRows; $i++) {
-				$blockIdsList[$db->query_result($result, $i, 'fieldid')] = array('blockId' => $db->query_result($result, $i, 'block'),
+				$blockIdsList[(string) $db->query_result($result, $i, 'fieldid')] = array('blockId' => $db->query_result($result, $i, 'block'),
 																				 'sequence' => $db->query_result($result, $i, 'sequence'),
 																				 'label' => $db->query_result($result, $i, 'fieldlabel'));
 			}
@@ -363,9 +376,9 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get all fields list for all blocks
-	 * @param array $blockId List of block ids
-	 * @param Vtiger_Module_Model $moduleInstance
-	 * @return array List of Field models <Settings_LayoutEditor_Field_Model>
+	 * @param list<int|string>|int|string $blockId List of block ids
+	 * @param Vtiger_Module_Model|false $moduleInstance
+	 * @return list<Settings_LayoutEditor_Field_Model> List of Field models <Settings_LayoutEditor_Field_Model>
 	 */
 	public static function getInstanceFromBlockIdList($blockId, $moduleInstance= false) {
 		$db = PearDatabase::getInstance();
@@ -380,6 +393,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 		$fieldModelsList = array();
 		for($i=0; $i<$numOfRows; $i++) {
+			/** @var array<int|string, string|null> $rowData $i は num_rows 未満なので行は必ずある */
 			$rowData = $db->query_result_rowdata($result, $i);
 			//static is use to refer to the called class instead of defined class
 			//http://php.net/manual/en/language.oop5.late-static-bindings.php
@@ -395,7 +409,7 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get the field details
-	 * @return array - array of field values
+	 * @return array<string, mixed> - array of field values
 	 */
 	public function getFieldInfo() {
 		$fieldInfo = parent::getFieldInfo();
@@ -446,6 +460,8 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 	}
 
 	/**
+	 * @param list<int|string>|string $fieldId
+	 * @param int|string $moduleTabId
 	 * @return list<Settings_LayoutEditor_Field_Model>
 	 */
 	public static function getInstanceFromFieldId($fieldId, $moduleTabId) {
@@ -502,13 +518,16 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 		$separator = ', ';
 
 		if ($this->getFieldDataType() == 'multipicklist') {
-			$defaultValue = str_replace(' |##| ', $separator, $defaultValue);
+			$defaultValue = str_replace(' |##| ', $separator, (string) $defaultValue);
 		}
-		$defaultValue = trim($defaultValue, $separator);
+		$defaultValue = trim((string) $defaultValue, $separator);
 
 		return $defaultValue;
 	}
 
+	/**
+	 * @return mixed 表示用の初期値
+	 */
 	public function getDefaultFieldValueToViewInV7FieldsLayOut() {
 		$defaultValue = $this->getDefaultFieldValue();
 
@@ -525,14 +544,19 @@ class Settings_LayoutEditor_Field_Model extends Vtiger_Field_Model {
 	/**
 	 * Function to retrieve display value in edit view
 	 * @param string $value - value which need to be converted to display value
-	 * @return string - converted display value
+	 * @param bool $skipConversion 通貨（Vtiger_Currency_UIType）だけが使う
+	 * @return mixed - converted display value（UIType によって文字列以外も返る）
 	 */
 	public function getEditViewDisplayValue($value, $skipConversion = false) {
 		if(!$this->uitype_instance) {
 			$this->uitype_instance = Vtiger_Base_UIType::getInstanceFromField($this);
 		}
 		$uiTypeInstance = $this->uitype_instance;
-		return $uiTypeInstance->getEditViewDisplayValue($value, $skipConversion);
+		// 第 2 引数を受け取るのは通貨の UIType だけ（ほかは渡しても無視していた）
+		if ($uiTypeInstance instanceof Vtiger_Currency_UIType) {
+			return $uiTypeInstance->getEditViewDisplayValue($value, $skipConversion);
+		}
+		return $uiTypeInstance->getEditViewDisplayValue($value);
 	}
 
 	/**

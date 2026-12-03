@@ -20,7 +20,7 @@ class Settings_Vtiger_CustomRecordNumbering_View extends Settings_Vtiger_Index_V
 
 		$sourceModule = $request->get('sourceModule');
 		if ($sourceModule) {
-			$defaultModuleModel = $supportedModules[getTabid($sourceModule)];
+			$defaultModuleModel = $supportedModules[getTabid($sourceModule)] ?? null;
 		} else {
 			$defaultModuleModel = reset($supportedModules);
 		}
@@ -41,7 +41,7 @@ class Settings_Vtiger_CustomRecordNumbering_View extends Settings_Vtiger_Index_V
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);

@@ -30,6 +30,9 @@ Class Settings_Roles_Edit_View extends Settings_Roles_Index_View {
 			$viewer->assign('MODE', '');
             $roleDirectlyRelated = true;
 		}
+		if (!$recordModel) {
+			throw new Error('Role not found: '.$record);
+		}
 		$profileId = $recordModel->getDirectlyRelatedProfileId();
 		if($profileId){
 			$viewer->assign('PROFILE_ID',$profileId);

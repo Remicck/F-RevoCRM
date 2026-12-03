@@ -25,7 +25,7 @@ class Settings_LayoutEditor_Relation_Action extends Settings_Vtiger_Index_Action
 			$deletedRelatedList = array();
 		}
         $sourceModule = $request->get('sourceModule');
-        $moduleModel = Vtiger_Module_Model::getInstance($sourceModule, false);
+        $moduleModel = Vtiger_Module_Model::getInstance($sourceModule);
         $relationModulesList = Vtiger_Relation_Model::getAllRelations($moduleModel, false);
         $sequenceList = array();
         foreach($relationModulesList as $relationModuleModel) {

@@ -15,6 +15,7 @@ class Settings_Vtiger_OutgoingServerSaveAjax_Action extends Settings_Vtiger_Basi
      * @return void
      */
     public function process(Vtiger_Request $request) {
+        /** @var Settings_Vtiger_OutgoingServer_Model $outgoingServerSettingsModel 部品名 OutgoingServer を指定している */
         $outgoingServerSettingsModel = Settings_Vtiger_Systems_Model::getInstanceFromServerType('email', 'OutgoingServer');
         $loadDefaultSettings = $request->get('default');
         if($loadDefaultSettings == "true") {

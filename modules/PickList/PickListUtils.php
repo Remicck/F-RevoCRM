@@ -17,11 +17,14 @@ require_once 'includes/runtime/Cache.php';
  * @ param $fld_module
  * It gets the picklist details array for the given module in the given format
  * $fieldlist = Array(Array('fieldlabel'=>$fieldlabel,'generatedtype'=>$generatedtype,'columnname'=>$columnname,'fieldname'=>$fieldname,'value'=>picklistvalues))
+ * @param string $fld_module
  * @param string $roleid
+ * @return list<array<string, mixed>>|null 選択肢の項目が無いときは null
  */
 function getUserFldArray($fld_module,$roleid){
 	global $adb, $log;
 	$user_fld = Array();
+	$fieldlist = null;
 	$tabid = getTabid($fld_module);
 
 	$query="select vtiger_field.fieldlabel,vtiger_field.columnname,vtiger_field.fieldname, vtiger_field.uitype" .
@@ -55,9 +58,11 @@ function getUserFldArray($fld_module,$roleid){
  * Function to get modules which has picklist values
  * It gets the picklist modules and return in an array in the following format
  * $modules = Array($tabid=>$tablabel,$tabid1=>$tablabel1,$tabid2=>$tablabel2,-------------,$tabidn=>$tablabeln)
+ * @return array<string, string>|null tablabel => モジュール名（無いときは null）
  */
 function getPickListModules(){
 	global $adb;
+	$modules = null;
 	// vtlib customization: Ignore disabled modules.
 	$query = 'select distinct vtiger_field.fieldname,vtiger_field.tabid,vtiger_tab.tablabel, vtiger_tab.name as tabname,uitype from vtiger_field inner join vtiger_tab on vtiger_tab.tabid=vtiger_field.tabid where uitype IN (15,33) and vtiger_field.tabid != 29 and vtiger_tab.presence != 1 and vtiger_field.presence in (0,2) order by vtiger_field.tabid ASC';
 	// END
@@ -70,10 +75,11 @@ function getPickListModules(){
 
 /**
  * this function returns all the roles present in the CRM so that they can be displayed in the picklist module
- * @return array $role - the roles present in the CRM in the array format
+ * @return array<string, string>|null $role - the roles present in the CRM in the array format（roleid => rolename）
  */
 function getrole2picklist(){
 	global $adb;
+	$role = null;
 	$query = "select rolename,roleid from vtiger_role where roleid not in('H1') order by roleid";
 	$result = $adb->pquery($query, array());
 	while($row = $adb->fetch_array($result)){
@@ -85,10 +91,11 @@ function getrole2picklist(){
 
 /**
  * this function returns the picklists available for a module
- * @param array $picklist_details - the details about the picklists in the module
- * @return array $module_pick - the picklists present in the module in an array format
+ * @param array<int|string, array{fieldname: string, fieldlabel: string, ...}> $picklist_details - the details about the picklists in the module
+ * @return array<string, string>|null $module_pick - the picklists present in the module in an array format
  */
 function get_available_module_picklist($picklist_details){
+	$module_pick = null;
 	$avail_pick_values = $picklist_details;
 	foreach($avail_pick_values as $key => $val){
 		$module_pick[$avail_pick_values[$key]['fieldname']] = getTranslatedString($avail_pick_values[$key]['fieldlabel']);
@@ -99,12 +106,15 @@ function get_available_module_picklist($picklist_details){
 /**
  * this function returns all the picklist values that are available for a given
  * @param string $fieldName - the name of the field
- * @return array $arr - the array containing the picklist values
+ * @param array<string, string>|string|null $lang 翻訳の配列。呼び出し元の多くはロール ID を渡している（配列でなければ使わない）
+ * @return array<int|string, string> $arr - the array containing the picklist values
  */
 function getAllPickListValues($fieldName,$lang = Array() ){
 	global $adb;
-	if(Vtiger_Cache::get('AllPicklistValues',$fieldName)){
-		return Vtiger_Cache::get('AllPicklistValues',$fieldName);
+	/** @var array<int|string, string>|false|null $cachedValues 下で set した配列だけが入る */
+	$cachedValues = Vtiger_Cache::get('AllPicklistValues',$fieldName);
+	if($cachedValues){
+		return $cachedValues;
 	}
 	$userRecordModel = Users_Record_Model::getCurrentUserModel();
 	if($fieldName == 'group_id'){
@@ -136,9 +146,9 @@ function getAllPickListValues($fieldName,$lang = Array() ){
 /**
  * this function accepts the fieldname and the language string array and returns all the editable picklist values for that fieldname
  * @param string $fieldName - the name of the picklist
- * @param array $lang - the language string array
- * @param object $adb - the peardatabase object
- * @return array $pick - the editable picklist values
+ * @param array<string, string> $lang - the language string array
+ * @param PearDatabase $adb - the peardatabase object
+ * @return array<string, string|null> $pick - the editable picklist values
  */
 function getEditablePicklistValues($fieldName, $lang, $adb){
 	$values = array();
@@ -162,9 +172,9 @@ function getEditablePicklistValues($fieldName, $lang, $adb){
 /**
  * this function accepts the fieldname and the language string array and returns all the non-editable picklist values for that fieldname
  * @param string $fieldName - the name of the picklist
- * @param array $lang - the language string array
- * @param object $adb - the peardatabase object
- * @return array $pick - the no-editable picklist values
+ * @param array<string, string> $lang - the language string array
+ * @param PearDatabase $adb - the peardatabase object
+ * @return list<string|null>|'' $pick - the no-editable picklist values（無いときは空文字）
  */
 function getNonEditablePicklistValues($fieldName, $lang, $adb){
 	$values = array();
@@ -189,14 +199,17 @@ function getNonEditablePicklistValues($fieldName, $lang, $adb){
 /**
  * this function returns all the assigned picklist values for the given tablename for the given roleid
  * @param string $tableName - the picklist tablename
- * @param int $roleid - the roleid of the role for which you want data
- * @param object $adb - the peardatabase object
- * @return array $val - the assigned picklist values in array format
+ * @param string $roleid - the roleid of the role for which you want data
+ * @param PearDatabase $adb - the peardatabase object
+ * @param array<string, string> $lang
+ * @return array<string, string> $val - the assigned picklist values in array format
  */
 function getAssignedPicklistValues($tableName, $roleid, $adb, $lang=array()){
 	$cache = Vtiger_Cache::getInstance();
 	if($cache->hasAssignedPicklistValues($tableName,$roleid)) {
-		return $cache->getAssignedPicklistValues($tableName,$roleid);
+		/** @var array<string, string> $cachedValues 下で set した配列だけが入る */
+		$cachedValues = $cache->getAssignedPicklistValues($tableName,$roleid);
+		return $cachedValues;
 	} else {
 		$arr = array();
 

@@ -12,7 +12,7 @@ class PickListHandler extends VTEventHandler {
 
 	/**
 	 * @param string $eventName
-	 * @param VTEntityData $entityData
+	 * @param array<string, mixed> $entityData Settings_Picklist_Module_Model::renamePickListValues()・remove() が渡す配列
 	 * @return void
 	 */
 	function handleEvent($eventName, $entityData) {
@@ -27,15 +27,19 @@ class PickListHandler extends VTEventHandler {
 
 	/**
 	 * Function to perform operation after picklist rename
-	 * @param mixed $entityData
+	 * @param array<string, mixed> $entityData
 	 * @return void
 	 */
 	function operationsAfterPicklistRename($entityData) {
 		
 		$db = PearDatabase::getInstance();
+		/** @var string $pickListFieldName */
 		$pickListFieldName = $entityData['fieldname']; 
+		/** @var string $oldValue */
 		$oldValue = $entityData['oldvalue'];
+		/** @var string $newValue */
 		$newValue = $entityData['newvalue'];
+		/** @var string $moduleName */
 		$moduleName = $entityData['module'];
 		
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -45,8 +49,10 @@ class PickListHandler extends VTEventHandler {
 		$result = $db->pquery($query, array($pickListFieldName, $tabId));
 		$num_rows = $db->num_rows($result);
 		for($i = 0; $i < $num_rows; $i++) {
+			/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 			$row = $db->query_result_rowdata($result, $i);
 			$value = decode_html($row['targetvalues']);
+			/** @var list<string> $explodedValueArray targetvalues は選択肢の値の JSON 配列 */
 			$explodedValueArray = Zend_Json::decode($value);
 			$arrayKey = array_search($oldValue, $explodedValueArray);
 			if($arrayKey !== false){
@@ -65,14 +71,12 @@ class PickListHandler extends VTEventHandler {
 		$result = $db->pquery($query, array($advFiltercolumnName));
 		$num_rows = $db->num_rows($result);
 		for ($i = 0; $i < $num_rows; $i++) {
+			/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 			$row = $db->query_result_rowdata($result, $i);
 			$value = $row['value'];
-			$explodedValueArray = explode(',', $value);
-            if(is_array($explodedValueArray)) {
-                foreach($explodedValueArray as $key => $value)
-                    $explodedValueArray[$key] = decode_html($value);
-                    
-            }
+			$explodedValueArray = explode(',', (string) $value);
+            foreach($explodedValueArray as $key => $value)
+                $explodedValueArray[$key] = decode_html($value);
 			$arrayKey = array_search($oldValue, $explodedValueArray);
 			if($arrayKey !== false){
 				$explodedValueArray[$arrayKey] = $newValue;
@@ -87,9 +91,10 @@ class PickListHandler extends VTEventHandler {
 		$result = $db->pquery($query, array($reportFilterColumnName));
 		$num_rows = $db->num_rows($result);
 		for ($i = 0; $i < $num_rows; $i++) {
+			/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 			$row = $db->query_result_rowdata($result, $i);
 			$value = $row['value'];
-			$explodedValueArray = explode(',', $value);
+			$explodedValueArray = explode(',', (string) $value);
 			$arrayKey = array_search($oldValue, $explodedValueArray);
 			if($arrayKey !== false){
 				$explodedValueArray[$arrayKey] = $newValue;
@@ -104,14 +109,15 @@ class PickListHandler extends VTEventHandler {
 		$result = $db->pquery($query, array($moduleName,"%$oldValue%"));
 		$num_rows = $db->num_rows($result);
 		for($i = 0;$i < $num_rows; $i++) {
+			/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 			$row = $db->query_result_rowdata($result, $i);
 			$condition = decode_html($row['test']);
 			$decodedArrayConditions = Zend_Json::decode($condition);
-			if(!empty($decodedArrayConditions)){
-				foreach($decodedArrayConditions as $key=>$condition) {
-					if($condition['fieldname'] == $pickListFieldName){
+			if(!empty($decodedArrayConditions) && is_array($decodedArrayConditions)){
+				foreach ($decodedArrayConditions as $key => $condition) {
+					if (is_array($condition) && $condition['fieldname'] == $pickListFieldName) {
 						$value = $condition['value'];
-						$explodedValueArray = explode(',', $value);
+						$explodedValueArray = explode(',', self::toStringValue($value));
 						$arrayKey = array_search($oldValue, $explodedValueArray);
 						if ($arrayKey !== false) {
 							$explodedValueArray[$arrayKey] = $newValue;
@@ -133,21 +139,26 @@ class PickListHandler extends VTEventHandler {
 		$num_rows = $db->num_rows($result);
 		
 		for ($i = 0; $i < $num_rows; $i++) {
+			/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 			$row = $db->raw_query_result_rowdata($result, $i);
-			$task = $row['task'];
+			$task = (string) $row['task'];
 			$taskComponents = explode(':', $task);
 			$classNameWithDoubleQuotes = $taskComponents[2];
 			$className = str_replace('"', '', $classNameWithDoubleQuotes);
 			require_once("modules/com_vtiger_workflow/VTTaskManager.inc");
 			require_once 'modules/com_vtiger_workflow/tasks/'.$className.'.inc';
 			$unserializeTask = unserialize($task);
-			if(array_key_exists("field_value_mapping",$unserializeTask)) {
-				$fieldMapping = Zend_Json::decode($unserializeTask->field_value_mapping);
-				if (!empty($fieldMapping)) {
+			if (!is_object($unserializeTask)) {
+				continue;
+			}
+			// PHP 8 では array_key_exists() にオブジェクトを渡せない（TypeError）ため property_exists() で判定する
+			if (property_exists($unserializeTask, 'field_value_mapping')) {
+				$fieldMapping = Zend_Json::decode(self::toStringValue($unserializeTask->field_value_mapping));
+				if (!empty($fieldMapping) && is_array($fieldMapping)) {
 					foreach ($fieldMapping as $key => $condition) {
-						if ($condition['fieldname'] == $pickListFieldName) {
+						if (is_array($condition) && $condition['fieldname'] == $pickListFieldName) {
 							$value = $condition['value'];
-							$explodedValueArray = explode(',', $value);
+							$explodedValueArray = explode(',', self::toStringValue($value));
 							$arrayKey = array_search($oldValue, $explodedValueArray);
 							if ($arrayKey !== false) {
 								$explodedValueArray[$arrayKey] = $newValue;
@@ -177,9 +188,9 @@ class PickListHandler extends VTEventHandler {
 						$pickListFieldName = 'priority';
 					}
 				}
-				if(array_key_exists($pickListFieldName, $unserializeTask)){
+				if (property_exists($unserializeTask, $pickListFieldName)) {
 					$value = $unserializeTask->$pickListFieldName;
-					$explodedValueArray = explode(',', $value);
+					$explodedValueArray = explode(',', self::toStringValue($value));
 					$arrayKey = array_search($oldValue, $explodedValueArray);
 					if ($arrayKey !== false) {
 						$explodedValueArray[$arrayKey] = $newValue;
@@ -196,14 +207,18 @@ class PickListHandler extends VTEventHandler {
 	
 	/**
 	 * Function to perform operation after picklist delete
-	 * @param mixed $entityData
+	 * @param array<string, mixed> $entityData
 	 * @return void
 	 */
 	function operationsAfterPicklistDelete($entityData) {
 		$db = PearDatabase::getInstance();
+		/** @var string $pickListFieldName */
 		$pickListFieldName = $entityData['fieldname']; 
+		/** @var list<string> $valueToDelete */
 		$valueToDelete = $entityData['valuetodelete'];
+		/** @var string $replaceValue */
 		$replaceValue = $entityData['replacevalue'];
+		/** @var string $moduleName */
 		$moduleName = $entityData['module'];
 					
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -216,9 +231,10 @@ class PickListHandler extends VTEventHandler {
 		$result = $db->pquery($query, array($advFiltercolumnName));
 		$num_rows = $db->num_rows($result);
 		for ($i = 0; $i < $num_rows; $i++) {
+			/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 			$row = $db->query_result_rowdata($result, $i);
 			$value = $row['value'];
-			$explodedValueArray = explode(',', $value);
+			$explodedValueArray = explode(',', (string) $value);
 			foreach($valueToDelete as $value) {
 				$arrayKey = array_search($value, $explodedValueArray);
 				if($arrayKey !== false){
@@ -235,9 +251,10 @@ class PickListHandler extends VTEventHandler {
 		$result = $db->pquery($query, array($reportFilterColumnName));
 		$num_rows = $db->num_rows($result);
 		for ($i = 0; $i < $num_rows; $i++) {
+			/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 			$row = $db->query_result_rowdata($result, $i);
 			$value = $row['value'];
-			$explodedValueArray = explode(',', $value);
+			$explodedValueArray = explode(',', (string) $value);
 			foreach($valueToDelete as $value) {
 				$arrayKey = array_search($value, $explodedValueArray);
 				if($arrayKey !== false){
@@ -256,14 +273,15 @@ class PickListHandler extends VTEventHandler {
 			$result = $db->pquery($query, array($moduleName,"%$value%"));
 			$num_rows = $db->num_rows($result);
 			for ($i = 0; $i < $num_rows; $i++) {
+				/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 				$row = $db->query_result_rowdata($result, $i);
 				$condition = decode_html($row['test']);
 				$decodedArrayConditions = Zend_Json::decode($condition);
-				if (!empty($decodedArrayConditions)) {
+				if (!empty($decodedArrayConditions) && is_array($decodedArrayConditions)) {
 					foreach ($decodedArrayConditions as $key => $condition) {
-						if ($condition['fieldname'] == $pickListFieldName) {
+						if (is_array($condition) && $condition['fieldname'] == $pickListFieldName) {
 							$value = $condition['value'];
-							$explodedValueArray = explode(',', $value);
+							$explodedValueArray = explode(',', self::toStringValue($value));
 							foreach ($valueToDelete as $value) {
 								$arrayKey = array_search($value, $explodedValueArray);
 								if ($arrayKey !== false) {
@@ -290,21 +308,26 @@ class PickListHandler extends VTEventHandler {
 			$num_rows = $db->num_rows($result);
 
 			for ($i = 0; $i < $num_rows; $i++) {
+				/** @var array<string, string|null> $row $i は num_rows 未満なので行は必ずある */
 				$row = $db->raw_query_result_rowdata($result, $i);
-				$task = $row['task'];
+				$task = (string) $row['task'];
 				$taskComponents = explode(':', $task);
 				$classNameWithDoubleQuotes = $taskComponents[2];
 				$className = str_replace('"', '', $classNameWithDoubleQuotes);
 				require_once("modules/com_vtiger_workflow/VTTaskManager.inc");
 				require_once 'modules/com_vtiger_workflow/tasks/' . $className . '.inc';
 				$unserializeTask = unserialize($task);
-				if (array_key_exists("field_value_mapping", $unserializeTask)) {
-					$fieldMapping = Zend_Json::decode($unserializeTask->field_value_mapping);
-					if (!empty($fieldMapping)) {
+				if (!is_object($unserializeTask)) {
+					continue;
+				}
+				// PHP 8 では array_key_exists() にオブジェクトを渡せない（TypeError）ため property_exists() で判定する
+				if (property_exists($unserializeTask, 'field_value_mapping')) {
+					$fieldMapping = Zend_Json::decode(self::toStringValue($unserializeTask->field_value_mapping));
+					if (!empty($fieldMapping) && is_array($fieldMapping)) {
 						foreach ($fieldMapping as $key => $condition) {
-							if ($condition['fieldname'] == $pickListFieldName) {
+							if (is_array($condition) && $condition['fieldname'] == $pickListFieldName) {
 								$value = $condition['value'];
-								$explodedValueArray = explode(',', $value);
+								$explodedValueArray = explode(',', self::toStringValue($value));
 								foreach ($valueToDelete as $value) {
 									$arrayKey = array_search($value, $explodedValueArray);
 									if ($arrayKey !== false) {
@@ -336,9 +359,9 @@ class PickListHandler extends VTEventHandler {
 							$pickListFieldName = 'priority';
 						}
 					}
-					if (array_key_exists($pickListFieldName, $unserializeTask)) {
+					if (property_exists($unserializeTask, $pickListFieldName)) {
 						$value = $unserializeTask->$pickListFieldName;
-						$explodedValueArray = explode(',', $value);
+						$explodedValueArray = explode(',', self::toStringValue($value));
 						foreach ($valueToDelete as $value) {
 							$arrayKey = array_search($value, $explodedValueArray);
 							if ($arrayKey !== false) {
@@ -355,6 +378,18 @@ class PickListHandler extends VTEventHandler {
 			}
 		}
 
+	}
+
+	/**
+	 * explode() に渡す値を文字列にする（スカラー・null は PHP の暗黙変換と同じ結果になる）
+	 * @param mixed $value
+	 * @return string
+	 */
+	private static function toStringValue($value) {
+		if (is_scalar($value) || $value === null) {
+			return (string) $value;
+		}
+		return '';
 	}
 }
 ?>

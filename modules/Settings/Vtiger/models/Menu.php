@@ -13,15 +13,19 @@
  */
 class Settings_Vtiger_Menu_Model extends Vtiger_Base_Model {
 
+	/** @var string */
 	protected static $menusTable = 'vtiger_settings_blocks';
+	/** @var string */
 	protected static $menuId = 'blockid';
 
 	/**
 	 * Function to get the Id of the Menu Model
-	 * @return int|float - Menu Id
+	 * @return int|string - Menu Id
 	 */
 	public function getId() {
-		return $this->get(self::$menuId);
+		/** @var int|string $id vtiger_settings_blocks.blockid */
+		$id = $this->get(self::$menuId);
+		return $id;
 	}
 
 	/**
@@ -29,7 +33,9 @@ class Settings_Vtiger_Menu_Model extends Vtiger_Base_Model {
 	 * @return string - Menu Label
 	 */
 	public function getLabel() {
-		return $this->get('label');
+		/** @var string $label vtiger_settings_blocks.label */
+		$label = $this->get('label');
+		return $label;
 	}
 
 	/**
@@ -42,7 +48,7 @@ class Settings_Vtiger_Menu_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all the menu items of the current menu
-	 * @return array - List of Settings_Vtiger_MenuItem_Model instances
+	 * @return array<int|string, Settings_Vtiger_MenuItem_Model> - List of Settings_Vtiger_MenuItem_Model instances
 	 */
 	public function getItems() {
 		return Settings_Vtiger_MenuItem_Model::getAll($this);
@@ -50,7 +56,7 @@ class Settings_Vtiger_Menu_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Static function to get the list of all the Settings Menus
-	 * @return array - List of Settings_Vtiger_Menu_Model instances
+	 * @return array<int|string, Settings_Vtiger_Menu_Model> - List of Settings_Vtiger_Menu_Model instances
 	 */
 	public static function getAll() {
 		$db = PearDatabase::getInstance();
@@ -60,6 +66,7 @@ class Settings_Vtiger_Menu_Model extends Vtiger_Base_Model {
 		$menuModels = array();
 		for($i=0; $i<$noOfMenus; ++$i) {
 			$blockId = $db->query_result($result, $i, self::$menuId);
+			/** @var array<int|string, string|null> $rowData $i は num_rows 未満なので行は必ずある */
 			$rowData = $db->query_result_rowdata($result, $i);
 			$menuModels[$blockId] = Settings_Vtiger_Menu_Model::getInstanceFromArray($rowData);
 		}
@@ -68,7 +75,7 @@ class Settings_Vtiger_Menu_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Static Function to get the instance of Settings Menu model with the given value map array
-	 * @param array $valueMap
+	 * @param array<int|string, mixed> $valueMap
 	 * @return Settings_Vtiger_Menu_Model instance
 	 */
 	public static function getInstanceFromArray($valueMap) {
@@ -77,8 +84,8 @@ class Settings_Vtiger_Menu_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Static Function to get the instance of Settings Menu model for given menu id
-	 * @param int|float $id - Menu Id
-	 * @return Settings_Vtiger_Menu_Model instance
+	 * @param int|string|null $id - Menu Id
+	 * @return Settings_Vtiger_Menu_Model|false instance
 	 */
 	public static function getInstanceById($id) {
 		$db = PearDatabase::getInstance();
@@ -89,6 +96,7 @@ class Settings_Vtiger_Menu_Model extends Vtiger_Base_Model {
 		$result = $db->pquery($sql, $params);
 
 		if($db->num_rows($result) > 0) {
+			/** @var array<int|string, string|null> $rowData num_rows > 0 なので行は必ずある */
 			$rowData = $db->query_result_rowdata($result, 0);
 			return Settings_Vtiger_Menu_Model::getInstanceFromArray($rowData);
 		}
@@ -98,7 +106,7 @@ class Settings_Vtiger_Menu_Model extends Vtiger_Base_Model {
 	/**
 	 * Static Function to get the instance of Settings Menu model for the given menu name
 	 * @param string $name - Menu Name
-	 * @return Settings_Vtiger_Menu_Model instance
+	 * @return Settings_Vtiger_Menu_Model|false instance
 	 */
 	public static function getInstance($name) {
 		$db = PearDatabase::getInstance();
@@ -109,6 +117,7 @@ class Settings_Vtiger_Menu_Model extends Vtiger_Base_Model {
 		$result = $db->pquery($sql, $params);
 
 		if($db->num_rows($result) > 0) {
+			/** @var array<int|string, string|null> $rowData num_rows > 0 なので行は必ずある */
 			$rowData = $db->query_result_rowdata($result, 0);
 			return Settings_Vtiger_Menu_Model::getInstanceFromArray($rowData);
 		}
@@ -117,7 +126,7 @@ class Settings_Vtiger_Menu_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns menu items for the current menu
-	 * @return Settings_Vtiger_MenuItem_Model
+	 * @return array<int|string, Settings_Vtiger_MenuItem_Model>
 	 */
 	public function getMenuItems() {
 		return Settings_Vtiger_MenuItem_Model::getAll($this);
