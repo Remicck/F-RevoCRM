@@ -762,7 +762,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 					}
 
 					if (preg_match('/\d{4}-\d{2}-\d{2}/', $fieldValue)) {
-						$fieldValue = date($dateFormat, strtotime($fieldValue));
+						$fieldValue = date($dateFormat, (int) strtotime($fieldValue));
 					}
 					$fieldValue = getValidDBInsertDateValue($fieldValue);
 					if (preg_match("/^[0-9]{2,4}[-][0-1]{1,2}?[0-9]{1,2}[-][0-3]{1,2}?[0-9]{1,2}$/", $fieldValue) == 0) {

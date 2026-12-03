@@ -517,7 +517,7 @@ class iCalendar_event extends iCalendar_component {
      * @return bool
      */
     function iCalendar_event_dtstamp($activity){
-    	$components = gmdate('Ymd', strtotime($activity['date_start']." ".$activity['time_start']))."T".gmdate('His', strtotime($activity['date_start']." ".$activity['time_start']))."Z";
+    	$components = gmdate('Ymd', (int) strtotime($activity['date_start']." ".$activity['time_start']))."T".gmdate('His', (int) strtotime($activity['date_start']." ".$activity['time_start']))."Z";
 		$this->add_property("DTSTAMP",$components);
     	return true;
     }
@@ -641,7 +641,7 @@ class iCalendar_todo extends iCalendar_component {
      * @return bool
      */
     function iCalendar_event_dtstamp($activity){
-    	$components = gmdate('Ymd', strtotime($activity['date_start']." ".$activity['time_start']))."T".gmdate('His', strtotime($activity['date_start']." ".$activity['time_start']))."Z";
+    	$components = gmdate('Ymd', (int) strtotime($activity['date_start']." ".$activity['time_start']))."T".gmdate('His', (int) strtotime($activity['date_start']." ".$activity['time_start']))."Z";
 		$this->add_property("DTSTAMP",$components);
     	return true;
     }

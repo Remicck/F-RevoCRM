@@ -878,7 +878,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	 */
 	function isEmailOpenedRecently($parentId) {
 		$db = PearDatabase::getInstance();
-		$lastOpenTime = date('Y-m-d H:i:s', strtotime("-1 hours"));
+		$lastOpenTime = date('Y-m-d H:i:s', (int) strtotime("-1 hours"));
 		
 		$result = $db->pquery("SELECT 1 FROM vtiger_email_access WHERE crmid = ? AND mailid = ? AND accesstime > ?", array($parentId, $this->getId(), $lastOpenTime));
 		if($db->num_rows($result)) {

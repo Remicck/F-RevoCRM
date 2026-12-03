@@ -110,7 +110,7 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 					} else {
 						$minutes = $currentUser->get('othereventduration');
 					}
-					$dueDateTime = date('Y-m-d H:i:s', strtotime("$startDateTime+$minutes minutes"));
+					$dueDateTime = date('Y-m-d H:i:s', (int) strtotime("$startDateTime+$minutes minutes"));
 					list($endDate, $endTime) = explode(' ', $dueDateTime);
 
 					$recordModel->set('due_date',$endDate);

@@ -345,32 +345,32 @@ class WorkFlowScheduler {
 		switch($operation) {
 			case 'less than days ago' :		//between current date and (currentdate - givenValue)
 				$days = $condition['value'];
-				$value = date('Y-m-d', strtotime('-'.$days.' days')).','.date('Y-m-d');
+				$value = date('Y-m-d', (int) strtotime('-'.$days.' days')).','.date('Y-m-d');
 				break;
 
 			case 'more than days ago' :		// less than (current date - givenValue)
 				$days = $condition['value']-1;
-				$value = date('Y-m-d', strtotime('-'.$days.' days'));
+				$value = date('Y-m-d', (int) strtotime('-'.$days.' days'));
 				break;
 
 			case 'in less than' :			// between current date and future date(current date + givenValue)
 				$days = $condition['value'];
-				$value = date('Y-m-d').','.date('Y-m-d', strtotime('+'.$days.' days'));
+				$value = date('Y-m-d').','.date('Y-m-d', (int) strtotime('+'.$days.' days'));
 				break;
 
 			case 'in more than' :			// greater than future date(current date + givenValue)
 				$days = $condition['value']-1;
-				$value = date('Y-m-d', strtotime('+'.$days.' days'));
+				$value = date('Y-m-d', (int) strtotime('+'.$days.' days'));
 				break;
 
 			case 'days ago' :
 				$days = $condition['value'];
-				$value = date('Y-m-d', strtotime('-'.$days.' days'));
+				$value = date('Y-m-d', (int) strtotime('-'.$days.' days'));
 				break;
 
 			case 'days later' :
 				$days = $condition['value'];
-				$value = date('Y-m-d', strtotime('+'.$days.' days'));
+				$value = date('Y-m-d', (int) strtotime('+'.$days.' days'));
 				break;
 
 			case 'is today' :
@@ -379,47 +379,47 @@ class WorkFlowScheduler {
 
 			case 'less than hours before' :
 				$hours = $condition['value'];
-				$value = date('Y-m-d H:i:s', strtotime('-'.$hours.' hours')).','.date('Y-m-d H:i:s');
+				$value = date('Y-m-d H:i:s', (int) strtotime('-'.$hours.' hours')).','.date('Y-m-d H:i:s');
 				break;
 
 			case 'less than hours later' :
 				$hours = $condition['value'];
-				$value = date('Y-m-d H:i:s').','.date('Y-m-d H:i:s', strtotime('+'.$hours.' hours'));
+				$value = date('Y-m-d H:i:s').','.date('Y-m-d H:i:s', (int) strtotime('+'.$hours.' hours'));
 				break;
 
 			case 'more than hours later' :
 				$hours = $condition['value'];
-				$value = date('Y-m-d H:i:s', strtotime('+'.$hours.' hours'));
+				$value = date('Y-m-d H:i:s', (int) strtotime('+'.$hours.' hours'));
 				break;
 
 			case 'more than hours before' :
 				$hours = $condition['value'];
-				$value = date('Y-m-d H:i:s', strtotime('-'.$hours.' hours'));
+				$value = date('Y-m-d H:i:s', (int) strtotime('-'.$hours.' hours'));
 				break;
             
             case 'is tomorrow' :
-                $value = date('Y-m-d', strtotime('+1 days'));
+                $value = date('Y-m-d', (int) strtotime('+1 days'));
                 break;
             
             case 'is yesterday' :
-                $value = date('Y-m-d', strtotime('-1 days'));
+                $value = date('Y-m-d', (int) strtotime('-1 days'));
                 break;
             
            case 'less than days later' :
                $days = $condition['value']-1;
                if($fieldType[0] == 'DT'){
-                   $value = date('Y-m-d', strtotime('-'.$days.' days')).' '.'23:59:59';
+                   $value = date('Y-m-d', (int) strtotime('-'.$days.' days')).' '.'23:59:59';
                }else{
-                   $value = date('Y-m-d', strtotime('-'.$days.' days'));
+                   $value = date('Y-m-d', (int) strtotime('-'.$days.' days'));
                }
                 break;
 				
             case 'more than days later' :
 				$days = $condition['value']-1;
 				if($fieldType[0] == 'DT'){
-					$value = date('Y-m-d', strtotime('+'.$days.' days')).' '.'23:59:59';
+					$value = date('Y-m-d', (int) strtotime('+'.$days.' days')).' '.'23:59:59';
 				}else{
-					$value = date('Y-m-d', strtotime('+'.$days.' days'));
+					$value = date('Y-m-d', (int) strtotime('+'.$days.' days'));
 				}
                 break;
 		}

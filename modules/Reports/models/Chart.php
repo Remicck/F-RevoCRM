@@ -395,16 +395,16 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 			if(php7_count($dataValue) > 1) {
 				$comparator = 'bw';
 				if($dataFieldInfo[4] == 'D') {
-					$value = date('Y-m-d', strtotime($value)).','.date('Y-m-d', strtotime('last day of'.$value));
+					$value = date('Y-m-d', (int) strtotime($value)).','.date('Y-m-d', (int) strtotime('last day of'.$value));
 				} else {
-					$value = date('Y-m-d H:i:s' ,strtotime($value)).','.date('Y-m-d' ,strtotime('last day of'.$value)).' 23:59:59';
+					$value = date('Y-m-d H:i:s' ,(int) strtotime($value)).','.date('Y-m-d' ,(int) strtotime('last day of'.$value)).' 23:59:59';
 				}
 			} else {
 				$comparator = 'bw';
 				if($dataFieldInfo[4] == 'D') {
-					$value = date('Y-m-d', strtotime('first day of JANUARY '.$value)).','.date('Y-m-d', strtotime('last day of DECEMBER '.$value));
+					$value = date('Y-m-d', (int) strtotime('first day of JANUARY '.$value)).','.date('Y-m-d', (int) strtotime('last day of DECEMBER '.$value));
 				} else {
-					$value = date('Y-m-d H:i:s' ,strtotime('first day of JANUARY '.$value)).','.date('Y-m-d' ,strtotime('last day of DECEMBER '.$value)).' 23:59:59';
+					$value = date('Y-m-d H:i:s' ,(int) strtotime('first day of JANUARY '.$value)).','.date('Y-m-d' ,(int) strtotime('last day of DECEMBER '.$value)).' 23:59:59';
 				}
 			}
 		} elseif($dataFieldInfo[4] == 'DT') {

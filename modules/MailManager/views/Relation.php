@@ -325,7 +325,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 						} else {
 							$minutes = $currentUser->get('othereventduration');
 						}
-						$dueDateTime = date('Y-m-d H:i:s', strtotime("$startDateTime+$minutes minutes"));
+						$dueDateTime = date('Y-m-d H:i:s', (int) strtotime("$startDateTime+$minutes minutes"));
 						list($startDate, $startTime) = explode(' ', $dueDateTime);
 
 						$recordModel->set('due_date', $startDate);

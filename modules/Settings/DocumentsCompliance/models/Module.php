@@ -212,7 +212,7 @@ class Settings_DocumentsCompliance_Module_Model extends Settings_Vtiger_Module_M
 	 * @return array ['receipt_date' => string, 'input_deadline' => string|null, 'status' => string|null]
 	 */
 	public static function getExample($receiptDate = null) {
-		$receiptDate = empty($receiptDate) ? date('Y-m-d') : date('Y-m-d', strtotime($receiptDate));
+		$receiptDate = empty($receiptDate) ? date('Y-m-d') : date('Y-m-d', (int) strtotime($receiptDate));
 		$deadline = Documents_DeadlineCalculator::calculate($receiptDate);
 		return array(
 			'receipt_date' => $receiptDate,

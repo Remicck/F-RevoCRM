@@ -353,7 +353,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 			$maxModifiedTime = date('Y-m-d H:i:s', strtotime(Google_Contacts_Model::vtigerFormat($lastEntry['updated']['$t'])) + 1);
 			if ($this->totalRecords > $this->maxResults) {
 				if (!Google_Utils_Helper::getSyncTime('Contacts', $user)) {
-					$query['updated-min'] = $this->googleFormat(date('Y-m-d H:i:s', strtotime(Google_Contacts_Model::vtigerFormat($lastEntry['updated']['$t']))));
+					$query['updated-min'] = $this->googleFormat(date('Y-m-d H:i:s', (int) strtotime(Google_Contacts_Model::vtigerFormat($lastEntry['updated']['$t']))));
 					$query['start-index'] = $this->maxResults;
 				}
 				if($this->selectedGroup != '' && $this->selectedGroup != 'all') {

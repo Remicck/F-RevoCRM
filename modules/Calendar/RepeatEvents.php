@@ -34,7 +34,7 @@ class Calendar_RepeatEvents {
 	 * @return string
 	 */
 	static function nexttime($basetiming, $interval) {
-		return date('Y-m-d H:i', strtotime($interval, $basetiming));
+		return date('Y-m-d H:i', (int) strtotime($interval, $basetiming));
 	}
 	/**
 	 * Based on user time format convert the YYYY-MM-DD HH:MM value.

@@ -969,7 +969,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 		if($activityReminder != '' ) {
 			$currentTime = time();
-			$when = date('Y-m-d H:i:s', strtotime("+$activityReminder seconds", $currentTime));
+			$when = date('Y-m-d H:i:s', (int) strtotime("+$activityReminder seconds", $currentTime));
 			$reminderActivitiesResult = "SELECT reminderid, recordid FROM vtiger_activity_reminder_popup
 								INNER JOIN vtiger_activity on vtiger_activity.activityid = vtiger_activity_reminder_popup.recordid
 								INNER JOIN vtiger_crmentity ON vtiger_activity_reminder_popup.recordid = vtiger_crmentity.crmid

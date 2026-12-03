@@ -2192,12 +2192,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 7,
@@ -2969,12 +2963,6 @@ $ignoreErrors[] = [
 	'message' => '#^Offset mixed might not exist on array\\<string, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 10,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -13078,7 +13066,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 3,
+	'count' => 1,
 	'path' => __DIR__ . '/include/utils/BusinessDay.php',
 ];
 $ignoreErrors[] = [
@@ -14900,12 +14888,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 10,
-	'path' => __DIR__ . '/include/utils/JapaneseHolidays.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -15281,12 +15263,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$month of method DateTime\\:\\:setDate\\(\\) expects int, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 9,
-	'path' => __DIR__ . '/include/utils/RecurringType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/include/utils/RecurringType.php',
 ];
 $ignoreErrors[] = [
@@ -19088,12 +19064,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, object given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -19970,12 +19940,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$user of static method DateTimeField\\:\\:convertToUserTimeZone\\(\\) expects Users\\|null, CRMEntity given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -20498,12 +20462,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/RepeatEvents.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#4 \\$parentId of static method Calendar_RepeatEvents\\:\\:createRecurringEvents\\(\\) expects bool\\|int\\|null, int\\|list\\<int\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -21002,12 +20960,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$day of method DateTime\\:\\:setDate\\(\\) expects int, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -21302,12 +21254,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Result of && is always false\\.$#',
 	'identifier' => 'booleanAnd.alwaysFalse',
 	'count' => 2,
@@ -21587,12 +21533,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, array\\<string, string\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function gmdate expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
 	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
 ];
 $ignoreErrors[] = [
@@ -23078,12 +23018,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Field.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$fieldPickListValues might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -23613,12 +23547,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function implode expects array, list\\<mixed\\>\\|Value given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
@@ -25352,33 +25280,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 107,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#4 \\$month of function mktime expects int\\|null, string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 88,
+	'count' => 15,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#5 \\$day of function mktime expects int\\|null, string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 69,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#6 \\$year of function mktime expects int\\|null, float\\|int given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 16,
+	'count' => 8,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#6 \\$year of function mktime expects int\\|null, string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 78,
+	'count' => 41,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
@@ -26192,39 +26114,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 41,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, string\\>\\>\\|true given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$month of function mktime expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 39,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$day of function mktime expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 28,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#6 \\$year of function mktime expects int\\|null, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#6 \\$year of function mktime expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 33,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -29500,7 +29392,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 5,
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Documents/utils/DeadlineCalculator.php',
 ];
 $ignoreErrors[] = [
@@ -33056,12 +32948,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Events/actions/Save.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/actions/Save.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property CRMEntity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\) does not accept TrackableObject\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
@@ -33129,12 +33015,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/actions/SaveAjax.php',
@@ -34221,12 +34101,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$modifiedTime of static method Google_Utils_Helper\\:\\:updateSyncTime\\(\\) expects string, false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/connectors/Contacts.php',
@@ -42345,12 +42219,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$text of method MailManager_Relation_View\\:\\:buildSearchQuery\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
@@ -54225,21 +54093,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 60,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$month of function mktime expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 45,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -54249,27 +54105,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$day of function mktime expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 34,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#5 \\$fieldName of function getReportFieldValue expects string, int\\<0, max\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#6 \\$year of function mktime expects int\\|null, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#6 \\$year of function mktime expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 39,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -55341,36 +55179,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 46,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$month of function mktime expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 44,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$day of function mktime expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 33,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#6 \\$year of function mktime expects int\\|null, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#6 \\$year of function mktime expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 38,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Part \\$non_admin_query \\(0\\|0\\.0\\|array\\{\\}\\|string\\|false\\|null\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
@@ -55752,12 +55560,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 11,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
@@ -56298,12 +56100,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
@@ -61233,12 +61029,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$pad_string of function str_pad expects string, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 6,
@@ -61954,12 +61744,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$deadline of static method Documents_DeadlineCalculator\\:\\:calculateStatus\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/DocumentsCompliance/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/DocumentsCompliance/models/Module.php',
@@ -65657,12 +65441,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_MailScannerInfo\\:\\:updateLastscan\\(\\) has parameter \\$rescanFolder with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScannerInfo.php',
 ];
@@ -76359,12 +76137,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/OutlookHandler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to private property \\$assignToChangedRecords of parent class vtigerCRMHandler\\.$#',
 	'identifier' => 'property.private',
 	'count' => 1,
@@ -79389,12 +79161,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTJsonCondition.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 12,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTJsonCondition.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 9,
@@ -80525,7 +80291,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 11,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowManager.inc',
 ];
 $ignoreErrors[] = [
@@ -80892,12 +80658,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$referenceTime of method VTWorkflowManager\\:\\:getScheduledWorkflows\\(\\) expects DateTime, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkFlowScheduler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 14,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkFlowScheduler.php',
 ];
 $ignoreErrors[] = [
@@ -81317,7 +81077,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, int\\|false given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 3,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
 ];
 $ignoreErrors[] = [

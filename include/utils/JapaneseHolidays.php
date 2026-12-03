@@ -114,8 +114,8 @@ class FR_JapaneseHolidays {
                 $resolved[$date] = $name;
                 continue;
             }
-            $previous = date('Y-m-d', strtotime($date . ' -1 day'));
-            $next = date('Y-m-d', strtotime($date . ' +1 day'));
+            $previous = date('Y-m-d', (int) strtotime($date . ' -1 day'));
+            $next = date('Y-m-d', (int) strtotime($date . ' +1 day'));
             $previousIsHoliday = isset($holidays[$previous]);
             $nextIsHoliday = isset($holidays[$next]);
             if ($previousIsHoliday && $nextIsHoliday) {
@@ -213,13 +213,13 @@ class FR_JapaneseHolidays {
     private static function getSubstituteHolidays($holidays) {
         $substitutes = array();
         foreach ($holidays as $date => $name) {
-            if ((int) date('w', strtotime($date)) !== 0) {
+            if ((int) date('w', (int) strtotime($date)) !== 0) {
                 continue;
             }
             // 祝日でない最初の日まで進める
-            $candidate = date('Y-m-d', strtotime($date . ' +1 day'));
+            $candidate = date('Y-m-d', (int) strtotime($date . ' +1 day'));
             while (isset($holidays[$candidate]) || isset($substitutes[$candidate])) {
-                $candidate = date('Y-m-d', strtotime($candidate . ' +1 day'));
+                $candidate = date('Y-m-d', (int) strtotime($candidate . ' +1 day'));
             }
             $substitutes[$candidate] = '振替休日';
         }
@@ -236,16 +236,16 @@ class FR_JapaneseHolidays {
     private static function getNationalHolidays($holidays, $year) {
         $result = array();
         foreach (array_keys($holidays) as $date) {
-            $next = date('Y-m-d', strtotime($date . ' +2 day'));
+            $next = date('Y-m-d', (int) strtotime($date . ' +2 day'));
             if (!isset($holidays[$next])) {
                 continue;
             }
-            $between = date('Y-m-d', strtotime($date . ' +1 day'));
-            if (isset($holidays[$between]) || (int) date('Y', strtotime($between)) !== $year) {
+            $between = date('Y-m-d', (int) strtotime($date . ' +1 day'));
+            if (isset($holidays[$between]) || (int) date('Y', (int) strtotime($between)) !== $year) {
                 continue;
             }
             // 日曜は振替休日の対象となるため国民の休日にはしない
-            if ((int) date('w', strtotime($between)) === 0) {
+            if ((int) date('w', (int) strtotime($between)) === 0) {
                 continue;
             }
             $result[$between] = '国民の休日';
@@ -262,7 +262,7 @@ class FR_JapaneseHolidays {
      * @return string 'Y-m-d'
      */
     private static function nthMonday($year, $month, $nth) {
-        $firstDayOfWeek = (int) date('w', mktime(0, 0, 0, $month, 1, $year));
+        $firstDayOfWeek = (int) date('w', (int) mktime(0, 0, 0, $month, 1, $year));
         // 日曜=0 として、最初の月曜日を求める
         $firstMonday = 1 + (($firstDayOfWeek === 0) ? 1 : (8 - $firstDayOfWeek) % 7);
         $day = $firstMonday + ($nth - 1) * 7;

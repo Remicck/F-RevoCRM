@@ -265,7 +265,7 @@ function generateIcsAttachment($record, $inviteeid) {
 		if(empty($time_zone)) {
 			$time_zone = DateTimeField::getDBTimeZone();
 		}
-    $userTz = new DateTime(date('Y/m/d H:i:s', strtotime($stDatetime)), new DateTimeZone($time_zone));
+    $userTz = new DateTime(date('Y/m/d H:i:s', (int) strtotime($stDatetime)), new DateTimeZone($time_zone));
 		$userOffset = $userTz->getOffset() / 3600;
 		$code = ($userOffset < 0) ? "-" : "+";
 		$userOffset = str_pad(str_replace("-" , "", $userOffset), 2, 0, STR_PAD_LEFT);
@@ -283,8 +283,8 @@ function generateIcsAttachment($record, $inviteeid) {
 
     fwrite($fp, "VERSION:2.0\nBEGIN:VEVENT\n");
     fwrite($fp, "ORGANIZER;CN=".$lastName." ".$firstName.":MAILTO:".$email."\n");
-    fwrite($fp, "DTSTART;TZID=".$time_zone.":".date('Ymd\THis', strtotime($stDatetime))."\n");
-    fwrite($fp, "DTEND;TZID=".$time_zone.":".date('Ymd\THis', strtotime($endDatetime))."\n");
+    fwrite($fp, "DTSTART;TZID=".$time_zone.":".date('Ymd\THis', (int) strtotime($stDatetime))."\n");
+    fwrite($fp, "DTEND;TZID=".$time_zone.":".date('Ymd\THis', (int) strtotime($endDatetime))."\n");
     fwrite($fp, "DTSTAMP;TZID=".$time_zone.":".date('Ymd\THis')."\n");
     fwrite($fp, "DESCRIPTION:".$record['description']."\nLOCATION:".$record['location']."\n");
     fwrite($fp, "STATUS:CONFIRMED\nSUMMARY:".$record['subject']."\nEND:VEVENT\nEND:VCALENDAR");

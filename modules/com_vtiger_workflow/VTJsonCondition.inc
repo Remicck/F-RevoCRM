@@ -435,10 +435,10 @@ class VTJsonCondition {
 			case 'is today':
 				$today = date('Y-m-d');
 				if($cond['fieldname'] == 'birthday') {
-					$fieldValue = date('m-d', strtotime($fieldValue));
+					$fieldValue = date('m-d', (int) strtotime($fieldValue));
 					$today = date('m-d');
 				} else {
-					$fieldValue = date('Y-m-d', strtotime($fieldValue));
+					$fieldValue = date('Y-m-d', (int) strtotime($fieldValue));
 				}
 
 				if($fieldValue == $today) {
@@ -450,7 +450,7 @@ class VTJsonCondition {
 					return false;
 				}
 				$today = date('Y-m-d');
-				$olderDate = date('Y-m-d', strtotime('-'.$value.' days'));
+				$olderDate = date('Y-m-d', (int) strtotime('-'.$value.' days'));
 				if($olderDate <= $fieldValue && $fieldValue <= $today) {
 					return true;
 				}
@@ -459,7 +459,7 @@ class VTJsonCondition {
 				if(empty($fieldValue) || empty($value)) {
 					return false;
 				}
-				$olderDate = date('Y-m-d', strtotime('-'.$value.' days'));
+				$olderDate = date('Y-m-d', (int) strtotime('-'.$value.' days'));
 				if($fieldValue <= $olderDate) {
 					return true;
 				}
@@ -469,7 +469,7 @@ class VTJsonCondition {
 					return false;
 				}
 				$today = date('Y-m-d');
-				$futureDate = date('Y-m-d', strtotime('+'.$value.' days'));
+				$futureDate = date('Y-m-d', (int) strtotime('+'.$value.' days'));
 				if($today <= $fieldValue && $fieldValue <= $futureDate) {
 					return true;
 				}
@@ -478,7 +478,7 @@ class VTJsonCondition {
 				if(empty($fieldValue) || empty($value)) {
 					return false;
 				}
-				$futureDate = date('Y-m-d', strtotime('+'.$value.' days'));
+				$futureDate = date('Y-m-d', (int) strtotime('+'.$value.' days'));
 				if($fieldValue >= $futureDate) {
 					return true;
 				}
@@ -487,8 +487,8 @@ class VTJsonCondition {
 				if(empty($fieldValue) || empty($value)) {
 					return false;
 				}
-				$olderDate = date('Y-m-d', strtotime('-'.$value.' days'));
-				$fieldValue = date('Y-m-d', strtotime($fieldValue));
+				$olderDate = date('Y-m-d', (int) strtotime('-'.$value.' days'));
+				$fieldValue = date('Y-m-d', (int) strtotime($fieldValue));
 				if($fieldValue == $olderDate) {
 					return true;
 				}
@@ -497,8 +497,8 @@ class VTJsonCondition {
 				if(empty($fieldValue) || empty($value)) {
 					return false;
 				}
-				$futureDate = date('Y-m-d', strtotime('+'.$value.' days'));
-				$fieldValue = date('Y-m-d', strtotime($fieldValue));
+				$futureDate = date('Y-m-d', (int) strtotime('+'.$value.' days'));
+				$fieldValue = date('Y-m-d', (int) strtotime($fieldValue));
 				if($fieldValue == $futureDate) {
 					return true;
 				}
@@ -509,7 +509,7 @@ class VTJsonCondition {
 					return false;
 				}
 				$currentTime = date('Y-m-d H:i:s');
-				$olderDateTime = date('Y-m-d H:i:s', strtotime('-'.$value.' hours'));
+				$olderDateTime = date('Y-m-d H:i:s', (int) strtotime('-'.$value.' hours'));
 				if($olderDateTime <= $rawFieldValue && $rawFieldValue <= $currentTime) {
 					return true;
 				}
@@ -520,7 +520,7 @@ class VTJsonCondition {
 					return false;
 				}
 				$currentTime = date('Y-m-d H:i:s');
-				$futureDateTime = date('Y-m-d H:i:s', strtotime('+'.$value.' hours'));
+				$futureDateTime = date('Y-m-d H:i:s', (int) strtotime('+'.$value.' hours'));
 				if($currentTime <= $rawFieldValue && $rawFieldValue <= $futureDateTime) {
 					return true;
 				}
@@ -530,7 +530,7 @@ class VTJsonCondition {
 				if(empty($rawFieldValue) || empty($value)) {
 					return false;
 				}
-				$olderDateTime = date('Y-m-d H:i:s', strtotime('-'.$value.' hours'));
+				$olderDateTime = date('Y-m-d H:i:s', (int) strtotime('-'.$value.' hours'));
 				if($rawFieldValue <= $olderDateTime) {
 					return true;
 				}
@@ -539,7 +539,7 @@ class VTJsonCondition {
 				if(empty($rawFieldValue) || empty($value)) {
 					return false;
 				}
-				$futureDateTime = date('Y-m-d H:i:s', strtotime('+'.$value.' hours'));
+				$futureDateTime = date('Y-m-d H:i:s', (int) strtotime('+'.$value.' hours'));
 
 				if($rawFieldValue >= $futureDateTime) {
 					return true;
@@ -558,15 +558,15 @@ class VTJsonCondition {
 				//This condition was used only for comments. It should not execute from not from workflows, So it was always "FALSE"
 				return false;
 			case 'is tomorrow' :
-				$tomorrow = date('Y-m-d', strtotime('+1 days'));
-				$fieldValue = date('Y-m-d', strtotime($fieldValue));
+				$tomorrow = date('Y-m-d', (int) strtotime('+1 days'));
+				$fieldValue = date('Y-m-d', (int) strtotime($fieldValue));
 				if($fieldValue == $tomorrow) {
 					return true;
 				}
 				return false;
 			case 'is yesterday' :
-				$yesterday = date('Y-m-d', strtotime('-1 days'));
-				$fieldValue = date('Y-m-d', strtotime($fieldValue));
+				$yesterday = date('Y-m-d', (int) strtotime('-1 days'));
+				$fieldValue = date('Y-m-d', (int) strtotime($fieldValue));
 				if($fieldValue == $yesterday) {
 					return true;
 				}
@@ -575,7 +575,7 @@ class VTJsonCondition {
 				if(empty($fieldValue) || empty($value)) {
 					return false;
 				}
-				$futureDate = date('Y-m-d', strtotime('-'.$value.' days'));
+				$futureDate = date('Y-m-d', (int) strtotime('-'.$value.' days'));
 				if($fieldValue <= $futureDate) {
 					return true;
 				}
@@ -584,7 +584,7 @@ class VTJsonCondition {
 				if(empty($fieldValue) || empty($value)) {
 					return false;
 				}
-				$futureDate = date('Y-m-d', strtotime('+'.$value.' days'));
+				$futureDate = date('Y-m-d', (int) strtotime('+'.$value.' days'));
 				if($fieldValue >= $futureDate) {
 					return true;
 				}

@@ -201,26 +201,26 @@ class VTScheduledReport extends Reports {
 		}
 
 		if($scheduleType == VTScheduledReport::$SCHEDULED_HOURLY) {
-			return date("Y-m-d H:i:s",strtotime("+1 hour"));
+			return date("Y-m-d H:i:s",(int) strtotime("+1 hour"));
 		}
 		if($scheduleType == VTScheduledReport::$SCHEDULED_DAILY) {
-			return date("Y-m-d H:i:s",strtotime("+ 1 day ".$scheduledTime));
+			return date("Y-m-d H:i:s",(int) strtotime("+ 1 day ".$scheduledTime));
 		}
 		if($scheduleType == VTScheduledReport::$SCHEDULED_WEEKLY) {
 			$weekDays = array('0'=>'Sunday','1'=>'Monday','2'=>'Tuesday','3'=>'Wednesday','4'=>'Thursday','5'=>'Friday','6'=>'Saturday');
 
 			if(date('w',time()) == $scheduledDayOfWeek) {
-				return date("Y-m-d H:i:s",strtotime('+1 week '.$scheduledTime));
+				return date("Y-m-d H:i:s",(int) strtotime('+1 week '.$scheduledTime));
 			} else {
-				return date("Y-m-d H:i:s",strtotime($weekDays[$scheduledDayOfWeek].' '.$scheduledTime));
+				return date("Y-m-d H:i:s",(int) strtotime($weekDays[$scheduledDayOfWeek].' '.$scheduledTime));
 			}
 		}
 		if($scheduleType == VTScheduledReport::$SCHEDULED_BIWEEKLY) {
 			$weekDays = array('0'=>'Sunday','1'=>'Monday','2'=>'Tuesday','3'=>'Wednesday','4'=>'Thursday','5'=>'Friday','6'=>'Saturday');
 			if(date('w',time()) == $scheduledDayOfWeek) {
-				return date("Y-m-d H:i:s",strtotime('+2 weeks '.$scheduledTime));
+				return date("Y-m-d H:i:s",(int) strtotime('+2 weeks '.$scheduledTime));
 			} else {
-				return date("Y-m-d H:i:s",strtotime($weekDays[$scheduledDayOfWeek].' '.$scheduledTime));
+				return date("Y-m-d H:i:s",(int) strtotime($weekDays[$scheduledDayOfWeek].' '.$scheduledTime));
 			}
 		}
 		if($scheduleType == VTScheduledReport::$SCHEDULED_MONTHLY) {
@@ -228,15 +228,15 @@ class VTScheduledReport extends Reports {
 			$currentDayOfMonth = date('j',$currentTime);
 
 			if($scheduledDayOfMonth == $currentDayOfMonth) {
-				return date("Y-m-d H:i:s",strtotime('+1 month '.$scheduledTime));
+				return date("Y-m-d H:i:s",(int) strtotime('+1 month '.$scheduledTime));
 			} else {
 				$monthInFullText = date('F',$currentTime);
 				$yearFullNumberic = date('Y',$currentTime);
 				if($scheduledDayOfMonth < $currentDayOfMonth) {
-					$nextMonth = date("Y-m-d H:i:s",strtotime('next month'));
-					$monthInFullText = date('F',strtotime($nextMonth));
+					$nextMonth = date("Y-m-d H:i:s",(int) strtotime('next month'));
+					$monthInFullText = date('F',(int) strtotime($nextMonth));
 				}
-				return date("Y-m-d H:i:s",strtotime($scheduledDayOfMonth.' '.$monthInFullText.' '.$yearFullNumberic.' '.$scheduledTime));
+				return date("Y-m-d H:i:s",(int) strtotime($scheduledDayOfMonth.' '.$monthInFullText.' '.$yearFullNumberic.' '.$scheduledTime));
 			}
 		}
 		if($scheduleType == VTScheduledReport::$SCHEDULED_ANNUALLY) {
@@ -245,15 +245,15 @@ class VTScheduledReport extends Reports {
 			$currentTime = time();
 			$currentMonth = date('n',$currentTime);
 			if(($scheduledMonth+1) == $currentMonth) {
-				return date("Y-m-d H:i:s",strtotime('+1 year '.$scheduledTime));
+				return date("Y-m-d H:i:s",(int) strtotime('+1 year '.$scheduledTime));
 			} else {
 				$monthInFullText = $months[$scheduledMonth];
 				$yearFullNumberic = date('Y',$currentTime);
 				if(($scheduledMonth+1) < $currentMonth) {
-					$nextMonth = date("Y-m-d H:i:s",strtotime('next year'));
-					$yearFullNumberic = date('Y',strtotime($nextMonth));
+					$nextMonth = date("Y-m-d H:i:s",(int) strtotime('next year'));
+					$yearFullNumberic = date('Y',(int) strtotime($nextMonth));
 				}
-				return date("Y-m-d H:i:s",strtotime($scheduledDayOfMonth.' '.$monthInFullText.' '.$yearFullNumberic.' '.$scheduledTime));
+				return date("Y-m-d H:i:s",(int) strtotime($scheduledDayOfMonth.' '.$monthInFullText.' '.$yearFullNumberic.' '.$scheduledTime));
 			}
 		}
 	}

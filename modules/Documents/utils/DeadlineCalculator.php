@@ -408,7 +408,7 @@ class Documents_DeadlineCalculator {
                 break;
             }
             $end = $date;
-            $date = date('Y-m-d', strtotime($date . ' +1 day'));
+            $date = date('Y-m-d', (int) strtotime($date . ' +1 day'));
         }
         return $end;
     }
@@ -537,7 +537,7 @@ class Documents_DeadlineCalculator {
             $month += 12;
         }
 
-        $lastDay = (int) date('t', mktime(0, 0, 0, $month, 1, $year));
+        $lastDay = (int) date('t', (int) mktime(0, 0, 0, $month, 1, $year));
         return sprintf('%04d-%02d-%02d', $year, $month, min($day, $lastDay));
     }
 

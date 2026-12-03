@@ -557,7 +557,7 @@ class Workflow{
 		$nextTime = null;
 
 		if($scheduleType == Workflow::$SCHEDULED_HOURLY) {
-			$nextTime = date("Y-m-d H:i:s",strtotime("+1 hour"));
+			$nextTime = date("Y-m-d H:i:s",(int) strtotime("+1 hour"));
 		}
 
 		if($scheduleType == Workflow::$SCHEDULED_DAILY) {
@@ -569,7 +569,7 @@ class Workflow{
 		}
 
 		if($scheduleType == Workflow::$SCHEDULED_ON_SPECIFIC_DATE) {
-			$nextTime = date('Y-m-d H:i:s', strtotime('+10 year'));
+			$nextTime = date('Y-m-d H:i:s', (int) strtotime('+10 year'));
 		}
 
 		if($scheduleType == Workflow::$SCHEDULED_MONTHLY_BY_DATE) {
@@ -595,9 +595,9 @@ class Workflow{
 	 */
 	function getNextTriggerTimeForDaily($scheduledTime) {
 		$now = strtotime(date("Y-m-d H:i:s"));
-		$todayScheduledTime = strtotime(date("Y-m-d H:i:s", strtotime($scheduledTime)));
+		$todayScheduledTime = strtotime(date("Y-m-d H:i:s", (int) strtotime($scheduledTime)));
 		if ($now > $todayScheduledTime) {
-			$nextTime = date("Y-m-d H:i:s", strtotime('+1 day ' . $scheduledTime));
+			$nextTime = date("Y-m-d H:i:s", (int) strtotime('+1 day ' . $scheduledTime));
 		} else {
 			$nextTime = date("Y-m-d H:i:s", $todayScheduledTime);
 		}
@@ -625,20 +625,20 @@ class Workflow{
 				sort($scheduledDaysOfWeek);
 				foreach ($scheduledDaysOfWeek as $index => $weekDay) {
 					if ($weekDay == $currentWeekDay) { //if today is the weekday selected
-						$scheduleWeekDayInTime = strtotime(date('Y-m-d', strtotime($weekDays[$currentWeekDay])) . ' ' . $scheduledTime);
+						$scheduleWeekDayInTime = strtotime(date('Y-m-d', (int) strtotime($weekDays[$currentWeekDay])) . ' ' . $scheduledTime);
 						if ($currentTime < $scheduleWeekDayInTime) { //if the scheduled time is greater than current time, selected today
 							$nextTriggerWeekDay = $weekDay;
 							break;
 						} else {
 							//current time greater than scheduled time, get the next weekday
 							if (php7_count($scheduledDaysOfWeek) == 1) { //if only one weekday selected, then get next week
-								$nextTime = date('Y-m-d', strtotime('next ' . $weekDays[$weekDay])) . ' ' . $scheduledTime;
+								$nextTime = date('Y-m-d', (int) strtotime('next ' . $weekDays[$weekDay])) . ' ' . $scheduledTime;
 							} else {
 								$nextWeekDay = $scheduledDaysOfWeek[$index + 1]; // its the last day of the week i.e. sunday
 								if (empty($nextWeekDay)) {
 									$nextWeekDay = $scheduledDaysOfWeek[0];
 								}
-								$nextTime = date('Y-m-d', strtotime('next ' . $weekDays[$nextWeekDay])) . ' ' . $scheduledTime;
+								$nextTime = date('Y-m-d', (int) strtotime('next ' . $weekDays[$nextWeekDay])) . ' ' . $scheduledTime;
 							}
 						}
 					} else if ($weekDay > $currentWeekDay) {
@@ -649,9 +649,9 @@ class Workflow{
 
 				if ($nextTime == null) {
 					if (!empty($nextTriggerWeekDay)) {
-						$nextTime = date("Y-m-d H:i:s", strtotime($weekDays[$nextTriggerWeekDay] . ' ' . $scheduledTime));
+						$nextTime = date("Y-m-d H:i:s", (int) strtotime($weekDays[$nextTriggerWeekDay] . ' ' . $scheduledTime));
 					} else {
-						$nextTime = date("Y-m-d H:i:s", strtotime($weekDays[$scheduledDaysOfWeek[0]] . ' ' . $scheduledTime));
+						$nextTime = date("Y-m-d H:i:s", (int) strtotime($weekDays[$scheduledDaysOfWeek[0]] . ' ' . $scheduledTime));
 					}
 				}
 			}
@@ -690,12 +690,12 @@ class Workflow{
 					}
 				}
 				if(!empty($nextTriggerDay)) {
-					$firstDayofNextMonth = date('Y-m-d H:i:s', strtotime('first day of this month'));
-					$nextTime = date('Y-m-d', strtotime($firstDayofNextMonth.' + '.($nextTriggerDay-1).' days'));
+					$firstDayofNextMonth = date('Y-m-d H:i:s', (int) strtotime('first day of this month'));
+					$nextTime = date('Y-m-d', (int) strtotime($firstDayofNextMonth.' + '.($nextTriggerDay-1).' days'));
 					$nextTime = $nextTime.' '.$scheduledTime;
 				} else {
-					$firstDayofNextMonth = date('Y-m-d H:i:s', strtotime('first day of next month'));
-					$nextTime = date('Y-m-d', strtotime($firstDayofNextMonth.' + '.($scheduledDaysOfMonth[0]-1).' days'));
+					$firstDayofNextMonth = date('Y-m-d H:i:s', (int) strtotime('first day of next month'));
+					$nextTime = date('Y-m-d', (int) strtotime($firstDayofNextMonth.' + '.($scheduledDaysOfMonth[0]-1).' days'));
 					$nextTime = $nextTime.' '.$scheduledTime;
 				}
 			}
@@ -714,15 +714,15 @@ class Workflow{
 		$currentDayOfMonth = date('j',$currentTime);
 		$scheduledTime = $this->getWFScheduleTime();
 		if($scheduledWeekDayOfMonth == $currentDayOfMonth) {
-			$nextTime = date("Y-m-d H:i:s",strtotime('+1 month '.$scheduledTime));
+			$nextTime = date("Y-m-d H:i:s",(int) strtotime('+1 month '.$scheduledTime));
 		} else {
 			$monthInFullText = date('F',$currentTime);
 			$yearFullNumberic = date('Y',$currentTime);
 			if($scheduledWeekDayOfMonth < $currentDayOfMonth) {
-				$nextMonth = date("Y-m-d H:i:s",strtotime('next month'));
-				$monthInFullText = date('F',strtotime($nextMonth));
+				$nextMonth = date("Y-m-d H:i:s",(int) strtotime('next month'));
+				$monthInFullText = date('F',(int) strtotime($nextMonth));
 			}
-			$nextTime = date("Y-m-d H:i:s",strtotime($scheduledWeekDayOfMonth.' '.$monthInFullText.' '.$yearFullNumberic.' '.$scheduledTime));
+			$nextTime = date("Y-m-d H:i:s",(int) strtotime($scheduledWeekDayOfMonth.' '.$monthInFullText.' '.$yearFullNumberic.' '.$scheduledTime));
 		}
 		return $nextTime;
 	}
@@ -755,14 +755,14 @@ class Workflow{
 				}
 			}
 			if(!empty($nextTriggerDay)) {
-				$nextTime = date('Y:m:d H:i:s', strtotime($nextTriggerDay.' '.$scheduledTime));
+				$nextTime = date('Y:m:d H:i:s', (int) strtotime($nextTriggerDay.' '.$scheduledTime));
 			} else {
 				$j = 1;
 				$currentDateTime = date('Y:m:d H:i:s', $currentTime);
 				do{
 					for($i = 0; $i < php7_count($annualDates); $i++) {
 						$nextTriggerDay = $annualDates[$i];
-						$nextTime = date('Y:m:d H:i:s', strtotime($nextTriggerDay.' '.$scheduledTime.'+'.$j.' year'));
+						$nextTime = date('Y:m:d H:i:s', (int) strtotime($nextTriggerDay.' '.$scheduledTime.'+'.$j.' year'));
 						if($nextTime > $currentDateTime) {
 							break;
 						}

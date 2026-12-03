@@ -1352,7 +1352,7 @@ class Vtiger_InventoryPDFController {
 	 */
 	private static function customFunction_datefmt($comparator, $dateformatstring)
 	{
-		return date(strip_tags($dateformatstring), strtotime(strip_tags($comparator)));
+		return date(strip_tags($dateformatstring), (int) strtotime(strip_tags($comparator)));
 	}
 
 	/**

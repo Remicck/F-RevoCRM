@@ -279,7 +279,7 @@ class Activity extends CRMEntity {
 		if($endTime) {
 			$endDateTime = $endDate.' '.$endTime;
 		} else {
-			$endDateTime = Vtiger_Datetime_UIType::getDBDateTimeValue(date('Y-m-d', strtotime($endDate.' +1days'))." 00:00:00");
+			$endDateTime = Vtiger_Datetime_UIType::getDBDateTimeValue(date('Y-m-d', (int) strtotime($endDate.' +1days'))." 00:00:00");
 		}
 		$time = strtotime($endDateTime) - strtotime($startDateTime);
 		$hours = 0;

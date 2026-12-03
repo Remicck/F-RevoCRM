@@ -51,7 +51,7 @@ class Reports_ChartSave_Action extends Reports_Save_Action {
 
 		$scheduleReportModel = new Reports_ScheduleReports_Model();
 		$scheduleReportModel->set('scheduleid', $request->get('schtypeid'));
-		$scheduleReportModel->set('schtime', date('H:i', strtotime($request->get('schtime'))));
+		$scheduleReportModel->set('schtime', date('H:i', (int) strtotime($request->get('schtime'))));
 		$scheduleReportModel->set('schdate', $request->get('schdate'));
 		$scheduleReportModel->set('schdayoftheweek', $request->get('schdayoftheweek'));
 		$scheduleReportModel->set('schdayofthemonth', $request->get('schdayofthemonth'));

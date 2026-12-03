@@ -45,7 +45,7 @@ class MailManager_Folder_View extends MailManager_Abstract_View {
 						$dateArray[1] = $temp;
 						$q = implode('-', $dateArray);
 					}
-					$query = date('d M Y',strtotime($q));
+					$query = date('d M Y',(int) strtotime($q));
 					$q = ''.$type.' "'.vtlib_purify($query).'"';
 				} else {
 					$q = ''.$type.' "'.vtlib_purify($q).'"';

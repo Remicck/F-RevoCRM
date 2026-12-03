@@ -74,13 +74,13 @@ Class OutlookHandler extends SyncHandler {
             $dateFormat = "Y-m-d";
             $timeFormat = "H:i:s";
 
-            $record['date_start'] = date($dateFormat,strtotime($startTime));
-            $record['time_start'] = date($timeFormat,strtotime($startTime));
+            $record['date_start'] = date($dateFormat,(int) strtotime($startTime));
+            $record['time_start'] = date($timeFormat,(int) strtotime($startTime));
 
-            $record['due_date'] = date($dateFormat,strtotime($endTime));
+            $record['due_date'] = date($dateFormat,(int) strtotime($endTime));
             // Because there is no end time for Task module
             if($module == 'Events')
-                $record['time_end'] = date($timeFormat,strtotime($endTime));
+                $record['time_end'] = date($timeFormat,(int) strtotime($endTime));
 
             $record['duration_hours'] = date('H',(strtotime($endTime)-strtotime($startTime)));
             $record['duration_minutes'] = date('i',(strtotime($endTime)-strtotime($startTime)));
@@ -99,8 +99,8 @@ Class OutlookHandler extends SyncHandler {
             $record['end_time'] = $record['due_date']." ".$record['time_end'];
         } else if($module == 'Calendar') {
             $dformat = "Y-m-d H:i:s";
-            $record['start_time'] = date($dformat,strtotime($record['date_start']." ".$record['time_start']));
-            $record['end_time'] = date($dformat,strtotime($record['due_date']));
+            $record['start_time'] = date($dformat,(int) strtotime($record['date_start']." ".$record['time_start']));
+            $record['end_time'] = date($dformat,(int) strtotime($record['due_date']));
 
             /**
              * convert the start time to user time zone as outlook does not take the datetime in utc

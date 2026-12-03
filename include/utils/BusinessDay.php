@@ -228,7 +228,7 @@ class FR_BusinessDay {
         $remaining = abs($days);
         $current = $date;
         for ($i = 0; $i < self::MAX_SEARCH_DAYS && $remaining > 0; $i++) {
-            $current = date('Y-m-d', strtotime($current . ' ' . $step));
+            $current = date('Y-m-d', (int) strtotime($current . ' ' . $step));
             if (self::isBusinessDay($current)) {
                 $remaining--;
             }
@@ -252,7 +252,7 @@ class FR_BusinessDay {
             if (self::isBusinessDay($current)) {
                 return $current;
             }
-            $current = date('Y-m-d', strtotime($current . ' +1 day'));
+            $current = date('Y-m-d', (int) strtotime($current . ' +1 day'));
         }
         return null;
     }

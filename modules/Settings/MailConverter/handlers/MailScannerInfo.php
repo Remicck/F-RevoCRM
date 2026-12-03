@@ -162,11 +162,11 @@ class Vtiger_MailScannerInfo {
                 if ($this->timezone && trim($this->timezone)) { 
 			$currentTZ = date_default_timezone_get();
 			list ($tzhours, $tzminutes) = explode(':', trim($this->time_zone));
-			$returnDate = date($format, strtotime(sprintf("%s hours %s minutes", $tzhours, $tzminutes)));
+			$returnDate = date($format, (int) strtotime(sprintf("%s hours %s minutes", $tzhours, $tzminutes)));
 			date_default_timezone_set($currentTZ);
 		} else {
 			// Search email one-day before to overcome timezone differences.
-			$returnDate = date($format, strtotime("-1 day"));
+			$returnDate = date($format, (int) strtotime("-1 day"));
 		}
 		return $returnDate;
 	}

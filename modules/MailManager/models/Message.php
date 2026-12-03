@@ -554,7 +554,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 		$date = $this->_date;
 		if ($date) {
 			if ($format) {
-				$dateTimeFormat = Vtiger_Util_Helper::convertDateTimeIntoUsersDisplayFormat(date('Y-m-d H:i:s', strtotime($date)));
+				$dateTimeFormat = Vtiger_Util_Helper::convertDateTimeIntoUsersDisplayFormat(date('Y-m-d H:i:s', (int) strtotime($date)));
 				list($date, $time, $AMorPM) = explode(' ', $dateTimeFormat);
 
 				$pos = strpos($dateTimeFormat, date(DateTimeField::getPHPDateFormat()));

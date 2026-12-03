@@ -950,7 +950,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 	static function getSpecialDateConditionValue($comparator, $value, $type, $queryGenerator = false) {
 		switch ($comparator) {
 			case 'lessthandaysago' : $days = $value;
-				$olderDate = date('Y-m-d', strtotime('-'.$days.' days'));
+				$olderDate = date('Y-m-d', (int) strtotime('-'.$days.' days'));
 				$today = date('Y-m-d');
 				if ($queryGenerator) {
 					return array('comparator' => 'bw', 'date' => $olderDate.",".$today);
@@ -959,12 +959,12 @@ class EnhancedQueryGenerator extends QueryGenerator {
 				return array('comparator' => 'bw', 'date' => array($olderDate, $today));
 
 			case 'morethandaysago' : $days = $value - 1;
-				$olderDate = date('Y-m-d', strtotime('-'.$days.' days'));
+				$olderDate = date('Y-m-d', (int) strtotime('-'.$days.' days'));
 				return array('comparator' => 'l', 'date' => $olderDate);
 
 			case 'inlessthan' : $days = $value;
 				$today = date('Y-m-d');
-				$futureDate = date('Y-m-d', strtotime('+'.$days.' days'));
+				$futureDate = date('Y-m-d', (int) strtotime('+'.$days.' days'));
 				if ($queryGenerator) {
 					return array('comparator' => 'bw', 'date' => $today.",".$futureDate);
 				}
@@ -972,17 +972,17 @@ class EnhancedQueryGenerator extends QueryGenerator {
 				return array('comparator' => 'bw', 'date' => array($today, $futureDate));
 
 			case 'inmorethan' : $days = $value - 1;
-				$futureDate = date('Y-m-d', strtotime('+'.$days.' days'));
+				$futureDate = date('Y-m-d', (int) strtotime('+'.$days.' days'));
 				return array('comparator' => 'g', 'date' => $futureDate);
 
-			case 'daysago' : $olderDate = date('Y-m-d', strtotime('-'.$value.' days'));
+			case 'daysago' : $olderDate = date('Y-m-d', (int) strtotime('-'.$value.' days'));
 				if ($type == 'DT') {
 					return array('comparator' => 'c', 'date' => $olderDate);
 				}
 
 				return array('comparator' => 'e', 'date' => $olderDate);
 
-			case 'dayslater' : $futureDate = date('Y-m-d', strtotime('+'.$value.' days'));
+			case 'dayslater' : $futureDate = date('Y-m-d', (int) strtotime('+'.$value.' days'));
 				if ($type == 'DT') {
 					return array('comparator' => 'c', 'date' => $futureDate);
 				}
@@ -990,7 +990,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 				return array('comparator' => 'e', 'date' => $futureDate);
 
 			case 'lessthanhoursbefore' : $currentTime = date('Y-m-d H:i:s');
-				$olderDateTime = date('Y-m-d H:i:s', strtotime('-'.$value.' hours'));
+				$olderDateTime = date('Y-m-d H:i:s', (int) strtotime('-'.$value.' hours'));
 				if ($queryGenerator) {
 					// convert to user format
 					$currentDateTimeInstance = new DateTimeField($currentTime);
@@ -1004,7 +1004,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 				return array('comparator' => 'bw', 'date' => array($olderDateTime, $currentTime));
 
 			case 'lessthanhourslater' : $currentTime = date('Y-m-d H:i:s');
-				$futureDateTime = date('Y-m-d H:i:s', strtotime('+'.$value.' hours'));
+				$futureDateTime = date('Y-m-d H:i:s', (int) strtotime('+'.$value.' hours'));
 				if ($queryGenerator) {
 					// convert to user format
 					$currentDateTimeInstance = new DateTimeField($currentTime);
@@ -1017,7 +1017,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 
 				return array('comparator' => 'bw', 'date' => array($currentTime, $futureDateTime));
 
-			case 'morethanhoursbefore' : $olderDateTime = date('Y-m-d H:i:s', strtotime('-'.$value.' hours'));
+			case 'morethanhoursbefore' : $olderDateTime = date('Y-m-d H:i:s', (int) strtotime('-'.$value.' hours'));
 				if ($queryGenerator) {
 					// convert to user format
 					$olderDateTimeInstance = new DateTimeField($olderDateTime);
@@ -1026,7 +1026,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 
 				return array('comparator' => 'l', 'date' => $olderDateTime);
 
-			case 'morethanhourslater' : $futureDateTime = date('Y-m-d H:i:s', strtotime('+'.$value.' hours'));
+			case 'morethanhourslater' : $futureDateTime = date('Y-m-d H:i:s', (int) strtotime('+'.$value.' hours'));
 				if ($queryGenerator) {
 					// convert to user format
 					$futureDateTimeInstance = new DateTimeField($futureDateTime);

@@ -103,7 +103,7 @@ class Settings_Workflows_SaveWorkflow_Action extends Vtiger_Action_Controller {
 				if ($nextTriggerTime > $currentTime) {
 					$workflowModel->set('nexttrigger_time', $nextTriggerTime);
 				} else {
-					$workflowModel->set('nexttrigger_time', date('Y-m-d H:i:s', strtotime('+10 year')));
+					$workflowModel->set('nexttrigger_time', date('Y-m-d H:i:s', (int) strtotime('+10 year')));
 				}
 				$annualDates = Zend_Json::encode(array($dateDBFormat));
 			} else if ($workflowScheduleType == Workflow::$SCHEDULED_ANNUALLY) {

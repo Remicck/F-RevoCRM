@@ -997,67 +997,67 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	 * @return array - 2 date values representing the range for the given type of Standard filter
 	 */
 	protected static function getDateForStdFilterBytype($type) {
-		$today = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d"), date("Y")));
-		$tomorrow = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d") + 1, date("Y")));
-		$yesterday = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d") - 1, date("Y")));
+		$today = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d"), (int) date("Y")));
+		$tomorrow = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") + 1, (int) date("Y")));
+		$yesterday = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") - 1, (int) date("Y")));
 
-		$currentmonth0 = date("Y-m-d", mktime(0, 0, 0, date("m"), "01", date("Y")));
+		$currentmonth0 = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), 1, (int) date("Y")));
 		$currentmonth1 = date("Y-m-t");
-		$lastmonth0 = date("Y-m-d", mktime(0, 0, 0, date("m") - 1, "01", date("Y")));
-		$lastmonth1 = date("Y-m-t", strtotime("-1 Month"));
-		$nextmonth0 = date("Y-m-d", mktime(0, 0, 0, date("m") + 1, "01", date("Y")));
-		$nextmonth1 = date("Y-m-t", strtotime("+1 Month"));
+		$lastmonth0 = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m") - 1, 1, (int) date("Y")));
+		$lastmonth1 = date("Y-m-t", (int) strtotime("-1 Month"));
+		$nextmonth0 = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m") + 1, 1, (int) date("Y")));
+		$nextmonth1 = date("Y-m-t", (int) strtotime("+1 Month"));
 
-		$lastweek0 = date("Y-m-d", strtotime("-2 week Sunday"));
-		$lastweek1 = date("Y-m-d", strtotime("-1 week Saturday"));
+		$lastweek0 = date("Y-m-d", (int) strtotime("-2 week Sunday"));
+		$lastweek1 = date("Y-m-d", (int) strtotime("-1 week Saturday"));
 
-		$thisweek0 = date("Y-m-d", strtotime("-1 week Sunday"));
-		$thisweek1 = date("Y-m-d", strtotime("this Saturday"));
+		$thisweek0 = date("Y-m-d", (int) strtotime("-1 week Sunday"));
+		$thisweek1 = date("Y-m-d", (int) strtotime("this Saturday"));
 
-		$nextweek0 = date("Y-m-d", strtotime("this Sunday"));
-		$nextweek1 = date("Y-m-d", strtotime("+1 week Saturday"));
+		$nextweek0 = date("Y-m-d", (int) strtotime("this Sunday"));
+		$nextweek1 = date("Y-m-d", (int) strtotime("+1 week Saturday"));
 
-		$next7days = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d") + 6, date("Y")));
-		$next30days = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d") + 29, date("Y")));
-		$next60days = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d") + 59, date("Y")));
-		$next90days = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d") + 89, date("Y")));
-		$next120days = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d") + 119, date("Y")));
+		$next7days = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") + 6, (int) date("Y")));
+		$next30days = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") + 29, (int) date("Y")));
+		$next60days = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") + 59, (int) date("Y")));
+		$next90days = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") + 89, (int) date("Y")));
+		$next120days = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") + 119, (int) date("Y")));
 
-		$last7days = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d") - 6, date("Y")));
-		$last14days = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d") - 13, date("Y")));
-		$last30days = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d") - 29, date("Y")));
-		$last60days = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d") - 59, date("Y")));
-		$last90days = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d") - 89, date("Y")));
-		$last120days = date("Y-m-d", mktime(0, 0, 0, date("m"), date("d") - 119, date("Y")));
+		$last7days = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") - 6, (int) date("Y")));
+		$last14days = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") - 13, (int) date("Y")));
+		$last30days = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") - 29, (int) date("Y")));
+		$last60days = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") - 59, (int) date("Y")));
+		$last90days = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") - 89, (int) date("Y")));
+		$last120days = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") - 119, (int) date("Y")));
 
-		$currentFY0 = date("Y-m-d", mktime(0, 0, 0, "01", "01", date("Y")));
-		$currentFY1 = date("Y-m-t", mktime(0, 0, 0, "12", date("d"), date("Y")));
-		$lastFY0 = date("Y-m-d", mktime(0, 0, 0, "01", "01", date("Y") - 1));
-		$lastFY1 = date("Y-m-t", mktime(0, 0, 0, "12", date("d"), date("Y") - 1));
-		$nextFY0 = date("Y-m-d", mktime(0, 0, 0, "01", "01", date("Y") + 1));
-		$nextFY1 = date("Y-m-t", mktime(0, 0, 0, "12", date("d"), date("Y") + 1));
+		$currentFY0 = date("Y-m-d", (int) mktime(0, 0, 0, 1, 1, (int) date("Y")));
+		$currentFY1 = date("Y-m-t", (int) mktime(0, 0, 0, 12, (int) date("d"), (int) date("Y")));
+		$lastFY0 = date("Y-m-d", (int) mktime(0, 0, 0, 1, 1, (int) date("Y") - 1));
+		$lastFY1 = date("Y-m-t", (int) mktime(0, 0, 0, 12, (int) date("d"), (int) date("Y") - 1));
+		$nextFY0 = date("Y-m-d", (int) mktime(0, 0, 0, 1, 1, (int) date("Y") + 1));
+		$nextFY1 = date("Y-m-t", (int) mktime(0, 0, 0, 12, (int) date("d"), (int) date("Y") + 1));
 
 		if (date("m") <= 4) {
-			$cFq = date("Y-m-d", mktime(0, 0, 0, "01", "01", date("Y")));
-			$cFq1 = date("Y-m-d", mktime(0, 0, 0, "04", "30", date("Y")));
-			$nFq = date("Y-m-d", mktime(0, 0, 0, "05", "01", date("Y")));
-			$nFq1 = date("Y-m-d", mktime(0, 0, 0, "08", "31", date("Y")));
-			$pFq = date("Y-m-d", mktime(0, 0, 0, "09", "01", date("Y") - 1));
-			$pFq1 = date("Y-m-d", mktime(0, 0, 0, "12", "31", date("Y") - 1));
+			$cFq = date("Y-m-d", (int) mktime(0, 0, 0, 1, 1, (int) date("Y")));
+			$cFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 4, 30, (int) date("Y")));
+			$nFq = date("Y-m-d", (int) mktime(0, 0, 0, 5, 1, (int) date("Y")));
+			$nFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 8, 31, (int) date("Y")));
+			$pFq = date("Y-m-d", (int) mktime(0, 0, 0, 9, 1, (int) date("Y") - 1));
+			$pFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 12, 31, (int) date("Y") - 1));
 		} else if (date("m") > 4 and date("m") <= 8) {
-			$pFq = date("Y-m-d", mktime(0, 0, 0, "01", "01", date("Y")));
-			$pFq1 = date("Y-m-d", mktime(0, 0, 0, "04", "30", date("Y")));
-			$cFq = date("Y-m-d", mktime(0, 0, 0, "05", "01", date("Y")));
-			$cFq1 = date("Y-m-d", mktime(0, 0, 0, "08", "31", date("Y")));
-			$nFq = date("Y-m-d", mktime(0, 0, 0, "09", "01", date("Y")));
-			$nFq1 = date("Y-m-d", mktime(0, 0, 0, "12", "31", date("Y")));
+			$pFq = date("Y-m-d", (int) mktime(0, 0, 0, 1, 1, (int) date("Y")));
+			$pFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 4, 30, (int) date("Y")));
+			$cFq = date("Y-m-d", (int) mktime(0, 0, 0, 5, 1, (int) date("Y")));
+			$cFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 8, 31, (int) date("Y")));
+			$nFq = date("Y-m-d", (int) mktime(0, 0, 0, 9, 1, (int) date("Y")));
+			$nFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 12, 31, (int) date("Y")));
 		} else {
-			$nFq = date("Y-m-d", mktime(0, 0, 0, "01", "01", date("Y") + 1));
-			$nFq1 = date("Y-m-d", mktime(0, 0, 0, "04", "30", date("Y") + 1));
-			$pFq = date("Y-m-d", mktime(0, 0, 0, "05", "01", date("Y")));
-			$pFq1 = date("Y-m-d", mktime(0, 0, 0, "08", "31", date("Y")));
-			$cFq = date("Y-m-d", mktime(0, 0, 0, "09", "01", date("Y")));
-			$cFq1 = date("Y-m-d", mktime(0, 0, 0, "12", "31", date("Y")));
+			$nFq = date("Y-m-d", (int) mktime(0, 0, 0, 1, 1, (int) date("Y") + 1));
+			$nFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 4, 30, (int) date("Y") + 1));
+			$pFq = date("Y-m-d", (int) mktime(0, 0, 0, 5, 1, (int) date("Y")));
+			$pFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 8, 31, (int) date("Y")));
+			$cFq = date("Y-m-d", (int) mktime(0, 0, 0, 9, 1, (int) date("Y")));
+			$cFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 12, 31, (int) date("Y")));
 		}
 
 		$dateValues = array();

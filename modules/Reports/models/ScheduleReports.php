@@ -77,7 +77,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 			if($nextTriggerTime > $currentTime) {
 				$this->set('next_trigger_time', $nextTriggerTime);
 			} else {
-				$this->set('next_trigger_time', date('Y-m-d H:i:s', strtotime('+10 year')));
+				$this->set('next_trigger_time', date('Y-m-d H:i:s', (int) strtotime('+10 year')));
 			}
 			$schdate = Zend_Json::encode(array($dateDBFormat));
 		} else if ($scheduleid == self::$SCHEDULED_WEEKLY) {

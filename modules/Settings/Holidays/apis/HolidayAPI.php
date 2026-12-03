@@ -162,7 +162,7 @@ class Settings_Holidays_HolidayAPI_Api extends Vtiger_Api_Controller {
                     'day_type' => $row['day_type'],
                     'holiday_type' => $row['holiday_type'],
                     'description' => decode_html((string) $row['description']),
-                    'weekday' => (int) date('w', strtotime($row['holiday_date'])),
+                    'weekday' => (int) date('w', (int) strtotime($row['holiday_date'])),
                 );
             }
         }

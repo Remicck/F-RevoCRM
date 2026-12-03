@@ -179,9 +179,9 @@ class Calendar_TaskManagement_View extends Vtiger_Index_View {
 									break;
 
 					case 'thisweek':$conditions[$name] = array();
-									$thisweek0 = date('Y-m-d', strtotime('-1 week Sunday'));
+									$thisweek0 = date('Y-m-d', (int) strtotime('-1 week Sunday'));
 									$thisWeekStartDateTime = new DateTimeField($thisweek0.' 00:00:00');
-									$thisweek1 = date('Y-m-d', strtotime('this Saturday'));
+									$thisweek1 = date('Y-m-d', (int) strtotime('this Saturday'));
 									$thisWeekEndDateTime = new DateTimeField($thisweek1.' 23:59:59');
 
 									$conditions[$name]['comparator'] = 'bw';

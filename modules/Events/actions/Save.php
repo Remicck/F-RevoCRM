@@ -155,7 +155,7 @@ class Events_Save_Action extends Calendar_Save_Action {
 			} else {
 				$minutes = $currentUser->get('othereventduration');
 			}
-			$dueDateTime = date('Y-m-d H:i:s', strtotime("$startDateTime+$minutes minutes"));
+			$dueDateTime = date('Y-m-d H:i:s', (int) strtotime("$startDateTime+$minutes minutes"));
 			list($startDate, $startTime) = explode(' ', $dueDateTime);
 
 			$record->set('due_date',$startDate);

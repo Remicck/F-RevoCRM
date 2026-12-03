@@ -263,8 +263,8 @@ function __vt_sub_days($arr) {
  */
 function __vt_get_age($arr){
 	$time_current = date('Y/m/d');
-	$time_current_int = (int)date('Ymd', strtotime($time_current)); 
-	$time_users_int = (int)date('Ymd', strtotime($arr[0]));   
+	$time_current_int = (int)date('Ymd', (int) strtotime($time_current)); 
+	$time_users_int = (int)date('Ymd', (int) strtotime($arr[0]));   
 	$age = (int)(($time_current_int - $time_users_int) / 10000);
 	return $age;
 }
@@ -277,9 +277,9 @@ function __vt_get_date($arr) {
 	switch ($type) {
 		case 'today': return date('Y-m-d');
 			break;
-		case 'tomorrow': return date('Y-m-d', strtotime('+1 day'));
+		case 'tomorrow': return date('Y-m-d', (int) strtotime('+1 day'));
 			break;
-		case 'yesterday': return date('Y-m-d', strtotime('-1 day'));
+		case 'yesterday': return date('Y-m-d', (int) strtotime('-1 day'));
 			break;
 		default : return date('Y-m-d');
 			break;

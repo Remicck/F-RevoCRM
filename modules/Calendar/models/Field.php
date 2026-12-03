@@ -115,7 +115,7 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 			} elseif ($fieldName === 'due_date') {
 				$currentUser = Users_Record_Model::getCurrentUserModel();
 				$minutes = $currentUser->get('callduration');
-				return DateTimeField::convertToUserFormat(date('Y-m-d', strtotime("+$minutes minutes")));
+				return DateTimeField::convertToUserFormat(date('Y-m-d', (int) strtotime("+$minutes minutes")));
 			}
 		}
 		return parent::getEditViewDisplayValue($value);

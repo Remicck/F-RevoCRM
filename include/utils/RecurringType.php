@@ -365,7 +365,7 @@ class RecurringType {
 		// 実際の採否は内側の $repeatDate <= $enddate で担保。
 		$loopEnddate = $enddate;
 		if ($this->recur_type == 'Weekly') {
-			$loopEnddate = date('Y-m-d', strtotime($enddate . ' +6 days'));
+			$loopEnddate = date('Y-m-d', (int) strtotime($enddate . ' +6 days'));
 		}
 
 		while ($tempdate <= $loopEnddate) {
@@ -398,10 +398,10 @@ class RecurringType {
 					$repeatDay = $tempdateObj->getThisweekDaysbyIndex($repeat);
 					$repeatDate = $repeatDay->get_DB_formatted_date();
 					if ($dayDiff) {
-						$repeatDate = date('Y-m-d', strtotime($dayDiff.' day', strtotime($repeatDate)));
+						$repeatDate = date('Y-m-d', (int) strtotime($dayDiff.' day', strtotime($repeatDate)));
 					}
 					if ($isSunday) {
-						$repeatDate = date('Y-m-d', strtotime('-1 day', strtotime($repeatDate)));
+						$repeatDate = date('Y-m-d', (int) strtotime('-1 day', strtotime($repeatDate)));
 						$isSunday = false;
 					}
 					if ($repeatDate > $startdate && $repeatDate <= $enddate) {

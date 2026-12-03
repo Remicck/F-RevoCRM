@@ -82,7 +82,7 @@ class Users_Login_View extends Vtiger_View_Controller {
 //				$blockData['image'] = $jsonData->channel->image->url;
 				$blockData['url'] = $item->link;
 				$blockData['urlalt'] = $item->link;
-				$blockData['pubDate'] = date('Y-m-d',strtotime($item->pubDate));
+				$blockData['pubDate'] = date('Y-m-d',(int) strtotime($item->pubDate));
 
 				vglobal('listview_max_textlength', 80);
 				$blockData['displayTitle'] = textlength_check($item->title);
