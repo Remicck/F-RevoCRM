@@ -61,12 +61,14 @@ if(isset($_REQUEST["record"]) && $_REQUEST['record']!='')
  *  This generate columns of the primary modules for the advanced filter 
  *  It returns a HTML string of combo values 
  * @param string $module
+ * @param string $selected
  * @return string
  */
 
 function getPrimaryColumns_AdvFilterHTML($module,$selected="")
 {
     global $ogReport, $app_list_strings, $current_language;
+	$shtml = '';
 	$mod_strings = return_module_language($current_language,$module);
 	$block_listed = array();
     foreach($ogReport->module_list[$module] as $key=>$value)
@@ -113,6 +115,7 @@ function getPrimaryColumns_AdvFilterHTML($module,$selected="")
  *  This generate columns of the secondary module for the advanced filter 
  *  It returns a HTML string of combo values
  * @param string $module
+ * @param string $selected
  * @return string
  */
 
@@ -121,6 +124,7 @@ function getSecondaryColumns_AdvFilterHTML($module,$selected="")
     global $ogReport;
 	global $app_list_strings;
     global $current_language;
+	$shtml = '';
 
     if($module != "")
     {
@@ -166,6 +170,10 @@ function getSecondaryColumns_AdvFilterHTML($module,$selected="")
     return $shtml;
 }
 
+/**
+ * @param string $selected
+ * @return mixed
+ */
 function getRelatedColumns($selected=""){
 	global $ogReport;
 	$rel_fields = $ogReport->adv_rel_fields;
@@ -190,6 +198,10 @@ function getRelatedColumns($selected=""){
 		return ;	
 }
 
+/**
+ * @param string $selected
+ * @return mixed
+ */
 function getRelatedFieldColumns($selected=""){
 	global $ogReport;
 	$rel_fields = $ogReport->adv_rel_fields;

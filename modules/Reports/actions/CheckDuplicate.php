@@ -10,6 +10,9 @@
 
 class Reports_CheckDuplicate_Action extends Vtiger_Action_Controller {
 
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');

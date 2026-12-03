@@ -17,6 +17,9 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 		$this->exposeMethod('step3');
 	}
 
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -34,6 +37,7 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 		$viewer = $this->getViewer($request);
@@ -148,7 +152,7 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 	/**
 	 * @return void
 	 */
-	function step2(Vtiger_request $request) {
+	function step2(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
 		$record = $request->get('record');
@@ -365,7 +369,7 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -383,6 +387,9 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$moduleName = $request->getModule();

@@ -12,15 +12,20 @@ vimport('~~/modules/Reports/Reports.php');
 class Vtiger_Report_Model extends Reports {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $joinColumn;
 
+	/**
+	 * @param int|string $reportId
+	 * @return Vtiger_Report_Model
+	 */
 	static function getInstance($reportId = "") {
 		$self = new self();
 		return $self->Reports($reportId);
 	}
 
 	/**
-	 * @param string $reportId
+	 * @param int|string $reportId
 	 * @return $this
 	 */
 	function Reports($reportId = "") {
@@ -46,6 +51,8 @@ class Vtiger_Report_Model extends Reports {
 
 				require_once('include/utils/GetUserGroups.php');
 				require('user_privileges/user_privileges_'.$userId.'.php');
+				/** @var string $current_user_parent_role_seq */
+				$userGroupsQuery = '';
 
 				$userGroups = new GetUserGroups();
 				$userGroups->getAllUserGroups($userId);
@@ -121,6 +128,7 @@ class Vtiger_Report_Model extends Reports {
 				$cachedInfo = VTCacheUtils::lookupReport_Info($userId, $reportId);
 			}
 
+			/** @var array{reportid: int|string, primarymodule: string, secondarymodules: string, reporttype: string, reportname: string, description: string|null, folderid: int|string, owner: int|string, join_column: string|null}|false $cachedInfo */
 			if($cachedInfo) {
 				$this->primodule = $cachedInfo["primarymodule"];
 				$this->secmodule = $cachedInfo["secondarymodules"];
@@ -139,11 +147,18 @@ class Vtiger_Report_Model extends Reports {
 		return $this;
 	}
 
+	/**
+	 * @return bool|string
+	 */
 	function isEditable() {
 		return $this->is_editable;
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	function getModulesList() {
+		$modules = array();
 		foreach($this->module_list as $key=>$value) {
 			if(isPermitted($key,'index') == "yes") {
 				$modules [$key] = vtranslate($key, $key);

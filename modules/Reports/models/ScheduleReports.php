@@ -12,10 +12,15 @@
 require_once 'vtlib/Vtiger/Cron.php';
 class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 
+	/** @var int */
 	static $SCHEDULED_DAILY = 1;
+	/** @var int */
 	static $SCHEDULED_WEEKLY = 2;
+	/** @var int */
 	static $SCHEDULED_MONTHLY_BY_DATE = 3;
+	/** @var int */
 	static $SCHEDULED_ANNUALLY = 4;
+	/** @var int */
 	static $SCHEDULED_ON_SPECIFIC_DATE = 5;
 
 	/**
@@ -27,8 +32,8 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns the Scheduled Reports Model instance
-	 * @param int|float $recordId
-	 * @return mixed
+	 * @param int|string $recordId
+	 * @return Reports_ScheduleReports_Model
 	 */
 	public static function getInstanceById($recordId) {
 		$db = PearDatabase::getInstance();
@@ -66,6 +71,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		$schtime .=':00';
 
 		$schdate = null; $schdayoftheweek = null; $schdayofthemonth = null; $schannualdates = null;
+		$nextTriggerTime = null;
 		if ($scheduleid == self::$SCHEDULED_ON_SPECIFIC_DATE) {
 			$date = $this->get('schdate');
 			$dateDBFormat = DateTimeField::convertToDBFormat($date);
@@ -124,6 +130,9 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		}
 	}
 
+	/**
+	 * @return array<int|string, mixed>
+	 */
 	public function getRecipientEmails() {
 		$recipientsInfo = $this->get('recipients');
 
@@ -310,6 +319,9 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		Vtiger_Utils::ModuleLog('ScheduleReprot', 'Next Trigger Time updated');
 	}
 
+	/**
+	 * @return array<int|string, Reports_ScheduleReports_Model>
+	 */
 	public static function getScheduledReports() {
 		$adb = PearDatabase::getInstance();
 
@@ -328,6 +340,9 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		return $scheduledReports;
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	public static function runScheduledReports() {
 		vimport('~~modules/com_vtiger_workflow/VTWorkflowUtils.php');
 		$util = new VTWorkflowUtils();
@@ -338,6 +353,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		if(empty($current_language)) $current_language = 'en_us';
 
 		$scheduledReports = self::getScheduledReports();
+		$status = null;
 		foreach ($scheduledReports as $reportId => $scheduledReport) {
 			$reportRecordModel = Reports_Record_Model::getInstanceById($reportId);
 			$reportType = $reportRecordModel->get('reporttype');

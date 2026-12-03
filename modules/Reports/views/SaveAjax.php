@@ -10,6 +10,9 @@
 
 class Reports_SaveAjax_View extends Vtiger_IndexAjax_View {
 
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -36,6 +39,8 @@ class Reports_SaveAjax_View extends Vtiger_IndexAjax_View {
 		$pagingModel->set('page', $page);
 		$pagingModel->set('limit', Reports_Detail_View::REPORT_LIMIT);
 
+		$data = null;
+		$reportData = null;
 		if ($mode === 'save') {
 			$reportModel->saveAdvancedFilters();
 			$reportData = $reportModel->getReportData($pagingModel);

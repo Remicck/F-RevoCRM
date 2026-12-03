@@ -38,6 +38,7 @@ Class Reports_ChartEdit_View extends Vtiger_Edit_View {
 
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	public function preProcess(Vtiger_Request $request, $display = true) {
 		$viewer = $this->getViewer($request);
@@ -189,6 +190,7 @@ Class Reports_ChartEdit_View extends Vtiger_Edit_View {
 
 		$recordStructureInstance = Vtiger_RecordStructure_Model::getInstanceFromRecordModel($reportModel);
 		$primaryModuleRecordStructure = $recordStructureInstance->getPrimaryModuleRecordStructure();
+		$secondaryModuleRecordStructures = null;
 				if($secondaryModules) {
 					$secondaryModuleRecordStructures = $recordStructureInstance->getSecondaryModuleRecordStructure();
 				}
@@ -228,7 +230,7 @@ Class Reports_ChartEdit_View extends Vtiger_Edit_View {
 	/**
 	 * @return void
 	 */
-	function step3(Vtiger_request $request) {
+	function step3(Vtiger_Request $request) {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
 		$record = $request->get('record');
@@ -286,7 +288,7 @@ Class Reports_ChartEdit_View extends Vtiger_Edit_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -309,6 +311,9 @@ Class Reports_ChartEdit_View extends Vtiger_Edit_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$moduleName = $request->getModule();

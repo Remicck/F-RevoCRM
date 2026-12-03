@@ -23,6 +23,7 @@ class Reports_ListAjax_View extends Reports_List_View {
 
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		

@@ -12,23 +12,24 @@ class Reports_DetailView_Model extends Vtiger_DetailView_Model {
 	/**
 	 * Function to get the instance
 	 * @param string $moduleName - module name
-	 * @param string $recordId - record id
-	 * @return Vtiger_DetailView_Model
+	 * @param int|string $recordId - record id
+	 * @return Reports_DetailView_Model
 	 */
 	public static function getInstance($moduleName,$recordId) {
 		$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'DetailView', $moduleName);
+		/** @var Reports_DetailView_Model $instance */
 		$instance = new $modelClassName();
 
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
-		$recordModel = Reports_Record_Model::getCleanInstance($recordId, $moduleName);
+		$recordModel = Reports_Record_Model::getCleanInstance($recordId);
 
 		return $instance->setModule($moduleModel)->setRecord($recordModel);
 	}
 
 	/**
 	 * Function to get the detail view links (links and widgets)
-	 * @param array $linkParams - parameters which will be used to calicaulate the params
-	 * @return array - array of link models in the format as below
+	 * @param array<string, mixed>|string $linkParams - parameters which will be used to calicaulate the params
+	 * @return list<Vtiger_Link_Model> - array of link models in the format as below
 	 *                   array('linktype'=>list of link models);
 	 */
 	public function getDetailViewLinks($linkParams='') {
@@ -75,7 +76,7 @@ class Reports_DetailView_Model extends Vtiger_DetailView_Model {
     
     /**
 	 * Function to get the detail view Actions (links and widgets) for Report
-	 * @return array - array of link models in the format as below
+	 * @return list<Vtiger_Link_Model> - array of link models in the format as below
 	 *                   array('linktype'=>list of link models);
 	 */
     public function getDetailViewActions() {
@@ -116,7 +117,7 @@ class Reports_DetailView_Model extends Vtiger_DetailView_Model {
 
 	/**
 	 * Function to get the detail view widgets
-	 * @return array - List of widgets , where each widget is an Vtiger_Link_Model
+	 * @return list<Vtiger_Link_Model> - List of widgets , where each widget is an Vtiger_Link_Model
 	 */
 	public function getWidgets() {
 		$moduleModel = $this->getModule();

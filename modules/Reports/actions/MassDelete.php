@@ -10,6 +10,9 @@
 
 class Reports_MassDelete_Action extends Vtiger_Mass_Action {
 
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');

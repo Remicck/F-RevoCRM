@@ -10,6 +10,9 @@
 
 class Reports_DeleteAjax_Action extends Vtiger_DeleteAjax_Action {
     
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');

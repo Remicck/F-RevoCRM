@@ -10,10 +10,16 @@
 
 class Reports_Detail_View extends Vtiger_Index_View {
 
+	/** @var mixed */
 	protected $reportData;
+	/** @var mixed */
 	protected $calculationFields;
+	/** @var mixed */
 	protected $count;
 
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -43,6 +49,7 @@ class Reports_Detail_View extends Vtiger_Index_View {
 
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		$viewer = $this->getViewer($request);
@@ -197,6 +204,8 @@ class Reports_Detail_View extends Vtiger_Index_View {
 		}
 
 		$groupingList = ReportRun::getInstance($record)->_groupinglist;
+		$groupingModules = null;
+		$includedUnderbar = null;
 		foreach($groupingList as $groupingKey => $groupingValues){
 			$moduleField = explode(":", $groupingKey)[2];
 			$groupingModules[] = explode("_", $moduleField)[0];
@@ -230,7 +239,7 @@ class Reports_Detail_View extends Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);

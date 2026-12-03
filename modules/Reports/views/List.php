@@ -11,14 +11,19 @@
 class Reports_List_View extends Vtiger_Index_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Vtiger_Paging_Model */
 	public $pagingModel;
 
+	/** @var array<string, mixed>|false */
 	protected $listViewHeaders = false;
+	/** @var array<int|string, mixed>|false */
 	protected $listViewEntries = false;
+	/** @var int|string|false */
 	protected $listViewCount   = false;
 
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);
@@ -74,7 +79,7 @@ class Reports_List_View extends Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -329,6 +334,9 @@ class Reports_List_View extends Vtiger_Index_View {
 		$response->emit();
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$cssFileNames = array(

@@ -746,6 +746,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|false\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$file_details of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
@@ -33050,12 +33056,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/650_to_660.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type Reports_Folder_Model supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
@@ -43809,42 +43809,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/RecycleBin/views/ListAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getPrimaryColumns_AdvFilterHTML\\(\\) has parameter \\$selected with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRelatedColumns\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRelatedColumns\\(\\) has parameter \\$selected with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRelatedFieldColumns\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getRelatedFieldColumns\\(\\) has parameter \\$selected with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getSecondaryColumns_AdvFilterHTML\\(\\) has parameter \\$selected with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always false\\.$#',
 	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 2,
@@ -43869,6 +43833,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Result of && is always false\\.$#',
 	'identifier' => 'booleanAnd.alwaysFalse',
 	'count' => 2,
@@ -43878,12 +43848,6 @@ $ignoreErrors[] = [
 	'message' => '#^Variable \\$report_std_filter might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 6,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$shtml might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
 	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
 ];
 $ignoreErrors[] = [
@@ -43899,146 +43863,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'\\<td style\\=\\\\\'border…\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'\\<td\\>\' and mixed results in an error\\.$#',
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and array\\{value\\: string, type\\: string\\|null\\}\\|string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between 0\\|0\\.0\\|\'\'\\|\'0\'\\|array\\{\\}\\|false\\|null and \'_\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \'_share_read…\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\.\\=" between mixed and string results in an error\\.$#',
-	'identifier' => 'assignOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:getReportsNonAdminAccessControlQuery\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with ReportRunQueryDependencyMatrix\\|null will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on mixed\\.$#',
+	'message' => '#^Cannot access property \\$table_name on CRMEntity\\|null\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Comparison operation "\\<\\=" between \'01\'\\|\'02\'\\|\'03\'\\|\'04\'\\|\'05\'\\|\'06\'\\|\'07\'\\|\'08\'\\|\'09\'\\|\'10\'\\|\'11\'\\|\'12\' and 12 is always true\\.$#',
-	'identifier' => 'smallerOrEqual.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Comparison operation "\\>\\=" between int\\<1121, 14400\\> and 1121 is always true\\.$#',
-	'identifier' => 'greaterOrEqual.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Comparison operation "\\>\\=" between int\\<1601, 14400\\> and 1601 is always true\\.$#',
-	'identifier' => 'greaterOrEqual.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Comparison operation "\\>\\=" between int\\<2201, 14400\\> and 2201 is always true\\.$#',
-	'identifier' => 'greaterOrEqual.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Comparison operation "\\>\\=" between int\\<3371, 14400\\> and 3371 is always true\\.$#',
-	'identifier' => 'greaterOrEqual.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Comparison operation "\\>\\=" between int\\<421, 14400\\> and 421 is always true\\.$#',
-	'identifier' => 'greaterOrEqual.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Comparison operation "\\>\\=" between int\\<4691, 14400\\> and 4691 is always true\\.$#',
-	'identifier' => 'greaterOrEqual.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Function html_entity_decode invoked with 3 parameters, 1\\-2 required\\.$#',
 	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Left side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.leftAlwaysTrue',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\!\\= between \'D\'\\|\'DT\'\\|\'T\' and \'\' will always evaluate to true\\.$#',
-	'identifier' => 'notEqual.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between \'\' and \'\' will always evaluate to true\\.$#',
-	'identifier' => 'equal.alwaysTrue',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between \'vtiger…\' and \'vtiger…\' will always evaluate to true\\.$#',
-	'identifier' => 'equal.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
@@ -44049,296 +43887,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:GenerateReport\\(\\) has parameter \\$filtersql with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:GetTimeCriteriaCondition\\(\\) has parameter \\$criteria with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:GetTimeCriteriaCondition\\(\\) has parameter \\$dateField with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:RunTimeAdvFilter\\(\\) has parameter \\$advft_criteria with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:RunTimeAdvFilter\\(\\) has parameter \\$advft_criteria_groups with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:RunTimeFilter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:RunTimeFilter\\(\\) has parameter \\$enddate with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:RunTimeFilter\\(\\) has parameter \\$filter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:RunTimeFilter\\(\\) has parameter \\$filtercolumn with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:RunTimeFilter\\(\\) has parameter \\$startdate with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:generateAdvFilterSql\\(\\) has parameter \\$advfilterlist with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getAccessPickListValues\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getAdvComparator\\(\\) has parameter \\$comparator with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getAdvComparator\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getAdvFilterList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getAdvFilterList\\(\\) has parameter \\$forClickThrough with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getAdvFilterSql\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getColumnsTotal\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getColumnsTotalSQL\\(\\) has parameter \\$premod with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getFilterComparedField\\(\\) has parameter \\$field with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getGroupByTimeList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getGroupingList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getLstringforReportHeaders\\(\\) has parameter \\$fldname with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getQueryColumnsList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getReferenceFieldColumnList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getReferenceFieldColumnList\\(\\) has parameter \\$fieldInfo with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getReportPDF\\(\\) has parameter \\$filterlist with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getStandarFiltersStartAndEndDate\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getStdFilterList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:getaccesfield\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:replaceSpecialChar\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:replaceSpecialChar\\(\\) has parameter \\$selectedfield with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:sGetSQLforReport\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:sGetSQLforReport\\(\\) has parameter \\$filtersql with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:writeReportToCSVFile\\(\\) has parameter \\$fileName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:writeReportToCSVFile\\(\\) has parameter \\$filterlist with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:writeReportToExcelFile\\(\\) has parameter \\$fileName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRun\\:\\:writeReportToExcelFile\\(\\) has parameter \\$filterlist with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRunQueryDependencyMatrix\\:\\:computeDependencyForKey\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRunQueryDependencyMatrix\\:\\:computeDependencyForKey\\(\\) has parameter \\$key with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRunQueryDependencyMatrix\\:\\:computeDependencyForKey\\(\\) has parameter \\$values with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRunQueryDependencyMatrix\\:\\:getDependents\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRunQueryDependencyMatrix\\:\\:setDependency\\(\\) has parameter \\$dependents with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRunQueryPlanner\\:\\:getReportConditions\\(\\) should return string but returns array\\|float\\|int\\|string\\|false\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRunQueryPlanner\\:\\:getReportJoinColumn\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRunQueryPlanner\\:\\:getTables\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRunQueryPlanner\\:\\:registerTempTable\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRunQueryPlanner\\:\\:registerTempTable\\(\\) has parameter \\$keyColumns with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method ReportRunQueryPlanner\\:\\:setReportJoinColumn\\(\\) has parameter \\$reportJoinColumn with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Offset \'condition\' might not exist on array\\{columns\\: array\\<int, array\\{columnname\\: string, comparator\\: string, value\\: string, column_condition\\: string\\}\\>, condition\\?\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
@@ -44349,19 +43899,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_keys expects array, mixed given\\.$#',
+	'message' => '#^Offset int\\|null might not exist on array\\<int, array\\{columnname\\: string, comparator\\: string, value\\: string, column_condition\\: string\\}\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$advfilterlist of method ReportRun\\:\\:generateAdvFilterSql\\(\\) expects array\\<int\\|string, array\\{columns\\: array\\<int, array\\{columnname\\: string, comparator\\: string, value\\: string, column_condition\\: string\\}\\>, condition\\?\\: string\\}\\>, array\\<int\\|string, array\\{columns\\: non\\-empty\\-list\\<array\\{columnname\\: string, comparator\\: string, value\\: float\\|int\\|string, column_condition\\: string\\}\\>, condition\\?\\: string\\}\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_unique expects an array of values castable to string, array\\<mixed, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function reset expects array\\|object, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$array of function array_keys expects array, array\\<string, string\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
@@ -44373,27 +43923,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$crmid of function getSalesEntityType expects int\\|string, array\\<string, string\\|null\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$currencyValue of static method CurrencyField\\:\\:appendCurrencySymbol\\(\\) expects float\\|int, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 28,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function strstr expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$json of function json_decode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -44421,15 +43959,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$value of static method CurrencyField\\:\\:convertToDBFormat\\(\\) expects float\\|int, string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$baseTimestamp of function strtotime expects int\\|null, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -44457,9 +43989,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, float\\|int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$value of static method EnhancedQueryGenerator\\:\\:getSpecialDateConditionValue\\(\\) expects int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -44469,267 +44007,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$fieldName of function getReportFieldValue expects string, int\\<0, max\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#7 \\$fill of method TCPDF\\:\\:Cell\\(\\) expects bool, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$entityColumnName \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$scope \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
+	'message' => '#^Part \\$fieldvalue \\(array\\{value\\: string, type\\: string\\|null\\}\\|string\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$HTMLVIEW_MAX_ROWS has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$_advfiltersql has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$_columnslist has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$_columnstotallist has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$_groupbycondition has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$_groupinglist has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$_reportquery has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$_stdfilterlist has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$_tmptablesinitialized has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$append_currency_symbol_to_value has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$groupByTimeParent has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$groupbylist has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$instances has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$labelMapping has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$lineItemFieldsInCalculation has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$orderbylistcolumns has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$orderbylistsql has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$primarymodule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$queryPlanner has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$reportid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$reportname has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$reporttype has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$secondarymodule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$selectcolumns has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$totallist has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$ui101_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRun\\:\\:\\$ui10_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRunQueryDependencyMatrix\\:\\:\\$computedMatrix has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRunQueryDependencyMatrix\\:\\:\\$matrix has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRunQueryPlanner\\:\\:\\$allowTempTables has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRunQueryPlanner\\:\\:\\$disablePlanner has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRunQueryPlanner\\:\\:\\$registeredCleanup has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRunQueryPlanner\\:\\:\\$reportJoinColumn has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRunQueryPlanner\\:\\:\\$reportRun has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRunQueryPlanner\\:\\:\\$tables has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRunQueryPlanner\\:\\:\\$tempTableCounter has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRunQueryPlanner\\:\\:\\$tempTablePrefix has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRunQueryPlanner\\:\\:\\$tempTables has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ReportRunQueryPlanner\\:\\:\\$tempTablesInitialized has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$app_strings$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -44739,369 +44019,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$oReport$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$query$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$sSQL$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$advfiltersql in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$cFq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$cFq1 might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$col_width might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$coltotalhtml might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$columnSQL might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$columnslist might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$columnstotalsql might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_groups might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$dataHTML might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$defaultOrgSharingPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$dependentTableName in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$field might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldlabel might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldlists might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldvalue might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$firstField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$foc might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$groupByCondition might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$groupByFieldNames might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 10,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$groupsquery might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$header might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$headerHTML might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$includedUnderbarLabels might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$inventoryModuleInstance might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$inventoryModuleName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$key might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$mod_query might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$module_name might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 7,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$mulselresult might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$n might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$nFq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$nFq1 might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$pFq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$pFq1 might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$picklistarray might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$query might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$queryColumn might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$rtvalue might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$sSQL might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$sSQLList might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$sec_modules might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$secondField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$selectedcolumns might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$stdfilterlist might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$stdfiltersql might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$tableColumnSql might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$tableName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$thirdField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$totclmnflds might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$uitype_arr might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 32,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$valtemplate might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$valuearray in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$w_inner_array might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$warr_val might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -45117,12 +44043,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportSharing.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getVisibleCriteria\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportSharing.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Instantiated class vtigerCRM_Smarty not found\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
@@ -45130,12 +44050,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$current_language might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportSharing.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$member_data might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportSharing.php',
@@ -45171,14 +44085,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function implode\\(\\) on a separate line has no effect\\.$#',
-	'identifier' => 'function.resultUnused',
-	'count' => 1,
+	'message' => '#^Cannot call method getFieldName\\(\\) on WebserviceField\\|null\\.$#',
+	'identifier' => 'method.nonObject',
+	'count' => 6,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function IsDateField\\(\\) has parameter \\$reportColDetails with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot call method getUIType\\(\\) on WebserviceField\\|null\\.$#',
+	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
@@ -45189,68 +44103,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getReportFieldValue\\(\\) has parameter \\$picklistArray with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getReportFieldValue\\(\\) has parameter \\$valueArray with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getReportFieldValue\\(\\) should return string but returns array\\<string, string\\|null\\>\\.$#',
+	'message' => '#^Function transformAdvFilterListToDBFormat\\(\\) should return array\\<int\\|string, array\\{columns\\: array\\<int, array\\{columnname\\: string, comparator\\: string, value\\: string, column_condition\\: string\\}\\>, condition\\?\\: string\\}\\> but returns array\\<int\\|string, array\\{columns\\: array\\<int, array\\{columnname\\: string, comparator\\: string, value\\: mixed, column_condition\\: string\\}\\|array\\{value\\: mixed\\}\\>, condition\\?\\: string\\}\\>\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getReportSearchCondition\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getReportSearchCondition\\(\\) has parameter \\$searchParams with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function isReferenceUIType\\(\\) has parameter \\$uitype with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function transformAdvFilterListToDBFormat\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function transformAdvFilterListToDBFormat\\(\\) has parameter \\$advFilterList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Left side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.leftAlwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\!\\= between \'D\'\\|\'DT\'\\|\'T\' and \'\' will always evaluate to true\\.$#',
 	'identifier' => 'notEqual.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Loose comparison using \\!\\= between non\\-empty\\-string and \'\' will always evaluate to true\\.$#',
+	'identifier' => 'notEqual.alwaysTrue',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 1 might not exist on array\\<int\\|string, mixed\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
@@ -45273,16 +44145,46 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between bool\\|float\\|int and \'All\' will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
+	'message' => '#^Parameter \\#1 \\$value of class CurrencyField constructor expects float\\|int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#4 \\$id of function getSingleFieldValue expects int, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$columnCondition in empty\\(\\) always exists and is not falsy\\.$#',
+	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$field might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 10,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type array\\<int\\|string, array\\<string, string\\>\\|null\\>\\|null supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type array\\<string, string\\>\\|null supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and object results in an error\\.$#',
@@ -45291,50 +44193,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to function is_string\\(\\) with list\\<int\\|string\\> will always evaluate to false\\.$#',
 	'identifier' => 'function.impossibleType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$query on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$queryParams on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Comparison operation "\\<\\=" between \'01\'\\|\'02\'\\|\'03\'\\|\'04\'\\|\'05\'\\|\'06\'\\|\'07\'\\|\'08\'\\|\'09\'\\|\'10\'\\|\'11\'\\|\'12\' and 12 is always true\\.$#',
-	'identifier' => 'smallerOrEqual.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getReportRelatedModules\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Cannot access offset \'searchParams\' on array\\{startIndex\\: int, pageLimit\\: int, orderBy\\: string\\|null, sortBy\\: string\\|null, searchParams\\?\\: array\\<int, array\\{string, string, string\\}\\>\\|null\\}\\|false\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function getReportsModuleList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateAdvancedCriteria\\(\\) has parameter \\$advft_criteria with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function updateAdvancedCriteria\\(\\) has parameter \\$advft_criteria_groups with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Cannot access offset mixed on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
@@ -45345,151 +44223,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between false and \'All\' will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between true and \'All\' will always evaluate to true\\.$#',
-	'identifier' => 'equal.alwaysTrue',
+	'message' => '#^Offset \'Emails\' might not exist on array\\<string, array\\<string, array\\<string, string\\>\\|null\\>\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between true and \'shared\' will always evaluate to true\\.$#',
-	'identifier' => 'equal.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:fixGetColumnsListbyBlockForInventory\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:fixGetColumnsListbyBlockForInventory\\(\\) has parameter \\$module_columnlist with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getAdvCriteriaHTML\\(\\) has parameter \\$selected with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getBlockFieldList\\(\\) has parameter \\$allColumnsListByBlocks with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getBlockFieldList\\(\\) has parameter \\$currentFieldList with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getBlockFieldList\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getColumnsListbyBlock\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getEscapedColumns\\(\\) has parameter \\$selectedfields with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getModuleFieldList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getReportSharingQuery\\(\\) has parameter \\$rpt_fldr_id with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getSelctedSortingColumns\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getSelectedStdFilterCriteria\\(\\) has parameter \\$selecteddatefilter with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getStdCriteriaByModule\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:getaccesfield\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:sgetColumnstoTotalHTML\\(\\) invoked with 2 parameters, 1 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:sgetColumntoTotal\\(\\) has parameter \\$secondarymodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:sgetColumntoTotalSelected\\(\\) has parameter \\$secondarymodule with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:sgetRptFldr\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:sgetRptFldr\\(\\) has parameter \\$mode with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:sgetRptsforFldr\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports\\:\\:sgetRptsforFldr\\(\\) has parameter \\$paramsList with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset true does not exist on list\\<array\\{customizable\\: mixed, reportid\\: mixed, primarymodule\\: mixed, secondarymodules\\: mixed, state\\: mixed, description\\: mixed, reportname\\: mixed, reporttype\\: mixed, \\.\\.\\.\\}\\>\\.$#',
+	'message' => '#^Offset \'groupcondition\' might not exist on array\\{groupcondition\\?\\: string, conditionexpression\\: non\\-falsy\\-string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
@@ -45501,7 +44241,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of static method Reports_Record_Model\\:\\:getCleanInstance\\(\\) expects float\\|int\\|null, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of static method CurrencyField\\:\\:convertToDBFormat\\(\\) expects float\\|int, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/Reports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
@@ -45513,79 +44265,37 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Part \\$non_admin_query \\(0\\|0\\.0\\|array\\{\\}\\|string\\|false\\|null\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
+	'message' => '#^Parameter \\#2 \\$rpt_fldr_id of static method Reports\\:\\:getReportSharingQuery\\(\\) expects int\\|string\\|false, Value given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$adv_rel_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, float\\|int\\|string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$advft_criteria has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$ascdescorder has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#4 \\$allColumnsListByBlocks of method Reports\\:\\:getBlockFieldList\\(\\) expects array\\<int\\|string, array\\<string, string\\>\\>, array\\<int\\|string, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$columnssummary has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$enddate has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$folderid has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$is_editable has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$joinColumn has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$mcount has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter &\\$module_columnlist by\\-ref type of method Reports\\:\\:fixGetColumnsListbyBlockForInventory\\(\\) expects array\\<string, string\\>, array\\<string, mixed\\> given\\.$#',
+	'identifier' => 'parameterByRef.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Reports\\:\\:\\$mode has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$module_blocks has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$module_id has no type specified\\.$#',
 	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
@@ -45597,171 +44307,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$pri_module_columnslist has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Property Reports\\:\\:\\$pri_module_columnslist \\(array\\<string, array\\<string, array\\<string, string\\>\\|null\\>\\>\\|null\\) does not accept array\\<string, array\\<mixed\\>\\>\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$primarymodule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$primodule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$related_modules has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$reportdescription has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$reportname has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$reporttype has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$sec_module_columnslist has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$secmodule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$secondarymodule has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$sort_fields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$sort_values has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$srptfldridjs has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$startdate has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$stdselectedcolumn has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports\\:\\:\\$stdselectedfilter has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of \\|\\| is always true\\.$#',
-	'identifier' => 'booleanOr.alwaysTrue',
+	'message' => '#^Property Reports\\:\\:\\$sec_module_columnslist \\(array\\<string, array\\<string, array\\<string, string\\>\\|null\\>\\>\\|null\\) does not accept array\\<string, array\\<string, array\\<string, string\\>\\|null\\>\\|null\\>\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between true and \'All\' will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between true and \'shared\' will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$block$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$is_admin$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$array_list might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$block might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$blockid might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$blockids might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$cFqEndDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$cFqStartDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 5,
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
@@ -45773,48 +44333,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 5,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$module in isset\\(\\) always exists and is not nullable\\.$#',
 	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$module_columnlist might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$nFqEndDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$nFqStartDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$non_admin_query might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$pFqEndDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$pFqStartDateTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
@@ -45825,80 +44349,128 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$querycolumn might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$ret_module_list might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$selectedfields might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$shtml might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 5,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$sshtml might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
+	'message' => '#^Binary operation "\\+" between mixed and 1 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$stdcriteria_list might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$user_group_query might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:getReportPDF\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Binary operation "\\." between \'\\+ 1 day \' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:writeReportToExcelFile\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Binary operation "\\." between \'\\+1 month \' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTScheduledReport\\:\\:generateRecipientOption\\(\\) has parameter \\$name with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Binary operation "\\." between \'\\+1 week \' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTScheduledReport\\:\\:generateRecipientOption\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Binary operation "\\." between \'\\+1 year \' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTScheduledReport\\:\\:generateRecipientOption\\(\\) has parameter \\$value with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Binary operation "\\." between \'\\+2 weeks \' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'Friday \'\\|\'Monday \'\\|\'Saturday \'\\|\'Sunday \'\\|\'Thursday \'\\|\'Tuesday \'\\|\'Wednesday \' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between mixed and \'\\:00\' results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'date\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'day\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'groups\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'month\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'roles\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'rs\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'scheduletype\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'time\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot access offset \'users\' on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
@@ -45909,124 +44481,112 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method VTScheduledReport\\:\\:getRecipientEmails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects string, int\\|string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$address of method PHPMailer\\:\\:addAddress\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTScheduledReport\\:\\:\\$SCHEDULED_ANNUALLY has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$groupid of method GetGroupUsers\\:\\:getAllUsersInGroup\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTScheduledReport\\:\\:\\$SCHEDULED_BIWEEKLY has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTScheduledReport\\:\\:\\$SCHEDULED_DAILY has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$roleId of function getRoleAndSubordinateUsers expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTScheduledReport\\:\\:\\$SCHEDULED_HOURLY has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$roleId of function getRoleUsers expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTScheduledReport\\:\\:\\$SCHEDULED_MONTHLY has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$roleid of function getRoleName expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$type of static method VTScheduledReport\\:\\:generateRecipientOption\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTScheduledReport\\:\\:\\$SCHEDULED_WEEKLY has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$userid of function getUserEmail expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTScheduledReport\\:\\:\\$isScheduled has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$userid of function getUserFullName expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTScheduledReport\\:\\:\\$scheduledFormat has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$userid of static method VTCacheUtils\\:\\:lookupReport_ScheduledInfo\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of static method VTCacheUtils\\:\\:updateReport_ScheduledInfo\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTScheduledReport\\:\\:\\$scheduledInterval has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$name of method PHPMailer\\:\\:addAddress\\(\\) expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTScheduledReport\\:\\:\\$scheduledRecipients has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$needle of function stripos expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTScheduledReport\\:\\:\\$scheduledTime has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$value of static method VTScheduledReport\\:\\:generateRecipientOption\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTScheduledReport\\:\\:\\$user has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$optionName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$optionValue might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Property Reports_Record_Model\\:\\:\\$report \\(Vtiger_Report_Model\\) does not accept Reports\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ChartActions_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/actions/ChartActions.php',
+	'path' => __DIR__ . '/modules/Reports/actions/ChartSave.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:checkDuplicate\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/actions/CheckDuplicate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_CheckDuplicate_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/actions/CheckDuplicate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_DeleteAjax_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/actions/DeleteAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$parentModule$#',
@@ -46041,56 +44601,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/actions/DetailAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_DetailAjax_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/actions/DetailAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/actions/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/actions/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/actions/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_MassDelete_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/actions/MassDelete.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
+	'message' => '#^Parameter \\#1 \\$recordId of static method Reports_Record_Model\\:\\:getInstanceById\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/actions/MassDelete.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/actions/MoveReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_MoveReports_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$recordId of static method Reports_Record_Model\\:\\:getInstanceById\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/actions/MoveReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$sameTargetFolder might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/actions/MoveReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Save_Action\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Property Reports_Record_Model\\:\\:\\$report \\(Vtiger_Report_Model\\) does not accept Reports\\.$#',
+	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/actions/Save.php',
 ];
@@ -46101,38 +44637,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/dashboards/ChartReportWidget.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'message' => '#^Argument of an invalid type list\\<Vtiger_Field_Model\\>\\|null supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'first day of…\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'last day of\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'last day of…\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:sGetSQLforReport\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:generateData\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
@@ -46149,308 +44655,98 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'labels\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'links\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'values\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 16,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getDisplayValue\\(\\) on mixed\\.$#',
+	'message' => '#^Cannot call method get\\(\\) on Vtiger_Field_Model\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getFieldDataType\\(\\) on mixed\\.$#',
+	'message' => '#^Cannot call method getFieldDataType\\(\\) on Vtiger_Field_Model\\|null\\.$#',
 	'identifier' => 'method.nonObject',
-	'count' => 4,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on mixed\\.$#',
+	'message' => '#^Cannot call method getName\\(\\) on Vtiger_Field_Model\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getModuleName\\(\\) on mixed\\.$#',
+	'message' => '#^Cannot call method set\\(\\) on Vtiger_Field_Model\\|false\\|null\\.$#',
 	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getName\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAllPickListValues invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 2,
+	'count' => 5,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
-	'count' => 2,
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Left side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.leftAlwaysTrue',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:__construct\\(\\) has parameter \\$parent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Iterating over an object of an unknown class Value\\.$#',
+	'identifier' => 'class.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:generateData\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:getAggregateFunctionLabel\\(\\) should return string but return statement is missing\\.$#',
+	'message' => '#^Method Base_Chart\\:\\:getAggregateFunctionLabel\\(\\) should return string\\|null but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:getDataTypes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Offset \'comparator\' might not exist on array\\{columnname\\: string, comparator\\: string, value\\: mixed, column_condition\\: string\\}\\|array\\{columnname\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:getFieldModelByReportColumnName\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Offset \'value\' might not exist on array\\{columnname\\: string, comparator\\: string, value\\: mixed, column_condition\\: string\\}\\|array\\{columnname\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:getFieldModelByReportColumnName\\(\\) has parameter \\$column with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Offset 5 might not exist on non\\-empty\\-list\\<string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:getGroupbyColumnsByFieldModel\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Offset mixed might not exist on non\\-empty\\-array\\<array\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:getParent\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$data of method VerticalbarChart\\:\\:sortReportByMonth\\(\\) expects array\\{labels\\: array\\<int, string\\>, values\\: array\\<int, mixed\\>, links\\: array\\<int, string\\>\\}, array\\{labels\\: non\\-empty\\-list\\|null, values\\: array\\<int\\<0, max\\>, non\\-empty\\-list\\<float\\|int\\>\\>, links\\: list\\<string\\>, type\\: \'multiBar\'\\|\'singleBar\', data_labels\\: list\\<string\\>, data_type\\: list\\<string\\>, graph_label\\: string\\} given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:getQueryColumnsByFieldModel\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:getReportColumnSQL\\(\\) has parameter \\$selectedfields with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:getReportModel\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:getReportRunObject\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:getReportTotalColumnSQL\\(\\) has parameter \\$fieldInfo with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:getTranslatedLabelFromReportLabel\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:isRecordCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:setGroupByColumns\\(\\) has parameter \\$columns with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:setParent\\(\\) has parameter \\$parent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Base_Chart\\:\\:setQueryColumns\\(\\) has parameter \\$columns with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method PieChart\\:\\:generateData\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Chart_Model\\:\\:getChartType\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Chart_Model\\:\\:getData\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Chart_Model\\:\\:getDataFields\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Chart_Model\\:\\:getGroupByField\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Chart_Model\\:\\:getId\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Chart_Model\\:\\:getInstanceById\\(\\) has parameter \\$reportModel with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Chart_Model\\:\\:getParent\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Chart_Model\\:\\:setParent\\(\\) has parameter \\$parent with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VerticalbarChart\\:\\:generateData\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method VerticalbarChart\\:\\:getDataLabels\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$datetime of function strtotime expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$datetime of function strtotime expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Base_Chart\\:\\:\\$fieldModels has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Base_Chart\\:\\:\\$groupByFieldModels has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Base_Chart\\:\\:\\$isRecordCount has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Base_Chart\\:\\:\\$parent has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Base_Chart\\:\\:\\$reportRun has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_Chart_Model\\:\\:\\$parent has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
@@ -46459,138 +44755,6 @@ $ignoreErrors[] = [
 	'identifier' => 'deadCode.unreachable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$columns might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldModels might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$groupByColumns might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$groupByDataField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$labels might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$legend might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$legendField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$links might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$picklistValueMap might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$picklistvaluesmap might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$sector might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$sectorField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$type in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method object\\:\\:setModule\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/DetailView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$linkParams \\(string\\) of method Reports_DetailView_Model\\:\\:getDetailViewLinks\\(\\) is incompatible with type array\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/DetailView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_DetailView_Model\\:\\:getDetailViewActions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/DetailView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_DetailView_Model\\:\\:getDetailViewLinks\\(\\) has parameter \\$linkParams with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/DetailView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_DetailView_Model\\:\\:getDetailViewLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/DetailView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_DetailView_Model\\:\\:getWidgets\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/DetailView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of static method Reports_Record_Model\\:\\:getCleanInstance\\(\\) expects float\\|int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/DetailView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Static method Reports_Record_Model\\:\\:getCleanInstance\\(\\) invoked with 2 parameters, 0\\-1 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/DetailView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type Reports_Folder_Model supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Field.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Reports_Field_Model\\:\\:getFieldInfoByField\\(\\) has no return type specified\\.$#',
@@ -46611,26 +44775,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\.\\=" between Reports_Record_Model and non\\-falsy\\-string results in an error\\.$#',
-	'identifier' => 'assignOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Base_Model\\:\\:setModuleFromInstance\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with true will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on Reports_Folder_Model\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-list\\<int\\|string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
@@ -46641,55 +44793,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:checkDuplicate\\(\\) should return true but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:getAllReportModels\\(\\) has parameter \\$allReportsList with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:getAllReportModels\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Reports_Folder_Model\\:\\:getDescription\\(\\) should return string but returns Value\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:getId\\(\\) should return float\\|int but returns Value\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:getInfoArray\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:getListViewQuery\\(\\) has parameter \\$searchParams with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:getListViewQuery\\(\\) should return Reports_Record_Model but returns string\\.$#',
+	'message' => '#^Method Reports_Folder_Model\\:\\:getId\\(\\) should return int\\|string but returns Value\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
@@ -46701,38 +44811,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:getRecordIds\\(\\) has parameter \\$searchParams with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:getRecordIds\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:getReports\\(\\) should return Reports_Record_Model but returns array\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:getReports\\(\\) should return Reports_Record_Model but returns list\\<Reports_Record_Model\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:hasReports\\(\\) should return true but returns false\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Folder_Model\\:\\:isDefault\\(\\) should return true but returns false\\.$#',
-	'identifier' => 'return.type',
+	'message' => '#^Parameter \\#1 \\$searchParams of function getReportSearchCondition expects array\\<int, array\\{string, string, string\\}\\>\\|null, Value given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
@@ -46749,20 +44829,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Result of && is always false\\.$#',
-	'identifier' => 'booleanAnd.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unreachable statement \\- code above always terminates\\.$#',
-	'identifier' => 'deadCode.unreachable',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$groupQuery might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
@@ -46771,54 +44839,6 @@ $ignoreErrors[] = [
 	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$linkParams \\(false\\) of method Reports_ListView_Model\\:\\:getListViewMassActions\\(\\) is incompatible with type array\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ListView_Model\\:\\:getListViewEntries\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ListView_Model\\:\\:getListViewEntries\\(\\) should return array but returns Reports_Record_Model\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ListView_Model\\:\\:getListViewHeaders\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ListView_Model\\:\\:getListViewLinks\\(\\) has parameter \\$linkParams with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ListView_Model\\:\\:getListViewLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ListView_Model\\:\\:getListViewMassActions\\(\\) has parameter \\$linkParams with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ListView_Model\\:\\:getListViewMassActions\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Result of && is always false\\.$#',
@@ -46839,68 +44859,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$links might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$orderBy in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Module_Model\\:\\:getFolders\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Module_Model\\:\\:getFolders\\(\\) should return array but returns Reports_Folder_Model\\.$#',
+	'message' => '#^Method Reports_Module_Model\\:\\:getRecentRecords\\(\\) should return array\\<int\\|string, Reports_Record_Model\\> but returns array\\<Vtiger_Record_Model\\>\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_Module_Model\\:\\:getRecentRecords\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Module_Model\\:\\:getSideBarLinks\\(\\) has parameter \\$linkParams with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Module_Model\\:\\:getSideBarLinks\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportId of static method Vtiger_Widget_Model\\:\\:deleteChartReportWidgets\\(\\) expects type, float\\|int given\\.$#',
+	'message' => '#^Parameter \\#1 \\$reportId of static method Vtiger_Widget_Model\\:\\:deleteChartReportWidgets\\(\\) expects type, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$adb$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$homePageChartIdsList might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Module.php',
 ];
@@ -46947,20 +44919,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type array\\<int, array\\<string, array\\<int, array\\<string, mixed\\>\\>\\|string\\>\\>\\|null supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \' 00\\:00\\:00\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \',\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
@@ -46977,42 +44943,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:GenerateReport\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:RunTimeAdvFilter\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:sGetSQLforReport\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:writeReportToCSVFile\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:writeReportToExcelFile\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Base_Model\\:\\:setId\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -47025,7 +44955,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array will always evaluate to true\\.$#',
+	'message' => '#^Call to function is_array\\(\\) with array\\<string, array\\<string, string\\>\\|null\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
@@ -47049,54 +44979,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'column_condition\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'columnname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'columns\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'condition\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'enddate\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'startdate\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'type\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \\(int\\|string\\) on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -47109,36 +44991,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$is_admin on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$query on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$queryParams on mixed\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#1 \\$advancedFilterSQL \\(false\\) of method Reports_Record_Model\\:\\:getReportSQL\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Default value of the parameter \\#1 \\$pagingModel \\(false\\) of method Reports_Record_Model\\:\\:generateData\\(\\) is incompatible with type Vtiger_Paging_Model\\.$#',
 	'identifier' => 'parameter.defaultValue',
 	'count' => 1,
@@ -47146,18 +44998,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Default value of the parameter \\#1 \\$pagingModel \\(false\\) of method Reports_Record_Model\\:\\:getReportData\\(\\) is incompatible with type Vtiger_Paging_Model\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$filterQuery \\(false\\) of method Reports_Record_Model\\:\\:getReportData\\(\\) is incompatible with type string\\.$#',
-	'identifier' => 'parameter.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Default value of the parameter \\#2 \\$format \\(false\\) of method Reports_Record_Model\\:\\:getReportSQL\\(\\) is incompatible with type string\\.$#',
 	'identifier' => 'parameter.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
@@ -47193,38 +45033,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:generateCalculationData\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:generateData\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getCalculationFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getId\\(\\) should return float\\|int but returns Value\\.$#',
+	'message' => '#^Method Reports_Record_Model\\:\\:getId\\(\\) should return int\\|string but returns Value\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getModuleCalculationFieldsForReport\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getModulesList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
@@ -47235,68 +45045,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getOwner\\(\\) should return float\\|int but returns Value\\.$#',
+	'message' => '#^Method Reports_Record_Model\\:\\:getOwner\\(\\) should return int\\|string but returns Value\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getPrimaryModuleCalculationFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getPrimaryModuleFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getRecordsListFromRequest\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getRelationTables\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getRelationTables\\(\\) has parameter \\$primaryModuleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getRelationTables\\(\\) has parameter \\$secondaryModuleName with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getReportCSV\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getReportCalulationData\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getReportData\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getReportPrint\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
@@ -47307,92 +45057,26 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getReportTypeInfo\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getReportXLS\\(\\) has parameter \\$type with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getReportsCount\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getScheduledReport\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getSecondaryModuleCalculationFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getSecondaryModuleFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getSelectedFields\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:isRecordHasViewAccess\\(\\) has parameter \\$reportType with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:showLineItemFieldsInFilter\\(\\) has parameter \\$calculationFields with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:transformStandardFilter\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:transformToNewAdvancedFilter\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Base_Model\\:\\:get\\(\\) invoked with 2 parameters, 1 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always false\\.$#',
 	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$getSharedReport$#',
-	'identifier' => 'parameter.notFound',
+	'message' => '#^Offset \'Events\' might not exist on array\\{\\}\\|array\\{Events\\: mixed\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param references unknown parameter\\: \\$pagingModel$#',
-	'identifier' => 'parameter.notFound',
+	'message' => '#^Offset string might not exist on array\\<string, array\\<string, array\\<string, string\\>\\|null\\>\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$haystack of function stripos expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
@@ -47400,18 +45084,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportId of static method Vtiger_Report_Model\\:\\:getInstance\\(\\) expects string, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects string, float\\|int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 7,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -47433,38 +45105,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$filterQuery of method Reports_Record_Model\\:\\:getReportData\\(\\) expects string, string\\|true given\\.$#',
+	'message' => '#^Parameter \\#1 \\$userid of method GetUserGroups\\:\\:getAllUserGroups\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$filtersql of method ReportRun\\:\\:GenerateReport\\(\\) expects string\\|false\\|null, bool\\|string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#',
+	'message' => '#^Parameter \\#3 \\$type of method ReportRun\\:\\:sGetSQLforReport\\(\\) expects string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_Record_Model\\:\\:\\$members has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_Record_Model\\:\\:\\$report has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_Record_Model\\:\\:\\$reportRun has no type specified\\.$#',
-	'identifier' => 'missingType.property',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
@@ -47493,21 +45147,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$data in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$eventModuleFieldInstances might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -47525,12 +45167,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$members in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$reltables might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
@@ -47577,18 +45213,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$user_group_query might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/RecordStructure.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Reports_RecordStructure_Model\\:\\:getPrimaryModuleRecordStructure\\(\\) should return Vtiger_RecordStructure_Model but returns array\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
@@ -47607,44 +45231,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/RecordStructure.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$eventCustomFields might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/RecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Report_Model\\:\\:getModulesList\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Report.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Report_Model\\:\\:isEditable\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Report.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Vtiger_Report_Model\\:\\:\\$joinColumn has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Report.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Report.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$modules might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Report.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$userGroupsQuery might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Report.php',
 ];
@@ -47673,21 +45261,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:writeReportToCSVFile\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:writeReportToExcelFile\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with Value will always evaluate to false\\.$#',
 	'identifier' => 'function.impossibleType',
 	'count' => 5,
+	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Comparison operation "\\!\\=" between Value and int results in an error\\.$#',
+	'identifier' => 'notEqual.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Comparison operation "\\=\\=" between Value and int results in an error\\.$#',
+	'identifier' => 'equal.invalid',
+	'count' => 8,
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
 $ignoreErrors[] = [
@@ -47697,20 +45285,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_ScheduleReports_Model\\:\\:getRecipientEmails\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ScheduleReports_Model\\:\\:getScheduledReports\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ScheduleReports_Model\\:\\:runScheduledReports\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$address of method PHPMailer\\:\\:addAddress\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
@@ -47733,13 +45309,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of static method Reports_Record_Model\\:\\:getInstanceById\\(\\) expects float\\|int, Value given\\.$#',
+	'message' => '#^Parameter \\#1 \\$recordId of static method Reports_Record_Model\\:\\:getInstanceById\\(\\) expects int\\|string, Value given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects string, Value given\\.$#',
+	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects int\\|string, Value given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
@@ -47769,42 +45351,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Reports_ScheduleReports_Model\\:\\:\\$SCHEDULED_ANNUALLY has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_ScheduleReports_Model\\:\\:\\$SCHEDULED_DAILY has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_ScheduleReports_Model\\:\\:\\$SCHEDULED_MONTHLY_BY_DATE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_ScheduleReports_Model\\:\\:\\$SCHEDULED_ON_SPECIFIC_DATE has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_ScheduleReports_Model\\:\\:\\$SCHEDULED_WEEKLY has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$nextTriggerTime might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$recipientsInfo in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
 	'count' => 1,
@@ -47815,18 +45361,6 @@ $ignoreErrors[] = [
 	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$status might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_DetailView_Model\\:\\:getDetailViewActions\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_RecordStructure_Model\\:\\:getPrimaryModuleRecordStructure\\(\\)\\.$#',
@@ -47847,32 +45381,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_ChartDetail_View\\:\\:getHeaderCss\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ChartDetail_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ChartDetail_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ChartDetail_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_ChartDetail_View\\:\\:\\$record has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$reportType of method Reports_Record_Model\\:\\:isRecordHasViewAccess\\(\\) expects string, Value given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
 ];
@@ -47913,32 +45423,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/views/ChartEdit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Class Vtiger_Request referenced with incorrect case\\: Vtiger_request\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartEdit.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/ChartEdit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_ChartEdit_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartEdit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ChartEdit_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartEdit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ChartEdit_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
+	'message' => '#^Parameter \\#1 \\$calculationFields of method Reports_Record_Model\\:\\:showLineItemFieldsInFilter\\(\\) expects list\\<string\\>\\|false, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/ChartEdit.php',
 ];
@@ -47955,20 +45447,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/views/ChartEdit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$secondaryModuleRecordStructures might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartEdit.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Iterating over an object of an unknown class Value\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/ChartSaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_DetailView_Model\\:\\:getDetailViewActions\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
+	'message' => '#^Argument of an invalid type array\\<string, string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
 ];
@@ -47991,44 +45477,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_Detail_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Detail_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Detail_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_DetailView_Model\\:\\:getDetailViewLinks\\(\\) invoked with 0 parameters, 1 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_Detail_View\\:\\:\\$calculationFields has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_Detail_View\\:\\:\\$count has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_Detail_View\\:\\:\\$reportData has no type specified\\.$#',
-	'identifier' => 'missingType.property',
+	'message' => '#^Parameter \\#1 \\$reportType of method Reports_Record_Model\\:\\:isRecordHasViewAccess\\(\\) expects string, Value given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
 ];
@@ -48039,22 +45489,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$groupingModules might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$includedUnderbar might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$module might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type array\\<string, array\\<string, array\\<string, string\\>\\|null\\>\\>\\|null supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
@@ -48087,38 +45531,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Class Vtiger_Request referenced with incorrect case\\: Vtiger_request\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_Edit_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Edit_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Edit_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Edit_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$calculationFields of method Reports_Record_Model\\:\\:showLineItemFieldsInFilter\\(\\) expects list\\<string\\>\\|false, mixed given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
 ];
@@ -48141,20 +45561,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$secondaryModuleFields might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Cannot access offset 0 on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
+	'path' => __DIR__ . '/modules/Reports/views/ExportReport.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_EditFolder_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/EditFolder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class Vtiger_Request referenced with incorrect case\\: Vtiger_request\\.$#',
-	'identifier' => 'class.nameCase',
+	'message' => '#^Cannot access offset 1 on mixed\\.$#',
+	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/ExportReport.php',
 ];
@@ -48165,64 +45579,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/views/ExportReport.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_ExportReport_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ExportReport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ExportReport_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ExportReport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_List_View\\:\\:getHeaderCss\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
+	'message' => '#^Negated boolean expression is always false\\.$#',
+	'identifier' => 'booleanNot.alwaysFalse',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_List_View\\:\\:getHeaderScripts\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_List_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_List_View\\:\\:\\$listViewCount has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_List_View\\:\\:\\$listViewEntries has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_List_View\\:\\:\\$listViewHeaders has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Reports_List_View\\:\\:\\$pagingModel has no type specified\\.$#',
-	'identifier' => 'missingType.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_ListAjax_View\\:\\:preProcess\\(\\) has parameter \\$display with no type specified\\.$#',
-	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ListAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Reports_ListViewQuickPreview_View\\:\\:checkPermission\\(\\) should return bool but return statement is missing\\.$#',
@@ -48231,20 +45591,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/views/ListViewQuickPreview.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_SaveAjax_View\\:\\:requiresPermission\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
+	'message' => '#^Parameter \\#1 \\$reportType of method Reports_Record_Model\\:\\:isRecordHasViewAccess\\(\\) expects string, Value given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/SaveAjax.php',
+	'path' => __DIR__ . '/modules/Reports/views/ListViewQuickPreview.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$data might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$reportData might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
+	'message' => '#^Offset \'count\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/SaveAjax.php',
 ];
@@ -73279,36 +70633,6 @@ $ignoreErrors[] = [
 	'identifier' => 'class.notFound',
 	'count' => 5,
 	'path' => __DIR__ . '/tests/Integration/Migration/Utf8mb4ConversionTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportRun of method Tests\\\\Support\\\\ReportsTestCase\\:\\:buildReportSql\\(\\) expects ReportRun, CRMEntity given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 5,
-	'path' => __DIR__ . '/tests/Integration/Reports/SecondaryModuleBaseInfoColumnTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 5,
-	'path' => __DIR__ . '/tests/Integration/Reports/SecondaryModuleBaseInfoColumnTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:RunTimeAdvFilter\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Reports/SecondaryModuleCustomFieldFilterTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportRun of method Tests\\\\Support\\\\ReportsTestCase\\:\\:buildReportSql\\(\\) expects ReportRun, CRMEntity given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/tests/Integration/Reports/SecondaryModuleCustomFieldFilterTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/tests/Integration/Reports/SecondaryModuleCustomFieldFilterTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Tests\\\\Support\\\\DocumentsTestCase\\:\\:\\$savedSettings type has no value type specified in iterable type array\\.$#',

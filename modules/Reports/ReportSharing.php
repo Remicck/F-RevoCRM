@@ -91,6 +91,7 @@ $report_std_filter->display('ReportSharing.tpl');
  *  This function accepts The reportid as an argument
  *  It returns a array of selected option of sharing along with other options
  * @param int|string $recordid
+ * @return list<array<string, mixed>>
  */
 function getVisibleCriteria($recordid='')
 {
@@ -144,10 +145,11 @@ function getVisibleCriteria($recordid='')
 
 /**
  * @param int|string $recordid
- * @return list<array<string, string>>
+ * @return list<array<string, string>>|null
  */
 function getShareInfo($recordid=''){
 	global $adb;
+	$member_data = null;
 	$member_query = $adb->pquery("SELECT vtiger_reportsharing.setype,vtiger_users.id,vtiger_users.user_name FROM vtiger_reportsharing INNER JOIN vtiger_users on vtiger_users.id = vtiger_reportsharing.shareid WHERE vtiger_reportsharing.setype='users' AND vtiger_reportsharing.reportid = ?",array($recordid));
 	$noofrows = $adb->num_rows($member_query);
 	if($noofrows > 0){

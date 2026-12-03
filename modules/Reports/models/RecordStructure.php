@@ -50,6 +50,7 @@ class Reports_RecordStructure_Model extends Vtiger_RecordStructure_Model {
 			$eventsModel = Vtiger_Module_Model::getInstance('Events');
 			$recordStructureInstance = Vtiger_RecordStructure_Model::getInstanceForModule($eventsModel);
 			$eventRecordStructure = $recordStructureInstance->getStructure();
+			$eventCustomFields = null;
 
 			foreach($eventRecordStructure as $blockLabel =>$blockFields){
 				foreach($blockFields as $fieldName=>$fieldModel){

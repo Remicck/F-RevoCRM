@@ -11,9 +11,11 @@
 class Reports_Chart_Model extends Vtiger_Base_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Reports_Record_Model */
 	public $parent;
 
 	/**
+	 * @param Reports_Record_Model $reportModel
 	 * @return Reports_Chart_Model
 	 */
 	public static function getInstanceById($reportModel) {
@@ -30,8 +32,13 @@ class Reports_Chart_Model extends Vtiger_Base_Model {
 		return $self;
 	}
 
+	/**
+	 * @return int|string|null
+	 */
 	function getId() {
-		return $this->get('reportid');
+		/** @var int|string|null $id */
+		$id = $this->get('reportid');
+		return $id;
 	}
 
 	/**
@@ -42,33 +49,55 @@ class Reports_Chart_Model extends Vtiger_Base_Model {
 		$this->set('reportid', $id);
 	}
 
+	/**
+	 * @return Reports_Record_Model
+	 */
 	function getParent() {
 		return $this->parent;
 	}
 
 	/**
+	 * @param Reports_Record_Model $parent
 	 * @return void
 	 */
 	function setParent($parent) {
 		$this->parent = $parent;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getChartType() {
+		/** @var string|null $type */
 		$type = $this->get('type');
 		if(empty($type)) $type = 'pieChart';
 		return $type;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getGroupByField() {
-		return $this->get('groupbyfield');
+		/** @var string $groupByField */
+		$groupByField = $this->get('groupbyfield');
+		return $groupByField;
 	}
 
+	/**
+	 * @return string|list<string>
+	 */
 	function getDataFields() {
-		return $this->get('datafields');
+		/** @var string|list<string> $dataFields */
+		$dataFields = $this->get('datafields');
+		return $dataFields;
 	}
 
+	/**
+	 * @return array<string, mixed>
+	 */
 	function getData() {
 		$type = ucfirst($this->getChartType());
+		/** @var Base_Chart $chartModel */
 		$chartModel = new $type($this);
 		return $chartModel->generateData();
 	}
@@ -77,12 +106,20 @@ class Reports_Chart_Model extends Vtiger_Base_Model {
 abstract class Base_Chart extends Vtiger_Base_Model{
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var list<Vtiger_Field_Model>|null */
 	public $fieldModels;
+	/** @var list<Vtiger_Field_Model>|null */
 	public $groupByFieldModels;
+	/** @var bool|null */
 	public $isRecordCount;
+	/** @var Reports_Chart_Model */
 	public $parent;
+	/** @var ReportRun */
 	public $reportRun;
 
+	/**
+	 * @param Reports_Chart_Model $parent
+	 */
 	function __construct($parent) {
 		$this->setParent($parent);
 		$this->setReportRunObject();
@@ -92,21 +129,31 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 	}
 
 	/**
+	 * @param Reports_Chart_Model $parent
 	 * @return void
 	 */
 	function setParent($parent) {
 		$this->parent = $parent;
 	}
 
+	/**
+	 * @return Reports_Chart_Model
+	 */
 	function getParent() {
 		return $this->parent;
 	}
 
+	/**
+	 * @return Reports_Record_Model
+	 */
 	function getReportModel() {
 		$parent = $this->getParent();
 		return $parent->getParent();
 	}
 
+	/**
+	 * @return bool|null
+	 */
 	function isRecordCount() {
 		return $this->isRecordCount;
 	}
@@ -124,13 +171,20 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 	function setReportRunObject() {
 		$chartModel = $this->getParent();
 		$reportModel = $chartModel->getParent();
-		$this->reportRun = ReportRun::getInstance($reportModel->get('reportid'));
+		$this->reportRun = ReportRun::getInstance($reportModel->getId());
 	}
 
+	/**
+	 * @return ReportRun
+	 */
 	function getReportRunObject() {
 		return $this->reportRun;
 	}
 
+	/**
+	 * @param string $column
+	 * @return Vtiger_Field_Model|false|null
+	 */
 	function getFieldModelByReportColumnName($column) {
 		$fieldInfo = explode(':', $column);
 		$moduleFieldLabelInfo = explode('_', $fieldInfo[2]);
@@ -149,15 +203,20 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 		return false;
 	}
 
+	/**
+	 * @return list<Vtiger_Field_Model>|null
+	 */
 	function getQueryColumnsByFieldModel() {
 		return $this->fieldModels;
 	}
 
 	/**
+	 * @param string|list<string> $columns
 	 * @return void
 	 */
 	function setQueryColumns($columns) {
 		if($columns && is_string($columns)) $columns = array($columns);
+		$fieldModels = array();
 
 		if(is_array($columns)) {
 			foreach($columns as $column) {
@@ -204,10 +263,12 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 	}
 
 	/**
+	 * @param string|list<string> $columns
 	 * @return void
 	 */
 	function setGroupByColumns($columns) {
 		if($columns && is_string($columns)) $columns = array($columns);
+		$fieldModels = array();
 
 		if(is_array($columns)) {
 			foreach($columns as $column) {
@@ -242,13 +303,16 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 		if($fieldModels) $this->groupByFieldModels = $fieldModels;
 	}
 
+	/**
+	 * @return list<Vtiger_Field_Model>|null
+	 */
 	function getGroupbyColumnsByFieldModel() {
 		return $this->groupByFieldModels;
 	}
 
 	/**
 	 * Function returns sql column for group by fields
-	 * @param array $selectedfields - field info report format
+	 * @param list<string> $selectedfields - field info report format
 	 * @return string
 	 */
 	function getReportColumnSQL($selectedfields) {
@@ -265,7 +329,7 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 
 	/**
 	 * Function returns sql column for data fields
-	 * @param array $fieldInfo - field info report format
+	 * @param list<string> $fieldInfo - field info report format
 	 * @return string
 	 */
 	function getReportTotalColumnSQL($fieldInfo) {
@@ -276,8 +340,8 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 
 	/**
 	 * Function returns labels for aggregate functions
-	 * @param mixed $aggregateFunction
-	 * @return string
+	 * @param string $aggregateFunction
+	 * @return string|null
 	 */
 	function getAggregateFunctionLabel($aggregateFunction) {
 		switch($aggregateFunction) {
@@ -292,6 +356,7 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 	 * Function returns translated label for the field from report label
 	 * Report label format MODULE_FIELD_LABEL eg:Leads_Lead_Source
 	 * @param string $column
+	 * @return string
 	 */
 	function getTranslatedLabelFromReportLabel($column) {
 		$columnLabelInfo = explode('_', trim($column, '`'));
@@ -322,6 +387,9 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 		return $listURL;
 	}
 
+	/**
+	 * @return array<string, mixed>
+	 */
 	abstract function generateData();
 
 	/**
@@ -335,6 +403,8 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 		$advFilterSql = $reportModel->getAdvancedFilterSQL();
 
 		$queryColumnsByFieldModel = $this->getQueryColumnsByFieldModel();
+		$columns = null;
+		$groupByColumns = null;
 
 		if(is_array($queryColumnsByFieldModel)) {
 			foreach($queryColumnsByFieldModel as $field) {
@@ -386,7 +456,7 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 	/**
 	 * Function generate links
 	 * @param string $field - fieldname
-	 * @param mixed $value - value
+	 * @param string|null $value - value
 	 * @return string
 	 */
 	function generateLink($field, $value) {
@@ -482,6 +552,9 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 		return $this->getReportModel()->getName();
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	public function getDataTypes() {
 		$chartModel = $this->getParent();
 		$selectedDataFields = $chartModel->get('datafields');
@@ -503,9 +576,19 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 
 class PieChart extends Base_Chart {
 
+	/**
+	 * @return array<string, mixed>
+	 */
 	function generateData(){
 		$db = PearDatabase::getInstance();
 		$values = array();
+		$sector = null;
+		$sectorField = null;
+		$legend = null;
+		$legendField = null;
+		$picklistvaluesmap = null;
+		$labels = null;
+		$links = null;
 
 		$chartSQL = $this->getQuery();
 		$result = $db->pquery($chartSQL, array());
@@ -536,7 +619,7 @@ class PieChart extends Base_Chart {
 		$currencyRateAndSymbol = getCurrencySymbolandCRate($currentUserModel->currency_id);
 
 		if($legendField->getFieldDataType() == 'picklist' || $legendField->getFieldDataType() == 'multipicklist'){
-			$picklistvaluesmap = getAllPickListValues($legendField->getName(),$currentUserModel->getRole(), $db);
+			$picklistvaluesmap = getAllPickListValues($legendField->getName(),$currentUserModel->getRole());
 		}
 
 		$sector = trim($sector, '`'); // remove backticks from sector
@@ -616,8 +699,14 @@ class PieChart extends Base_Chart {
 }
 
 class VerticalbarChart extends Base_Chart {
+	/**
+	 * @return array<string, mixed>
+	 */
 	function generateData() {
 		$db = PearDatabase::getInstance();
+		$picklistValueMap = null;
+		$labels = null;
+		$groupByDataField = null;
 		$chartSQL = $this->getQuery();
 
 		$result = $db->pquery($chartSQL, array());
@@ -635,7 +724,7 @@ class VerticalbarChart extends Base_Chart {
 		foreach($groupByColumnsByFieldModel as $eachGroupByField) {
 			if($eachGroupByField->getFieldDataType() == 'picklist'){
 				$currentUserModel = Users_Record_Model::getCurrentUserModel();
-				$picklistValueMap[$eachGroupByField->getName()] = getAllPickListValues($eachGroupByField->getName(),$currentUserModel->getRole(), $db);
+				$picklistValueMap[$eachGroupByField->getName()] = getAllPickListValues($eachGroupByField->getName(),$currentUserModel->getRole());
 			}
 		}
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -732,6 +821,9 @@ class VerticalbarChart extends Base_Chart {
 		return $data;
 	}
 
+	/**
+	 * @return list<string>
+	 */
 	function getDataLabels() {
 		$dataLabels = array();
 		if($this->isRecordCount()) {
@@ -755,8 +847,8 @@ class VerticalbarChart extends Base_Chart {
 
 	/**
 	 * Functin to sort the report data by month order
-	 * @param mixed $data
-	 * @return mixed
+	 * @param array{labels: array<int, string>, values: array<int, mixed>, links: array<int, string>} $data
+	 * @return array{labels: array<int, string>, values: array<int, mixed>, links: array<int, string>}
 	 */
 	function sortReportByMonth($data) {
 		$sortedLabels = array();

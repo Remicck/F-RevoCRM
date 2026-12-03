@@ -55,6 +55,7 @@ function getFieldByReportLabel($module, $label, $mode = 'label') {
 }
 
 /**
+ * @param mixed $uitype
  * @return bool
  */
 function isReferenceUIType($uitype) {
@@ -70,6 +71,7 @@ function isReferenceUIType($uitype) {
 }
 
 /**
+ * @param string $reportColDetails
  * @return bool
  */
 function IsDateField($reportColDetails) {
@@ -85,12 +87,12 @@ function IsDateField($reportColDetails) {
  *
  * @global Users $current_user
  * @param ReportRun $report
- * @param Array $picklistArray
+ * @param array<int|string, mixed>|null $picklistArray
  * @param ADOFieldObject $dbField
- * @param Array $valueArray
- * @param String $fieldName
+ * @param array<int|string, string|null> $valueArray
+ * @param int|string $fieldName
  * @param bool|string $operation
- * @return String
+ * @return string|array{value: string, type: string|null}
  */
 function getReportFieldValue ($report, $picklistArray, $dbField, $valueArray, $fieldName, $operation = false) {
 	global $current_user, $default_charset;
@@ -101,6 +103,7 @@ function getReportFieldValue ($report, $picklistArray, $dbField, $valueArray, $f
 	list($module, $fieldLabel) = explode('_', $dbField->name, 2);
 	$fieldInfo = getFieldByReportLabel($module, $fieldLabel);
 	$fieldType = null;
+	$field = null;
 	$fieldvalue = $value;
 	if(!empty($fieldInfo)) {
 		$field = WebserviceField::fromArray($db, $fieldInfo);
@@ -224,7 +227,7 @@ function getReportFieldValue ($report, $picklistArray, $dbField, $valueArray, $f
 		if (!is_array($picklistArray[1]) || !is_array($picklistArray[1][$dbField->name])) {
 			$fieldvalue = str_replace(' |##| ', ', ', $value);
 		} else {
-			implode(', ', $translatedValueList);
+			$fieldvalue = implode(', ', $translatedValueList);
 		}
 	} elseif ($fieldType == 'double' && $operation != 'ExcelExport') {
         if($current_user->truncate_trailing_zeros == true)
@@ -268,6 +271,10 @@ function getReportFieldValue ($report, $picklistArray, $dbField, $valueArray, $f
 	return htmlentities($fieldvalue, ENT_QUOTES, $default_charset);
 }
 
+/**
+ * @param array<int|string, array{columns: array<int, array{columnname: string, comparator: string, value: string, column_condition: string}>, condition?: string}> $advFilterList
+ * @return array<int|string, array{columns: array<int, array{columnname: string, comparator: string, value: string, column_condition: string}>, condition?: string}>
+ */
 function transformAdvFilterListToDBFormat($advFilterList) {
     $db = PearDatabase::getInstance();
     foreach($advFilterList as $k => $columnConditions) {
@@ -328,7 +335,9 @@ function transformAdvFilterListToDBFormat($advFilterList) {
 }
 
 /**
- * @param bool|float|int $filterId
+ * @param array<int, array{0: string, 1: string, 2: string}>|null $searchParams
+ * @param int|string|false $filterId
+ * @return string|false
  */
 function getReportSearchCondition($searchParams, $filterId) {
 	if (!empty($searchParams)) {

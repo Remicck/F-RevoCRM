@@ -15,6 +15,9 @@ class Reports_DetailAjax_Action extends Vtiger_BasicAjax_Action{
 		$this->exposeMethod('getRecordsCount');
 	}
 	
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');

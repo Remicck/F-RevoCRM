@@ -29,11 +29,14 @@ require_once('vtlib/Vtiger/PDF/TCPDF.php');
  */
 class ReportRunQueryDependencyMatrix {
 
+	/** @var array<string, list<string>> */
 	protected $matrix = array();
+	/** @var array<string, list<string>>|null */
 	protected $computedMatrix = null;
 
 	/**
 	 * @param string $table
+	 * @param list<string> $dependents
 	 * @return void
 	 */
 	function setDependency($table, array $dependents) {
@@ -55,6 +58,7 @@ class ReportRunQueryDependencyMatrix {
 
 	/**
 	 * @param string $table
+	 * @return list<string>
 	 */
 	function getDependents($table) {
 		$this->computeDependencies();
@@ -74,6 +78,11 @@ class ReportRunQueryDependencyMatrix {
 		}
 	}
 
+	/**
+	 * @param string $key
+	 * @param list<string> $values
+	 * @return list<string>
+	 */
 	protected function computeDependencyForKey($key, $values) {
 		$merged = array();
 		foreach ($values as $value) {
@@ -87,19 +96,32 @@ class ReportRunQueryDependencyMatrix {
 
 }
 
+/**
+ * @phpstan-import-type AdvFilterGroup from ReportRun
+ */
 class ReportRunQueryPlanner {
 
 	// Turn-off the query planning to revert back - backward compatiblity
+	/** @var bool */
 	protected $disablePlanner = false;
+	/** @var array<string, string> */
 	protected $tables = array();
+	/** @var array<string, array{query: string, keycolumns: array<string>, module: string|null}> */
 	protected $tempTables = array();
+	/** @var bool */
 	protected $tempTablesInitialized = false;
 	// Turn-off in case the query result turns-out to be wrong.
+	/** @var bool */
 	protected $allowTempTables = false;
+	/** @var string */
 	protected $tempTablePrefix = 'vtiger_reptmptbl_';
+	/** @var int */
 	protected static $tempTableCounter = 0;
+	/** @var bool */
 	protected $registeredCleanup = false;
-	var $reportRun = false;
+	/** @var ReportRun */
+	var $reportRun;
+	/** @var string|false|null */
 	protected $reportJoinColumn = false;
 
 	/**
@@ -113,7 +135,7 @@ class ReportRunQueryPlanner {
 
 	/**
 	 * @param string $table
-	 * @param ReportRunQueryDependencyMatrix|null $dependencies
+	 * @param ReportRunQueryDependencyMatrix|list<string>|null $dependencies
 	 * @return bool
 	 */
 	function requireTable($table, $dependencies = null) {
@@ -140,6 +162,9 @@ class ReportRunQueryPlanner {
 		return false;
 	}
 
+	/**
+	 * @return array<string, string>
+	 */
 	function getTables() {
 		return $this->tables;
 	}
@@ -153,7 +178,9 @@ class ReportRunQueryPlanner {
 
 	/**
 	 * @param string $query
+	 * @param string|list<string> $keyColumns
 	 * @param string|null $module
+	 * @return string
 	 */
 	function registerTempTable($query, $keyColumns, $module = null) {
 		if ($this->allowTempTables && !$this->disablePlanner) {
@@ -181,7 +208,7 @@ class ReportRunQueryPlanner {
 
 				$this->tempTables[$uniqueName] = array(
 					'query' => $query,
-					'keycolumns' => is_array($keyColumns) ? array_unique($keyColumns) : array($keyColumns),
+					'keycolumns' => array_unique($keyColumns),
 					'module' => $module
 				);
 			}
@@ -247,7 +274,7 @@ class ReportRunQueryPlanner {
 	 * Function to get report condition query for generating temporary table based on condition given on report.
 	 * It generates condition query by considering fields of $module's base table or vtiger_crmentity table fields.
 	 * It doesn't add condition for reference fields in query.
-	 * @param String $module Module name for which temporary table is generated (Reports secondary module)
+	 * @param string|null $module Module name for which temporary table is generated (Reports secondary module)
 	 * @return string Returns condition query for generating temporary table.
 	 */
 	function getReportConditions($module) {
@@ -256,8 +283,11 @@ class ReportRunQueryPlanner {
 		$moduleBaseTable = $moduleModel->get('basetable');
 		$reportId = $this->reportRun->reportid;
 		if (isset($_REQUEST['mode']) && $_REQUEST['mode'] == 'generate') {
+			/** @var string $advanceFilter */
 			$advanceFilter = $_REQUEST['advanced_filter'];
-			$advfilterlist = transformAdvFilterListToDBFormat(json_decode($advanceFilter, true));
+			/** @var array<int|string, array{columns: array<int, array{columnname: string, comparator: string, value: string, column_condition: string}>, condition?: string}> $decodedAdvanceFilter */
+			$decodedAdvanceFilter = json_decode($advanceFilter, true);
+			$advfilterlist = transformAdvFilterListToDBFormat($decodedAdvanceFilter);
 		} else {
 			$advfilterlist = $this->reportRun->getAdvFilterList($reportId);
 		}
@@ -308,50 +338,80 @@ class ReportRunQueryPlanner {
 			$newAdvFilterList[$lastConditionsGrpKey]['condition'] = '';
 		}
 
+		/** @var array<int|string, AdvFilterGroup> $newAdvFilterList */
 		$advfiltersql = $this->reportRun->generateAdvFilterSql($newAdvFilterList);
-		if ($advfiltersql && !empty($advfiltersql)) {
+		if ($advfiltersql) {
 			$advfiltersql = ' AND ' . $advfiltersql;
 		}
 		return $advfiltersql;
 	}
 
 	/**
+	 * @param string|null $reportJoinColumn
 	 * @return void
 	 */
 	function setReportJoinColumn($reportJoinColumn) {
 		$this->reportJoinColumn = $reportJoinColumn;
 	}
+	/**
+	 * @return string|false|null
+	 */
 	function getReportJoinColumn() {
 		return $this->reportJoinColumn;
 	}
 }
 
+/**
+ * @phpstan-type AdvFilterColumn array{columnname: string, comparator: string, value: string, column_condition: string}
+ * @phpstan-type AdvFilterGroup array{columns: array<int, AdvFilterColumn>, condition?: string}
+ */
 class ReportRun extends CRMEntity {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var array<string, string>|null */
 	public $labelMapping;
 
 	// Maximum rows that should be emitted in HTML view.
+	/** @var int */
 	static $HTMLVIEW_MAX_ROWS = 1000;
+	/** @var int|string */
 	var $reportid;
+	/** @var string */
 	var $primarymodule;
+	/** @var string */
 	var $secondarymodule;
-	var $orderbylistsql;
-	var $orderbylistcolumns;
+	/** @var string */
+	var $orderbylistsql = '';
+	/** @var list<string> */
+	var $orderbylistcolumns = array();
+	/** @var mixed */
 	var $selectcolumns;
+	/** @var mixed */
 	var $groupbylist;
+	/** @var string */
 	var $reporttype;
+	/** @var string */
 	var $reportname;
+	/** @var array<string, string>|null */
 	var $totallist;
+	/** @var array<string, string>|false */
 	var $_groupinglist = false;
+	/** @var list<string>|false|null */
     var $_groupbycondition = false;
+	/** @var string|false */
     var $_reportquery = false;
+	/** @var bool */
     var $_tmptablesinitialized = false;
+	/** @var array<string, string>|false */
 	var $_columnslist = false;
+	/** @var array<string, string>|false */
 	var $_stdfilterlist = false;
+	/** @var array<string, string>|false|null */
 	var $_columnstotallist = false;
+	/** @var string|false */
 	var $_advfiltersql = false;
 	// All UItype 72 fields are added here so that in reports the values are append currencyId::value
+	/** @var list<string> */
 	var $append_currency_symbol_to_value = array('Products_Unit_Price', 'Services_Price',
 		'Invoice_Total', 'Invoice_Sub_Total', 'Invoice_Pre_Tax_Total', 'Invoice_S&H_Amount', 'Invoice_Discount_Amount', 'Invoice_Adjustment',
 		'Quotes_Total', 'Quotes_Sub_Total', 'Quotes_Pre_Tax_Total', 'Quotes_S&H_Amount', 'Quotes_Discount_Amount', 'Quotes_Adjustment',
@@ -359,15 +419,21 @@ class ReportRun extends CRMEntity {
 		'PurchaseOrder_Total', 'PurchaseOrder_Sub_Total', 'PurchaseOrder_Pre_Tax_Total', 'PurchaseOrder_S&H_Amount', 'PurchaseOrder_Discount_Amount', 'PurchaseOrder_Adjustment',
 		'Invoice_Received', 'PurchaseOrder_Paid', 'Invoice_Balance', 'PurchaseOrder_Balance'
 	);
+	/** @var list<string> */
 	var $ui10_fields = array();
+	/** @var list<string> */
 	var $ui101_fields = array();
+	/** @var array<string, list<string>> */
 	var $groupByTimeParent = array('Quarter' => array('Year'),
 		'Month' => array('Year')
 	);
+	/** @var ReportRunQueryPlanner */
 	var $queryPlanner = null;
-	protected static $instances = false;
+	/** @var array<int|string, ReportRun> */
+	protected static $instances = array();
 	// Added to support line item fields calculation, if line item fields
 	// are selected then module fields cannot be selected and vice versa
+	/** @var bool */
 	var $lineItemFieldsInCalculation = false;
 
 	/** Function to set reportid,primarymodule,secondarymodule,reporttype,reportname, for given reportid
@@ -396,6 +462,10 @@ class ReportRun extends CRMEntity {
             self::__construct($reportid);
 	}
 
+	/**
+	 * @param int|string $reportid
+	 * @return ReportRun
+	 */
 	public static function getInstance($reportid) {
 		if (!isset(self::$instances[$reportid])) {
 			self::$instances[$reportid] = new ReportRun($reportid);
@@ -413,6 +483,7 @@ class ReportRun extends CRMEntity {
 	 *
 	 * @param string $outputformat
 	 * @param int|string $reportid
+	 * @return array<string, string>
 	 */
 	function getQueryColumnsList($reportid, $outputformat = '') {
 		// Have we initialized information already?
@@ -429,9 +500,14 @@ class ReportRun extends CRMEntity {
 		$ssql .= " order by vtiger_selectcolumn.columnindex";
 		$result = $adb->pquery($ssql, array($reportid));
 		$permitted_fields = Array();
+		$columnslist = array();
 
         $selectedModuleFields = array();
         require('user_privileges/user_privileges_'.$current_user->id.'.php');
+		/**
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 */
 		while ($columnslistrow = $adb->fetch_array($result)) {
 			$fieldname = "";
 			$fieldcolname = $columnslistrow["columnname"];
@@ -462,7 +538,7 @@ class ReportRun extends CRMEntity {
 
 			$targetTableName = $tablename;
 
-			$fieldlabel = trim(preg_replace("/$module/", " ", $selectedfields[2], 1));
+			$fieldlabel = trim((string) preg_replace("/$module/", " ", $selectedfields[2], 1));
 			$mod_arr = explode('_', $fieldlabel);
 			$fieldlabel = trim(str_replace("_", " ", $fieldlabel));
 			//modified code to support i18n issue
@@ -560,6 +636,7 @@ class ReportRun extends CRMEntity {
 		if ($module != $this->primarymodule) {
 			$emailTableName .="Emails";
 		}
+		$columnSQL = '';
 
 		if ($selectedfields[0] == 'vtiger_inventoryproductrel') {
 
@@ -581,9 +658,7 @@ class ReportRun extends CRMEntity {
 				$columnSQL = $selectedfields[0] . 'tmp' . $module . ".$selectedfields[1] AS '" . decode_html($header_label) . "'";
 				$this->queryPlanner->addTable($selectedfields[0] . $module);
 			} else {
-				if($selectedfields[0] == 'vtiger_inventoryproductrel'){
-					$selectedfields[0] = $selectedfields[0]. 'tmp';
-				}
+				$selectedfields[0] = $selectedfields[0]. 'tmp';
 				$columnSQL = $selectedfields[0] . $module . ".$selectedfields[1] AS '" . decode_html($header_label) . "'";
 				$this->queryPlanner->addTable($selectedfields[0] . $module);
 			}
@@ -752,6 +827,7 @@ class ReportRun extends CRMEntity {
 	 *  @ param $module : Type string
 	 *  returns permitted fields in array format
 	 * @param string $module
+	 * @return list<string>
 	 */
 	function getaccesfield($module) {
 		global $current_user;
@@ -810,6 +886,7 @@ class ReportRun extends CRMEntity {
 		$fieldName = $selectedfields[3];
 		list($moduleName, $fieldLabel) = explode('_', $moduleFieldLabel, 2);
 		$fieldInfo = getFieldByReportLabel($moduleName, $fieldLabel);
+		$queryColumn = '';
 
 		if ($moduleName == 'ModComments' && $fieldName == 'creator') {
 			$concatSql = getSqlForNameInDisplayFormat(array('first_name' => 'vtiger_usersModComments.first_name',
@@ -849,6 +926,8 @@ class ReportRun extends CRMEntity {
 
 		$result = $adb->pquery($ssql, array($reportid));
 		$noofrows = $adb->num_rows($result);
+		$sSQL = '';
+		$sSQLList = array();
 
 		if ($this->orderbylistsql != "") {
 			$sSQL .= $this->orderbylistsql . ", ";
@@ -884,6 +963,8 @@ class ReportRun extends CRMEntity {
 	 *  @ param $comparator : Type String
 	 *  @ param $value : Type String
 	 *  returns the check query for the comparator
+	 * @param string $comparator
+	 * @param string $value
 	 * @param string $datatype
 	 * @param string $columnName
 	 * @return string
@@ -894,6 +975,8 @@ class ReportRun extends CRMEntity {
 		$value = html_entity_decode(trim($value), ENT_QUOTES, $default_charset);
 		$value_len = strlen($value);
 		$is_field = false;
+		$temp = '';
+		$rtvalue = '';
 		if ($value_len > 1 && $value[0] == '$' && $value[$value_len - 1] == '$') {
 			$temp = str_replace('$', '', $value);
 			$is_field = true;
@@ -910,7 +993,7 @@ class ReportRun extends CRMEntity {
 				$rtvalue = " is NULL";
 			} elseif (trim($value) != "") {
 				$rtvalue = " = " . $adb->quote($value);
-			} elseif (trim($value) == "" && $datatype == "V") {
+			} elseif ($datatype == "V") {
 				$rtvalue = " = " . $adb->quote($value);
 			} else {
 				$rtvalue = " is NULL";
@@ -924,7 +1007,7 @@ class ReportRun extends CRMEntity {
 					$rtvalue = " <> " . $adb->quote($value) . " OR " . $columnName . " IS NULL ";
 				else
 					$rtvalue = " <> " . $adb->quote($value);
-			}elseif (trim($value) == "" && $datatype == "V") {
+			}elseif ($datatype == "V") {
 				$rtvalue = " <> " . $adb->quote($value);
 			} else {
 				$rtvalue = " is NOT NULL";
@@ -971,6 +1054,7 @@ class ReportRun extends CRMEntity {
 	/** Function to get field that is to be compared in query form for the given Comparator and field
 	 *  @ param $field : field
 	 *  returns the value for the comparator
+	 * @param string $field
 	 * @return string
 	 */
 	function getFilterComparedField($field) {
@@ -1031,6 +1115,8 @@ class ReportRun extends CRMEntity {
 	 * 				      	     )
 	 *
 	 * @param int|string $reportid
+	 * @param bool $forClickThrough
+	 * @return array<int, AdvFilterGroup>
 	 */
 	function getAdvFilterList($reportid, $forClickThrough = false) {
 		global $adb, $log;
@@ -1059,6 +1145,7 @@ class ReportRun extends CRMEntity {
 				continue;
 
 			while ($relcriteriarow = $adb->fetch_array($result)) {
+				/** @var array<string, string> $relcriteriarow */
 				if($relcriteriarow["comparator"] === "own"){
 					$currentUser = Users_Record_Model::getCurrentUserModel();
 					$currentUserName = decode_html($currentUser->getName());
@@ -1092,6 +1179,7 @@ class ReportRun extends CRMEntity {
 	}
 
 	/**
+	 * @param array<int|string, AdvFilterGroup> $advfilterlist
 	 * @return string
 	 */
 	function generateAdvFilterSql($advfilterlist) {
@@ -1099,11 +1187,13 @@ class ReportRun extends CRMEntity {
 		global $adb;
 
 		$advfiltersql = "";
+		$fieldvalue = '';
+		$tableColumnSql = '';
 		$customView = new CustomView();
 		$dateSpecificConditions = $customView->getStdFilterConditions();
 		$specialDateComparators = array('yesterday', 'today', 'tomorrow');
 		foreach ($advfilterlist as $groupindex => $groupinfo) {
-			$groupcondition = $groupinfo['condition'];
+			$groupcondition = $groupinfo['condition'] ?? null;
 			$groupcolumns = $groupinfo['columns'];
 
 			if (php7_count($groupcolumns) > 0) {
@@ -1216,7 +1306,7 @@ class ReportRun extends CRMEntity {
 								}
 							}
 
-							if ($value != null && $value != '') {
+							if ($value != null) {
 								if ($comparator == 'e' || $comparator == 'n') {
 									$dateTimeComponents = explode(' ', $value);
 									$dateTime = new DateTime($dateTimeComponents[0] . ' ' . '00:00:00');
@@ -1281,7 +1371,7 @@ class ReportRun extends CRMEntity {
 									$advfiltergroupsql .= ' ' . $columncondition . ' ';
 								}
 								$this->queryPlanner->addTable($selectedFields[0]);
-							} else if ($value == '') {
+							} else {
 								$sqlComparator = $this->getAdvComparator($comparator, $value, 'DT');
 								if($sqlComparator) {
 									$advfiltergroupsql .= " ".$selectedFields[0].".".$selectedFields[1].$sqlComparator;
@@ -1349,7 +1439,7 @@ class ReportRun extends CRMEntity {
 						} else {
 							$valuearray = array($value);
 						}
-						if (isset($valuearray) && php7_count($valuearray) > 1 && $comparator != 'bw') {
+						if (php7_count($valuearray) > 1 && $comparator != 'bw') {
 
 							$advcolumnsql = "";
 							for ($n = 0; $n < php7_count($valuearray); $n++) {
@@ -1417,7 +1507,7 @@ class ReportRun extends CRMEntity {
 								$secondaryModules = explode(':', $this->secondarymodule);
 								$firstSecondaryModule = "vtiger_users" . $secondaryModules[0];
 								$secondSecondaryModule = "vtiger_users" . $secondaryModules[1];
-								if (($firstSecondaryModule && $firstSecondaryModule == $selectedfields[0]) || ($secondSecondaryModule && $secondSecondaryModule == $selectedfields[0])) {
+								if ($firstSecondaryModule == $selectedfields[0] || $secondSecondaryModule == $selectedfields[0]) {
 									$module_from_tablename = str_replace("vtiger_users", "", $selectedfields[0]);
 									$moduleInstance = CRMEntity::getInstance($module_from_tablename);
 									$fieldvalue = " trim(case when (" . $selectedfields[0] . ".last_name NOT LIKE '') then " . $concatSql . " else vtiger_groups" . $module_from_tablename . ".groupname end) " . $this->getAdvComparator($comparator, trim($value), $datatype);
@@ -1550,6 +1640,7 @@ class ReportRun extends CRMEntity {
 
 	/**
 	 * @param int|string $reportid
+	 * @return string
 	 */
 	function getAdvFilterSql($reportid) {
 		// Have we initialized information already?
@@ -1575,6 +1666,7 @@ class ReportRun extends CRMEntity {
 	 * 				      	     )
 	 *
 	 * @param int|string $reportid
+	 * @return array<string, string>
 	 */
 	function getStdFilterList($reportid) {
 		// Have we initialized information already?
@@ -1664,8 +1756,14 @@ class ReportRun extends CRMEntity {
 	 *  @ param $enddate : Type String
 	 *  This function returns  $stdfilterlist Array($columnname => $tablename:$columnname:$fieldlabel=>$tablename.$columnname 'between' $startdate 'and' $enddate)
 	 *
+	 * @param string $filtercolumn
+	 * @param string $filter
+	 * @param string $startdate
+	 * @param string $enddate
+	 * @return array<string, string>|null
 	 */
 	function RunTimeFilter($filtercolumn, $filter, $startdate, $enddate) {
+		$stdfilterlist = null;
 		if ($filtercolumn != "none") {
 			$selectedfields = explode(":", $filtercolumn);
 			if ($selectedfields[0] == "vtiger_crmentity" . $this->primarymodule)
@@ -1692,6 +1790,8 @@ class ReportRun extends CRMEntity {
 	 *  @ param $advft_criteria_groups : Type Array
 	 *  This function returns  $advfiltersql
 	 *
+	 * @param array<int|string, array{columnname: string, comparator: string, value: string, columncondition: string, groupid: int|string}|null> $advft_criteria
+	 * @param array<int|string, array{groupcondition: string}|null> $advft_criteria_groups
 	 * @return string
 	 */
 	function RunTimeAdvFilter($advft_criteria, $advft_criteria_groups) {
@@ -1734,7 +1834,7 @@ class ReportRun extends CRMEntity {
 
 				$specialDateConditions = Vtiger_Functions::getSpecialDateTimeCondtions();
 				$temp_val = explode(",", $adv_filter_value);
-				if (($column_info[4] == 'D' || ($column_info[4] == 'T' && $column_info[1] != 'time_start' && $column_info[1] != 'time_end') || ($column_info[4] == 'DT')) && ($column_info[4] != '' && $adv_filter_value != '' ) && !in_array($adv_filter_comparator, $specialDateConditions)) {
+				if (($column_info[4] == 'D' || ($column_info[4] == 'T' && $column_info[1] != 'time_start' && $column_info[1] != 'time_end') || ($column_info[4] == 'DT')) && $adv_filter_value != '' && !in_array($adv_filter_comparator, $specialDateConditions)) {
 					$val = Array();
 					for ($x = 0; $x < php7_count($temp_val); $x++) {
 						if ($column_info[4] == 'D') {
@@ -1799,6 +1899,7 @@ class ReportRun extends CRMEntity {
 
 		$result = $adb->pquery($sreportstdfiltersql, array($reportid));
 		$noofrows = $adb->num_rows($result);
+		$sSQL = '';
 
 		for ($i = 0; $i < $noofrows; $i++) {
 			$fieldcolname = $adb->query_result($result, $i, "datecolumnname");
@@ -1844,6 +1945,7 @@ class ReportRun extends CRMEntity {
 	 *  @ param $type : Type String
 	 *  returns the $datevalue Array in the given format
 	 * 		$datevalue = Array(0=>$startdate,1=>$enddate)
+	 * @param string $type
 	 * @return list<string>
 	 */
 	function getStandarFiltersStartAndEndDate($type) {
@@ -1868,7 +1970,7 @@ class ReportRun extends CRMEntity {
 			$lastweek0 = date("Y-m-d", (int) strtotime("-1 week $userPeferredDayOfTheWeek"));
 		else
 			$lastweek0 = date("Y-m-d", (int) strtotime("-2 week $userPeferredDayOfTheWeek"));
-		$prvDay = date('l', (int) strtotime(date('Y-m-d', (int) strtotime('-1 day', strtotime($lastweek0)))));
+		$prvDay = date('l', (int) strtotime(date('Y-m-d', (int) strtotime('-1 day', (int) strtotime($lastweek0)))));
 		$lastweek1 = date("Y-m-d", (int) strtotime("-1 week $prvDay"));
 
 		// (This Week) If Today is "Sunday" then "-1 week Sunday" will give last week Sunday date
@@ -1876,7 +1978,7 @@ class ReportRun extends CRMEntity {
 			$thisweek0 = date("Y-m-d", (int) strtotime("-0 week $userPeferredDayOfTheWeek"));
 		else
 			$thisweek0 = date("Y-m-d", (int) strtotime("-1 week $userPeferredDayOfTheWeek"));
-		$prvDay = date('l', (int) strtotime(date('Y-m-d', (int) strtotime('-1 day', strtotime($thisweek0)))));
+		$prvDay = date('l', (int) strtotime(date('Y-m-d', (int) strtotime('-1 day', (int) strtotime($thisweek0)))));
 		$thisweek1 = date("Y-m-d", (int) strtotime("this $prvDay"));
 
 		// (Next Week) If Today is "Sunday" then "this Sunday" will give Today's date
@@ -1884,7 +1986,7 @@ class ReportRun extends CRMEntity {
 			$nextweek0 = date("Y-m-d", (int) strtotime("+1 week $userPeferredDayOfTheWeek"));
 		else
 			$nextweek0 = date("Y-m-d", (int) strtotime("this $userPeferredDayOfTheWeek"));
-		$prvDay = date('l', (int) strtotime(date('Y-m-d', (int) strtotime('-1 day', strtotime($nextweek0)))));
+		$prvDay = date('l', (int) strtotime(date('Y-m-d', (int) strtotime('-1 day', (int) strtotime($nextweek0)))));
 		$nextweek1 = date("Y-m-d", (int) strtotime("+1 week $prvDay"));
 
 		$next7days = date("Y-m-d", (int) mktime(0, 0, 0, (int) date("m"), (int) date("d") + 6, (int) date("Y")));
@@ -1928,7 +2030,7 @@ class ReportRun extends CRMEntity {
 			$pFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 6, 30, (int) date("Y")));
 			$cFq = date("Y-m-d", (int) mktime(0, 0, 0, 7, 1, (int) date("Y")));
 			$cFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 9, 30, (int) date("Y")));
-		} else if (date("m") > 9 and date("m") <= 12) {
+		} else {
 			$nFq = date("Y-m-d", (int) mktime(0, 0, 0, 1, 1, (int) date("Y") + 1));
 			$nFq1 = date("Y-m-d", (int) mktime(0, 0, 0, 3, 31, (int) date("Y") + 1));
 			$pFq = date("Y-m-d", (int) mktime(0, 0, 0, 7, 1, (int) date("Y")));
@@ -2063,6 +2165,7 @@ class ReportRun extends CRMEntity {
 	 * 				   $tablename2:$columnname2:$fieldlabel2:fieldname2:typeofdata2=>$tablename2:$columnname2 $sorder)
 	 * This function also sets the return value in the class variable $this->groupbylist
 	 * @param int|string $reportid
+	 * @return array<string, string>
 	 */
 	function getGroupingList($reportid) {
 		global $adb;
@@ -2154,6 +2257,8 @@ class ReportRun extends CRMEntity {
 	/** function to replace special characters
 	 *  @ param $selectedfield : type string
 	 *  this returns the string for grouplist
+	 * @param string $selectedfield
+	 * @return string
 	 */
 	function replaceSpecialChar($selectedfield) {
 		$selectedfield = decode_html(decode_html($selectedfield));
@@ -2183,6 +2288,8 @@ class ReportRun extends CRMEntity {
 
 		$result = $adb->pquery($sreportsortsql, array($reportid));
 		$noofrows = $adb->num_rows($result);
+		$n = 0;
+		$sSQL = '';
 
 		for ($i = 0; $i < $noofrows; $i++) {
 			$fieldcolname = $adb->query_result($result, $i, "columnname");
@@ -2259,15 +2366,23 @@ class ReportRun extends CRMEntity {
 	 * Fix for Case :- Report with One Primary Module, and Two Secondary modules, let's say for one of the
 	 * secondary module, non-admin user don't have permission, then reports is not showing the record even
 	 * the user has permission for another seconday module.
-	 * @param mixed $module
-	 * @param mixed $user
-	 * @param mixed $scope
-	 * @return mixed $query
+	 * @param string $module
+	 * @param Users $user
+	 * @param string $scope
+	 * @return string $query
 	 */
 	function getReportsNonAdminAccessControlQuery($module, $user, $scope = '') {
 		require('user_privileges/user_privileges_' . $user->id . '.php');
 		require('user_privileges/sharing_privileges_' . $user->id . '.php');
+		/**
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 * @var array<int, int> $defaultOrgSharingPermission
+		 * @var string $current_user_parent_role_seq
+		 * @var array<int, int|string> $current_user_groups
+		 */
 		$query = ' ';
+		$tableName = '';
 		$tabId = getTabid($module);
 		if ($is_admin == false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1 && $defaultOrgSharingPermission[$tabId] == 3) {
 			$sharingRuleInfoVariable = $module . '_share_read_permission';
@@ -2286,7 +2401,8 @@ class ReportRun extends CRMEntity {
 				$module = getTabModuleName($sharedTabId);
 				if ($module == "Calendar") {
 					// For calendar we have some special case to check like, calendar shared type
-					$moduleInstance = CRMEntity::getInstance($module);
+					/** @var Activity $moduleInstance */
+					$moduleInstance = CRMEntity::getInstance('Calendar');
 					$query = $moduleInstance->getReportsNonAdminAccessControlQuery($tableName, $tabId, $user, $current_user_parent_role_seq, $current_user_groups);
 				} else {
 					$query = $this->getNonAdminAccessQuery($module, $user, $current_user_parent_role_seq, $current_user_groups);
@@ -2315,6 +2431,7 @@ class ReportRun extends CRMEntity {
 	 */
 	function getReportsQuery($module, $type = '') {
 		global $log, $current_user, $adb;
+		$query = '';
 		$secondary_module = "'";
 		$secondary_module .= str_replace(":", "','", $this->secondarymodule);
 		$secondary_module .="'";
@@ -3041,6 +3158,7 @@ class ReportRun extends CRMEntity {
 			$event_tableName = 'vt_tmp_u'.$currentUserModel->id.'_t'.$tabId.'_events';
 			if(!$currentUserModel->isAdminUser()
 				&& stripos($query, $event_tableName) && stripos($query, $task_tableName)) {
+				/** @var Activity $moduleFocus */
 				$moduleFocus = CRMEntity::getInstance('Calendar');
 				$scope = '';
 				if(in_array('Calendar', $secondarymodule)) $scope = 'Calendar';
@@ -3064,6 +3182,8 @@ class ReportRun extends CRMEntity {
 	 * @param bool $startLimit
 	 * @param bool $endLimit
 	 * @param int|string $reportid
+	 * @param string|false|null $filtersql
+	 * @return string
 	 */
 	function sGetSQLforReport($reportid, $filtersql, $type = '', $chartReport = false, $startLimit = false, $endLimit = false) {
 		global $log;
@@ -3083,25 +3203,20 @@ class ReportRun extends CRMEntity {
 		//Fix for ticket #4915.
 		$selectlist = $columnlist;
 		//columns list
-		if (isset($selectlist)) {
-			$selectedcolumns = implode(", ", $selectlist);
-			if ($chartReport == true) {
-				$selectedcolumns .= ", count(*) AS 'groupby_count'";
-			}
+		$selectedcolumns = implode(", ", $selectlist);
+		if ($chartReport == true) {
+			$selectedcolumns .= ", count(*) AS 'groupby_count'";
 		}
 		//groups list
-		if (isset($groupslist)) {
-			$groupsquery = implode(", ", $groupslist);
-		}
+		$groupsquery = implode(", ", $groupslist);
 		if (isset($groupTimeList)) {
 			$groupTimeQuery = implode(", ", $groupTimeList);
 		}
 
 		//standard list
-		if (isset($stdfilterlist)) {
-			$stdfiltersql = implode(", ", $stdfilterlist);
-		}
+		$stdfiltersql = implode(", ", $stdfilterlist);
 		//columns to total list
+		$columnstotalsql = '';
 		if (isset($columnstotallist)) {
 			$columnstotalsql = implode(", ", $columnstotallist);
 		}
@@ -3211,6 +3326,7 @@ class ReportRun extends CRMEntity {
 	 * @param bool $startLimit
 	 * @param bool $endLimit
 	 * @param string|bool $operation
+	 * @param string|false|null $filtersql
 	 */
 	// Performance Optimization: Added parameter directOutput to avoid building big-string!
 	function GenerateReport($outputformat, $filtersql, $directOutput = false, $startLimit = false, $endLimit = false, $operation = false) {
@@ -3218,8 +3334,14 @@ class ReportRun extends CRMEntity {
 		global $modules, $app_strings;
 		global $mod_strings, $current_language;
 		require('user_privileges/user_privileges_' . $current_user->id . '.php');
+		/**
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 */
 		$modules_selected = array();
 		$modules_selected[] = $this->primarymodule;
+		$sec_modules = null;
+		$picklistarray = null;
 		if (!empty($this->secondarymodule)) {
 			$sec_modules = split(":", $this->secondarymodule);
 			for ($i = 0; $i < php7_count($sec_modules); $i++) {
@@ -3229,6 +3351,7 @@ class ReportRun extends CRMEntity {
 		static $mod_query_details = array();
 
 		$userCurrencyInfo = getCurrencySymbolandCRate($current_user->currency_id);
+		/** @var string $userCurrencySymbol */
 		$userCurrencySymbol = $userCurrencyInfo['symbol'];
 
 		// Update Reference fields list list
@@ -3331,6 +3454,11 @@ class ReportRun extends CRMEntity {
 					$y = $adb->num_fields($result);
 					$custom_field_values = $adb->fetch_array($result);
 
+					$mod_query = null;
+					$module_name = null;
+					$field = null;
+					$uitype_arr = array();
+					$totclmnflds = array();
 					foreach ($this->totallist as $key => $value) {
 						$fieldlist = explode(":", $key);
 						$key = $fieldlist[1] . '_' . $fieldlist[2];
@@ -3505,6 +3633,11 @@ class ReportRun extends CRMEntity {
 					$y = $adb->num_fields($result);
 					$custom_field_values = $adb->fetch_array($result);
 
+					$mod_query = null;
+					$module_name = null;
+					$field = null;
+					$uitype_arr = array();
+					$totclmnflds = array();
 					foreach ($this->totallist as $key => $value) {
 						$fieldlist = explode(':', $key);
 						$key = $fieldlist[1].'_'.$fieldlist[2];
@@ -3709,6 +3842,7 @@ class ReportRun extends CRMEntity {
 			return $totalpdf;
 		} elseif ($outputformat == "TOTALHTML") {
 			$escapedchars = Array('_SUM', '_AVG', '_MIN', '_MAX');
+			$coltotalhtml = null;
 			$sSQL = $this->sGetSQLforReport($this->reportid, $filtersql, "COLUMNSTOTOTAL");
 
 			static $modulename_cache = array();
@@ -3728,6 +3862,12 @@ class ReportRun extends CRMEntity {
 					}
 					// END
 
+					$mod_query = null;
+					$module_name = null;
+					$field = null;
+					$uitype_arr = array();
+					$totclmnflds = array();
+					$fieldlabel = '';
 					foreach ($this->totallist as $key => $value) {
 						$fieldlist = explode(":", $key);
 
@@ -3838,14 +3978,22 @@ class ReportRun extends CRMEntity {
 			}
 			return $coltotalhtml;
 		} elseif ($outputformat == "PRINT") {
+			/** @var array{data: array<int, array<string, string>>, count: int} $reportData */
 			$reportData = $this->GenerateReport('PDF', $filtersql);
-			if (is_array($reportData) && $reportData['count'] > 0) {
+			if ($reportData['count'] > 0) {
 				$data = $reportData['data'];
 				$noofrows = $reportData['count'];
+				$header = '';
+				$valtemplate = '';
+				$includedUnderbarLabels = array();
+				$groupByFieldNames = array();
+				$firstField = '';
+				$secondField = '';
+				$thirdField = '';
 				$firstRow = reset($data);
 				$headers = array_keys($firstRow);
 				foreach ($headers as $headerName) {
-					if ($headerName == 'ACTION' || $headerName == vtranslate('LBL_ACTION', $this->primarymodule) || $headerName == vtranslate($this->primarymodule, $this->primarymodule) . " " . vtranslate('LBL_ACTION', $this->primarymodule) || $headerName == vtranslate('LBL ACTION', $this->primarymodule) || $key == vtranslate($this->primarymodule, $this->primarymodule) . " " . vtranslate('LBL ACTION', $this->primarymodule)) {
+					if ($headerName == 'ACTION' || $headerName == vtranslate('LBL_ACTION', $this->primarymodule) || $headerName == vtranslate($this->primarymodule, $this->primarymodule) . " " . vtranslate('LBL_ACTION', $this->primarymodule) || $headerName == vtranslate('LBL ACTION', $this->primarymodule) || $headerName == vtranslate($this->primarymodule, $this->primarymodule) . " " . vtranslate('LBL ACTION', $this->primarymodule)) {
 						continue;
 					}
 					$header .= '<th>' . $headerName . '</th>';
@@ -3961,6 +4109,7 @@ class ReportRun extends CRMEntity {
 			return $return_data;
 		} elseif ($outputformat == "PRINT_TOTAL") {
 			$escapedchars = Array('_SUM', '_AVG', '_MIN', '_MAX');
+			$coltotalhtml = null;
 			$sSQL = $this->sGetSQLforReport($this->reportid, $filtersql, "COLUMNSTOTOTAL");
 			if (isset($this->totallist)) {
 				if ($sSQL != "") {
@@ -3978,6 +4127,11 @@ class ReportRun extends CRMEntity {
 					}
 					// END
 
+					$mod_query = null;
+					$module_name = null;
+					$field = null;
+					$uitype_arr = array();
+					$totclmnflds = array();
 					foreach ($this->totallist as $key => $value) {
 						$fieldlist = explode(":", $key);
 						$detailsKey = implode('_', array($fieldlist[1], $fieldlist[2]));
@@ -4099,6 +4253,7 @@ class ReportRun extends CRMEntity {
 	//<<<<<<<new>>>>>>>>>>
 	/**
 	 * @param int|string $reportid
+	 * @return array<string, string>|null
 	 */
 	function getColumnsTotal($reportid) {
 		// Have we initialized it already?
@@ -4123,6 +4278,8 @@ class ReportRun extends CRMEntity {
 		$coltotalsql .= " where vtiger_report.reportid =?";
 
 		$result = $adb->pquery($coltotalsql, array($reportid));
+		$stdfilterlist = null;
+		$module_name = null;
 
 		while ($coltotalrow = $adb->fetch_array($result)) {
 			$fieldcolname = $coltotalrow["columnname"];
@@ -4146,11 +4303,7 @@ class ReportRun extends CRMEntity {
 				if ($field_tablename == 'vtiger_inventoryproductrel') {
 					$field_columnalias = $premod . "_" . $fieldlist[3];
 				} else {
-					if ($module_name) {
-						$field_columnalias = $module_name . "_" . $fieldlist[3];
-					} else {
-						$field_columnalias = $module_name . "_" . $fieldlist[3];
-					}
+					$field_columnalias = $module_name . "_" . $fieldlist[3];
 				}
 
 				//$field_columnalias = $fieldlist[3];
@@ -4206,6 +4359,7 @@ class ReportRun extends CRMEntity {
 
 	/**
 	 * @param list<string> $fieldlist
+	 * @param string $premod
 	 * @return string
 	 */
 	function getColumnsTotalSQL($fieldlist, $premod) {
@@ -4239,6 +4393,8 @@ class ReportRun extends CRMEntity {
 			$this->lineItemFieldsInCalculation = true;
 			$secondaryModules = explode(':', $this->secondarymodule);
 			$inventoryModules = getInventoryModules();
+			$inventoryModuleName = null;
+			$inventoryModuleInstance = null;
 
 			if(in_array($premod, $inventoryModules)){
 				$inventoryModuleInstance = CRMEntity::getInstance($premod);
@@ -4272,7 +4428,7 @@ class ReportRun extends CRMEntity {
 	 *  @ param $reportid : Type integer
 	 *  This returns columnstoTotal query for the reportid
 	 * @param int|string $reportid
-	 * @return string
+	 * @return string|null
 	 */
 	function getColumnsToTotalColumns($reportid) {
 		global $adb;
@@ -4285,6 +4441,7 @@ class ReportRun extends CRMEntity {
 
 		$result = $adb->pquery($sreportstdfiltersql, array($reportid));
 		$noofrows = $adb->num_rows($result);
+		$sSQL = null;
 
 		for ($i = 0; $i < $noofrows; $i++) {
 			$fieldcolname = $adb->query_result($result, $i, "columnname");
@@ -4316,6 +4473,7 @@ class ReportRun extends CRMEntity {
 	 *  @param $fldname: Type Varchar
 	 *  Returns Language Converted Header Strings
 	 * *
+	 * @param string $fldname
 	 * @return string
 	 */
 	function getLstringforReportHeaders($fldname) {
@@ -4348,6 +4506,7 @@ class ReportRun extends CRMEntity {
 
 	/** Function to get picklist value array based on profile
 	 *          *  returns permitted fields in array format
+	 * @return array<int|string, array<mixed>>|null
 	 * */
 	function getAccessPickListValues() {
 		global $adb;
@@ -4368,6 +4527,8 @@ class ReportRun extends CRMEntity {
 		}
 
 		$temp_status = Array();
+		$mulselresult = null;
+		$fieldlists = null;
 		for ($i = 0; $i < $adb->num_rows($result); $i++) {
 			$fieldname = $adb->query_result($result, $i, "fieldname");
 			$fieldlabel = $adb->query_result($result, $i, "fieldlabel");
@@ -4413,14 +4574,22 @@ class ReportRun extends CRMEntity {
 	}
 
 	/**
+	 * @param string|false|null $filterlist
 	 * @return Vtiger_PDF_TCPDF
 	 */
 	function getReportPDF($filterlist = false) {
+		global $app_strings;
 		$reportData = $this->GenerateReport("PDF", $filterlist);
 		$arr_val = $reportData['data'];
+		$headerHTML = '';
+		$dataHTML = '';
+		$col_width = array();
+		$warr_val = array();
+		$farr_val = array();
 
 		if (isset($arr_val)) {
 			foreach ($arr_val as $wkey => $warray_value) {
+				$w_inner_array = array();
 				foreach ($warray_value as $whd => $wvalue) {
 					if (strlen($wvalue) < strlen($whd)) {
 						$w_inner_array[] = strlen($whd);
@@ -4429,16 +4598,15 @@ class ReportRun extends CRMEntity {
 					}
 				}
 				$warr_val[] = $w_inner_array;
-				unset($w_inner_array);
 			}
 
 			foreach ($warr_val[0] as $fkey => $fvalue) {
+				$f_inner_array = array();
 				foreach ($warr_val as $wkey => $wvalue) {
 					$f_inner_array[] = $warr_val[$wkey][$fkey];
 				}
 				sort($f_inner_array, 1);
 				$farr_val[] = $f_inner_array;
-				unset($f_inner_array);
 			}
 
 			foreach ($farr_val as $skkey => $skvalue) {
@@ -4473,17 +4641,17 @@ class ReportRun extends CRMEntity {
 		}
 		if ($columnlength <= 420) {
 			$pdf = new Vtiger_PDF_TCPDF('P', 'mm', 'A5', true);
-		} elseif ($columnlength >= 421 && $columnlength <= 1120) {
+		} elseif ($columnlength <= 1120) {
 			$pdf = new Vtiger_PDF_TCPDF('L', 'mm', 'A3', true);
-		} elseif ($columnlength >= 1121 && $columnlength <= 1600) {
+		} elseif ($columnlength <= 1600) {
 			$pdf = new Vtiger_PDF_TCPDF('L', 'mm', 'A2', true);
-		} elseif ($columnlength >= 1601 && $columnlength <= 2200) {
+		} elseif ($columnlength <= 2200) {
 			$pdf = new Vtiger_PDF_TCPDF('L', 'mm', 'A1', true);
-		} elseif ($columnlength >= 2201 && $columnlength <= 3370) {
+		} elseif ($columnlength <= 3370) {
 			$pdf = new Vtiger_PDF_TCPDF('L', 'mm', 'A0', true);
-		} elseif ($columnlength >= 3371 && $columnlength <= 4690) {
+		} elseif ($columnlength <= 4690) {
 			$pdf = new Vtiger_PDF_TCPDF('L', 'mm', '2A0', true);
-		} elseif ($columnlength >= 4691 && $columnlength <= 6490) {
+		} elseif ($columnlength <= 6490) {
 			$pdf = new Vtiger_PDF_TCPDF('L', 'mm', '4A0', true);
 		} else {
 			$columnhight = php7_count($arr_val) * 15;
@@ -4502,7 +4670,7 @@ class ReportRun extends CRMEntity {
 		$pdf->SetFillColor(224, 235, 255);
 		$pdf->SetTextColor(0);
 		$pdf->SetFont('ume-tgo4', 'B', 14);
-		$pdf->Cell(($pdf->columnlength * 50), 10, getTranslatedString($oReport->reportname), 0, 0, 'C', 0);
+		$pdf->Cell(($pdf->columnlength * 50), 10, getTranslatedString($this->reportname), 0, 0, 'C', false);
 		//$pdf->writeHTML($oReport->reportname);
 		$pdf->Ln();
 
@@ -4514,6 +4682,8 @@ class ReportRun extends CRMEntity {
 	}
 
 	/**
+	 * @param string $fileName
+	 * @param string|false|null $filterlist
 	 * @return void
 	 */
 	function writeReportToExcelFile($fileName, $filterlist = '') {
@@ -4621,6 +4791,8 @@ class ReportRun extends CRMEntity {
 	}
 
 	/**
+	 * @param string $fileName
+	 * @param string|false|null $filterlist
 	 * @return void
 	 */
 	function writeReportToCSVFile($fileName, $filterlist = '') {
@@ -4658,6 +4830,7 @@ class ReportRun extends CRMEntity {
 
 	/**
 	 * @param int|string $reportId
+	 * @return list<string>|null
 	 */
 	function getGroupByTimeList($reportId) {
 		global $adb;
@@ -4669,6 +4842,7 @@ class ReportRun extends CRMEntity {
 		$groupByTimeQuery = "SELECT * FROM vtiger_reportgroupbycolumn WHERE reportid=?";
 		$groupByTimeRes = $adb->pquery($groupByTimeQuery, array($reportId));
 		$num_rows = $adb->num_rows($groupByTimeRes);
+		$groupByCondition = null;
 		for ($i = 0; $i < $num_rows; $i++) {
 			$sortColName = $adb->query_result($groupByTimeRes, $i, 'sortcolname');
 			list($tablename, $colname, $module_field, $fieldname, $single) = split(':', $sortColName);
@@ -4688,6 +4862,8 @@ class ReportRun extends CRMEntity {
 	}
 
 	/**
+	 * @param string $criteria
+	 * @param string $dateField
 	 * @return string
 	 */
 	function GetTimeCriteriaCondition($criteria, $dateField) {
@@ -4742,6 +4918,8 @@ class ReportRun extends CRMEntity {
 
 	/**
 	 * @param string $moduleName
+	 * @param array<string, mixed> $fieldInfo
+	 * @return list<string>
 	 */
 	function getReferenceFieldColumnList($moduleName, $fieldInfo) {
 		$adb = PearDatabase::getInstance();
@@ -4760,6 +4938,7 @@ class ReportRun extends CRMEntity {
 		if ($moduleName != $this->primarymodule && in_array($this->primarymodule, $referenceModuleList)) {
 			$entityTableFieldNames = getEntityFieldNames($this->primarymodule);
 			$entityTableName = $entityTableFieldNames['tablename'];
+			/** @var string|list<string> $entityFieldNames */
 			$entityFieldNames = $entityTableFieldNames['fieldname'];
 
 			$columnList = array();
@@ -4780,6 +4959,7 @@ class ReportRun extends CRMEntity {
 			foreach ($referenceModuleList as $referenceModule) {
 				$entityTableFieldNames = getEntityFieldNames($referenceModule);
 				$entityTableName = $entityTableFieldNames['tablename'];
+				/** @var string|list<string> $entityFieldNames */
 				$entityFieldNames = $entityTableFieldNames['fieldname'];
 				$fieldName = $fieldInstance->getFieldName();
 
@@ -4861,9 +5041,7 @@ class ReportRun extends CRMEntity {
 				}
 				$this->queryPlanner->addTable($referenceTableName);
 
-				if (isset($dependentTableName)) {
-					$this->queryPlanner->addTable($dependentTableName);
-				}
+				$this->queryPlanner->addTable($dependentTableName);
 				$columnList = array();
 				if (is_array($entityFieldNames)) {
 					foreach ($entityFieldNames as $entityColumnName) {

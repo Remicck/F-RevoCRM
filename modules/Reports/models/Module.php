@@ -40,8 +40,9 @@ class Reports_Module_Model extends Vtiger_Module_Model {
 
 			$result = $db->pquery('SELECT * FROM vtiger_homereportchart WHERE reportid = ?',array($reportId));
 			$numOfRows = $db->num_rows($result);
+			$homePageChartIdsList = array();
 			for ($i = 0; $i < $numOfRows; $i++) {
-				$homePageChartIdsList[] = $adb->query_result($result, $i, 'stuffid');
+				$homePageChartIdsList[] = $db->query_result($result, $i, 'stuffid');
 			}
 			if ($homePageChartIdsList) {
 				$deleteQuery = 'DELETE FROM vtiger_homestuff WHERE stuffid IN (' . implode(",", $homePageChartIdsList) . ')';
@@ -58,7 +59,8 @@ class Reports_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns quick links for the module
-	 * @return array of Vtiger_Link_Model>
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>>
 	 */
 	function getSideBarLinks($linkParams) {
 		$quickLinks = array(
@@ -91,7 +93,7 @@ class Reports_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function returns the recent created reports
 	 * @param int|float $limit
-	 * @return array of Reports_Record_Model>
+	 * @return array<int|string, Reports_Record_Model>
 	 */
 	function getRecentRecords($limit = 10) {
 		$db = PearDatabase::getInstance();
@@ -112,7 +114,7 @@ class Reports_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns the report folders
-	 * @return array of Reports_Folder_Model>
+	 * @return array<int|string, Reports_Folder_Model>
 	 */
 	function getFolders() {
 		return Reports_Folder_Model::getAll();

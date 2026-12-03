@@ -17,6 +17,9 @@ class Reports_ExportReport_View extends Vtiger_View_Controller {
 		$this->exposeMethod('GetCSV');
 	}
 
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -25,6 +28,7 @@ class Reports_ExportReport_View extends Vtiger_View_Controller {
 
 	/**
 	 * @return bool
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		return false;
@@ -40,7 +44,7 @@ class Reports_ExportReport_View extends Vtiger_View_Controller {
 	/**
 	 * @return void
 	 */
-	function process(Vtiger_request $request) {
+	function process(Vtiger_Request $request) {
 		$mode = $request->getMode();
 		if(!empty($mode)) {
 			$this->invokeExposedMethod($mode, $request);

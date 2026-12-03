@@ -15,21 +15,33 @@ require_once 'include/Zend/Json.php';
 class VTScheduledReport extends Reports {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var mixed */
 	public $scheduledTime;
 
 	var $db;
+	/** @var Users */
 	var $user;
 
+	/** @var mixed */
 	var $isScheduled = false;
+	/** @var mixed */
 	var $scheduledInterval = null;
+	/** @var mixed */
 	var $scheduledFormat = null;
+	/** @var mixed */
 	var $scheduledRecipients = null;
 
+	/** @var int */
 	static $SCHEDULED_HOURLY = 1;
+	/** @var int */
 	static $SCHEDULED_DAILY = 2;
+	/** @var int */
 	static $SCHEDULED_WEEKLY = 3;
+	/** @var int */
 	static $SCHEDULED_BIWEEKLY = 4;
+	/** @var int */
 	static $SCHEDULED_MONTHLY = 5;
+	/** @var int */
 	static $SCHEDULED_ANNUALLY = 6;
 
 	/**
@@ -80,6 +92,9 @@ class VTScheduledReport extends Reports {
 		return false;
 	}
 
+	/**
+	 * @return array<int|string, mixed>
+	 */
 	public function getRecipientEmails() {
 		$recipientsInfo = $this->scheduledRecipients;
 
@@ -275,9 +290,14 @@ class VTScheduledReport extends Reports {
 	}
 
 	/**
+	 * @param string $type
+	 * @param int|string $value
+	 * @param string $name
 	 * @return string
 	 */
 	public static function generateRecipientOption($type, $value, $name='') {
+		$optionName = null;
+		$optionValue = null;
 		switch($type) {
 			case "users"	:	if(empty($name)) $name = getUserFullName($value);
 								$optionName = 'User::'.addslashes(decode_html($name));

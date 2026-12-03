@@ -15,7 +15,8 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of listview links for the module
-	 * @return array - Associate array of Link Type to List of Vtiger_Link_Model instances
+	 * @param array<string, mixed>|false $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> - Associate array of Link Type to List of Vtiger_Link_Model instances
 	 */
 	public function getListViewLinks($linkParams = false) {
 		$moduleModel = $this->getModule();
@@ -25,8 +26,8 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of Mass actions for the module
-	 * @param array $linkParams
-	 * @return array - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
+	 * @param array<string, mixed>|false $linkParams
+	 * @return list<Vtiger_Link_Model>|null - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
 	 */
 	public function getListViewMassActions($linkParams = false) {
 		$currentUserModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
@@ -48,6 +49,7 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 			);
 		}
 
+		$links = null;
 		foreach($massActionLinks as $massActionLink) {
 			$links[] = Vtiger_Link_Model::getInstanceFromValues($massActionLink);
 		}
@@ -75,7 +77,7 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 	
 	/**
 	 * Function to get the list view header
-	 * @return array - List of Vtiger_Field_Model instances
+	 * @return array<string, array<string, string>> - List of Vtiger_Field_Model instances
 	 */
 	public function getListViewHeaders() {
             list($folderId) = func_get_args();
@@ -94,7 +96,7 @@ class Reports_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array<int|string, mixed> - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel) {
 		$reportFolderModel = Reports_Folder_Model::getInstance();

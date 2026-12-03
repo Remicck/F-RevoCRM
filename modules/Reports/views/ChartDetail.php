@@ -11,8 +11,12 @@
 class Reports_ChartDetail_View extends Vtiger_Index_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Reports_DetailView_Model */
 	public $record;
 
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -40,6 +44,7 @@ class Reports_ChartDetail_View extends Vtiger_Index_View {
 
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		$viewer = $this->getViewer($request);
@@ -188,7 +193,7 @@ class Reports_ChartDetail_View extends Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -228,7 +233,7 @@ class Reports_ChartDetail_View extends Vtiger_Index_View {
 	/**
 	 * Function to get the list of Css models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_CssScript_Model instances
+	 * @return array<int|string, Vtiger_CssScript_Model> - List of Vtiger_CssScript_Model instances
 	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$parentHeaderCssScriptInstances = parent::getHeaderCss($request);

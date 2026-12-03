@@ -62,10 +62,15 @@ class Reports extends CRMEntity{
 
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $joinColumn;
+	/** @var array<int|string, string> */
 	public $module_id;
+	/** @var string */
 	public $primarymodule;
+	/** @var array<string, array<int, string>> */
 	public $related_modules;
+	/** @var string */
 	public $secondarymodule;
 
 	/**
@@ -76,39 +81,61 @@ class Reports extends CRMEntity{
 	 */
 
 
+	/** @var string */
 	var $srptfldridjs;
 
 	var $column_fields = Array();
 
+	/** @var array<mixed> */
 	var $sort_fields = Array();
+	/** @var array<mixed> */
 	var $sort_values = Array();
 
 	var $id;
 	var $mode;
+	/** @var int */
 	var $mcount;
 
+	/** @var string */
 	var $startdate;
+	/** @var string */
 	var $enddate;
 
+	/** @var list<string>|null */
 	var $ascdescorder;
 
+	/** @var string */
 	var $stdselectedfilter;
+	/** @var string */
 	var $stdselectedcolumn;
 
+	/** @var string */
 	var $primodule;
+	/** @var string */
 	var $secmodule;
+	/** @var list<string>|null */
 	var $columnssummary;
+	/** @var string|bool */
 	var $is_editable;
+	/** @var string */
 	var $reporttype;
+	/** @var string */
 	var $reportname;
+	/** @var string */
 	var $reportdescription;
+	/** @var int|string */
 	var $folderid;
+	/** @var mixed */
 	var $module_blocks;
 
+	/** @var array<string, array<string, array<string, string>|null>>|null */
 	var $pri_module_columnslist;
+	/** @var array<string, array<string, array<string, string>|null>>|null */
 	var $sec_module_columnslist;
 
+	/** @var array<int, array{columns: array<int, array<string, mixed>>, condition: string}>|null */
 	var $advft_criteria;
+	/** @var array<string, list<string>> */
 	var $adv_rel_fields = Array();
 
 	var $module_list = Array();
@@ -137,6 +164,11 @@ class Reports extends CRMEntity{
 
                         require_once('include/utils/GetUserGroups.php');
                         require('user_privileges/user_privileges_'.$current_user->id.'.php');
+                        /**
+                         * @var bool $is_admin
+                         * @var string $current_user_parent_role_seq
+                         */
+                        $user_group_query = '';
                         $userGroups = new GetUserGroups();
                         $userGroups->getAllUserGroups($current_user->id);
                         $user_groups = $userGroups->user_groups;
@@ -185,6 +217,7 @@ class Reports extends CRMEntity{
                         $cachedInfo = VTCacheUtils::lookupReport_Info($current_user->id, $reportid);
                 }
 
+                /** @var array{reportid: int|string, primarymodule: string, secondarymodules: string, reporttype: string, reportname: string, description: string|null, folderid: int|string, owner: int|string, join_column: string|null}|false $cachedInfo */
                 if($cachedInfo) {
                         $this->primodule = $cachedInfo["primarymodule"];
                         $this->secmodule = $cachedInfo["secondarymodules"];
@@ -249,8 +282,10 @@ class Reports extends CRMEntity{
 		$this->module_list = array();
 
 		// Prefetch module info to check active or not and also get list of tabs
+		/** @var list<array<string, string>> $modulerows */
 		$modulerows = vtlib_prefetchModuleActiveInfo(false);
 
+		/** @var array{module_list: array<string, array<string, mixed>>, related_modules: array<string, array<int, string>>}|false $cachedInfo */
 		$cachedInfo = VTCacheUtils::lookupReport_ListofModuleInfos();
 
 		if($cachedInfo !== false) {
@@ -376,6 +411,8 @@ class Reports extends CRMEntity{
 	 *  This function accepts no argument
 	 *  This generate the Reports view page and returns a string
 	 *  contains HTML
+	 * @param string $mode
+	 * @return list<array<string, mixed>>
 	 */
 
 	function sgetRptFldr($mode='')
@@ -428,14 +465,17 @@ class Reports extends CRMEntity{
 	/**
 	 * Function returns the query object after joining necessary shared tables (users,groups,roles,rs) 
 	 * for a non admin user
-	 * @param mixed $queryObj
-	 * @return mixed
+	 * @param stdClass $queryObj
+	 * @param int|string|false $rpt_fldr_id
+	 * @return stdClass
 	 */
 	static function getReportSharingQuery($queryObj,$rpt_fldr_id = false){
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		//Report Sharing 
 		$userPrivilegeModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
+		/** @var string $sql */
 		$sql = $queryObj->query;
+		/** @var array<mixed> $params */
 		$params = $queryObj->queryParams;
 		if($rpt_fldr_id == 'shared' || $rpt_fldr_id == "Private" || $rpt_fldr_id == 'All') {
 			$userId = $currentUser->getId();
@@ -484,7 +524,9 @@ class Reports extends CRMEntity{
 	 *  This function accepts the folderid
 	 *  This Generates the Reports under each Reports module
 	 *  This Returns a HTML sring
-	 * @param bool $rpt_fldr_id
+	 * @param int|string|false $rpt_fldr_id
+	 * @param array{startIndex: int, pageLimit: int, orderBy: string|null, sortBy: string|null, searchParams?: array<int, array{0: string, 1: string, 2: string}>|null}|false $paramsList
+	 * @return array<mixed>
 	 */
 
 	function sgetRptsforFldr($rpt_fldr_id, $paramsList=false)
@@ -531,6 +573,7 @@ class Reports extends CRMEntity{
 			$userGroups = new GetUserGroups();
 			$userGroups->getAllUserGroups($current_user->id);
 			$user_groups = $userGroups->user_groups;
+			$non_admin_query = '';
 			if(!empty($user_groups) && ($rpt_fldr_id == 'shared' || $rpt_fldr_id == 'All')){
 				$user_group_query = " (shareid IN (".generateQuestionMarks($user_groups).") AND setype='groups') OR";
 				$non_admin_query = " vtiger_report.reportid IN (SELECT reportid FROM vtiger_reportsharing WHERE $user_group_query (shareid=? AND setype='users'))";
@@ -689,6 +732,7 @@ class Reports extends CRMEntity{
 	{
 		//$this->updateModuleList($module);
 		$allColumnsListByBlocks =& $this->getColumnsListbyBlock($module, array_keys($this->module_list[$module]), true);
+		$ret_module_list = array();
 		foreach($this->module_list[$module] as $key=>$value) {
 			$temp = $allColumnsListByBlocks[$key];
 
@@ -756,9 +800,10 @@ class Reports extends CRMEntity{
 	/**
 	 *
 	 * @param String $module
-	 * @param mixed $blockIdList
-	 * @param Array $currentFieldList
-	 * @return Array
+	 * @param int|string $blockIdList
+	 * @param array<string, string>|null $currentFieldList
+	 * @param array<int|string, array<string, string>> $allColumnsListByBlocks
+	 * @return array<string, string>|null
 	 */
 	public function getBlockFieldList($module, $blockIdList, $currentFieldList,$allColumnsListByBlocks) {
 		$temp = $allColumnsListByBlocks[$blockIdList];
@@ -774,9 +819,11 @@ class Reports extends CRMEntity{
 
 	/**
 	 * @param string $module
+	 * @return array<string, array<string, string>|null>|null
 	 */
 	public function getModuleFieldList($module) {
 		$allColumnsListByBlocks =& $this->getColumnsListbyBlock($module, array_keys($this->module_list[$module]), true);
+		$ret_module_list = array();
 		foreach($this->module_list[$module] as $key=>$value) {
 			$ret_module_list[$module][$value] = $this->getBlockFieldList(
 					$module, $key, $ret_module_list[$module][$value],$allColumnsListByBlocks);
@@ -789,9 +836,10 @@ class Reports extends CRMEntity{
 	 *  It accepts the module and the block as arguments and
 	 *  returns the array column lists
 	 *  Array module_columnlist[ vtiger_fieldtablename:fieldcolname:module_fieldlabel1:fieldname:fieldtypeofdata]=fieldlabel
-	 * @param list<int|string> $block
+	 * @param string|list<int|string> $block
 	 * @param bool $group_res_by_block
 	 * @param string $module
+	 * @return array<int|string, mixed>
 	 */
 
 	function getColumnsListbyBlock($module,$block,$group_res_by_block=false)
@@ -810,6 +858,10 @@ class Reports extends CRMEntity{
 		$params = array($tabid, $block);
 
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
+		/**
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 */
 		//Security Check
 		if($is_admin == true || $profileGlobalPermission[1] == 0 || $profileGlobalPermission[2] ==0)
 		{
@@ -842,6 +894,8 @@ class Reports extends CRMEntity{
 
 		$result = $adb->pquery($sql, $params);
 		$noofrows = $adb->num_rows($result);
+		$module_columnlist = array();
+		$blockid = null;
 		for($i=0; $i<$noofrows; $i++)
 		{
 			$fieldtablename = $adb->query_result($result,$i,"tablename");
@@ -918,6 +972,8 @@ class Reports extends CRMEntity{
 	/**
 	 * @param string $module
 	 * @param int|string $blockid
+	 * @param array<string, string> $module_columnlist
+	 * @return array<string, string>
 	 */
 	function fixGetColumnsListbyBlockForInventory($module, $blockid, &$module_columnlist) {
 		global $log;
@@ -946,7 +1002,7 @@ class Reports extends CRMEntity{
 				$module_columnlist[$optionvalue] = $label;
 			}
 		}
-		$log->info("Reports :: FieldColumns->Successfully returned ColumnslistbyBlock".$module.$block);
+		$log->info("Reports :: FieldColumns->Successfully returned ColumnslistbyBlock".$module.$blockid);
 		return $module_columnlist;
 	}
 
@@ -982,12 +1038,14 @@ class Reports extends CRMEntity{
 	/** Function to get the combo values for the standard filter
 	 *  This function get the combo values for the standard filter for the given vtiger_report
 	 *  and return a HTML string
+	 * @param string $selecteddatefilter
 	 * @return string
 	 */
 
 	function getSelectedStdFilterCriteria($selecteddatefilter = "")
 	{
 		global $mod_strings;
+		$sshtml = '';
 
 		$datefiltervalue = Array("custom","prevfy","thisfy","nextfy","prevfq","thisfq","nextfq",
 				"yesterday","today","tomorrow","lastweek","thisweek","nextweek","lastmonth","thismonth",
@@ -1020,6 +1078,7 @@ class Reports extends CRMEntity{
 	 *  which is selected for vtiger_reports as an array
 	 *  Array stdcriteria_list[fieldtablename:fieldcolname:module_fieldlabel1]=fieldlabel
 	 * @param string $module
+	 * @return array<string, mixed>|null
 	 */
 
 	function getStdCriteriaByModule($module)
@@ -1028,6 +1087,13 @@ class Reports extends CRMEntity{
 		global $log;
 		global $current_user;
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
+		/**
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 */
+		$blockids = array();
+		$block = null;
+		$stdcriteria_list = null;
 
 		$tabid = getTabid($module);
 		foreach($this->module_list[$module] as $key=>$blockid)
@@ -1220,7 +1286,7 @@ class Reports extends CRMEntity{
 			$cFq1 = date("Y-m-d",(int) mktime(0, 0, 0, 9,30,(int) date("Y")));
 			$cFqEndDateTime = new DateTimeField($cFq1.' '. date('H:i:s'));
 
-		} else if(date("m") > 9 and date("m") <= 12) {
+		} else {
 			$nFq = date("Y-m-d",(int) mktime(0, 0, 0, 1,1,(int) date("Y")+1));
 			$nFqStartDateTime = new DateTimeField($nFq.' '. date('H:i:s'));
 			$nFq1 = date("Y-m-d",(int) mktime(0, 0, 0, 3,31,(int) date("Y")+1));
@@ -1364,11 +1430,13 @@ class Reports extends CRMEntity{
 		return $sjsStr;
 	}
 /**
- * @return string
+ * @param list<string> $selectedfields
+ * @return string|null
  */
 function getEscapedColumns($selectedfields)
 	{
 		$fieldname = $selectedfields[3];
+		$querycolumn = null;
 		if($fieldname == "parent_id")
 		{
 			if($this->primarymodule == "HelpDesk" && $selectedfields[0] == "vtiger_crmentityRelHelpDesk")
@@ -1389,6 +1457,7 @@ function getEscapedColumns($selectedfields)
 	}
 	/**
 	 * @param string $module
+	 * @return list<mixed>
 	 */
 	function getaccesfield($module)
 	{
@@ -1434,6 +1503,7 @@ function getEscapedColumns($selectedfields)
 	 *  returns the array array_list which has the column responsible for the grouping
 	 *  Array array_list[0]=columnname
 	 * @param int|string $reportid
+	 * @return list<mixed>|null
 	 */
 
 
@@ -1449,6 +1519,7 @@ function getEscapedColumns($selectedfields)
 
 		$result = $adb->pquery($sreportsortsql, array($reportid));
 		$noofrows = $adb->num_rows($result);
+		$array_list = null;
 
 		for($i=0; $i<$noofrows; $i++)
 		{
@@ -1487,6 +1558,7 @@ function getEscapedColumns($selectedfields)
 		array_push($selected_mod,$this->primodule);
 
 		$inventoryModules = getInventoryModules();
+		$shtml = '';
 		while($columnslistrow = $adb->fetch_array($result))
 		{
 			$fieldname ="";
@@ -1502,6 +1574,10 @@ function getEscapedColumns($selectedfields)
 			if($selmod_field_disabled==false){
 				list($tablename,$colname,$module_field,$fieldname,$single) = split(":",$fieldcolname);
 				require('user_privileges/user_privileges_'.$current_user->id.'.php');
+				/**
+				 * @var bool $is_admin
+				 * @var array<int, int> $profileGlobalPermission
+				 */
 				list($module,$field) = split("_",$module_field);
 				if(sizeof($permitted_fields) == 0 && $is_admin == false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1)
 				{
@@ -1534,7 +1610,7 @@ function getEscapedColumns($selectedfields)
 		return $shtml;
 	}
 	/**
-	 * @param string $reportid
+	 * @param int|string $reportid
 	 * @return bool
 	 */
 	function getAdvancedFilterList($reportid)
@@ -1646,6 +1722,7 @@ function getEscapedColumns($selectedfields)
 		$result = $adb->pquery($sql, array());
 		$reportfldrow = $adb->fetch_array($result);
 		$x = 0;
+		$shtml = '';
 		do
 		{
 			$shtml .= "<option value='".$reportfldrow['folderid']."'>".$reportfldrow['foldername']."</option>";
@@ -1660,19 +1737,20 @@ function getEscapedColumns($selectedfields)
 	 *  and generated the html for that vtiger_fields
 	 *  It returns the HTML of the vtiger_fields along with the check boxes
 	 * @param string $primarymodule
+	 * @param list<string>|null $secondarymodule
 	 * @return list<list<array<int|string, list<string>|string>>>
 	 */
 
 	function sgetColumntoTotal($primarymodule,$secondarymodule)
 	{
 		$options = Array();
-		$options []= $this->sgetColumnstoTotalHTML($primarymodule,0);
+		$options []= $this->sgetColumnstoTotalHTML($primarymodule);
 		if(!empty($secondarymodule))
 		{
 			//$secondarymodule = explode(":",$secondarymodule);
 			for($i=0;$i < php7_count($secondarymodule) ;$i++)
 			{
-				$options []= $this->sgetColumnstoTotalHTML($secondarymodule[$i],($i+1));
+				$options []= $this->sgetColumnstoTotalHTML($secondarymodule[$i]);
 			}
 		}
 		return $options;
@@ -1684,6 +1762,7 @@ function getEscapedColumns($selectedfields)
 	 *  It returns the HTML of the vtiger_fields along with the check boxes
 	 * @param string $primarymodule
 	 * @param int|string $reportid
+	 * @param string $secondarymodule
 	 * @return list<list<array<int|string, list<string>|string>>>
 	 */
 
@@ -1708,13 +1787,13 @@ function getEscapedColumns($selectedfields)
 				}while($reportsummaryrow = $adb->fetch_array($result));
 			}
 		}
-		$options []= $this->sgetColumnstoTotalHTML($primarymodule,0);
+		$options []= $this->sgetColumnstoTotalHTML($primarymodule);
 		if($secondarymodule != "")
 		{
 			$secondarymodule = explode(":",$secondarymodule);
 			for($i=0;$i < php7_count($secondarymodule) ;$i++)
 			{
-				$options []= $this->sgetColumnstoTotalHTML($secondarymodule[$i],($i+1));
+				$options []= $this->sgetColumnstoTotalHTML($secondarymodule[$i]);
 			}
 		}
 
@@ -1739,6 +1818,10 @@ function getEscapedColumns($selectedfields)
 		global $log;
 		global $current_user;
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
+		/**
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 */
 		$tabid = getTabid($module);
 		$escapedchars = Array('_SUM','_AVG','_MIN','_MAX');
 		$sparams = array($tabid);
@@ -1885,10 +1968,12 @@ function getEscapedColumns($selectedfields)
 	 *  This function accepts The option in the advenced filter as an argument
 	 *  This generate filter criteria for the advanced filter
 	 *  It returns a HTML string of combo values
+	 * @param string $selected
 	 * @return string
 	 */
 	public static function getAdvCriteriaHTML($selected="") {
 		global $adv_filter_options;
+		$shtml = '';
 
 		foreach($adv_filter_options as $key=>$value) {
 			if($selected == $key) {
@@ -1904,7 +1989,8 @@ function getEscapedColumns($selectedfields)
 /** Function to get the primary module list in vtiger_reports
  *  This function generates the list of primary modules in vtiger_reports
  *  and returns an array of permitted modules
- * @param CRMEntity $focus
+ * @param Reports $focus
+ * @return array<string, string>
  */
 
 function getReportsModuleList($focus)
@@ -1927,7 +2013,8 @@ function getReportsModuleList($focus)
  *  This function generates the list of secondary modules in vtiger_reports
  *  and returns the related module as an Array
  * @param string $module
- * @param CRMEntity $focus
+ * @param Reports $focus
+ * @return list<string>
  */
 
 function getReportRelatedModules($module,$focus)
@@ -1954,6 +2041,8 @@ function getReportRelatedModules($module,$focus)
 
 /**
  * @param int|string $reportid
+ * @param array<int|string, array{columnname: string, comparator: string, value: string, columncondition: string, groupid: int|string}|null>|null $advft_criteria
+ * @param array<int|string, array{groupcondition: string}|null>|null $advft_criteria_groups
  * @return void
  */
 function updateAdvancedCriteria($reportid, $advft_criteria, $advft_criteria_groups) {

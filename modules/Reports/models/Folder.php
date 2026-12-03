@@ -13,7 +13,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get the id of the folder
-	 * @return int|float
+	 * @return int|string
 	 */
 	function getId() {
 		return $this->get('folderid');
@@ -21,7 +21,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to set the if for the folder
-	 * @param int|float $value
+	 * @param int|string $value
 	 * @return void
 	 */
 	function setId($value) {
@@ -76,7 +76,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 	/**
 	 * Function returns Report Models for the folder
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return Reports_Record_Model
+	 * @return list<Reports_Record_Model>
 	 */
 	function getReports($pagingModel) {
 		$paramsList = array(
@@ -173,7 +173,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns the instance of Folder model
-	 * @return Reports_Folder_Model
+	 * @return array<int|string, Reports_Folder_Model>
 	 */
 	public static function getAll() {
 		$db = PearDatabase::getInstance();
@@ -197,7 +197,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns duplicate record status of the module
-	 * @return true if duplicate records exists else false
+	 * @return bool true if duplicate records exists else false
 	 */
 	function checkDuplicate() {
 		$db = PearDatabase::getInstance();
@@ -220,7 +220,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns whether reports are exist or not in this folder
-	 * @return true if exists else false
+	 * @return bool true if exists else false
 	 */
 	function hasReports() {
 		$db = PearDatabase::getInstance();
@@ -235,7 +235,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns whether folder is Default or not
-	 * @return true if it is read only else false
+	 * @return bool true if it is read only else false
 	 */
 	function isDefault() {
 		if ($this->get('state') == 'SAVED') {
@@ -246,7 +246,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get info array while saving a folder
-	 * @return Array  info array
+	 * @return array<string, mixed>  info array
 	 */
 	public function getInfoArray() {
 		return array('folderId' => $this->getId(),
@@ -323,6 +323,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 		$currentUserModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
 		if (!$currentUserModel->isAdminUser()) {
 			$currentUserId = $currentUserModel->getId();
+			$groupQuery = '';
 
 			$groupId = implode(',',$currentUserModel->get('groups'));
 			if ($groupId) {
@@ -347,9 +348,9 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function to get all Report Record Models
-	 * @param array $allReportsList
+	 * @param array<int|string, array<string, mixed>> $allReportsList
 	 * @param Vtiger_Module_Model $reportModuleModel - Reports Module Model
-	 * @return array Reports Record Models
+	 * @return list<Reports_Record_Model> Reports Record Models
 	 */
 	public function getAllReportModels($allReportsList, $reportModuleModel){
 		$allReportModels = array();
@@ -366,9 +367,10 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	 /**
 	 * Function which provides the records for the current view
-	 * @param bool $skipRecords - List of the RecordIds to be skipped
+	 * @param list<int|string>|false $skipRecords - List of the RecordIds to be skipped
 	 * @param string $module
-	 * @return array List of RecordsIds
+	 * @param array<int, array{0: string, 1: string, 2: string}>|null $searchParams
+	 * @return list<string|null> List of RecordsIds
 	 */
 	public function getRecordIds($skipRecords=false, $module, $searchParams = array()) {
 		$db = PearDatabase::getInstance();
@@ -391,8 +393,9 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns Report Models for the folder
-	 * @param float|int $folderId
-	 * @return Reports_Record_Model
+	 * @param int|string $folderId
+	 * @param array<int, array{0: string, 1: string, 2: string}>|null $searchParams
+	 * @return string
 	 */
 	function getListViewQuery($folderId, $searchParams = array()) {
 		$sql = "select vtiger_report.*, vtiger_reportmodules.*, vtiger_reportfolder.folderid from vtiger_report 

@@ -10,6 +10,9 @@
 
 class Reports_MoveReports_Action extends Vtiger_Mass_Action {
 
+	/**
+	 * @return list<array<string, string>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
@@ -24,6 +27,7 @@ class Reports_MoveReports_Action extends Vtiger_Mass_Action {
 		$reportIdsList = Reports_Record_Model::getRecordsListFromRequest($request);
 		$folderId = $request->get('folderid');
                 $viewname=$request->get('viewname');
+                $sameTargetFolder = null;
                 if($folderId==$viewname){
                     $sameTargetFolder=1;
                 }
