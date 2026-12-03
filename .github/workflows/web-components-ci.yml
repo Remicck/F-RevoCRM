@@ -1,4 +1,4 @@
-# assets/react-web-components (React + TypeScript + Vite) の lint / format / test を
+# assets/react-web-components (React + TypeScript + Vite) の lint / typecheck / format / test を
 # 自動実行する CI。web-components 配下の変更時のみ動作する。
 # push 時は prettier 自動整形の結果をコミットして push し、フォーマット崩れを溜めない。
 name: web-components CI
@@ -43,6 +43,11 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      # テストコードも含めて型を検査する（tsconfig.json の include は src 全体）。
+      # vite build は型を検査しないため、ここで tsc を通す。
+      - name: Typecheck
+        run: npm run typecheck
 
       # Test は整形コミットの push より前に実行する。
       # (テスト失敗時に整形コミットが push されて赤いコミットが残るのを防ぐ)

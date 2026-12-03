@@ -2,17 +2,16 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { FieldRenderer, isUITypeSupported } from "./FieldRenderer";
-import { UI_TYPES, FieldDefinition } from "../types/field";
+import { UI_TYPES, type FieldInfo } from "../types/field";
 
 // テスト用のフィールド定義を作成するヘルパー
-const createField = (
-  overrides: Partial<FieldDefinition> = {},
-): FieldDefinition => ({
+const createField = (overrides: Partial<FieldInfo> = {}): FieldInfo => ({
   name: "test_field",
   label: "Test Field",
   uitype: UI_TYPES.STRING,
   mandatory: false,
   readonly: false,
+  fieldinfo: { type: "string" },
   ...overrides,
 });
 
@@ -545,11 +544,16 @@ describe("FieldRenderer", () => {
 
       // Vitest 4 では `new mock()` が実装を constructor として呼ぶため、
       // アロー関数だと "is not a constructor" になる。通常関数で構築可能にする。
-      const MockJoditEditor = vi.fn().mockImplementation(function () {
-        return { loadJoditEditor: vi.fn() };
-      });
-      MockJoditEditor.getInstance = vi.fn().mockReturnValue(mockWrapper);
-      MockJoditEditor.syncAllInstances = vi.fn();
+      // Vtiger_Jodit_Js の静的メソッド（getInstance / syncAllInstances）も持たせる。
+      const MockJoditEditor = Object.assign(
+        vi.fn().mockImplementation(function () {
+          return { loadJoditEditor: vi.fn() };
+        }),
+        {
+          getInstance: vi.fn().mockReturnValue(mockWrapper),
+          syncAllInstances: vi.fn(),
+        },
+      );
 
       (window as any).Vtiger_Jodit_Js = MockJoditEditor;
       (window as any).jQuery = vi.fn().mockReturnValue({
