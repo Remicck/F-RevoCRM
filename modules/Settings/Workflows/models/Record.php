@@ -62,6 +62,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param object|null $wf
 	 * @return $this
 	 */
 	protected function setWorkflowObject($wf) {
@@ -207,6 +208,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param object|null $wf
 	 * @return Settings_Workflows_Record_Model
 	 */
 	public static function getInstanceFromWorkflowObject($wf) {

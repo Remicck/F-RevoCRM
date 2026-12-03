@@ -339,6 +339,7 @@ class MailManager_Connector_Connector {
 	 * Creates an instance of Message
 	 * @param String $msgno - Message number
 	 * Returns: MailManager_Model_Message
+	 * @return MailManager_Message_Model
 	 */
 	public function openMail($msgno, $folder) {
 		$this->clearDBCache();

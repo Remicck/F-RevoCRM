@@ -190,6 +190,7 @@ class VTWorkflowManager{
 	 *
 	 * @param mixed $id The id of the workflow
 	 * Returns: A workflow object.
+	 * @return object|null
 	 */
 	function retrieve($id){
 		$adb=$this->adb;
@@ -264,6 +265,7 @@ class VTWorkflowManager{
 	 *
 	 * @param string $str
 	 * Returns: The Workflow instance representing the imported workflow.
+	 * @return object
 	 */
 	public function deserializeWorkflow($str){
 		$data =  Zend_Json::decode($str);
@@ -589,6 +591,7 @@ class Workflow{
 	 * get next trigger time for daily
 	 * @param mixed $schTime
 	 * Returns: time
+	 * @return string
 	 */
 	function getNextTriggerTimeForDaily($scheduledTime) {
 		$now = strtotime(date("Y-m-d H:i:s"));

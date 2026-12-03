@@ -406,6 +406,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param int|string|null $emailId
 	 * @return void
 	 */
 	function uploadAndSaveFile($emailId,$attachmentId) {

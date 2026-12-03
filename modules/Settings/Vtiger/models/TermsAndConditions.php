@@ -28,6 +28,7 @@ class Settings_Vtiger_TermsAndConditions_Model extends Vtiger_Base_Model{
     }
 
 	/**
+	 * @param string $type
 	 * @return Vtiger_Base_Model
 	 */
 	public function setType($type) {

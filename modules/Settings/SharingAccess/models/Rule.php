@@ -227,6 +227,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get the detailViewUrl for the rule member in Sharing Access Custom Rules
 	 * Returns: DetailViewUrl
+	 * @return string|null
 	 */
 	public function getSourceDetailViewUrl() {
 		$sourceMember = $this->getSourceMember()->getId();
@@ -244,6 +245,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get the detailViewUrl for the rule member in Sharing Access Custom Rules
 	 * Returns: DetailViewUrl
+	 * @return string|null
 	 */
 	public function getTargetDetailViewUrl() {
 		$targetMember = $this->getTargetMember()->getId();
@@ -261,6 +263,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get the Member Name from the Rule Model
 	 * Returns: Name of the rule Member
+	 * @return string
 	 */
 	public function getSourceMemberName() {
 		$sourceMember = $this->getSourceMember()->getId();
@@ -271,6 +274,7 @@ class Settings_SharingAccess_Rule_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get the Member Name from the Rule Model
 	 * Returns: Name of the rule Member
+	 * @return string
 	 */
 	public function getTargetMemberName() {
 		$targetMember = $this->getTargetMember()->getId();

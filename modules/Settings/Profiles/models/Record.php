@@ -237,6 +237,9 @@ class Settings_Profiles_Record_Model extends Settings_Vtiger_Record_Model {
 		return false;
 	}
 
+	/**
+	 * @param string $module
+	 */
 	public function getProfileTabModel($module) {
 		$tabId = false;
 		if(is_object($module) && is_a($module, 'Vtiger_Module_Model')) {

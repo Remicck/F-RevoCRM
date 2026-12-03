@@ -168,6 +168,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $element;
 	}
 
+	/**
+	 * @param array<string, int|string> $element
+	 */
 	private function resetTaxInfo($element, $parent) {
 		$productTaxInfo = array();
 		if(empty($this->taxType)){

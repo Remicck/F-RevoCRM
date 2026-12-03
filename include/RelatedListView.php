@@ -21,6 +21,7 @@ if(!function_exists('GetRelatedList')) {
 	 * @param CRMEntity $focus
 	 * @param string $query
 	 * @param int|string $id
+	 * @return array<string, string>
 	 */
 	function GetRelatedList($module,$relatedmodule,$focus,$query,$button,$returnset,$id='',
 			$edit_val='',$del_val='',$skipActions=false) {
@@ -51,6 +52,7 @@ if(!function_exists('GetHistory')) {
   * @param $del_val -- delete value:: Type string
   * @returns $related_entries -- related entires:: Type string array
   *
+  * @return array<string, string>
   */
 
 function GetRelatedListBase($module,$relatedmodule,$focus,$query,$button,$returnset,$id='',$edit_val='',$del_val='',$skipActions=false)

@@ -301,7 +301,7 @@ class Activity extends CRMEntity {
 	}
 
 	/** Function to insert values in vtiger_activity_reminder_popup table for the specified module
-	  * @param $cbmodule -- module:: Type varchar
+	  * @param string $cbmodule -- module:: Type varchar
 	 * @return void
 	 */
 	function insertIntoActivityReminderPopup($cbmodule) {

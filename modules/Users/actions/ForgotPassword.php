@@ -22,6 +22,7 @@ include_once "includes/runtime/EntryPoint.php";
 class Users_ForgotPassword_Action {
 
 	/**
+	 * @param Vtiger_Request $request
 	 * @return void
 	 */
 	public function changePassword($request){

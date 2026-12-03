@@ -16,6 +16,7 @@ require_once 'include/Webservices/DescribeObject.php';
 	/**
 	 * @param string $syncType
 	 * @param string $elementType
+	 * @param string $modifiedTime
 	 */
 	function vtws_sync($modifiedTime,$elementType,$syncType,$user){
 		global $adb, $recordString,$modifiedTimeString;

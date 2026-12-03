@@ -1007,6 +1007,12 @@ function php7_compat_ereg($pattern, $str, $ignore_case=false) {
 /**
  * @param string $str
  */
+/**
+ * @return bool|int
+ */
+/**
+ * @return bool|int
+ */
 if (!function_exists('ereg')) { function ereg($pattern, $str) { return php7_compat_ereg($pattern, $str); } }
 /**
  * @return bool|int
@@ -1022,6 +1028,12 @@ if (!function_exists('ereg')) { function ereg($pattern, $str) { return php7_comp
  */
 /**
  * @param string $str
+ */
+/**
+ * @return bool|int
+ */
+/**
+ * @return bool|int
  */
 if (!function_exists('eregi')) { function eregi($pattern, $str) { return php7_compat_ereg($pattern, $str, true); } }
 

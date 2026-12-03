@@ -162,6 +162,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 
 	/**
 	 * Function to get max created on for promotions
+	 * @return array<string, bool|string>
 	 */
 	public function getMaxCreatedOn($type = 'Extension', $function, $field) {
 		$q = array('type' => $type);
@@ -287,6 +288,7 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 	/**
 	 * Function to verify purchase of extension
 	 * @param $listingName => extension name to verify purchase
+	 * @return array<string, bool|string>|string
 	 */
 	public function verifyPurchase($listingName) {
 		$q = $listingName ? array('identifier' => $listingName) : null;
@@ -471,6 +473,9 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 		}
 	}
 
+	/**
+	 * @return array<string, bool|string>
+	 */
 	public function getCustomerDetails($customerId) {
 		try {
 			$response = $this->api("/app/customer?id=$customerId", 'GET', '', true);
@@ -480,6 +485,9 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 		}
 	}
 
+	/**
+	 * @return array<string, bool|string>
+	 */
 	public function getNews() {
 		try {
 			$response = $this->api("/app/news", 'GET', '', false);
@@ -489,6 +497,9 @@ class Settings_ExtensionStore_ExtnStore_Connector {
 		}
 	}
 
+	/**
+	 * @return array<string, bool|string>
+	 */
 	public function forgotPassword($emailAddress) {
 		$params = array('email' => $emailAddress);
 		try {

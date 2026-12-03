@@ -86,6 +86,7 @@ class VTWorkflowUtils {
 	/**
 	 * The the webservice entity type of an EntityData object
 	 * @param VTEntityData $entityData
+	 * @return bool|string
 	 */
 	function toWSModuleName($entityData) {
 		$moduleName = $entityData->getModuleName();

@@ -152,6 +152,7 @@ class Calendar_RepeatEvents {
 	 *
 	 * @param int|string $recordId
 	 * Returns: array{parentId: (int | null), recordId: (int | null), records: list<int>}
+	 * @return array<string, int|list<int>|null>
 	 */
 	static function resolveSeries($recordId) {
 		$adb = PearDatabase::getInstance();

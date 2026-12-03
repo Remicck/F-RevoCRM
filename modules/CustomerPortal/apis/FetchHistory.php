@@ -227,6 +227,7 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 
 	/**
 	 * @param int|string $id
+	 * @return array<string, int|string>
 	 */
 	protected function fetchLabelForUserId($id, $user) {
 		$label = trim(vtws_getName($id, $user));

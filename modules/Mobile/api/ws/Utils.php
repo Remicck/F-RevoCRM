@@ -160,6 +160,9 @@ class Mobile_WS_Utils {
 
 	static $gatherModuleFieldGroupInfoCache = array();
 	
+	/**
+	 * @param string $module
+	 */
 	static function gatherModuleFieldGroupInfo($module) {
 		global $adb;
 		

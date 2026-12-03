@@ -14,6 +14,7 @@ class ModTrackerHandler extends VTEventHandler {
 
 	/**
 	 * @param string $eventName
+	 * @param VTEntityData $data
 	 * @return void
 	 */
 	function handleEvent($eventName, $data) {

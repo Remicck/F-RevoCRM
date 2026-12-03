@@ -72,6 +72,7 @@ class Tracker {
  * Contributor(s): ______________________________________..
      * @param string $item_summary
      * @param int|string $user_id
+     * @param int|string $item_id
      * @return void
      */
     function track_view($user_id, $current_module, $item_id, $item_summary)
@@ -193,6 +194,7 @@ $log->info("in  track view method ".$current_module);
  * All Rights Reserved.
  * Contributor(s): ______________________________________..
      * @param int|string $user_id
+     * @param int|string $item_id
      * @return void
      */
     function delete_history( $user_id, $item_id)

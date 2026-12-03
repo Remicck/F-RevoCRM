@@ -854,7 +854,7 @@ class PearDatabase{
 	 * as with the other methods.
 	 *
 	 * @param &$result The query result to fetch from.
-	 * @param $row The row number to fetch. It's default value is 0
+	 * @param int $row The row number to fetch. It's default value is 0
 	 *
 	 */
 	function raw_query_result_rowdata(&$result, $row=0) {

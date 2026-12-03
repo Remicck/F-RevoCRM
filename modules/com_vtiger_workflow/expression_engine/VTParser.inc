@@ -24,6 +24,9 @@ class VTExpressionTreeNode{
 
 
 class VTExpressionSymbol{
+	/**
+	 * @param string $value
+	 */
 	function __construct($value){
 		$this->value = $value;
 	}
@@ -84,6 +87,7 @@ class VTExpressionParser{
 	/**
 	 * @param string $label
 	 * @param VTExpressionSymbol $value
+	 * @param string $token
 	 * @return bool
 	 */
 	function check($token, $label, $value){

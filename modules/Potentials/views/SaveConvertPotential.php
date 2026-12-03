@@ -91,6 +91,7 @@ class Potentials_SaveConvertPotential_View extends Vtiger_View_Controller {
 
 	/**
 	 * @param Vtiger_Request $request
+	 * @param Exception|bool $exception
 	 * @return void
 	 */
 	function showError($request, $exception=false) {

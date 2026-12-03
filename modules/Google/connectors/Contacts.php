@@ -280,6 +280,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 		return $response;
 	}
 
+	/**
+	 * @param string $query
+	 */
 	function fetchContactsFeed($query) {
 		$query['alt'] = 'json';
 		if($this->apiConnection->isTokenExpired()) $this->apiConnection->refreshToken();

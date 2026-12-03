@@ -42,6 +42,7 @@ class ReportRunQueryDependencyMatrix {
 
 	/**
 	 * @param string $table
+	 * @param string $dependent
 	 * @return void
 	 */
 	function addDependency($table, $dependent) {
@@ -112,6 +113,7 @@ class ReportRunQueryPlanner {
 
 	/**
 	 * @param string $table
+	 * @param ReportRunQueryDependencyMatrix|null $dependencies
 	 * @return bool
 	 */
 	function requireTable($table, $dependencies = null) {

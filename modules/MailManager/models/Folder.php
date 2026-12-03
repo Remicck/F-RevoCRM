@@ -77,6 +77,7 @@ class MailManager_Folder_Model {
 	}
 
 	/**
+	 * @param list<MailManager_Message_Model> $mails
 	 * @return void
 	 */
 	public function setMails($mails) {
@@ -84,6 +85,11 @@ class MailManager_Folder_Model {
 	}
 
 	/**
+	 * @param int $start
+	 * @param int $end
+	 * @param int $limit
+	 * @param int $total
+	 * @param int $current
 	 * @return void
 	 */
 	public function setPaging($start, $end, $limit, $total, $current) {

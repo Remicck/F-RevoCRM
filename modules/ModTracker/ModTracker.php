@@ -396,6 +396,7 @@ class ModTracker {
 
     /**
      * @param string $sourceModule
+     * @param int|string $sourceId
      * @return void
      */
     static function trackRelation($sourceModule, $sourceId, $targetModule, $targetId, $type) {
@@ -412,6 +413,7 @@ class ModTracker {
     
     /**
      * @param string $sourceModule
+     * @param int|string $sourceId
      * @return void
      */
     static function linkRelation($sourceModule, $sourceId, $targetModule, $targetId) {

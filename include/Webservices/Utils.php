@@ -84,6 +84,9 @@ function vtws_getVtigerVersion(){
 	return $version;
 }
 
+/**
+ * @param int|string $moduleId
+ */
 function vtws_getUserAccessibleGroups($moduleId, $user){
 	global $adb;
 	require('user_privileges/user_privileges_'.$user->id.'.php');

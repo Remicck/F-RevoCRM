@@ -164,6 +164,7 @@ abstract class WebserviceEntityOperation{
 	
 	/**
 	 * @param string $label
+	 * @return array<string, array<string, string>|bool|string>
 	 */
 	function getIdField($label){
 		return array('name'=>'id','label'=>$label,'mandatory'=>false,'type'=>'id','editable'=>false,'type'=>

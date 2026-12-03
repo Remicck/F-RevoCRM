@@ -18,6 +18,7 @@ class VTExpressionToken{
 
 /**
  * @param string $token
+ * @return string
  */
 function _vt_processtoken_id($token){
 	return $token;

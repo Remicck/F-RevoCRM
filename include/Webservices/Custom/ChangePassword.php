@@ -16,7 +16,7 @@
 
 /**
  *
- * @param $id WebserviceId
+ * @param string $id WebserviceId
  * @param String $oldPassword
  * @param String $newPassword
  * @param String $confirmPassword

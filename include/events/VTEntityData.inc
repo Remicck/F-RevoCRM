@@ -21,6 +21,7 @@ class VTEntityData{
 	 * @param int|string $entityId The id of the entity to load.
 	 * @param string $moduleName - module name of the record.
 	 * Returns: The new entity data object.
+	 * @return VTEntityData
 	 */
 	static function fromEntityId($adb, $entityId, $moduleName=''){
 		$obj = new VTEntityData();
@@ -53,6 +54,7 @@ class VTEntityData{
 	 * @param PearDatabase $adb Pear database instance.
 	 * @param string $userId The id of the entity to load.
 	 * Returns: The new entity data object.
+	 * @return VTEntityData
 	 */
 	static function fromUserId($adb,$userId){
 		$obj = new VTEntityData();
@@ -76,6 +78,7 @@ class VTEntityData{
 	 *
 	 * @param $crmEntity The CRMEntity instance.
 	 * Returns: The new entity data object.
+	 * @return VTEntityData
 	 */
 	static function fromCRMEntity($crmEntity){
 		$obj = new VTEntityData();
@@ -118,6 +121,7 @@ class VTEntityData{
 	 * Get the name of the module represented by the entity data object.
 	 *
 	 * Returns: The module name.
+	 * @return bool|string
 	 */
 	function getModuleName(){
 		$className =  get_class($this->focus);
@@ -194,6 +198,7 @@ class VTEntityData{
 	/**
 	 * @param PearDatabase $db
 	 * @param int|string $entityId
+	 * @param string $moduleName
 	 * @return VTEntityData
 	 */
 	public static function getInstanceByDeletedEntityId($db, $entityId, $moduleName = '') {

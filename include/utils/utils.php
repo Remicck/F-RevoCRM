@@ -2590,7 +2590,19 @@ function lower_array(&$string){
 /**
  * @return bool
  */
+/**
+ * @return bool
+ */
+/**
+ * @return bool
+ */
 if (!function_exists('get_magic_quotes_runtime')) { function get_magic_quotes_runtime() { return false; } }
+/**
+ * @return void
+ */
+/**
+ * @return void
+ */
 /**
  * @return void
  */

@@ -31,6 +31,7 @@ require_once 'modules/PickList/DependentPickListUtils.php';
 * Param $soid - sales order id
 * Return type is an object array
 * @param CRMEntity $focus
+* @return CRMEntity
 */
 
 function getConvertSoToInvoice($focus,$so_focus,$soid)

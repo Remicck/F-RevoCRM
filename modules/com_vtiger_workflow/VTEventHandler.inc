@@ -34,7 +34,7 @@ class VTWorkflowEventHandler extends VTEventHandler {
 
 	/**
 	 * Push tasks to the task queue if the conditions are true
-	 * @param $entityData A VTEntityData object representing the entity.
+	 * @param VTEntityData $entityData A VTEntityData object representing the entity.
 	 * @param VTEntityCache|bool $entityCache
 	 * @param string $eventName
 	 * @return void

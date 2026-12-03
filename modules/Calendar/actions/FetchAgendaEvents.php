@@ -96,6 +96,7 @@ class Calendar_FetchAgendaEvents_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
+	 * @param string $datetime
 	 * @return string
 	 */
 	public function addDays($datetime, $daysToAdd) {

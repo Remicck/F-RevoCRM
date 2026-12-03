@@ -112,6 +112,7 @@
 		 *
 		 * @param string $triggerName The name of the event.
 		 * Returns: The trigger object for the event.
+		 * @return VTEventTrigger
 		 */
 		function getTrigger($triggerName){
 			$adb=$this->adb;
@@ -123,6 +124,7 @@
 		 *
 		 * @param string $triggerName The name of the event.
 		 * Returns: The trigger object for the event.
+		 * @return void
 		 */
 		function triggerEvent($triggerName, $data){
 			$this->getTrigger($triggerName)->trigger($data);

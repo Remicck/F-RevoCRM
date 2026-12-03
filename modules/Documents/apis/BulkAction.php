@@ -257,6 +257,7 @@ class Documents_BulkAction_Api extends Vtiger_Api_Controller {
 	/**
 	 * 1件の失敗で全体を止めないため、ログにだけ残す
 	 * @param string $message
+	 * @param Exception $exception
 	 * @return void
 	 */
 	private function logError($message, $exception) {

@@ -62,6 +62,7 @@ class Mobile_ICAL {
 	 *
 	 * @param String $date yyyy-mm-dd format
 	 * Returns: yyyymmdd
+	 * @return string
 	 */
 	function formatDate($date) {
 		if(empty($date)) $date = date('Y-m-d');
@@ -74,6 +75,7 @@ class Mobile_ICAL {
 	 * @param String $date yyyy-mm-dd format
 	 * @param String $time hh:ii:ss format
 	 * Returns: yyyymmddThhiissZ
+	 * @return string
 	 */
 	function formatDateTime($date, $time) {
 		if(empty($date) || preg_match("/0000-00-00/", $date)) {
@@ -98,6 +100,7 @@ class Mobile_ICAL {
 	 *
 	 * @param String $value yyyy-mm-dd hh:ii:ss format
 	 * Returns: yyyymmddThhiissZ
+	 * @return string
 	 */
 	function formatDateTimestamp($value) {
 		return str_replace(array('-', ':', ' '), array('','','T'), trim($value)) . 'Z';
@@ -109,6 +112,7 @@ class Mobile_ICAL {
 	 * @param String $value
 	 * @param String $defvalue
 	 * Returns: (unknown | unknown)
+	 * @return string
 	 */
 	function formatValue($value, $defvalue='') {
 		if(is_null($value) || empty($value)) return $defvalue;

@@ -49,6 +49,7 @@ class Settings_Vtiger_OutgoingServer_Model extends Settings_Vtiger_Systems_Model
 	/**
 	 * Function to get CompanyDetails Menu item
 	 * Returns: menu item Model
+	 * @return Settings_Vtiger_MenuItem_Model
 	 */
 	public function getMenuItem() {
 		$menuItem = Settings_Vtiger_MenuItem_Model::getInstance('LBL_MAIL_SERVER_SETTINGS');

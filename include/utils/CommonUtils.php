@@ -49,6 +49,7 @@ function fck_from_html($string) {
 
 /**
  * @param bool $encode
+ * @param string $string
  */
 function popup_from_html($string, $encode = true) {
 	return Vtiger_Functions::fromHTML_Popup($string, $encode);

@@ -20,6 +20,7 @@ class VTEntityDelta extends VTEventHandler {
 
 	/**
 	 * @param string $eventName
+	 * @param VTEntityData $entityData
 	 * @return void
 	 */
 	function handleEvent($eventName, $entityData) {
@@ -164,6 +165,8 @@ class VTEntityDelta extends VTEventHandler {
 	/**
 	 * @param string $moduleName
 	 * @param int|string $recordId
+	 * @param VTEntityData $newEntity
+	 * @return VTEntityData
 	 */
 	function setNewEntity($moduleName, $recordId, $newEntity) {
 		if(!array_key_exists($moduleName, self::$newEntity) && !array_key_exists($recordId, self::$newEntity[$moduleName])) {
@@ -175,6 +178,7 @@ class VTEntityDelta extends VTEventHandler {
 	/**
 	 * @param string $moduleName
 	 * @param string $fieldName
+	 * @param string|int $recordId
 	 * @return bool
 	 */
 	function hasChanged($moduleName, $recordId, $fieldName, $fieldValue = NULL, $isCheckOrg = false) {

@@ -1618,6 +1618,7 @@ class CustomView extends CRMEntity {
 	 * @param $type :: type string
 	 * @returns  $datevalue array in the following format
 	 * $datevalue = Array(0=>$startdate,1=>$enddate)
+	 * @return list<string>
 	 */
 	function getDateforStdFilterBytype($type) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();

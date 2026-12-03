@@ -306,7 +306,7 @@ class CRMEntity {
 	}
 
 	/** Function to insert values in the vtiger_crmentity for the specified module
-	 * @param $module -- module:: Type varchar
+	 * @param string $module -- module:: Type varchar
 	 * @param int|string $fileid
 	 * @return void
 	 */
@@ -3335,6 +3335,10 @@ class CRMEntity {
 		return $query;
 	}
 
+	/**
+	 * @param string $query
+	 * @return string|null
+	 */
 	public function listQueryNonAdminChange($query, $scope = '') {
 		//make the module base table as left hand side table for the joins,
 		//as mysql query optimizer puts crmentity on the left side and considerably slow down

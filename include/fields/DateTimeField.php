@@ -31,6 +31,7 @@ class DateTimeField {
 	/** Function to set date values compatible to database (YY_MM_DD)
 	 * @param Users|null $user -- value :: Type Users
 	 * @returns $insert_date -- insert_date :: Type string
+	 * @return string
 	 */
 	function getDBInsertDateValue($user = null) {
 		global $log;
@@ -240,6 +241,7 @@ class DateTimeField {
 	 * @global Users $current_user
 	 * @param mixed $value
 	 * @param Users $user
+	 * @return DateTime
 	 */
 	public static function convertToUserTimeZone($value, $user = null ) {
 		global $current_user, $default_timezone;
@@ -255,6 +257,7 @@ class DateTimeField {
 	 * @global Users $current_user
 	 * @param mixed $value
 	 * @param Users $user
+	 * @return DateTime
 	 */
 	public static function convertToDBTimeZone( $value, $user = null ) {
 		global $current_user, $default_timezone;
@@ -294,6 +297,7 @@ class DateTimeField {
 	/** Function to set timee values compatible to database (GMT)
 	 * @param Users|null $user -- value :: Type Users
 	 * @returns $insert_date -- insert_date :: Type string
+	 * @return string
 	 */
 	function getDBInsertTimeValue($user = null) {
 		global $log;
@@ -324,6 +328,9 @@ class DateTimeField {
 		return $display_date;
 	}
 
+	/**
+	 * @return string
+	 */
 	function getDisplayTime( $user = null ) {
 		global $log;
 		$log->debug("Entering getDisplayTime(" . $this->datetime . ") method ...");
@@ -332,6 +339,9 @@ class DateTimeField {
 		$log->debug("Exiting getDisplayTime method ...");
 		return $time;
 	}
+	/**
+	 * @return string
+	 */
 	function getDisplayTimeWithoutSec( $user = null ) {
 		global $log;
 		$log->debug("Entering getDisplayTimeWithoutSec(" . $this->datetime . ") method ...");
@@ -341,6 +351,9 @@ class DateTimeField {
 		return $time;
 	}
     
+     /**
+      * @return string
+      */
      function getFullcalenderTime( $user = null ) {
 		global $log;
 		$log->debug("Entering getDisplayTime(" . $this->datetime . ") method ...");

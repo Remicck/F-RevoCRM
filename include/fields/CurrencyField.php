@@ -169,6 +169,7 @@ class CurrencyField {
      * @param Users $user
 	 * @param bool $skipConversion
      * Returns: Formatted Currency
+     * @return string
      */
     public function getDisplayValueWithSymbol($user=null, $skipConversion=false) {
         $formattedValue = $this->getDisplayValue($user, $skipConversion);
@@ -181,6 +182,7 @@ class CurrencyField {
 	 * @param String $currencySymbol
 	 * @param String $currencySymbolPlacement
      * Returns: Currency value appended with the currency symbol
+     * @return string
      */
 	public static function appendCurrencySymbol($currencyValue, $currencySymbol, $currencySymbolPlacement='') {
 		global $current_user;

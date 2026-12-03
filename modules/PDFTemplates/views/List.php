@@ -286,6 +286,7 @@ class PDFTemplates_List_View extends Vtiger_Index_View {
 	/**
 	 * Function to get the page count for list
 	 * Returns: total number of pages
+	 * @return void
 	 */
 	function getPageCount(Vtiger_Request $request) {
 		$listViewCount = $this->getListViewCount($request);

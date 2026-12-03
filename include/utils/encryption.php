@@ -24,6 +24,7 @@ class Encryption
 		return $enc_message;
 	}
  	/**
+ 	 * @param string $inputString
  	 * @return string
  	 */
  	function asc2bin($inputString, $byteLength=8)
@@ -98,6 +99,7 @@ class Encryption
 	}
 
 	/**
+	 * @param string $string
 	 * @return string
 	 */
 	function urlsafe_b64decode($string) 
