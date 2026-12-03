@@ -326,13 +326,16 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 	public function updateSequence($sequencesList) {
 		$db = PearDatabase::getInstance();
 
+		// 並び順と規則 ID はプレースホルダで渡す
 		$updateQuery = "UPDATE vtiger_mailscanner_rules SET sequence = CASE";
+		$params = array();
 		foreach ($sequencesList as $sequence => $ruleId) {
-			$updateQuery .= " WHEN ruleid = $ruleId THEN $sequence ";
+			$updateQuery .= ' WHEN ruleid = ? THEN ? ';
+			array_push($params, $ruleId, $sequence);
 		}
 		$updateQuery .= " END";
 
-		$db->pquery($updateQuery, array());
+		$db->pquery($updateQuery, $params);
 	}
 
 	//Static functions started
