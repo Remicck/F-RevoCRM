@@ -8,13 +8,19 @@
  * All Rights Reserved.
  *************************************************************************************/
 
+/**
+ * @param string $url
+ * @return object{channel: array{title: string, link: string}, items: list<array<string, mixed>>}
+ */
 function fetch_feed_and_transform($url) {
     $reader = \Feed::load($url);
     $return = [];
     $return["channel"] = ["title" => (string)$reader->title, "link" => (string)$reader->link];
     $return["items"] = [];
     foreach ($reader->item as $item) {
-        $return["items"][] = $reader->toArray($item);
+        /** @var array<string, mixed> $itemArray item 要素は子要素（title・link など）を持つので配列になる */
+        $itemArray = $reader->toArray($item);
+        $return["items"][] = $itemArray;
     }
     return (object) $return;
 }
@@ -23,10 +29,12 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
 	 * Function to get the id of the Record
-	 * @return int|float - Report Id
+	 * @return int|string|null - Rss Id
 	 */
 	public function getId() {
-		return $this->get('rssid');
+		/** @var int|string|null $rssId vtiger_rss.rssid */
+		$rssId = $this->get('rssid');
+		return $rssId;
 	}
 
 	/**
@@ -43,21 +51,25 @@ class Rss_Record_Model extends Vtiger_Record_Model {
 	 * @return string
 	 */
 	function getName() {
-		return $this->get('rsstitle');
+		/** @var string $rssTitle vtiger_rss.rsstitle、またはフィードのタイトル */
+		$rssTitle = $this->get('rsstitle');
+		return $rssTitle;
 	}
     
     /**
      * Function to get Rss fetched object
-     * @return object - Rss Object
+     * @return list<array<string, mixed>>|null - フィードの記事（setRssObject() で設定）
      */
     public function getRssObject() { 
-        return $this->get('rss');
+        /** @var list<array<string, mixed>>|null $rssItems */
+        $rssItems = $this->get('rss');
+        return $rssItems;
     }
     
     /**
      * Function to set Rss Object
-     * @param object $rss - rss fetched object
-     * @return Vtiger_Base_Model
+     * @param object{items: list<array<string, mixed>>} $rss - rss fetched object
+     * @return $this
      */
     public function setRssObject($rss) {
         return $this->set('rss',$rss->items);
@@ -65,7 +77,7 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function to set Rss values
-     * @param object $rss - Rss fetched object
+     * @param object{channel: array{title: string, link: string}} $rss - Rss fetched object
      * @return void
      */
     public function setRssValues($rss) {
@@ -75,6 +87,7 @@ class Rss_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to save the record
+	 * @return int|false 採番した ID（保存できないときは false）
 	 */
 	public function save() {
         $url = $this->get('url');
@@ -128,24 +141,28 @@ class Rss_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get record instance by using id and moduleName
-	 * @param int $recordId
+	 * @param int|string|null $recordId
 	 * @param string $qualifiedModuleName
-	 * @return Rss_Record_Model RecordModel
+	 * @return Rss_Record_Model|false RecordModel（見つからないときは false）
 	 */
 	static public function getInstanceById($recordId, $qualifiedModuleName = null) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT * FROM vtiger_rss WHERE rssid = ?', array($recordId));
 
 		if ($db->num_rows($result)) {
+			/** @var array<int|string, string|null> $rowData 行があることは num_rows() で確かめている */
 			$rowData = $db->query_result_rowdata($result, 0);
 
 			$recordModel = new self();
 			$recordModel->setData($rowData);
             $recordModel->setModule($qualifiedModuleName);
-            $rss = fetch_feed_and_transform(decode_html($recordModel->get('rssurl')));
-            $rss->items = $recordModel->setSenderInfo($rss->items);
+            /** @var string|null $rssUrl vtiger_rss.rssurl */
+            $rssUrl = $recordModel->get('rssurl');
+            $rss = fetch_feed_and_transform(decode_html($rssUrl));
+            // 以前は $rss->items を書き換えてから $rss を渡していた（setRssObject() が使うのは items だけ）
+            $rssItems = $recordModel->setSenderInfo($rss->items);
             $recordModel->setRssValues($rss);
-            $recordModel->setRssObject($rss);
+            $recordModel->setRssObject((object) array('items' => $rssItems));
 
 			return $recordModel;
 		}
@@ -155,8 +172,8 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function to set the sender address to the record
-     * @param array $rssItems
-     * @return array $items
+     * @param list<array<string, mixed>> $rssItems
+     * @return list<array<string, mixed>> $items
      */
     public function setSenderInfo($rssItems) {
         $items = array();
@@ -171,11 +188,12 @@ class Rss_Record_Model extends Vtiger_Record_Model {
     /**
 	 * Function to get clean record instance by using moduleName
 	 * @param string $qualifiedModuleName
-	 * @return Settings_SMSNotifier_Record_Model
+	 * @return Rss_Record_Model
 	 */
 	static public function getCleanInstance($qualifiedModuleName) {
 		$recordModel = new self();
-		return $recordModel->setModule($qualifiedModuleName);
+		$recordModel->setModule($qualifiedModuleName);
+		return $recordModel;
 	}
     
     /**
@@ -184,14 +202,10 @@ class Rss_Record_Model extends Vtiger_Record_Model {
      * @return bool 
      */
     public function validateRssUrl($url) {
+        // 読み込めないときは Feed::load() が例外を投げる。戻り値はオブジェクトなので常に真（以前の false を返す分岐は到達しなかった）
         $rss = fetch_feed_and_transform($url);
-	
-		if($rss) {
-            $this->setRssValues($rss);
-			return true;
-		} else {
-			return false;
-		}
+        $this->setRssValues($rss);
+        return true;
     }
     
     /**

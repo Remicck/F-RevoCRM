@@ -17,14 +17,16 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 	const LINK = 4;
 	const UNLINK = 5;
 
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Vtiger_Record_Model 変更履歴の対象のレコード（生成直後に setParent() で設定する） */
+	public $parent;
+
 	/**
 	 * Function to get the history of updates on a record
-	 * @param mixed $record - Record model
-	 * @param mixed $limit - number of latest changes that need to retrieved
-	 * @param int $parentRecordId
+	 * @param int|string $parentRecordId
 	 * @param Vtiger_Paging_Model $pagingModel
 	 * @param string $moduleName
-	 * @return array - list of  ModTracker_Record_Model
+	 * @return list<ModTracker_Record_Model> - list of  ModTracker_Record_Model
 	 */
 	public static function getUpdates($parentRecordId, $pagingModel,$moduleName) {
 		if($moduleName == 'Calendar') {
@@ -45,6 +47,7 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 		$rows = $db->num_rows($result);
 
 		for ($i=0; $i<$rows; $i++) {
+			/** @var array{crmid: string, module: string, ...<int|string, string|null>} $row 行があることは num_rows() で確かめている */
 			$row = $db->query_result_rowdata($result, $i);
 			$recordInstance = new self();
 			$recordInstance->setData($row)->setParent($row['crmid'], $row['module']);
@@ -68,6 +71,9 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 		}
 	}
 
+	/**
+	 * @return Vtiger_Record_Model
+	 */
 	function getParent() {
 		return $this->parent;
 	}
@@ -134,8 +140,13 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 		return Users_Record_Model::getInstanceById($changeUserId, 'Users');
 	}
 
+	/**
+	 * @return string|null vtiger_modtracker_basic.changedon
+	 */
 	function getActivityTime() {
-		return $this->get('changedon');
+		/** @var string|null $changedOn vtiger_modtracker_basic.changedon */
+		$changedOn = $this->get('changedon');
+		return $changedOn;
 	}
 
 	/**
@@ -150,6 +161,7 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 			$result = $db->pquery('SELECT * FROM vtiger_modtracker_detail WHERE id = ?', array($id));
 			$rows = $db->num_rows($result);
 			for($i=0; $i<$rows; $i++) {
+				/** @var array<int|string, string|null> $data 行があることは num_rows() で確かめている */
 				$data = $db->query_result_rowdata($result, $i);
 				$row = array_map('decode_html', $data);
 
@@ -167,14 +179,16 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
-	 * @return ModTracker_Relation_Model
+	 * @return ModTracker_Relation_Model|null 関連付け・関連解除の履歴でないときは null
 	 */
 	function getRelationInstance() {
 		$id = $this->get('id');
 		$db = PearDatabase::getInstance();
+		$relationInstance = null;
 
 		if($this->isRelationLink() || $this->isRelationUnLink()) {
 			$result = $db->pquery('SELECT * FROM vtiger_modtracker_relations WHERE id = ?', array($id));
+			/** @var array<int|string, string|null> $row 関連付けの履歴には vtiger_modtracker_relations の行がある */
 			$row = $db->query_result_rowdata($result, 0);
 			$relationInstance = new ModTracker_Relation_Model();
 			$relationInstance->setData($row)->setParent($this);
@@ -184,6 +198,7 @@ class ModTracker_Record_Model extends Vtiger_Record_Model {
         
 	/**
 	 * @param int|string $recordId
+	 * @return string|null 件数
 	 */
 	public static function getTotalRecordCount($recordId) {
     	$db = PearDatabase::getInstance();

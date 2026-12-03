@@ -12,8 +12,8 @@ class ModComments_Module_Model extends Vtiger_Module_Model{
 
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param array $linkParams
-	 * @return array List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$links = parent::getSideBarLinks($linkParams);
@@ -23,7 +23,7 @@ class ModComments_Module_Model extends Vtiger_Module_Model{
 
 	/**
 	 * Function to get the create url with parent id set
-	 * @param mixed $parentRecord	- parent record for which comment need to be added
+	 * @param Vtiger_Record_Model $parentRecord	- parent record for which comment need to be added
 	 * @return string Url
 	 */
 	public function getCreateRecordUrlWithParent($parentRecord) {
@@ -34,7 +34,7 @@ class ModComments_Module_Model extends Vtiger_Module_Model{
 
 	/**
 	 * Function to get Settings links
-	 * @return array
+	 * @return list<array{linktype: string, linklabel: string, linkurl: string, linkicon: string}>
 	 */
 	public function getSettingLinks(){
 		vimport('~~modules/com_vtiger_workflow/VTWorkflowUtils.php');
@@ -54,8 +54,9 @@ class ModComments_Module_Model extends Vtiger_Module_Model{
 		return $settingsLinks;
 	}
 
-	/*
+	/**
 	 * Function to get supported utility actions for a module
+	 * @return list<string>
 	 */
 	function getUtilityActionsNames() {
 		return array();
@@ -64,6 +65,7 @@ class ModComments_Module_Model extends Vtiger_Module_Model{
 	/**
 	 * @param Users_Record_Model $currentUserModel
 	 * @param Vtiger_Request $request
+	 * @return array{rollupid?: mixed, rollup_status?: mixed} 保存した設定（新規のときは DB から読み直した値）
 	 */
 	static function storeRollupSettingsForUser($currentUserModel, $request) {
 		$db = PearDatabase::getInstance();
@@ -92,6 +94,7 @@ class ModComments_Module_Model extends Vtiger_Module_Model{
 	/**
 	 * @param Users_Record_Model $currentUserModel
 	 * @param string $modulename
+	 * @return array{rollup_status?: string|null, rollupid?: string|null}
 	 */
 	static function getRollupSettingsForUser($currentUserModel, $modulename) {
 		$db = PearDatabase::getInstance();

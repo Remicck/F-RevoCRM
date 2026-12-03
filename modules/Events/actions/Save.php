@@ -27,10 +27,12 @@ class Events_Save_Action extends Calendar_Save_Action {
 				$explodedParams = explode('=', $searchParam);
 				$parsedParams[$explodedParams[0]] =$explodedParams[1];
 			}
+			/** @var string|null $dateStart */
+			$dateStart = $recordModel->get('date_start');
 			if($parsedParams['referer'] == 'SharedCalendar') {
-				$loadUrl = 'index.php?module=Calendar&view=SharedCalendar&calendarStartDate='. $recordModel->get('date_start');
+				$loadUrl = 'index.php?module=Calendar&view=SharedCalendar&calendarStartDate='. $dateStart;
 			} else {
-				$loadUrl = 'index.php?module=Calendar&view=Calendar&calendarStartDate='. $recordModel->get('date_start');
+				$loadUrl = 'index.php?module=Calendar&view=Calendar&calendarStartDate='. $dateStart;
 			}
 
 			if ($request->get('fromQuickCreate')) {
@@ -51,12 +53,15 @@ class Events_Save_Action extends Calendar_Save_Action {
 				if ($recordModel->get('visibility') === 'Private') {
 					$loadUrl = $listViewUrl;
 				} else {
+					/** @var int|string $userId 担当者の ID */
 					$userId = $recordModel->get('assigned_user_id');
 					$sharedType = $moduleModel->getSharedType($userId);
 					if ($sharedType === 'selectedusers') {
 						$currentUserModel = Users_Record_Model::getCurrentUserModel();
 						$sharedUserIds = Calendar_Module_Model::getCaledarSharedUsers($userId);
-						if (!array_key_exists($currentUserModel->id, $sharedUserIds)) {
+						/** @var int|string $currentUserId ログイン中のユーザーなので ID はある */
+						$currentUserId = $currentUserModel->id;
+						if (!array_key_exists($currentUserId, $sharedUserIds)) {
 							$loadUrl = $listViewUrl;
 						}
 					} else if ($sharedType === 'private') {

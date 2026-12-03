@@ -10,6 +10,12 @@
 
 class Rss_MakeDefaultAjax_Action extends Vtiger_Action_Controller {
     
+    /**
+    
+     * @return list<array<string, mixed>>
+    
+     */
+    
     public function requiresPermission(\Vtiger_Request $request) {
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');

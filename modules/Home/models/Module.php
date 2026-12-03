@@ -21,7 +21,9 @@ class Home_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function returns latest comments across CRM
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return array
+	 * @param int|string $user 'all' またはユーザー ID
+	 * @param array{start: string, end: string}|'' $dateFilter
+	 * @return list<ModComments_Record_Model>
 	 */
 	public function getComments($pagingModel, $user, $dateFilter='') {
 		$db = PearDatabase::getInstance();
@@ -66,8 +68,10 @@ class Home_Module_Model extends Vtiger_Module_Model {
 		$pagingModel->set('historycount', $noOfRows);
 		$comments = array();
 		for($i=0; $i<$noOfRows; $i++) {
+			/** @var array{setype: string, related_to: string, ...<int|string, string|null>} $row INNER JOIN した NOT NULL の列 */
 			$row = $db->query_result_rowdata($result, $i);
 			if(Users_Privileges_Model::isPermitted($row['setype'], 'DetailView', $row['related_to'])){
+				/** @var ModComments_Record_Model $commentModel */
 				$commentModel = Vtiger_Record_Model::getCleanInstance('ModComments');
 				$commentModel->setData($row);
                 $commentModel->set('commentcontent', $commentModel->getParsedContent());
@@ -82,7 +86,9 @@ class Home_Module_Model extends Vtiger_Module_Model {
 	 * Function returns comments and recent activities across CRM
 	 * @param Vtiger_Paging_Model $pagingModel
 	 * @param string $type - comments, updates or all
-	 * @return array
+	 * @param int|string $userId 'all' またはユーザー ID
+	 * @param array{start: string, end: string}|'' $dateFilter
+	 * @return list<ModTracker_Record_Model|ModComments_Record_Model>|false 履歴が無いときは false
 	 */
 	public function getHistory($pagingModel, $type='', $userId='', $dateFilter='') {
 		if(!$userId)	$userId	= 'all';
@@ -138,6 +144,7 @@ class Home_Module_Model extends Vtiger_Module_Model {
 			$pagingModel->set('historycount', $noOfRows);
 		}
 		for($i=0; $i<$noOfRows; $i++) {
+			/** @var array{module: string, crmid: string, ...<int|string, string|null>} $row vtiger_modtracker_basic の行 */
 			$row = $db->query_result_rowdata($result, $i);
 			$moduleName = $row['module'];
 			$recordId = $row['crmid'];
@@ -171,9 +178,9 @@ class Home_Module_Model extends Vtiger_Module_Model {
 	 * Function returns the Calendar Events for the module
 	 * @param string $mode - upcoming/overdue mode
 	 * @param Vtiger_Paging_Model $pagingModel - $pagingModel
-	 * @param string $user - all/userid
-	 * @param string $recordId - record id
-	 * @return array
+	 * @param int|string $user - all/userid
+	 * @param int|string|null $recordId - record id
+	 * @return array<int|string, Vtiger_Record_Model> 活動 ID => レコード
 	 */
 	function getCalendarActivities($mode, $pagingModel, $user,$recordId=null) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -199,6 +206,7 @@ class Home_Module_Model extends Vtiger_Module_Model {
 					AND (vtiger_activity.eventstatus is NULL OR vtiger_activity.eventstatus NOT IN ('Held', 'Cancelled'))";
 
 		if(!$currentUser->isAdminUser()) {
+			/** @var Activity $moduleFocus */
 			$moduleFocus = CRMEntity::getInstance('Calendar');
 			$condition = $moduleFocus->buildWhereClauseConditionForCalendar();
 			if($condition) {
@@ -229,6 +237,7 @@ class Home_Module_Model extends Vtiger_Module_Model {
 		$activities = array();
 		$recordsToUnset = array();
 		for($i=0; $i<$numOfRows; $i++) {
+			/** @var array<int|string, string|null> $newRow 行があることは num_rows() で確かめている */
 			$newRow = $db->query_result_rowdata($result, $i);
 			$model = Vtiger_Record_Model::getCleanInstance('Calendar');
 			$ownerId = $newRow['smownerid'];
@@ -280,8 +289,9 @@ class Home_Module_Model extends Vtiger_Module_Model {
 		return $activities;
 	}
     
-    /*
+    /**
      * Function to get supported utility actions for a module
+     * @return list<string>
      */
     function getUtilityActionsNames() {
         return array();

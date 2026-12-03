@@ -10,6 +10,9 @@
 
 class PDFTemplates_Save_Action extends Vtiger_Save_Action {
 
+    /**
+     * @return list<array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}

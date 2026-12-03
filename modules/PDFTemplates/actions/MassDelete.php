@@ -10,6 +10,9 @@
 
 class PDFTemplates_MassDelete_Action extends Vtiger_Mass_Action {
 
+	/**
+	 * @return list<array<string, mixed>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -78,13 +81,16 @@ class PDFTemplates_MassDelete_Action extends Vtiger_Mass_Action {
 	 * (必須引数のままだと PHP 8 で「must be compatible」の Fatal error になり
 	 *  一括削除が一切動かなくなる)。
 	 * @param PDFTemplates_Record_Model|null $recordModel
+	 * @return list<int|string>|null 選択したレコード ID の一覧（リクエストの selected_ids、または除外した ID 以外の全件）
 	 */
 	public function getRecordsListFromRequest(Vtiger_Request $request, $recordModel = null) {
+		/** @var list<int|string>|'all'|null $selectedIds レコード ID の配列、または 'all' */
 		$selectedIds = $request->get('selected_ids');
+		/** @var list<int|string>|null $excludedIds */
 		$excludedIds = $request->get('excluded_ids');
 		
-		if(!empty($selectedIds) && $selectedIds != 'all') {
-			if(!empty($selectedIds) && php7_count($selectedIds) > 0) {
+		if(!empty($selectedIds) && $selectedIds !== 'all') {
+			if(php7_count($selectedIds) > 0) {
 				return $selectedIds;
 			}
 		}
@@ -94,5 +100,6 @@ class PDFTemplates_MassDelete_Action extends Vtiger_Mass_Action {
 			$recordIds  = $moduleModel->getRecordIds($excludedIds);
 			return $recordIds;
 		}
+		return null;
 	}
 }

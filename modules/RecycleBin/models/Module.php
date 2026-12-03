@@ -21,9 +21,10 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the list of listview links for the module
-	 * @return array - Associate array of Link Type to List of Vtiger_Link_Model instances
+	 * @return array<string, list<Vtiger_Link_Model>> - Associate array of Link Type to List of Vtiger_Link_Model instances
 	 */
 	public function getListViewLinks() {
+		$links = array();
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$privileges = Users_Privileges_Model::getCurrentUserPrivilegesModel();
 		$basicLinks = array();
@@ -47,8 +48,7 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the list of Mass actions for the module
-	 * @param array $linkParams
-	 * @return array - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
+	 * @return list<Vtiger_Link_Model> - List of  Vtiger_Link_Model instances for Mass Actions
 	 */
 	public function getListViewMassActions() {
 		$currentUserModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
@@ -80,8 +80,8 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param array $linkParams
-	 * @return array List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$linkTypes = array('SIDEBARLINK', 'SIDEBARWIDGET');
@@ -103,7 +103,7 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get all entity modules
-	 * @return array
+	 * @return array<int|string, Vtiger_Module_Model>
 	 */
 	public function getAllModuleList(){
 		$moduleModels = parent::getEntityModules();
@@ -131,7 +131,9 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 		$recordIds=array();
 		if($db->num_rows($resultIds)){
 			for($i=0;$i<$db->num_rows($resultIds);$i++){
-				$recordIds[$i]=$db->query_result($resultIds,$i,'crmid');
+				/** @var string $crmId crmid は主キー（NOT NULL） */
+				$crmId = $db->query_result($resultIds,$i,'crmid');
+				$recordIds[$i]=$crmId;
 			}
 		}
 		// モジュール側が削除を禁じているレコードは残す（例: 電帳法対象のドキュメント）
@@ -171,8 +173,8 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 	 * 法令で保存が必要なレコード（電帳法対象のドキュメントなど）を
 	 * ごみ箱から消せないようにするための仕組み。
 	 *
-	 * @param array $recordIds
-	 * @return array 削除してよいレコードID
+	 * @param array<int|string, int|string> $recordIds
+	 * @return array<int|string, int|string> 削除してよいレコードID
 	 */
 	public static function excludeNonDeletableRecords($recordIds) {
 		if (empty($recordIds)) {
@@ -191,15 +193,16 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 		$blocked = array();
 		foreach ($idsByModule as $moduleName => $ids) {
+			/** @var Vtiger_Module_Model|false $moduleModel */
 			$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 			if (empty($moduleModel)) {
 				continue;
 			}
-			$modelClass = get_class($moduleModel);
-			if (!method_exists($modelClass, 'getNonDeletableRecordIds')) {
+			if (!method_exists($moduleModel, 'getNonDeletableRecordIds')) {
 				continue;
 			}
-			$moduleBlocked = call_user_func(array($modelClass, 'getNonDeletableRecordIds'), $ids);
+			/** @var list<int|string> $moduleBlocked 削除を許可しないレコード ID（例: Documents_Module_Model::getNonDeletableRecordIds()） */
+			$moduleBlocked = $moduleModel->getNonDeletableRecordIds($ids);
 			if (!empty($moduleBlocked)) {
 				$blocked = array_merge($blocked, $moduleBlocked);
 			}
@@ -217,7 +220,7 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to deleted the records perminently in CRM
-	 * @param mixed $reocrdIds
+	 * @param array<int|string, int|string> $recordIds
 	 * @return void
 	 */
 	public function deleteRecords($recordIds){
@@ -247,10 +250,9 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 		$db->pquery($query, array(1, $recordIds));
 	}
 
-	/**Function to delete files from CRM.
-	 *@param mixed $recordIds
-	 */
 	/**
+	 * Function to delete files from CRM.
+	 * @param array<int|string, int|string> $recordIds
 	 * @return void
 	 */
 	public function deleteFiles($recordIds){
@@ -289,8 +291,8 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to restore the deleted records.
-	 * @param mixed $sourceModule
-	 * @param mixed $recordIds
+	 * @param string $sourceModule
+	 * @param list<int|string> $recordIds
 	 * @return void
 	 */
 	public function restore($sourceModule, $recordIds){
@@ -302,6 +304,9 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 		}
 	}
 
+	/**
+	 * @return string|null
+	 */
 	public function getDeletedRecordsTotalCount() {  
 		$db = PearDatabase::getInstance();  
 		$totalCount = $db->pquery('select count(*) as count from vtiger_crmentity where deleted=1',array());  
@@ -321,8 +326,9 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 		return false;
 	}
 
-	/*
+	/**
 	 * Function to get supported utility actions for a module
+	 * @return list<string>
 	 */
 	function getUtilityActionsNames() {
 		return array();
@@ -337,6 +343,7 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
 	}
     
     /**
+     * @param array<int|string, int|string> $recordIds
      * @return void
      */
     public function deleteRelatedComments($recordIds) {
@@ -350,7 +357,7 @@ class RecycleBin_Module_Model extends Vtiger_Module_Model {
     
     /**
 	 * Function to remove emails related to given records
-	 * @param mixed $recordIds
+	 * @param array<int|string, int|string> $recordIds
 	 * @return void
 	 */
 	public function deleteRelatedEmails($recordIds) {

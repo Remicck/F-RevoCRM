@@ -32,6 +32,7 @@ class Faq extends CRMEntity {
 	var $tab_name_index = Array('vtiger_crmentity'=>'crmid','vtiger_faq'=>'id','vtiger_faqcf'=>'faqid');
     var $customFieldTable = Array('vtiger_faqcf', 'faqid');
 
+	/** @var string */
 	var $entity_table = "vtiger_crmentity";
 
 	var $column_fields = Array();
@@ -58,11 +59,13 @@ class Faq extends CRMEntity {
 				      );
 	var $list_link_field= 'question';
 
+	/** @var array<string, array<string, string>> */
 	var $search_fields = Array(
 				'Account Name'=>Array('account'=>'accountname'),
 				'City'=>Array('accountbillads'=>'bill_city'),
 				);
 
+	/** @var array<string, string> */
 	var $search_fields_name = Array(
 				        'Account Name'=>'accountname',
 				        'City'=>'bill_city',
@@ -72,9 +75,11 @@ class Faq extends CRMEntity {
 	var $default_order_by = 'id';
 	var $default_sort_order = 'DESC';
 
+	/** @var list<string> */
 	var $mandatory_fields = Array('question','faq_answer','createdtime' ,'modifiedtime');
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'question';
 
 	/**	Constructor which will set the column_fields in this object

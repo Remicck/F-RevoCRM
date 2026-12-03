@@ -13,6 +13,10 @@
  */
 class Portal_ListView_Model extends Vtiger_ListView_Model {
     
+	/**
+	 * @param Vtiger_Paging_Model $pagingModel
+	 * @return array<int|string, Vtiger_Record_Model> ブックマーク ID => レコード
+	 */
 	public function getListViewEntries($pagingModel) {
         $db = PearDatabase::getInstance();
         $moduleModel = Vtiger_Module_Model::getInstance('Portal');
@@ -22,7 +26,9 @@ class Portal_ListView_Model extends Vtiger_ListView_Model {
 		$startIndex = $pagingModel->getStartIndex();
 		$pageLimit = $pagingModel->getPageLimit();
         
+        /** @var string|null $orderBy SQL 用にエスケープしたリクエストの値 */
         $orderBy = $this->getForSql('orderby');
+        /** @var string|null $sortOrder */
         $sortOrder = $this->getForSql('sortorder');
 
         if(!empty($orderBy))
@@ -36,7 +42,9 @@ class Portal_ListView_Model extends Vtiger_ListView_Model {
 		$listViewEntries = array();
         
         for($i = 0; $i < $db->num_rows($listResult); $i++) {
-            $row = $db->fetch_row($listResult, $i);
+            // 第 2 引数（$encode）は使われていない。以前は行番号 $i を渡していた
+            /** @var array{portalid: string, portalname: string|null, portalurl: string|null, createdtime: string|null} $row 行があることは num_rows() で確かめている */
+            $row = $db->fetch_row($listResult);
             $listViewEntries[$row['portalid']] = array();
             $listViewEntries[$row['portalid']]['portalname'] = $row['portalname'];
             $listViewEntries[$row['portalid']]['portalurl'] = $row['portalurl'];
@@ -46,6 +54,7 @@ class Portal_ListView_Model extends Vtiger_ListView_Model {
         $index = 0;
         $listViewRecordModels = array();
 		foreach($listViewEntries as $recordId => $record) {
+			/** @var array<int|string, string|null> $rawData 同じ結果の行を先頭から読む */
 			$rawData = $db->query_result_rowdata($listResult, $index++);
 			$record['id'] = $recordId;
 			$listViewRecordModels[$recordId] = $moduleModel->getRecordFromArray($record, $rawData);
@@ -65,7 +74,9 @@ class Portal_ListView_Model extends Vtiger_ListView_Model {
      */
     public function getQuery() {
         $query = 'SELECT portalid, portalname, portalurl, createdtime FROM vtiger_portal';
-		$searchValue = Vtiger_Functions::realEscapeString($this->get('search_value'));
+		/** @var string|null $requestSearchValue */
+		$requestSearchValue = $this->get('search_value');
+		$searchValue = Vtiger_Functions::realEscapeString((string) $requestSearchValue);
         if(!empty($searchValue))
             $query .= " WHERE portalname LIKE '".$searchValue."%'";
         
@@ -73,14 +84,16 @@ class Portal_ListView_Model extends Vtiger_ListView_Model {
     }
 
     /**
-     * @param int|string $record
+     * @param array<int|string, Vtiger_Record_Model> $record 一覧のレコード
      * @param Vtiger_Paging_Model $pagingModel
+     * @return array{startSequence: int, endSequence: int, recordCount: string|null, pageCount: int, nextPageExists: bool, pageLimit: int}
      */
     public function calculatePageRange($record, $pagingModel) {
         $pageLimit = $pagingModel->getPageLimit();
+        /** @var int|string $page */
         $page = $pagingModel->get('page');
         
-        $startSequence = ($page - 1) * $pageLimit + 1;
+        $startSequence = ((int) $page - 1) * $pageLimit + 1;
         $endSequence = $startSequence + php7_count($record) - 1;
         $recordCount = $this->getRecordCount();
         
@@ -106,6 +119,9 @@ class Portal_ListView_Model extends Vtiger_ListView_Model {
         return $result;
     }
     
+    /**
+     * @return string|null 件数
+     */
     public function getRecordCount() {
         $db = PearDatabase::getInstance();
         $listQuery = $this->getQuery();

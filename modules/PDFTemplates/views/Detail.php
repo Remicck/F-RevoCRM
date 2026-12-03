@@ -11,6 +11,7 @@
 class PDFTemplates_Detail_View extends Vtiger_Index_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var PDFTemplates_DetailView_Model|null */
 	public $record;
 
 	public function checkPermission($request) {
@@ -24,6 +25,7 @@ class PDFTemplates_Detail_View extends Vtiger_Index_View {
     }
 
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
@@ -90,6 +92,9 @@ class PDFTemplates_Detail_View extends Vtiger_Index_View {
 		$viewer->view('DetailViewFullContents.tpl', $moduleName);
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 

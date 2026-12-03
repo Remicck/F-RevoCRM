@@ -11,9 +11,13 @@
 class RecycleBin_List_View extends Vtiger_Index_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $listViewCount;
+	/** @var array<int|string, Vtiger_Record_Model>|null */
 	public $listViewEntries;
+	/** @var array<int|string, Vtiger_Field_Model>|null */
 	public $listViewHeaders;
+	/** @var Vtiger_Paging_Model|null */
 	public $pagingModel;
 
 	function checkPermission(Vtiger_Request $request) {
@@ -34,9 +38,11 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 				throw new AppException(vtranslate('LBL_PERMISSION_DENIED'));
 			}
 		}
+		return true;
 	}
 
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
@@ -119,6 +125,7 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 		$operator = $request->get('operator');
 		$searchParams = $request->get('search_params');
 		$listHeaders = $request->get('list_headers', array());
+		$starFilterMode = null;
 
 		$orderParams = Vtiger_ListView_Model::getSortParamsSession($moduleName . '_' . $sourceModule);
 		if ($request->get('mode') == 'removeSorting') {
@@ -192,6 +199,7 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 		if (empty($searchParams) || !is_array($searchParams)) {
 			$searchParams = array();
 		}
+		/** @var array<int|string, list<array{0: string, 1: string, 2: mixed}>> $searchParams 条件グループごとの [項目名, 比較演算子, 値] */
 		$transformedSearchParams = Vtiger_Util_Helper::transferListSearchParamsToFilterCondition($searchParams, $listViewModel->getModule());
 		$listViewModel->set('search_params', $transformedSearchParams);
 
@@ -263,7 +271,7 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -299,7 +307,7 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 		$searchParams = $request->get('search_params');
 		$listViewModel->set('search_params',Vtiger_Util_Helper::transferListSearchParamsToFilterCondition($searchParams, $listViewModel->getModule()));
 
-		$listViewCount = $listViewModel->getListViewCount($request);
+		$listViewCount = $listViewModel->getListViewCount();
 		$pagingModel = new Vtiger_Paging_Model();
 		$pageLimit = $pagingModel->getPageLimit();
 		$pageCount = ceil((int) $listViewCount / (int) $pageLimit);
@@ -341,8 +349,8 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 
 	 /**
 	 * Setting module related Information to $viewer (for Vtiger7)
-	 * @param mixed $request
-	 * @param mixed $moduleModel
+	 * @param Vtiger_Request $request
+	 * @param Vtiger_Module_Model $moduleModel
 	 * @return void
 	 */
 	public function setModuleInfo($request, $moduleModel) {
@@ -381,6 +389,9 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 		$viewer->assign('MODULE_SETTING_ACTIONS', $settingLinks);
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$cssFileNames = array(

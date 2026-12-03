@@ -10,6 +10,9 @@
 
 class Dailyreports_RelationListView_Model extends Vtiger_RelationListView_Model {
 
+	/**
+	 * @return array<string, Vtiger_Field_Model|false>
+	 */
 	public function getHeaders() {
 		$relationModel = $this->getRelationModel();
 		$relatedModuleModel = $relationModel->getRelationModuleModel();
@@ -32,10 +35,13 @@ class Dailyreports_RelationListView_Model extends Vtiger_RelationListView_Model 
 	
 	/**
 	 * @param Vtiger_Paging_Model $pagingModel
+	 * @return array<int|string, Vtiger_Record_Model> レコード ID => レコード
 	 */
 	public function getEntries($pagingModel) {
 		$db = PearDatabase::getInstance();
 		$parentModule = $this->getParentRecordModel()->getModule();
+		// 以前は未定義の $parentModuleName（常に null）で判定していた。親は常に日報なので 'Accounts' の分岐には入らない
+		$parentModuleName = $parentModule->getName();
 		$relationModule = $this->getRelationModel()->getRelationModuleModel();
 		$relationModuleName = $relationModule->get('name');
 		$relatedColumnFields = $relationModule->getConfigureRelatedListFields();
@@ -54,9 +60,11 @@ class Dailyreports_RelationListView_Model extends Vtiger_RelationListView_Model 
 			$currentUser = Users_Record_Model::getCurrentUserModel();
 			$queryGenerator = new QueryGenerator($relationModuleName, $currentUser);
 			$queryGenerator->setFields(array_values($relatedColumnFields));
+			/** @var array<string, mixed> $whereCondition 項目名 => [列, 比較演算子, 値, 項目の型]（views/Detail.php で設定） */
 			$whereCondition = $this->get('whereCondition');
 			foreach ($whereCondition as $fieldName => $fieldValue) {
 				if (is_array($fieldValue)) {
+					/** @var string $comparator */
 					$comparator = $fieldValue[1];
 					$searchValue = $fieldValue[2];
 					$type = $fieldValue[3];
@@ -66,8 +74,10 @@ class Dailyreports_RelationListView_Model extends Vtiger_RelationListView_Model 
 					$queryGenerator->addCondition($fieldName, $searchValue, $comparator, "AND");
 				}
 			}
-			$whereQuerySplit = split("WHERE", $queryGenerator->getWhereClause());
+			/** @var list<string> $whereQuerySplit */
+			$whereQuerySplit = split("WHERE", (string) $queryGenerator->getWhereClause());
 			if($parentModuleName == 'Accounts' && $relationModuleName == 'Calendar' && (stripos($query, "GROUP BY") !== false)) {
+				/** @var list<string> $splitQuery */
 				$splitQuery = split('GROUP BY', $query);
 				$query = $splitQuery[0]." AND ".$whereQuerySplit[1].' GROUP BY '.$splitQuery[1];
 			} else {
@@ -78,13 +88,16 @@ class Dailyreports_RelationListView_Model extends Vtiger_RelationListView_Model 
 		$startIndex = $pagingModel->getStartIndex();
 		$pageLimit = $pagingModel->getPageLimit();
 
+		/** @var string|null $orderBy SQL 用にエスケープしたリクエストの値 */
 		$orderBy = $this->getForSql('orderby');
+		/** @var string|null $sortOrder */
 		$sortOrder = $this->getForSql('sortorder');
 		if($orderBy) {
 
             $orderByFieldModuleModel = $relationModule->getFieldByColumn($orderBy);
             if($orderByFieldModuleModel && $orderByFieldModuleModel->isReferenceField()) {
                 //If reference field then we need to perform a join with crmentity with the related to field
+                /** @var list<string> $queryComponents 固定の正規表現なので false にはならない */
                 $queryComponents = $split = preg_split('/ where /i', $query);
                 $selectAndFromClause = $queryComponents[0];
                 $whereCondition = $queryComponents[1];
@@ -113,7 +126,9 @@ class Dailyreports_RelationListView_Model extends Vtiger_RelationListView_Model 
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		$groupsIds = Vtiger_Util_Helper::getGroupsIdsForUsers($currentUser->getId());
 		for($i=0; $i< $db->num_rows($result); $i++ ) {
-			$row = $db->fetch_row($result,$i);
+			// 第 2 引数（$encode）は使われていない。以前は行番号 $i を渡していた
+			/** @var array{smownerid: string, crmid: string, ...<int|string, string|null>} $row 行があることは num_rows() で確かめている */
+			$row = $db->fetch_row($result);
 
 			$newRow = array();
 			foreach($row as $col=>$val){

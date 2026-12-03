@@ -10,6 +10,9 @@
 
 class PDFTemplates_Delete_Action extends Vtiger_Delete_Action {
 	
+	/**
+	 * @return list<array<string, mixed>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -34,7 +37,7 @@ class PDFTemplates_Delete_Action extends Vtiger_Delete_Action {
 		$recordModel = PDFTemplates_Record_Model::getInstanceById($recordId);
 		$moduleModel = $recordModel->getModule();
 
-		$recordModel->delete($recordId);
+		$recordModel->delete();
 
 		$listViewUrl = $moduleModel->getListViewUrl();
 		$response = new Vtiger_Response();

@@ -11,9 +11,11 @@
 class Portal_Module_Model extends Vtiger_Module_Model {
     
     /**
+     * @param array<string, mixed> $linkParams
      * @return array<string, list<Vtiger_Link_Model>>
      */
     public function getSideBarLinks($linkParams) {
+		$links = array();
 		$quickLink = array(
             'linktype' => 'SIDEBARLINK',
             'linklabel' => 'LBL_OUR_SITES_LIST',
@@ -26,6 +28,8 @@ class Portal_Module_Model extends Vtiger_Module_Model {
     
     /**
      * @param int|string $recordId
+     * @param string|false $bookmarkName
+     * @param string|false $bookmarkUrl
      * @return bool
      */
     public static function savePortalRecord($recordId, $bookmarkName = false, $bookmarkUrl = false) {
@@ -46,6 +50,7 @@ class Portal_Module_Model extends Vtiger_Module_Model {
     
     /**
      * @param int|string $recordId
+     * @return array{bookmarkName: string|null, bookmarkUrl: string|null}
      */
     public static function getPortalRecord($recordId) {
         $db = PearDatabase::getInstance();
@@ -69,6 +74,7 @@ class Portal_Module_Model extends Vtiger_Module_Model {
     
     /**
      * @param int|string $recordId
+     * @return string|null
      */
     public static function getWebsiteUrl($recordId) {
         $db = PearDatabase::getInstance();
@@ -77,6 +83,9 @@ class Portal_Module_Model extends Vtiger_Module_Model {
         return $db->query_result($result, 0, 'portalurl');
     }
     
+    /**
+     * @return list<array{id: string, portalname: string|null}>
+     */
     public static function getAllRecords() {
         $db = PearDatabase::getInstance();
         $record = array();
@@ -84,9 +93,10 @@ class Portal_Module_Model extends Vtiger_Module_Model {
         $result = $db->pquery('SELECT portalid, portalname FROM vtiger_portal', array());
         
         for($i = 0; $i < $db->num_rows($result); $i++) {
-            $row = $db->fetch_row($result, $i);
-            $record[$i]['id'] = $row['portalid'];
-            $record[$i]['portalname'] = $row['portalname'];
+            // 第 2 引数（$encode）は使われていない。以前は行番号 $i を渡していた
+            /** @var array{portalid: string, portalname: string|null} $row 行があることは num_rows() で確かめている */
+            $row = $db->fetch_row($result);
+            $record[] = array('id' => $row['portalid'], 'portalname' => $row['portalname']);
         }
         
         return $record;
@@ -124,6 +134,9 @@ class Portal_Module_Model extends Vtiger_Module_Model {
     
     /*
      * Function to get supported utility actions for a module
+     */
+    /**
+     * @return list<string>
      */
     function getUtilityActionsNames() {
         return array();

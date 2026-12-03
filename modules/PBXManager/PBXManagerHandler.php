@@ -107,6 +107,7 @@ class PBXManagerBatchHandler extends VTEventHandler {
     
     /**
      * @param string $eventName
+     * @param list<VTEntityData> $entityDatas
      * @return void
      */
     function handleEvent($eventName, $entityDatas) {

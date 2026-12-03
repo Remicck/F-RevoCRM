@@ -11,10 +11,15 @@
 class PDFTemplates_List_View extends Vtiger_Index_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $listViewCount;
+	/** @var array<int|string, PDFTemplates_Record_Model>|null */
 	public $listViewEntries;
+	/** @var list<PDFTemplates_Field_Model>|null */
 	public $listViewHeaders;
+	/** @var array<string, list<Vtiger_Link_Model>>|null */
 	public $listViewLinks;
+	/** @var Vtiger_Paging_Model|null */
 	public $pagingModel;
 
 	function __construct() {
@@ -32,6 +37,7 @@ class PDFTemplates_List_View extends Vtiger_Index_View {
     }
 
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
@@ -274,6 +280,7 @@ class PDFTemplates_List_View extends Vtiger_Index_View {
 	/**
 	 * Function to get listView count
 	 * @param Vtiger_Request $request
+	 * @return string|null
 	 */
 	function getListViewCount(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -312,7 +319,7 @@ class PDFTemplates_List_View extends Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -333,6 +340,9 @@ class PDFTemplates_List_View extends Vtiger_Index_View {
 		return $headerScriptInstances;
 	}
 
+		/**
+		 * @return array<int|string, Vtiger_CssScript_Model>
+		 */
 		 public function getHeaderCss(Vtiger_Request $request) {
 			$headerCssInstances = parent::getHeaderCss($request);
 

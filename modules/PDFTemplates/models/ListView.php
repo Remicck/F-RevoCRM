@@ -10,10 +10,13 @@
 
 class PDFTemplates_ListView_Model extends Vtiger_ListView_Model {
 
+	/** @var list<string> */
 	private $querySelectColumns = array('templatename', 'foldername', 'systemtemplate', 'module', 'description');
+	/** @var list<string> */
 	private $listViewColumns = array('templatename', 'description', 'module');
 
 	/**
+	 * @param string|list<string> $columName
 	 * @return $this
 	 */
 	public function addColumnToSelectClause($columName) {
@@ -28,8 +31,8 @@ class PDFTemplates_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of Mass actions for the module
-	 * @param array $linkParams
-	 * @return array - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
 	 */
 	public function getListViewMassActions($linkParams) {
 		$moduleModel = $this->getModule();
@@ -53,13 +56,15 @@ class PDFTemplates_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Static Function to get the Instance of Vtiger ListView model for a given module and custom view
 	 * @param string $moduleName - Module Name
-	 * @param int|float $viewId - Custom View Id
-	 * @return Vtiger_ListView_Model instance
+	 * @param int|string $viewId - Custom View Id
+	 * @param array<int|string, mixed> $listHeaders
+	 * @return PDFTemplates_ListView_Model instance
 	 */
 	public static function getInstance($moduleName, $viewId='0', $listHeaders = array()) {
             list($moduleName) = func_get_args();
             $db = PearDatabase::getInstance();
             $modelClassName = Vtiger_Loader::getComponentClassName('Model', 'ListView', $moduleName);
+            /** @var PDFTemplates_ListView_Model $instance */
             $instance = new $modelClassName();
 
             $moduleModel = Vtiger_Module_Model::getInstance($moduleName);
@@ -68,7 +73,7 @@ class PDFTemplates_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list view header
-	 * @return array - List of Vtiger_Field_Model instances
+	 * @return list<PDFTemplates_Field_Model> - List of Vtiger_Field_Model instances
 	 */
 	public function getListViewHeaders() {
 		$fieldObjects = array();
@@ -86,21 +91,26 @@ class PDFTemplates_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array<int|string, PDFTemplates_Record_Model> - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 
 	public function getListViewEntries($pagingModel) {
 		$db = PearDatabase::getInstance();
 		$startIndex = $pagingModel->getStartIndex();
 		$pageLimit = $pagingModel->getPageLimit();
+		/** @var string|null $orderBy SQL 用にエスケープしたリクエストの値 */
 		$orderBy = $this->getForSql('orderby');
+		/** @var string|null $sortOrder */
 		$sortOrder = $this->getForSql('sortorder');
 
 		$listQuery = $this->getQuery();
 		$sourceModule = $this->get('sourceModule');
+		/** @var string|null $searchKey */
 		$searchKey = $this->getForSql('search_key');
+		/** @var string|null $searchValue リクエストの検索文字列 */
 		$searchValue = $this->get('search_value');
 
+		$whereQuery = '';
 		$params = array();
  		if(!empty($searchKey) && !empty($searchValue)) {
 			$whereQuery .= " WHERE $searchKey LIKE ? AND ";
@@ -133,6 +143,7 @@ class PDFTemplates_ListView_Model extends Vtiger_ListView_Model {
 		for ($i = 0; $i < $num_rows; $i++) {
 			$recordModel = new PDFTemplates_Record_Model();
 			$recordModel->setModule('PDFTemplates');
+			/** @var array<int|string, string|null> $row 行があることは num_rows() で確かめている */
 			$row = $db->query_result_rowdata($result, $i);
 			$recordModel->setRawData($row);
 			foreach ($row as $key => $value) {
@@ -161,8 +172,8 @@ class PDFTemplates_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of listview links for the module
-	 * @param array $linkParams
-	 * @return array - Associate array of Link Type to List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> - Associate array of Link Type to List of Vtiger_Link_Model instances
 	 */
 	public function getListViewLinks($linkParams) {
 		$moduleModel = $this->getModule();
@@ -196,9 +207,8 @@ class PDFTemplates_ListView_Model extends Vtiger_ListView_Model {
 	}
 
 	/**
-	 * Function to get the list view entries
-	 * @param Vtiger_Paging_Model $pagingModel
-	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * Function to get the list view entries count
+	 * @return string|null 件数
 	 */
 	public function getListViewCount() {
 		$db = PearDatabase::getInstance();
@@ -207,6 +217,7 @@ class PDFTemplates_ListView_Model extends Vtiger_ListView_Model {
 
 		$position = stripos($listQuery, 'from');
 		if ($position) {
+			/** @var list<string> $split 固定の正規表現なので false にはならない */
 			$split = preg_split('/from/i', $listQuery);
 			$splitCount = php7_count($split);
 			$listQuery = 'SELECT count(*) AS count ';
@@ -214,9 +225,12 @@ class PDFTemplates_ListView_Model extends Vtiger_ListView_Model {
 				$listQuery = $listQuery. ' FROM ' .$split[$i];
 			}
 		}
+		/** @var string|null $searchKey SQL 用にエスケープしたリクエストの値 */
 		$searchKey = $this->getForSql('search_key');
+		/** @var string|null $searchValue リクエストの検索文字列 */
 		$searchValue = $this->get('search_value');
 
+		$whereQuery = '';
 		$whereQuery .= " WHERE ";
         $params = array();
 		if(!empty($searchKey) && !empty($searchValue)) {

@@ -14,6 +14,8 @@ class PBXManager_DetailView_Model extends Vtiger_DetailView_Model {
      /**
     * Overrided to remove Edit button, Duplicate button
     * To remove related links
+    * @param array<string, mixed> $linkParams
+    * @return array<string, list<Vtiger_Link_Model>>
     */
     public function getDetailViewLinks($linkParams) {
 		$linkTypes = array('DETAILVIEWBASIC','DETAILVIEW');
@@ -24,6 +26,7 @@ class PBXManager_DetailView_Model extends Vtiger_DetailView_Model {
 		$recordId = $recordModel->getId();
 
 		$detailViewLink = array();
+		$linkModelList = array();
 
 		$linkModelListDetails = Vtiger_Link_Model::getAllByType($moduleModel->getId(),$linkTypes,$linkParams);
 		//Mark all detail view basic links as detail view links.

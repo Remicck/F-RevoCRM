@@ -16,6 +16,7 @@ class PBXManager_ListView_Model extends Vtiger_ListView_Model {
     
     /**
     * Overrided to remove add button 
+    * @return list<array<string, string>>
     */
     public function getBasicLinks(){
 		$basicLinks = array();
@@ -25,6 +26,8 @@ class PBXManager_ListView_Model extends Vtiger_ListView_Model {
      
     /**
     * Overrided to remove Mass Edit Option 
+    * @param array<string, mixed> $linkParams
+    * @return array<string, list<Vtiger_Link_Model>>
     */
     public function getListViewMassActions($linkParams) {
 		$currentUserModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
@@ -52,6 +55,8 @@ class PBXManager_ListView_Model extends Vtiger_ListView_Model {
     
     /**
     * Overrided to add HTML content for callstatus irrespective of the filters
+    * @param Vtiger_Paging_Model $pagingModel
+    * @return array<int|string, Vtiger_Record_Model> レコード ID => レコード
     */
     
    public function getListViewEntries($pagingModel) {
@@ -62,6 +67,7 @@ class PBXManager_ListView_Model extends Vtiger_ListView_Model {
         $moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 
         //Add the direction field to the query irrespective of filter
+        /** @var QueryGenerator $queryGenerator */
         $queryGenerator = $this->get('query_generator');
         $fields = $queryGenerator->getFields();
         array_push($fields, 'direction');
@@ -69,6 +75,7 @@ class PBXManager_ListView_Model extends Vtiger_ListView_Model {
         $this->set('query_generator', $queryGenerator);
         //END
 
+        /** @var ListViewController $listViewContoller */
         $listViewContoller = $this->get('listview_controller');
 
         $searchKey = $this->get('search_key');
@@ -78,7 +85,9 @@ class PBXManager_ListView_Model extends Vtiger_ListView_Model {
             $queryGenerator->addUserSearchConditions(array('search_field' => $searchKey, 'search_text' => $searchValue, 'operator' => $operator));
         }
 
+        /** @var string|null $orderBy SQL 用にエスケープした並び替えの列名 */
         $orderBy = $this->getForSql('orderby');
+        /** @var string|null $sortOrder */
         $sortOrder = $this->getForSql('sortorder');
 
         //List view will be displayed on recently created/modified records
@@ -94,6 +103,7 @@ class PBXManager_ListView_Model extends Vtiger_ListView_Model {
 
             if ($orderByFieldModel->getFieldDataType() == Vtiger_Field_Model::REFERENCE_TYPE) {
                 //IF it is reference add it in the where fields so that from clause will be having join of the table
+                /** @var QueryGenerator $queryGenerator */
                 $queryGenerator = $this->get('query_generator');
                 $queryGenerator->addWhereField($orderByFieldName);
                 //$queryGenerator->whereFields[] = $orderByFieldName;
@@ -163,6 +173,7 @@ class PBXManager_ListView_Model extends Vtiger_ListView_Model {
         }
 
         //Adding the HTML content based on the callstatus and direction to the records
+        /** @var array<int|string, array<string, string>> $listViewEntries 項目の表示値（文字列） */
         foreach ($listViewEntries as $recordId => $record) {
             //To Replace RecordingUrl by Icon
             $recordingUrl = explode('>', $listViewEntries[$recordId]['recordingurl']);

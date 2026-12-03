@@ -12,10 +12,12 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get the id of the record
-	 * @return int|float - Record Id
+	 * @return int|string|null - Record Id
 	 */
 	public function getId() {
-		return $this->get('templateid');
+		/** @var int|string|null $templateId DB の templateid 列、または setId() で設定した値 */
+		$templateId = $this->get('templateid');
+		return $templateId;
 	}
 	
 	/**
@@ -29,7 +31,6 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to delete the pdf template
-	 * @param mixed $recordIds
 	 * @return void
 	 */
 	public function delete(){
@@ -38,20 +39,23 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to delete all the pdf templates
-	 * @param mixed $recordIds
 	 * @return void
 	 */
 	public function deleteAllRecords(){
-		$this->getModule()->deleteAllRecords();
+		/** @var PDFTemplates_Module_Model $moduleModel */
+		$moduleModel = $this->getModule();
+		$moduleModel->deleteAllRecords();
 	}
 	
 	/**
 	 * Function to get template fields
 	 * To get the fields from module, which has the pdf field
-	 * @return mixed template fields
+	 * @return array<string, list<array{string, string}>> template fields
 	 */
 	public function getPDFTemplateFields(){
-		return $this->getModule()->getAllModulePDFTemplateFields();
+		/** @var PDFTemplates_Module_Model $moduleModel */
+		$moduleModel = $this->getModule();
+		return $moduleModel->getAllModulePDFTemplateFields();
 	}
 	
 	/**
@@ -73,6 +77,9 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 		return 'index.php?module='.$this->getModuleName().'&view='.$module->getDetailViewName().'&record='.$this->getId();
 	}
     
+    /**
+     * @return mixed vtiger_pdftemplates.subject の値
+     */
     public function getName(){
         return $this->get('subject');
     }
@@ -88,11 +95,10 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
     }
 	
 	/**
-	 * Function to get the instance of Custom View module, given custom view id
-	 * @param int $cvId
+	 * Function to get the instance of PDF template, given template id
 	 * @param string|null $module
 	 * @param int|string $templateId
-	 * @return CustomView_Record_Model instance, if exists. Null otherwise
+	 * @return PDFTemplates_Record_Model instance, if exists. 無いときは例外
 	 */
 	public static function getInstanceById($templateId, $module=null) {
 		$db = PearDatabase::getInstance();
@@ -100,15 +106,18 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 		$params = array($templateId);
 		$result = $db->pquery($sql, $params);
 		if($db->num_rows($result) > 0) {
+			/** @var array<int|string, string|null> $row 行があることは num_rows() で確かめている */
 			$row = $db->query_result_rowdata($result, 0);
 			$recordModel = new self();
-			return $recordModel->setData($row)->setModule('PDFTemplates');
+			$recordModel->setData($row)->setModule('PDFTemplates');
+			return $recordModel;
 		}
 		throw new Exception(vtranslate('LBL_RECORD_DELETE', 'Vtiger'), 1);
 	}
     
     /**
      * @param string $moduleName
+     * @return array<string, Vtiger_Record_Model> テンプレート ID => テンプレート
      */
     public static function getAllForPDFTask($moduleName) {
         $db = PearDatabase::getInstance();
@@ -119,6 +128,7 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
         $recordModels = array();
 		if($numRows > 0) {
             for($i=0;$i<$numRows;$i++) {
+                /** @var array{templateid: string, ...<int|string, string|null>} $row 行があることは num_rows() で確かめている */
                 $row = $db->query_result_rowdata($result, $i);
                 $recordModel = new self();
                 $recordModels[$row['templateid']] = $recordModel->setData($row)->setModule('PDFTemplates');
@@ -128,6 +138,7 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
     }
 	
 	/**
+	 * @param string $subject
 	 * @return PDFTemplates_Record_Model|null
 	 */
 	public static function getSystemTemplateBySubject($subject) {
@@ -137,11 +148,13 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 		$result = $db->pquery($sql, $params);
         $numRows = $db->num_rows($result);
 		if($numRows > 0) {
+			/** @var array<int|string, string|null> $row 行があることは num_rows() で確かめている */
 			$row = $db->query_result_rowdata($result, 0);
 			$recordModel = new self();
 			$recordModel->setData($row)->setModule('PDFTemplates');
 			return $recordModel;
 		}
+		return null;
     }
 
 	/**
@@ -156,6 +169,7 @@ class PDFTemplates_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
+	 * @param int|string|null $imageName 画像名（テンプレート ID）。呼び出し元（actions/Save.php）は Vtiger_Record_Model::save() の戻り値（null）を渡している
 	 * @return void
 	 */
 	public function updateImageName($imageName) {

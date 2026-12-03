@@ -11,6 +11,7 @@
 Class PDFTemplates_Edit_View extends Vtiger_Index_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var PDFTemplates_Record_Model|null */
 	public $record;
 
 	public function checkPermission($request) {
@@ -24,6 +25,7 @@ Class PDFTemplates_Edit_View extends Vtiger_Index_View {
     }
 
     /**
+     * @param bool $display
      * @return void
      */
     public function preProcess(Vtiger_Request $request, $display = true) {
@@ -37,6 +39,8 @@ Class PDFTemplates_Edit_View extends Vtiger_Index_View {
 	}
 
 	/**
+	 * @param Vtiger_Request $request
+	 * @param Vtiger_Module_Model $moduleModel
 	 * @return void
 	 */
 	public function setModuleInfo($request, $moduleModel) {
@@ -58,7 +62,7 @@ Class PDFTemplates_Edit_View extends Vtiger_Index_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -77,12 +81,12 @@ Class PDFTemplates_Edit_View extends Vtiger_Index_View {
 	/**
 	 * Replacing keyword $site_URL with value
 	 * @global type $site_URL
-	 * @param mixed $content
-	 * @return mixed
+	 * @param string|null $content
+	 * @return string
 	 */
 	public function replaceSiteURLByValue($content) {
 		global $site_URL;
-		return str_replace('{$site_URL}', $site_URL, $content);
+		return str_replace('{$site_URL}', $site_URL, (string) $content);
 	}
 
 	/**
@@ -112,11 +116,13 @@ Class PDFTemplates_Edit_View extends Vtiger_Index_View {
 		if (!$this->record) {
 			//Default templates will be having {$site_URL} keyword 
 			//so replacing keyword with value
+			/** @var string|null $body vtiger_pdftemplates.body の値（新規は ''） */
 			$body = $recordModel->get('body');
 			$body = $this->replaceSiteURLByValue($body);
 			$recordModel->set('body', $body);
 			$this->record = $recordModel;
 		}
+		/** @var PDFTemplates_Module_Model $pdfTemplateModuleModel */
 		$pdfTemplateModuleModel = $this->record->getModule();
 
 		$companyModuleModel = Settings_Vtiger_CompanyDetails_Model::getInstance();

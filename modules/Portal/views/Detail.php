@@ -10,6 +10,9 @@
 
 class Portal_Detail_View extends Vtiger_Index_View {
 
+	/**
+	 * @return list<array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');
@@ -18,6 +21,7 @@ class Portal_Detail_View extends Vtiger_Index_View {
 	}
 	
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
@@ -44,6 +48,9 @@ class Portal_Detail_View extends Vtiger_Index_View {
 		$viewer->view('DetailView.tpl', $module);
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$moduleName = $request->getModule();

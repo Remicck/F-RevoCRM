@@ -11,11 +11,14 @@
 class ModTracker_Field_Model extends Vtiger_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Vtiger_Field_Model 生成直後に setFieldInstance() で設定する */
 	public $fieldInstance;
+	/** @var ModTracker_Record_Model 項目の変更を持つ変更履歴（生成直後に setParent() で設定する） */
+	public $parent;
 
 	/**
 	 * Function to set parent to this model
-	 * @param Vtiger_Record_Model $parent
+	 * @param ModTracker_Record_Model $parent
 	 * @return $this
 	 */
 	public function setParent($parent) {
@@ -25,7 +28,7 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get parent
-	 * @return Vtiger_Record_Model
+	 * @return ModTracker_Record_Model
 	 */
 	public function getParent() {
 		return $this->parent;

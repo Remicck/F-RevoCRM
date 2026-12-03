@@ -10,6 +10,9 @@
 
 class ModComments_InRelation_View extends Vtiger_RelatedList_View {
 
+	/**
+	 * @return mixed Vtiger_Viewer::view() で取得したテンプレートの出力
+	 */
 	function process(Vtiger_Request $request) {
 		$startindex = 0;
 		$parentRecordId = $request->get('record');
@@ -29,6 +32,7 @@ class ModComments_InRelation_View extends Vtiger_RelatedList_View {
 			$parentCommentModels = ModComments_Record_Model::getAllParentComments($parentRecordId);
 		}
 
+		$currentCommentModel = null;
 		if (!empty($commentRecordId)) {
 			$currentCommentModel = ModComments_Record_Model::getInstanceById($commentRecordId);
 		}

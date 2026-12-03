@@ -15,14 +15,18 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Functions gets the comment id
+	 * @return int|string|null
 	 */
 	public function getId() {
 		//TODO : check why is modcommentsid is not set
+		/** @var int|string|null $id DB の modcommentsid 列、または setId() で設定した値 */
 		$id = $this->get('modcommentsid');
 		if(empty($id)) {
-			return $this->get('id');
+			/** @var int|string|null $recordId */
+			$recordId = $this->get('id');
+			return $recordId;
 		}
-		return $this->get('modcommentsid');
+		return $id;
 	}
 
 	/**
@@ -46,6 +50,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 	 * @return void
 	 */
 	public function addBlockQuotes(){
+		/** @var string|null $content DB の commentcontent 列の値 */
 		$content = $this->get('commentcontent');
 		$doc = new DOMDocument();
 		$urls = array();
@@ -62,12 +67,15 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Funtion returns the fi
-	 * @param mixed $recordId
-	 * @return mixed
+	 * @param int|string|false $recordId
+	 * @param int|string|false $attachmentId
+	 * @return array<int, array{rawFileName: mixed, attachmentId: mixed, trimmedFileName: string|false, url: string}>
 	 */
 	public function getFileNameAndDownloadURL($recordId = false,$attachmentId = false){
-		if(empty($recordId))
+		if(empty($recordId)) {
+			/** @var int|string|null $recordId DB の modcommentsid 列の値 */
 			$recordId = $this->get('modcommentsid');
+		}
 		$this->set('id',$recordId);
 		$fileDetails = $this->getFileDetails($attachmentId);
 		$attachmentDetails = array();
@@ -90,8 +98,8 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function trims the file name after 15 characters
 	 * given in configuration editor
-	 * @param string $fileName
-	 * @return string
+	 * @param string|false $fileName
+	 * @return string|false
 	 */
 	public function trimFileName($fileName = false){
 		if(!empty($fileName)){
@@ -105,10 +113,10 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 				$temp_val = preg_replace("/(<\/?)(\w+)([^>]*>)/i", "", $field_val);
 				if (function_exists('mb_strlen')) {
 					if (mb_strlen(decode_html($temp_val)) > $listview_max_textlength) {
-						$temp_val = mb_substr(preg_replace("/(<\/?)(\w+)([^>]*>)/i", "", decode_html($field_val)), 0, $listview_max_textlength, $default_charset) . '...';
+						$temp_val = mb_substr((string) preg_replace("/(<\/?)(\w+)([^>]*>)/i", "", decode_html($field_val)), 0, $listview_max_textlength, $default_charset) . '...';
 					}
 				} elseif (strlen(html_entity_decode($field_val)) > $listview_max_textlength) {
-					$temp_val = substr(preg_replace("/(<\/?)(\w+)([^>]*>)/i", "", $field_val), 0, $listview_max_textlength) . '...';
+					$temp_val = substr((string) preg_replace("/(<\/?)(\w+)([^>]*>)/i", "", $field_val), 0, $listview_max_textlength) . '...';
 				}
 
 			$fileName = $temp_val.'.'.$fileExtension;
@@ -117,6 +125,9 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 	}
 
 
+	/**
+	 * @return mixed 画像の URL（getImageDetails() の url）、vimage_path() の結果、または false
+	 */
 	public function getImagePath() {
 		$commentor = $this->getCommentedByModel();
 		$isMailConverterType = $this->get('from_mailconverter');
@@ -143,9 +154,9 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to create an instance of ModComment_Record_Model
-	 * @param int $record
+	 * @param int|string $record
 	 * @param string|null $module
-	 * @return ModComments_Record_Model
+	 * @return ModComments_Record_Model|false
 	 */
 	public static function getInstanceById($record, $module=null) {
 		$db = PearDatabase::getInstance();
@@ -154,7 +165,8 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 					INNER JOIN vtiger_crmentity ON vtiger_modcomments.modcommentsid = vtiger_crmentity.crmid
 					WHERE modcommentsid = ? AND vtiger_modcomments.deleted = 0', array($record));
 		if($db->num_rows($result)) {
-			$row = $db->query_result_rowdata($result, $i);
+			/** @var array<int|string, string|null> $row 行があることは num_rows() で確かめている */
+			$row = $db->query_result_rowdata($result, 0);
 			$self = new self();
 			$self->setData($row);
 			return $self;
@@ -164,9 +176,10 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the parent Comment Model
-	 * @return Vtiger_Record_Model
+	 * @return ModComments_Record_Model|false
 	 */
 	public function getParentCommentModel() {
+		/** @var int|string|null $recordId DB の parent_comments 列の値 */
 		$recordId = $this->get('parent_comments');
 		if(!empty($recordId))
 			return ModComments_Record_Model::getInstanceById($recordId, 'ModComments');
@@ -176,7 +189,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the parent Record Model(Contacts, Accounts etc)
-	 * @return Vtiger_Record_Model
+	 * @return Vtiger_Record_Model|false
 	 */
 	public function getParentRecordModel() {
 		$parentRecordId = $this->get('related_to');
@@ -188,7 +201,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the commentor Model (Users Model)
-	 * @return Vtiger_Record_Model
+	 * @return Vtiger_Record_Model|false
 	 */
 	public function getCommentedByModel() {
 		$customer = $this->get('customer');
@@ -217,6 +230,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 	 * @return string
 	 */
 	public function getCommentedTime() {
+		/** @var string $commentTime vtiger_crmentity.createdtime の値 */
 		$commentTime = $this->get('createdtime');
 		return $commentTime;
 	}
@@ -226,20 +240,22 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 	 * @return string
 	 */
 	public function getModifiedTime() {
+		/** @var string $commentTime vtiger_crmentity.modifiedtime の値 */
 		$commentTime = $this->get('modifiedtime');
 		return $commentTime;
 	}
 	/**
 	 * Function returns latest comments for parent record
 	 * @param int $parentRecordId - parent record for which latest comment need to retrieved
-	 * @param Vtiger_Paging_Model $pagingModel - paging model
-	 * @return ModComments_Record_Model if exits or null
+	 * @param Vtiger_Paging_Model|false $pagingModel - paging model
+	 * @return list<ModComments_Record_Model>
 	 */
 	public static function getRecentComments($parentRecordId, $pagingModel = false){
 		$recordInstances = array();
 		$db = PearDatabase::getInstance();
 
 		$listView = Vtiger_ListView_Model::getInstance('ModComments');
+		/** @var QueryGenerator $queryGenerator */
 		$queryGenerator = $listView->get('query_generator');
 		$queryGenerator->setFields(array('parent_comments', 'createdtime', 'modifiedtime', 'related_to', 'assigned_user_id',
 			'commentcontent', 'creator', 'id', 'customer', 'reasontoedit', 'userid', 'from_mailconverter', 'from_mailroom', 'is_private', 'customer_email', 'related_email_id', 'filename'));
@@ -259,6 +275,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 		$rows = $db->num_rows($result);
 
 		for ($i=0; $i<$rows; $i++) {
+			/** @var array<int|string, string|null> $row 行があることは num_rows() で確かめている */
 			$row = $db->query_result_rowdata($result, $i);
 			$recordInstance = new self();
 			$recordInstance->setData($row);
@@ -269,11 +286,12 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns all the parent comments model
-	 * @param int $parentId
-	 * @return ModComments_Record_Model(s)
+	 * @param int|string $parentId
+	 * @return list<ModComments_Record_Model>
 	 */
 	public static function getAllParentComments($parentId) {
 			$db = PearDatabase::getInstance();
+			$recordInstances = array();
 			$focus = CRMEntity::getInstance('ModComments');
 			$query = $focus->get_comments();
 			if($query) {
@@ -281,6 +299,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 				$result = $db->pquery($query, array($parentId, ''));
 				$count = $db->num_rows($result);
 				for($i = 0; $i < $count; $i++) {
+					/** @var array<int|string, string|null> $rowData 行があることは num_rows() で確かめている */
 					$rowData = $db->query_result_rowdata($result, $i);
 					$recordInstance = new self();
 					$recordInstance->setData($rowData);
@@ -312,17 +331,18 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Returns child comments models for a comment
-	 * @return mixed ModComment_Record_Model(s)
+	 * @return list<ModComments_Record_Model>|null コメント ID が無いときは null
 	 */
 	public function getChildComments() {
 		$db = PearDatabase::getInstance();
 		$parentCommentId = $this->get('modcommentsid');
 
-		if(empty($parentCommentId)) return;
+		if(empty($parentCommentId)) return null;
 
 		$parentRecordId = $this->get('related_to');
 
 		$listView = Vtiger_ListView_Model::getInstance('ModComments');
+		/** @var QueryGenerator $queryGenerator */
 		$queryGenerator = $listView->get('query_generator');
 		$queryGenerator->setFields(array('parent_comments', 'createdtime', 'modifiedtime', 'related_to', 'id', 'assigned_user_id',
 			'commentcontent', 'creator', 'reasontoedit', 'userid', 'from_mailconverter', 'from_mailroom','is_private', 'customer_email'));
@@ -336,6 +356,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 		$result = $db->pquery($query, array($parentCommentId, $parentRecordId));
 		$rows = $db->num_rows($result);
 		for ($i=0; $i<$rows; $i++) {
+			/** @var array<int|string, string|null> $row 行があることは num_rows() で確かめている */
 			$row = $db->query_result_rowdata($result, $i);
 			$recordInstance = new self();
 			$recordInstance->setData($row);
@@ -361,17 +382,20 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 		return false;
 	}
 
+	/**
+	 * @return mixed 顧客（連絡先）の名前・メールアドレス、またはコメントしたユーザーの名前
+	 */
 	public function getCommentedByName() {
 		$customer = $this->get('customer');
 		$customerEmail = $this->get('customer_email');
 		$fromMailConverter = $this->get('from_mailconverter');
 		$fromMailroom = $this->get('from_mailroom');
-		if($customer && !empty($customer)) {
+		if(!empty($customer)) {
 			$label = Vtiger_Util_Helper::getRecordName($customer);
 			if(!$label)
 				$label = $customerEmail;
 			return $label;
-		} else if(($fromMailConverter || $fromMailroom) && $customerEmail && !empty($customerEmail)) {
+		} else if(($fromMailConverter || $fromMailroom) && !empty($customerEmail)) {
 			return $customerEmail;
 		} else {
 			$commentedByModel = $this->getCommentedByModel();
@@ -381,11 +405,12 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get all comments related to record $parentId
-	 * @param int $parentId
-	 * @return ModComments_Record_Model(s)
+	 * @param int|string $parentId
+	 * @return list<ModComments_Record_Model>
 	 */
 	static function getAllComments($parentId) {
 		$db = PearDatabase::getInstance();
+		$recordInstances = array();
 		$focus = CRMEntity::getInstance('ModComments');
 		$query = $focus->get_comments();
 		if($query) {
@@ -393,6 +418,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 			$result = $db->pquery($query, array($parentId));
 			$count = $db->num_rows($result);
 			for($i = 0; $i < $count; $i++) {
+				/** @var array<int|string, string|null> $rowData 行があることは num_rows() で確かめている */
 				$rowData = $db->query_result_rowdata($result, $i);
 				$recordInstance = new self();
 				$recordInstance->setData($rowData);
@@ -407,6 +433,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * @param int|string|null $emailId
+	 * @param int|string $attachmentId
 	 * @return void
 	 */
 	function uploadAndSaveFile($emailId,$attachmentId) {
@@ -414,6 +441,9 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 		$db->pquery('INSERT INTO vtiger_seattachmentsrel(crmid,attachmentsid) VALUES(?,?)',array($emailId,$attachmentId));
 	}
 
+	/**
+	 * @return array<int, array{fileid: string|null, attachment: string, path: string|null, size: int|false, type: string|null, cid: string|null}>
+	 */
 	function getAttachmentDetails() {
 		$db = PearDatabase::getInstance();
 
@@ -436,6 +466,9 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 		return $attachmentsList;
 	}
 
+	/**
+	 * @return string|false
+	 */
 	public function getParsedContent(){
 		require_once 'modules/Settings/MailConverter/handlers/MailParser.php';
 		$htmlParser = new Vtiger_MailParser($this->getName());
@@ -476,8 +509,10 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 		$adb->pquery("DELETE FROM vtiger_crmentity WHERE crmid = ?", array($this->getId()));
 
 		// 子コメントを削除する。
-		foreach ($childComments as $key => $childComment) {
-			$childComment->delete();
+		if (is_array($childComments)) {
+			foreach ($childComments as $key => $childComment) {
+				$childComment->delete();
+			}
 		}
 	}
 	

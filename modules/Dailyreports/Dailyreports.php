@@ -63,12 +63,14 @@ class Dailyreports extends CRMEntity {
 	var $list_link_field = 'DailyreportsName';
 
 	// For Popup listview and UI type support
+	/** @var array<string, list<string>> */
 	var $search_fields = Array(
 		/* Format: Field Label => Array(tablename, columnname) */
 		// tablename should not have prefix 'vtiger_'
 		'DailyreportsName' => Array('dailyreports', 'dailyreportsname'),
 		'Assigned To' => Array('vtiger_crmentity','assigned_user_id')
 	);
+	/** @var array<string, string> */
 	var $search_fields_name = Array(
 		/* Format: Field Label => fieldname */
 		'DailyreportsName' => 'dailyreportsname',
@@ -82,9 +84,11 @@ class Dailyreports extends CRMEntity {
 	var $sortby_fields = Array('reportsdate','reports_to_id');
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'DailyreportsName';
 
 	// Column value to use on detail view record text display
+	/** @var string */
 	var $def_detailview_recname = 'DailyreportsName';
 
 	// Required Information for enabling Import feature
@@ -97,6 +101,7 @@ class Dailyreports extends CRMEntity {
 	var $default_sort_order='ASC';
 	// Used when enabling/disabling the mandatory fields for the module.
 	// Refers to vtiger_field.fieldname values.
+	/** @var list<string> */
 	var $mandatory_fields = Array('createdtime', 'modifiedtime', 'DailyreportsName', 'reportsdate');
 	
 	function __construct() {
@@ -110,9 +115,14 @@ class Dailyreports extends CRMEntity {
 		global $currentModule;
 
 		$sortorder = $this->default_sort_order;
-		if($_REQUEST['sorder']) $sortorder = $this->db->sql_escape_string($_REQUEST['sorder']);
-		else if($_SESSION[$currentModule.'_Sort_Order']) 
+		if($_REQUEST['sorder']) {
+			/** @var string $requestSortOrder */
+			$requestSortOrder = $_REQUEST['sorder'];
+			$sortorder = $this->db->sql_escape_string($requestSortOrder);
+		} else if($_SESSION[$currentModule.'_Sort_Order']) {
+			/** @var string $sortorder */
 			$sortorder = $_SESSION[$currentModule.'_Sort_Order'];
+		}
 
 		return $sortorder;
 	}
@@ -126,9 +136,14 @@ class Dailyreports extends CRMEntity {
 		}
 		
 		$orderby = $use_default_order_by;
-		if($_REQUEST['order_by']) $orderby = $this->db->sql_escape_string($_REQUEST['order_by']);
-		else if($_SESSION[$currentModule.'_Order_By'])
+		if($_REQUEST['order_by']) {
+			/** @var string $requestOrderBy */
+			$requestOrderBy = $_REQUEST['order_by'];
+			$orderby = $this->db->sql_escape_string($requestOrderBy);
+		} else if($_SESSION[$currentModule.'_Order_By']) {
+			/** @var string $orderby */
 			$orderby = $_SESSION[$currentModule.'_Order_By'];
+		}
 		return $orderby;
 	}
 
@@ -167,8 +182,10 @@ class Dailyreports extends CRMEntity {
 
 	/**
 	 * @param int|string $id
+	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
+	 * @param string|list<string>|false $actions
 	 * @return array<string, string>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -176,6 +193,7 @@ class Dailyreports extends CRMEntity {
 		$log->debug("Entering get_activities(".$id.") method ...");
 		$this_module = $currentModule;
 
+        /** @var string $related_module 関連リストに設定されている（存在する）モジュールのタブ ID から求める */
         $related_module = vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/Activity.php");
 		$other = new Activity();

@@ -16,18 +16,25 @@ class ModTrackerUtils
 			ModTracker::enableTrackingForModule($tabid);
 		}
 	}
+	/**
+	 * @return list<array{tabid: string|null, visible: string|null, name: string|null}>
+	 */
 	function modTrac_getModuleinfo(){
 		global $adb;
+		/** @var PearDatabase $adb */
 		$query = $adb->pquery("SELECT vtiger_modtracker_tabs.visible,vtiger_tab.name,vtiger_tab.tabid
 								FROM vtiger_tab
 								LEFT JOIN vtiger_modtracker_tabs ON vtiger_modtracker_tabs.tabid = vtiger_tab.tabid
 								WHERE vtiger_tab.isentitytype = 1 AND vtiger_tab.name NOT IN('Emails', 'Webmails')",array());
 		$rows = $adb->num_rows($query);
+		$infomodules = array();
 
         for($i = 0;$i < $rows; $i++){
-			$infomodules[$i]['tabid']  = $adb->query_result($query,$i,'tabid');
-			$infomodules[$i]['visible']  = $adb->query_result($query,$i,'visible');
-			$infomodules[$i]['name'] = $adb->query_result($query,$i,'name');
+			$infomodules[] = array(
+				'tabid' => $adb->query_result($query,$i,'tabid'),
+				'visible' => $adb->query_result($query,$i,'visible'),
+				'name' => $adb->query_result($query,$i,'name'),
+			);
 		}
 
 		return $infomodules;

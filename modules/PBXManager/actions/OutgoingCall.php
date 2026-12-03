@@ -19,6 +19,7 @@ class PBXManager_OutgoingCall_Action extends Vtiger_Action_Controller{
 		if(!$permission) {
 			throw new AppException('LBL_PERMISSION_DENIED');
 		}
+		return true;
 	}
     
     /**

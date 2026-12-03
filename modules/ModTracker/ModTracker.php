@@ -16,16 +16,23 @@ class ModTracker {
     /**
      * Constant variables which indicates the status of the changed record.
      */
+    /** @var string */
     public static $UPDATED = '0';
+    /** @var string */
     public static $DELETED = '1';
+    /** @var string */
     public static $CREATED = '2';
+    /** @var string */
     public static $RESTORED = '3';
+    /** @var string */
     public static $LINK = '4';
+    /** @var string */
     public static $UNLINK = '5';
     
 	/* Entry point will invoke this function no need to act on */
 	/**
 	 * @param int|string $user_id
+	 * @param string $current_module
 	 * @param int|string $id
 	 * @return void
 	 */
@@ -50,6 +57,7 @@ class ModTracker {
 
 			$fieldid = $adb->getUniqueID('vtiger_settings_field');
 			$blockid = getSettingsBlockId('LBL_OTHER_SETTINGS');
+			$seq = null;
 			$seq_res = $adb->pquery("SELECT max(sequence) AS max_seq FROM vtiger_settings_field WHERE blockid = ?", array($blockid));
 			if ($adb->num_rows($seq_res) > 0) {
 				$cur_seq = $adb->query_result($seq_res, 0, 'max_seq');
@@ -86,9 +94,11 @@ class ModTracker {
 
     /**
      * function gives an array of module names for which modtracking is enabled
+     * @return list<string|null>
     */
     function getModTrackerEnabledModules() {
         global $adb;
+        $modules = array();
         $moduleResult = $adb->pquery('SELECT * FROM vtiger_modtracker_tabs', array());
         for($i=0; $i<$adb->num_rows($moduleResult); $i++) {
             $tabId = $adb->query_result($moduleResult, $i, 'tabid');
@@ -102,11 +112,12 @@ class ModTracker {
     }
 
 	 // cache variable
+	/** @var array<int|string, array{tabid: int|string|null, visible: int|string|null}> */
 	static $__cache_modtracker = array();
 
 	/**
 	 *Invoked to disable tracking for the module.
-	 * @param int $tabid
+	 * @param int|string $tabid
 	 * @return void
 	 */
 	static function disableTrackingForModule($tabid){
@@ -126,7 +137,7 @@ class ModTracker {
 
 	/**
 	 *Invoked to enable tracking for the module.
-	 * @param int $tabid
+	 * @param int|string $tabid
 	 * @return void
 	 */
 	static function enableTrackingForModule($tabid){
@@ -155,30 +166,25 @@ class ModTracker {
 	static function isTrackingEnabledForModule($modulename){
 		global $adb;
 		$tabid = getTabid($modulename);
-		if(!self::getVisibilityForModule($tabid) || self::getVisibilityForModule($tabid) !== 0) {
-			$query = $adb->pquery("SELECT * FROM vtiger_modtracker_tabs WHERE vtiger_modtracker_tabs.visible = 1
-								   AND vtiger_modtracker_tabs.tabid=?", array($tabid));
-			$rows = $adb->num_rows($query);
+		// 以前は「!キャッシュの値 || キャッシュの値 !== 0」で分岐していたが、この条件は常に真のため、常に DB を確認する
+		$query = $adb->pquery("SELECT * FROM vtiger_modtracker_tabs WHERE vtiger_modtracker_tabs.visible = 1
+							   AND vtiger_modtracker_tabs.tabid=?", array($tabid));
+		$rows = $adb->num_rows($query);
 
-			//We are not using this variable. No need.
-			//$visible=$adb->query_result($query,0,'visible');
-			if($rows<1){
-				self::updateCache($tabid,0);
-				return false;
-			} else{
-				self::updateCache($tabid,1);
-				return true;
-			}
-		} else if(self::getVisibilityForModule($tabid) === 0){
+		//We are not using this variable. No need.
+		//$visible=$adb->query_result($query,0,'visible');
+		if($rows<1){
+			self::updateCache($tabid,0);
 			return false;
-		} else {
+		} else{
+			self::updateCache($tabid,1);
 			return true;
 		}
 	}
 
 	/**
 	 *Invoked to check if the module is present in the table or not.
-	 * @param int $tabid
+	 * @param int|string $tabid
 	 * @return bool
 	 */
 	static function isModulePresent($tabid){
@@ -199,7 +205,7 @@ class ModTracker {
 
 	/**
 	 *Invoked to check if ModTracker links are enabled for the module.
-	 * @param int $tabid
+	 * @param int|string $tabid
 	 * @return bool
 	 */
 	static function isModtrackerLinkPresent($tabid){
@@ -215,8 +221,8 @@ class ModTracker {
 
 	/**
 	 *Invoked to update cache.
-	 * @param int $tabid
-	 * @param bool $visible
+	 * @param int|string|null $tabid
+	 * @param int|string|null $visible 0/1、または DB の visible 列の値
 	 * @return void
 	 */
 	static function updateCache($tabid,$visible){
@@ -228,7 +234,7 @@ class ModTracker {
 
 	/**
 	 *Invoked to check the ModTracker cache.
-	 * @param int $tabid
+	 * @param int|string $tabid
 	 * @return bool
 	 */
 	static function checkModuleInModTrackerCache($tabid){
@@ -240,11 +246,12 @@ class ModTracker {
 
 	/**
 	 *Invoked to fetch the visibility for the module from the cache.
-	 * @param int $tabid
+	 * @param int|string $tabid
+	 * @return int|string|false|null キャッシュに無いときは false
 	 */
 	static function getVisibilityForModule($tabid){
 		if (isset(self::$__cache_modtracker[$tabid])) {
-			return $__cache_modtracker[$tabid]['visible'];
+			return self::$__cache_modtracker[$tabid]['visible'];
 		}
 		return false;
 	}
@@ -252,9 +259,10 @@ class ModTracker {
 
     /**
      * Get the list of changed record after $mtime
-     * @param mixed $mtime
-     * @param mixed $user
-     * @param mixed $limit 
+     * @param int|string $uniqueId
+     * @param int $mtime
+     * @param int|false $limit 
+     * @return array{created: list<array<string, string|null>>, updated: list<array<string, string|null>>, deleted: list<array<string, string|null>>, more: bool, uniqueid: int|string|null, lastModifiedTime: int|bool}
      */
     function getChangedRecords($uniqueId, $mtime, $limit = 100) {
         global $current_user, $adb;
@@ -282,6 +290,11 @@ class ModTracker {
 		$result = $adb->pquery($query, $params);
 
         $modTime = array();
+        $uniqueIds = array();
+        $createdRecords = array();
+        $updatedRecords = array();
+        $deletedRecords = array();
+        $maxModifiedTime = null;
         $rows = $adb->num_rows($result);
         
 		for($i=0;$i<$rows;$i++) {
@@ -346,9 +359,6 @@ class ModTracker {
 		} else {
 			$modifiedtime = vtws_getSeconds($maxModifiedTime);
 		}
-		if(is_string($modifiedtime)) {
-			$modifiedtime = intval($modifiedtime);
-		}
 		$output['lastModifiedTime'] = $modifiedtime;
 
         return $output;
@@ -357,9 +367,13 @@ class ModTracker {
 
     /**
      * @param int|string $crmid
+     * @param int $time
+     * @param bool $decodeHTML
+     * @return array<string, array{postvalue: string|null, prevalue: string|null}>
      */
     static function getRecordFieldChanges($crmid, $time, $decodeHTML = false) {
         global $adb;
+        $fields = array();
 
         $date = date('Y-m-d H:i:s', $time);
         
@@ -383,6 +397,7 @@ class ModTracker {
     }
 
 	/**
+	 * @param Vtiger_LinkData $linkData
 	 * @return bool
 	 */
 	static function isViewPermitted($linkData) {
@@ -397,6 +412,9 @@ class ModTracker {
     /**
      * @param string $sourceModule
      * @param int|string $sourceId
+     * @param string $targetModule
+     * @param int|string $targetId
+     * @param string $type ModTracker::$LINK などの状態
      * @return void
      */
     static function trackRelation($sourceModule, $sourceId, $targetModule, $targetId, $type) {
@@ -414,6 +432,8 @@ class ModTracker {
     /**
      * @param string $sourceModule
      * @param int|string $sourceId
+     * @param string $targetModule
+     * @param int|string $targetId
      * @return void
      */
     static function linkRelation($sourceModule, $sourceId, $targetModule, $targetId) {
@@ -421,9 +441,10 @@ class ModTracker {
     }
 
      /**
-      * @param int $sourceId
-      * @param int $targetId
+      * @param int|string $sourceId
+      * @param int|string $targetId
       * @param string $sourceModule
+      * @param string $targetModule
       * @return void
       */
      static function unLinkRelation($sourceModule, $sourceId, $targetModule, $targetId) {

@@ -13,6 +13,7 @@ require_once 'data/VTEntityDelta.php';
 class ModTrackerHandler extends VTEventHandler {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int|false|null vtiger_modtracker_basic.id（保存のたびに採番する） */
 	public $id;
 
 	/**
@@ -32,6 +33,7 @@ class ModTrackerHandler extends VTEventHandler {
 			return;
 		}
 		if($eventName == 'vtiger.entity.aftersave.final') {
+			/** @var int|string $recordId 保存後のイベントなので ID は決まっている */
 			$recordId = $data->getId();
 			$columnFields = $data->getData();
 			$vtEntityDelta = new VTEntityDelta();

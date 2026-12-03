@@ -31,7 +31,9 @@ class Events_SaveAjax_Action extends Events_Save_Action {
 				if($fieldModel->isViewable()){
 					$recordFieldValue = $recordModel->get($fieldName);
 					if (is_array($recordFieldValue) && $fieldModel->getFieldDataType() == 'multipicklist') {
-						$recordFieldValue = implode(' |##| ', $recordFieldValue);
+						/** @var list<string> $multiPicklistValues 複数選択の値 */
+						$multiPicklistValues = $recordFieldValue;
+						$recordFieldValue = implode(' |##| ', $multiPicklistValues);
 					}
 					$fieldValue = $displayValue = Vtiger_Util_Helper::toSafeHTML($recordFieldValue);
 					if ($fieldModel->getFieldDataType() !== 'currency' && $fieldModel->getFieldDataType() !== 'datetime' && $fieldModel->getFieldDataType() !== 'date') {
@@ -39,6 +41,7 @@ class Events_SaveAjax_Action extends Events_Save_Action {
 					}
 					$result[$fieldName] = array();
 					if ($fieldName == 'date_start') {
+						/** @var string|null $timeStart */
 						$timeStart = $recordModel->get('time_start');
 						$dateTimeFieldInstance = new DateTimeField($fieldValue . ' ' . $timeStart);
 
@@ -52,6 +55,7 @@ class Events_SaveAjax_Action extends Events_Save_Action {
 						$result[$fieldName]['calendar_display_value'] = $dataBaseDateFormatedString . ' ' . $dateTimeComponents[1];
 						$displayValue = $fieldModel->getDisplayValue($fieldValue);
 					} else if ($fieldName == 'due_date') {
+						/** @var string|null $timeEnd */
 						$timeEnd = $recordModel->get('time_end');
 						$dateTimeFieldInstance = new DateTimeField($fieldValue . ' ' . $timeEnd);
 
@@ -126,8 +130,16 @@ class Events_SaveAjax_Action extends Events_Save_Action {
 	function setRecurrenceInfo($recordModel) {
 		//Activity.php insertIntoRecurringTable api depends on $_REQUEST mode edit
 		$_REQUEST['mode'] = 'edit';
-		$startDateTime = DateTimeField::convertToUserTimeZone($recordModel->get('date_start') . ' ' . $recordModel->get('time_start'));
-		$endDateTime = DateTimeField::convertToUserTimeZone($recordModel->get('due_date') . ' ' . $recordModel->get('time_end'));
+		/** @var string|null $dateStart */
+		$dateStart = $recordModel->get('date_start');
+		/** @var string|null $timeStart */
+		$timeStart = $recordModel->get('time_start');
+		/** @var string|null $dueDate */
+		$dueDate = $recordModel->get('due_date');
+		/** @var string|null $timeEnd */
+		$timeEnd = $recordModel->get('time_end');
+		$startDateTime = DateTimeField::convertToUserTimeZone($dateStart . ' ' . $timeStart);
+		$endDateTime = DateTimeField::convertToUserTimeZone($dueDate . ' ' . $timeEnd);
 		$_REQUEST['date_start'] = $startDateTime->format('Y-m-d');
 		$_REQUEST['time_start'] = $startDateTime->format('H:i');
 		$_REQUEST['due_date'] = $endDateTime->format('Y-m-d');
@@ -224,7 +236,9 @@ class Events_SaveAjax_Action extends Events_Save_Action {
 		// 編集時にリクエストへ visibility が含まれない場合、既存の値を保持する
 		// （インライン編集で非公開の活動が公開に変わってしまう問題への対応）
 		if (empty($visibility) && empty($recordModel->get('visibility'))) {
+			/** @var int|string $assignedUserId */
 			$assignedUserId = $recordModel->get('assigned_user_id');
+			/** @var string $sharedType vtiger_users.calendarsharedtype（public / private / selectedusers） */
 			$sharedType = Calendar_Module_Model::getSharedType($assignedUserId);
 			if ($sharedType == 'selectedusers') {
 				$sharedType = 'public';

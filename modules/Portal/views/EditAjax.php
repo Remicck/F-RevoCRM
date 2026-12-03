@@ -10,6 +10,9 @@
 
 class Portal_EditAjax_View extends Vtiger_IndexAjax_View {
 
+	/**
+	 * @return list<array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView', 'record_parameter' => 'record');

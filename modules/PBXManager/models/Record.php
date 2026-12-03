@@ -16,6 +16,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     
     /**
      * @param string $moduleName
+     * @return PBXManager_Record_Model
      */
     static function getCleanInstance($moduleName = ''){
         return new self;
@@ -33,6 +34,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
         $recordModels = $recordIds = array();
         $rowCount =  $db->num_rows($result);
         for($i=0; $i<$rowCount; $i++) {
+            /** @var array{starttime: string|null, callstatus: string|null, crmid: string, ...<int|string, string|null>} $rowData 行があることは num_rows() で確かめている */
             $rowData = $db->query_result_rowdata($result, $i);
             
             $record = new self();
@@ -40,7 +42,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
             $recordModels[] = $record;
             
             //To check if the call status is 'ringing' for >5min
-            $starttime = strtotime($rowData['starttime']);
+            $starttime = strtotime((string) $rowData['starttime']);
             $currenttime = strtotime(Date('y-m-d H:i:s'));
             $timeDiff = $currenttime - $starttime;
             if($timeDiff > 300 && $rowData['callstatus'] == 'ringing') {
@@ -57,7 +59,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     /**
      * To update call status from 'ringing' to 'no-response', if status not updated 
      * for more than 5 minutes
-     * @param mixed $recordIds
+     * @param list<string> $recordIds
      * @return void
      */
     public function updateCallStatus($recordIds) {
@@ -70,8 +72,9 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
 
         /**
      * Function to save PBXManager record with array of params
-     * @param array $values
+     * @param array<string, mixed> $params
      * return <string> $recordid
+     * @return mixed Vtiger_Module_Model::saveRecord() の戻り値
      */
     public function saveRecordWithArrray($params){
         $moduleModel = Vtiger_Module_Model::getInstance('PBXManager');
@@ -88,13 +91,14 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     
     /**
      * Function to update call details
-     * @param array $details
+     * @param array<string, mixed> $details 列名 => 値
      * $param <string> $callid
      * return true
      * @return bool
      */
     public function updateCallDetails($details){
         $db = PearDatabase::getInstance();
+        $params = array();
         $sourceuuid = $this->get('sourceuuid');
         $query = 'UPDATE '.self::moduletableName.' SET ';
         foreach($details as $key => $value){
@@ -123,7 +127,9 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     }
     
     /**
+     * @param int|string $phonecallsid
      * @param string|null $module
+     * @return PBXManager_Record_Model
      */
     public static function getInstanceById($phonecallsid, $module=null){
         $db = PearDatabase::getInstance();
@@ -133,6 +139,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
         $result = $db->pquery($query, $params);
         $rowCount =  $db->num_rows($result);
         if($rowCount){
+            /** @var array<int|string, string|null> $rowData 行があることは num_rows() で確かめている */
             $rowData = $db->query_result_rowdata($result, 0);
             $record->setData($rowData);
         }
@@ -140,6 +147,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     }
     
     /**
+     * @param string|null $sourceuuid
      * @return PBXManager_Record_Model
      */
     public static function getInstanceBySourceUUID($sourceuuid){
@@ -150,6 +158,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
         $result = $db->pquery($query, $params);
         $rowCount =  $db->num_rows($result);
         if($rowCount){
+            /** @var array<int|string, string|null> $rowData 行があることは num_rows() で確かめている */
             $rowData = $db->query_result_rowdata($result, 0);
             $record->setData($rowData);
         }
@@ -158,15 +167,17 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     
     /**
      * Function to save/update contact/account/lead record in Phonelookup table on every save
-     * @param array $details
+     * @param array<string, mixed>|TrackableObject $details 項目名 => 値（crmid・setype を含む）
      * @param bool $new
      * @param string $fieldName
      * @return bool
      */
     public function receivePhoneLookUpRecord($fieldName, $details, $new){
         $recordid = $details['crmid'];
-        $fnumber = preg_replace('/[-()\s+]/', '',$details[$fieldName]);
-        $rnumber = strrev($fnumber);
+        /** @var string|null $phoneNumber 電話番号の項目の値 */
+        $phoneNumber = $details[$fieldName];
+        $fnumber = preg_replace('/[-()\s+]/', '',(string) $phoneNumber);
+        $rnumber = strrev((string) $fnumber);
         $db = PearDatabase::getInstance();
         
         $params = array($recordid, $details['setype'],$fnumber,$rnumber, $fieldName);
@@ -181,7 +192,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     
      /**
       * Function to delete contact/account/lead record in Phonelookup table on every delete
-      * @param string $recordid
+      * @param int|string|null $recordid
       * @return void
       */
     public function deletePhoneLookUpRecord($recordid){
@@ -192,11 +203,12 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
      /**
       * * Function to check the customer with number in phonelookup table
       * @param string $from
+      * @return array{id: string|null, name: string|null, setype: string|null, fieldname: string|null}|null 見つからないときは null
       */
     public static function lookUpRelatedWithNumber($from){
         $db = PearDatabase::getInstance();
         $fnumber = preg_replace('/[-()\s+]/', '',$from);
-        $rnumber = strrev($fnumber);
+        $rnumber = strrev((string) $fnumber);
         $result = $db->pquery('SELECT crmid, fieldname FROM '.self::lookuptableName.' WHERE fnumber LIKE "'. $fnumber . '%" OR rnumber LIKE "'. $rnumber . '%" ', array());
         if($db->num_rows($result)){
             $crmid = $db->query_result($result, 0, 'crmid');
@@ -210,14 +222,15 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
                 return $data;
             }
             else
-                return;
+                return null;
         }
-        return;
+        return null;
     }
     
      /**
       * Function to user details with number
       * @param string $number
+      * @return array{id: string|null, name: string|null, setype: string}|false|null 番号が空なら false、見つからないときは null
       */
     public static function getUserInfoWithNumber($number){
         $db = PearDatabase::getInstance();
@@ -225,6 +238,10 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
             return false;
         }
         $query = PBXManager_Record_Model::buildSearchQueryWithUIType(11, $number, 'Users');
+        if ($query === false) {
+            // $number が空でないので起きない（buildSearchQueryWithUIType() は値が空のときだけ false を返す）
+            return false;
+        }
         $result = $db->pquery($query, array());
         if($db->num_rows($result) > 0 ){
             $user['id'] = $db->query_result($result, 0, 'id');
@@ -232,7 +249,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
             $user['setype'] = 'Users';
             return $user;
         }
-        return;
+        return null;
     }    
     
     // Because, User is not related to crmentity 
@@ -240,9 +257,9 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
      * @param int $uitype
      * @param string $value
      * @param string $module
-     * @return bool|string
+     * @return false|string 値が空のときは false
      */
-    public function buildSearchQueryWithUIType($uitype, $value, $module){
+    public static function buildSearchQueryWithUIType($uitype, $value, $module){
         if (empty($value)) {
             return false;
         }
@@ -256,7 +273,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
 
         $lookuptables = array();
         $lookupcolumns = array();
-        foreach ($cachedModuleFields as $fieldinfo) {
+        foreach ($cachedModuleFields ?: array() as $fieldinfo) {
             if (in_array($fieldinfo['uitype'], array($uitype))) {
                 $lookuptables[] = $fieldinfo['tablename'];
                 $lookupcolumns[] = $fieldinfo['columnname'];
@@ -287,6 +304,9 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
          return $query;
     }
 
+    /**
+     * @return array<string, string>|null ユーザー ID => 内線番号（1 件も無いときは null）
+     */
     public static function getUserNumbers(){
         $numbers = null;
         $db = PearDatabase::getInstance();

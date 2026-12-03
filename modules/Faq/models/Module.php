@@ -32,8 +32,11 @@ class Faq_Module_Model extends Vtiger_Module_Model {
 	* @return list<Vtiger_Link_Model>
 	*/
 	public function getQuickMenuModels() {
+		$basicListViewLinks = array();
+		$links = array();
 		if($this->isEntityModule()) {
 			$moduleName = $this->getName();
+			/** @var Vtiger_ListView_Model $listViewModel */
 			$listViewModel = Vtiger_ListView_Model::getCleanInstance($moduleName);
 			$basicListViewLinks = $listViewModel->getBasicLinks();
 		}
@@ -53,13 +56,16 @@ class Faq_Module_Model extends Vtiger_Module_Model {
 	/*
 	 * Function to get supported utility actions for a module
 	 */
+	/**
+	 * @return list<string>
+	 */
 	function getUtilityActionsNames() {
 		return array();
 	}
 
 	/**
 	 * Function to get Module Header Links (for Vtiger7)
-	 * @return array
+	 * @return list<array<string, string>>
 	 */
 	public function getModuleBasicLinks(){
 		$createPermission = Users_Privileges_Model::isPermitted($this->getName(), 'CreateView');

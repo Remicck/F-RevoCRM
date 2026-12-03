@@ -11,7 +11,9 @@
 class PDFTemplates_Popup_View extends Vtiger_Popup_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string|null */
 	public $listViewCount;
+	/** @var array<string, list<Vtiger_Link_Model>>|null */
 	public $listViewLinks;
 
 	public function checkPermission($request) {
@@ -131,6 +133,7 @@ class PDFTemplates_Popup_View extends Vtiger_Popup_View {
 	/**
 	 * Function to get listView count
 	 * @param Vtiger_Request $request
+	 * @return string|null
 	 */
 	function getListViewCount(Vtiger_Request $request) {
 		$moduleName = $request->getModule();

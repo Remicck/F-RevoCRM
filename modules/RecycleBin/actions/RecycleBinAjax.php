@@ -33,6 +33,7 @@ class RecycleBin_RecycleBinAjax_Action extends Vtiger_Mass_Action {
 		if(!$currentUserPriviligesModel->hasModuleActionPermission($moduleModel->getId(), 'Delete')) {
 			throw new AppException(getTranslatedString('LBL_PERMISSION_DENIED'));
 		}
+		return true;
 	}
 
 	/**
@@ -63,8 +64,6 @@ class RecycleBin_RecycleBinAjax_Action extends Vtiger_Mass_Action {
 	
 	/**
 	 * Function to restore the deleted records.
-	 * @param mixed $sourceModule
-	 * @param mixed $recordIds
 	 * @return void
 	 */
 	public function restoreRecords(Vtiger_Request $request){
@@ -108,7 +107,6 @@ class RecycleBin_RecycleBinAjax_Action extends Vtiger_Mass_Action {
 	
 	/**
 	 * Function to deleted the records permanently in CRM
-	 * @param mixed $reocrdIds
 	 * @return void
 	 */
 	public function deleteRecords(Vtiger_Request $request){

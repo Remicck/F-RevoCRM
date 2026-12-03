@@ -11,6 +11,7 @@
 
 class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
+	/** @var string */
 	public static $BROWSER_MERGE_TAG = '$custom-viewinbrowser$';
 	/**
 	 * Function to get Alphabet Search Field 
@@ -30,8 +31,8 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* Function to save a given record model of the current module
-	* @param PDFTemplates_Record_Model $recordModel
-	* @return int template id
+	* @param Vtiger_Record_Model $recordModel
+	* @return Vtiger_Record_Model 保存した（ID を設定した）レコード
 	*/
 	public function saveRecord(Vtiger_Record_Model $recordModel) {
 		$db = PearDatabase::getInstance();
@@ -51,21 +52,29 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 				$sql = "UPDATE vtiger_pdftemplates SET templatename=?, subject=?, description=?, module=?, body=?, deleted=?, systemtemplate=?, pdffilename=? WHERE templateid = ?";
 			}
 		}
+		// 画面の入力（文字列）か DB の列の値（NULL の列は null）
+		/** @var string|null $templateName */
+		$templateName = $recordModel->get('templatename');
+		/** @var string|null $description */
+		$description = $recordModel->get('description');
+		/** @var string|null $subject */
+		$subject = $recordModel->get('subject');
 		if(!empty($recordId) && $systemtemplate) {
-			$params = array(decode_html($recordModel->get('templatename')), decode_html($recordModel->get('description')),
+			$params = array(decode_html($templateName), decode_html($description),
 				$recordModel->get('module'),$recordModel->get('body'), 0, $systemtemplate, $pdffilename,  $templateid);
 		} else {
-			$params = array(decode_html($recordModel->get('templatename')), decode_html($recordModel->get('subject')),
-				decode_html($recordModel->get('description')), $recordModel->get('module'),$recordModel->get('body'), 0, 
+			$params = array(decode_html($templateName), decode_html($subject),
+				decode_html($description), $recordModel->get('module'),$recordModel->get('body'), 0, 
 				$systemtemplate, $pdffilename, $templateid);
 		}
 		$db->pquery($sql, $params);
-		return $recordModel->setId($templateid);
+		$recordModel->setId($templateid);
+		return $recordModel;
 	}
 
 	/**
 	 * Function to delete the pdf template
-	 * @param mixed $recordIds
+	 * @param Vtiger_Record_Model $recordModel
 	 * @return void
 	 */
 	public function deleteRecord(Vtiger_Record_Model $recordModel) {
@@ -76,7 +85,6 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to delete all the pdf templates
-	 * @param mixed $recordIds
 	 * @return void
 	 */
 	public function deleteAllRecords() {
@@ -86,12 +94,13 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get PDF template fields from modules
-	 * @return array template fields
+	 * @return array<string, list<array{string, string}>> モジュール名ごとの [表示名, マージタグ] の一覧
 	 */
 	public function getAllModulePDFTemplateFields() {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$allModuleList = $this->getAllModuleList();
 		$allRelFields = array();
+		$allOptions = array();
 		foreach ($allModuleList as $index => $module) {
 			if($module == 'Users'){
 				$fieldList = $this->getRelatedModuleFieldList($module, $currentUserModel);
@@ -121,15 +130,13 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 					}
 				}
 			}
-			$allFields[] = array(vtranslate($field['module'], $field['module']) . ':' . vtranslate('Sequence no', $field['module']), "$" . strtolower($field['module']) . "-sequence_no$");
-			$allFields[] = array(vtranslate($field['module'], $field['module']) . ':' . vtranslate('Item total price', $field['module']), "$" . strtolower($field['module']) . "-producttotal$");
-			$allFields[] = array(vtranslate($field['module'], $field['module']) . ':' . vtranslate('Item net price', $field['module']), "$" . strtolower($field['module']) . "-netprice$");
-			$allFields[] = array(vtranslate($field['module'], $field['module']) . ':' . vtranslate('Tax', $field['module']), "$" . strtolower($field['module']) . "-tax_totalamount$");
-			$allFields[] = array(vtranslate($field['module'], $field['module']) . ':' . vtranslate('Child key no', $field['module']), "$" . strtolower($field['module']) . "-child_key_no$");
-			if(is_array($allFields) && is_array($allRelFields)){
-				$allFields = array_merge($allFields, $allRelFields);
-				$allRelFields= array();
-			}
+			$allFields[] = array(vtranslate($module, $module) . ':' . vtranslate('Sequence no', $module), "$" . strtolower($module) . "-sequence_no$");
+			$allFields[] = array(vtranslate($module, $module) . ':' . vtranslate('Item total price', $module), "$" . strtolower($module) . "-producttotal$");
+			$allFields[] = array(vtranslate($module, $module) . ':' . vtranslate('Item net price', $module), "$" . strtolower($module) . "-netprice$");
+			$allFields[] = array(vtranslate($module, $module) . ':' . vtranslate('Tax', $module), "$" . strtolower($module) . "-tax_totalamount$");
+			$allFields[] = array(vtranslate($module, $module) . ':' . vtranslate('Child key no', $module), "$" . strtolower($module) . "-child_key_no$");
+			$allFields = array_merge($allFields, $allRelFields);
+			$allRelFields= array();
 
 			$childRefModules = $this->getChildReferenceModules($module);
 
@@ -158,10 +165,8 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 					}
 				}
 			}
-			if (is_array($allFields) && is_array($allChildFields)) {
-				$allFields = array_merge($allFields, $allChildFields);
-				$allChildFields = array();
-			}
+			$allFields = array_merge($allFields, $allChildFields);
+			$allChildFields = array();
 
 			$allOptions[$module] = $allFields;
 			$allFields = array();
@@ -171,10 +176,11 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/** 
 	* Function retrives all company details merge tags and add to field array 
-	 * @return string 
+	 * @return list<array{string, string}> [表示名, マージタグ] の一覧
 	 */ 
 	function getCompanyMergeTagsInfo(){ 
 		global $site_URL; 
+		/** @var Settings_Vtiger_CompanyDetails_Model $companyModuleModel */
 		$companyModuleModel = Settings_Vtiger_CompanyDetails_Model::getInstance(); 
 		$basicFields = $companyModuleModel->companyBasicFields; 
 		$socialFields = $companyModuleModel->companySocialLinks; 
@@ -192,6 +198,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 		} 
 		// Social links will be having hyperlink redirected to URL mentioned 
 		foreach($socialFields as $columnName => $value){ 
+			/** @var string|null $url vtiger_organizationdetails の列の値 */
 			$url = $companyModuleModel->get($columnName); 
 			if($columnName == 'website'){ 
 				$websiteURL = $url;
@@ -208,7 +215,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function returns custom merge tags	
-	 * @return array
+	 * @return list<array{string, string}>
 	 */
 	function getCustomMergeTags(){
 		$customMergeTags = array(
@@ -224,9 +231,9 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get module fields
-	 * @param mixed $module
-	 * @param mixed $currentUserModel
-	 * @return mixed
+	 * @param string $module
+	 * @param Users|Users_Record_Model $currentUserModel
+	 * @return list<array{module: string, fieldname: string, columnname: string, fieldlabel: string, referencelist: list<list<array{module: string, fieldname: string, columnname: string, fieldlabel: string}>>}>
 	 */
 	function getRelatedFields($module, $currentUserModel) {
 		$handler = vtws_getModuleHandlerFromName($module, $currentUserModel);
@@ -261,9 +268,9 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get related module fields
-	 * @param mixed $relModule
-	 * @param mixed $user
-	 * @return null
+	 * @param string $relModule
+	 * @param Users|Users_Record_Model $user
+	 * @return list<array{module: string, fieldname: string, columnname: string, fieldlabel: string}>
 	 */
 
 	function getRelatedModuleFieldList($relModule, $user) {
@@ -295,7 +302,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get module list which has the pdf field.
-	 * @return mixed
+	 * @return list<string>
 	 */
 	public function getAllModuleList(){
 		$restrictedModulesList = array(
@@ -315,8 +322,8 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param array $linkParams
-	 * @return array List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$linkTypes = array('SIDEBARLINK', 'SIDEBARWIDGET');
@@ -336,6 +343,10 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 		return $links;
 	}
 
+	/**
+	 * @param list<int|string> $skipRecords
+	 * @return list<string>
+	 */
 	public function getRecordIds($skipRecords){
 		$db = PearDatabase::getInstance();
 
@@ -343,8 +354,10 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 		$result = $db->pquery($query, $skipRecords);
 		$num_rows = $db->num_rows($result);
 		$recordIds = array();
-		for($i; $i<$num_rows; $i++){
-			$recordIds[] = $db->query_result($result, $i, 'templateid');
+		for($i = 0; $i<$num_rows; $i++){
+			/** @var string $templateId templateid は主キー（NOT NULL） */
+			$templateId = $db->query_result($result, $i, 'templateid');
+			$recordIds[] = $templateId;
 		}
 		return $recordIds;
 	}
@@ -364,6 +377,9 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 		return 'module=PDFTemplates&view=Popup';
 	}
 
+	/**
+	 * @return array<string, Vtiger_Block_Model>
+	 */
 	public function getBlocks() {
 		if(empty($this->blocks)) {
 			$blockLabelKeys = array('SINGLE_PDFTemplates', 'LBL_PDF_TEMPLATE');
@@ -378,8 +394,9 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 		return parent::getBlocks();
 	}
 
-	/*
+	/**
 	 * Function to get supported utility actions for a module
+	 * @return list<string>
 	 */
 	function getUtilityActionsNames() {
 		return array();
@@ -387,9 +404,10 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Module Header Links (for Vtiger7)
-	 * @return array
+	 * @return list<array{linktype: string, linklabel: string, linkurl: string, linkicon: string}>
 	 */
 	public function getModuleBasicLinks(){
+		$basicLinks = array();
 		$createPermission = Users_Privileges_Model::isPermitted($this->getName(), 'CreateView');
 		$moduleName = $this->getName();
 		if($createPermission) {
@@ -420,6 +438,9 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 		return $pdfFormats;
 	}
 
+	/**
+	 * @return list<array{string, string}> [説明, 書式] の一覧
+	 */
 	function getCustomFunctions()
 	{
 		$customFunctions = array(
@@ -440,6 +461,7 @@ class PDFTemplates_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * @param string $moduleName
+	 * @return array<string, list<array{string|null, string|null, string|null}>> 参照元モジュール名ごとの [項目名, 項目ラベル, 列名]
 	 */
 	public function getChildReferenceModules($moduleName)
 	{

@@ -46,10 +46,8 @@ if (!class_exists('Vtiger_Record_Model')) {
     {
         public int|string|null $id = null;
 
-        // ModTracker_Record_Model::setParent() が代入する。本体側は宣言が無く
-        // PHP 8.2 以降は動的プロパティの Deprecation になるが、その対応は本テストの対象外のため
-        // ここで宣言して検証結果にノイズを持ち込まないようにする。
-        public ?self $parent = null;
+        // ModTracker_Record_Model::setParent() が代入する $parent は、本体の ModTracker_Record_Model 側で
+        // 宣言している（ここで型付きで宣言すると、子クラスの型なしの宣言と食い違って致命的エラーになる）。
 
         public function setId(int|string $id): self
         {

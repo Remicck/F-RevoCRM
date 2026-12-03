@@ -16,6 +16,7 @@ class ModCommentsHandler extends VTEventHandler {
 
 	/**
 	 * @param string $eventName
+	 * @param VTEntityData $data
 	 * @return void
 	 */
 	function handleEvent($eventName, $data) {
@@ -27,6 +28,7 @@ class ModCommentsHandler extends VTEventHandler {
 		if($eventName == 'vtiger.entity.aftersave') {
 			$db = PearDatabase::getInstance();
 
+			/** @var int|string|null $relatedToId コメントの関連先レコードの ID */
 			$relatedToId = $data->get('related_to');
             $relatedInfo = array();
             $relatedInfo['module'] = $data->focus->moduleName;
@@ -80,13 +82,17 @@ function CustomerCommentFromPortal($entityData) {
 	$adb = PearDatabase::getInstance();
 
 	$data = $entityData->getData();
+	/** @var string|null $customerWSId webservice 形式の ID（例: 12x34） */
 	$customerWSId = $data['customer'];
 
+	/** @var string $relatedToWSId webservice 形式の ID（例: 17x56） */
 	$relatedToWSId = $data['related_to'];
 	$relatedToId = explode('x', $relatedToWSId);
 	$moduleName = getSalesEntityType($relatedToId[1]);
+	$ownerName = null;
+	$toEmail = null;
 
-	if($moduleName == 'HelpDesk' && !empty($customerWSId)) {
+	if($moduleName === 'HelpDesk' && !empty($customerWSId)) {
 		$ownerIdInfo = getRecordOwnerId($relatedToId[1]);
 		if(!empty($ownerIdInfo['Users'])) {
 			$ownerId = $ownerIdInfo['Users'];
@@ -96,13 +102,15 @@ function CustomerCommentFromPortal($entityData) {
 		if(!empty($ownerIdInfo['Groups'])) {
 			$ownerId = $ownerIdInfo['Groups'];
 			$groupInfo = getGroupName($ownerId);
-			$ownerName = $groupInfo[0];
+			$ownerName = $groupInfo[0] ?? null;
 			$toEmail = implode(',', getDefaultAssigneeEmailIds($ownerId));
 		}
+		/** @var string|null $commentContent */
+		$commentContent = $data['commentcontent'];
 		$subject = getTranslatedString('LBL_RESPONDTO_TICKETID', $moduleName)."##". $relatedToId[1]."## ". getTranslatedString('LBL_CUSTOMER_PORTAL', $moduleName);
 		$contents = getTranslatedString('Dear', $moduleName)." ".$ownerName.","."<br><br>"
 					.getTranslatedString('LBL_CUSTOMER_COMMENTS', $moduleName)."<br><br>
-					<b>".$data['commentcontent']."</b><br><br>"
+					<b>".$commentContent."</b><br><br>"
 					.getTranslatedString('LBL_RESPOND', $moduleName)."<br><br>"
 					.getTranslatedString('LBL_REGARDS', $moduleName)."<br>"
 					.getTranslatedString('LBL_SUPPORT_ADMIN', $moduleName);
@@ -117,6 +125,7 @@ function CustomerCommentFromPortal($entityData) {
 }
 
 /**
+ * @param VTEntityData $entityData
  * @return void
  */
 function TicketOwnerComments($entityData) {
@@ -127,6 +136,7 @@ function TicketOwnerComments($entityData) {
 	$customer = $entityData->get('customer');
 	if(!empty($customer)) return;
 
+	/** @var string $wsParentId webservice 形式の ID（例: 17x56） */
 	$wsParentId = $entityData->get('related_to');
 	$parentIdParts = explode('x', $wsParentId);
 	$parentId = $parentIdParts[1];
@@ -134,7 +144,7 @@ function TicketOwnerComments($entityData) {
 
 	$isNew = $entityData->isNew();
 
-	if($moduleName == 'HelpDesk') {
+	if($moduleName === 'HelpDesk') {
 		$ticketFocus = CRMEntity::getInstance($moduleName);
 		$ticketFocus->retrieve_entity_info($parentId, $moduleName);
 		$ticketFocus->id = $parentId;
@@ -145,10 +155,17 @@ function TicketOwnerComments($entityData) {
 			$reply = '';
 		}
 
-		$subject = $ticketFocus->column_fields['ticket_no'] . ' [ '.getTranslatedString('LBL_TICKET_ID', $moduleName)
-							.' : '.$parentId.' ] '.$reply.$ticketFocus->column_fields['ticket_title'];
+		/** @var string|null $ticketNo */
+		$ticketNo = $ticketFocus->column_fields['ticket_no'];
+		/** @var string|null $ticketTitle */
+		$ticketTitle = $ticketFocus->column_fields['ticket_title'];
+		$subject = $ticketNo . ' [ '.getTranslatedString('LBL_TICKET_ID', $moduleName)
+							.' : '.$parentId.' ] '.$reply.$ticketTitle;
 
 		$emailOptOut = 0;
+		$parentEmail = null;
+		$isPortalUser = null;
+		/** @var int|string|null $contactId */
 		$contactId = $ticketFocus->column_fields['contact_id'];
 		$accountId = $ticketFocus->column_fields['parent_id'];
 		//To get the emailoptout vtiger_field value and then decide whether send mail about the tickets or not
@@ -157,6 +174,7 @@ function TicketOwnerComments($entityData) {
 										array($contactId));
 			$emailOptOut = $adb->query_result($result,0,'emailoptout');
 			$parentEmail = $contactMailId = $adb->query_result($result,0,'email');
+			$contactName = null;
 			$displayValueArray = getEntityName('Contacts', $contactId);
 			if (!empty($displayValueArray)) {
 				foreach ($displayValueArray as $key => $value) {
@@ -168,7 +186,8 @@ function TicketOwnerComments($entityData) {
 			//Get the status of the vtiger_portal user. if the customer is active then send the vtiger_portal link in the mail
 			if($parentEmail != '') {
 				$sql = "SELECT * FROM vtiger_portalinfo WHERE user_name=?";
-				$isPortalUser = $adb->query_result($adb->pquery($sql, array($parentEmail)),0,'isactive');
+				$portalResult = $adb->pquery($sql, array($parentEmail));
+				$isPortalUser = $adb->query_result($portalResult,0,'isactive');
 			}
 		} else if(!empty($accountId)) {
 			$result = $adb->pquery("SELECT accountname, emailoptout, email1 FROM vtiger_account WHERE accountid=?",
@@ -183,9 +202,9 @@ function TicketOwnerComments($entityData) {
 			$entityData = VTEntityData::fromCRMEntity($ticketFocus);
 
 			if($isPortalUser == 1){
-				$bodysubject = getTranslatedString('Ticket No', $moduleName) .": " . $ticketFocus->column_fields['ticket_no']
+				$bodysubject = getTranslatedString('Ticket No', $moduleName) .": " . $ticketNo
 					. "<br>" . getTranslatedString('LBL_TICKET_ID', $moduleName).' : '.$parentId.'<br> '
-					.getTranslatedString('LBL_SUBJECT', $moduleName).$ticketFocus->column_fields['ticket_title'];
+					.getTranslatedString('LBL_SUBJECT', $moduleName).$ticketTitle;
 
 				$emailBody = $bodysubject.'<br><br>'.HelpDesk::getPortalTicketEmailContents($entityData);
 			} else {

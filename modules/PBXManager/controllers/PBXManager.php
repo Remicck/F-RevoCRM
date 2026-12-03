@@ -78,6 +78,7 @@ class PBXManager_PBXManager_Controller {
         if ($userInfo) {
             // Outbound Call
             $request->set('Direction', 'outbound');
+            $to = null;
 
             if ($request->get('callerIdNumber') == $temp[1]) {
                 $to = $request->get('callerIdName');

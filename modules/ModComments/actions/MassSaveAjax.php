@@ -18,6 +18,7 @@ class ModComments_MassSaveAjax_Action extends Vtiger_Mass_Action {
 		if(!$currentUserPriviligesModel->hasModuleActionPermission($moduleModel->getId(), 'Save')) {
 			throw new AppException(vtranslate($moduleName, $moduleName).' '.vtranslate('LBL_NOT_ACCESSIBLE'));
 		}
+		return true;
 	}
 
 	/**
@@ -33,7 +34,7 @@ class ModComments_MassSaveAjax_Action extends Vtiger_Mass_Action {
 	/**
 	 * Function to get the record model based on the request parameters
 	 * @param Vtiger_Request $request
-	 * @return Vtiger_Record_Model or Module specific Record Model instance
+	 * @return array<Vtiger_Record_Model> レコード ID => Vtiger_Record_Model or Module specific Record Model instance
 	 */
 	private function getRecordModelsFromRequest(Vtiger_Request $request) {
 

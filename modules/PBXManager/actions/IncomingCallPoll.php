@@ -40,6 +40,7 @@ class PBXManager_IncomingCallPoll_Action extends Vtiger_Action_Controller{
 		if(!$permission) {
 			throw new AppException('LBL_PERMISSION_DENIED');
 		}
+		return true;
 	}
     
     /**
@@ -69,6 +70,8 @@ class PBXManager_IncomingCallPoll_Action extends Vtiger_Action_Controller{
         $response = new Vtiger_Response();
         $user = Users_Record_Model::getCurrentUserModel();
         
+        // 着信が無いときは以前から null を返している（JS 側の判定を変えないよう array() にしない）
+        $calls = null;
         $recordModels = $recordModel->searchIncomingCall();
         // To check whether user have permission on caller record
         if($recordModels){
@@ -76,8 +79,10 @@ class PBXManager_IncomingCallPoll_Action extends Vtiger_Action_Controller{
                 // To check whether the user has permission to see contact name in popup
                 $recordModel->set('callername', null);
 
+                /** @var string|null $callerid vtiger_pbxmanager.customer の値 */
                 $callerid = $recordModel->get('customer');
                 if($callerid){
+                    /** @var string $moduleName vtiger_pbxmanager.customertype の値 */
                     $moduleName = $recordModel->get('customertype');
                     if(!Users_Privileges_Model::isPermitted($moduleName, 'DetailView', $callerid)){
                         $name = $recordModel->get('customernumber').vtranslate('LBL_HIDDEN','PBXManager');
@@ -91,6 +96,7 @@ class PBXManager_IncomingCallPoll_Action extends Vtiger_Action_Controller{
                 // End
                 $direction = $recordModel->get('direction');
                 if($direction == 'inbound'){
+                    /** @var string|null $userid vtiger_pbxmanager.user の値 */
                     $userid = $recordModel->get('user');
                     if($userid){
                         $entityNames = getEntityName('Users', array($userid));
@@ -143,11 +149,14 @@ class PBXManager_IncomingCallPoll_Action extends Vtiger_Action_Controller{
     }
     
     /**
+     * @param array<string, mixed> $customer vtws_create() で作ったレコード
      * @param Vtiger_Request $request
      * @return void
      */
     public function updateCustomerInPhoneCalls($customer, $request){
-        $id = vtws_getIdComponents($customer['id']);
+        /** @var string $customerWsId webservice 形式の ID（例: 12x34） */
+        $customerWsId = $customer['id'];
+        $id = vtws_getIdComponents($customerWsId);
         $sourceuuid = $request->get('callid');
         $module = $request->get('modulename');
         $recordModel = PBXManager_Record_Model::getInstanceBySourceUUID($sourceuuid);

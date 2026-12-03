@@ -14,9 +14,10 @@ class Dailyreports_Module_Model extends Vtiger_Module_Model {
 	 * Function returns the Calendar Events for the module
 	 * @param string $mode - upcoming/overdue mode
 	 * @param Vtiger_Paging_Model $pagingModel - $pagingModel
-	 * @param string $user - all/userid
-	 * @param string $recordId - record id
-	 * @return array
+	 * @param int|string $user - all/userid
+	 * @param string|null $reportsterm 日報の期間（'Week' など）
+	 * @param string $reportsdate 日報の日付
+	 * @return list<Vtiger_Record_Model>
 	 */
 	function getCalendarActivitiesHistory($mode, $pagingModel, $user, $reportsterm, $reportsdate) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -82,16 +83,13 @@ class Dailyreports_Module_Model extends Vtiger_Module_Model {
 		$query .= " ORDER BY date_start, time_start LIMIT ". $pagingModel->getStartIndex() .", ". ($pagingModel->getPageLimit()+1);
 
 
-		if ($recordId) {
-			array_push($params, $recordId);
-		}
-
 		$result = $db->pquery($query, $params);
 		$numOfRows = $db->num_rows($result);
 
 		$activities = array();
 		$groupsIds = Vtiger_Util_Helper::getGroupsIdsForUsers($currentUser->getId());
 		for($i=0; $i<$numOfRows; $i++) {
+			/** @var array{crmid: string, smownerid: string, visibility: string|null, ...<int|string, string|null>} $row 行があることは num_rows() で確かめている */
 			$row = $db->query_result_rowdata($result, $i);
 			$model = Vtiger_Record_Model::getCleanInstance('Calendar');
 			$model->setData($row);

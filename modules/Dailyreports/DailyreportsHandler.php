@@ -11,6 +11,8 @@
 class DailyreportsHandler extends VTEventHandler {
 
     /**
+     * @param string $handlerType
+     * @param mixed $data
      * @return void
      */
     public function handleEvent($handlerType, $data) {

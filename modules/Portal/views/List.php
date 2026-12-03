@@ -11,9 +11,14 @@
 class Portal_List_View extends Vtiger_Index_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int|null */
 	public $noOfEntries;
+	/** @var Vtiger_Paging_Model|null */
 	public $pagingModel;
 
+	/**
+	 * @return list<array<string, mixed>>
+	 */
 	public function requiresPermission(Vtiger_Request $request){
 		$permissions = parent::requiresPermission($request);
 		$permissions[] = array('module_parameter' => 'module', 'action' => 'DetailView');
@@ -22,6 +27,7 @@ class Portal_List_View extends Vtiger_Index_View {
 	}
 	
 	/**
+	 * @param bool $display
 	 * @return void
 	 */
 	function preProcess(Vtiger_Request $request, $display=true) {
@@ -115,6 +121,7 @@ class Portal_List_View extends Vtiger_Index_View {
 		$listviewEntries = $listViewModel->getListViewEntries($pagingModel);
 
 		//if list view entries restricted to show, paging should not fail
+		$noOfEntries = null;
 		if(!$this->noOfEntries) {
 			$noOfEntries = php7_count($listviewEntries);
 		}
@@ -140,6 +147,9 @@ class Portal_List_View extends Vtiger_Index_View {
 		$viewer->assign('NO_OF_ENTRIES', count($listviewEntries));
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$moduleName = $request->getModule();
@@ -157,6 +167,9 @@ class Portal_List_View extends Vtiger_Index_View {
 		return $headerScriptInstances;
 	}
 
+	/**
+	 * @return string|null 件数
+	 */
 	function getRecordsCount(Vtiger_Request $request) {
 		$db = PearDatabase::getInstance();
 		$listQuery = $this->getQuery();
@@ -167,6 +180,9 @@ class Portal_List_View extends Vtiger_Index_View {
 		return $db->query_result($result, 0, 'count');
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$cssFileNames = array(

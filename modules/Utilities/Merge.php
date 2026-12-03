@@ -11,7 +11,7 @@
  ********************************************************************************/
 
 require_once('include/database/PearDatabase.php');
-global $default_charset;
+global $default_charset, $adb;
 
 // Fix For: http://trac.vtiger.com/cgi-bin/trac.cgi/ticket/2107
 $randomfilename = "vt_" . str_replace(array("."," "), "", microtime());
@@ -40,6 +40,7 @@ $query = "SELECT * FROM " .$adb->sql_escape_string($_REQUEST["module"]) ." WHERE
 $result = $adb->pquery($query, array($_REQUEST['record']));
 
 $y=$adb->num_fields($result);
+$columnNames = array();
 
 for ($x=0; $x<$y; $x++)
 {
@@ -47,6 +48,7 @@ for ($x=0; $x<$y; $x++)
 } 
 
 $columnValues = $adb->fetch_array($result);
+$columnValString = array();
 for ($x=0; $x<$y; $x++)
 {
     $columnValString[$x] = $columnValues[$x];

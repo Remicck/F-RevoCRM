@@ -12,8 +12,8 @@ class Rss_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get the Quick Links for the module
-	 * @param array $linkParams
-	 * @return array List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> List of Vtiger_Link_Model instances
 	 */
 	public function getSideBarLinks($linkParams) {
 		$linkTypes = array('SIDEBARLINK', 'SIDEBARWIDGET');
@@ -47,6 +47,7 @@ class Rss_Module_Model extends Vtiger_Module_Model {
     
     /**
      * Function to get rss sources list
+     * @return array<int|string, Vtiger_Record_Model> rssid => レコード
      */
     public function getRssSources() { 
         $db = PearDatabase::getInstance();
@@ -57,6 +58,7 @@ class Rss_Module_Model extends Vtiger_Module_Model {
 
 		$records = array();
 		for($i=0; $i<$noOfRows; ++$i) {
+			/** @var array{rssid: string, ...<int|string, string|null>} $row 行があることは num_rows() で確かめている */
 			$row = $db->query_result_rowdata($result, $i);
 			$row['id'] = $row['rssid'];
 			$records[$row['id']] = $this->getRecordFromArray($row);
@@ -66,6 +68,9 @@ class Rss_Module_Model extends Vtiger_Module_Model {
     
     /*
      * Function to get supported utility actions for a module
+     */
+    /**
+     * @return list<string>
      */
     function getUtilityActionsNames() {
         return array();

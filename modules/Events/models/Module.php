@@ -24,10 +24,11 @@ class Events_Module_Model extends Calendar_Module_Model {
    /**
 	 * Function to save a given record model of the current module
 	 * @param Vtiger_Record_Model $recordModel
-	 * @return void
+	 * @return Vtiger_Record_Model
 	 */
 	public function saveRecord(Vtiger_Record_Model $recordModel) {
-        $recordModel = parent::saveRecord($recordModel);
+        // 以前は親の戻り値を捨てて null を返していた（親の Calendar_Module_Model::saveRecord() はレコードを返す）
+        return parent::saveRecord($recordModel);
     }
 
 	/**

@@ -35,6 +35,7 @@ class Dailyreports_Detail_View extends Vtiger_Detail_View {
 		if(empty($searchParams) || !is_array($searchParams)){
 			$searchParams = array();
 		}
+		/** @var array<int|string, list<array{0: string, 1: string, 2: mixed, 3: string}>> $searchParams 条件グループごとの [項目名, 比較演算子, 値, 項目の型] */
 		$whereCondition = array();
 		$relatedModuleModel = Vtiger_Module_Model::getInstance($relatedModuleName);
 		$moduleFields = $relatedModuleModel->getFields();
@@ -77,7 +78,10 @@ class Dailyreports_Detail_View extends Vtiger_Detail_View {
 		$header = $relationListView->getHeaders();
 		$noOfEntries = php7_count($models);
 
+		/** @var int|string|null $parentRecordCurrencyId */
 		$parentRecordCurrencyId = $parentRecordModel->get('currency_id');
+		$productIdsList = array();
+		$parentRecordCurrencyDetails = null;
 		if ($parentRecordCurrencyId) {
 			$relatedModuleModel = Vtiger_Module_Model::getInstance($relatedModuleName);
 
@@ -149,7 +153,7 @@ class Dailyreports_Detail_View extends Vtiger_Detail_View {
 	/**
 	 * Function to get activities
 	 * @param Vtiger_Request $request
-	 * @return array of activity models>
+	 * @return string|null テンプレートの出力（Calendar の権限が無いときは null）
 	 */
 	public function getActivities(Vtiger_Request $request){
 		$moduleName = 'Calendar';
@@ -188,5 +192,6 @@ class Dailyreports_Detail_View extends Vtiger_Detail_View {
 
 			return $viewer->view('RelatedActivities.tpl', $moduleName, true);
 		}
+		return null;
 	}
 }

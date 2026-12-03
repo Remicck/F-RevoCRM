@@ -15,8 +15,8 @@ class ModComments_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of listview links for the module
-	 * @param array $linkParams
-	 * @return array - Associate array of Link Type to List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> - Associate array of Link Type to List of Vtiger_Link_Model instances
 	 */
 	public function getListViewLinks($linkParams) {
 		$links = parent::getListViewLinks($linkParams);
@@ -41,13 +41,17 @@ class ModComments_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of Mass actions for the module
-	 * @param array $linkParams
-	 * @return array - empty array
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> - empty array
 	 */
 	public function getListViewMassActions($linkParams) {
 		return array();
 	}
 
+	/**
+	 * @param Vtiger_Paging_Model $pagingModel
+	 * @return array<int|string, Vtiger_Record_Model> レコード ID => レコード
+	 */
 	public function getListViewEntries($pagingModel) {
 		$relatedToArray = array();
 		$data = array();
@@ -63,6 +67,7 @@ class ModComments_ListView_Model extends Vtiger_ListView_Model {
 			$result = $db->pquery("SELECT crmid, deleted, setype FROM vtiger_crmentity WHERE crmid IN (".generateQuestionMarks($relatedToArray).")", $relatedToArray);
 			$count = $db->num_rows($result);
 			for($i = 0; $i < $count; $i++) {
+				/** @var array{crmid: string, deleted: string, setype: string, ...<int|string, string|null>} $row vtiger_crmentity の NOT NULL の列 */
 				$row = $db->query_result_rowdata($result, $i);
 				$data[$row['crmid']] = array('deleted' => $row['deleted'], 'setype' => $row['setype']);
 			}

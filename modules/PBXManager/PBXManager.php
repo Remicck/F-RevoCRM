@@ -17,9 +17,13 @@ require_once 'include/utils/utils.php';
 
 class PBXManager extends CRMEntity {
     
+    /** @var string */
     protected $incominglinkLabel = 'Incoming Calls';
+    /** @var int|string|null */
     protected $tabId = 0;
+    /** @var string */
     protected $headerScriptLinkType = 'HEADERSCRIPT';
+    /** @var list<string> */
     protected $dependentModules = array('Contacts', 'Leads','Accounts');
 
 
@@ -52,11 +56,13 @@ class PBXManager extends CRMEntity {
     // Make the field link to detail view
     var $list_link_field = 'customernumber';
     // For Popup listview and UI type support
+    /** @var array<string, list<string>> */
     var $search_fields = Array(
         /* Format: Field Label => Array(tablename, columnname) */
         // tablename should not have prefix 'vtiger_'
         'Customer' => Array('vtiger_pbxmanager', 'customer'),
     );
+    /** @var array<string, string> */
     var $search_fields_name = Array(
         /* Format: Field Label => fieldname */
         'Customer' => 'customer',
@@ -64,8 +70,10 @@ class PBXManager extends CRMEntity {
     // For Popup window record selection
     var $popup_fields = Array('customernumber');
     // For Alphabetical search
+    /** @var string */
     var $def_basicsearch_col = 'customer';
     // Column value to use on detail view record text display
+    /** @var string */
     var $def_detailview_recname = 'customernumber';
     // Used when enabling/disabling the mandatory fields for the module.
     // Refers to vtiger_field.fieldname values.
@@ -263,6 +271,7 @@ class PBXManager extends CRMEntity {
             $blockid = $adb->query_result($integrationBlock, 0, 'blockid');
         }else{
             $blockid = $adb->getUniqueID('vtiger_settings_blocks');
+            $sequence = null;
             $sequenceResult = $adb->pquery("SELECT max(sequence) as sequence FROM vtiger_settings_blocks", array());
             if($adb->num_rows($sequenceResult)) {
                 $sequence = $adb->query_result($sequenceResult, 0, 'sequence');
@@ -300,6 +309,7 @@ class PBXManager extends CRMEntity {
         $moduleInstance = $module->getInstance('PBXManager');
         
         //To add actionname as ReceiveIncomingcalls
+        $actionId = null;
         $maxActionIdresult = $adb->pquery('SELECT max(actionid+1) AS actionid FROM vtiger_actionmapping',array());
         if($adb->num_rows($maxActionIdresult)) {
             $actionId = $adb->query_result($maxActionIdresult, 0, 'actionid');
@@ -342,6 +352,7 @@ class PBXManager extends CRMEntity {
     }
     
     /**
+     * @param Vtiger_LinkData $linkData
      * @return bool
      */
     static function checkLinkPermission($linkData){

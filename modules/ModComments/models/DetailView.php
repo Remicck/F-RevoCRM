@@ -12,8 +12,8 @@ class ModComments_DetailView_Model extends Vtiger_DetailView_Model {
 
 	/**
 	 * Function to get the detail view links (links and widgets)
-	 * @param array $linkParams - parameters which will be used to calicaulate the params
-	 * @return array - empty array
+	 * @param array<string, mixed> $linkParams - parameters which will be used to calicaulate the params
+	 * @return array<string, list<Vtiger_Link_Model>> - empty array
 	 */
 	public function getDetailViewLinks($linkParams) {
 		return array();

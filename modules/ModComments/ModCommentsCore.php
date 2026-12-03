@@ -54,11 +54,13 @@ class ModCommentsCore extends CRMEntity {
 	var $list_link_field = 'commentcontent';
 
 	// For Popup listview and UI type support
+	/** @var array<string, list<string>> */
 	var $search_fields = Array(
 		/* Format: Field Label => Array(tablename, columnname) */
 		// tablename should not have prefix 'vtiger_'
 		'Comment' => Array('modcomments', 'commentcontent')
 	);
+	/** @var array<string, string> */
 	var $search_fields_name = Array (
 		/* Format: Field Label => fieldname */
 		'Comment' => 'commentcontent'
@@ -74,9 +76,11 @@ class ModCommentsCore extends CRMEntity {
 	//var $detailview_links = Array ('Comment');
 
 	// For Alphabetical search
+	/** @var string */
 	var $def_basicsearch_col = 'commentcontent';
 
 	// Column value to use on detail view record text display
+	/** @var string */
 	var $def_detailview_recname = 'commentcontent';
 
 	// Required Information for enabling Import feature
@@ -90,6 +94,7 @@ class ModCommentsCore extends CRMEntity {
 
 	// Used when enabling/disabling the mandatory fields for the module.
 	// Refers to vtiger_field.fieldname values.
+	/** @var list<string> */
 	var $mandatory_fields = Array('createdtime', 'modifiedtime', 'commentcontent');
 
 	function __construct() {
@@ -103,9 +108,14 @@ class ModCommentsCore extends CRMEntity {
 		global $currentModule;
 
 		$sortorder = $this->default_sort_order;
-		if($_REQUEST['sorder']) $sortorder = $this->db->sql_escape_string($_REQUEST['sorder']);
-		else if($_SESSION[$currentModule.'_Sort_Order'])
+		if($_REQUEST['sorder']) {
+			/** @var string $requestSortOrder */
+			$requestSortOrder = $_REQUEST['sorder'];
+			$sortorder = $this->db->sql_escape_string($requestSortOrder);
+		} else if($_SESSION[$currentModule.'_Sort_Order']) {
+			/** @var string $sortorder */
 			$sortorder = $_SESSION[$currentModule.'_Sort_Order'];
+		}
 
 		return $sortorder;
 	}
@@ -119,9 +129,14 @@ class ModCommentsCore extends CRMEntity {
 		}
 
 		$orderby = $use_default_order_by;
-		if($_REQUEST['order_by']) $orderby = $this->db->sql_escape_string($_REQUEST['order_by']);
-		else if($_SESSION[$currentModule.'_Order_By'])
+		if($_REQUEST['order_by']) {
+			/** @var string $requestOrderBy */
+			$requestOrderBy = $_REQUEST['order_by'];
+			$orderby = $this->db->sql_escape_string($requestOrderBy);
+		} else if($_SESSION[$currentModule.'_Order_By']) {
+			/** @var string $orderby */
 			$orderby = $_SESSION[$currentModule.'_Order_By'];
+		}
 		return $orderby;
 	}
 
@@ -147,6 +162,7 @@ class ModCommentsCore extends CRMEntity {
 	/**
 	 * Get list view query (send more WHERE clause condition if required)
 	 * @param string $module
+	 * @param string|false $usewhere
 	 * @return string
 	 */
 	function getListQuery($module, $usewhere=false) {
@@ -187,6 +203,7 @@ class ModCommentsCore extends CRMEntity {
 			$fieldname = $this->db->query_result($linkedModulesQuery, $i, 'fieldname');
 			$columnname = $this->db->query_result($linkedModulesQuery, $i, 'columnname');
 
+			/** @var string $related_module vtiger_fieldmodulerel.relmodule は NOT NULL */
 			$other =  CRMEntity::getInstance($related_module);
 			vtlib_setup_modulevars($related_module, $other);
 
@@ -213,6 +230,13 @@ class ModCommentsCore extends CRMEntity {
 		global $current_user;
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+		/**
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 * @var array<int, int> $defaultOrgSharingPermission
+		 * @var string $current_user_parent_role_seq
+		 * @var array<int, int> $current_user_groups
+		 */
 
 		$sec_query = '';
 		$tabid = getTabid($module);
@@ -288,6 +312,7 @@ class ModCommentsCore extends CRMEntity {
 			$fieldname = $this->db->query_result($linkedModulesQuery, $i, 'fieldname');
 			$columnname = $this->db->query_result($linkedModulesQuery, $i, 'columnname');
 
+			/** @var string $related_module vtiger_fieldmodulerel.relmodule は NOT NULL */
 			$other = CRMEntity::getInstance($related_module);
 			vtlib_setup_modulevars($related_module, $other);
 
@@ -301,6 +326,11 @@ class ModCommentsCore extends CRMEntity {
 
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
+		/**
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 * @var array<int, int> $defaultOrgSharingPermission
+		 */
 
 		// Security Check for Field Access
 		if($is_admin==false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1 && $defaultOrgSharingPermission[7] == 3)
@@ -321,20 +351,21 @@ class ModCommentsCore extends CRMEntity {
 	/**
 	 * Function which will give the basic query to find duplicates
 	 * @param string $module
+	 * @param string $table_cols
+	 * @param string $field_values
+	 * @param array<string, int|string> $ui_type_arr 項目名 => uitype
+	 * @param string $select_cols
 	 * @return string
 	 */
 	function getDuplicatesQuery($module,$table_cols,$field_values,$ui_type_arr,$select_cols='') {
 		$select_clause = "SELECT ". $this->table_name .".".$this->table_index ." AS recordid, vtiger_users_last_import.deleted,".$table_cols;
-
-		// Select Custom Field Table Columns if present
-		if(isset($this->customFieldTable)) $query .= ", " . $this->customFieldTable[0] . ".* ";
 
 		$from_clause = " FROM $this->table_name";
 
 		$from_clause .= "	INNER JOIN vtiger_crmentity ON vtiger_crmentity.crmid = $this->table_name.$this->table_index";
 
 		// Consider custom table join as well.
-		if(isset($this->customFieldTable)) {
+		if(!empty($this->customFieldTable)) {
 			$from_clause .= " INNER JOIN ".$this->customFieldTable[0]." ON ".$this->customFieldTable[0].'.'.$this->customFieldTable[1] .
 					  " = $this->table_name.$this->table_index";
 		}
@@ -344,11 +375,11 @@ class ModCommentsCore extends CRMEntity {
 		$where_clause = "	WHERE vtiger_crmentity.deleted = 0";
 		$where_clause .= $this->getListViewSecurityParameter($module);
 
-		if (isset($select_cols) && trim($select_cols) != '') {
+		if (trim($select_cols) != '') {
 			$sub_query = "SELECT $select_cols FROM  $this->table_name AS t " .
 				" INNER JOIN vtiger_crmentity AS crm ON crm.crmid = t.".$this->table_index;
 			// Consider custom table join as well.
-			if(isset($this->customFieldTable)) {
+			if(!empty($this->customFieldTable)) {
 				$sub_query .= " LEFT JOIN ".$this->customFieldTable[0]." tcf ON tcf.".$this->customFieldTable[1]." = t.$this->table_index";
 			}
 			$sub_query .= " WHERE crm.deleted=0 GROUP BY $select_cols HAVING COUNT(*)>1";

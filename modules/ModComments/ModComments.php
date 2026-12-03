@@ -47,6 +47,7 @@ class ModComments extends ModCommentsCore {
 	/**
 	 * Get widget instance by name
 	 * @param string $name
+	 * @return object|false ModComments_DetailViewBlockCommentWidget（widgets/DetailViewBlockComment.php は同梱されていない）、または false
 	 */
 	static function getWidget($name) {
 		if ($name == 'DetailViewBlockCommentWidget' &&
@@ -59,7 +60,9 @@ class ModComments extends ModCommentsCore {
 
 	/**
 	 * Add widget to other module.
-	 * @param list<string> $moduleNames unknown_type
+	 * @param list<string>|string $moduleNames unknown_type
+	 * @param string $widgetType
+	 * @param string $widgetName
 	 * Returns: unknown_type
 	 * @return void
 	 */
@@ -90,9 +93,9 @@ class ModComments extends ModCommentsCore {
 
 	/**
 	 * Remove widget from other modules.
-	 * @param $moduleNames unknown_type
-	 * @param $widgetType unknown_type
-	 * @param $widgetName unknown_type
+	 * @param list<string>|string $moduleNames unknown_type
+	 * @param string $widgetType unknown_type
+	 * @param string $widgetName unknown_type
 	 * Returns: unknown_type
 	 * @return void
 	 */

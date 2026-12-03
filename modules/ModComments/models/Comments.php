@@ -8,15 +8,24 @@
  * All Rights Reserved.
  ************************************************************************************/
 class ModComments_CommentsModel {
+	/** @var TrackableObject|array<string, mixed> コメントの項目名 => 値（CRMEntity::$column_fields） */
 	private $data;
 	
+	/** @var array<int|string, string|null> 所有者 ID => 名前 */
 	static $ownerNamesCache = array();
 	
+	/**
+	 * @param TrackableObject|array<string, mixed> $datarow コメントの項目名 => 値（CRMEntity::$column_fields）
+	 */
 	function __construct($datarow) {
 		$this->data = $datarow;
 	}
 	
+	/**
+	 * @return string|null
+	 */
 	function author() {
+		/** @var int|string $authorid */
 		$authorid = $this->data['smcreatorid'];
 		if(!isset(self::$ownerNamesCache[$authorid])) {
 			self::$ownerNamesCache[$authorid] = getOwnerName($authorid);
@@ -28,11 +37,18 @@ class ModComments_CommentsModel {
 	 * @return string
 	 */
 	function timestamp(){
-		$date = new DateTimeField($this->data['modifiedtime']);
+		/** @var string|null $modifiedTime */
+		$modifiedTime = $this->data['modifiedtime'];
+		$date = new DateTimeField($modifiedTime);
 		return $date->getDisplayDateTimeValue();
 	}
 	
+	/**
+	 * @return string
+	 */
 	function content() {
-		return decode_html($this->data['commentcontent']);
+		/** @var string|null $content */
+		$content = $this->data['commentcontent'];
+		return decode_html($content);
 	}
 }

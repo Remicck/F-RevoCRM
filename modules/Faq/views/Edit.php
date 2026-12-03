@@ -32,6 +32,7 @@ class Faq_Edit_View extends Vtiger_Edit_View {
 			$parentId = $request->get('parentId');
 			$parentModule = $request->get('parentModule');
 			if ($parentId && $parentModule === 'HelpDesk') {
+				/** @var HelpDesk_Record_Model $parentRecordModel */
 				$parentRecordModel = Vtiger_Record_Model::getInstanceById($parentId, $parentModule);
 				$recordModel = Faq_Record_Model::getInstanceFromHelpDesk($parentRecordModel);
 			}

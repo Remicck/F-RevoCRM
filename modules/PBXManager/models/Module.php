@@ -21,6 +21,7 @@ class PBXManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Overided to make editview=false for this module
+	 * @param string $actionName
 	 * @return bool
 	 */
 	public function isPermitted($actionName) {
@@ -30,6 +31,9 @@ class PBXManager_Module_Model extends Vtiger_Module_Model {
 			return ($this->isActive() && Users_Privileges_Model::isPermitted($this->getName(), $actionName));
 	}
 
+	/**
+	 * @return array<int, array<string, string>>
+	 */
 	public function getModuleBasicLinks() {
 		$basicLinks = parent::getModuleBasicLinks();
 		foreach ($basicLinks as $key => $basicLink) {
@@ -42,7 +46,7 @@ class PBXManager_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Settings links
-	 * @return array
+	 * @return list<array{linktype: string, linklabel: string, linkurl: string, linkicon: string}>
 	 */
 	public function getSettingLinks(){
 		if(!$this->isEntityModule()) {
@@ -92,8 +96,8 @@ class PBXManager_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
-	 * Function to check whether the module is an entity type module or not
-	 * @return bool true/false
+	 * Function to get supported utility actions for a module
+	 * @return list<string>
 	 */
 	function getUtilityActionsNames() {
 		return array('Import', 'Export', 'Merge');

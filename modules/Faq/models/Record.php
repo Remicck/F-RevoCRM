@@ -16,8 +16,10 @@ class Faq_Record_Model extends Vtiger_Record_Model {
 	 * @return Faq_Record_Model
 	 */
 	public static function getInstanceFromHelpDesk($parentRecordModel) {
+		/** @var Faq_Record_Model $recordModel */
 		$recordModel = Vtiger_Record_Model::getCleanInstance('Faq');
 		$fieldMappingList = Faq_Record_Model::getTicketToFAQMappingFields();
+		$faqData = array();
 
 		foreach ($fieldMappingList as $fieldMapping) {
 			$ticketField = $fieldMapping['ticketField'];
@@ -31,6 +33,7 @@ class Faq_Record_Model extends Vtiger_Record_Model {
 		$recordModel->setData($faqData);
 
 		//Updating the answer of Faq
+		/** @var string|null $answer */
 		$answer = $recordModel->get('faq_answer');
 		if ($answer) {
 			$answer = vtranslate('LBL_SOLUTION', 'Faq').":\r\n".$answer;
@@ -49,7 +52,7 @@ class Faq_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function get List of Fields which are mapping from Truoble Tickets to FAQ
-	 * @return array
+	 * @return list<array{ticketField: string, faqField: string, defaultValue: string}>
 	 */
 	public static function getTicketToFAQMappingFields() {
 		return array(

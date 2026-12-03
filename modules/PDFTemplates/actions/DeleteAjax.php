@@ -10,6 +10,9 @@
 
 class PDFTemplates_DeleteAjax_Action extends Vtiger_Delete_Action {
 
+    /**
+     * @return list<array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}

@@ -16,6 +16,7 @@ vimport('includes.http.Request');
 class PBXManager_PBXManager_Callbacks {
     
     /**
+     * @param string|null $vtigersecretkey
      * @param Vtiger_Request $request
      * @return bool
      */

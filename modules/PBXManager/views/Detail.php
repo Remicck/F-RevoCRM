@@ -20,8 +20,10 @@ class PBXManager_Detail_View extends Vtiger_Detail_View{
 		return false;
 	}
  
-    /*
+    /**
      * Overided to convert totalduration to minutes
+     * @param bool $display
+     * @return void
      */
     function preProcess(Vtiger_Request $request, $display=true) {
 		$recordId = $request->get('record');
@@ -35,6 +37,6 @@ class PBXManager_Detail_View extends Vtiger_Detail_View{
         if($recordModel->get('callstatus') != 'completed') { 
             $recordModel->set('recordingurl', ''); 
         }
-        return parent::preProcess($request, true);
+        parent::preProcess($request, true);
 	}
 }

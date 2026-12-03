@@ -230,12 +230,18 @@ class Events_Record_Model extends Calendar_Record_Model {
             $mail_data['contact_name'] = $cont_name;
             $mail_data['description'] = $this->get('description');
             $mail_data['assign_type'] = $this->get('assigntype');
-            $mail_data['group_name'] = getGroupName($this->get('assigned_user_id'));
+            /** @var int|string $assignedUserId */
+            $assignedUserId = $this->get('assigned_user_id');
+            $mail_data['group_name'] = getGroupName($assignedUserId);
             $mail_data['mode'] = $this->get('mode');
             // レコードモデルから直接取得。インポート等 $_REQUEST が空のコンテキストでも動作させる。
+            /** @var string $timeStart */
             $timeStart = $this->get('time_start') ?: ($_REQUEST['time_start'] ?? '');
+            /** @var string $timeEnd */
             $timeEnd   = $this->get('time_end')   ?: ($_REQUEST['time_end']   ?? '');
+            /** @var string $dateStart */
             $dateStart = $this->get('date_start') ?: ($_REQUEST['date_start'] ?? '');
+            /** @var string $dueDate */
             $dueDate   = $this->get('due_date')   ?: ($_REQUEST['due_date']   ?? '');
             $activityMode = ($this->getModuleName() == 'Calendar') ? 'Task' : 'Events';
 

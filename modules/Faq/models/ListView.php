@@ -16,6 +16,9 @@ class Faq_ListView_Model extends Vtiger_ListView_Model {
 	 * Function to give advance links of a module
 	 *	@RETURN array of advanced links
 	 */
+	/**
+	 * @return list<array<string, mixed>>
+	 */
 	public function getAdvancedLinks(){
 		return array();
 	}

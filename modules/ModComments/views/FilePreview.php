@@ -16,6 +16,7 @@ class ModComments_FilePreview_View extends Vtiger_IndexAjax_View {
 		if (!Users_Privileges_Model::isPermitted($moduleName, 'DetailView', $request->get('record'))) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', $moduleName));
 		}
+		return true;
 	}
 
 	/**
@@ -32,6 +33,7 @@ class ModComments_FilePreview_View extends Vtiger_IndexAjax_View {
 		$audioFileTypes = array('audio/mp3', 'audio/mpeg', 'audio/wav');
 		//supported by viewer js
 		$opendocumentFileTypes = array('odt', 'ods', 'odp', 'fodt');
+		/** @var ModComments_Record_Model $recordModel */
 		$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 		$attachments = $recordModel->getFileDetails($attachmentId);
 		$fileDetails = $attachments[0];
@@ -40,14 +42,17 @@ class ModComments_FilePreview_View extends Vtiger_IndexAjax_View {
 			$filePath = $fileDetails['path'];
 			$fileName = $fileDetails['name'];
             $storedFileName = $fileDetails['storedname'];
-			$fileName = html_entity_decode($fileName, ENT_QUOTES, vglobal('default_charset'));
+			/** @var string|null $defaultCharset config.inc.php の $default_charset */
+			$defaultCharset = vglobal('default_charset');
+			$fileName = html_entity_decode($fileName, ENT_QUOTES, $defaultCharset);
 			$savedFile = $fileDetails['attachmentsid']."_".$storedFileName;
 
 			$fileSize = filesize($filePath.$savedFile);
 			$fileSize = $fileSize + ($fileSize % 1024);
 
-			if (fopen($filePath.$savedFile, "r")) {
-				$fileContent = fread(fopen($filePath.$savedFile, "r"), $fileSize);
+			$fileHandle = fopen($filePath.$savedFile, "r");
+			if ($fileHandle) {
+				$fileContent = fread($fileHandle, $fileSize);
 			}
 		}
 
@@ -55,6 +60,8 @@ class ModComments_FilePreview_View extends Vtiger_IndexAjax_View {
 		$contents = $fileContent;
 		$filename = $fileDetails['name'];
 		$parts = explode('.', $filename);
+		$downloadUrl = null;
+		$trimmedFileName = null;
 		if ($recordModel->get('filename')) {
                     $fileDetails = $recordModel->getFileNameAndDownloadURL($recordId, $attachmentId);
                     $downloadUrl =  $recordModel->getDownloadFileURL($attachmentId);

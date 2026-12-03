@@ -10,6 +10,7 @@
 
 class PDFTemplates_Field_Model extends Vtiger_Field_Model {
 
+	/** @var array<int|string, list<PDFTemplates_Field_Model>>|false ブロック ID => 項目（未作成のときは false） */
 	public static $allFields = false;
 
 	/**
@@ -21,6 +22,7 @@ class PDFTemplates_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * @param Vtiger_Module_Model $moduleModel
+	 * @return array<int|string, list<PDFTemplates_Field_Model>> ブロック ID => 項目
 	 */
 	public static function getAllForModule($moduleModel){
 		if(empty(self::$allFields)) {
@@ -33,7 +35,9 @@ class PDFTemplates_Field_Model extends Vtiger_Field_Model {
 				$fieldModel = new PDFTemplates_Field_Model();
 				$blockModel = $blocks['SINGLE_PDFTemplates'];
 				$fieldModel->set('name',$fieldName)->set('label',$fieldLabel)->set('block',$blockModel);
-				$fieldsList[$blockModel->get('id')][] = $fieldModel;
+				/** @var int $blockId PDFTemplates_Module_Model::getBlocks() で 1 からの連番を設定している */
+				$blockId = $blockModel->get('id');
+				$fieldsList[$blockId][] = $fieldModel;
 
 			}
 
@@ -41,7 +45,9 @@ class PDFTemplates_Field_Model extends Vtiger_Field_Model {
 				$fieldModel = new PDFTemplates_Field_Model();
 				$blockModel = $blocks['LBL_PDF_TEMPLATE'];
 				$fieldModel->set('name',$fieldName)->set('label',$fieldLabel)->set('block',$blockModel);
-				$fieldsList[$blockModel->get('id')][] = $fieldModel;
+				/** @var int $blockId PDFTemplates_Module_Model::getBlocks() で 1 からの連番を設定している */
+				$blockId = $blockModel->get('id');
+				$fieldsList[$blockId][] = $fieldModel;
 			}
 			self::$allFields = $fieldsList;
 		}
@@ -56,6 +62,9 @@ class PDFTemplates_Field_Model extends Vtiger_Field_Model {
 		return false;
 	}
     
+    /**
+     * @return mixed Vtiger_Field_Model::getPicklistValues() の戻り値
+     */
     public function getEditablePicklistValues() {
     	return $this->getPicklistValues();
     }

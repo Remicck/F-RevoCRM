@@ -14,11 +14,19 @@ require_once 'vtlib/Vtiger/Net/Client.php';
 
 class PBXManager_PBXManager_Connector {
 
+    /** @var array<string, string> 設定項目名 => 入力の種類 */
     private static $SETTINGS_REQUIRED_PARAMETERS = array('webappurl' => 'text','outboundcontext' => 'text', 'outboundtrunk' => 'text' , 'vtigersecretkey' => 'text');
+    /** @var array<string, string> 保存する項目名 => リクエストのパラメータ名 */
     private static $RINGING_CALL_PARAMETERS = array('From' => 'callerIdNumber', 'SourceUUID' => 'callUUID', 'Direction' => 'Direction');
+    /** @var array<string, string>|null ユーザー ID => 内線番号 */
     private static $NUMBERS = array();
+    /** @var string|null */
     private $webappurl;
-    private $outboundcontext, $outboundtrunk;
+    /** @var string|null */
+    private $outboundcontext;
+    /** @var string|null */
+    private $outboundtrunk;
+    /** @var string|null */
     private $vtigersecretkey;
     const RINGING_TYPE = 'ringing';
     const ANSWERED_TYPE = 'answered';
@@ -44,23 +52,36 @@ class PBXManager_PBXManager_Connector {
     }
 
     /**
+     * @param string $field
      * @return void
      */
     public function getPicklistValues($field) {
     }
 
+    /**
+     * @return string|null
+     */
     public function getServer() {
         return $this->webappurl;
     }
 
+    /**
+     * @return string|null
+     */
     public function getOutboundContext() { 
         return $this->outboundcontext; 
     } 
 
+    /**
+     * @return string|null
+     */
     public function getOutboundTrunk() { 
         return $this->outboundtrunk; 
     }
     
+    /**
+     * @return string|null
+     */
     public function getVtigerSecretKey() {
         return $this->vtigersecretkey;
     }
@@ -79,19 +100,29 @@ class PBXManager_PBXManager_Connector {
 
     /**
      * Function to set server parameters
-     * @param array $serverModel authdetails
+     * @param PBXManager_Server_Model $serverModel authdetails
      * @return void
      */
     public function setServerParameters($serverModel) {
-        $this->webappurl = $serverModel->get('webappurl');
-        $this->outboundcontext = $serverModel->get('outboundcontext'); 
-        $this->outboundtrunk = $serverModel->get('outboundtrunk'); 
-        $this->vtigersecretkey = $serverModel->get('vtigersecretkey');
+        // vtiger_pbxmanager_gateway.parameters（JSON）の値。未設定のときは null
+        /** @var string|null $webappurl */
+        $webappurl = $serverModel->get('webappurl');
+        /** @var string|null $outboundcontext */
+        $outboundcontext = $serverModel->get('outboundcontext');
+        /** @var string|null $outboundtrunk */
+        $outboundtrunk = $serverModel->get('outboundtrunk');
+        /** @var string|null $vtigersecretkey */
+        $vtigersecretkey = $serverModel->get('vtigersecretkey');
+        $this->webappurl = $webappurl;
+        $this->outboundcontext = $outboundcontext; 
+        $this->outboundtrunk = $outboundtrunk; 
+        $this->vtigersecretkey = $vtigersecretkey;
     }
 
     /**
      * Function to get Settings edit view params
      * returns <array>
+     * @return array<string, string>
      */
     public function getSettingsParameters() {
         return self::$SETTINGS_REQUIRED_PARAMETERS;
@@ -100,8 +131,10 @@ class PBXManager_PBXManager_Connector {
     /**
      * @param Vtiger_Request $details
      * @param string $type
+     * @return array<string, mixed>
      */
     protected function prepareParameters($details, $type) {
+        $params = array();
         switch ($type) {
             case 'ringing':
                 foreach (self::$RINGING_CALL_PARAMETERS as $key => $value) {
@@ -213,6 +246,8 @@ class PBXManager_PBXManager_Connector {
     /**
      * Function to handle AGI event
      * @param Vtiger_Request $details 
+     * @param array{id: string|null, name: string|null, setype: string}|false|null $userInfo PBXManager_Record_Model::getUserInfoWithNumber() の結果
+     * @param array{id: string|null, name: string|null, setype: string|null, fieldname: string|null}|null $customerInfo PBXManager_Record_Model::lookUpRelatedWithNumber() の結果
      * @return void
      */
     public function handleStartupCall($details, $userInfo, $customerInfo) {
@@ -233,6 +268,7 @@ class PBXManager_PBXManager_Connector {
         
         $params['starttime'] = $details->get('StartTime');
         $params['callstatus'] = "ringing";
+        /** @var Users $user */
         $user = CRMEntity::getInstance('Users');
         $current_user = $user->getActiveAdminUser();
         
@@ -294,7 +330,7 @@ class PBXManager_PBXManager_Connector {
     
     /**
      * Function to respond for outgoing calls
-     * @param Vtiger_Request $details 
+     * @param string $to 発信先の番号
      * @return void
      */
     public function respondToOutgoingCall($to) {
@@ -323,7 +359,6 @@ class PBXManager_PBXManager_Connector {
     /**
      * Function to make outbound call 
      * @param string $number (Customer)
-     * @param string $recordid
      * @param int|string $record
      * @return bool
      */
@@ -346,7 +381,7 @@ class PBXManager_PBXManager_Connector {
         $response = $httpClient->doPost(array());
         $response = trim($response); 
 
-        if ($response == "Error" || $response == "" || $response == null
+        if ($response == "Error" || $response == ""
             || $response == "Authentication Failure" ) {
             return false;
         }

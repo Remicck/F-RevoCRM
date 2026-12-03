@@ -32,9 +32,11 @@ class PBXManager_Server_Model extends Vtiger_Base_Model{
         $gatewatResultCount = $db->num_rows($gatewatResult);
         
         if($gatewatResultCount > 0) {
+            /** @var array<int|string, string|null> $rowData 行があることは num_rows() で確かめている */
             $rowData = $db->query_result_rowdata($gatewatResult, 0);
             $serverModel->set('gateway',$rowData['gateway']);
             $serverModel->set('id',$rowData['id']);
+            /** @var array<string, mixed> $parameters 設定項目名 => 値の JSON */
             $parameters = Zend_Json::decode(decode_html($rowData['parameters']));
             foreach ($parameters as $fieldName => $fieldValue) {
                     $serverModel->set($fieldName,$fieldValue);
@@ -65,7 +67,7 @@ class PBXManager_Server_Model extends Vtiger_Base_Model{
      * @return string
      */
     public static function generateVtigerSecretKey() {
-        return uniqid(rand());
+        return uniqid((string) rand());
     }
     
     /**
