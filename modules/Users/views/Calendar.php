@@ -15,6 +15,9 @@ class Users_Calendar_View extends Vtiger_Detail_View {
 		$this->exposeMethod('calendarSettingsDetail');
 	}
 	
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -32,7 +35,7 @@ class Users_Calendar_View extends Vtiger_Detail_View {
 
 	/**
 	 * Function to returns the preProcess Template Name
-	 * @param mixed $request
+	 * @param Vtiger_Request $request
 	 * @return string
 	 */
 	public function preProcessTplName(Vtiger_Request $request) {
@@ -45,6 +48,7 @@ class Users_Calendar_View extends Vtiger_Detail_View {
 
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	public function preProcess(Vtiger_Request $request, $display=true) {
 		if($this->checkPermission($request)) {
@@ -119,9 +123,8 @@ class Users_Calendar_View extends Vtiger_Detail_View {
 			$settingsModel = Settings_Vtiger_Module_Model::getInstance();
 			$menuModels = $settingsModel->getMenus();
 
-			if(!empty($selectedMenuId)) {
-				$selectedMenu = Settings_Vtiger_Menu_Model::getInstanceById($selectedMenuId);
-			} elseif(!empty($moduleName) && $moduleName != 'Vtiger') {
+			// $selectedMenuId はこのメソッドでは設定されないため、項目からメニューを決める分岐だけを残した
+			if(!empty($moduleName) && $moduleName != 'Vtiger') {
 				$fieldItem = Settings_Vtiger_Index_View::getSelectedFieldFromModule($menuModels,$moduleName);
 				if($fieldItem){
 					$selectedMenu = Settings_Vtiger_Menu_Model::getInstanceById($fieldItem->get('blockid'));
@@ -245,6 +248,9 @@ class Users_Calendar_View extends Vtiger_Detail_View {
 		$viewer->view('CalendarSettingsDetailView.tpl', $request->getModule());
 	}
 
+    /**
+     * @return array<int|string, Vtiger_JsScript_Model>
+     */
     public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$moduleName = $request->getModule();

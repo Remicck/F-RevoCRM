@@ -11,6 +11,7 @@
 class Users_ForgotPassword_Handler {
 
 	/**
+	 * @param array<string, mixed> $data 短縮 URL（Vtiger_ShortURL_Helper）に保存したハンドラーのデータ
 	 * @return void
 	 */
 	public function changePassword($data){

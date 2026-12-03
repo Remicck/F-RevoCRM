@@ -23,6 +23,7 @@ class Users_ForceAddMultiFactorAuthentication_View extends Vtiger_View_Controlle
 
     /**
      * @return void
+     * @param bool $display
      */
     function preProcess(Vtiger_Request $request, $display = true) {
         $viewer = $this->getViewer($request);

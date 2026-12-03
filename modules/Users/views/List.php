@@ -11,9 +11,14 @@
 class Users_List_View extends Settings_Vtiger_List_View {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int */
 	public $listViewCount;
+	/** @var array<string, list<Vtiger_Link_Model>>|null */
 	public $listViewLinks;
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 
@@ -120,6 +125,7 @@ class Users_List_View extends Settings_Vtiger_List_View {
 		if(empty($searchParams) || !is_array($searchParams)) {
 			$searchParams = array();
 		}
+		/** @var array<int|string, array<int, array<int, mixed>>> $searchParams リクエストの search_params（[[項目名, 比較演算子, 値], ...] のグループの配列） */
 
 		$transformedSearchParams = $this->transferListSearchParamsToFilterCondition($searchParams, $listViewModel->getModule());
 		$listViewModel->set('search_params',$transformedSearchParams);
@@ -216,6 +222,7 @@ class Users_List_View extends Settings_Vtiger_List_View {
 	/**
 	 * Function to get listView count
 	 * @param Vtiger_Request $request
+	 * @return int
 	 */
 	function getListViewCount(Vtiger_Request $request){
 		$moduleName = $request->getModule();
@@ -228,9 +235,8 @@ class Users_List_View extends Settings_Vtiger_List_View {
 		$searchValue = $request->get('search_value');
 
 		$listViewModel = Vtiger_ListView_Model::getInstance($moduleName, $cvId);
-		if(empty($tagParams)){
-			$tagParams = array();
-		}
+		// $tagParams はこのメソッドでは設定されない（常に空の配列になっていた）
+		$tagParams = array();
 
 		$searchParams = $request->get('search_params');
 		$searchAndTagParams = array_merge($searchParams, $tagParams);
@@ -272,8 +278,8 @@ class Users_List_View extends Settings_Vtiger_List_View {
 
 	/**
 	 * Setting module related Information to $viewer (for Vtiger7)
-	 * @param mixed $request
-	 * @param mixed $moduleModel
+	 * @param Vtiger_Request $request
+	 * @param Users_Module_Model $moduleModel
 	 * @return void
 	 */
 	public function setModuleInfo($request, $moduleModel){
@@ -305,12 +311,17 @@ class Users_List_View extends Settings_Vtiger_List_View {
 	}
 
 	/**
+	 * @param array<int|string, array<int, array<int, mixed>>> $listSearchParams 一覧の検索条件（[[項目名, 比較演算子, 値], ...] のグループの配列）
 	 * @param Vtiger_Module_Model $moduleModel
+	 * @return array<int, mixed>
 	 */
 	public function transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel) {
 		return Vtiger_Util_Helper::transferListSearchParamsToFilterCondition($listSearchParams, $moduleModel);
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_CssScript_Model>
+	 */
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$cssFileNames = array(

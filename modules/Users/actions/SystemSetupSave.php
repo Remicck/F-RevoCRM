@@ -15,6 +15,7 @@ class Users_SystemSetupSave_Action extends Users_Save_Action {
 		if(!$currentUser->isAdminUser() && !$currentUser->isAccountOwner()) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', 'Vtiger'));
 		}
+		return true;
 	}
 	
 	/**

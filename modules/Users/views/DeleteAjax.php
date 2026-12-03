@@ -15,6 +15,7 @@ class Users_DeleteAjax_View extends Vtiger_Index_View {
 		if(!$currentUserModel->isAdminUser()) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', 'Vtiger'));
 		}
+		return true;
 	}
 
 	/**
@@ -24,6 +25,7 @@ class Users_DeleteAjax_View extends Vtiger_Index_View {
 		$moduleName = $request->getModule();
 		$userid = $request->get('record');
 		
+		/** @var Users_Record_Model $userRecordModel */
 		$userRecordModel = Users_Record_Model::getInstanceById($userid, $moduleName);
 		$viewer = $this->getViewer($request);
 		$usersList = $userRecordModel->getAll(true);

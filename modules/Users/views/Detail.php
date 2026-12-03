@@ -65,6 +65,7 @@ class Users_Detail_View extends Users_PreferenceDetail_View {
                                               'menu' => 'LBL_USERS'));
         
         $moduleFields = $moduleModel->getFields();
+        $fieldsInfo = array();
         foreach($moduleFields as $fieldName => $fieldModel){
             $fieldsInfo[$fieldName] = $fieldModel->getFieldInfo();
         }
@@ -106,6 +107,7 @@ class Users_Detail_View extends Users_PreferenceDetail_View {
 
 		// ログインロック情報を取得（管理者のみ表示）
 		if ($currentUserModel->isAdminUser()) {
+			/** @var Users_Record_Model $recordModel */
 			$recordModel = Users_Record_Model::getInstanceById($recordId, 'Users');
 			$lockInfo = $recordModel->getUserLock();
 
@@ -128,6 +130,9 @@ class Users_Detail_View extends Users_PreferenceDetail_View {
 		parent::process($request);
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$moduleName = $request->getModule();
@@ -153,6 +158,9 @@ class Users_Detail_View extends Users_PreferenceDetail_View {
 		return $recordModel->isEditable();
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getPageTitle(Vtiger_Request $request) {
 		return vtranslate($request->getModule(), $request->getModule());
 	}

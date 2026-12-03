@@ -10,12 +10,16 @@
 
 class Users_SystemSetup_View extends Vtiger_Index_View {
 	
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
     
     /**
      * @return bool
+     * @param bool $display
      */
     public function preProcess(Vtiger_Request $request, $display=true) {
 		return true;

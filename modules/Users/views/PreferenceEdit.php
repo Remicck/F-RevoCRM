@@ -10,6 +10,9 @@
 
 Class Users_PreferenceEdit_View extends Vtiger_Edit_View {
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -19,6 +22,7 @@ Class Users_PreferenceEdit_View extends Vtiger_Edit_View {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$record = $request->get('record');
 		if (!empty($record) && $currentUserModel->get('id') != $record) {
+			/** @var Users_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($record, $moduleName);
 			if($recordModel->get('status') != 'Active') {
 				throw new AppException(vtranslate('LBL_PERMISSION_DENIED'));
@@ -94,9 +98,8 @@ Class Users_PreferenceEdit_View extends Vtiger_Edit_View {
 			$settingsModel = Settings_Vtiger_Module_Model::getInstance();
 			$menuModels = $settingsModel->getMenus();
 
-			if(!empty($selectedMenuId)) {
-				$selectedMenu = Settings_Vtiger_Menu_Model::getInstanceById($selectedMenuId);
-			} elseif(!empty($moduleName) && $moduleName != 'Vtiger') {
+			// $selectedMenuId はこのメソッドでは設定されないため、項目からメニューを決める分岐だけを残した
+			if(!empty($moduleName) && $moduleName != 'Vtiger') {
 				$fieldItem = Settings_Vtiger_Index_View::getSelectedFieldFromModule($menuModels,$moduleName);
 				if($fieldItem){
 					$selectedMenu = Settings_Vtiger_Menu_Model::getInstanceById($fieldItem->get('blockid'));
@@ -124,6 +127,7 @@ Class Users_PreferenceEdit_View extends Vtiger_Edit_View {
 			$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 
 			$moduleFields = $moduleModel->getFields();
+			$fieldsInfo = array();
 			foreach($moduleFields as $fieldName => $fieldModel){
 				$fieldsInfo[$fieldName] = $fieldModel->getFieldInfo();
 			}
@@ -151,6 +155,7 @@ Class Users_PreferenceEdit_View extends Vtiger_Edit_View {
 		$recordId = $request->get('record');
 
 		if (!empty($recordId)) {
+			/** @var Users_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 		} else {
 			$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
@@ -171,6 +176,9 @@ Class Users_PreferenceEdit_View extends Vtiger_Edit_View {
 		parent::process($request);
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$moduleName = $request->getModule();

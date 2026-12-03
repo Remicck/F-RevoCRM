@@ -13,6 +13,9 @@ class Users_ListAjax_Action extends Vtiger_BasicAjax_Action{
 		parent::__construct();
 	}
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -22,6 +25,7 @@ class Users_ListAjax_Action extends Vtiger_BasicAjax_Action{
 		if(!$currentUser->isAdminUser()) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', 'Vtiger'));
 		}
+		return true;
 	}
 
 	/**

@@ -17,6 +17,7 @@ class Users_UnlockUserAjax_Action extends Vtiger_Action_Controller {
 		if (!$currentUser->isAdminUser()) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', 'Vtiger'));
 		}
+		return true;
 	}
 
 	/**
@@ -32,11 +33,8 @@ class Users_UnlockUserAjax_Action extends Vtiger_Action_Controller {
 			}
 
 			// Get the user record model
+			// getInstanceById() は常にレコードモデルを返す（false にならない）ため、見つからないときの確認は削除した
 			$userModel = Users_Record_Model::getInstanceById($recordId, 'Users');
-
-			if (!$userModel) {
-				throw new Exception('User not found');
-			}
 
 			// Delete the lock record from database
 			global $adb;

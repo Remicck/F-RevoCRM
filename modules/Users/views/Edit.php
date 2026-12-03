@@ -88,6 +88,9 @@ Class Users_Edit_View extends Users_PreferenceEdit_View {
 		parent::postProcess($request);
 	}
 	
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$moduleName = $request->getModule();

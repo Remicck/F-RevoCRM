@@ -11,8 +11,12 @@
 class Users_ExportData_Action extends Vtiger_ExportData_Action {
     
     // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+    /** @var array<string, Vtiger_Field_Model> */
     public $moduleFieldInstances;
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -22,8 +26,10 @@ class Users_ExportData_Action extends Vtiger_ExportData_Action {
 		if(!$currentUserModel->isAdminUser()) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', 'Vtiger'));
 		}
+		return true;
 	}
 
+	/** @var array<string, string> 項目名 => 見出し */
 	var $exportableFields = array(	'user_name'		=> 'User Name',
 									'title'			=> 'Title',
 									'last_name'		=> 'Last Name',
@@ -43,6 +49,7 @@ class Users_ExportData_Action extends Vtiger_ExportData_Action {
 	/**
 	 * Function exports the data based on the mode
 	 * @param Vtiger_Request $request
+	 * @return void
 	 */
 	function ExportData(Vtiger_Request $request) {
 		$this->moduleCall = true;
@@ -55,6 +62,7 @@ class Users_ExportData_Action extends Vtiger_ExportData_Action {
 			$query = $this->getExportQuery($request);
 			$result = $db->pquery($query, array());
 			$headers = $this->exportableFields;
+			$translatedHeaders = array();
 			foreach ($headers as $header) {
 				$translatedHeaders[] = vtranslate(html_entity_decode($header, ENT_QUOTES), $moduleName);
 			}
@@ -64,7 +72,7 @@ class Users_ExportData_Action extends Vtiger_ExportData_Action {
 				$entries[] = $db->fetchByAssoc($result, $i);
 			}
 
-			return $this->output($request, $translatedHeaders, $entries);
+			$this->output($request, $translatedHeaders, $entries);
 		}
 	}
 

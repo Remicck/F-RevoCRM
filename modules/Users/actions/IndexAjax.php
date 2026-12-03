@@ -16,6 +16,9 @@ class Users_IndexAjax_Action extends Vtiger_BasicAjax_Action {
 		$this->exposeMethod('toggleLeftPanel');
 	}
     
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -36,6 +39,7 @@ class Users_IndexAjax_Action extends Vtiger_BasicAjax_Action {
      */
     public function toggleLeftPanel (Vtiger_Request $request) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
+		/** @var Users_Record_Model $recordModel */
 		$recordModel = Vtiger_Record_Model::getInstanceById($currentUser->getId(), 'Users');
         $recordModel->set('leftpanelhide',$request->get('showPanel'));
         $recordModel->leftpanelhide = $request->get('showPanel');

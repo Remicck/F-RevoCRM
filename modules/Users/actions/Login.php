@@ -28,11 +28,13 @@ class Users_Login_Action extends Vtiger_Action_Controller {
 		$username = $request->get('username');
 		$password = $request->getRaw('password');
 
+		/** @var Users $user */
 		$user = CRMEntity::getInstance('Users');
 		$user->column_fields['user_name'] = $username;
 
 		if ($user->doLogin($password)) {
             $userid = $user->retrieve_user_id($username);
+            /** @var Users_Record_Model $currentUser */
             $currentUser = Users_Record_Model::getInstanceById($userid, 'Users');
 
             if ($currentUser->isLocked()) {
@@ -79,11 +81,14 @@ class Users_Login_Action extends Vtiger_Action_Controller {
                 $_SESSION['authenticated_user_language'] = vglobal('default_language');
 
                 //Enabled session variable for KCFINDER
+                // 拡張子の一覧を先に作る（順序を入れ替えただけで、作る値は同じ）
+                /** @var list<string> $uploadBadExt config.inc.php の $upload_badext */
+                $uploadBadExt = vglobal('upload_badext');
+                $deniedExts = implode(" ", $uploadBadExt);
                 $_SESSION['KCFINDER'] = array();
                 $_SESSION['KCFINDER']['disabled'] = false;
                 $_SESSION['KCFINDER']['uploadURL'] = "test/upload";
                 $_SESSION['KCFINDER']['uploadDir'] = "../test/upload";
-                $deniedExts = implode(" ", vglobal('upload_badext'));
                 $_SESSION['KCFINDER']['deniedExts'] = $deniedExts;
                 // End
 
@@ -103,6 +108,7 @@ class Users_Login_Action extends Vtiger_Action_Controller {
             $log->debug('Login.php:89: userid: ' . $userid);
 
 			if ($userid) {
+				/** @var Users_Record_Model $currentUser */
 				$currentUser = Users_Record_Model::getInstanceById($userid, 'Users');
 
 				// 試行回数をカウントアップ

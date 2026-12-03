@@ -10,6 +10,9 @@
 
 class Users_PopupAjax_View extends Vtiger_PopupAjax_View {
     
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}

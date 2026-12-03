@@ -117,6 +117,12 @@ function createUserSharingPrivilegesfile($userid)
 	global $adb, $root_directory;
 	checkFileAccessForInclusion('user_privileges/user_privileges_'.$userid.'.php');
 	require('user_privileges/user_privileges_'.$userid.'.php');
+	/**
+	 * createUserPrivilegesfile() が書き出した変数（管理者以外のとき。管理者はこの下で return する）
+	 * @var string $current_user_roles
+	 * @var list<string> $parent_roles
+	 * @var array<int, int> $current_user_groups
+	 */
 	$handle=@fopen($root_directory.'user_privileges/sharing_privileges_'.$userid.'.php',"w+");
 	
 if($handle)
@@ -406,11 +412,12 @@ if($handle)
 
   * @param string $module -- module name:: Type varchar
   * @param int|string $userid -- user id:: Type integer
-  * @param $def_org_share -- default organization sharing permission array:: Type array
-  * @param $current_user_roles -- roleid:: Type varchar
-  * @param $parent_roles -- parent roles:: Type varchar
-  * @param $current_user_groups -- user id:: Type integer
+  * @param array<int|string, int|string|null> $def_org_share -- default organization sharing permission array:: Type array
+  * @param string $current_user_roles -- roleid:: Type varchar
+  * @param list<string> $parent_roles -- parent roles:: Type varchar
+  * @param array<int, int|string> $current_user_groups -- user id:: Type integer
   * @returns $mod_share_permission -- array which contains the id of roles,group and users data shared with specifed user for the specified module
+  * @return array{read: array{ROLE: array<string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>}, write: array{ROLE: array<string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>}, sharingrules: array<int|string, array<string, array<int, int|string>>>}
  */
 function getUserModuleSharingObjects($module,$userid,$def_org_share,$current_user_roles,$parent_roles,$current_user_groups)
 {
@@ -418,7 +425,6 @@ function getUserModuleSharingObjects($module,$userid,$def_org_share,$current_use
 
 	$mod_tabid=getTabid($module);
 
-	$mod_share_permission;
 	$mod_share_read_permission=Array();
 	$mod_share_write_permission=Array();
 	$mod_share_read_permission['ROLE']=Array();
@@ -1096,12 +1102,12 @@ function getUserModuleSharingObjects($module,$userid,$def_org_share,$current_use
 
   * @param string $par_mod -- parent module name:: Type varchar
   * @param string $share_mod -- shared module name:: Type varchar
-  * @param $userid -- user id:: Type integer
-  * @param $def_org_share -- default organization sharing permission array:: Type array
-  * @param $mod_sharingrule_members -- Sharing Rule Members array:: Type array
-  * @param mixed $def_org_share $$mod_share_read_per -- Sharing Module Read Permission array:: Type array
-  * @param mixed $$mod_share_write_per -- Sharing Module Write Permission array:: Type array
+  * @param array<int|string, int|string|null> $def_org_share -- default organization sharing permission array:: Type array
+  * @param array<int|string, array<string, array<int, int|string>>> $mod_sharingrule_members -- Sharing Rule Members array:: Type array
+  * @param array{ROLE: array<string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>} $mod_share_read_per -- Sharing Module Read Permission array:: Type array
+  * @param array{ROLE: array<string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>} $mod_share_write_per -- Sharing Module Write Permission array:: Type array
   * @returns $related_mod_sharing_permission; -- array which contains the id of roles,group and users related module data to be shared 
+  * @return array{read: array{ROLE: array<string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>}, write: array{ROLE: array<string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>}}
  */
 function getRelatedModuleSharingArray($par_mod,$share_mod,$mod_sharingrule_members,$mod_share_read_per,$mod_share_write_per,$def_org_share)
 {
@@ -1346,9 +1352,9 @@ function getRelatedModuleSharingArray($par_mod,$share_mod,$mod_sharingrule_membe
 
 /** Converts the input array  to a single string to facilitate the writing of the input array in a flat file 
 
-  * @param $var -- input array:: Type array
+  * @param array<int|string, int|string|null>|null $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
- * @return string|null
+ * @return string|null 配列でなければ null
  */
 function constructArray($var)
 {
@@ -1362,13 +1368,14 @@ function constructArray($var)
        		$code .= ')';
        		return $code;
    	}
+	return null;
 }
 
 /** Converts the input array  to a single string to facilitate the writing of the input array in a flat file 
 
-  * @param $var -- input array:: Type array
+  * @param array<int|string, int|string|null>|null $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
- * @return string|null
+ * @return string|null 配列でなければ null
  */
 function constructSingleStringValueArray($var)
 {
@@ -1393,13 +1400,14 @@ function constructSingleStringValueArray($var)
                 $code .= ')';
                 return $code;
         }
+	return null;
 }
 
 /** Converts the input array  to a single string to facilitate the writing of the input array in a flat file 
 
-  * @param $var -- input array:: Type array
+  * @param array<int|string, int|string|null>|null $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
- * @return string|null
+ * @return string|null 配列でなければ null
  */
 function constructSingleStringKeyAndValueArray($var)
 {
@@ -1424,15 +1432,16 @@ function constructSingleStringKeyAndValueArray($var)
                 $code .= ')';
                 return $code;
         }
+	return null;
 }
 
 
 
 /** Converts the input array  to a single string to facilitate the writing of the input array in a flat file 
 
-  * @param $var -- input array:: Type array
+  * @param array<string, mixed>|null $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
- * @return string|null
+ * @return string|null 配列でなければ null
  */
 function constructSingleStringKeyValueArray($var) {
 	global $adb;
@@ -1453,14 +1462,15 @@ function constructSingleStringKeyValueArray($var) {
 	    $code .= ')';
 	    return $code;
     }
+	return null;
 }
 
 
 /** Converts the input array  to a single string to facilitate the writing of the input array in a flat file 
 
-  * @param $var -- input array:: Type array
+  * @param array<int|string, int|string|null>|null $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
- * @return string|null
+ * @return string|null 配列でなければ null
  */
 function constructSingleArray($var)
 {
@@ -1474,13 +1484,14 @@ function constructSingleArray($var)
        		$code .= ')';
        		return $code;
    	}
+	return null;
 }
 
 /** Converts the input array  to a single string to facilitate the writing of the input array in a flat file 
 
-  * @param $var -- input array:: Type array
+  * @param array<int|string, int|string|null>|null $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
- * @return string|null
+ * @return string|null 配列でなければ null
  */
 function constructSingleCharArray($var)
 {
@@ -1494,14 +1505,15 @@ function constructSingleCharArray($var)
        		$code .= ")";
        		return $code;
    	}
+	return null;
 }
 
 
 /** Converts the input array  to a single string to facilitate the writing of the input array in a flat file 
 
-  * @param $var -- input array:: Type array
+  * @param array<int|string, array<int|string, int|string|null>>|null $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
- * @return string|null
+ * @return string|null 配列でなければ null
  */
 function constructTwoDimensionalArray($var)
 {
@@ -1520,13 +1532,14 @@ function constructTwoDimensionalArray($var)
        		$code .= ')';
        		return $code;
    	}
+	return null;
 }
 
 /** Converts the input array  to a single string to facilitate the writing of the input array in a flat file 
 
-  * @param $var -- input array:: Type array
+  * @param array<int|string, array<int|string, int|string|null>>|null $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
- * @return string|null
+ * @return string|null 配列でなければ null
  */
 function constructTwoDimensionalValueArray($var)
 {
@@ -1545,13 +1558,14 @@ function constructTwoDimensionalValueArray($var)
        		$code .= ')';
        		return $code;
    	}
+	return null;
 }
 
 /** Converts the input array  to a single string to facilitate the writing of the input array in a flat file 
 
-  * @param $var -- input array:: Type array
+  * @param array<int|string, array<int|string, int|string|null>>|null $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
- * @return string|null
+ * @return string|null 配列でなければ null
  */
 function constructTwoDimensionalCharIntSingleArray($var)
 {
@@ -1570,13 +1584,14 @@ function constructTwoDimensionalCharIntSingleArray($var)
        		$code .= ")";
        		return $code;
    	}
+	return null;
 }
 
 /** Converts the input array  to a single string to facilitate the writing of the input array in a flat file 
 
-  * @param $var -- input array:: Type array
+  * @param array<int|string, array<int|string, int|string|null>>|null $var -- input array:: Type array
   * @returns $code -- contains the whole array in a single string:: Type array 
- * @return string|null
+ * @return string|null 配列でなければ null
  */
 function constructTwoDimensionalCharIntSingleValueArray($var)
 {
@@ -1595,6 +1610,7 @@ function constructTwoDimensionalCharIntSingleValueArray($var)
        		$code .= ")";
        		return $code;
    	}
+	return null;
 }
 
 
@@ -1608,6 +1624,10 @@ function populateSharingtmptables($userid)
 	global $adb;
 	checkFileAccessForInclusion('user_privileges/sharing_privileges_'.$userid.'.php');
 	require('user_privileges/sharing_privileges_'.$userid.'.php');
+	/**
+	 * createUserSharingPrivilegesfile() が書き出した変数（管理者以外のとき）
+	 * @var array<int, array<int, int>> $related_module_share 関連先 tabid => 親 tabid の一覧
+	 */
 	//Deleting from the existing vtiger_tables
 	$table_arr=Array('vtiger_tmp_read_user_sharing_per', 'vtiger_tmp_write_user_sharing_per','vtiger_tmp_read_group_sharing_per','vtiger_tmp_write_group_sharing_per','vtiger_tmp_read_user_rel_sharing_per','vtiger_tmp_write_user_rel_sharing_per','vtiger_tmp_read_group_rel_sharing_per','vtiger_tmp_write_group_rel_sharing_per');
 	foreach($table_arr as $tabname)
@@ -1652,10 +1672,10 @@ function populateSharingtmptables($userid)
 
 /** Function to populate the read/wirte Sharing permissions data for the specified user into the database 
   * @param int|string $userid -- user id:: Type integer
-  * @param string $enttype -- can have the value of User or Group:: Type varchar
+  * @param 'USER'|'GROUP' $enttype -- can have the value of User or Group:: Type varchar
   * @param string $module -- module name:: Type varchar
-  * @param string $pertype -- can have the value of read or write:: Type varchar
-  * @param $var_name_arr - Variable to use instead of including the sharing access again
+  * @param 'read'|'write' $pertype -- can have the value of read or write:: Type varchar
+  * @param array{ROLE: array<string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>}|false $var_name_arr - Variable to use instead of including the sharing access again
  * @return void
  */
 function populateSharingPrivileges($enttype,$userid,$module,$pertype, $var_name_arr=false)
@@ -1753,11 +1773,11 @@ function populateSharingPrivileges($enttype,$userid,$module,$pertype, $var_name_
 
 /** Function to populate the read/wirte Sharing permissions related module data for the specified user into the database 
   * @param int|string $userid -- user id:: Type integer
-  * @param string $enttype -- can have the value of User or Group:: Type varchar
+  * @param 'USER'|'GROUP' $enttype -- can have the value of User or Group:: Type varchar
   * @param string $module -- module name:: Type varchar
   * @param string $relmodule -- related module name:: Type varchar
-  * @param string $pertype -- can have the value of read or write:: Type varchar
-  * @param $var_name_arr - Variable to use instead of including the sharing access again
+  * @param 'read'|'write' $pertype -- can have the value of read or write:: Type varchar
+  * @param array{ROLE: array<string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>}|false $var_name_arr - Variable to use instead of including the sharing access again
  * @return void
  */
 

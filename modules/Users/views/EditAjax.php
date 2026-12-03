@@ -25,6 +25,7 @@ Class Users_EditAjax_View extends Vtiger_IndexAjax_View {
 		if($currentUserModel->getId() != $userId && !$currentUserModel->isAdminUser()) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', 'Vtiger'));
 		}
+		return true;
 	}
 	
 	/**
@@ -67,6 +68,9 @@ Class Users_EditAjax_View extends Vtiger_IndexAjax_View {
 		$viewer->view('ChangeUsername.tpl', $moduleName);
 	}
 
+    /**
+     * @return string|null Vtiger_Viewer::view() の戻り値
+     */
     public function addMultiFactorAuthenticationStep1(Vtiger_Request $request) {
         $viewer = $this->getViewer($request);
 		$moduleName = $request->get('module');
@@ -83,6 +87,9 @@ Class Users_EditAjax_View extends Vtiger_IndexAjax_View {
     }
 
     
+    /**
+     * @return string|null Vtiger_Viewer::view() の戻り値
+     */
     public function addMultiFactorAuthenticationStep2(Vtiger_Request $request) {
         $viewer = $this->getViewer($request);
 		$moduleName = $request->get('module');

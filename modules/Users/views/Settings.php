@@ -16,6 +16,7 @@ class Users_Settings_View extends Vtiger_Basic_View {
     
     /**
      * @return void
+     * @param bool $display
      */
     public function preProcess (Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);
@@ -24,6 +25,7 @@ class Users_Settings_View extends Vtiger_Basic_View {
 
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	public function preProcessSettings (Vtiger_Request $request ,$display=true) {
 		$viewer = $this->getViewer($request);
@@ -79,7 +81,7 @@ class Users_Settings_View extends Vtiger_Basic_View {
     /**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
@@ -96,8 +98,8 @@ class Users_Settings_View extends Vtiger_Basic_View {
     
     /**
      * Setting module related Information to $viewer (for Vtiger7)
-     * @param mixed $request
-     * @param mixed $moduleModel
+     * @param Vtiger_Request $request
+     * @param Vtiger_Module_Model $moduleModel
      * @return void
      */
     public function setModuleInfo($request, $moduleModel){

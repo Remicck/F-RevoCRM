@@ -10,6 +10,9 @@
 
 class Users_Save_Action extends Vtiger_Save_Action {
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
         return array();
     }
@@ -19,6 +22,7 @@ class Users_Save_Action extends Vtiger_Save_Action {
 		if ($allowed) {
 			$moduleName = $request->getModule();
 			$record = $request->get('record');
+			/** @var Users_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($record, $moduleName);
 			$currentUserModel = Users_Record_Model::getCurrentUserModel();
 			// Deny access if not administrator or account-owner or self
@@ -47,6 +51,7 @@ class Users_Save_Action extends Vtiger_Save_Action {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 
 		if(!empty($recordId)) {
+			/** @var Users_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 			$modelData = $recordModel->getData();
 			$recordModel->set('id', $recordId);

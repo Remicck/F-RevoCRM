@@ -40,19 +40,30 @@ require_once 'includes/runtime/Cache.php';
  */
 class Users extends CRMEntity {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var string */
 	public $conv_rate;
 	public $currency_code;
+	/** @var string */
 	public $currency_decimal_separator;
+	/** @var string */
 	public $currency_grouping_pattern;
+	/** @var string */
 	public $currency_grouping_separator;
+	/** @var string */
 	public $currency_name;
+	/** @var string */
 	public $currency_symbol;
+	/** @var string */
 	public $currency_symbol_placement;
 	public $email1;
+	/** @var int|string */
 	public $no_of_currency_decimals;
+	/** @var string */
 	public $reports_to_name;
+	/** @var string */
 	public $status;
 	public $time_zone;
+	/** @var string */
 	public $user_name;
 	public $userlabel;
 
@@ -63,9 +74,13 @@ class Users extends CRMEntity {
 	var $db;
 	// Stored fields
 	var $id;
+	/** @var bool */
 	var $authenticated = false;
+	/** @var string|null */
 	var $error_string;
+	/** @var string 'on' / 'off' */
 	var $is_admin;
+	/** @var int|string */
 	var $deleted;
 
 	var $tab_name = Array('vtiger_users','vtiger_attachments','vtiger_user2role','vtiger_asteriskextensions');
@@ -77,14 +92,18 @@ class Users extends CRMEntity {
 	// This is the list of fields that are in the lists.
 	var $list_link_field= 'last_name';
 
+	/** @var string|null */
 	var $list_mode;
+	/** @var string|null */
 	var $popup_type;
 
+	/** @var array<string, array<string, string>> */
 	var $search_fields = Array(
 			'Name'=>Array('vtiger_users'=>'last_name'),
 			'Email'=>Array('vtiger_users'=>'email1'),
 			'Email2'=>Array('vtiger_users'=>'email2')
 	);
+	/** @var array<string, string> */
 	var $search_fields_name = Array(
 			'Name'=>'last_name',
 			'Email'=>'email1',
@@ -94,12 +113,16 @@ class Users extends CRMEntity {
 	var $module_name = "Users";
 
 	var $object_name = "User";
+	/** @var array<string, mixed>|null */
 	var $user_preferences;
+	/** @var list<string> */
 	var $homeorder_array = array('HDB','ALVT','PLVT','QLTQ','CVLVT','HLT','GRT','OLTSO','ILTI','MNL','OLTPO','LTFAQ', 'UA', 'PA');
 
+	/** @var list<string> */
 	var $encodeFields = Array("last_name", "first_name", "description");
 
 	// This is used to retrieve related fields from form posts.
+	/** @var list<string> */
 	var $additional_column_fields = Array('reports_to_name');
 
 	var $sortby_fields = Array('status','email1','email2','phone_work','is_admin','user_name','last_name');
@@ -129,6 +152,7 @@ class Users extends CRMEntity {
 	);
 
 	//Default Fields for Email Templates -- Pavani
+	/** @var list<string> */
 	var $emailTemplate_defaultFields = array('last_name','first_name','userlabel','title','department','phone_home','phone_mobile','signature','email1','email2','address_street','address_city','address_state','address_country','address_postalcode');
 
 	var $popup_fields = array('last_name');
@@ -137,12 +161,16 @@ class Users extends CRMEntity {
 	var $default_order_by = "user_name";
 	var $default_sort_order = 'ASC';
 
+	/** @var int|string|null */
 	var $record_id;
+	/** @var bool */
 	var $new_schema = true;
 
+	/** @var string 'PHASH' など（コンストラクタで設定） */
 	var $DEFAULT_PASSWORD_CRYPT_TYPE; //'BLOWFISH', /* before PHP5.3*/ MD5;
 
 	//Default Widgests
+	/** @var list<string> */
 	var $default_widgets = array('PLVT', 'CVLVT', 'UA');
 
 	/** constructor function for the main user class
@@ -187,6 +215,7 @@ class Users extends CRMEntity {
 	/**
 	 * Function to get sort order
 	 * return string  $sorder    - sortorder string either 'ASC' or 'DESC'
+	 * @return string
 	 */
 	function getSortOrder() {
 		global $log;
@@ -202,6 +231,7 @@ class Users extends CRMEntity {
 	/**
 	 * Function to get order by
 	 * return string  $order_by    - fieldname(eg: 'subject')
+	 * @return string
 	 */
 	function getOrderBy() {
 		global $log;
@@ -223,15 +253,17 @@ class Users extends CRMEntity {
 
 	/** Function to set the user preferences in the session
 	 * @param string $name -- name:: Type varchar
-	 * @param $value -- value:: Type varchar
+	 * @param string $value -- value:: Type varchar
 	 *
 	 * @return void
 	 */
 	function setPreference($name, $value) {
 		if(!isset($this->user_preferences)) {
-			if(isset($_SESSION["USER_PREFERENCES"]))
-				$this->user_preferences = $_SESSION["USER_PREFERENCES"];
-			else
+			if(isset($_SESSION["USER_PREFERENCES"])) {
+				/** @var array<string, mixed> $sessionPreferences savePreferecesToDB() / loadPreferencesFromDB() が配列を入れている */
+				$sessionPreferences = $_SESSION["USER_PREFERENCES"];
+				$this->user_preferences = $sessionPreferences;
+			} else
 				$this->user_preferences = array();
 		}
 		if(!array_key_exists($name,$this->user_preferences )|| $this->user_preferences[$name] != $value) {
@@ -261,13 +293,16 @@ class Users extends CRMEntity {
 
 	/** Function to load the user preferences from db
 	 *
+	 * @param string|null $value vtiger_users.user_preferences（serialize して base64 したもの）
 	 * @return void
 	 */
 	function loadPreferencesFromDB($value) {
 
 		if(isset($value) && !empty($value)) {
 			$this->log->debug("LOADING :PREFERENCES SIZE ". strlen($value));
-			$this->user_preferences = unserialize(base64_decode($value));
+			/** @var array<string, mixed> $preferences savePreferecesToDB() が配列を serialize して保存している */
+			$preferences = unserialize(base64_decode($value));
+			$this->user_preferences = $preferences;
 			$_SESSION = array_merge($this->user_preferences, $_SESSION);
 			$this->log->debug("Finished Loading");
 			$_SESSION["USER_PREFERENCES"] = $this->user_preferences;
@@ -279,8 +314,8 @@ class Users extends CRMEntity {
 
 	/**
 	 * @return string encrypted password for storage in DB and comparison against DB password.
-	 * @param string $user_name - Must be non null and at least 2 characters
 	 * @param string $user_password - Must be non null and at least 1 character.
+	 * @param string $crypt_type 'PHASH' 'MD5' 'BLOWFISH' 'PHP5.3MD5'。空ならユーザーの DB の値を使う
 	 * @desc Take an unencrypted username and password and return the encrypted password
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
@@ -322,6 +357,9 @@ class Users extends CRMEntity {
 
 	/** Function for validation check
 	 *
+	 * @param string $validate base64 したファイルパス
+	 * @param string $md5
+	 * @param string $alt
 	 * @return int
 	 */
 	function validation_check($validate, $md5, $alt='') {
@@ -341,6 +379,9 @@ class Users extends CRMEntity {
 
 	/** Function for authorization check
 	 *
+	 * @param string $validate base64 したファイルパス
+	 * @param string $authkey base64 したキー
+	 * @param int $i
 	 * @return int|null
 	 */
 	function authorization_check($validate, $authkey, $i) {
@@ -353,13 +394,13 @@ class Users extends CRMEntity {
 		}else {
 			return -1;
 		}
-
+		return null;
 	}
 	/**
 	 * Checks the config.php AUTHCFG value for login type and forks off to the proper module
 	 *
 	 * @param string $user_password - The password of the user to authenticate
-	 * @return true if the user is authenticated, false otherwise
+	 * @return bool true if the user is authenticated, false otherwise
 	 */
 	function doLogin($user_password) {
 		$usr_name = $this->column_fields["user_name"];
@@ -393,6 +434,7 @@ class Users extends CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param string|null $user_password
 	 */
 	function load_user($user_password) {
 		$usr_name = $this->column_fields["user_name"];
@@ -437,6 +479,7 @@ class Users extends CRMEntity {
 	/**
 	 * Get crypt type to use for password for the user.
 	 * Fix for: http://trac.vtiger.com/cgi-bin/trac.cgi/ticket/4923
+	 * @return string
 	 */
 	function get_user_crypt_type() {
 
@@ -469,7 +512,6 @@ class Users extends CRMEntity {
 	}
 
 	/**
-	 * @param string $user name - Must be non null and at least 1 character.
 	 * @param string $user_password - Must be non null and at least 1 character.
 	 * @param string $new_password - Must be non null and at least 1 character.
 	 * @param bool $dieOnError
@@ -487,7 +529,7 @@ class Users extends CRMEntity {
 		$this->log->debug("Starting password change for $usr_name");
 
 		if( !isset($new_password) || $new_password == "") {
-			$this->error_string = $mod_strings['ERR_PASSWORD_CHANGE_FAILED_1'].$user_name.$mod_strings['ERR_PASSWORD_CHANGE_FAILED_2'];
+			$this->error_string = $mod_strings['ERR_PASSWORD_CHANGE_FAILED_1'].$usr_name.$mod_strings['ERR_PASSWORD_CHANGE_FAILED_2'];
 			return false;
 		}
 
@@ -537,17 +579,29 @@ class Users extends CRMEntity {
 		return true;
 	}
 
+	/**
+	 * @param string|null $data
+	 * @return string|bool|null 復号した文字列。$data が null なら null
+	 */
 	function de_cryption($data) {
 		require_once('include/utils/encryption.php');
 		$de_crypt = new Encryption();
+		// $data が null のときは未定義のまま返して null になっていたため、同じ値で初期化しておく
+		$decrypted_password = null;
 		if(isset($data)) {
 			$decrypted_password = $de_crypt->decrypt($data);
 		}
 		return $decrypted_password;
 	}
+	/**
+	 * @param string|null $newpassword
+	 * @return string|null $newpassword が null なら null
+	 */
 	function changepassword($newpassword) {
 		require_once('include/utils/encryption.php');
 		$en_crypt = new Encryption();
+		// $newpassword が null のときは未定義のまま返して null になっていたため、同じ値で初期化しておく
+		$encrypted_password = null;
 		if( isset($newpassword)) {
 			$encrypted_password = $en_crypt->encrypt($newpassword);
 		}
@@ -577,6 +631,9 @@ class Users extends CRMEntity {
 		return false;
 	}
 
+	/**
+	 * @return bool
+	 */
 	function is_authenticated() {
 		return $this->authenticated;
 	}
@@ -585,6 +642,7 @@ class Users extends CRMEntity {
 	/** gives the user id for the specified user name
 	 * @param string $user_name -- user name:: Type varchar
 	 * @returns user id
+	 * @return string|null 該当するユーザーがいなければ null
 	 */
 
 	function retrieve_user_id($user_name) {
@@ -828,6 +886,11 @@ class Users extends CRMEntity {
 			$this->column_fields['userlabel'] = strip_tags($userlabel);
 		}
 
+		// 編集時・新規時でそれぞれ下で設定し直す（どちらの分岐でも使う前に定義されるよう初期化しておく）
+		$update = '';
+		$update_params = array();
+		$column = '';
+		$qparams = array();
 		if($insertion_mode == 'edit') {
 			$update = '';
 			$update_params = array();
@@ -990,6 +1053,7 @@ class Users extends CRMEntity {
 		$log->debug("Entering into insertIntoAttachment($id,$module) method.");
 
 		foreach($_FILES as $fileindex => $files) {
+			/** @var array{name: string, type: string, tmp_name: string, error: int, size: int, original_name?: string|null} $files */
 			if($files['name'] != '' && $files['size'] > 0) {
 				$files['original_name'] = vtlib_purify($_REQUEST[$fileindex.'_hidden']);
 				$this->uploadAndSaveFile($id,$module,$files,'Image');
@@ -1000,8 +1064,9 @@ class Users extends CRMEntity {
 	}
 
 	/** Function to retreive the user info of the specifed user id The user info will be available in $this->column_fields array
-	 * @param $record -- record id:: Type integer
-	 * @param $module -- module:: Type varchar
+	 * @param int|string $record -- record id:: Type integer
+	 * @param string $module -- module:: Type varchar
+	 * @param bool $allowDeleted
 	 * @return $this|null
 	 */
 	function retrieve_entity_info($record, $module, $allowDeleted = false) {
@@ -1072,9 +1137,9 @@ class Users extends CRMEntity {
 
 
 	/** Function to upload the file to the server and add the file details in the attachments table
-	 * @param $id -- user id:: Type varchar
-	 * @param $module -- module name:: Type varchar
-	 * @param $file_details -- file details array:: Type array
+	 * @param int|string|null $id -- user id:: Type varchar
+	 * @param string $module -- module name:: Type varchar
+	 * @param array{name: string, type: string, tmp_name: string, error: int, size: int, original_name?: string|null} $file_details -- file details array:: Type array
 	 * @param string $attachmentType
 	 * @return void
 	 */
@@ -1189,6 +1254,7 @@ class Users extends CRMEntity {
 	 * gives the order in which the modules have to be displayed in the home page for the specified user id
 	 * @param int|string $id -- user id:: Type integer
 	 * @returns the customized home page order in $return_array
+	 * @return array<string, string> ウィジェットの種類 => 表示するなら同じ種類、しないなら ''
 	 */
 	function getHomeStuffOrder($id) {
 		global $adb;
@@ -1443,7 +1509,7 @@ class Users extends CRMEntity {
 
 	/**
 	 * Function to reset the Reminder Interval setup and update the time for next reminder interval
-	 * @param $prev_reminder_interval -- Last Reminder Interval on which the reminder popup's were triggered.
+	 * @param string|null $prev_reminder_interval -- Last Reminder Interval on which the reminder popup's were triggered.
 	 * @return void
 	 */
 	function resetReminderInterval($prev_reminder_interval) {
@@ -1540,7 +1606,7 @@ class Users extends CRMEntity {
 
 	/**
 	 * This function should be overridden in each module.  It marks an item as deleted.
-	 * @param mixed $id
+	 * @param int|string $id
 	 * @return void
 	 */
 	function mark_deleted($id) {
@@ -1586,7 +1652,7 @@ class Users extends CRMEntity {
 
 	/**
 	* Function to set the user time zone and language
-	* @param mixed $requestArray - $_REQUEST array
+	* @param array{about?: array<string, string>, lang_name?: string, time_zone?: string, date_format?: string} $requestArray - $_REQUEST array
 	* @return void
 	*/
 	public function setUserPreferences($requestArray) {
@@ -1612,8 +1678,8 @@ class Users extends CRMEntity {
 
 	/**
 	 * Function to set the Company Logo
-	 * @param mixed $requestArray - $_REQUEST array
-	 * @param mixed $fileArray - $_FILE array
+	 * @param array<string, mixed> $requestArray - $_REQUEST array
+	 * @param array{file: array{name: string, type: string, tmp_name: string, error: int, size: int}} $fileArray - $_FILE array
 	 * @return void
 	 */
 	public function uploadOrgLogo($requestArray, $fileArray) {
@@ -1642,13 +1708,16 @@ class Users extends CRMEntity {
 
 	/**
 	* Function to update Base Currency of Product
-	* @param mixed $requestArray - $_REQUEST array
+	* @param array{currency_name?: string} $requestArray - $_REQUEST array
 	* @return void
 	*/
 	public function updateBaseCurrency($requestArray) {
 		global $adb;
 		if (isset ($requestArray['currency_name'])) {
 			$currency_name = vtlib_purify($requestArray['currency_name']);
+			// 該当する通貨が無いときは未定義のまま参照して null になっていたため、同じ値で初期化しておく
+			$currency_code = null;
+			$currency_symbol = null;
 
 			$result = $adb->pquery('SELECT currency_code, currency_symbol FROM vtiger_currencies WHERE currency_name = ?', array($currency_name));
 			$num_rows = $adb->num_rows($result);
@@ -1667,7 +1736,7 @@ class Users extends CRMEntity {
 
 	/**
 	* Function to update Config file
-	* @param mixed $requestArray - $_REQUEST array
+	* @param array{currency_name?: string} $requestArray - $_REQUEST array
 	* @return void
 	*/
 	public function updateConfigFile($requestArray) {
@@ -1692,6 +1761,9 @@ class Users extends CRMEntity {
 	   global $adb;
 		require_once("include/events/include.inc");
 
+		// 一括保存モードでは未定義のまま参照して null になっていたため、同じ値で初期化しておく
+		$em = null;
+		$entityData = null;
 		//In Bulk mode stop triggering events
 		if(!self::isBulkSaveMode()) {
 			$em = new VTEventsManager($adb);
@@ -1714,6 +1786,9 @@ class Users extends CRMEntity {
 		global $adb;
 		require_once("include/events/include.inc");
 
+		// 一括保存モードでは未定義のまま参照して null になっていたため、同じ値で初期化しておく
+		$em = null;
+		$entityData = null;
 		//In Bulk mode stop triggering events
 		if(!self::isBulkSaveMode()) {
 			$em = new VTEventsManager($adb);
@@ -1730,7 +1805,7 @@ class Users extends CRMEntity {
    //Specific to VAS
    /**
 	* Function to get the od-account owner object
-	* @return object User
+	* @return $this|null
 	*/
    public function retrieveAccountOwnerInfo(){
 	   return $this->retrieve_entity_info($this->getAccountOwnerId(), $this->module_name);
@@ -1738,8 +1813,8 @@ class Users extends CRMEntity {
 
    /**
 	* Function to retrieve account owner id
-	* @global type $adb
 	* Returns: user id
+	* @return string|null
 	*/
    public function getAccountOwnerId(){
 	   global $adb;
@@ -1784,6 +1859,9 @@ class Users extends CRMEntity {
 		   
    //END
 
+	/**
+	 * @return array<string, WebserviceField>
+	 */
 	function getImportableFields() {
 		$nonImportableFields = array('is_owner', 'imagename', 'status', 'end_hour', 'theme');
 		$moduleModel = Vtiger_Module_Model::getInstance('Users');
@@ -1800,6 +1878,7 @@ class Users extends CRMEntity {
 	}
 
 	/**
+	 * @param Import_Data_Action $obj
 	 * @return bool|null
 	 */
 	function createRecords($obj) {
@@ -1813,7 +1892,7 @@ class Users extends CRMEntity {
 		$result = $adb->pquery($sql, array(Import_Data_Action::$IMPORT_RECORD_NONE));
 		$numberOfRecords = $adb->num_rows($result);
 		if($numberOfRecords <= 0) {
-			return;
+			return null;
 		}
 
 		$fieldMapping = $obj->fieldMapping;
@@ -1981,6 +2060,8 @@ class Users extends CRMEntity {
 				}
 			}
 
+			// 前の行の値は下で unset している。未定義のまま参照して null になっていたため、同じ値で初期化しておく
+			$recordId = null;
 			if($mandatoryFlag) {
 				$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 				$modelData = $recordModel->getData();
@@ -2091,7 +2172,7 @@ class Users_CRMSetup {
 
 	/**
 	 * Function to get packages list from CRM
-	 * @return array List of packages
+	 * @return array<string, array{label: string, imageName?: string, description?: string, modules: array<string, string>}> List of packages
 	 */
 	public static function getPackagesList() {
 		$restrictedModulesList = array('Emails', 'ModComments', 'Rss', 'Portal', 'Integration', 'PBXManager', 'Dashboard', 'Home');

@@ -24,7 +24,8 @@ class Users_PublicKeyCredentialSourceRepository_Model implements PublicKeyCreden
         foreach($this->read() as $data){
             $data = html_entity_decode($data, ENT_QUOTES, 'UTF-8');
             $decodedData = json_decode($data, true);
-            if($decodedData['publicKeyCredentialId'] === $encodedId) {
+            // JSON が配列でなければ一致しない（以前は null の添字アクセスで null になり一致しなかった）
+            if(is_array($decodedData) && $decodedData['publicKeyCredentialId'] === $encodedId) {
                 return PublicKeyCredentialSource::createFromArray($decodedData);
             }
         }
@@ -76,6 +77,9 @@ class Users_PublicKeyCredentialSourceRepository_Model implements PublicKeyCreden
     {
     }
 
+    /**
+     * @return list<string> セッションのユーザーに登録されたパスキーの認証情報（HTML エンコードされた JSON）
+     */
     private function read()
     {
         if(isset($_SESSION['registration_userid'] ))
@@ -87,6 +91,7 @@ class Users_PublicKeyCredentialSourceRepository_Model implements PublicKeyCreden
             return array();
         }
 
+        /** @var Users_Record_Model $currentUserModel */
         $currentUserModel = Users_Record_Model::getInstanceById($userid, 'Users');
         $userCredentials = $currentUserModel->getUserCredential();
         $userCredentialList = array();

@@ -26,6 +26,8 @@ require_once('include/logging.php');
 require_once('user_privileges/audit_trail.php');
 
 global $mod_strings, $default_charset;
+// config.inc.php・config.php で定義されるグローバル変数（このファイルはグローバルスコープで読み込まれる）
+global $adb, $log, $application_unique_key, $default_theme, $default_language, $default_user_name, $reset_theme_on_default_user;
 
 $focus = new Users();
 

@@ -21,6 +21,9 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 		$this->exposeMethod('changeAccessKey');
 	}
     
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -39,6 +42,7 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 				throw new AppException(vtranslate('LBL_PERMISSION_DENIED', 'Vtiger'));
 			}
 		}
+		return true;
 	}
 
 	/**
@@ -95,6 +99,7 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 
 		if(!empty($recordId)) {
+			/** @var Users_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 			$modelData = $recordModel->getData();
 			$recordModel->set('id', $recordId);
@@ -111,6 +116,8 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 
 		foreach ($modelData as $fieldName => $value) {
 			$requestFieldExists = false;
+			// リクエストに無い項目は下の continue で飛ばすので、使うときは必ず値が入っている
+			$fieldValue = null;
 			 if($request->has($fieldName)){
 				$fieldValue = $request->get($fieldName,null);
 				$requestFieldExists = true;
@@ -173,14 +180,17 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 
         /**
          * @param string $fieldName
+         * @return mixed 既存レコードの項目の値（Vtiger_Base_Model::get() の値）。新規なら null
          */
         public function getOwnerRoleValue(Vtiger_Request $request, $fieldName) {
             $recordId = $request->get('record');
             $moduleName = $request->getModule();
             if(!empty($recordId)) {
+                    /** @var Users_Record_Model $existingRecordModel */
                     $existingRecordModel =  Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
                     return $existingRecordModel->get($fieldName);
             }
+            return null;
         }
         /**
          * @return void
@@ -199,6 +209,7 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 	 */
 	public function savePassword(Vtiger_Request $request) {
 		$module = $request->getModule();
+		/** @var Users $userModel */
 		$userModel = vglobal('current_user');
 		$newPassword = $request->get('new_password');
 		$oldPassword = $request->get('old_password');
@@ -226,6 +237,7 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 			$moduleName = $request->getModule();
 			$record = $request->get('userid');
 
+			/** @var Users_Record_Model $recordModel */
 			$recordModel = Users_Record_Model::getInstanceById($record, $moduleName);
 				$recordModel->set('status', 'Active');
 				$recordModel->set('id', $record);
@@ -289,6 +301,7 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 
 		$response = new Vtiger_Response();
 		try {
+			/** @var Users_Record_Model $recordModel */
 			$recordModel = Users_Record_Model::getInstanceById($recordId, $moduleName);
 			$oldAccessKey = $recordModel->get('accesskey');
 

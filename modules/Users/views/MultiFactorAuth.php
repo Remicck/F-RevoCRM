@@ -23,6 +23,7 @@ class Users_MultiFactorAuth_View extends Vtiger_View_Controller {
 
     /**
      * @return void
+     * @param bool $display
      */
     function preProcess(Vtiger_Request $request, $display = true) {
         $viewer = $this->getViewer($request);
@@ -45,6 +46,7 @@ class Users_MultiFactorAuth_View extends Vtiger_View_Controller {
         $viewer = $this->getViewer($request);
         $moduleName = $request->getModule(false);
         $userid = $_SESSION['multi_factor_auth_userid'];
+        /** @var Users_Record_Model $currentUser */
         $currentUser = Users_Record_Model::getInstanceById($userid, 'Users');
         $viewer->assign('USERID',$userid);
 
@@ -62,13 +64,13 @@ class Users_MultiFactorAuth_View extends Vtiger_View_Controller {
             $passkeyData = array_filter($userCredentialData, function($data) {
                 return $data['type'] === 'passkey';
             });
-            if( $passkeyData !== false && count($passkeyData) > 0 ) {
+            if( count($passkeyData) > 0 ) { // array_filter() は false を返さない
                 $viewer->assign('SETPASSKEY', true);
             }
             $totpData = array_filter($userCredentialData, function($data) {
                 return $data['type'] === 'totp';
             });
-            if( $totpData !== false && count($totpData) > 0 ) {
+            if( count($totpData) > 0 ) { // array_filter() は false を返さない
                 $viewer->assign('SETTOTP', true);
             }
         }

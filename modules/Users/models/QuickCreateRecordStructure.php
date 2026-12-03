@@ -12,7 +12,7 @@ class Users_QuickCreateRecordStructure_Model extends Vtiger_QuickCreateRecordStr
 
 	/**
 	 * Function to get the values in stuctured format
-	 * @return array - values in structure array('block'=>array(fieldinfo));
+	 * @return array<string, array<string, Vtiger_Field_Model>> - values in structure array('block'=>array(fieldinfo));
 	 */
 	public function getStructure() {
 		if(!empty($this->structuredValues)) {

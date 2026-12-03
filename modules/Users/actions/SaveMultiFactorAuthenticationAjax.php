@@ -7,11 +7,15 @@ class Users_SaveMultiFactorAuthenticationAjax_Action extends Vtiger_SaveAjax_Act
         return false;
     }
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
         return array();
     }
 
     public function checkPermission(Vtiger_Request $request) {
+        return true;
     }
 
     /**
@@ -22,6 +26,7 @@ class Users_SaveMultiFactorAuthenticationAjax_Action extends Vtiger_SaveAjax_Act
         if( isset($_SESSION['registration_userid']) )
         {
             $userId = $_SESSION['registration_userid'];
+			/** @var Users_Record_Model $currentUser */
 			$currentUser = Users_Record_Model::getInstanceById($userId, 'Users');
         }
         else

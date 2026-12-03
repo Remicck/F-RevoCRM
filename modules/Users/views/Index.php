@@ -14,10 +14,12 @@ class Users_Index_View extends Vtiger_Basic_View {
 		if(!$currentUserModel->isAdminUser()) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', 'Vtiger'));
 		}
+		return true;
 	}
 	
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	public function preProcess (Vtiger_Request $request, $display=true) {
 		parent::preProcess($request);
@@ -49,7 +51,7 @@ class Users_Index_View extends Vtiger_Basic_View {
 	/**
 	 * Function to get the list of Script models to be included
 	 * @param Vtiger_Request $request
-	 * @return array - List of Vtiger_JsScript_Model instances
+	 * @return array<int|string, Vtiger_JsScript_Model> - List of Vtiger_JsScript_Model instances
 	 */
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);

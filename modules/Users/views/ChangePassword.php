@@ -13,6 +13,7 @@ class Users_ChangePassword_View extends Vtiger_Basic_View {
     
     /**
      * @return void
+     * @param bool $display
      */
     public function preProcess (Vtiger_Request $request, $display=true) {
 		parent::preProcess($request, false);

@@ -45,7 +45,8 @@ class Users_MultiFactorAuthentication_Helper {
     }
 
     /**
-     * @return bool|string|null
+     * @param string $type 'totp' のときだけ生成する
+     * @return string|false|null 生成した秘密鍵。生成に失敗したら false、'totp' 以外は null
      */
     public static function getSecret($type){
         try {
@@ -62,10 +63,12 @@ class Users_MultiFactorAuthentication_Helper {
             $log->error($errMsg);
             return false;
         }
-        
+        return null;
     }
 
     /**
+     * @param string $totp_secret
+     * @param string $totp_code
      * @return bool|int
      */
     public static function totpVerifyKey($totp_secret, $totp_code)
@@ -84,6 +87,7 @@ class Users_MultiFactorAuthentication_Helper {
 
     // セッションチャンレンジが成功するかどうか比較するメソッド
     /**
+     * @param mixed $challenge リクエストの challenge（Base64 文字列・カンマ区切りの数値・数値の配列のいずれか。decodeChallenge() で型を確かめる）
      * @return bool
      */
     public static function challengeCompare($challenge) {
@@ -105,9 +109,11 @@ class Users_MultiFactorAuthentication_Helper {
     }
 
     /**
+     * @param mixed $challenge リクエストの challenge（decodeChallenge() で型を確かめる）
+     * @param array<string, mixed> $credential ブラウザから受け取った認証情報（JSON にして読み込む）
      * @param int|string $userid
      * @param string $username
-     * @return bool|null
+     * @return bool|null 検証に失敗したら false。成功したら null（呼び出し元は === false だけを見る）
      */
     public static function passkeyLoginVerifyKey($challenge, $credential, $userid, $username) {
         global $log, $adb;
@@ -125,7 +131,8 @@ class Users_MultiFactorAuthentication_Helper {
             
             $attestationObjectLoader = new AttestationObjectLoader($attestationStatementSupportManager);
             $publicKeyCredentialLoader = new PublicKeyCredentialLoader($attestationObjectLoader);
-            $publicKeyCredential = $publicKeyCredentialLoader->load(json_encode($credential));
+            // json_encode() が false を返したときも、以前から引数の変換で "" になっていた
+            $publicKeyCredential = $publicKeyCredentialLoader->load((string) json_encode($credential));
 
             $authenticatorAssertionResponse = $publicKeyCredential->getResponse();
             if (!$authenticatorAssertionResponse instanceof AuthenticatorAssertionResponse) {
@@ -144,26 +151,23 @@ class Users_MultiFactorAuthentication_Helper {
             $publicKeyCredentialSourceRepository = new Users_PublicKeyCredentialSourceRepository_Model();
             $userEntity = new PublicKeyCredentialUserEntity(
                 $username,
-                $userid,
+                (string) $userid,
                 $username
             );
 
             $serverRequest = $creator->fromGlobals();
 
+            // findAllForUserEntity() は戻り値の型宣言で常に配列を返す
             $excludeCredentials  = $publicKeyCredentialSourceRepository->findAllForUserEntity($userEntity);
-            if (!is_array($excludeCredentials)) {
-                $excludeCredentials = [];
-            }
 
             // PublicKeyCredentialDescriptor配列に変換
             $excludeCredentialDescriptors = [];
+            // 要素は PublicKeyCredentialSource だけ（findAllForUserEntity() が作ったもの）
             foreach ($excludeCredentials as $credential) {
-                if ($credential instanceof PublicKeyCredentialSource) {
-                    $excludeCredentialDescriptors[] = new PublicKeyCredentialDescriptor(
-                        'public-key',
-                        $credential->getPublicKeyCredentialId()
-                    );
-                }
+                $excludeCredentialDescriptors[] = new PublicKeyCredentialDescriptor(
+                    'public-key',
+                    $credential->getPublicKeyCredentialId()
+                );
             }
 
             $coseAlgorithmManager = new Manager();
@@ -180,10 +184,13 @@ class Users_MultiFactorAuthentication_Helper {
                 null
             );
             
+            /** @var string $serverName */
+            $serverName = $_SERVER['SERVER_NAME'];
             $publicKeyCredentialRequestOptions = new PublicKeyCredentialRequestOptions(
-                self::decodeChallenge($challenge),
+                // challengeCompare() で復号できることを確かめ済み（false にはならない）
+                (string) self::decodeChallenge($challenge),
                 60000,
-                $_SERVER['SERVER_NAME'], 
+                $serverName, 
                 $excludeCredentialDescriptors,
                 null,
                 null
@@ -203,11 +210,15 @@ class Users_MultiFactorAuthentication_Helper {
             $log->error($errMsg);
             return false; // 検証失敗
         }
+        return null;
     }
 
     /**
+     * @param mixed $challenge リクエストの challenge（decodeChallenge() で型を確かめる）
+     * @param array<string, mixed> $credential ブラウザから受け取った認証情報（JSON にして読み込む）
      * @param int|string $userid
      * @param string $username
+     * @return PublicKeyCredentialSource|false 検証に失敗したら false
      */
     public static function passkeyRegisterVerifyKey($challenge,$credential,$userid,$username) {
         global $log;
@@ -226,7 +237,8 @@ class Users_MultiFactorAuthentication_Helper {
             
             $attestationObjectLoader = new AttestationObjectLoader($attestationStatementSupportManager);
             $publicKeyCredentialLoader = new PublicKeyCredentialLoader($attestationObjectLoader);
-            $publicKeyCredential = $publicKeyCredentialLoader->load(json_encode($credential));
+            // json_encode() が false を返したときも、以前から引数の変換で "" になっていた
+            $publicKeyCredential = $publicKeyCredentialLoader->load((string) json_encode($credential));
 
             $authenticatorAttestationResponse = $publicKeyCredential->getResponse();
             if (!$authenticatorAttestationResponse instanceof Webauthn\AuthenticatorAttestationResponse) {
@@ -245,14 +257,16 @@ class Users_MultiFactorAuthentication_Helper {
             $publicKeyCredentialSourceRepository = new Users_PublicKeyCredentialSourceRepository_Model();
             $userEntity = new PublicKeyCredentialUserEntity(
                 $username,
-                $userid,
+                (string) $userid,
                 $username
             );
 
             $serverRequest = $creator->fromGlobals();
+            /** @var string $serverName */
+            $serverName = $_SERVER['SERVER_NAME'];
             $relyingrpEntityParty = new PublicKeyCredentialRpEntity(
                 'F-RevoCRM', // The application name
-                $_SERVER['SERVER_NAME']
+                $serverName
             );
             $tokenBindingHandler = new TokenBindingNotSupportedHandler();
             $extensionOutputCheckerHandler = new ExtensionOutputCheckerHandler();
@@ -262,20 +276,17 @@ class Users_MultiFactorAuthentication_Helper {
                 new PublicKeyCredentialParameters("public-key", -8), // EdDSA
                 new PublicKeyCredentialParameters("public-key", -257), // RS256
             ];
+            // findAllForUserEntity() は戻り値の型宣言で常に配列を返す
             $excludeCredentials  = $publicKeyCredentialSourceRepository->findAllForUserEntity($userEntity);
-            if (!is_array($excludeCredentials)) {
-                $excludeCredentials = [];
-            }
 
             // PublicKeyCredentialDescriptor配列に変換
             $excludeCredentialDescriptors = [];
+            // 要素は PublicKeyCredentialSource だけ（findAllForUserEntity() が作ったもの）
             foreach ($excludeCredentials as $credential) {
-                if ($credential instanceof PublicKeyCredentialSource) {
-                    $excludeCredentialDescriptors[] = new PublicKeyCredentialDescriptor(
-                        'public-key',
-                        $credential->getPublicKeyCredentialId()
-                    );
-                }
+                $excludeCredentialDescriptors[] = new PublicKeyCredentialDescriptor(
+                    'public-key',
+                    $credential->getPublicKeyCredentialId()
+                );
             }
             $authenticatorSelection = new AuthenticatorSelectionCriteria(
                 AuthenticatorSelectionCriteria::AUTHENTICATOR_ATTACHMENT_PLATFORM,
@@ -286,7 +297,8 @@ class Users_MultiFactorAuthentication_Helper {
             $publicKeyCredentialCreationOptions = new PublicKeyCredentialCreationOptions(
                 $relyingrpEntityParty,
                 $userEntity,
-                self::decodeChallenge($challenge),
+                // challengeCompare() で復号できることを確かめ済み（false にはならない）
+                (string) self::decodeChallenge($challenge),
                 $pubKeyCredParams,
                 60000,
                 $excludeCredentialDescriptors,
@@ -318,7 +330,8 @@ class Users_MultiFactorAuthentication_Helper {
     }
 
     /**
-     * @return bool|string
+     * @param mixed $challenge Base64 文字列・カンマ区切りの数値・数値の配列のいずれか（型はこの中で確かめる）
+     * @return string|false
      */
     private static function decodeChallenge($challenge) {
         try {
@@ -343,6 +356,7 @@ class Users_MultiFactorAuthentication_Helper {
                 // 配列の場合（数値の配列）
                 $binaryData = '';
                 foreach ($challenge as $num) {
+                    /** @var int|string $num リクエストの challenge の各要素（数値） */
                     $binaryData .= chr(intval($num));
                 }
                 return $binaryData;
@@ -363,6 +377,7 @@ class Users_MultiFactorAuthentication_Helper {
     /**
      * @param int|string $userid
      * @param string $username
+     * @param string $type 'totp' または 'passkey'
      * @return void
      */
     public static function LoginProcess($userid, $username, $type){
@@ -380,11 +395,14 @@ class Users_MultiFactorAuthentication_Helper {
         $_SESSION['authenticated_user_language'] = vglobal('default_language');
 
         //Enabled session variable for KCFINDER 
+        // 拡張子の一覧を先に作る（順序を入れ替えただけで、作る値は同じ）
+        /** @var list<string> $uploadBadExt config.inc.php の $upload_badext */
+        $uploadBadExt = vglobal('upload_badext');
+        $deniedExts = implode(" ", $uploadBadExt);
         $_SESSION['KCFINDER'] = array(); 
         $_SESSION['KCFINDER']['disabled'] = false; 
         $_SESSION['KCFINDER']['uploadURL'] = "test/upload"; 
         $_SESSION['KCFINDER']['uploadDir'] = "../test/upload";
-        $deniedExts = implode(" ", vglobal('upload_badext'));
         $_SESSION['KCFINDER']['deniedExts'] = $deniedExts;
         // End
 

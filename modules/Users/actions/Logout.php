@@ -37,6 +37,9 @@ class Users_Logout_Action extends Vtiger_Action_Controller {
 		}
 	}
 	
+	/**
+	 * @return string ログアウト後に移動する URL（セッションの LOGOUT_URL、無ければ設定の LOGIN_URL）
+	 */
 	protected function getLogoutURL() {
 		$logoutUrl = Vtiger_Session::get('LOGOUT_URL');
 		if (isset($logoutUrl) && !empty($logoutUrl)) {

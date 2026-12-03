@@ -28,38 +28,72 @@ require_once('include/utils/UserInfoUtil.php');
 require_once("include/Zend/Json.php");
 require_once 'include/RelatedListView.php';
 
+/**
+ * save_module() は各モジュールのクラス（Accounts など）が実装する。
+ * @method void save_module(string $module)
+ */
 class CRMEntity {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var bool */
 	public $IsCustomModule;
+	/** @var bool */
 	public $_from_workflow;
+	/** @var array<mixed>|false */
 	public $_groupinglist;
+	/** @var array<string, bool> */
 	public $checkFlagArr;
+	/** @var string */
 	public $currency_code;
+	/** @var string */
 	public $date_format;
+	/** @var string */
 	public $email1;
+	/** @var array<string, mixed> */
 	public $importable_fields;
+	/** @var array<int, int|string>|null */
 	public $invitee_array;
+	/** @var int|string|false|null */
 	public $invitee_parentid;
+	/** @var array<int, int|string>|null */
 	public $invitees_array;
+	/** @var bool */
 	public $isLineItemUpdate;
+	/** @var bool */
 	public $isWorkFlowFieldUpdate;
+	/** @var int|string|bool|null */
 	public $is_allday;
+	/** @var bool */
 	public $is_not_invitees_update;
+	/** @var array<string, string> */
 	public $list_fields_names;
+	/** @var string */
 	public $list_link_field;
+	/** @var array<string, array<string, mixed>> */
 	public $module_list;
+	/** @var string */
 	public $module_name;
+	/** @var list<string> */
 	public $popup_fields;
+	/** @var ReportRunQueryPlanner|null */
 	public $queryPlanner;
+	/** @var array<string, array<int, string>> */
 	public $related_tables;
+	/** @var array<string, int> */
 	public $required_fields;
+	/** @var string */
 	public $signature;
+	/** @var list<string> */
 	public $special_functions;
+	/** @var string */
 	public $time_zone;
+	/** @var string */
 	public $userlabel;
+	/** @var string */
 	public $username;
+	/** @var array<int, string> */
 	public $workflow_skip_field_array;
+	/** @var int|string|null */
 	public $workflow_task_id;
 
 	// 以下は各モジュールのクラス（Accounts など）が値を設定し、このクラスの処理から参照するプロパティ。
@@ -70,7 +104,7 @@ class CRMEntity {
 	public $log;
 	/** @var int|string|null レコード ID */
 	public $id;
-	/** @var array<string, mixed> 項目名 => 値 */
+	/** @var TrackableObject|array<string, mixed> 項目名 => 値（getColumnFields() / retrieve_entity_info() では TrackableObject、Vtiger_Record_Model からは配列が入る） */
 	public $column_fields;
 	/** @var string */
 	public $moduleName;
@@ -97,8 +131,11 @@ class CRMEntity {
 	/** @var string */
 	public $default_sort_order;
 
+	/** @var int|string */
 	var $ownedby;
+	/** @var string */
 	var $recordSource = 'CRM';
+	/** @var string|null '' または 'edit' */
 	var $mode;
 
 	/**
@@ -129,6 +166,7 @@ class CRMEntity {
 			checkFileAccessForInclusion("modules/$module/$modName.php");
 			require_once("modules/$module/$modName.php");
 		}
+		/** @var CRMEntity $focus */
 		$focus = new $modName();
 		$focus->moduleName = $module;
 		$focus->column_fields = new TrackableObject();
@@ -210,7 +248,9 @@ class CRMEntity {
 		}
 		
 		self::updateBasicInformation($module, $this->id);
-		$columnFields->restartTracking();
+		if ($columnFields instanceof TrackableObject) {
+			$columnFields->restartTracking();
+		}
 		//Calling the Module specific save code
 		$this->save_module($module);
 
@@ -236,10 +276,11 @@ class CRMEntity {
 
 	/**
 	 * This function is used to upload the attachment in the server and save that attachment information in db.
-	 * @param int $id  - entity id to which the file to be uploaded
+	 * @param int|string|null $id  - entity id to which the file to be uploaded
 	 * @param string $module  - the current module name
-	 * @param array $file_details  - array which contains the file information(name, type, size, tmp_name and error)
-	 * return void
+	 * @param array{name: string, type: string, tmp_name: string, error: int, size: int, original_name?: string|null} $file_details  - array which contains the file information(name, type, size, tmp_name and error)
+	 * @param string $attachmentType 'Attachment' または 'Image'
+	 * @return int|false 保存した添付ファイルの ID。失敗したら false
 	 */
 	function uploadAndSaveFile($id, $module, $file_details, $attachmentType='Attachment') {
 		global $log;
@@ -472,8 +513,10 @@ class CRMEntity {
 
 	// Function which returns the value based on result type (array / ADODB ResultSet)
 	/**
+	 * @param list<array<string, string>>|ADORecordSet|false $result pquery() の結果、または fetch_array() した行の配列（vtiger_field の行）
 	 * @param int $index
-	 * @param string $columnname
+	 * @param string $columnname vtiger_field の列名（NOT NULL の列だけを読む）
+	 * @return string
 	 */
 	private function resolve_query_result_value($result, $index, $columnname) {
 		global $adb;
@@ -484,7 +527,7 @@ class CRMEntity {
 	}
 
 	/** Function to insert values in the specifed table for the specified module
-	 * @param $table_name -- table name:: Type varchar
+	 * @param string $table_name -- table name:: Type varchar
 	 * @param string $module -- module:: Type varchar
 	 * @param int|string $fileid
 	 * @return void
@@ -520,6 +563,13 @@ class CRMEntity {
 		if ($module == 'Calendar' && $this->column_fields["activitytype"] != null && $this->column_fields["activitytype"] != 'Task') {
 			$tabid = getTabid('Events');
 		}
+		// 編集時・新規時でそれぞれ下で設定し直す（どちらの分岐でも使う前に定義されるよう初期化しておく）
+		$update = array();
+		$update_params = array();
+		$updateColumnNames = array();
+		$updateFieldNameColumnNameMap = array();
+		$column = array();
+		$value = array();
 		if ($insertion_mode == 'edit') {
 			$update = array();
 			$update_params = array();
@@ -710,6 +760,7 @@ class CRMEntity {
 				} elseif ($uitype == 69) {
 					$fldvalue = $this->column_fields[$fieldname];
 					if(php7_count($_FILES)) {
+						/** @var array<int, array{name: string, type: string, tmp_name: string, error: int, size: int}> $IMG_FILES Vtiger_Util_Helper::transformUploadedFiles() で項目ごとにまとめたアップロードファイル */
 						$IMG_FILES = $_FILES[$fieldname];
 						if($_REQUEST['action'] == 'MassSave' || $_REQUEST['action'] == 'MassEditSave') {
 							if($IMG_FILES[0]['error'] == 0) {
@@ -767,6 +818,7 @@ class CRMEntity {
 					}
 				}elseif ($uitype == 61 && php7_count($_FILES)) {
 					if($module == "ModComments") {
+						/** @var array<int, array{name: string, type: string, tmp_name: string, error: int, size: int}> $UPLOADED_FILES Vtiger_Util_Helper::transformUploadedFiles() で項目ごとにまとめたアップロードファイル */
 						$UPLOADED_FILES = $_FILES[$fieldname];
 						$uploadedFileNames = array();
 						foreach($UPLOADED_FILES as $fileIndex => $file) {
@@ -789,6 +841,7 @@ class CRMEntity {
 							$skipUpdateForField = true;
 						}
 					} else {
+						/** @var array{name: string, type: string, tmp_name: string, error: int, size: int} $file */
 						$file = $_FILES[$fieldname];
 						if($file['error'] == 0 && $file['name'] != '' && $file['size'] > 0) {
 							$attachmentId = $this->uploadAndSaveFile($this->id,$module,$file);
@@ -825,7 +878,7 @@ class CRMEntity {
 		if ($insertion_mode == 'edit') {
 			//Track the update and update only when needed - vikas
 			$updateFieldValues = @array_combine($updateColumnNames, $update_params);
-			$changedFields =  $this->column_fields->getChanged();
+			$changedFields = $this->column_fields instanceof TrackableObject ? ($this->column_fields->getChanged() ?? array()) : array();
 			if(php7_count($changedFields) > 0) {
 				$update = array();
 				$update_params = array();
@@ -925,14 +978,18 @@ class CRMEntity {
 	}
 
 	/** Function to attachment filename of the given entity
-	 * @param $notesid -- crmid:: Type Integer
+	 * @param int|string $notesid -- crmid:: Type Integer
 	 * The function will get the attachmentsid for the given entityid from vtiger_seattachmentsrel table and get the attachmentsname from vtiger_attachments table
 	 * returns the 'filename'
+	 * @return string|null 添付ファイルが無ければ null
 	 */
 	function getOldFileName($notesid) {
 		global $log;
 		$log->info("in getOldFileName  " . $notesid);
 		global $adb;
+		// 該当行が無いときは未定義のまま参照して null になっていたため、同じ値で初期化しておく
+		$attachmentid = null;
+		$filename = null;
 		$query1 = "select * from vtiger_seattachmentsrel where crmid=?";
 		$result = $adb->pquery($query1, array($notesid));
 		$noofrows = $adb->num_rows($result);
@@ -947,7 +1004,7 @@ class CRMEntity {
 
 	/**
 	 * Function returns the column alias for a field
-	 * @param array $fieldinfo - field information
+	 * @param array{tablename: string, fieldname: string} $fieldinfo - field information
 	 * @return string field value
 	 */
 	protected function createColumnAliasForField($fieldinfo) {
@@ -958,6 +1015,7 @@ class CRMEntity {
 	 * Retrieve record information of the module
 	 * @param int $record - crmid of record
 	 * @param string $module - module name
+	 * @param bool $allowDeleted 削除済みのレコードも読み込むか
 	 * @return void
 	 */
 	function retrieve_entity_info($record, $module, $allowDeleted = false) {
@@ -1123,7 +1181,9 @@ class CRMEntity {
 		$this->column_fields['record_id'] = $record;
         $this->id = $record;
 		$this->column_fields['record_module'] = $module;
-		$this->column_fields->startTracking();
+		if ($this->column_fields instanceof TrackableObject) {
+			$this->column_fields->startTracking();
+		}
 	}
 
 	/** Function to saves the values in all the tables mentioned in the class variable $tab_name for the specified module
@@ -1139,6 +1199,9 @@ class CRMEntity {
 		//Event triggering code
 		require_once("include/events/include.inc");
 
+		// 一括保存モードでは未定義のまま参照して null になっていたため、同じ値で初期化しておく
+		$em = null;
+		$entityData = null;
 		//In Bulk mode stop triggering events
 		if(!self::isBulkSaveMode()) {
 			$em = new VTEventsManager($adb);
@@ -1165,6 +1228,10 @@ class CRMEntity {
 
 	/**
 	 * @param string $query
+	 * @param int $row_offset
+	 * @param int $limit
+	 * @param int $max_per_page
+	 * @return array{list: list<static>, row_count: int, next_offset: int, previous_offset: int}
 	 */
 	function process_list_query($query, $row_offset, $limit = -1, $max_per_page = -1) {
 		global $list_max_entries_per_page;
@@ -1281,6 +1348,7 @@ class CRMEntity {
 	}
 
 	/**
+	 * @param array<string, mixed> $fields_array
 	 * @param bool $encode
 	 * @return $this|null
 	 */
@@ -1375,6 +1443,7 @@ class CRMEntity {
 	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
+	 * @param string $order_by
 	 * @param string $where
 	 * @return list<static>|null
 	 */
@@ -1391,6 +1460,7 @@ class CRMEntity {
 	 * All Rights Reserved..
 	 * Contributor(s): ______________________________________..
 	 * @param int|string $user_id
+	 * @param string $current_module
 	 * @param int|string $id
 	 * @return void
 	 */
@@ -1404,10 +1474,11 @@ class CRMEntity {
 	/**
 	 * Function to get the column value of a field when the field value is empty ''
 	 * @param string $columnname -- Column name for the field
-	 * @param $fldvalue -- Input value for the field taken from the User
+	 * @param mixed $fldvalue -- Input value for the field taken from the User
 	 * @param string $fieldname -- Name of the Field
-	 * @param $uitype -- UI type of the field
-	 * Returns: Column value of the field.
+	 * @param int|string $uitype -- UI type of the field
+	 * @param string $datatype typeofdata の先頭（'I' 'N' など）
+	 * @return mixed Column value of the field.
 	 */
 	function get_column_value($columnname, $fldvalue, $fieldname, $uitype, $datatype = '') {
 		global $log;
@@ -1429,6 +1500,7 @@ class CRMEntity {
 
 	/**
 	 * Function to make change to column fields, depending on the current user's accessibility for the fields
+	 * @param string $moduleName 省略時は $currentModule
 	 * @return void
 	 */
 	function apply_field_security($moduleName = '') {
@@ -1458,6 +1530,9 @@ class CRMEntity {
 
 	/**
 	 * Function invoked during export of module record value.
+	 * @param string $key 項目名
+	 * @param string|null $value
+	 * @return string|null
 	 */
 	function transform_export_value($key, $value) {
 		// NOTE: The sub-class can override this function as required.
@@ -1529,6 +1604,9 @@ class CRMEntity {
 	function trash($module, $id) {
 		global $log, $current_user, $adb;
 
+		// 一括保存モードでは未定義のまま参照して null になっていたため、同じ値で初期化しておく
+		$em = null;
+		$entityData = null;
 		if(!self::isBulkSaveMode()) {
 			require_once("include/events/include.inc");
 			$em = new VTEventsManager($adb);
@@ -1759,6 +1837,7 @@ class CRMEntity {
 	 * @param string $req_str
 	 * @param string $req_no
 	 * @param string $module
+	 * @return bool|string|null configure では成否、increment では採番した番号。それ以外は null
 	 */
 	function setModuleSeqNumber($mode, $module, $req_str = '', $req_no = '') {
 		global $adb;
@@ -1788,7 +1867,7 @@ class CRMEntity {
 			$prefix = $adb->query_result($check, 0, 'prefix');
 			$curid = $adb->query_result($check, 0, 'cur_id');
 			$prev_inv_no = $prefix . $curid;
-			$strip = strlen($curid) - strlen($curid + 1);
+			$strip = strlen($curid) - strlen((string) ($curid + 1));
 			if ($strip < 0)
 				$strip = 0;
 			$temp = str_repeat("0", $strip);
@@ -1796,6 +1875,7 @@ class CRMEntity {
 			$adb->pquery("UPDATE vtiger_modentity_num SET cur_id=? where cur_id=? and active=1 AND semodule=?", array($req_no, $curid, $module));
 			return decode_html($prev_inv_no);
 		}
+		return null;
 	}
 
 	// END
@@ -1818,6 +1898,7 @@ class CRMEntity {
 
 	/**
 	 * @param string $module
+	 * @return array{0: string, 1: numeric-string} [prefix, cur_id]
 	 */
 	function getModuleSeqInfo($module) {
 		global $adb;
@@ -1831,6 +1912,9 @@ class CRMEntity {
 
 	/* Function to check if the mod number already exits */
 	/**
+	 * @param string $table
+	 * @param string $column
+	 * @param int|string $no
 	 * @return bool
 	 */
 	function checkModuleSeqNumber($table, $column, $no) {
@@ -1853,6 +1937,7 @@ class CRMEntity {
 
 	/**
 	 * @param string $module
+	 * @return array<string, int>|null 採番した件数（totalrecords / updatedrecords）。採番が設定されていなければ null
 	 */
 	function updateMissingSeqNumber($module) {
 		global $log, $adb;
@@ -1861,7 +1946,7 @@ class CRMEntity {
 		vtlib_setup_modulevars($module, $this);
 
 		if (!$this->isModuleSequenceConfigured($module))
-			return;
+			return null;
 
 		$tabid = getTabid($module);
 		$fieldinfo = $adb->pquery("SELECT tablename, columnname FROM vtiger_field WHERE tabid = ? AND uitype = 4", Array($tabid));
@@ -1914,10 +1999,11 @@ class CRMEntity {
 	}
     
     /**
-     * @return string
+     * @param int|numeric-string $curid
+     * @return numeric-string 0 埋めを保った次の番号
      */
     function getSequnceNumber($curid){
-        $strip = strlen($curid) - strlen($curid + 1);
+        $strip = strlen((string) $curid) - strlen((string) ($curid + 1));
         if ($strip < 0)
                 $strip = 0;
         $temp = str_repeat("0", $strip);
@@ -1931,6 +2017,7 @@ class CRMEntity {
 	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
+	 * @param string|array<int, string>|false $actions 関連リストに出すボタン（'add,select' などの文字列か、大文字の配列）
 	 * @return array<string, string>
 	 */
 	function get_attachments($id, $cur_tab_id, $rel_tab_id, $actions = false) {
@@ -1996,6 +2083,7 @@ class CRMEntity {
 
 	/**
 	 * For Record View Notification
+	 * @param int|string|false $crmid 省略時は $this->id
 	 * @return bool
 	 */
 	function isViewed($crmid = false) {
@@ -2029,6 +2117,8 @@ class CRMEntity {
 	}
 
 	/**
+	 * @param string $d1 日時（Y-m-d H:i:s）
+	 * @param string $d2 日時（Y-m-d H:i:s）
 	 * @return int
 	 */
 	function __timediff($d1, $d2) {
@@ -2036,13 +2126,13 @@ class CRMEntity {
 		list($t1_y, $t1_m, $t1_d) = explode('-', $t1_1);
 		list($t1_h, $t1_i, $t1_s) = explode(':', $t1_2);
 
-		$t1 = mktime($t1_h, $t1_i, $t1_s, $t1_m, $t1_d, $t1_y);
+		$t1 = mktime((int) $t1_h, (int) $t1_i, (int) $t1_s, (int) $t1_m, (int) $t1_d, (int) $t1_y);
 
 		list($t2_1, $t2_2) = explode(' ', $d2);
 		list($t2_y, $t2_m, $t2_d) = explode('-', $t2_1);
 		list($t2_h, $t2_i, $t2_s) = explode(':', $t2_2);
 
-		$t2 = mktime($t2_h, $t2_i, $t2_s, $t2_m, $t2_d, $t2_y);
+		$t2 = mktime((int) $t2_h, (int) $t2_i, (int) $t2_s, (int) $t2_m, (int) $t2_d, (int) $t2_y);
 
 		if ($t1 == $t2)
 			return 0;
@@ -2123,6 +2213,7 @@ class CRMEntity {
 	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
+	 * @param string|array<int, string>|false $actions 関連リストに出すボタン（'add,select' などの文字列か、大文字の配列）
 	 * @return array<string, string>
 	 */
 	function get_related_list($id, $cur_tab_id, $rel_tab_id, $actions = false) {
@@ -2210,6 +2301,7 @@ class CRMEntity {
 	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
+	 * @param string|array<int, string>|false $actions 関連リストに出すボタン（'add,select' などの文字列か、大文字の配列）
 	 * @return array<string, string>
 	 */
 	function get_fieldrelated_list($id, $cur_tab_id, $rel_tab_id, $actions = false) {
@@ -2389,7 +2481,7 @@ class CRMEntity {
 	/**
 	 * Move the related records of the specified list of id's to the given record.
 	 * @param String $module This module name
-	 * @param Array $transferEntityIds List of Entity Id's from which related records need to be transfered
+	 * @param list<int|string> $transferEntityIds List of Entity Id's from which related records need to be transfered
 	 * @param int $entityId Id of the the Record to which the related records are to be moved
 	 * @return void
 	 */
@@ -2490,6 +2582,7 @@ class CRMEntity {
 					$crmentityRelModuleFieldTable = "vtiger_crmentityRel$module$field_id";
 
 					$crmentityRelModuleFieldTableDeps = array();
+					$rel_mod = null; // 直後のループは必ず 1 回以上回る（num_rows > 0 を確認済み）
 					for ($j = 0; $j < $adb->num_rows($ui10_modules_query); $j++) {
 						$rel_mod = $adb->query_result($ui10_modules_query, $j, 'relmodule');
 						$rel_obj = CRMEntity::getInstance($rel_mod);
@@ -2615,6 +2708,7 @@ class CRMEntity {
 					$crmentityRelSecModuleTable = "vtiger_crmentityRel$secmodule$field_id";
 
 					$crmentityRelSecModuleTableDeps = array();
+					$rel_mod = null; // 直後のループは必ず 1 回以上回る（num_rows > 0 を確認済み）
 					for ($j = 0; $j < $adb->num_rows($ui10_modules_query); $j++) {
 						$rel_mod = $adb->query_result($ui10_modules_query, $j, 'relmodule');
 						$rel_obj = CRMEntity::getInstance($rel_mod);
@@ -2727,6 +2821,7 @@ class CRMEntity {
 					$crmentityRelModuleFieldTable = "vtiger_crmentityRel$module$field_id";
 
 					$crmentityRelModuleFieldTableDeps = array();
+					$rel_mod = null; // 直後のループは必ず 1 回以上回る（num_rows > 0 を確認済み）
 					$calendarFlag = false;
 					for ($j = 0; $j < $adb->num_rows($ui10_modules_query); $j++) {
 						$rel_mod = $adb->query_result($ui10_modules_query, $j, 'relmodule');
@@ -3092,7 +3187,7 @@ class CRMEntity {
 	/**
 	 * To keep track of action of field filtering and avoiding doing more than once.
 	 *
-	 * @var Array
+	 * @var bool
 	 */
 	protected $__inactive_fields_filtered = false;
 
@@ -3144,6 +3239,7 @@ class CRMEntity {
 	/**
 	 * END *
 	 * @param list<string>|int $uitypes
+	 * @param string|false $value 検索する値（電話番号など）。false なら WHERE を付けない
 	 * @return string
 	 */
 	function buildSearchQueryForFieldTypes($uitypes, $value=false) {
@@ -3234,10 +3330,10 @@ class CRMEntity {
 
 	/**
 	 *
-	 * @param mixed $module
-	 * @param mixed $user
-	 * @param mixed $parentRole
-	 * @param mixed $userGroups
+	 * @param string|null $module
+	 * @param Users $user
+	 * @param string $parentRole ユーザーのロールの親ロール列（H1::H2 など）
+	 * @param array<int, int|string> $userGroups ユーザーが所属するグループ ID
 	 * @return string
 	 */
 	function getNonAdminAccessQuery($module, $user, $parentRole, $userGroups) {
@@ -3253,9 +3349,9 @@ class CRMEntity {
 
 	/**
 	 *
-	 * @param mixed $user
-	 * @param mixed $parentRole
-	 * @param mixed $userGroups
+	 * @param Users $user
+	 * @param string $parentRole ユーザーのロールの親ロール列（H1::H2 など）
+	 * @param array<int, int|string> $userGroups ユーザーが所属するグループ ID
 	 * @return string
 	 */
 	function getNonAdminUserAccessQuery($user, $parentRole, $userGroups) {
@@ -3271,18 +3367,20 @@ class CRMEntity {
 
 	/**
 	 *Function to get all the users under groups
-	 * @param mixed $userGroups
+	 * @param array<int, int|string> $userGroups グループ ID
 	 * @return string
 	 */
 	function getNonAdminUserGroupAccessQuery($userGroups) {
+		// 未定義のまま .= して '' から始まっていたため、同じ値で初期化しておく
+		$query = '';
 		$query .= " UNION (SELECT groupid FROM vtiger_groups WHERE groupid IN (".implode(",", $userGroups)."))";
 		return $query;
 	}
 
 	/**
 	 *
-	 * @param mixed $module
-	 * @param mixed $user
+	 * @param string $module
+	 * @param Users $user
 	 * @return string
 	 */
 	function getNonAdminModuleAccessQuery($module, $user) {
@@ -3304,12 +3402,11 @@ class CRMEntity {
 
 	/**
 	 *
-	 * @param mixed $module
-	 * @param mixed $user
-	 * @param mixed $parentRole
-	 * @param mixed $userGroups
+	 * @param Users $user
+	 * @param string $parentRole ユーザーのロールの親ロール列（H1::H2 など）
+	 * @param array<int, int|string> $userGroups ユーザーが所属するグループ ID
 	 * @param string $tableName
-	 * @param int|string $tabId
+	 * @param int|string|null $tabId 共有ルールのあるモジュールの tabid。無ければ null
 	 * @return bool
 	 */
 	protected function setupTemporaryTable($tableName, $tabId, $user, $parentRole, $userGroups) {
@@ -3339,6 +3436,14 @@ class CRMEntity {
 	function getNonAdminAccessControlQuery($module, $user, $scope = '') {
 		require('user_privileges/user_privileges_' . $user->id . '.php');
 		require('user_privileges/sharing_privileges_' . $user->id . '.php');
+		/**
+		 * user_privileges_*.php / sharing_privileges_*.php で定義される（CreateUserPrivilegeFile.php が書き出す）
+		 * @var bool $is_admin
+		 * @var array<int, int> $profileGlobalPermission
+		 * @var array<int, int> $defaultOrgSharingPermission
+		 * @var string $current_user_parent_role_seq
+		 * @var array<int, int> $current_user_groups
+		 */
 		$query = ' ';
 		$tabId = getTabid($module);
 		if ($is_admin == false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2]
@@ -3369,6 +3474,7 @@ class CRMEntity {
 
 	/**
 	 * @param string $query
+	 * @param string $scope
 	 * @return string|null
 	 */
 	public function listQueryNonAdminChange($query, $scope = '') {
@@ -3414,6 +3520,8 @@ class CRMEntity {
 	 * Function to track when a new record is linked to a given record
 	 * @param string $module
 	 * @param int|string $crmid
+	 * @param string $with_module
+	 * @param int|string $with_crmid
 	 * @return void
 	 */
 	function trackLinkedInfo($module, $crmid, $with_module, $with_crmid) {
@@ -3434,6 +3542,7 @@ class CRMEntity {
 	/**
 	 * Function to get sort order
 	 * return string  $sorder    - sortorder string either 'ASC' or 'DESC'
+	 * @return string
 	 */
 	function getSortOrder() {
 		global $log,$currentModule;
@@ -3449,6 +3558,7 @@ class CRMEntity {
 	/**
 	 * Function to get order by
 	 * return string  $order_by    - fieldname(eg: 'accountname')
+	 * @return string
 	 */
 	function getOrderBy() {
 		global $log, $currentModule;
@@ -3472,6 +3582,8 @@ class CRMEntity {
 	/**
 	 * Function to Listview buttons
 	 * return array  $list_buttons - for module (eg: 'Accounts')
+	 * @param array<string, string> $app_strings
+	 * @return array<string, string>
 	 */
 	function getListButtons($app_strings) {
 		$list_buttons = Array();
@@ -3488,9 +3600,10 @@ class CRMEntity {
 
 	/**
 	 * Function to track when a record is unlinked to a given record
-	 * @param int $crmid
-	 * @param int $with_crmid
+	 * @param int|string $crmid
+	 * @param int|string $with_crmid
 	 * @param string $module
+	 * @param string $with_module
 	 * @return void
 	 */
 	function trackUnLinkedInfo($module, $crmid, $with_module, $with_crmid) {
@@ -3512,21 +3625,15 @@ class CRMEntity {
 	/**
 	 * Function which will give the basic query to find duplicates
 	 * @param string $module
-	 * @param string $tableColumns
+	 * @param list<string> $tableColumns 重複を調べる列（テーブル名.列名）
 	 * @param string $selectedColumns
 	 * @param bool $ignoreEmpty
-	 * @param array $requiredTables
+	 * @param list<string> $requiredTables
 	 * @return string
 	 */
 	function getQueryForDuplicates($module, $tableColumns, $selectedColumns = '', $ignoreEmpty = false,$requiredTables = array()) {
-		if(is_array($tableColumns)) {
-			$tableColumnsString = implode(',', $tableColumns);
-		}
+		$tableColumnsString = implode(',', $tableColumns);
 		$selectClause = "SELECT " . $this->table_name . "." . $this->table_index . " AS recordid," . $tableColumnsString;
-
-		// Select Custom Field Table Columns if present
-		if (isset($this->customFieldTable))
-			$query .= ", " . $this->customFieldTable[0] . ".* ";
 
 		$fromClause = " FROM $this->table_name";
 
@@ -3565,6 +3672,7 @@ class CRMEntity {
 		}
 
 		$i = 1;
+		$duplicateCheckClause = '';
 		foreach($tableColumns as $tableColumn){
 			$tableInfo = explode('.', $tableColumn);
 			$duplicateCheckClause .= " ifnull($tableColumn,'null') = ifnull(temp.$tableInfo[1],'null')";
@@ -3584,6 +3692,7 @@ class CRMEntity {
 	 * @param int|string $id
 	 * @param int|string $cur_tab_id
 	 * @param int|string $rel_tab_id
+	 * @param string|false $actions
 	 * @return array<string, string>
 	 */
 	function get_activities($id, $cur_tab_id, $rel_tab_id, $actions=false) {
@@ -3611,6 +3720,10 @@ class CRMEntity {
 		return $return_value;
 	}
 
+	/**
+	 * @param int|string|false $relatedRecordId
+	 * @return string|false ModComments 以外では false
+	 */
 	function get_comments($relatedRecordId = false) {
 		$current_user = vglobal('current_user');
 		$moduleName = $this->moduleName;
@@ -3620,7 +3733,7 @@ class CRMEntity {
 		$queryGenerator = new EnhancedQueryGenerator($moduleName, $current_user);
 		if(is_object($this->column_fields)) {
 			$fields = $this->column_fields->getColumnFieldNames();
-		} else if(is_array($this->column_fields)) {
+		} else {
 			$fields = array_keys($this->column_fields);
 		}
 		array_push($fields, 'id');
@@ -3638,6 +3751,7 @@ class CRMEntity {
 	 * @params $id レコードID、未指定の場合は全レコード
 	 * @param string|null $modulename
 	 * @param int|string|null $id
+	 * @param list<string> $ignoreModules
 	 * @return void
 	 */
 	public static function updateBasicInformation($modulename = null, $id = null, $ignoreModules = array()) {
@@ -3701,14 +3815,25 @@ class CRMEntity {
 	}
 }
 
+/**
+ * @implements ArrayAccess<string, mixed>
+ * @implements IteratorAggregate<string, mixed>
+ */
 class TrackableObject implements ArrayAccess, IteratorAggregate {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var list<string|null>|null 変更された項目名（startTracking() までは null） */
 	public $changed;
 
+	/** @var array<string, mixed> 項目名 => 値 */
 	private $storage;
+	/** @var bool */
 	private $trackingEnabled = true;
+	/** @var bool|null */
 	private $tracking;
 	
+	/**
+	 * @param array<string, mixed> $value
+	 */
 	function __construct($value = array()) {
 		$this->storage = $value;
 	}
@@ -3721,7 +3846,7 @@ class TrackableObject implements ArrayAccess, IteratorAggregate {
 	#[\ReturnTypeWillChange]
 	function offsetSet($key, $value) {
 		if($this->tracking && $this->trackingEnabled) {
-			$olderValue = $this->offsetGet($key);
+			$olderValue = $this->offsetGet((string) $key);
 			// decode_html only expects string
 			$olderValue = is_string($olderValue) ? decode_html($olderValue) : $olderValue ;
 			//same logic is used in vtEntityDelta to check for delta
@@ -3737,6 +3862,10 @@ class TrackableObject implements ArrayAccess, IteratorAggregate {
 		unset($this->storage[$key]);
 	}
 
+	/**
+	 * @param string $key
+	 * @return mixed
+	 */
 	#[\ReturnTypeWillChange]
 	public function offsetGet($key) {
 		return isset($this->storage[$key]) || array_key_exists($key, $this->storage) ? $this->storage[$key] : null;
@@ -3748,6 +3877,9 @@ class TrackableObject implements ArrayAccess, IteratorAggregate {
 		return $iterator->getIterator();
 	}
 
+	/**
+	 * @return list<string|null>|null
+	 */
 	function getChanged() {
 		return $this->changed;
 	}
@@ -3784,6 +3916,9 @@ class TrackableObject implements ArrayAccess, IteratorAggregate {
 			$this->tracking = true;
 	}
 
+	/**
+	 * @return array<string, mixed>
+	 */
 	function getColumnFields() {
 		return $this->storage;
 	}

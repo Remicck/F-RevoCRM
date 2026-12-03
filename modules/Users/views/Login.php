@@ -24,6 +24,7 @@ class Users_Login_View extends Vtiger_View_Controller {
 	
 	/**
 	 * @return void
+	 * @param bool $display
 	 */
 	function preProcess(Vtiger_Request $request, $display = true) {
 		$viewer = $this->getViewer($request);
@@ -160,11 +161,17 @@ class Users_Login_View extends Vtiger_View_Controller {
 		$viewer->view('Footer.tpl', $moduleName);
 	}
 
+	/**
+	 * @return string
+	 */
 	function getPageTitle(Vtiger_Request $request) {
 		$companyDetails = Vtiger_CompanyDetails_Model::getInstanceById();
 		return $companyDetails->get('organizationname');
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	function getHeaderScripts(Vtiger_Request $request){
 		$headerScriptInstances = parent::getHeaderScripts($request);
 

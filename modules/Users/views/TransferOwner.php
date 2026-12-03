@@ -10,6 +10,9 @@
 
 class Users_TransferOwner_View extends Vtiger_Index_View {
     
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -19,6 +22,7 @@ class Users_TransferOwner_View extends Vtiger_Index_View {
 		if(!$currentUserModel->isAdminUser()) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', 'Vtiger'));
 		}
+		return true;
 	}
 	
 	/**
@@ -30,7 +34,7 @@ class Users_TransferOwner_View extends Vtiger_Index_View {
 		
 		$userRecordModel = Users_Record_Model::getCurrentUserModel();
 		$viewer = $this->getViewer($request);
-		$usersList = $userRecordModel->getActiveAdminUsers(true);
+		$usersList = $userRecordModel->getActiveAdminUsers(); // 引数は受け取らない（以前の true は使われていなかった）
 		
 		if(array_key_exists($userid, $usersList)){
 			unset($usersList[$userid]);

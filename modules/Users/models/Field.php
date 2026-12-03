@@ -22,6 +22,8 @@ class Users_Field_Model extends Vtiger_Field_Model {
 		if(($currentUserModel->isAdminUser() == false && $this->get('uitype') == 98) || $this->get('uitype') == 106 || $this->get('uitype') == 156 || $this->get('uitype') == 115) {
 			return true;
 		}
+		// 以前は何も返さず null だった。呼び出し元は真偽で判定しているだけなので false を返す
+		return false;
 	}
 
 
@@ -87,7 +89,7 @@ class Users_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to get all the available picklist values for the current field
-	 * @return array List of picklist values if the field is of type picklist or multipicklist, null otherwise.
+	 * @return array<int|string, string> List of picklist values if the field is of type picklist or multipicklist, null otherwise.
 	 */
 	public function getPicklistValues() {
         $fieldName = $this->getName(); 
@@ -135,7 +137,7 @@ class Users_Field_Model extends Vtiger_Field_Model {
     
     /**
 	 * Function to get all the available picklist values for the current field
-	 * @return array List of picklist values if the field is of type picklist or multipicklist, null otherwise.
+	 * @return array<int|string, string> List of picklist values if the field is of type picklist or multipicklist, null otherwise.
 	 */
 	public function getEditablePicklistValues() {
 		return $this->getPicklistValues();
@@ -143,7 +145,7 @@ class Users_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function to returns all skins(themes)
-	 * @return array
+	 * @return array<string, string> テーマ名 => 色
 	 */
 	public function getAllSkins(){
 		return Vtiger_Theme::getAllSkins();
@@ -154,6 +156,7 @@ class Users_Field_Model extends Vtiger_Field_Model {
 	 * @param string $value - value which need to be converted to display value
 	 * @param int|string|bool $recordId
 	 * @param bool $removeTags
+	 * @param Vtiger_Record_Model|false $recordInstance 使わない（親には常に false を渡す）
 	 * @return string - converted display value
 	 */
 	public function getDisplayValue($value, $recordId = false,$recordInstance=false, $removeTags = false) {
@@ -170,7 +173,7 @@ class Users_Field_Model extends Vtiger_Field_Model {
 
 	/**
 	 * Function returns all the User Roles
-	 * @return
+	 * @return array<string, string> ロール名 => ロール ID
 	 */
 	 public function getAllRoles(){
 		$roleModels = Settings_Roles_Record_Model::getAll();
@@ -185,6 +188,7 @@ class Users_Field_Model extends Vtiger_Field_Model {
 	/**
 	 * Function to check whether this field editable or not
 	 * return <boolen> true/false
+	 * @return bool
 	 */
 	public function isEditable() {
 		$isEditable = $this->get('editable');
@@ -211,10 +215,16 @@ class Users_Field_Model extends Vtiger_Field_Model {
 		return false;
 	}
 
+	/**
+	 * @return int|string
+	 */
 	public function getUIType() {
 		return $this->get('uitype');
 	}
 
+	/**
+	 * @return list<array{label: string, value: int|string}>
+	 */
 	public function getPicklistDetails() {
 		if ($this->get('uitype') == 98) {
 			$picklistValues = $this->getAllRoles();
@@ -230,6 +240,9 @@ class Users_Field_Model extends Vtiger_Field_Model {
 		return $pickListDetails;
 	}
 
+	/**
+	 * @return array<int|string, mixed>
+	 */
 	function getValidator() {
 		$validator = array();
 		$fieldName = $this->getName();

@@ -10,6 +10,9 @@
 
 class Users_PreferenceDetail_View extends Vtiger_Detail_View {
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -27,7 +30,7 @@ class Users_PreferenceDetail_View extends Vtiger_Detail_View {
 
 	/**
 	 * Function to returns the preProcess Template Name
-	 * @param mixed $request
+	 * @param Vtiger_Request $request
 	 * @return string
 	 */
 	public function preProcessTplName(Vtiger_Request $request) {
@@ -36,7 +39,8 @@ class Users_PreferenceDetail_View extends Vtiger_Detail_View {
 
 	/**
 	 * Function shows basic detail for the record
-	 * @param mixed $request
+	 * @param Vtiger_Request $request
+	 * @return string|null showModuleDetailView() の戻り値（$fetch のときはテンプレートの出力、それ以外は null）
 	 */
 	public function showModuleBasicView($request) {
 		return $this->showModuleDetailView($request);
@@ -121,9 +125,8 @@ class Users_PreferenceDetail_View extends Vtiger_Detail_View {
 			$settingsModel = Settings_Vtiger_Module_Model::getInstance(); 
 			$menuModels = $settingsModel->getMenus(); 
 
-			if(!empty($selectedMenuId)) {
-				$selectedMenu = Settings_Vtiger_Menu_Model::getInstanceById($selectedMenuId);
-			} elseif(!empty($moduleName) && $moduleName != 'Vtiger') {
+			// $selectedMenuId はこのメソッドでは設定されないため、項目からメニューを決める分岐だけを残した
+			if(!empty($moduleName) && $moduleName != 'Vtiger') {
 				$fieldItem = Settings_Vtiger_Index_View::getSelectedFieldFromModule($menuModels,$moduleName);
 				if($fieldItem){
 					$selectedMenu = Settings_Vtiger_Menu_Model::getInstanceById($fieldItem->get('blockid'));
@@ -151,6 +154,7 @@ class Users_PreferenceDetail_View extends Vtiger_Detail_View {
 			$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 
 			$moduleFields = $moduleModel->getFields();
+			$fieldsInfo = array();
 			foreach($moduleFields as $fieldName => $fieldModel){
 				$fieldsInfo[$fieldName] = $fieldModel->getFieldInfo();
 			}
@@ -173,16 +177,21 @@ class Users_PreferenceDetail_View extends Vtiger_Detail_View {
 		$viewer->view($this->preProcessTplName($request), $request->getModule());
 	}
 
+	/**
+	 * @return void
+	 */
 	public function process(Vtiger_Request $request) {
 		$recordId = $request->get('record');
 		$moduleName = $request->getModule();
 
+		/** @var Users_Record_Model $recordModel */
 		$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $moduleName);
 
 		//This part is fetching picklist values from calendar settings
 		$recordStructureInstance = Vtiger_RecordStructure_Model::getInstanceFromRecordModel($recordModel, Vtiger_RecordStructure_Model::RECORD_STRUCTURE_MODE_EDIT);
 		$dayStartPicklistValues = Users_Record_Model::getDayStartsPicklistValues($recordStructureInstance->getStructure());
 
+        /** @var Users_Record_Model $currentUserRecordModel */
         $currentUserRecordModel = Users_Record_Model::getInstanceById($recordId, 'Users');
         $userMultiFactorAuthenticationList = $currentUserRecordModel->getUserCredential();
 
@@ -195,9 +204,13 @@ class Users_PreferenceDetail_View extends Vtiger_Detail_View {
         $runtime_configs = Vtiger_Runtime_Configs::getInstance();
         $password_regex = $runtime_configs->getValidationRegex('password_regex');
         $viewer->assign('PWD_REGEX', $password_regex);
-		return parent::process($request);
+		// 親の process() は値を返さない（出力は echo）
+		parent::process($request);
 	}
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$moduleName = $request->getModule();

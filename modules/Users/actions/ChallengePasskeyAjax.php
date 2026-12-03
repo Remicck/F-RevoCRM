@@ -17,6 +17,9 @@ class Users_ChallengePasskeyAjax_Action extends Vtiger_Action_Controller {
 		return false;
 	}
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}

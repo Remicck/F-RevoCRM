@@ -10,6 +10,9 @@
 
 class Users_UI5_Action extends Vtiger_Action_Controller {
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -18,8 +21,10 @@ class Users_UI5_Action extends Vtiger_Action_Controller {
 	 * @return void
 	 */
 	function process(Vtiger_Request $request) {
-		setcookie('vtigerui', 5, time() + 60 * 60 * 24 * 30, '/');
-		$HTTP_REFERER = $_SERVER['HTTP_REFERER'];
+		setcookie('vtigerui', '5', time() + 60 * 60 * 24 * 30, '/');
+		// 未設定（null）のときも、以前から explode() の引数の変換で "" になっていた
+		/** @var string $HTTP_REFERER */
+		$HTTP_REFERER = $_SERVER['HTTP_REFERER'] ?? '';
 		$switchURL = explode('?', $HTTP_REFERER);
 
 		$params = array();

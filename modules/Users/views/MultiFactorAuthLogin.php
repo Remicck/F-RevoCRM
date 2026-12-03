@@ -22,6 +22,7 @@ class Users_MultiFactorAuthLogin_View extends Vtiger_View_Controller {
     }
 
     /**
+     * @param bool $display
      * @return void
      */
     function preProcess(Vtiger_Request $request, $display = true) {
@@ -48,10 +49,14 @@ class Users_MultiFactorAuthLogin_View extends Vtiger_View_Controller {
 			header('Location: index.php?module=Users&view=Login');
 			exit;
 		}
+        // Users_Login_Action が retrieve_user_id() の結果とリクエストのユーザー名を入れている
+        /** @var string $userid */
         $userid = $_SESSION['multi_factor_auth_userid'];
+        /** @var string $username */
         $username = $_SESSION['multi_factor_auth_username'];
 
         $moduleModel = Vtiger_Module_Model::getInstance($moduleName);
+        /** @var Users_Record_Model $currentUser */
         $currentUser = Users_Record_Model::getInstanceById($userid, 'Users');
         $viewer->assign('MODULE_MODEL',$moduleModel);
 

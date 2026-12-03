@@ -32,11 +32,15 @@ require_once('include/database/PearDatabase.php');
  * Contributor(s): ______________________________________..
 */
 class Tracker {
+    /** @var Logger */
     var $log;
+    /** @var PearDatabase */
     var $db;
+    /** @var string */
     var $table_name = "vtiger_tracker";
 
     // Tracker vtiger_table
+    /** @var list<string> */
     var $column_fields = Array(
         "id",
         "user_id",
@@ -73,6 +77,7 @@ class Tracker {
      * @param string $item_summary
      * @param int|string $user_id
      * @param int|string $item_id
+     * @param string $current_module
      * @return void
      */
     function track_view($user_id, $current_module, $item_id, $item_summary)
@@ -134,11 +139,12 @@ $log->info("in  track view method ".$current_module);
  * Contributor(s): ______________________________________..
      * @param int|string $user_id
      * @param string $module_name
+     * @return list<array<string, mixed>>|null vtiger_tracker と vtiger_crmentity の行。$user_id が空なら null
      */
     function get_recently_viewed($user_id, $module_name = "")
     {
     	if (empty($user_id)) {
-    		return;
+    		return null;
     	}
 
 //        $query = "SELECT * from $this->table_name WHERE user_id='$user_id' ORDER BY id DESC";
@@ -162,6 +168,8 @@ $log->info("in  track view method ".$current_module);
 		$module = $row['module_name'];
 		//echo "module is ".$module."  id is      ".$entity_id;
 		//echo '<BR>';
+		// 管理者以外が Users の行を見たとき、前の行の判定結果が残って表示されていたため、行ごとに初期化する
+		$per = 'no';
 		if($module == "Users")
 		{
 			global $current_user;
@@ -208,6 +216,7 @@ $log->info("in  track view method ".$current_module);
  * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc.
  * All Rights Reserved.
  * Contributor(s): ______________________________________..
+     * @param int|string $item_id
      * @return void
      */
     function delete_item_history($item_id)

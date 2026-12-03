@@ -12,8 +12,8 @@ class Users_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of listview links for the module
-	 * @param array $linkParams
-	 * @return array - Associate array of Link Type to List of Vtiger_Link_Model instances
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> - Associate array of Link Type to List of Vtiger_Link_Model instances
 	 */
 	public function getListViewLinks($linkParams) {
 		$linkTypes = array('LISTVIEWBASIC', 'LISTVIEW', 'LISTVIEWSETTING');
@@ -30,13 +30,15 @@ class Users_ListView_Model extends Vtiger_ListView_Model {
 			$links['LISTVIEW'][] = Vtiger_Link_Model::getInstanceFromValues($advancedLink);
 		}
         
+        /** @var Users_Module_Model $usersModuleModel */
+        $usersModuleModel = $this->getModule();
         $usersList = Users_Record_Model::getActiveAdminUsers();
         $settingLinks = array();
         if(php7_count($usersList) ) {
             $changeOwnerLink = array(
                 'linktype' => 'LISTVIEWSETTING',
 				'linklabel' => 'LBL_CHANGE_OWNER',
-				'linkurl' => $this->getModule()->getChangeOwnerUrl(),
+				'linkurl' => $usersModuleModel->getChangeOwnerUrl(),
 				'linkicon' => ''
             );
             array_push($settingLinks, $changeOwnerLink);
@@ -54,8 +56,8 @@ class Users_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * Function to get the list of Mass actions for the module
-	 * @param array $linkParams
-	 * @return array - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
+	 * @param array<string, mixed> $linkParams
+	 * @return array<string, list<Vtiger_Link_Model>> - Associative array of Link type to List of  Vtiger_Link_Model instances for Mass Actions
 	 */
 	public function getListViewMassActions($linkParams) {
 		return array();
@@ -71,6 +73,8 @@ class Users_ListView_Model extends Vtiger_ListView_Model {
 		$searchKey = $this->get('search_key');
 		$db = PearDatabase::getInstance();
 
+		// 管理者のときは未定義のまま convert2Sql() に渡して null になっていた。空の配列でも同じく置換しない
+		$param = array();
 		if (!empty($searchKey)) {
 			$listQueryComponents = explode(" WHERE vtiger_users.status='Active' AND", $listQuery);
 			$listQuery = implode(' WHERE ', $listQueryComponents);
@@ -78,6 +82,7 @@ class Users_ListView_Model extends Vtiger_ListView_Model {
 		$listQuery .= " AND (vtiger_users.user_name != 'admin' OR vtiger_users.is_owner = 1)";
 
 		// Impose non-admin restrictions.
+		/** @var Users $user */
 		$user = vglobal('current_user');
 		if (!is_admin($user)) {
 			// getAccessibleUsersを使い、inで処理を行う
@@ -102,9 +107,10 @@ class Users_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Function to get the list view entries
 	 * @param Vtiger_Paging_Model $pagingModel, $status (Active or Inactive User). Default false
-	 * @return array - Associative array of record id mapped to Vtiger_Record_Model instance.
+	 * @return array<int|string, Vtiger_Record_Model> - Associative array of record id mapped to Vtiger_Record_Model instance.
 	 */
 	public function getListViewEntries($pagingModel) {
+		/** @var QueryGenerator $queryGenerator */
 		$queryGenerator = $this->get('query_generator');
                 
 		// Added as Users module do not have custom filters and id column is added by querygenerator.
@@ -118,6 +124,9 @@ class Users_ListView_Model extends Vtiger_ListView_Model {
     /*
 	 * Function to give advance links of Users module
 	 * @return array of advanced links
+	 */
+	/**
+	 * @return list<array{linktype: string, linklabel: string, linkurl: string, linkicon: string}>
 	 */
 	public function getAdvancedLinks(){
 		$moduleModel = $this->getModule();
@@ -139,6 +148,10 @@ class Users_ListView_Model extends Vtiger_ListView_Model {
 	/**
 	 * Function to get the ORDER BY clause for the sort conditions
 	 * Users list has no default order, and sorting by first name is followed by last name and email
+	 * @param QueryGenerator $queryGenerator
+	 * @param array<int, array{field: string, order: string}> $sortConditions Vtiger_ListView_Model::cleanSortConditions() で整えた並び順の条件
+	 * @param CRMEntity|null $moduleFocus
+	 * @return string
 	 */
 	public function getOrderBySql($queryGenerator, $sortConditions, $moduleFocus = null) {
 		if (empty($sortConditions)) {
@@ -148,7 +161,7 @@ class Users_ListView_Model extends Vtiger_ListView_Model {
 		if (!empty($orderBySql) && isset($sortConditions[0]['field']) && $sortConditions[0]['field'] == 'first_name') {
 			$existingFields = array();
 			foreach ($sortConditions as $cond) {
-				$f = isset($cond['field']) ? $cond['field'] : '';
+				$f = $cond['field']; // cleanSortConditions() の要素は必ず field を持つ
 				preg_match('/(\w+) ; \((\w+)\) (\w+)/', $f, $m);
 				$existingFields[] = !empty($m[3]) ? $m[3] : $f;
 			}

@@ -10,6 +10,9 @@
 
 class Users_QuickCreateAjax_View extends Vtiger_QuickCreateAjax_View {
 
+	/**
+	 * @return array<int, array<string, mixed>>
+	 */
 	public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -20,6 +23,7 @@ class Users_QuickCreateAjax_View extends Vtiger_QuickCreateAjax_View {
 		if (!$currentUserModel->isAdminUser()) {
 			throw new AppException(vtranslate('LBL_PERMISSION_DENIED', 'Vtiger'));
 		}
+		return true;
 	}
 
 	/**
@@ -60,6 +64,9 @@ class Users_QuickCreateAjax_View extends Vtiger_QuickCreateAjax_View {
 	}
 
 
+	/**
+	 * @return array<int|string, Vtiger_JsScript_Model>
+	 */
 	public function getHeaderScripts(Vtiger_Request $request) {
 
 		$moduleName = $request->getModule();

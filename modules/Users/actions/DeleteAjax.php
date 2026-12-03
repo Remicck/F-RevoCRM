@@ -11,6 +11,9 @@ vimport('~~/include/Webservices/Custom/DeleteUser.php');
 
 class Users_DeleteAjax_Action extends Vtiger_Delete_Action {
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function requiresPermission(\Vtiger_Request $request) {
 		return array();
 	}
@@ -27,10 +30,12 @@ class Users_DeleteAjax_Action extends Vtiger_Delete_Action {
 		} else if ($ownerId == 1) {
             throw new AppException(vtranslate('LBL_PERMISSION_DENIED', 'Vtiger'));
         }
+		return true;
 	}
 
     /**
      * @param int|string $userid
+     * @param int|string $credentialId vtiger_user_credentials の ID
      * @return void
      */
     public function deleteUserCredential($userid, $credentialId) {
@@ -41,6 +46,7 @@ class Users_DeleteAjax_Action extends Vtiger_Delete_Action {
             $response->emit();
             return;
         }
+        /** @var Users_Record_Model $currentUser */
         $currentUser = Users_Record_Model::getInstanceById($userid, 'Users');
 
         try {

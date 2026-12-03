@@ -15,7 +15,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	 * @param string $field parent fieldname
 	 * @param int $record parent id
 	 * @param string $listQuery
-	 * @return string Listview Query
+	 * @return string|null Listview Query。上書きしないときは null
 	 */
 	public function getQueryByModuleField($sourceModule, $field, $record, $listQuery) {
 		if($sourceModule == 'Users' && $field == 'reports_to_id') {
@@ -27,16 +27,17 @@ class Users_Module_Model extends Vtiger_Module_Model {
 			}
 			return $overRideQuery;
 		}
+		return null;
 	}
 
 	/**
 	 * Function searches the records in the module, if parentId & parentModule
 	 * is given then searches only those records related to them.
 	 * @param string $searchValue - Search value
-	 * @param int $parentId - parent recordId
-	 * @param string $parentModule - parent module name
+	 * @param int|false $parentId - parent recordId
+	 * @param string|false $parentModule - parent module name
 	 * @param string|bool $relatedModule
-	 * @return array of Users_Record_Model>
+	 * @return array<string, array<int|string, Users_Record_Model>>|null of Users_Record_Model>。検索語が空なら null
 	 */
 	public function searchRecord($searchValue, $parentId=false, $parentModule=false, $relatedModule=false) {
 		if(!empty($searchValue)) {
@@ -52,11 +53,13 @@ class Users_Module_Model extends Vtiger_Module_Model {
 			for($i=0; $i<$noOfRows; ++$i) {
 				$row = $db->query_result_rowdata($result, $i);
 				$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'Record', 'Users');
+				/** @var Users_Record_Model $recordInstance */
 				$recordInstance = new $modelClassName();
 				$matchingRecords['Users'][$row['id']] = $recordInstance->setData($row)->setModuleFromInstance($this);
 			}
 			return $matchingRecords;
 		}
+		return null;
 	}
 
 	/**
@@ -76,6 +79,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
+	 * @param string $userName
 	 * @return bool
 	 */
 	public function checkDuplicateUser($userName){
@@ -115,13 +119,16 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* Function to update Base Currency of Product
-	* @param mixed $currencyName - $_REQUEST array
+	* @param string $currencyName - $_REQUEST array
 	* @return void
 	*/
 	public function updateBaseCurrency($currencyName) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT currency_code, currency_symbol FROM vtiger_currencies WHERE currency_name = ?', array($currencyName));
 		$num_rows = $db->num_rows($result);
+		// 該当する通貨が無いときは未定義のまま参照して null になっていたため、同じ値で初期化しておく
+		$currency_code = null;
+		$currency_symbol = null;
 		if ($num_rows > 0) {
 			$currency_code = decode_html($db->query_result($result, 0, 'currency_code'));
 			$currency_symbol = decode_html($db->query_result($result, 0,'currency_symbol'));
@@ -137,7 +144,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* Function to update Config file
-	* @param mixed $currencyName - $_REQUEST array
+	* @param string $currencyName - $_REQUEST array
 	* @return void
 	*/
 	public function updateConfigFile($currencyName) {
@@ -153,6 +160,9 @@ class Users_Module_Model extends Vtiger_Module_Model {
 		}
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getBaseCurrencyName() {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery("SELECT currency_name FROM vtiger_currency_info WHERE id=1",array());
@@ -174,7 +184,9 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to store the login history
-	 * @param mixed $username
+	 * @param string $username
+	 * @param bool $isCustomerPortal
+	 * @param string $loginType 'password' 'totp' 'passkey' など
 	 * @return bool|null
 	 */
 	public function saveLoginHistory($username, $isCustomerPortal = false, $loginType = 'password'){
@@ -196,11 +208,12 @@ class Users_Module_Model extends Vtiger_Module_Model {
 		//Mysql 5.7 doesn't support invalid date in Timestamp field
 		//$params = array($username, $userIPAddress, '0000-00-00 00:00:00',  $loginTime, 'Signed in');
 		$adb->pquery($query, $params);
+		return null;
 	}
 
 	/**
 	 * Function to store the logout history
-	 * @param mixed $username
+	 * @param bool $isCustomerPortal
 	 * @return void
 	 */
 	public function saveLogoutHistory($isCustomerPortal = false){
@@ -227,7 +240,8 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to store the login error history
-	 * @param mixed $username
+	 * @param string $username
+	 * @param bool $isCustomerPortal
 	 * @return bool|null
 	 */
 	public function saveLoginErrorHistory($username, $isCustomerPortal = false){
@@ -249,12 +263,13 @@ class Users_Module_Model extends Vtiger_Module_Model {
 		//Mysql 5.7 doesn't support invalid date in Timestamp field
 		//$params = array($username, $userIPAddress, '0000-00-00 00:00:00',  $loginTime, 'Signed in error');
 		$adb->pquery($query, $params);
+		return null;
 	}
 
 
 	/**
 	 * Function to save packages info
-	 * @param mixed $packagesList
+	 * @param array<string, mixed> $packagesList パッケージ名 => 有効にするか
 	 * @return void
 	 */
 	public static function savePackagesInfo($packagesList) {
@@ -281,6 +296,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to save a given record model of the current module
 	 * @param Vtiger_Record_Model $recordModel
+	 * @return Vtiger_Record_Model
 	 */
 	public function saveRecord(Vtiger_Record_Model $recordModel) {
 		$moduleName = $this->get('name');
@@ -303,9 +319,12 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* Returns: an array with the list of currencies which are available in source
+	* @return array<string, array{0: string, 1: string}> 通貨名 => [通貨コード, 記号]
 	*/
 	public function getCurrenciesList() {
 		$adb = PearDatabase::getInstance();
+		// 通貨が無ければ未定義のまま返して null になっていた。空の配列で初期化する（テンプレートでは foreach するだけ）
+		$currencies = array();
 
 		$currency_query = 'SELECT currency_name, currency_code, currency_symbol FROM vtiger_currencies ORDER BY currency_name';
 		$result = $adb->pquery($currency_query, array());
@@ -321,9 +340,12 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Returns: an array with the list of time zones which are availables in source
+	 * @return array<string, string>
 	 */
 	public function getTimeZonesList() {
 		$adb = PearDatabase::getInstance();
+		// 行が無ければ未定義のまま返して null になっていた。空の配列で初期化する
+		$time_zones_list = array();
 
 		$timezone_query = 'SELECT time_zone FROM vtiger_time_zone';
 		$result = $adb->pquery($timezone_query, array());
@@ -337,9 +359,12 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Returns: an array with the list of languages which are available in source
+	 * @return array<string, string>
 	 */
 	public function getLanguagesList() {
 		$adb = PearDatabase::getInstance();
+		// 行が無ければ未定義のまま asort() して TypeError になっていた。空の配列で初期化する
+		$languages_list = array();
 
 		$language_query = 'SELECT prefix, label FROM vtiger_language';
 		$result = $adb->pquery($language_query, array());
@@ -365,7 +390,8 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get active block name of module
-	 * @return mixed
+	 * @param string $viewName
+	 * @return array{block: string, menu: string}
 	 */
 	public function getSettingsActiveBlock($viewName) {
 		$blocksList = array('Edit'			=> array('block' => 'LBL_USER_MANAGEMENT', 'menu' => 'LBL_USERS'),
@@ -376,7 +402,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Module Header Links (for Vtiger7)
-	 * @return array
+	 * @return list<array{linktype: string, linklabel: string, linkurl: string, linkicon: string}>
 	 */
 	public function getModuleBasicLinks() {
 		$basicLinks = array();
@@ -405,7 +431,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get Settings links
-	 * @return array
+	 * @return list<array{linktype: string, linklabel: string, linkurl: string, linkicon: string}>
 	 */
 	public function getSettingLinks() {
 		$settingsLinks = array();
@@ -423,7 +449,11 @@ class Users_Module_Model extends Vtiger_Module_Model {
 		return $settingsLinks;
 	}
 
+	/**
+	 * @return array<string, Vtiger_Field_Model|false>
+	 */
 	public function getImportableFieldModels() {
+		/** @var Users $focus */
 		$focus = CRMEntity::getInstance($this->getName());
 		$importableFields = $focus->getImportableFields();
 

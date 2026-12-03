@@ -10,9 +10,12 @@
 require_once 'include/events/VTEntityData.inc';
 
 class VTEntityDelta extends VTEventHandler {
+	/** @var array<string, array<int|string, VTEntityData>> モジュール名 => レコード ID（または ID."_org"） => 保存前のデータ */
 	private static $oldEntity = array();
+	/** @var array<string, array<int|string, VTEntityData>> モジュール名 => レコード ID（または ID."_org"） => 保存後のデータ */
 	private static $newEntity = array();
-	private static $entityDelta;
+	/** @var array<string, array<int|string, array<string, array{oldValue: mixed, currentValue: mixed}>>> モジュール名 => レコード ID => 項目名 => 変更前後の値 */
+	private static $entityDelta = array();
 
 	function  __construct() {
 		
@@ -109,6 +112,7 @@ class VTEntityDelta extends VTEventHandler {
 	 * @param bool $forceFetch
 	 * @param string $moduleName
 	 * @param int|string $recordId
+	 * @return array<string, array{oldValue: mixed, currentValue: mixed}> 項目名 => 変更前後の値
 	 */
 	function getEntityDelta($moduleName, $recordId, $forceFetch=false) {
 		if($forceFetch) {
@@ -121,6 +125,8 @@ class VTEntityDelta extends VTEventHandler {
 	/**
 	 * @param string $moduleName
 	 * @param int|string $recordId
+	 * @param array<string, array{oldValue: mixed, currentValue: mixed}> $entityDelta 項目名 => 変更前後の値
+	 * @return array<string, array{oldValue: mixed, currentValue: mixed}>
 	 */
 	function setEntityDelta($moduleName, $recordId, $entityDelta) {
 		return self::$entityDelta[$moduleName][$recordId] = $entityDelta;
@@ -130,6 +136,7 @@ class VTEntityDelta extends VTEventHandler {
 	 * @param string $moduleName
 	 * @param int|string $recordId
 	 * @param string $fieldName
+	 * @return mixed 項目の値（項目によって文字列・数値・配列など）
 	 */
 	function getOldValue($moduleName, $recordId, $fieldName) {
 		$entityDelta = self::$entityDelta[$moduleName][$recordId];
@@ -140,6 +147,7 @@ class VTEntityDelta extends VTEventHandler {
 	 * @param string $fieldName
 	 * @param string $moduleName
 	 * @param int|string $recordId
+	 * @return mixed 項目の値（項目によって文字列・数値・配列など）
 	 */
 	function getCurrentValue($moduleName, $recordId, $fieldName) {
 		$entityDelta = self::$entityDelta[$moduleName][$recordId];
@@ -149,6 +157,7 @@ class VTEntityDelta extends VTEventHandler {
 	/**
 	 * @param string $moduleName
 	 * @param int|string $recordId
+	 * @return VTEntityData
 	 */
 	function getOldEntity($moduleName, $recordId) {
 		return self::$oldEntity[$moduleName][$recordId];
@@ -157,6 +166,7 @@ class VTEntityDelta extends VTEventHandler {
 	/**
 	 * @param string $moduleName
 	 * @param int|string $recordId
+	 * @return VTEntityData
 	 */
 	function getNewEntity($moduleName, $recordId) {
 		return self::$newEntity[$moduleName][$recordId];
@@ -179,6 +189,8 @@ class VTEntityDelta extends VTEventHandler {
 	 * @param string $moduleName
 	 * @param string $fieldName
 	 * @param string|int $recordId
+	 * @param string|null $fieldValue 「～に変更された」条件の値。null なら変更されたかだけを見る
+	 * @param bool $isCheckOrg 保存前（ID."_org"）のデータと比べるか
 	 * @return bool
 	 */
 	function hasChanged($moduleName, $recordId, $fieldName, $fieldValue = NULL, $isCheckOrg = false) {
@@ -215,6 +227,9 @@ class VTEntityDelta extends VTEventHandler {
 	/**
 	 * @param string $moduleName
 	 * @param string $fieldName
+	 * @param int|string $recordId
+	 * @param string|null $fieldValue 「～に変更された」条件の値（翻訳後の文言）。null なら変更されたかだけを見る
+	 * @param bool $isCheckOrg 保存前（ID."_org"）のデータと比べるか
 	 * @return bool
 	 */
 	function hasChangedWithPostTranslatedWording($moduleName, $recordId, $fieldName, $fieldValue = NULL, $isCheckOrg = false){

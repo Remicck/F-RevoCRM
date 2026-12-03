@@ -17,6 +17,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Checks if the key is in property or data.
+	 * @param string $key
 	 * @return bool
 	 */
 	public function has($key) {
@@ -27,7 +28,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * Gets the value of the key . First it will check whether specified key is a property if not it
 	 *  will get from normal data attribure from base class
 	 * @param string $key - property or key name
-	 * @return object
+	 * @return mixed
 	 */
 	public function get($key) {
 		if(property_exists($this, $key)) {
@@ -40,7 +41,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
      * Sets the value of the key . First it will check whether specified key is a property if not it
      * will set from normal set from base class
      * @param string $key - property or key name
-     * @param string $value
+     * @param mixed $value
+     * @return $this
      */
     public function set($key, $value) {
         if(property_exists($this, $key)) {
@@ -201,21 +203,24 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get all the Home Page components list
-	 * @return array List of the Home Page components
+	 * @return array<string, string> List of the Home Page components
 	 */
 	public function getHomePageComponents() {
+		/** @var Users $entity */
 		$entity = $this->getEntity();
 		$homePageComponents = $entity->getHomeStuffOrder($this->getId());
 		return $homePageComponents;
 	}
 
+	/** @var array<int|string, Users_Record_Model> ユーザー ID => Users_Record_Model */
+	public static $currentUserModels = array();
 	/**
 	 * Static Function to get the instance of the User Record model for the current user
 	 * @return Users_Record_Model instance
 	 */
-	public static $currentUserModels = array();
 	public static function getCurrentUserModel() {
 		//TODO : Remove the global dependency
+		/** @var Users|null $currentUser */
 		$currentUser = vglobal('current_user');
 		if(!empty($currentUser)) {
 			
@@ -239,6 +244,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Static Function to get the instance of the User Record model from the given Users object
+	 * @param Users $userObject
 	 * @return Users_Record_Model instance
 	 */
 	public static function getInstanceFromUserObject($userObject) {
@@ -252,7 +258,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Static Function to get the instance of all the User Record models
-	 * @return array - List of Users_Record_Model instances
+	 * @param bool $onlyActive
+	 * @param bool $excludeDefaultAdmin
+	 * @return array<int|string, Users_Record_Model> - List of Users_Record_Model instances
 	 */
 	public static function getAll($onlyActive=true, $excludeDefaultAdmin = true) {
 		$db = PearDatabase::getInstance();
@@ -283,9 +291,10 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the Subordinate users
-	 * @return array
+	 * @return array<int|string, mixed> ユーザー ID => ラベル
 	 */
 	function getSubordinateUsers() {
+		/** @var Users_Privileges_Model|null $privilegesModel */
 		$privilegesModel = $this->get('privileges');
 
 		if(empty($privilegesModel)) {
@@ -294,6 +303,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		}
 
 		$subordinateUsers = array();
+		/** @var array<string, array<int, int>>|null $subordinateRoleUsers user_privileges_*.php の $subordinate_roles_users（ロール ID => ユーザー ID の一覧） */
 		$subordinateRoleUsers = $privilegesModel->get('subordinate_roles_users');
 		if($subordinateRoleUsers) {
 			foreach($subordinateRoleUsers as $role=>$users) {
@@ -310,6 +320,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * @return string
 	 */
 	function getParentRoleSequence() {
+		/** @var Users_Privileges_Model|null $privilegesModel */
 		$privilegesModel = $this->get('privileges');
 
 		if(empty($privilegesModel)) {
@@ -317,7 +328,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 			$this->set('privileges', $privilegesModel);
 		}
 
-		return $privilegesModel->get('parent_role_seq');
+		/** @var string $parentRoleSequence user_privileges_*.php の $current_user_parent_role_seq（H1::H2 など） */
+		$parentRoleSequence = $privilegesModel->get('parent_role_seq');
+		return $parentRoleSequence;
 	}
 
 	/**
@@ -325,6 +338,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * @return string
 	 */
 	function getRole() {
+		/** @var Users_Privileges_Model|null $privilegesModel */
 		$privilegesModel = $this->get('privileges');
 
 		if(empty($privilegesModel)) {
@@ -332,7 +346,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 			$this->set('privileges', $privilegesModel);
 		}
 
-		return $privilegesModel->get('roleid');
+		/** @var string $roleId */
+		$roleId = $privilegesModel->get('roleid');
+		return $roleId;
 	}
     
     /**
@@ -355,7 +371,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function returns List of Accessible Users for a Module
 	 * @param string $module
-	 * @return array of Users_Record_Model>
+	 * @return array<int|string, string> ユーザー ID => 名前
 	 */
 	public function getAccessibleUsersForModule($module) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -377,7 +393,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function returns List of Accessible Users for a Module
 	 * @param string $module
-	 * @return array of Users_Record_Model>
+	 * @return array<int|string, string> グループ ID => 名前
 	 */
 	public function getAccessibleGroupForModule($module) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
@@ -398,7 +414,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Images Data
-	 * @return array list of Image names and paths
+	 * @return list<array<string, mixed>> list of Image names and paths（id / orgname / path / name / url）
 	 */
 	public function getImageDetails() {
         global $site_URL;
@@ -442,7 +458,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * Function to get all the accessible users
 	 * @param string $private
 	 * @param string|bool $module
-	 * @return array
+	 * @return array<int|string, string> ユーザー ID => 名前
 	 */
 	public function getAccessibleUsers($private="",$module = false) {
 		$currentUserRoleModel = Settings_Roles_Record_Model::getInstanceById($this->getRole());
@@ -462,7 +478,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get same level and subordinates Users
-	 * @return array Users
+	 * @return array<int|string, mixed> Users
 	 */
 	public function getSameLevelUsersWithSubordinates(){
 		$currentUserRoleModel = Settings_Roles_Record_Model::getInstanceById($this->getRole());
@@ -477,7 +493,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to get subordinates Users
-	 * @return array Users
+	 * @return array<int|string, mixed> Users
 	 */
 	public function getRoleBasedSubordinateUsers(){
 		$currentUserRoleModel = Settings_Roles_Record_Model::getInstanceById($this->getRole());
@@ -490,8 +506,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the users based on Roles
-	 * @param mixed $roles
-	 * @return array
+	 * @param array<int|string, Settings_Roles_Record_Model> $roles
+	 * @return array<int|string, string> ユーザー ID => ラベル
 	 */
 	public function getAllUsersOnRoles($roles) {
 		$db = PearDatabase::getInstance();
@@ -528,7 +544,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * Function to get all the accessible groups
 	 * @param string $private
 	 * @param string|bool $module
-	 * @return array
+	 * @return array<int|string, string> グループ ID => 名前
 	 */
 	public function getAccessibleGroups($private="",$module = false) {
         global $default_charset;
@@ -549,9 +565,10 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get privillage model
-	 * @return mixed $privillage model
+	 * @return Users_Privileges_Model $privillage model
 	 */
 	public function getPrivileges() {
+		/** @var Users_Privileges_Model|null $privilegesModel */
 		$privilegesModel = $this->get('privileges');
 
 		if (empty($privilegesModel)) {
@@ -567,6 +584,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * @return string
 	 */
 	public function getActivityView() {
+		/** @var string $activityView ユーザーの項目 activity_view（'Today' 'This Week' など） */
 		$activityView = $this->get('activity_view');
 		return $activityView;
 	}
@@ -594,7 +612,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get the Day Starts picklist values
-	 * @param mixed $name Description
+	 * @param array<string, array<string, Vtiger_Field_Model>> $stucturedValues ブロック名 => 項目名 => 項目
+	 * @return array<string, array<int|string, array<string, array<int|string, string>>>>
 	 */
 	public static function getDayStartsPicklistValues($stucturedValues){
 		$fieldModel = $stucturedValues['LBL_CALENDAR_SETTINGS'];
@@ -646,19 +665,20 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get user groups
-	 * @param mixed $userId
-	 * @return array - groupId's
+	 * @param int|string $userId
+	 * @return list<string>|null - groupId's
 	 */
 	public static function getUserGroups($userId){
         self::getAllUserGroups();
         return self::$allUserGroups[$userId];
 	}
     
+	/** @var array<int|string, list<string>>|null ユーザー ID => グループ ID の一覧 */
+    static $allUserGroups;
     /**
 	 * Function to get all users groups
-	 * @return array - all users groupId's
+	 * @return array<int|string, list<string>>|null - all users groupId's
 	 */
-    static $allUserGroups;
     public static function getAllUserGroups() {
         if (empty(self::$allUserGroups)) {
             $db = PearDatabase::getInstance();
@@ -676,11 +696,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function returns the users activity reminder in seconds
-	 * @return string
-	 */
-	/**
-	 * Function returns the users activity reminder in seconds
-	 * @return string
+	 * @return int|float|string 秒数。設定が無ければ ''
 	 */
 	function getCurrentUserActivityReminderInSeconds() {
 		$activityReminder = isset($this->reminder_interval) ? $this->reminder_interval : 0;
@@ -738,14 +754,16 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get instance of user model by name
 	 * @param string $userName
-	 * @return Users_Record_Model
+	 * @return Users_Record_Model|false 該当するユーザーがいなければ false
 	 */
 	public static function getInstanceByName($userName) {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT id FROM vtiger_users WHERE user_name = ?', array($userName));
 
 		if ($db->num_rows($result)) {
-			return Users_Record_Model::getInstanceById($db->query_result($result, 0, 'id'), 'Users');
+			/** @var Users_Record_Model $userRecordModel */
+			$userRecordModel = Users_Record_Model::getInstanceById($db->query_result($result, 0, 'id'), 'Users');
+			return $userRecordModel;
 		}
 		return false;
 	}
@@ -771,6 +789,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		return false;
 	}
 	
+	/**
+	 * @return array<int|string, Users_Record_Model> ユーザー ID => Users_Record_Model
+	 */
 	public static function getActiveAdminUsers() {
 		$db = PearDatabase::getInstance();
 
@@ -818,11 +839,13 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 */
 	/**
 	 * @param int|string $userId
+	 * @param int|string $newOwnerId
 	 * @return void
 	 */
 	public static function deleteUserPermanently($userId, $newOwnerId) {
 		$db = PearDatabase::getInstance();
 
+		/** @var Users_Record_Model $userRecord */
 		$userRecord = Users_Record_Model::getInstanceById($userId, 'Users');
         $credentials = $userRecord->getUserCredential();
 
@@ -855,6 +878,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * @return string - Entity Display Name for the record
 	 */
 	public function getDisplayName() {
+		/** @var string|null $userLabel */
 		$userLabel = $this->get('userlabel');
 
 		if (!$userLabel) {
@@ -876,12 +900,15 @@ class Users_Record_Model extends Vtiger_Record_Model {
     
     /**
      * Function returns all the subordinates based on Reports To field
-     * @return Array
+     * @param int|string $forUserId
+     * @return array<int, int|string> 部下のユーザー ID
      */
     public function getAllSubordinatesByReportsToField($forUserId) {
         $db = PearDatabase::getInstance();
         $result = $db->pquery('SELECT id, reports_to_id FROM vtiger_users where status = ?', array('Active'));
         $rows = $db->num_rows($result);
+        // 有効なユーザーがいなければ未定義のまま foreach して警告になっていたため、空の配列で初期化しておく
+        $users = array();
         for($i=0; $i<$rows; $i++) {
             $userId = $db->query_result($result, $i, 'id');
             $reportsToId = $db->query_result($result, $i, 'reports_to_id');
@@ -899,8 +926,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
     
      /**
 	 * Function returns List of Accessible Users given Group
-	 * @param string $groupId groupid
-	 * @return array of Users>
+	 * @param int|string $groupId groupid
+	 * @return array<int, int|string> of Users>
 	 */
 	public function getAccessibleGroupUsers($groupId) {
         vimport('~~/include/utils/GetGroupUsers.php');
@@ -910,7 +937,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	}
     /**
 	 * Function returns List of All Group Users
-	 * @return array of Group and Users>
+	 * @return array<int|string, array<int, int|string>> of Group and Users>
 	 */
     public function getAllAccessibleGroupUsers(){
        $groups = $this->getAccessibleGroups();
@@ -927,8 +954,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * @param string $newUsername
 	 * @param string $newpassword
 	 * @param string $oldPassword
-	 * @param int $forUserId
-	 * @return array $reponse
+	 * @param int|string $forUserId
+	 * @return array{success: bool, message: string} $reponse
 	 */
 	public static function changeUsername($newUsername,$newpassword,$oldPassword,$forUserId) {
 		$response = array('success'=> false,'message' => 'error');
@@ -951,6 +978,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 				try{
 					$record->save();
+					/** @var Users $users */
 					$users = CRMEntity::getInstance('Users');
 					$users->retrieveCurrentUserInfoFromFile($forUserId);
 					$changePwdResponse = $users->change_password($oldPassword,$newpassword);
@@ -974,8 +1002,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
     /**
 	 * Function to change username only
 	 * @param string $newUsername
-	 * @param int $forUserId
-	 * @return array $reponse
+	 * @param int|string $forUserId
+	 * @return array{success: bool, message: string} $reponse
 	 */
 	public static function changeUsernameOnly($newUsername,$forUserId) {
 		$response = array('success'=> false,'message' => 'error');
@@ -998,6 +1026,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 				try{
 					$record->save();
+					/** @var Users $users */
 					$users = CRMEntity::getInstance('Users');
 					$users->retrieveCurrentUserInfoFromFile($forUserId);
                     $response['success'] = true;
@@ -1026,10 +1055,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
-	 * Undocumented function
+	 * ユーザーの多要素認証の登録情報を返す
 	 *
-	 * @param int $userid
-	 * @return array
+	 * @return list<array{id: string, userid: int|string|null, type: string, device_name: string, totp_secret: string|null, passkey_credential: string|null, created_at: string}>
 	 */
 	public function getUserCredential() {
 		global $adb;
@@ -1054,6 +1082,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		return $MultiFactorAuth;
 	}
 
+	/**
+	 * @return string|false 登録が無ければ false
+	 */
 	public function getTotpSecret()
 	{
 		global $adb;
@@ -1068,6 +1099,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	}
 
 	// ユーザーのロック情報を取得するメソッド
+	/**
+	 * @return array{}|array{signature_count: string, lock_time: string|null} ロック情報が無ければ空の配列
+	 */
 	public function getUserLock()
 	{
 		global $adb;
@@ -1088,11 +1122,11 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	// 試行回数のカウントアップ
 	/**
 	 * @deprecated Use countUpLoginAttempt() instead
-	 * @return null
+	 * @return void
 	 */
 	public function countUpSignatureCount()
 	{
-		return $this->countUpLoginAttempt();
+		$this->countUpLoginAttempt();
 	}
 
 	/**
@@ -1110,11 +1144,11 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * @deprecated Use resetLoginAttempt() instead
-	 * @return null
+	 * @return void
 	 */
 	public function resetSignatureCount()
 	{
-		return $this->resetLoginAttempt();
+		$this->resetLoginAttempt();
 	}
 
 	/**
@@ -1132,7 +1166,6 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * 多要素認証の試行回数が制限を超えたかどうかを確認するメソッド
 	 *
 	 * @deprecated Use isLoginAttemptLocked() instead
-	 * @param string $type 認証タイプ（例: 'totp', 'passkey'）
 	 * @return bool true: 制限を超えた、false: 制限内/ロックしない
 	 */
 	public function isLoginLockedByMFA()
@@ -1251,8 +1284,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * 多要素の削除を行うメソッド
-	 * @param int $id
-	 * @return void
+	 * @param int|string $id
+	 * @return true 呼び出し元（Users_DeleteAjax_Action::deleteUserCredential）が === true で成功を判定するため true を返す
 	 */
 	public function deleteMultiFactorAuthentication($id) {
 		global $adb;
@@ -1260,13 +1293,13 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		$params = array($id);
 		
 		$adb->pquery($sql, $params);
+		return true;
 	}
 	/**
 	 * Passkeyの登録を行うメソッド
 	 *
-	 * @param int $userid ユーザーID
 	 * @param string $device_name デバイス名
-	 * @param $publicKeyCredentialSource PublicKeyCredentialSource 登録するパブリックキー認証情報
+	 * @param PublicKeyCredentialSource $publicKeyCredentialSource 登録するパブリックキー認証情報
 	 * @return bool 成功した場合はtrue、失敗した場合はfalse
 	 */
 	public function passkeyRegisterUserCredential($device_name, $publicKeyCredentialSource) {
@@ -1284,11 +1317,14 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		);
 
 		$adb->pquery($sql, $params);
-			
+		// これまでは何も返していなかった（null）。呼び出し元は === false だけを見ているため true を返しても動作は同じ
+		return true;
 	}
 
 	/**
-	 * @return bool|null
+	 * @param string $totp_secret
+	 * @param string $device_name
+	 * @return bool 登録できなければ false
 	 */
 	public function totpRegisterUserCredential($totp_secret, $device_name)
 	{
@@ -1317,8 +1353,13 @@ class Users_Record_Model extends Vtiger_Record_Model {
 			$totp_secret 
 		);
 		$adb->pquery($sql, $params);
+		// これまでは何も返していなかった（null）。呼び出し元は === false だけを見ているため true を返しても動作は同じ
+		return true;
 	}
 
+	/**
+	 * @return list<string> passkey_credential（JSON）の一覧
+	 */
 	public function getPasskeyCredentialById() {
 		global $adb;
 		$userId = $this->getId();
@@ -1338,6 +1379,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		return $passkeyList;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function getSharedCalendarTodoView() {
 		global $adb;
 

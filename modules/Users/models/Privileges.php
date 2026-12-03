@@ -14,22 +14,25 @@
 class Users_Privileges_Model extends Users_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var int|string ユーザー ID */
 	public $id;
 
 	/**
 	 * Function to get the Global Read Permission for the user
-	 * @return int|float 0/1
+	 * @return int 0/1
 	 */
 	protected function getGlobalReadPermission() {
+		/** @var array<int, int> $profileGlobalPermissions user_privileges の $profileGlobalPermission（アクション ID => 0/1） */
 		$profileGlobalPermissions = $this->get('profile_global_permission');
 		return $profileGlobalPermissions[Settings_Profiles_Module_Model::GLOBAL_ACTION_VIEW];
 	}
 
 	/**
 	 * Function to get the Global Write Permission for the user
-	 * @return int|float 0/1
+	 * @return int 0/1
 	 */
 	protected function getGlobalWritePermission() {
+		/** @var array<int, int> $profileGlobalPermissions user_privileges の $profileGlobalPermission（アクション ID => 0/1） */
 		$profileGlobalPermissions = $this->get('profile_global_permission');
 		return $profileGlobalPermissions[Settings_Profiles_Module_Model::GLOBAL_ACTION_EDIT];
 	}
@@ -53,6 +56,7 @@ class Users_Privileges_Model extends Users_Record_Model {
 	}
 
 	/**
+	 * @param int|string $actionId
 	 * @return bool
 	 */
 	public function hasGlobalPermission($actionId) {
@@ -67,10 +71,11 @@ class Users_Privileges_Model extends Users_Record_Model {
 
 	/**
 	 * Function to check whether the user has access to a given module by tabid
-	 * @param int|float $tabId
+	 * @param int|string $tabId
 	 * @return bool true/false
 	 */
 	public function hasModulePermission($tabId) {
+		/** @var array<int, int> $profileTabsPermissions user_privileges の $profileTabsPermission（タブ ID => 0/1）。管理者は空 */
 		$profileTabsPermissions = $this->get('profile_tabs_permission');
 		$moduleModel = Vtiger_Module_Model::getInstance($tabId);
 		return (($this->isAdminUser() || $profileTabsPermissions[$tabId] === 0) && $moduleModel->isActive());
@@ -78,15 +83,16 @@ class Users_Privileges_Model extends Users_Record_Model {
 
 	/**
 	 * Function to check whether the user has access to the specified action/operation on a given module by tabid
-	 * @param int|float $tabId
-	 * @param string|int|float $action
+	 * @param int|string $tabId
+	 * @param string|int|Vtiger_Action_Model $action
 	 * @return bool true/false
 	 */
 	public function hasModuleActionPermission($tabId, $action) {
-		if(!is_a($action, 'Vtiger_Action_Model')) {
+		if(!($action instanceof Vtiger_Action_Model)) {
 			$action = Vtiger_Action_Model::getInstance($action);
 		}
 		$actionId = $action->getId();
+		/** @var array<int, array<int, int>> $profileTabsPermissions user_privileges の $profileActionPermission（タブ ID => アクション ID => 0/1）。管理者は空 */
 		$profileTabsPermissions = $this->get('profile_action_permission');
 		$moduleModel = Vtiger_Module_Model::getInstance($tabId);
 		return (($this->isAdminUser() || $profileTabsPermissions[$tabId][$actionId] === Settings_Profiles_Module_Model::IS_PERMITTED_VALUE)
@@ -95,7 +101,7 @@ class Users_Privileges_Model extends Users_Record_Model {
 
 	/**
 	 * Static Function to get the instance of the User Privileges model from the given list of key-value array
-	 * @param array $valueMap
+	 * @param array<string, mixed> $valueMap
 	 * @return Users_Privileges_Model object
 	 */
 	public static function getInstance($valueMap) {
@@ -109,7 +115,7 @@ class Users_Privileges_Model extends Users_Record_Model {
 
 	/**
 	 * Static Function to get the instance of the User Privileges model, given the User id
-	 * @param int|float $userId
+	 * @param int|string $userId
 	 * @param string|null $module
 	 * @return Users_Privileges_Model object
 	 */
@@ -149,6 +155,7 @@ class Users_Privileges_Model extends Users_Record_Model {
 	 */
 	public static function getCurrentUserPrivilegesModel() {
 		//TODO : Remove the global dependency
+		/** @var Users $currentUser */
 		$currentUser = vglobal('current_user');
 		$currentUserId = $currentUser->id;
 		return self::getInstanceById($currentUserId);
@@ -158,7 +165,7 @@ class Users_Privileges_Model extends Users_Record_Model {
 	 * Function to check permission for a Module/Action/Record
 	 * @param string $moduleName
 	 * @param string $actionName
-	 * @param int|float $record
+	 * @param int|string|false $record
 	 * @return bool
 	 */
 	public static function isPermitted($moduleName, $actionName, $record=false) {
@@ -176,13 +183,14 @@ class Users_Privileges_Model extends Users_Record_Model {
 	 * @return string
 	 */
 	public static function getNonAdminAccessControlQuery($module) {
+		/** @var Users $currentUser */
 		$currentUser = vglobal('current_user');
 		return getNonAdminAccessControlQuery($module, $currentUser);
 	}
 
 	/**
 	 * Function to check permission for current user to change username 
-	 * @param int $targetUserId
+	 * @param int|string $targetUserId
 	 * @return bool
 	 * 
 	 * ::Rules::

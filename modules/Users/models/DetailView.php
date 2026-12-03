@@ -12,13 +12,14 @@ class Users_DetailView_Model extends Vtiger_DetailView_Model {
 
 	/**
 	 * Function to get the detail view links (links and widgets)
-	 * @param array $linkParams - parameters which will be used to calicaulate the params
-	 * @return array - array of link models in the format as below
+	 * @param array<string, mixed> $linkParams - parameters which will be used to calicaulate the params
+	 * @return array<string, list<Vtiger_Link_Model>>|null - array of link models in the format as below（表示できるリンクが無ければ null）
 	 *                   array('linktype'=>list of link models);
 	 */
 	public function getDetailViewLinks($linkParams) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$recordModel = $this->getRecord();
+		/** @var int|string $recordId */
 		$recordId = $recordModel->getId();
 
 		$linkModelList = array();
@@ -102,5 +103,6 @@ class Users_DetailView_Model extends Vtiger_DetailView_Model {
 			}
 			return $linkModelList;
 		}
+		return null;
 	}
 }
