@@ -15,13 +15,11 @@ use Michelf\Markdown;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-require_once dirname(__DIR__, 4) . '/libraries/PHPMarkdown/Michelf/Markdown.inc.php';
-
 /**
  * 拡張ストアの説明文の表示（Settings_ExtensionStore_Extension_Model）で使う Markdown の変換結果を固定する。
  *
- * 期待値（fixtures/markdown/*.html）は、同梱していた michelf/php-markdown 1.4.1 の出力。
- * ライブラリを入れ替えたときに、出力が変わっていないことを確かめるためのテスト。
+ * 期待値（fixtures/markdown/*.html）は、以前 libraries/PHPMarkdown に同梱していた michelf/php-markdown 1.4.1 の出力。
+ * composer の michelf/php-markdown に入れ替えても出力が変わっていないことを確かめる。
  */
 class MarkdownTransformTest extends TestCase
 {
