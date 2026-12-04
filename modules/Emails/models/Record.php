@@ -902,6 +902,10 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		$description = getMergedDescription($rawDescription, $currentUserId, 'Users');
 		$subject = getMergedDescription($rawSubject, $currentUserId, 'Users');
 
+		// モジュールが分からないときは、元のコードと同じく getMergedDescription() の中（VtigerWebserviceObject::fromName()）と同じ例外で止める
+		if ($entityType === null) {
+			throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, "Permission to perform the operation is denied for name : ");
+		}
 		$description = getMergedDescription($description, $id, $entityType);
 		$subject = getMergedDescription($subject, $id, $entityType);
 

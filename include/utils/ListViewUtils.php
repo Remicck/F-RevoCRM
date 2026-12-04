@@ -522,7 +522,7 @@ function getListQuery($module, $where = '') {
  * @param string $related
  * @return void
  * @param array<string, mixed> $lv_array
- * @param int $noofrows
+ * @param int|numeric-string|null $noofrows 件数（count クエリの値は文字列。数えないときは null）
  * @param int $max_ent
  */
 function setSessionVar($lv_array, $noofrows, $max_ent, $module = '', $related = '') {
@@ -822,9 +822,9 @@ function getFirstModule($module, $fieldname) {
 }
 
 /**
- * @param int $start
+ * @param int|float|numeric-string $start 開始ページ（セッション・リクエストの値は文字列のこともある）
  * @param int $size
- * @param int|null $total
+ * @param int|numeric-string|null $total 件数（count クエリの値は文字列。数えないときは null）
  * @return array<string, float|int|string>
  */
 function VT_getSimpleNavigationValues($start, $size, $total) {

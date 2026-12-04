@@ -28,6 +28,10 @@ class CustomView_Delete_Action extends Vtiger_Action_Controller {
 	 */
 	public function process(Vtiger_Request $request) {
 		$customViewModel = CustomView_Record_Model::getInstanceById($request->get('record'));
+		// 見つからないときは、元のコードと同じく次のメソッド呼び出しの時点の Error で止める
+		if ($customViewModel === null) {
+			throw new Error('Call to a member function getModule() on null');
+		}
 		$moduleModel = $customViewModel->getModule();
 		$customViewOwner = $customViewModel->getOwnerId();
 		$currentUser = Users_Record_Model::getCurrentUserModel();

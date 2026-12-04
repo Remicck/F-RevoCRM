@@ -2276,6 +2276,10 @@ if(defined('VTIGER_UPGRADE')) {
 			/** @var string $cvId vtiger_customview.cvid（NOT NULL） */
 			$cvId = $row['cvid'];
 			$cvModel = CustomView_Record_Model::getInstanceById($cvId);
+			// 見つからないときは、元のコードと同じく次のメソッド呼び出しの時点の Error で止める
+			if ($cvModel === null) {
+				throw new Error('Call to a member function getSelectedFields() on null');
+			}
 			$cvSelectedFields = $cvModel->getSelectedFields();
 
 			$moduleModel = Vtiger_Module_Model::getInstance($row['entitytype']);

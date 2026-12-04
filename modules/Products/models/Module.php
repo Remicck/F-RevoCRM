@@ -73,7 +73,7 @@ class Products_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get prices for specified products with specific currency
-	 * @param array<int|string> $productIdsList
+	 * @param array<int|string|null> $productIdsList
 	 * @return array<int|string, float|string> 製品 ID => 価格
 	 * @param int|string $currencyId
 	 * @param bool $skipActualPrice

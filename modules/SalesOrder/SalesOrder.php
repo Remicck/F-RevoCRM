@@ -44,7 +44,7 @@ class SalesOrder extends CRMEntity {
 	/** @var bool */
 	var $new_schema = true;
 
-	/** @var array<mixed> 未使用（どこからも参照されない） */
+	/** @var array<int|string, array<int|string, array<int|string, int|float|string|null>>> deleteInventoryProductDetails() が書く（CRMEntity::$update_product_array） */
 	var $update_product_array = Array();
 
 	var $column_fields = Array();

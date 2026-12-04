@@ -135,7 +135,7 @@ class VTEntityDelta extends VTEventHandler {
 	/**
 	 * @param string $moduleName
 	 * @param int|string $recordId
-	 * @param string $fieldName
+	 * @param string|null $fieldName null（状態の項目が無いモジュール）や変更の無い項目は null を返す
 	 * @return mixed 項目の値（項目によって文字列・数値・配列など）
 	 */
 	function getOldValue($moduleName, $recordId, $fieldName) {
@@ -155,9 +155,11 @@ class VTEntityDelta extends VTEventHandler {
 	}
 
 	/**
-	 * @param string $moduleName
-	 * @param int|string $recordId
-	 * @return VTEntityData
+	 * 保存前のデータが無い（新規作成・保存前の処理を通っていない）ときや、モジュール名・ID が null のときは null を返す。
+	 *
+	 * @param string|null $moduleName
+	 * @param int|string|null $recordId
+	 * @return VTEntityData|null
 	 */
 	function getOldEntity($moduleName, $recordId) {
 		return self::$oldEntity[$moduleName][$recordId];

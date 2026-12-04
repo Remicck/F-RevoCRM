@@ -16,7 +16,7 @@ require_once 'include/Webservices/DescribeObject.php';
 	/**
 	 * @param string|Users $syncType Users のときはその利用者で同期する
 	 * @param string $elementType
-	 * @param int|string $modifiedTime 前回同期した時刻（UNIX 時刻。API からは文字列、WSAPP からは前回の戻り値の整数）
+	 * @param int|string|null $modifiedTime 前回同期した時刻（UNIX 時刻。API からは文字列、WSAPP からは前回の戻り値の整数。null は date() と同じく現在時刻）
 	 * @param Users|Users_Record_Model $user
 	 * @return array<string, mixed>
 	 */

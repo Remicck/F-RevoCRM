@@ -495,7 +495,7 @@ class PearDatabase{
    	*/
 	/**
 	 * @param string $sql
-	 * @param array<mixed>|null $params 入れ子の配列も可（flatten_array() で平らにする）
+	 * @param array<mixed>|''|false|null $params 入れ子の配列も可（flatten_array() で平らにする。''・false は null と同じくパラメータ無し）
 	 * @param bool $dieOnError
 	 * @param string $msg
 	 * @return ADORecordSet|ADORecordSet_empty|false SELECT 以外（INSERT・UPDATE など）は ADORecordSet_empty、失敗すると false
@@ -535,7 +535,7 @@ class PearDatabase{
 	 * Example:
 	 * $input = array(10, 20, array(30, 40), array('key1' => '50', 'key2'=>array(60), 70));
 	 * returns array(10, 20, 30, 40, 50, 60, 70);
-	 * @param array<mixed>|null $input
+	 * @param array<mixed>|''|false|null $input ''・false は null と同じく空として扱う（== null）
 	 * @param array<mixed>|null $output
 	 * @return ($output is array ? array<mixed> : array<mixed>|null) $input と $output がともに空のときは null
 	 */
@@ -568,7 +568,7 @@ class PearDatabase{
      * @param string $tablename
      * @param string $colname
      * @param int|string $id 更新対象の行を指す WHERE 句（例: "attachmentsid=1"）
-     * @param string $data
+     * @param string|null $data プレースホルダで渡すので、null は NULL として保存される
      * @return mixed ADOConnection::UpdateBlob() の戻り値（実行結果）
      */
     function updateBlob($tablename, $colname, $id, $data)
@@ -993,7 +993,7 @@ class PearDatabase{
      * @template TResult of ADORecordSet|ADORecordSet_empty|false|''|null
      * @param TResult $result
      * @param int|string $row
-     * @param int|string $col
+     * @param int|string|null $col null は '' のキーとして扱われ、その列が無ければ null を返す
      * @return string|null
      */
     function query_result(&$result, $row, $col=0) {

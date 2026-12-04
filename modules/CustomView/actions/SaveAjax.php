@@ -34,6 +34,10 @@ class CustomView_SaveAjax_Action extends CustomView_Save_Action {
 		}
 
 		$customViewModel = CustomView_Record_Model::getInstanceById($cvId);
+		// 見つからないときは、元のコードと同じく次のメソッド呼び出しの時点の Error で止める
+		if ($customViewModel === null) {
+			throw new Error('Call to a member function set() on null');
+		}
 		$customViewModel->set('setdefault',$request->get('setdefault'));
 		$customViewModel->save(true);
 		$response->setResult(array('id'=>$cvId,'isdefault'=>$customViewModel->get('setdefault')));

@@ -108,11 +108,11 @@ function return_name(&$row, $first_column, $last_column)
 /** Function returns the user key in user array
   * @param bool $add_blank -- boolean:: Type boolean
   * @param string $status -- user status:: Type string
-  * @param int|string $assigned_user -- user id:: Type string
+  * @param int|string|null $assigned_user -- user id:: Type string（空のときは条件に加えない）
   * @param string $private -- sharing type:: Type string
   * @returns $user_array -- user array:: Type array
   *
-* @param bool|string $module
+* @param string|false $module false（既定値）のときはリクエストのモジュール名を使う
 * @return array<int|string, string>
 */
 
@@ -200,7 +200,7 @@ function get_user_array($add_blank=true, $status="Active", $assigned_user="",$pr
  * @param string $status
  * @param int|string $assigned_user
  * @param string $private
- * @param bool|string $module
+ * @param string|false $module false（既定値）のときはリクエストのモジュール名を使う
  * @return array<int|string, string>
  */
 function get_group_array($add_blank=true, $status="Active", $assigned_user="",$private="",$module = false)
@@ -424,7 +424,7 @@ function to_html($string, $encode=true) {
 }
 
 /** Function to get the tablabel for a given id
-  * @param int|string $tabid -- tab id:: Type integer
+  * @param int|string|null $tabid -- tab id:: Type integer（null のときは一致する行が無く null を返す）
   * @returns $string -- string:: Type string
   * @return string|null
 */
@@ -2192,8 +2192,8 @@ function getTabInfo($tabId) {
 }
 
 /** Function to return block name
- * @param int $blockid -- $blockid
- * @return String - Block Name
+ * @param int|string|null $blockid -- $blockid（空のときは DB を引かずにキャッシュの値か false を返す）
+ * @return string|false|null - Block Name（空の blockid でキャッシュに無いときは false）
  */
 function getBlockName($blockid) {
 	global $adb;
@@ -2640,6 +2640,10 @@ function getExportRecordIds($moduleName, $viewid, $input) {
 		$queryGenerator->setFields(array('id'));
 		$query = $queryGenerator->getQuery();
 		$current_page = ListViewSession::getCurrentPage($moduleName,$viewid);
+		if (!is_int($current_page) && !is_float($current_page) && !is_numeric($current_page)) {
+			// 開始ページは数値で保存する。数値でないときは下の計算と同じく TypeError で止める
+			throw new TypeError('Unsupported operand types: ' . get_debug_type($current_page) . ' - int');
+		}
 		$limit_start_rec = ($current_page - 1) * $list_max_entries_per_page;
 		if ($limit_start_rec < 0) $limit_start_rec = 0;
 		$query .= ' LIMIT '.$limit_start_rec.','.$list_max_entries_per_page;
@@ -2725,11 +2729,12 @@ function set_magic_quotes_runtime($flag) {} }
 
 /** 
  * Function to escape backslash (\ to \\) in a string
- * @param string $value String to be escaped
+ * @param string|null $value String to be escaped（null は str_replace() で '' として扱われる）
  * @return string escaped string
  */
 function escapeSlashes($value) {
-    return str_replace('\\', '\\\\', $value);
+    // null は str_replace() と同じく '' として扱う
+    return str_replace('\\', '\\\\', (string) $value);
 }
 
 /** Function to get a user id or group id for a given entity

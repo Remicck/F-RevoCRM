@@ -11,12 +11,12 @@
 	require_once("include/Webservices/WebServiceErrorCode.php");
 	class WebServiceException extends Exception {
 		
-		/** @var string */
+		/** @var int|string WebServiceErrorCode の文字列のほか、Mobile の API は数値のコードも使う */
 		public $code;
 		/** @var string */
 		public $message;
 		/**
-		 * @param string $errCode
+		 * @param int|string $errCode
 		 * @param string $msg
 		 */
 		function __construct($errCode,$msg)
@@ -25,7 +25,7 @@
 			$this->message = $msg;
 		}
 		/**
-		 * @param string $errCode
+		 * @param int|string $errCode
 		 * @param string $msg
 		 * @return void
 		 */

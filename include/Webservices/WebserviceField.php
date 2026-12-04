@@ -18,7 +18,7 @@ class WebserviceField{
 	private $uitype;
 	/** @var int|string|null */
 	private $blockId;
-	/** @var string|null */
+	/** @var string|false|null getBlockName() の値（block が無いときは false） */
 	private $blockName;
 	/** @var bool */
 	private $nullable;
@@ -270,7 +270,7 @@ class WebserviceField{
 	}
 
 	/**
-	 * @return string|null
+	 * @return string|false|null
 	 */
 	public function getBlockName(){
 		if(empty($this->blockName)) {

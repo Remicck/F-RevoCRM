@@ -13,7 +13,7 @@
  * @author MAK
  * @param string $id
  * @param string $newOwnerId
- * @param Users $user
+ * @param Users|Users_Record_Model $user 権限の確認とハンドラーに使う（Users_Record_Model は getInstanceFromUserObject() で id・is_admin などを写している）
  * @return array<string, string>
  */
 

@@ -45,7 +45,7 @@ class VtigerWebserviceObject{
 		
 	/**
 	 * @param PearDatabase $adb
-	 * @param string|null $entityName null や登録の無い名前は WebServiceException を投げる
+	 * @param string|false|null $entityName null・false（vtws_getOwnerType() が見つけられなかった値）や登録の無い名前は WebServiceException を投げる
 	 * @return VtigerWebserviceObject
 	 */
 	static function fromName($adb,$entityName){
@@ -75,7 +75,8 @@ class VtigerWebserviceObject{
 			}
 		}
 		
-		$rowData = self::$_fromNameCache[$entityName];
+		// 登録の無い名前（null・false を含む）は行が無いので、下で例外を投げる
+		$rowData = self::$_fromNameCache[$entityName] ?? null;
 		if($rowData) {
 			// vtiger_ws_entity の列はすべて NOT NULL のため、文字列のまま
 			return new VtigerWebserviceObject((string)$rowData['id'],(string)$rowData['name'],(string)$rowData['handler_path'],(string)$rowData['handler_class']);

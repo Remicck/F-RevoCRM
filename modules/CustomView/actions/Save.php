@@ -54,6 +54,10 @@ class CustomView_Save_Action extends Vtiger_Action_Controller {
 
 		if(!empty($cvId)) {
 			$customViewModel = CustomView_Record_Model::getInstanceById($cvId);
+			// 見つからないときは、元のコードと同じく次のメソッド呼び出しの時点の Error で止める
+			if ($customViewModel === null) {
+				throw new Error('Call to a member function setData() on null');
+			}
 		} else {
 			$customViewModel = CustomView_Record_Model::getCleanInstance();
 			$customViewModel->setModule($request->get('source_module'));

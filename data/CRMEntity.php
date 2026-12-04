@@ -69,8 +69,15 @@ class CRMEntity {
 	public $list_fields_names;
 	/** @var string */
 	public $list_link_field;
-	/** @var array<string, array<string, mixed>> */
+	/** @var array<string, array<int|string, mixed>> モジュール名 => ブロックの一覧（Reports はブロック ID => ブロック名・ブロック名 => ブロック ID、CustomView はブロック名 => ブロック ID） */
 	public $module_list;
+	/**
+	 * 在庫の戻し・引き当てに使う、削除前の明細の数量（deleteInventoryProductDetails() が書く）。
+	 * レコード ID => 明細の行番号 => 製品 ID => 数量。Invoice・SalesOrder 以外（Quotes・PurchaseOrder）は宣言せずに使っていた。
+	 *
+	 * @var array<int|string, array<int|string, array<int|string, int|float|string|null>>>|null
+	 */
+	public $update_product_array;
 	/** @var string */
 	public $module_name;
 	/** @var list<string> */

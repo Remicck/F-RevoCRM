@@ -31,6 +31,10 @@ use Webauthn\AttestationStatement\NoneAttestationStatementSupport;
  * @property string $date_format
  * @property string $roleid
  * @property int|string $currency_id
+ * @property string $currency_symbol_placement '$1.0' または '1.0$'
+ * @property string $currency_grouping_separator
+ * @property string $currency_decimal_separator
+ * @property string $currency_grouping_pattern '123,456,789' など
  *
  * 動的プロパティを前提にしていることを明示する（PHP 8.2 以降の非推奨警告も出なくなる。PHPStan はこれが無いと @property を読まない）
  */
@@ -488,7 +492,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
     /**
 	 * Function to get all the accessible users
 	 * @param string $private
-	 * @param string|bool $module
+	 * @param string|false $module false（既定値）のときは get_user_array() がリクエストのモジュール名を使う
 	 * @return array<int|string, string> ユーザー ID => 名前
 	 */
 	public function getAccessibleUsers($private="",$module = false) {
@@ -589,7 +593,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get all the accessible groups
 	 * @param string $private
-	 * @param string|bool $module
+	 * @param string|false $module false（既定値）のときは get_group_array() がリクエストのモジュール名を使う
 	 * @return array<int|string, string> グループ ID => 名前
 	 */
 	public function getAccessibleGroups($private="",$module = false) {

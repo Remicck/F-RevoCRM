@@ -372,7 +372,7 @@ function vtws_getCalendarEntityType($id){
  * Get the webservice reference Id given the entity's id and it's type name
  */
 /**
- * @param string|null $entityName null や登録の無い名前は VtigerWebserviceObject::fromName() が WebServiceException を投げる
+ * @param string|false|null $entityName null・false や登録の無い名前は VtigerWebserviceObject::fromName() が WebServiceException を投げる
  * @param int|string|null $id
  * @return string
  */

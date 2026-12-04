@@ -97,7 +97,7 @@ class DateTimeField {
 	}
 
 	/**
-	 * @param Users|null $user
+	 * @param Users|Users_Record_Model|null $user 使うのは time_zone・date_format プロパティだけ（Users_Record_Model は getInstanceFromUserObject() で写している）。空なら $current_user
 	 * @return string
 	 */
 	public function getDisplayDateTimeValue ($user = null) {
@@ -277,7 +277,7 @@ class DateTimeField {
 	 *
 	 * @global Users $current_user
 	 * @param mixed $value
-	 * @param Users $user
+	 * @param Users|Users_Record_Model|null $user 使うのは time_zone プロパティだけ。空なら $current_user
 	 * @return DateTime
 	 */
 	public static function convertToUserTimeZone($value, $user = null ) {
@@ -353,7 +353,7 @@ class DateTimeField {
 	 * This function returns the date in user specified format.
 	 * @global type $log
 	 * @global Users $current_user
-	 * @param Users|null $user
+	 * @param Users|Users_Record_Model|null $user 使うのは time_zone・date_format プロパティだけ。空なら $current_user
 	 * @return string
 	 */
 	function getDisplayDate( $user = null ) {
@@ -373,7 +373,7 @@ class DateTimeField {
 	}
 
 	/**
-	 * @param Users|null $user
+	 * @param Users|Users_Record_Model|null $user 使うのは time_zone プロパティだけ。空なら $current_user
 	 * @return string
 	 */
 	function getDisplayTime( $user = null ) {

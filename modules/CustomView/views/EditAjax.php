@@ -47,6 +47,10 @@ Class CustomView_EditAjax_View extends Vtiger_IndexAjax_View {
 			$viewer->assign('MODE_DUPLICATE', false);
 		}
 
+		// 見つからないときは、元のコードと同じく次のメソッド呼び出しの時点の Error で止める
+		if ($customViewModel === null) {
+			throw new Error('Call to a member function transformToNewAdvancedFilter() on null');
+		}
 		$viewer->assign('ADVANCE_CRITERIA', $customViewModel->transformToNewAdvancedFilter());
 		$viewer->assign('CURRENTDATE', date('Y-n-j'));
 		$viewer->assign('DATE_FILTERS', Vtiger_Field_Model::getDateFilterTypes());

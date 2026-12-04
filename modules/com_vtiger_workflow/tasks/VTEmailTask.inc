@@ -48,7 +48,7 @@ class VTEmailTask extends VTTask{
 	public $workflowId;
 
 	// Sending email takes more time, this should be handled via queue all the time.
-	/** @var bool */
+	/** @var bool|int 移行スクリプト（540_to_600RC・600_to_610）が 0 を入れて保存したタスクは int のまま復元される */
 	public $executeImmediately = false;
 
 	/**

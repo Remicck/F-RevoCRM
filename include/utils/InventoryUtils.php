@@ -1202,9 +1202,9 @@ function getPriceDetailsForProduct($productid, $unit_price, $available='availabl
 }
 
 /**	Function used to get the base currency used for the given Product
- *	@param int|string $productid - product id for which we want to get the id of the base currency
+ *	@param int|string|null $productid - product id for which we want to get the id of the base currency（null のときは一致する行が無く null を返す）
  * @param string $module
- *  @return int $currencyid - id of the base currency for the given product
+ *  @return string|null $currencyid - id of the base currency for the given product（query_result() の値。行が無ければ null）
  */
 function getProductBaseCurrency($productid,$module='Products') {
 	global $adb, $log;
@@ -1250,7 +1250,7 @@ function getBaseConversionRateForProduct($productid, $mode='edit', $module='Prod
 
 /**	Function used to get the prices for the given list of products based in the specified currency
  *	@param int|string $currencyid - currency id based on which the prices have to be provided
- *	@param array<int|string> $product_ids - List of product id's for which we want to get the price based on given currency
+ *	@param array<int|string|null> $product_ids - List of product id's for which we want to get the price based on given currency
  * @param string $module
  * @param bool $skipActualPrice
  *  @return array<int|string, float|string> $prices_list - List of prices for the given list of products based on the given currency in the form of 'product id' mapped to 'price value'

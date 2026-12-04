@@ -18,9 +18,9 @@ require_once('include/utils/GetParentGroups.php');
 
 class GetGroupUsers {
 
-	/** @var list<int|string|null> */
+	/** @var list<int|string> ユーザー ID（vtiger_users2group・vtiger_user2role の userid は NOT NULL） */
 	var $group_users = array();
-	/** @var array<int|string, list<int|string|null>> */
+	/** @var array<int|string, list<int|string>> */
 	var $group_subgroups = array();
 	/** @var array<int|string, int|string|null> */
 	static $groupIdsList = array();
@@ -41,6 +41,7 @@ class GetGroupUsers {
 		$result = $adb->pquery($query, array($groupid));
 		$num_rows = $adb->num_rows($result);
 		for ($i = 0; $i < $num_rows; $i++) {
+			/** @var string $now_user_id vtiger_users2group.userid（NOT NULL） */
 			$now_user_id = $adb->query_result($result, $i, 'userid');
 			if (!in_array($now_user_id, $this->group_users)) {
 				$this->group_users[] = $now_user_id;
@@ -82,6 +83,7 @@ class GetGroupUsers {
 		$result = $adb->pquery($query, array($groupid));
 		$num_rows = $adb->num_rows($result);
 		for ($i = 0; $i < $num_rows; $i++) {
+			/** @var string $now_grp_id vtiger_group2grouprel.containsgroupid（NOT NULL） */
 			$now_grp_id = $adb->query_result($result, $i, 'containsgroupid');
 
 

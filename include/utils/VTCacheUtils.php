@@ -84,7 +84,7 @@ class VTCacheUtils {
 		self::$_blocklabel_cache[$id] = $label;
 	}
 	/**
-	 * @param int|string $id
+	 * @param int|string|null $id null のときは '' のキーとして探す（通常は無く false を返す）
 	 * @return string|null|false
 	 */
 	static function lookupBlockLabelWithId($id) {

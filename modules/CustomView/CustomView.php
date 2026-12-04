@@ -250,7 +250,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the customviewCombo for the class variable customviewmodule
-	 * @param int|string $viewid :: Type Integer
+	 * @param int|string|null $viewid :: Type Integer（getViewId() の値。null は '' と同じく既定のビューを選ぶ）
 	 * $viewid will make the corresponding selected
 	 * @returns  $customviewCombo :: Type String
 	 * @param bool $markselected
@@ -487,7 +487,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the getModuleColumnsList for the given customview
-	 * @param int|string $cvid :: Type Integer
+	 * @param int|string|null $cvid :: Type Integer（getViewId() の値。null のときは一致する行が無い）
 	 * @returns  $columnlist Array in the following format
 	 * $columnlist = Array( $columnindex => $columnname,
 	 * 			 $columnindex1 => $columnname1,
@@ -926,7 +926,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the standard filter for the given customview Id
-	 * @param int|string $cvid :: Type Integer
+	 * @param int|string|null $cvid :: Type Integer（getViewId() の値。null のときは一致する行が無く空配列を返す）
 	 * @returns  $stdfilterlist Array in the following format
 	 * $stdfilterlist = Array( 'columnname' =>  $tablename:$columnname:$fieldname:$module_$fieldlabel,'stdfilter'=>$stdfilter,'startdate'=>$startdate,'enddate'=>$enddate)
 	 * @return array<string, mixed>
@@ -947,8 +947,8 @@ class CustomView extends CRMEntity {
 	}
 
 	/**
-	 * @param array<int|string, string|null> $dateFilterRow
-	 * @return array{columnname: string|null, stdfilter: string|null, startdate?: string, enddate?: string} startdate・enddate は custom などで日付が空のときは無い
+	 * @param array<int|string, mixed> $dateFilterRow vtiger_cvstdfilter の行、または検索条件・レポートの条件（columnname・stdfilter・startdate・enddate を使う）
+	 * @return array{columnname: mixed, stdfilter: mixed, startdate?: string, enddate?: string} startdate・enddate は custom などで日付が空のときは無い
 	 */
 	function resolveDateFilterValue ($dateFilterRow) {
 		$stdfilterlist = array();
@@ -1699,7 +1699,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the date value for the given type
-	 * @param string|null $type :: type string
+	 * @param mixed $type :: type string（today などの文字列と == で比べるだけ）
 	 * @returns  $datevalue array in the following format
 	 * $datevalue = Array(0=>$startdate,1=>$enddate)
 	 * @return list<string>
@@ -1911,7 +1911,7 @@ class CustomView extends CRMEntity {
 	}
 
 	/** to get the customview query for the given customview
-	 * @param int|string $viewid (custom view id):: type Integer
+	 * @param int|string|null $viewid (custom view id):: type Integer（null・'' のときは何もせず null を返す）
 	 * @param string|null $listquery (List View Query):: type string
 	 * @param string $module (Module Name):: type string
 	 * @returns  $query

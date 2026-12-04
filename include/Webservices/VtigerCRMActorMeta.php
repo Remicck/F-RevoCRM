@@ -65,7 +65,7 @@ class VtigerCRMActorMeta extends EntityMeta {
     }
     
 	/**
-	 * @return array<string, string|null>|null
+	 * @return array<string, string|null> ID 列名は主キーの無いテーブルでは null
 	 */
 	public function getEntityTableIndexList() {
         if($this->tableIndexList === null){

@@ -245,7 +245,7 @@ $log->debug("Entering updateUser2RoleMapping(".$roleid.",".$userid.") method ...
 }
 
 /** Function to get the vtiger_role name from the vtiger_roleid
-  * @param string $roleid -- Role Id:: Type varchar
+  * @param string|null $roleid -- Role Id:: Type varchar（null のときは一致する行が無く null を返す）
   * @returns $rolename -- Role Name:: Type varchar
   * @return string|null
  */
@@ -1832,7 +1832,7 @@ function getCurrentUserGroupList($userid = false) {
 }
 
 /**
- * @param string $module
+ * @param string|null $module getTabid() に渡すだけ（null のときは一致する行が無い）
  * @return list<int|string|null>
  */
 function getWriteSharingGroupsList($module)
@@ -2116,7 +2116,7 @@ function getListViewSecurityParameter($module)
 }
 
 /**
- * @param string $module
+ * @param string|null $module getWriteSharingGroupsList() に渡すだけ
  * @return ADORecordSet|false|null 対象のグループが無いときは null
  */
 function get_current_user_access_groups($module)

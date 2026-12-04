@@ -1354,7 +1354,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get the instance of Custom View module, given custom view id
 	 * @param int|string $cvId
-	 * @return CustomView_Record_Model instance, if exists. Null otherwise
+	 * @return CustomView_Record_Model|null instance, if exists. Null otherwise
 	 */
 	public static function getInstanceById($cvId) {
 		$db = PearDatabase::getInstance();

@@ -289,7 +289,7 @@ class Reports extends CRMEntity{
 		/** @var list<array<string, string>> $modulerows */
 		$modulerows = vtlib_prefetchModuleActiveInfo(false);
 
-		/** @var array{module_list: array<string, array<string, mixed>>, related_modules: array<string, array<int, string>>}|false $cachedInfo */
+		/** @var array{module_list: array<string, array<int|string, mixed>>, related_modules: array<string, array<int, string>>}|false $cachedInfo */
 		$cachedInfo = VTCacheUtils::lookupReport_ListofModuleInfos();
 
 		if($cachedInfo !== false) {

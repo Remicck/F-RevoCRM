@@ -112,7 +112,7 @@ class Vtiger_Functions {
 	/**
 	 * 本体に PHPDoc が無い。getOwnerRecordLabels() の最初の値（無ければ null）を返す。
 	 *
-	 * @param int|string|array<int|string>|null $id
+	 * @param int|string|array<int|string|null>|null $id
 	 * @return string|null
 	 */
 	static function getOwnerRecordLabel($id) {}
@@ -121,7 +121,9 @@ class Vtiger_Functions {
 	 * 本体に PHPDoc が無い。ユーザー（無ければグループ）の表示名を ID をキーにして返す。
 	 * 値は computeCRMRecordLabels() が implode() で作る文字列。配列でない ID は array($ids) にする。
 	 *
-	 * @param int|string|array<int|string>|null $ids
+	 * null（の要素）はプレースホルダで渡され、一致するユーザー・グループが無く結果に入らない。
+	 *
+	 * @param int|string|array<int|string|null>|null $ids
 	 * @return array<int|string, string>
 	 */
 	static function getOwnerRecordLabels($ids) {}
@@ -427,4 +429,17 @@ class Vtiger_Cron {
 	 * @return list<int>
 	 */
 	static function parseWeekdays($weekdays) {}
+}
+
+/**
+ * 同梱の ADOdb（libraries/adodb_vtigerfix/adodb.inc.php。libraries/ は編集しない）。
+ */
+class ADORecordSet {
+	/**
+	 * 本体の PHPDoc は `@return the number of columns ...`（the クラスと解釈される）。
+	 * 値は列の数（$_numOfFields。初期値は -1）。
+	 *
+	 * @return int
+	 */
+	function FieldCount() {}
 }

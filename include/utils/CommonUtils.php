@@ -627,7 +627,7 @@ function getOwnerName($id) {
 }
 
 /** Function to get owner name either user or group
- * @param array<int|string>|int|string $idList
+ * @param array<int|string|null>|int|string|null $idList null（の要素）は一致するユーザー・グループが無く結果に入らない
  * @return array<int|string, string|null>
  */
 function getOwnerNameList($idList) {
@@ -655,7 +655,7 @@ function getEntityField($module) {
 /**
  * this function returns the entity information for a given module; for e.g. for Contacts module
  * it returns the information of tablename, modulename, fieldsname and id gets from vtiger_entityname
- * @param string $module - the module name
+ * @param string|null $module - the module name（null のときは fieldname が null の配列を返す）
  * @return array<string, mixed>
  */
 function getEntityFieldNames($module) {
@@ -720,7 +720,7 @@ function getInvoiceStatus($invoiceId) {
 }
 
 /**
- * @param string $value
+ * @param string|int|float|null $value Vtiger_Functions::formatDecimal() に渡すだけ（数値・null も文字列として扱われる）
  * @return string
  */
 function decimalFormat($value){

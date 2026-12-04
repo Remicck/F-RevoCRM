@@ -341,9 +341,18 @@ abstract class EntityMeta{
 	}
 
 	/**
-	 * @return array<string, string|null>|null
+	 * テーブル名 => ID 列名。VtigerCRMObjectMeta はコンストラクタで（CRMEntity::$tab_name_index）、
+	 * VtigerCRMActorMeta は自身の getEntityTableIndexList() で設定してから返す。
+	 * ID 列名は、主キーの無いテーブル（ProductTaxes の vtiger_producttaxrel）では null になる。
+	 *
+	 * @return array<string, string|null>
 	 */
 	public function getEntityTableIndexList() {
+		// 設定されていないときは、使う側でテーブルと ID 列を組み立てられないため処理しない
+		if ($this->tableIndexList === null) {
+			throw new WebServiceException(WebServiceErrorCode::$UNKOWNENTITY,
+				"Entity table index list is not set");
+		}
 		return $this->tableIndexList;
 	}
 

@@ -161,6 +161,10 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 					if($relateto !== null && $relateto[1]!= NULL && $relateto[0] != '19') {
 						$entityId = $relateto[1];
 						$parent_module = getSalesEntityType($entityId);
+						// モジュールが分からないときは、元のコードと同じく getMergedDescription() の中（VtigerWebserviceObject::fromName()）と同じ例外で止める
+						if ($parent_module === null) {
+							throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, "Permission to perform the operation is denied for name : ");
+						}
 						$description = getMergedDescription($body,$entityId,$parent_module);
 					} else {
 						if($relateto !== null && $relateto[0] == '19') $parentIds = $relateto[1].'@-1';
