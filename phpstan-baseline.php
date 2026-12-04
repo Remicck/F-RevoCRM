@@ -68,37 +68,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \'\\.\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \'tmp\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and non\\-falsy\\-string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and list\\<string\\>\\|string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -124,18 +100,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to method save\\(\\) on an unknown class UsersLastImport\\.$#',
 	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
@@ -182,18 +146,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset 0 might not exist on array\\<int, string\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 1 might not exist on array\\<int, string\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset int\\|string might not exist on array\\<string, string\\>\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
@@ -202,7 +154,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\>\\.$#',
 	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -220,13 +172,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 5,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function strripos expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 3,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -254,27 +200,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function vtlib_isModuleActive expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 6,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, array\\<mixed\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 4,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 9,
+	'count' => 7,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -297,12 +231,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function rtrim expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -392,19 +320,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$keyColumns of method ReportRunQueryPlanner\\:\\:registerTempTable\\(\\) expects list\\<string\\>\\|string, array\\{string, mixed, mixed\\} given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$needle of function strpos expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$sourceModule of function relateEntities expects string, array\\<mixed\\>\\|string given\\.$#',
+	'message' => '#^Parameter \\#2 \\$keyColumns of method ReportRunQueryPlanner\\:\\:registerTempTable\\(\\) expects list\\<string\\>\\|string, array\\{string, list\\<string\\>\\|string, string\\} given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -413,12 +329,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|false\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -446,12 +356,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$sourceRecordId of function relateEntities expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function str_ireplace expects array\\<string\\>\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -470,55 +374,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Part \\$file_details \\(array\\{name\\: string, type\\: string, tmp_name\\: string, error\\: int, size\\: int, original_name\\?\\: string\\|null\\}\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Part \\$fldvalue \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$prifieldname \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 9,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$pritablename \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 7,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$rel_tab_index \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$rel_tab_name \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$secfieldname \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 5,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$sectablename \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 6,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$transferEntityIds \\(list\\<int\\|string\\>\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -526,7 +382,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 3,
+	'count' => 2,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -542,24 +398,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$current_user_groups$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$current_user_parent_role_seq$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$defaultOrgSharingPermission$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$fileindex$#',
 	'identifier' => 'variable.undefined',
 	'count' => 3,
@@ -572,21 +410,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$is_admin$#',
+	'message' => '#^Variable \\$current_user_groups might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$profileGlobalPermission$#',
+	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 2,
+	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$fields might not be defined\\.$#',
+	'message' => '#^Variable \\$defaultOrgSharingPermission might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 4,
+	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -596,15 +434,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$joinKey might not be defined\\.$#',
+	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$modulecftable in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 3,
+	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -620,20 +458,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$tables might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/data/Tracker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Tracker\\:\\:get_recently_viewed\\(\\) should return list\\<array\\<string, mixed\\>\\>\\|null but returns list\\<non\\-empty\\-array\\<int\\|string, string\\|null\\>\\>\\.$#',
-	'identifier' => 'return.type',
+	'message' => '#^Offset \'id\' might not exist on array\\<int\\|string, string\\|null\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/data/Tracker.php',
 ];
@@ -7100,12 +6926,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on 0\\|0\\.0\\|\'\'\\|\'0\'\\|array\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset string on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
@@ -7142,12 +6962,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\!\\= between null and \'\' will always evaluate to false\\.$#',
-	'identifier' => 'notEqual.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'LBL_STATUS_PUBLIC_APPROVE\' might not exist on array\\<string, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -7155,30 +6969,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset \'LBL_STATUS_PUBLIC_DENY\' might not exist on array\\<string, string\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 0 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 1 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 2 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 3 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
@@ -7196,12 +6986,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record_id of method CustomView\\:\\:isPermittedCustomView\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$roleId of function getParentRole expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -7215,12 +6999,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$stdfilterlist in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$viewname in isset\\(\\) always exists and is not nullable\\.$#',
 	'identifier' => 'isset.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
@@ -7304,18 +7082,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'entitytype\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'viewname\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\!\\= between int\\<min, 0\\>\\|int\\<2, max\\> and 1 will always evaluate to true\\.$#',
 	'identifier' => 'notEqual.alwaysTrue',
 	'count' => 1,
@@ -7324,25 +7090,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method CustomView_Record_Model\\:\\:getInstanceById\\(\\) should return CustomView_Record_Model but returns null\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method CustomView_Record_Model\\:\\:getSortConditions\\(\\) should return list\\<array\\{field\\: string, order\\: \'ASC\'\\|\'DESC\'\\}\\> but returns array\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'startdate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -7388,12 +7142,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userid of function fetchUserRole expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -7406,38 +7154,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$ids_list of function getEntityName expects array\\<int\\|string\\>\\|int\\|string, array\\<int, int\\|string\\|null\\> given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, float\\|int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$encoding of function html_entity_decode expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$filterValue might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
@@ -10232,7 +9950,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
@@ -15788,42 +15506,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/RecycleBin/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$queryid of function insertAdvFilter expects int\\|string, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$queryid of function insertReportModules expects int\\|string, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$queryid of function insertReports expects int\\|string, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$queryid of function insertSelectColumns expects int\\|string, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$queryid of function insertSortColumns expects int\\|string, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$queryid of function insertStdFilter expects int\\|string, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_PDF_TCPDF\\:\\:\\$columnlength\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -15866,33 +15548,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
+	'message' => '#^Offset \'tablename\' might not exist on array\\{tabid\\: int\\|string, fieldid\\: int\\|string, fieldname\\: string, fieldlabel\\: string, columnname\\: string, tablename\\: string, uitype\\: int\\|string, typeofdata\\: string, \\.\\.\\.\\}\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'startdate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
+	'message' => '#^Offset \'typeofdata\' might not exist on array\\{tabid\\: int\\|string, fieldid\\: int\\|string, fieldname\\: string, fieldlabel\\: string, columnname\\: string, tablename\\: string, uitype\\: int\\|string, typeofdata\\: string, \\.\\.\\.\\}\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'tablename\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
+	'message' => '#^Offset \'uitype\' might not exist on array\\{tabid\\: int\\|string, fieldid\\: int\\|string, fieldname\\: string, fieldlabel\\: string, columnname\\: string, tablename\\: string, uitype\\: int\\|string, typeofdata\\: string, \\.\\.\\.\\}\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'typeofdata\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'uitype\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 11,
+	'count' => 9,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -15910,12 +15580,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset 4 on non\\-empty\\-list\\<string\\> in isset\\(\\) always exists and is not nullable\\.$#',
 	'identifier' => 'isset.offset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset int\\|null might not exist on array\\<int, array\\{columnname\\: string, comparator\\: string, value\\: string, column_condition\\: string\\}\\>\\.$#',
-	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
@@ -15974,15 +15638,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, list\\<mixed\\> given\\.$#',
+	'message' => '#^Parameter \\#2 \\$fieldInfo of method ReportRun\\:\\:getReferenceFieldColumnList\\(\\) expects array\\<string, mixed\\>, array\\<string, int\\|string\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$fieldInfo of method ReportRun\\:\\:getReferenceFieldColumnList\\(\\) expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -15999,12 +15657,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$pRow of method PHPExcel_Worksheet\\:\\:setCellValueExplicitByColumnAndRow\\(\\) expects string, int\\<3, max\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
@@ -16064,7 +15716,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'uitype\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
+	'message' => '#^Offset \'uitype\' might not exist on array\\{tabid\\: int\\|string\\|null, fieldid\\: int\\|string, fieldname\\: string, fieldlabel\\: string, columnname\\: string, tablename\\: string, uitype\\: int\\|string, typeofdata\\: string, \\.\\.\\.\\}\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
@@ -16230,12 +15882,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between string and 1 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
@@ -16492,12 +16138,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to function method_exists\\(\\) with CRMEntity and \'setRelationTables\' will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Reports_Record_Model\\:\\:getRecordsListFromRequest\\(\\) should return array\\<int, int\\|string\\> but returns array\\<int, int\\|string\\>\\|string\\.$#',
-	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];

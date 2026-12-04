@@ -13,9 +13,10 @@
  * @param string $module
  * @param string $label
  * @param string $mode
- * @return array<string, mixed>|null 項目の情報（vtiger_field の列）。見つからないときは null
+ * @return array{tabid: int|string, fieldid: int|string, fieldname: string, fieldlabel: string, columnname: string, tablename: string, uitype: int|string, typeofdata: string, presence: int|string}|null 項目の情報（vtiger_field の列）。見つからないときは null
  */
 function getFieldByReportLabel($module, $label, $mode = 'label') {
+	/** @var array{tabid: int|string, fieldid: int|string, fieldname: string, fieldlabel: string, columnname: string, tablename: string, uitype: int|string, typeofdata: string, presence: int|string}|null $cacheLabel 下の setReportFieldByLabel() で保存した項目の情報（未保存なら null） */
 	$cacheLabel = VTCacheUtils::getReportFieldByLabel($module, $label);
 	if($cacheLabel) return $cacheLabel;
 

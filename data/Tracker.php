@@ -139,7 +139,7 @@ $log->info("in  track view method ".$current_module);
  * Contributor(s): ______________________________________..
      * @param int|string $user_id
      * @param string $module_name
-     * @return list<array<string, mixed>>|null vtiger_tracker と vtiger_crmentity の行。$user_id が空なら null
+     * @return list<array<int|string, string|null>>|null vtiger_tracker と vtiger_crmentity の行。$user_id が空なら null
      */
     function get_recently_viewed($user_id, $module_name = "")
     {
@@ -256,6 +256,10 @@ $log->info("in  track view method ".$current_module);
             $result =  $this->db->limitQuery($query,0,1);
 
             $oldest_item = $this->db->fetchByAssoc($result, -1, false);
+            // 行が無いときは削除するものが無い（以前も id が null の DELETE で何も消えなかった）
+            if ($oldest_item === false) {
+                break;
+            }
             $query = "DELETE from $this->table_name WHERE id=?";
             $this->log->debug("About to delete oldest item: ");
 

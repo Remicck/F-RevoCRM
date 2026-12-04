@@ -298,7 +298,8 @@ class ReportRunQueryPlanner {
 			$conditionGroup = $advfilterlist[$i]['columns'];
 			reset($conditionGroup);
 			$firstConditionKey = key($conditionGroup);
-			$oldColumnCondition = $advfilterlist[$i]['columns'][$firstConditionKey]['column_condition'];
+			// 条件が空のグループでは null（先頭の条件が無い）
+			$oldColumnCondition = $firstConditionKey !== null ? $advfilterlist[$i]['columns'][$firstConditionKey]['column_condition'] : null;
 			foreach ($columnConditions['columns'] as $j => $condition) {
 				$columnName = $condition['columnname'];
 				$columnParts = explode(':', $columnName);
@@ -1415,8 +1416,9 @@ class ReportRun extends CRMEntity {
 								}
 							}
 							$dateFilterResolvedList = $customView->resolveDateFilterValue($columninfo);
-							$startDate = DateTimeField::convertToDBFormat($dateFilterResolvedList['startdate']);
-							$endDate = DateTimeField::convertToDBFormat($dateFilterResolvedList['enddate']);
+							// 日付が空で startdate・enddate が無いときは空文字として変換する（以前も null が空文字として扱われていた）
+							$startDate = DateTimeField::convertToDBFormat($dateFilterResolvedList['startdate'] ?? '');
+							$endDate = DateTimeField::convertToDBFormat($dateFilterResolvedList['enddate'] ?? '');
 							$columninfo['value'] = $value = implode(',', array($startDate, $endDate));
 							$comparator = 'bw';
 						}

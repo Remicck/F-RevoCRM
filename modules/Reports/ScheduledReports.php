@@ -265,12 +265,12 @@ class VTScheduledReport extends Reports {
 								7=>'August',8=>'September',9=>'October',10=>'November',11=>'December');
 			$currentTime = time();
 			$currentMonth = date('n',$currentTime);
-			if(($scheduledMonth+1) == $currentMonth) {
+			if(((int) $scheduledMonth+1) == $currentMonth) {
 				return date("Y-m-d H:i:s",(int) strtotime('+1 year '.$scheduledTime));
 			} else {
 				$monthInFullText = $months[$scheduledMonth];
 				$yearFullNumberic = date('Y',$currentTime);
-				if(($scheduledMonth+1) < $currentMonth) {
+				if(((int) $scheduledMonth+1) < $currentMonth) {
 					$nextMonth = date("Y-m-d H:i:s",(int) strtotime('next year'));
 					$yearFullNumberic = date('Y',(int) strtotime($nextMonth));
 				}

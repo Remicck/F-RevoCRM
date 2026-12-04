@@ -265,10 +265,13 @@ class CRMEntity {
 			$with_module = $module;
 			$with_crmid = $this->id;
 
-			$on_focus = CRMEntity::getInstance($for_module);
+			// 画面から送られる値は文字列。配列が送られたときは関連付けない
+			if (is_string($for_module) && is_string($for_crmid)) {
+				$on_focus = CRMEntity::getInstance($for_module);
 
-			if ($for_module && $for_crmid && $with_module && $with_crmid) {
-				relateEntities($on_focus, $for_module, $for_crmid, $with_module, $with_crmid);
+				if ($for_module && $for_crmid && $with_module && $with_crmid) {
+					relateEntities($on_focus, $for_module, $for_crmid, $with_module, $with_crmid);
+				}
 			}
 		}
 		// END
@@ -284,7 +287,7 @@ class CRMEntity {
 	 */
 	function uploadAndSaveFile($id, $module, $file_details, $attachmentType='Attachment') {
 		global $log;
-		$log->debug("Entering into uploadAndSaveFile($id,$module,$file_details) method.");
+		$log->debug("Entering into uploadAndSaveFile($id,$module,Array) method.");
 
 		global $adb, $current_user;
 		global $upload_badext;
@@ -2487,7 +2490,7 @@ class CRMEntity {
 	 */
 	function transferRelatedRecords($module, $transferEntityIds, $entityId) {
 		global $adb, $log;
-		$log->debug("Entering function transferRelatedRecords ($module, $transferEntityIds, $entityId)");
+		$log->debug("Entering function transferRelatedRecords ($module, Array, $entityId)");
 		foreach ($transferEntityIds as $transferId) {
 
 			// Pick the records related to the entity to be transfered, but do not pick the once which are already related to the current entity.
@@ -2555,8 +2558,8 @@ class CRMEntity {
 		vtlib_setup_modulevars($module, $primary);
 		$moduletable = $primary->table_name;
 		$moduleindex = $primary->table_index;
-		$modulecftable = $primary->customFieldTable[0];
-		$modulecfindex = $primary->customFieldTable[1];
+		$modulecftable = $primary->customFieldTable[0] ?? null;
+		$modulecfindex = $primary->customFieldTable[1] ?? null;
 
 		if (isset($modulecftable) && $queryPlanner->requireTable($modulecftable)) {
 			$cfquery = "inner join $modulecftable as $modulecftable on $modulecftable.$modulecfindex=$moduletable.$moduleindex";
@@ -2584,6 +2587,7 @@ class CRMEntity {
 					$crmentityRelModuleFieldTableDeps = array();
 					$rel_mod = null; // 直後のループは必ず 1 回以上回る（num_rows > 0 を確認済み）
 					for ($j = 0; $j < $adb->num_rows($ui10_modules_query); $j++) {
+						/** @var string $rel_mod vtiger_fieldmodulerel.relmodule（NOT NULL） */
 						$rel_mod = $adb->query_result($ui10_modules_query, $j, 'relmodule');
 						$rel_obj = CRMEntity::getInstance($rel_mod);
 						vtlib_setup_modulevars($rel_mod, $rel_obj);
@@ -2610,12 +2614,15 @@ class CRMEntity {
 					}
 
 					for ($j = 0; $j < $adb->num_rows($ui10_modules_query); $j++) {
+						/** @var string $rel_mod vtiger_fieldmodulerel.relmodule（NOT NULL） */
 						$rel_mod = $adb->query_result($ui10_modules_query, $j, 'relmodule');
 						$rel_obj = CRMEntity::getInstance($rel_mod);
 						vtlib_setup_modulevars($rel_mod, $rel_obj);
 
 						$entityTableFieldNames = getEntityFieldNames($rel_mod);
+						/** @var string $rel_tab_name */
 						$rel_tab_name = $entityTableFieldNames['tablename'];
+						/** @var string $rel_tab_index */
 						$rel_tab_index = $entityTableFieldNames['entityidfield'];
 
 						$rel_tab_name_rel_module_table_alias = $rel_tab_name . "Rel$module$field_id";
@@ -2678,15 +2685,15 @@ class CRMEntity {
 
 		$tablename = $secondary->table_name;
 		$tableindex = $secondary->table_index;
-		$modulecftable = $secondary->customFieldTable[0];
-		$modulecfindex = $secondary->customFieldTable[1];
+		$modulecftable = $secondary->customFieldTable[0] ?? null;
+		$modulecfindex = $secondary->customFieldTable[1] ?? null;
 
 		$cfquery = '';
 		foreach($this->tab_name_index as $modulecftable => $modulecfindex) {
 			if($modulecftable == 'vtiger_crmentity' || $modulecftable == $tablename) {
 				continue;
 			}
-		if (isset($modulecftable) && $queryPlanner->requireTable($modulecftable)) {
+		if ($queryPlanner->requireTable($modulecftable)) {
 			$cfquery = "left join $modulecftable as $modulecftable on $modulecftable.$modulecfindex=$tablename.$tableindex";
 			}
 		}
@@ -2710,6 +2717,7 @@ class CRMEntity {
 					$crmentityRelSecModuleTableDeps = array();
 					$rel_mod = null; // 直後のループは必ず 1 回以上回る（num_rows > 0 を確認済み）
 					for ($j = 0; $j < $adb->num_rows($ui10_modules_query); $j++) {
+						/** @var string $rel_mod vtiger_fieldmodulerel.relmodule（NOT NULL） */
 						$rel_mod = $adb->query_result($ui10_modules_query, $j, 'relmodule');
 						$rel_obj = CRMEntity::getInstance($rel_mod);
 						vtlib_setup_modulevars($rel_mod, $rel_obj);
@@ -2735,6 +2743,7 @@ class CRMEntity {
 						}
 					}
 					for ($j = 0; $j < $adb->num_rows($ui10_modules_query); $j++) {
+						/** @var string $rel_mod vtiger_fieldmodulerel.relmodule（NOT NULL） */
 						$rel_mod = $adb->query_result($ui10_modules_query, $j, 'relmodule');
 						$rel_obj = CRMEntity::getInstance($rel_mod);
 						vtlib_setup_modulevars($rel_mod, $rel_obj);
@@ -2824,6 +2833,7 @@ class CRMEntity {
 					$rel_mod = null; // 直後のループは必ず 1 回以上回る（num_rows > 0 を確認済み）
 					$calendarFlag = false;
 					for ($j = 0; $j < $adb->num_rows($ui10_modules_query); $j++) {
+						/** @var string $rel_mod vtiger_fieldmodulerel.relmodule（NOT NULL） */
 						$rel_mod = $adb->query_result($ui10_modules_query, $j, 'relmodule');
 						if(vtlib_isModuleActive($rel_mod)) {
 							if($rel_mod == 'Calendar') {
@@ -2859,6 +2869,7 @@ class CRMEntity {
 
 					$calendarFlag = false;
 					for ($j = 0; $j < $adb->num_rows($ui10_modules_query); $j++) {
+						/** @var string $rel_mod vtiger_fieldmodulerel.relmodule（NOT NULL） */
 						$rel_mod = $adb->query_result($ui10_modules_query, $j, 'relmodule');
 						if(vtlib_isModuleActive($rel_mod)) {
 							if($rel_mod == 'Calendar') {
@@ -2907,6 +2918,12 @@ class CRMEntity {
 		if ($current_user) {
 			require('user_privileges/user_privileges_' . $current_user->id . '.php');
 			require('user_privileges/sharing_privileges_' . $current_user->id . '.php');
+			// 以下は user_privileges_*.php / sharing_privileges_*.php で定義される
+			/** @var bool $is_admin */
+			/** @var array<int, int> $profileGlobalPermission */
+			/** @var array<int, int> $defaultOrgSharingPermission */
+			/** @var string $current_user_parent_role_seq */
+			/** @var array<int, int> $current_user_groups */
 		}
 		$sec_query = '';
 		if($is_admin==false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1
@@ -2948,7 +2965,9 @@ class CRMEntity {
 
 		// selected join column
 		$joinColumn = $queryPlanner->getReportJoinColumn();
-		$joinTypes = explode(",", $joinColumn);
+		$joinTypes = explode(",", (string) $joinColumn);
+		// 一致する結合キーが無いときは空文字（strpos() で先頭に一致し、最初の関連テーブルを使う）
+		$joinKey = '';
 		foreach($joinTypes as $tmpKey) {
 			if(strpos($tmpKey, $secmodule.'::') === 0) {
 				$joinKey = $tmpKey;
@@ -2969,6 +2988,9 @@ class CRMEntity {
 			$tab = getRelationTables($module, $secmodule);
 		}
 
+		/** @var array<string, list<string>|string> $tab テーブル名 => [列名, 列名] または ID 列名 */
+		$tables = array();
+		$fields = array();
 		foreach ($tab as $key => $value) {
 			$tables[] = $key;
 			$fields[] = $value;
@@ -3018,8 +3040,8 @@ class CRMEntity {
 
 		//The relation field exists in custom field . relation field added from layout editor
 		if($pritablename != $table_name) {
-			$modulecftable = $this->customFieldTable[0];
-			$modulecfindex = $this->customFieldTable[1];
+			$modulecftable = $this->customFieldTable[0] ?? null;
+			$modulecfindex = $this->customFieldTable[1] ?? null;
 
 			if (isset($modulecftable)) {
 				$columns = $this->db->getColumnNames($modulecftable);

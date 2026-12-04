@@ -1321,7 +1321,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		$searchParams = $request->get('search_params');
 		$searchParams = $searchParams[0];
 
-		if(!empty($selectedIds) && $selectedIds != 'all') {
+		if(!empty($selectedIds) && $selectedIds !== 'all') {
 			if(php7_count($selectedIds) > 0) {
 				return $selectedIds;
 			}

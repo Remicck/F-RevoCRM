@@ -510,10 +510,12 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 						}
 					}
 
-					$temp_val = explode(",",$advFitlerValue);
+					$temp_val = explode(",", (string) $advFitlerValue);
 					$specialDateConditions = Vtiger_Functions::getSpecialDateTimeCondtions();
 					if(($fieldType == 'date' || ($fieldType == 'time' && $fieldName != 'time_start' && $fieldName != 'time_end') || ($fieldType == 'datetime')) && ($fieldType != '' && $advFitlerValue != '' ) && !in_array($advFilterComparator, $specialDateConditions)) {
 						$val = Array();
+						// 日付だけのときに下で設定する（設定しないときは以前と同じく null のまま使う）
+						$filterValue = null;
 						for($x=0;$x<php7_count($temp_val);$x++) {
 							//if date and time given then we have to convert the date and
 							//leave the time as it is, if date only given then temp_time
@@ -800,6 +802,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	 */
 	public function getAdvancedCriteria() {
 		$db = PearDatabase::getInstance();
+		/** @var string $default_charset config.inc.php の文字コード（'UTF-8'） */
 		$default_charset = vglobal('default_charset');
 
 		$cvId = $this->getId();
@@ -830,9 +833,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 			while ($relcriteriarow = $db->fetch_array($result)) {
 				$criteria = array();
-				$criteria['columnname'] = html_entity_decode($relcriteriarow["columnname"], ENT_QUOTES, $default_charset);
+				$criteria['columnname'] = html_entity_decode((string) $relcriteriarow["columnname"], ENT_QUOTES, $default_charset);
 				$criteria['comparator'] = $relcriteriarow["comparator"];
-				$advfilterval = html_entity_decode($relcriteriarow["value"], ENT_QUOTES, $default_charset);
+				$advfilterval = html_entity_decode((string) $relcriteriarow["value"], ENT_QUOTES, $default_charset);
 				$col = explode(":", (string) $relcriteriarow["columnname"]);
 				$temp_val = explode(",", (string) $relcriteriarow["value"]);
 
@@ -1326,6 +1329,10 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		$customViews = array();
 		for ($i=0; $i<$noOfCVs; ++$i) {
 			$row = $db->query_result_rowdata($result, $i);
+			// 件数の範囲内なので行は必ずある（取得できないときは飛ばす）
+			if ($row === false) {
+				continue;
+			}
 			$customView = new self();
 			$cv = $customView->setData($row)->setModule($row['entitytype']);
 			// 「すべて」のリストは各モジュールでの標準のリストとして運用されるものであるが、
@@ -1353,6 +1360,10 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		$result = $db->pquery($sql, $params);
 		if($db->num_rows($result) > 0) {
 			$row = $db->query_result_rowdata($result, 0);
+			// 件数が 1 以上なので行は必ずある（取得できないときは見つからないものとして扱う）
+			if ($row === false) {
+				return null;
+			}
 			$customView = new self();
 			return $customView->setData($row)->setModule($row['entitytype']);
 		}
@@ -1480,16 +1491,19 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 			$tranformedStandardFilter = array();
 			$tranformedStandardFilter['comparator'] = 'bw';
 
-			$fields = explode(':',$standardFilter['columnname']);
+			$fields = explode(':', (string) $standardFilter['columnname']);
+			// 日付が空のときは startdate・enddate が無い（以前と同じく空文字として連結する）
+			$startDate = $standardFilter['startdate'] ?? '';
+			$endDate = $standardFilter['enddate'] ?? '';
 
 			if($fields[1] == 'createdtime' || $fields[1] == 'modifiedtime' ||($fields[0] == 'vtiger_activity' && $fields[1] == 'date_start')){
 				$tranformedStandardFilter['columnname'] = $standardFilter['columnname'].':DT';
-				$date[] = $standardFilter['startdate'].' 00:00:00';
-				$date[] = $standardFilter['enddate'].' 00:00:00';
+				$date[] = $startDate.' 00:00:00';
+				$date[] = $endDate.' 00:00:00';
 				$tranformedStandardFilter['value'] =  implode(',',$date);
 			} else{
 				$tranformedStandardFilter['columnname'] = $standardFilter['columnname'].':D';
-				$tranformedStandardFilter['value'] = $standardFilter['startdate'].','.$standardFilter['enddate'];
+				$tranformedStandardFilter['value'] = $startDate.','.$endDate;
 			}
 			return array($tranformedStandardFilter);
 		} else{

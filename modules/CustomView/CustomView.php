@@ -166,19 +166,16 @@ class CustomView extends CRMEntity {
 	/**
 	 * @param string $viewname
 	 * @param string $module
-	 * @return string|int|null cvid（query_result() の値。見つからなければ null、$viewname が null なら 0）
+	 * @return string|null cvid（query_result() の値。見つからなければ null）
 	 */
 	function getViewIdByName($viewname, $module) {
 		global $adb;
-		if (isset($viewname)) {
-			$query = "select cvid from vtiger_customview where viewname=? and entitytype=? order by viewname";
-			$cvresult = $adb->pquery($query, array($viewname, $module));
-			$viewid = $adb->query_result($cvresult, 0, 'cvid');
-			;
-			return $viewid;
-		} else {
-			return 0;
-		}
+		// $viewname は呼び出し元が必ず文字列を渡す（null のときに 0 を返す分岐は通らないため削除した）
+		$query = "select cvid from vtiger_customview where viewname=? and entitytype=? order by viewname";
+		$cvresult = $adb->pquery($query, array($viewname, $module));
+		$viewid = $adb->query_result($cvresult, 0, 'cvid');
+		;
+		return $viewid;
 	}
 
 	// return type array
@@ -215,7 +212,7 @@ class CustomView extends CRMEntity {
 		$customviewlist = null;
 		while ($cvrow = $adb->fetch_array($result)) {
 			$customviewlist["viewname"] = $cvrow["viewname"];
-			if ((isset($def_cvid) || $def_cvid != '') && $def_cvid == $cvid) {
+			if (isset($def_cvid) && $def_cvid == $cvid) {
 				$customviewlist["setdefault"] = 1;
 			} else {
 				$customviewlist["setdefault"] = $cvrow["setdefault"];
@@ -483,8 +480,13 @@ class CustomView extends CRMEntity {
 			$sSQL .= " inner join vtiger_customview on vtiger_customview.cvid = vtiger_cvcolumnlist.cvid";
 			$sSQL .= " where vtiger_customview.cvid =? order by vtiger_cvcolumnlist.columnindex";
 			$result = $adb->pquery($sSQL, array($cvid));
+			// 行が無いときはキャッシュから取得した値（false など）のまま返す
+			$fetchedColumnList = array();
 			while ($columnrow = $adb->fetch_array($result)) {
-				$columnlist[$columnrow['columnindex']] = $columnrow['columnname'];
+				$fetchedColumnList[$columnrow['columnindex']] = $columnrow['columnname'];
+			}
+			if ($fetchedColumnList) {
+				$columnlist = $fetchedColumnList;
 			}
 			Vtiger_Cache::set("cvColumnListByCvid",$cvid, $columnlist);
 		}
@@ -1011,7 +1013,7 @@ class CustomView extends CRMEntity {
 					$referenceParentField = null;
 					$referenceModule = null;
 					$referenceFieldName = null;
-					if (php7_count($matches) != 0) {
+					if (!empty($matches)) {
 						list($full, $referenceParentField, $referenceModule, $referenceFieldName) = $matches;
 					}
 					if ($referenceParentField) {
@@ -2075,7 +2077,7 @@ class CustomView extends CRMEntity {
 	//Function to check if the current user is able to see the customView
 	/**
 	 * @param string $action
-	 * @param int|string $record_id
+	 * @param int|string|null $record_id cvid（getViewIdByName() で見つからなければ null）
 	 * @param string $module
 	 * @return string
 	 */
