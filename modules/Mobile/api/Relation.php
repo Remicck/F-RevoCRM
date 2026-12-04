@@ -13,13 +13,13 @@
  * @param string $button
  * @param string $returnset
  * @param string $module
- * @param CRMEntity $focus
+ * @param CRMEntity|string $focus
  * @param int|string $id
- * @param string $relatedmodule
+ * @param string|null $relatedmodule
  * @param string $edit_val
  * @param string $del_val
  * @param bool $skipActions
- * @return array<string, string>
+ * @return array{query: string}
  */
 function GetRelatedList($module,$relatedmodule,$focus,$query,$button,$returnset,$id='',$edit_val='',$del_val='',$skipActions=false) {
 	return array( 'query' => $query );

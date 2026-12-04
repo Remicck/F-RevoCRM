@@ -433,7 +433,7 @@ function getTabname($tabid)
 }
 
 /** Function to get the tab module name for a given id
-  * @param int|string $tabid -- tab id:: Type integer
+  * @param int|string|null $tabid -- tab id:: Type integer（null や存在しない tabid は null を返す）
     * @returns $string -- string:: Type string
       * @return string|null
        */
@@ -2014,7 +2014,7 @@ function com_vtGetModules($adb) {
 
 /**
  * Function to check if a given record exists (not deleted)
- * @param int $recordId - record id
+ * @param int|string $recordId - record id
  * @return bool
  */
 function isRecordExists($recordId) {

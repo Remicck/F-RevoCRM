@@ -30,6 +30,7 @@ class Contacts extends CRMEntity {
 	var $tab_name_index = Array('vtiger_crmentity'=>'crmid','vtiger_contactdetails'=>'contactid','vtiger_contactaddress'=>'contactaddressid','vtiger_contactsubdetails'=>'contactsubscriptionid','vtiger_contactscf'=>'contactid','vtiger_customerdetails'=>'customerid');
 	/**
 	 * Mandatory table for supporting custom fields.
+	 * @var array<int, string> [テーブル名, ID 列名]
 	 */
 	var $customFieldTable = Array('vtiger_contactscf', 'contactid');
 

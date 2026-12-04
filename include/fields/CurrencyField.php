@@ -89,7 +89,7 @@ class CurrencyField {
     /**
      * Initializes the User's Currency Details
      * @global Users $current_user
-     * @param Users $user
+     * @param Users|Users_Record_Model|''|null $user 空（null・''）なら $current_user
      * @return void
      */
     public function initialize($user=null) {
@@ -128,7 +128,7 @@ class CurrencyField {
      * Returns the Formatted Currency value for the User
      * @global Users $current_user
      * @param int|float|string|null $value
-     * @param Users $user
+     * @param Users|Users_Record_Model|''|null $user 空（null・''）なら $current_user
 	 * @param bool $skipConversion
      * @param bool $skipFormatting
      * @return string|int|float|null - Formatted Currency
@@ -147,7 +147,7 @@ class CurrencyField {
 
     /**
      * Function that converts the Number into Users Currency
-     * @param Users $user
+     * @param Users|Users_Record_Model|''|null $user 空（null・''）なら $current_user
 	 * @param bool $skipConversion
      * @param bool $skipFormatting
      * Returns: Formatted Currency
@@ -173,7 +173,7 @@ class CurrencyField {
 
 	/**
      * Function that converts the Number into Users Currency along with currency symbol
-     * @param Users $user
+     * @param Users|Users_Record_Model|''|null $user 空（null・''）なら $current_user
 	 * @param bool $skipConversion
      * Returns: Formatted Currency
      * @return string
@@ -353,7 +353,7 @@ class CurrencyField {
     /**
      * Returns the Currency value without formatting for DB Operations
      * @global Users $current_user
-     * @param Users $user
+     * @param Users|Users_Record_Model|''|null $user 空（null・''）なら $current_user
 	 * @param bool $skipConversion
      * @return int|float
      */
@@ -385,7 +385,7 @@ class CurrencyField {
     /**
      * Returns the Currency value without formatting for DB Operations
      * @param int|float|string|null $value
-     * @param Users $user
+     * @param Users|Users_Record_Model|''|null $user 空（null・''）なら $current_user
 	 * @param bool $skipConversion
      * @return int|float
      */
@@ -459,7 +459,7 @@ class CurrencyField {
 	
 	/**
 	 * @param string|int|float|null $value
-	 * @param Users|null $user
+	 * @param Users|Users_Record_Model|null $user
 	 * @return string|int|float|null 末尾の 0 を削らない設定なら $value をそのまま返す
 	 */
 	function currencyDecimalFormat($value, $user = null){

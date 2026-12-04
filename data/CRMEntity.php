@@ -120,9 +120,9 @@ class CRMEntity {
 	public $object_name;
 	/** @var list<string> */
 	public $sortby_fields;
-	/** @var array<int, string> [テーブル名, ID 列名] */
+	/** @var array<int, string>|null [テーブル名, ID 列名]（既定値は null。カスタム項目テーブルを持たないモジュールは設定しない） */
 	public $customFieldTable;
-	/** @var array<string, array<string, string>> */
+	/** @var array<string, array<int|string, string>> 項目ラベル => [テーブル名 => 列名]（vtlib で生成したモジュールは [テーブル名, 列名] のリスト形式） */
 	public $list_fields;
 	/** @var array<string, string> */
 	public $list_fields_name;
@@ -1013,7 +1013,7 @@ class CRMEntity {
 
 	/**
 	 * Retrieve record information of the module
-	 * @param int $record - crmid of record
+	 * @param int|string $record - crmid of record
 	 * @param string $module - module name
 	 * @param bool $allowDeleted 削除済みのレコードも読み込むか
 	 * @return void
@@ -1231,7 +1231,7 @@ class CRMEntity {
 	 * @param int $row_offset
 	 * @param int $limit
 	 * @param int $max_per_page
-	 * @return array{list: list<static>, row_count: int, next_offset: int, previous_offset: int}
+	 * @return array{list: list<static>, row_count: int|null, next_offset: int, previous_offset: int} row_count は getRowCount() の値（結果が空なら null）
 	 */
 	function process_list_query($query, $row_offset, $limit = -1, $max_per_page = -1) {
 		global $list_max_entries_per_page;
@@ -2153,9 +2153,9 @@ class CRMEntity {
 	/**
 	 * Save the related module record information. Triggered from CRMEntity->saveentity method or updateRelations.php
 	 * @param String $module This module name
-	 * @param int $crmid This module record number
+	 * @param int|string $crmid This module record number
 	 * @param String $with_module Related module name
-	 * @param mixed $with_crmid Integer or Array of related module record number
+	 * @param int|string|list<int|string> $with_crmid Integer or Array of related module record number
 	 * @return void
 	 */
 	function save_related_module($module, $crmid, $with_module, $with_crmid) {
@@ -2186,9 +2186,9 @@ class CRMEntity {
 	/**
 	 * Delete the related module record information. Triggered from updateRelations.php
 	 * @param String $module This module name
-	 * @param int $crmid This module record number
+	 * @param int|string $crmid This module record number
 	 * @param String $with_module Related module name
-	 * @param mixed $with_crmid Integer or Array of related module record number
+	 * @param int|string|list<int|string> $with_crmid Integer or Array of related module record number
 	 * @return void
 	 */
 	function delete_related_module($module, $crmid, $with_module, $with_crmid) {

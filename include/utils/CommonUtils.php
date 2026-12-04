@@ -89,7 +89,7 @@ function getCurrencyName($currencyid, $show_symbol = true) {
 }
 
 /**
- * @param string $module
+ * @param string|null $module null や存在しないモジュール名は null を返す
  * @return numeric-string|null
  */
 function getTabid($module) {
@@ -115,7 +115,7 @@ function getTabOwnedBy($module) {
 }
 
 /**
- * @param int|string $crmid
+ * @param int|string|null $crmid null や存在しない ID は null を返す
  * @return string|null
  */
 function getSalesEntityType($crmid) {
@@ -434,8 +434,8 @@ function getrecurringObjValue() {
 }
 
 /**
- * @param string $str
- * @param string $module
+ * @param string|null $str null（DB の NULL 列など）は decode_html() で '' になり、'' を返す
+ * @param string|null $module null は LanguageHandler の str_replace() で '' になり、'' と同じく共通の翻訳を探す
  * @param string $language
  * @return string
  */
@@ -645,8 +645,8 @@ function getSettingsBlockId($label) {
 
 /**
  * this function returns the entity field name for a given module; for e.g. for Contacts module it return concat(lastname, ' ', firstname)
- * @param string $module - the module name
- * @return string $fieldsname - the entity field name for the module
+ * @param string|null $module - the module name（null や vtiger_entityname に無いモジュールは空の配列を返す）
+ * @return array{}|array{tablename: string, fieldname: string} テーブル名と、名前項目の列（複数なら concat(...) の SQL 式）
  */
 function getEntityField($module) {
 	return Vtiger_Functions::getEntityModuleSQLColumnString($module);

@@ -32,6 +32,7 @@ class Potentials extends CRMEntity {
 	var $tab_name_index = Array('vtiger_crmentity'=>'crmid','vtiger_potential'=>'potentialid','vtiger_potentialscf'=>'potentialid');
 	/**
 	 * Mandatory table for supporting custom fields.
+	 * @var array<int, string> [テーブル名, ID 列名]
 	 */
 	var $customFieldTable = Array('vtiger_potentialscf', 'potentialid');
 

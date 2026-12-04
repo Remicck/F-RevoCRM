@@ -166,12 +166,13 @@ class DateTimeField {
 
 	/**
 	 *
-	 * @param mixed $date 日時の文字列、または explode(' ') 済みの配列
-	 * @return array<mixed>
+	 * @param string|array<int, string>|null $date 日時の文字列、または explode(' ') 済みの配列（DB の NULL 列は null）
+	 * @return array<int, string>
 	 */
 	public static function convertToInternalFormat($date) {
 		if(!is_array($date)) {
-			$date = explode(' ', $date);
+			// null は以前も explode() が '' として扱っていた（非推奨警告あり）
+			$date = explode(' ', (string) $date);
 		}
 		return $date;
 	}
@@ -179,9 +180,9 @@ class DateTimeField {
 	/**
 	 *
 	 * @global Users $current_user
-	 * @param mixed $date
-	 * @param Users $user
-	 * @return mixed
+	 * @param string|array<int, string>|null $date 日付（日時）の文字列、または explode(' ') 済みの配列
+	 * @param Users|Users_Record_Model|null $user 使うのは date_format プロパティだけ。空なら $current_user
+	 * @return string
 	 */
 	public static function convertToUserFormat($date, $user = null) {
 		global $current_user;
@@ -197,8 +198,8 @@ class DateTimeField {
 
     /**
      *
-     * @param mixed $date
-     * @param mixed $format
+     * @param string|array<int, string>|null $date
+     * @param string $format
      *
      * @return string
      */

@@ -30,6 +30,7 @@ class Faq extends CRMEntity {
 	//fix for Custom Field for FAQ 
 	var $tab_name = Array('vtiger_crmentity','vtiger_faq','vtiger_faqcf');
 	var $tab_name_index = Array('vtiger_crmentity'=>'crmid','vtiger_faq'=>'id','vtiger_faqcf'=>'faqid');
+    /** @var array<int, string> [テーブル名, ID 列名] */
     var $customFieldTable = Array('vtiger_faqcf', 'faqid');
 
 	/** @var string */

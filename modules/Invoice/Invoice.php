@@ -35,6 +35,7 @@ class Invoice extends CRMEntity {
 	var $tab_name_index = Array('vtiger_crmentity'=>'crmid','vtiger_invoice'=>'invoiceid','vtiger_invoicebillads'=>'invoicebilladdressid','vtiger_invoiceshipads'=>'invoiceshipaddressid','vtiger_invoicecf'=>'invoiceid','vtiger_inventoryproductrel'=>'id');
 	/**
 	 * Mandatory table for supporting custom fields.
+	 * @var array<int, string> [テーブル名, ID 列名]
 	 */
 	var $customFieldTable = Array('vtiger_invoicecf', 'invoiceid');
 

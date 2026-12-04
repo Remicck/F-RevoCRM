@@ -43,7 +43,9 @@ class QueryGenerator {
 	 */
 	protected $meta;
 	/**
-	 * @var Users
+	 * Users（$current_user）と Users_Record_Model（getCurrentUserModel()）の両方が渡される。
+	 * 使うのは id プロパティと vtws_getModuleHandlerFromName() だけで、どちらでも動く
+	 * @var Users|Users_Record_Model
 	 */
 	protected $user;
 	/** @var array<int, array{columns: array<int, array{columnname: string, comparator: string, value: string, column_condition: string|null}>, condition: string|null}>|null CustomView::getAdvFilterByCvid() の結果 */
@@ -87,7 +89,7 @@ class QueryGenerator {
 	protected $ignoreComma;
 	/**
 	 * @param string $module
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 */
 	public function __construct($module, $user) {
 		$db = PearDatabase::getInstance();
@@ -440,7 +442,8 @@ class QueryGenerator {
 	}
 
 	/**
-	 * @return string|null
+	 * 未作成なら組み立てて返し、作成済みなら空でない $this->query を返すため、null にはならない
+	 * @return string
 	 */
 	public function getQuery() {
 		if(empty($this->query)) {

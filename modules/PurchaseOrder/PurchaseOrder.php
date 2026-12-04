@@ -30,6 +30,7 @@ class PurchaseOrder extends CRMEntity {
 	var $tab_name_index = Array('vtiger_crmentity'=>'crmid','vtiger_purchaseorder'=>'purchaseorderid','vtiger_pobillads'=>'pobilladdressid','vtiger_poshipads'=>'poshipaddressid','vtiger_purchaseordercf'=>'purchaseorderid','vtiger_inventoryproductrel'=>'id');
 	/**
 	 * Mandatory table for supporting custom fields.
+	 * @var array<int, string> [テーブル名, ID 列名]
 	 */
 	var $customFieldTable = Array('vtiger_purchaseordercf', 'purchaseorderid');
 	/** @var string */

@@ -176,19 +176,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:get_comments\\(\\) should return string\\|false but returns string\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
+	'message' => '#^Offset \'fieldname\' might not exist on array\\{\\}\\|array\\{tablename\\: string, fieldname\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CRMEntity\\:\\:process_list_query\\(\\) should return array\\{list\\: list\\<static\\(CRMEntity\\)\\>, row_count\\: int, next_offset\\: int, previous_offset\\: int\\} but returns array\\{list\\: list\\<static\\(CRMEntity\\)\\>, row_count\\: int\\|null, next_offset\\: \\(float\\|int\\), previous_offset\\: \\(float\\|int\\)\\}\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
+	'message' => '#^Offset 0 might not exist on array\\<int, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 3,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'fieldname\' does not exist on string\\.$#',
+	'message' => '#^Offset 1 might not exist on array\\<int, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 3,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset int\\|string might not exist on array\\<string, string\\>\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -200,13 +206,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_diff_assoc expects an array of values castable to string, array\\<string, array\\<string, string\\>\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$crmid of function getSalesEntityType expects int\\|string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$array of function array_diff_assoc expects an array of values castable to string, array\\<string, array\\<int\\|string, string\\>\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -248,12 +248,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getEntityField expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 7,
@@ -272,7 +266,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -290,21 +284,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -416,25 +398,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$needle of function strpos expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 5,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$sourceModule of function relateEntities expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$sourceModule of function relateEntities expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -458,7 +428,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class EnhancedQueryGenerator constructor expects Users, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of class EnhancedQueryGenerator constructor expects Users\\|Users_Record_Model, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -470,13 +440,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$focus of function GetRelatedList expects CRMEntity, string given\\.$#',
+	'message' => '#^Parameter \\#3 \\$file_details of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects array\\{name\\: string, type\\: string, tmp_name\\: string, error\\: int, size\\: int, original_name\\?\\: string\\|null\\}, array\\{name\\: non\\-empty\\-string, type\\: string, tmp_name\\: string, error\\: 0, size\\: int\\<1, max\\>, original_name\\: array\\<string\\>\\|string\\} given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$sourceRecordId of function relateEntities expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#3 \\$sourceRecordId of function relateEntities expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -488,9 +458,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, array\\<mixed\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 3,
+	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -554,13 +530,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property CRMEntity\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
-	'identifier' => 'isset.property',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CRMEntity\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) in isset\\(\\) is not nullable\\.$#',
+	'message' => '#^Property CRMEntity\\:\\:\\$list_fields \\(array\\<string, array\\<int\\|string, string\\>\\>\\) in isset\\(\\) is not nullable\\.$#',
 	'identifier' => 'isset.property',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -1166,6 +1136,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$date of static method DateTimeField\\:\\:convertToUserFormat\\(\\) expects array\\<int, string\\>\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$description of function getMergedDescription expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -1179,12 +1155,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function getEntityName expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -1328,13 +1298,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\:\\:\\$currency_id\\.$#',
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$currency_id\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Users\\:\\:\\$roleid\\.$#',
+	'message' => '#^Access to an undefined property Users\\|Users_Record_Model\\:\\:\\$roleid\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
@@ -1460,12 +1430,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function decimalFormat expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -1535,12 +1499,6 @@ $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\-\\=" between mixed and 1 results in an error\\.$#',
 	'identifier' => 'assignOp.invalid',
 	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 3,
 	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
 ];
 $ignoreErrors[] = [
@@ -1616,7 +1574,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$viewId of static method ListViewSession\\:\\:getCurrentPage\\(\\) expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$viewId of static method ListViewSession\\:\\:getCurrentPage\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
@@ -1718,6 +1676,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Binary operation "\\-" between int\\|string and 1 results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -1784,9 +1748,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\: non\\-falsy\\-string, enddate\\?\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Offset \'relationTable\' might not exist on array\\<string, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'startdate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -1838,12 +1820,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$moduleName of static method Vtiger_Functions\\:\\:isUserSpecificFieldTable\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -1852,13 +1828,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 7,
+	'count' => 5,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$value of method QueryGenerator\\:\\:fixDateTimeValue\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
+	'message' => '#^Part \\$date \\(list\\<string\\>\\|string\\) of encapsed string cannot be cast to string\\.$#',
+	'identifier' => 'encapsedStringPart.nonString',
+	'count' => 4,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -1994,6 +1970,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\: non\\-falsy\\-string, enddate\\?\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Offset \'relationTable\' might not exist on array\\<string, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 3,
@@ -2003,6 +1991,12 @@ $ignoreErrors[] = [
 	'message' => '#^Offset \'startdate\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'startdate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -2054,7 +2048,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$fieldname of method QueryGenerator\\:\\:addCondition\\(\\) expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$fieldname of method QueryGenerator\\:\\:addCondition\\(\\) expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
@@ -2108,12 +2102,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of class CurrencyField constructor expects float\\|int\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -2132,13 +2120,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:getCustomViewQueryById\\(\\) expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:getCustomViewQueryById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
@@ -2152,7 +2140,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 15,
+	'count' => 13,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -2164,7 +2152,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$value of method QueryGenerator\\:\\:fixDateTimeValue\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 4,
+	'count' => 2,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -2186,7 +2174,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
+	'message' => '#^Possibly invalid array key type array\\<mixed\\>\\|string\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
@@ -2282,7 +2270,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/RelatedListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and array\\<mixed\\>\\|string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 2,
 	'path' => __DIR__ . '/include/RelatedListView.php',
@@ -2300,7 +2288,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/RelatedListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
+	'message' => '#^Cannot access offset array\\<mixed\\>\\|string on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/include/RelatedListView.php',
@@ -2336,7 +2324,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/RelatedListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$related of function setSessionVar expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#5 \\$related of function setSessionVar expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/RelatedListView.php',
@@ -2346,12 +2334,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/include/RelatedListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/AddRelated.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Static method Vtiger_Relation_Model\\:\\:getInstance\\(\\) invoked with 4 parameters, 2\\-3 required\\.$#',
@@ -2685,12 +2667,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class QueryGenerator constructor expects Users, Users\\|Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
@@ -3351,12 +3327,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$language of function return_application_language expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/ModuleTypes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/ModuleTypes.php',
@@ -4232,12 +4202,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -4305,12 +4269,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$moduleId of function vtws_getUserAccessibleGroups expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
@@ -4529,18 +4487,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$result of method PearDatabase\\:\\:query_result_rowdata\\(\\) expects \'\'\\|ADORecordSet\\|ADORecordSet_empty\\|false\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
@@ -5024,18 +4970,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/events/VTEntityData.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/events/VTEntityData.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTEntityData.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$module of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -5348,36 +5282,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/fields/DateTimeField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/fields/DateTimeField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/fields/DateTimeField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DateTimeField\\:\\:__convertToUserFormat\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/fields/DateTimeField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method DateTimeField\\:\\:getDisplayDate\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/fields/DateTimeField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$date of static method DateTimeField\\:\\:convertToDBFormat\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/fields/DateTimeField.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$datetime of class DateTime constructor expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -5392,7 +5296,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 5,
+	'count' => 3,
 	'path' => __DIR__ . '/include/fields/DateTimeField.php',
 ];
 $ignoreErrors[] = [
@@ -5738,7 +5642,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and mixed results in an error\\.$#',
+	'message' => '#^Binary operation "\\." between array\\<mixed\\>\\|string and array\\<mixed\\>\\|string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
@@ -5810,25 +5714,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$productId of function addToProductDemand expects int, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$productId of function addToProductDemand expects int, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$productId of function deductFromProductDemand expects int, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$productId of function deductFromProductDemand expects int, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$product_id of function updateStk expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$product_id of function updateStk expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$productid of function getTaxDetailsForProduct expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$productid of function getTaxDetailsForProduct expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
@@ -5846,7 +5750,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function rtrim expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$string of function rtrim expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
@@ -5876,19 +5780,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$qty of function addToProductDemand expects int, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$qty of function addToProductDemand expects int, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$qty of function deductFromProductDemand expects int, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$qty of function deductFromProductDemand expects int, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$qty of function updateStk expects float\\|int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$qty of function updateStk expects float\\|int\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
@@ -5942,7 +5846,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$id of function getAllTaxes expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#4 \\$id of function getAllTaxes expects string, array\\<mixed\\>\\|int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
@@ -5954,7 +5858,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unary operation "\\-" on mixed results in an error\\.$#',
+	'message' => '#^Unary operation "\\-" on 0\\|array\\<mixed\\>\\|string results in an error\\.$#',
 	'identifier' => 'unaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
@@ -6404,12 +6308,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property CRMEntity\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
-	'identifier' => 'isset.property',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/VtlibUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property CRMEntity\\:\\:\\$popup_fields \\(list\\<string\\>\\) does not accept array\\<int\\|string, list\\<string\\>\\|string\\>\\|bool\\|string\\|null\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
@@ -6494,18 +6392,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$cvid of method CustomView\\:\\:getCVAdvFilterSQL\\(\\) expects int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/export.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$cvid of method CustomView\\:\\:getCVStdFilterSQL\\(\\) expects int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/export.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function getEntityName expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -6518,7 +6404,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string\\|null, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
@@ -6542,7 +6428,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$type of function export expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$type of function export expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
@@ -6560,13 +6446,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\(mixed\\) of echo cannot be converted to string\\.$#',
+	'message' => '#^Parameter \\#1 \\(array\\<mixed\\>\\|string\\) of echo cannot be converted to string\\.$#',
 	'identifier' => 'echo.nonString',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string\\|null, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
@@ -6578,13 +6464,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$viewId of static method ListViewSession\\:\\:getCurrentPage\\(\\) expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$viewId of static method ListViewSession\\:\\:getCurrentPage\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$viewid of function getExportRecordIds expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$viewid of function getExportRecordIds expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
@@ -6596,7 +6482,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/export.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$excludedRecords of function getSelectedRecords expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#4 \\$excludedRecords of function getSelectedRecords expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/export.php',
@@ -6632,13 +6518,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \'\\#@@\\#\' results in an error\\.$#',
+	'message' => '#^Binary operation "\\." between \' AND vtiger_notes…\' and array\\<string\\>\\|string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'message' => '#^Binary operation "\\." between array\\<mixed\\>\\|string and \'\\#@@\\#\' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -6722,19 +6608,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of function getCampaignAccountIds expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$id of function getCampaignAccountIds expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of function getCampaignContactIds expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$id of function getCampaignContactIds expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of function getCampaignLeadIds expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$id of function getCampaignLeadIds expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -6764,19 +6650,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewid of method CustomView\\:\\:getModifiedCvListQuery\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$viewid of method CustomView\\:\\:getModifiedCvListQuery\\(\\) expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -6794,7 +6674,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -6872,12 +6752,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function array_merge\\(\\) on a separate line has no effect\\.$#',
 	'identifier' => 'function.resultUnused',
 	'count' => 1,
@@ -6910,6 +6784,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset 2 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, string, string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Accounts/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method Accounts\\:\\:getAccountHierarchy\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/models/Record.php',
 ];
@@ -6980,25 +6860,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$recordId of method VTEntityDelta\\:\\:getEntityDelta\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$fileid of method CRMEntity\\:\\:saveentity\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$relatedmodule of function GetRelatedList expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$recordId of method VTEntityDelta\\:\\:getEntityDelta\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
@@ -7012,12 +6886,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property Activity\\:\\:\\$invitee_array \\(array\\<int, int\\|string\\>\\|null\\) does not accept list\\<int\\|string\\|null\\>\\.$#',
 	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, array\\<int\\|string, string\\>\\>\\.$#',
-	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
@@ -7041,12 +6909,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\-" between string and string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \'\\:\' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
@@ -7112,10 +6974,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method vt_DateTime\\:\\:get_formatted_date\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
+	'message' => '#^Parameter \\#2 \\$id of function getMergedDescription expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Date.php',
+	'path' => __DIR__ . '/modules/Calendar/CalendarCommon.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\+" between string and float results in an error\\.$#',
@@ -7244,6 +7106,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
@@ -7262,15 +7130,27 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class QueryGenerator constructor expects Users, Users_Record_Model given\\.$#',
+	'message' => '#^Parameter \\#1 \\$userId of method Calendar_Feed_Action\\:\\:getGroupsIdsForUsers\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 4,
+	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of method Calendar_Feed_Action\\:\\:getGroupsIdsForUsers\\(\\) expects int\\|string, int\\|string\\|true\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$user of method DateTimeField\\:\\:getDisplayDateTimeValue\\(\\) expects Users\\|null, Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Calendar/actions/FetchAgendaEvents.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of method Calendar_FetchAgendaEvents_Action\\:\\:getGroupsIdsForUsers\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/FetchAgendaEvents.php',
 ];
 $ignoreErrors[] = [
@@ -7484,6 +7364,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/apis/GetActivities.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$record_id of function isPermitted expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/apis/GetActivities.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$parentRecordModel in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
 	'count' => 1,
@@ -7628,12 +7514,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Calendar_ListView_Model\\:\\:getQuery\\(\\) should return string but returns string\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$advFilterList of method QueryGenerator\\:\\:parseAdvFilterList\\(\\) expects array\\<int\\|string, array\\{columns\\: array\\<int\\|string, array\\<string, mixed\\>\\>, condition\\?\\: string\\|null\\}\\>, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -7652,6 +7532,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_a\\(\\) with \\*NEVER\\* and \'Vtiger_Link_Model\' will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with array\\<string, string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'activityid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -7666,12 +7558,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getBasicLinks\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
@@ -7697,6 +7583,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$groupid of method GetGroupUsers\\:\\:getAllUsersInGroup\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of method GetUserGroups\\:\\:getAllUserGroups\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
 $ignoreErrors[] = [
@@ -7758,6 +7650,18 @@ $ignoreErrors[] = [
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Calendar_Record_Model\\:\\:delete\\(\\) should return list\\<int\\|string\\> but returns list\\<mixed\\>\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of static method Calendar_RepeatEvents\\:\\:removeFromSeries\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
@@ -7856,6 +7760,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$data of method iCalLastImport\\:\\:setFields\\(\\) expects array\\<string, int\\|string\\>, array\\<string, int\\|string\\|null\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$format of function date expects string, float\\|int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -7869,6 +7779,18 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$key of method Vtiger_Base_Model\\:\\:get\\(\\) expects string, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of method iCalLastImport\\:\\:clearRecords\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$userId of method iCalLastImport\\:\\:undo\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
@@ -7934,27 +7856,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with string will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset int on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewid of method CustomView\\:\\:getCustomViewCombo\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
+	'message' => '#^Offset \'header\' does not exist on array\\{query\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$viewid of method CustomView\\:\\:getCustomViewCombo\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 3,
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
@@ -7964,16 +7880,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$sql of method PearDatabase\\:\\:pquery\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
+	'message' => '#^Call to function is_a\\(\\) with \\*NEVER\\* and \'Vtiger_Link_Model\' will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/actions/RelationAjax.php',
+	'path' => __DIR__ . '/modules/Campaigns/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class EnhancedQueryGenerator constructor expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
+	'message' => '#^Call to function is_array\\(\\) with array\\<string, string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/actions/RelationAjax.php',
+	'path' => __DIR__ . '/modules/Campaigns/models/Module.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$fieldName might not be defined\\.$#',
@@ -8006,19 +7922,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$description of function getMergedDescription expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Contacts/ContactsHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$to_email of function send_mail expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Contacts/ContactsHandler.php',
@@ -8126,9 +8030,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record_id of method CustomView\\:\\:isPermittedCustomView\\(\\) expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$record_id of method CustomView\\:\\:isPermittedCustomView\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
@@ -8288,12 +8192,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$cvId of static method CustomView_Record_Model\\:\\:getInstanceById\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$moduleName of method CustomView_Record_Model\\:\\:setModule\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -8330,6 +8228,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of function fetchUserRole expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of method GetUserGroups\\:\\:getAllUserGroups\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -8357,12 +8267,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$encoding of function html_entity_decode expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -9878,21 +9782,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SearchRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function stripos expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/SearchRecords.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/SearchRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/apis/SearchRecords.php',
 ];
 $ignoreErrors[] = [
@@ -10022,12 +9914,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Dailyreports\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, list\\<string\\>\\>\\.$#',
-	'identifier' => 'property.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$name$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -10038,12 +9924,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 5,
 	'path' => __DIR__ . '/modules/Dailyreports/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class QueryGenerator constructor expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/models/RelationListView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and list\\<string\\>\\|false results in an error\\.$#',
@@ -10094,6 +9974,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/apis/FolderAPI.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of static method Documents_FolderPermission\\:\\:getOwnedFolderIds\\(\\) expects int\\|null, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/apis/FolderAPI.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$userId of static method Documents_FolderPermission\\:\\:canAccessFolder\\(\\) expects int\\|null, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/apis/FolderAPI.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$userId of static method Documents_FolderPermission\\:\\:canEditFolder\\(\\) expects int\\|null, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/apis/FolderAPI.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, array\\|float\\|int\\|string\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -10122,6 +10020,18 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$notesId of static method Documents_FileHasher\\:\\:verifyHash\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$notesId of static method Documents_FolderPermission\\:\\:assertDocumentAccess\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
@@ -10310,6 +10220,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Property PHPMailer\\:\\:\\$From \\(string\\) does not accept string\\|null\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/mail.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$first_email might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -10382,6 +10298,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$mailid of method Emails\\:\\:setEmailAccessCountValue\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Emails/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$id of function getMergedDescription expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
+	'path' => __DIR__ . '/modules/Emails/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$parent_type of function getMergedDescription expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -10398,6 +10326,30 @@ $ignoreErrors[] = [
 	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/views/MassSaveAjax.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$recordId of static method Calendar_RepeatEvents\\:\\:captureEntitySnapshot\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Events/actions/Save.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_a\\(\\) with \\*NEVER\\* and \'Vtiger_Link_Model\' will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Faq/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with array\\<string, string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Faq/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$id of static method Google_Module_Model\\:\\:removeSync\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/actions/Import.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$accessToken of method Google_Client\\:\\:setAccessToken\\(\\) expects string, bool\\|string given\\.$#',
@@ -10562,6 +10514,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/views/List.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$id of static method Google_Module_Model\\:\\:removeSync\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/views/List.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$user of static method Google_Module_Model\\:\\:deleteSync\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Google/views/List.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\(mixed\\) of echo cannot be converted to string\\.$#',
 	'identifier' => 'echo.nonString',
 	'count' => 1,
@@ -10586,19 +10550,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, mixed given\\.$#',
+	'message' => '#^Parameter \\#4 \\$with_crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int\\|list\\<int\\|string\\>\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Return type \\(array\\{list\\: list\\<array\\<string, string\\|null\\>\\>, row_count\\: int\\|null, next_offset\\: null, previous_offset\\: null\\}\\) of method HelpDesk\\:\\:process_list_query\\(\\) should be compatible with return type \\(array\\{list\\: list\\<static\\(CRMEntity\\)\\>, row_count\\: int, next_offset\\: int, previous_offset\\: int\\}\\) of method CRMEntity\\:\\:process_list_query\\(\\)$#',
+	'message' => '#^Return type \\(array\\{list\\: list\\<array\\<string, string\\|null\\>\\>, row_count\\: int\\|null, next_offset\\: null, previous_offset\\: null\\}\\) of method HelpDesk\\:\\:process_list_query\\(\\) should be compatible with return type \\(array\\{list\\: list\\<static\\(CRMEntity\\)\\>, row_count\\: int\\|null, next_offset\\: int, previous_offset\\: int\\}\\) of method CRMEntity\\:\\:process_list_query\\(\\)$#',
 	'identifier' => 'method.childReturnType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
@@ -10606,24 +10570,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDeskHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$to_email of function send_mail expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDeskHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$from_name of function send_mail expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDeskHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$from_email of function send_mail expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/HelpDesk/HelpDeskHandler.php',
 ];
@@ -10838,12 +10784,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$sql of method PearDatabase\\:\\:pquery\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -10881,12 +10821,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
@@ -10934,25 +10868,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class QueryGenerator constructor expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of static method CurrencyField\\:\\:convertToUserFormat\\(\\) expects Users\\|null, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$col of method PearDatabase\\:\\:query_result\\(\\) expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, html given\\.$#',
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
@@ -11015,12 +10937,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$rowData of static method Import_Queue_Action\\:\\:getImportInfoFromResult\\(\\) expects array\\<int\\|string, string\\|null\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 5,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
 ];
 $ignoreErrors[] = [
@@ -11144,12 +11060,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$sql of method PearDatabase\\:\\:pquery\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<string\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -11162,19 +11072,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class EnhancedQueryGenerator constructor expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class ListViewController constructor expects Users, Users_Record_Model given\\.$#',
+	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
@@ -11624,6 +11522,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/actions/GetTaxes.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method Products_Record_Model\\:\\:getListPriceValues\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/actions/GetTaxes.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$info might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -11966,9 +11870,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$id of function getInventoryCurrencyInfo expects int, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$product_ids of function getPricesForProducts expects array\\<int\\|string\\>, list\\<mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$userid of function getFieldVisibilityPermission expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -11987,6 +11903,18 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$mode of function getAllTaxes expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$seid of function getAssociatedProducts expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#4 \\$id of function getAllTaxes expects string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -12116,6 +12044,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/views/Edit.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$subProductId of method Products_ListView_Model\\:\\:getSubProducts\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Inventory/views/ProductsPopup.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
@@ -12140,13 +12074,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/views/SendEmail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/views/SendEmail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class QueryGenerator constructor expects Users, Users_Record_Model given\\.$#',
+	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/views/SendEmail.php',
@@ -12170,19 +12098,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/views/SubProductsPopup.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'test/product/\' and mixed results in an error\\.$#',
+	'message' => '#^Binary operation "\\." between \'test/product/\' and array\\<mixed\\>\\|string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Invoice/CreatePDF.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Vtiger_InventoryPDFController\\:\\:loadRecord\\(\\) expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$id of method Vtiger_InventoryPDFController\\:\\:loadRecord\\(\\) expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Invoice/CreatePDF.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$recordId of function getModuleSequenceNumber expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$recordId of function getModuleSequenceNumber expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Invoice/CreatePDF.php',
@@ -12228,12 +12156,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Invoice/InvoiceHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and 0\\|0\\.0\\|array\\{\\}\\|string\\|false\\|null results in an error\\.$#',
@@ -12362,6 +12284,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$crmId of method MailManager_Relate_Action\\:\\:relateAttachment\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function getEntityName expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -12369,12 +12297,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
@@ -12590,7 +12512,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
@@ -12614,7 +12536,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and array\\<mixed\\>\\|string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
@@ -12824,6 +12746,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$linkto of static method MailManager_Relate_Action\\:\\:associate\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Part \\$minutes \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
@@ -12911,12 +12839,6 @@ $ignoreErrors[] = [
 	'message' => '#^Offset \'0\' on array\\{array\\{array\\{columnname\\: \'vtiger_email_track…\', comparator\\: \'n\', value\\: \'\'\\}\\}\\} in isset\\(\\) always exists and is not nullable\\.$#',
 	'identifier' => 'isset.offset',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$crmid of function getSalesEntityType expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
 ];
 $ignoreErrors[] = [
@@ -13486,6 +13408,18 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 0 might not exist on array\\<int, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 1 might not exist on array\\<int, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
 ];
@@ -15182,12 +15116,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ModCommentsCore\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, list\\<string\\>\\>\\.$#',
-	'identifier' => 'property.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$thismodule might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
@@ -15206,31 +15134,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$module of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$to_email of function send_mail expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$from_email of function send_mail expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
@@ -15276,12 +15180,6 @@ $ignoreErrors[] = [
 	'identifier' => 'staticMethod.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModTracker/views/ListAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PBXManager\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, array\\<int, string\\>\\>\\.$#',
-	'identifier' => 'property.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/PBXManager.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Users_Record_Model\\:\\:\\$phone_crm_extension\\.$#',
@@ -15344,7 +15242,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PBXManager/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'fieldname\' does not exist on string\\.$#',
+	'message' => '#^Offset \'fieldname\' might not exist on array\\{\\}\\|array\\{tablename\\: string, fieldname\\: string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PBXManager/models/Record.php',
@@ -15374,12 +15272,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Portal/views/ListAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$entries_list might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -15400,6 +15292,24 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Potentials/dashboards/GroupedBySalesStage.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$groupid of function getGroupName expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Potentials/dashboards/GroupedBySalesStage.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$ownerId of function vtws_getOwnerType expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Potentials/dashboards/GroupedBySalesStage.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of function getUserFullName expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/dashboards/GroupedBySalesStage.php',
 ];
@@ -15536,12 +15446,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$relatedRecordId of method PriceBooks_Record_Model\\:\\:updateListPrice\\(\\) expects int, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -15602,7 +15506,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/actions/ExportData.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$crmid of function getSalesEntityType expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$crmid of function getSalesEntityType expects int\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/actions/ExportData.php',
@@ -15680,6 +15584,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/models/ListView.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_a\\(\\) with \\*NEVER\\* and \'Vtiger_Link_Model\' will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PriceBooks/models/Module.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with array\\<string, string\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/PriceBooks/models/Module.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
@@ -15710,12 +15626,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getBasicLinks\\(\\) on mixed\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$basicListViewLinks might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -15741,12 +15651,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$method of function method_exists expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class QueryGenerator constructor expects Users, Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/models/Relation.php',
@@ -15812,26 +15716,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class EnhancedQueryGenerator constructor expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$operator of method QueryGenerator\\:\\:addCondition\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$orderBy \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$sortOrder \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
 ];
@@ -15884,19 +15770,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/Products.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$mode of function getBaseConversionRateForProduct expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#3 \\$file_details of method CRMEntity\\:\\:uploadAndSaveFile\\(\\) expects array\\{name\\: string, type\\: string, tmp_name\\: string, error\\: int, size\\: int, original_name\\?\\: string\\|null\\}, array\\{name\\: non\\-empty\\-string, type\\: string, tmp_name\\: string, error\\: int, size\\: int\\<1, max\\>, original_name\\: array\\<string\\>\\|string\\} given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/Products.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/Products.php',
@@ -16244,6 +16130,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of function fetchCurrency expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$id of function getCurrencySymbolandCRate expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -16269,6 +16161,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$num of function number_format expects float, float\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$productid of function getPriceDetailsForProduct expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
@@ -16316,9 +16214,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:trackLinkedInfo\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$decimals of function number_format expects int, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 6,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$productIdsList of method Products_Module_Model\\:\\:getPricesForProducts\\(\\) expects array\\<int\\|string\\>, array\\<int, int\\|string\\|null\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -16328,9 +16238,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of static method CurrencyField\\:\\:convertToUserFormat\\(\\) expects Users\\|null, string given\\.$#',
+	'message' => '#^Parameter \\#2 \\$productid of function getProductTaxPercentage expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 3,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -16341,6 +16251,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$record of static method Users_Privileges_Model\\:\\:isPermitted\\(\\) expects int\\|string\\|false, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$seid of function getAssociatedProducts expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
@@ -16365,12 +16281,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$method of function method_exists expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class QueryGenerator constructor expects Users, Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/Relation.php',
@@ -16496,6 +16406,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Negated boolean expression is always false\\.$#',
+	'identifier' => 'booleanNot.alwaysFalse',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Project/Project.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\>\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -16503,18 +16419,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$image of function imagedestroy expects GdImage, GdImage\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:delete_related_module\\(\\) expects int, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Project/Project.php',
@@ -16544,12 +16448,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Project\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, list\\<string\\>\\>\\.$#',
-	'identifier' => 'property.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$thismodule might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
@@ -16558,12 +16456,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\>\\.$#',
 	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ProjectMilestone\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, array\\<int, string\\>\\>\\.$#',
-	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
 ];
@@ -16580,14 +16472,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\>\\.$#',
-	'identifier' => 'offsetAccess.notFound',
+	'message' => '#^Negated boolean expression is always false\\.$#',
+	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property ProjectTask\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, list\\<string\\>\\>\\.$#',
-	'identifier' => 'property.defaultValue',
+	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
@@ -16724,19 +16616,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'test/product/\' and mixed results in an error\\.$#',
+	'message' => '#^Binary operation "\\." between \'test/product/\' and array\\<mixed\\>\\|string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/CreatePDF.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Vtiger_InventoryPDFController\\:\\:loadRecord\\(\\) expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$id of method Vtiger_InventoryPDFController\\:\\:loadRecord\\(\\) expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/CreatePDF.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$recordId of function getModuleSequenceNumber expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$recordId of function getModuleSequenceNumber expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/CreatePDF.php',
@@ -16772,12 +16664,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/RecycleBin/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/RecycleBin/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always false\\.$#',
 	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 2,
@@ -16802,13 +16688,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportid of class Reports constructor expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$reportid of class Reports constructor expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportid of method Reports\\:\\:getAdvancedFilterList\\(\\) expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$reportid of method Reports\\:\\:getAdvancedFilterList\\(\\) expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
@@ -16922,6 +16808,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'startdate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Offset \'tablename\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -16937,6 +16835,18 @@ $ignoreErrors[] = [
 	'message' => '#^Offset \'uitype\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 11,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 0 might not exist on array\\<int, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 1 might not exist on array\\<int, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -16982,15 +16892,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$crmid of function getSalesEntityType expects int\\|string, array\\<string, string\\|null\\>\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$crmid of function getSalesEntityType expects int\\|string\\|null, array\\<string, string\\|null\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$date of static method DateTimeField\\:\\:convertToDBFormat\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -17006,12 +16910,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$tabid of function getFieldid expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -17024,21 +16922,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$date of static method EnhancedQueryGenerator\\:\\:getSpecialDateConditionQuery\\(\\) expects string, list\\<string\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$fieldInfo of method ReportRun\\:\\:getReferenceFieldColumnList\\(\\) expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -17069,12 +16955,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$value of static method EnhancedQueryGenerator\\:\\:getSpecialDateConditionValue\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -17156,7 +17036,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportid of class Reports constructor expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$reportid of class Reports constructor expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportType.php',
@@ -17177,12 +17057,6 @@ $ignoreErrors[] = [
 	'message' => '#^Function getReportFieldValue\\(\\) should return array\\{value\\: string, type\\: string\\|null\\}\\|string but returns float\\|int\\|string\\|null\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getReportFieldValue\\(\\) should return array\\{value\\: string, type\\: string\\|null\\}\\|string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
@@ -17207,12 +17081,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, array\\<string\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function htmlentities expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
@@ -17306,13 +17174,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$userid of function fetchUserRole expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<int\\<0, max\\>, mixed\\> given\\.$#',
+	'message' => '#^Parameter \\#1 \\$userid of method GetUserGroups\\:\\:getAllUserGroups\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
@@ -17696,6 +17564,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of method GetUserGroups\\:\\:getAllUserGroups\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/Report.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of static method VTCacheUtils\\:\\:lookupReport_Info\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Reports/models/Report.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userid of static method VTCacheUtils\\:\\:updateReport_Info\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/Report.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, list\\<string\\|null\\>\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -17744,6 +17630,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of static method Users_Privileges_Model\\:\\:getInstanceById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -17754,6 +17646,12 @@ $ignoreErrors[] = [
 	'identifier' => 'method.void',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of static method Users_Privileges_Model\\:\\:getInstanceById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/views/ChartEdit.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
@@ -17770,6 +17668,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type array\\<string, string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of static method Users_Privileges_Model\\:\\:getInstanceById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
 ];
@@ -17804,10 +17708,22 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of static method Users_Privileges_Model\\:\\:getInstanceById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$secondaryModuleRecordStructures might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of static method Users_Privileges_Model\\:\\:getInstanceById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/views/ExportReport.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset \'count\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
@@ -17848,6 +17764,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Feed\\:\\:\\$title\\.$#',
 	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Rss/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$moduleName of method Vtiger_Record_Model\\:\\:setModule\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Rss/models/Record.php',
 ];
@@ -17942,16 +17864,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, list\\<string\\>\\>\\.$#',
-	'identifier' => 'property.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$select_cols in isset\\(\\) always exists and is not nullable\\.$#',
 	'identifier' => 'isset.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$currentUserId of static method SMSNotifier_Record_Model\\:\\:SendSMS\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/SMSNotifier/actions/MassSaveAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
@@ -18350,19 +18272,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
@@ -18374,26 +18290,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:delete_related_module\\(\\) expects int, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, int\\|string given\\.$#',
+	'message' => '#^Parameter \\#4 \\$with_crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int\\|list\\<int\\|string\\>\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property ServiceContracts\\:\\:\\$list_fields \\(array\\<string, array\\<string, string\\>\\>\\) does not accept default value of type array\\<string, list\\<string\\>\\>\\.$#',
-	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
 ];
@@ -18410,7 +18314,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContractsHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\|string\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContractsHandler.php',
@@ -18446,7 +18350,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
+	'message' => '#^Cannot access offset array\\<mixed\\>\\|string on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Services/Services.php',
@@ -18536,7 +18440,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$related of function setSessionVar expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#5 \\$related of function setSessionVar expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Services/Services.php',
@@ -18614,8 +18518,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/ExtensionStore/views/ExtensionStore.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_Holidays_Record_Model\\:\\:getDisplayValue\\(\\) should return int\\|string\\|null but returns mixed\\.$#',
-	'identifier' => 'return.type',
+	'message' => '#^Parameter \\#1 \\$date of static method DateTimeField\\:\\:convertToUserFormat\\(\\) expects array\\<int, string\\>\\|string\\|null, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Holidays/models/Record.php',
 ];
@@ -18624,6 +18528,12 @@ $ignoreErrors[] = [
 	'identifier' => 'function.impossibleType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Field.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset 0 might not exist on array\\<int, string\\>\\|null\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to private property \\$moduleInstance of parent class Vtiger_ExportData_Action\\.$#',
@@ -18695,18 +18605,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$imap of method Vtiger_MailRecord\\:\\:fetchBody\\(\\) expects IMAP\\\\Connection, IMAP\\\\Connection\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailScanner.php',
 ];
 $ignoreErrors[] = [
@@ -19089,12 +18987,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
@@ -19880,7 +19772,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$file_details of method Users\\:\\:uploadAndSaveFile\\(\\) expects array\\{name\\: string, type\\: string, tmp_name\\: string, error\\: int, size\\: int, original_name\\?\\: string\\|null\\}, array\\{name\\: non\\-empty\\-string, type\\: string, tmp_name\\: string, error\\: int, size\\: int\\<1, max\\>, original_name\\: mixed\\} given\\.$#',
+	'message' => '#^Parameter \\#3 \\$file_details of method Users\\:\\:uploadAndSaveFile\\(\\) expects array\\{name\\: string, type\\: string, tmp_name\\: string, error\\: int, size\\: int, original_name\\?\\: string\\|null\\}, array\\{name\\: non\\-empty\\-string, type\\: string, tmp_name\\: string, error\\: int, size\\: int\\<1, max\\>, original_name\\: array\\<mixed\\>\\|string\\} given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
@@ -19976,18 +19868,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/actions/ExportData.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Users_ExportData_Action\\:\\:getExportQuery\\(\\) should return string but returns string\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class QueryGenerator constructor expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/actions/ExportData.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$request of static method Users_ForgotPassword_Action\\:\\:run\\(\\) expects Vtiger_Request, array\\<mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -20030,7 +19910,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/actions/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function purifyHtmlEventAttributes expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$value of function purifyHtmlEventAttributes expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/actions/SaveAjax.php',
@@ -20046,6 +19926,18 @@ $ignoreErrors[] = [
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/actions/SaveCalendarSettings.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Binary operation "\\." between \'index\\.php\\?module…\' and mixed results in an error\\.$#',
+	'identifier' => 'binaryOp.invalid',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Users/actions/SaveMultiFactorAuthenticationAjax.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$userid of static method Users_MultiFactorAuthentication_Helper\\:\\:passkeyRegisterVerifyKey\\(\\) expects int\\|string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/actions/SaveMultiFactorAuthenticationAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between \'&action\\=\' and non\\-empty\\-array\\<mixed\\>\\|non\\-falsy\\-string results in an error\\.$#',
@@ -20240,6 +20132,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$id of method Users\\:\\:getHomeStuffOrder\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/models/Record.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$record of method Users\\:\\:retrieve_entity_info\\(\\) expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -20249,6 +20147,12 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$result of method PearDatabase\\:\\:query_result\\(\\) is passed by reference, so it expects variables only\\.$#',
 	'identifier' => 'argument.byRef',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/Users/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of static method Users_Privileges_Model\\:\\:getInstanceById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Users/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -20278,6 +20182,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Users_ChangePassword_View\\:\\:getUI5EmbedURL\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/views/ChangePassword.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$userId of static method Users_Privileges_Model\\:\\:getInstanceById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/views/ChangePassword.php',
 ];
@@ -20442,12 +20352,6 @@ $ignoreErrors[] = [
 	'identifier' => 'requireOnce.fileNotFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Utilities/UtilitiesAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:save_related_module\\(\\) expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset \'values\' might not exist on array\\{mode\\: \'create\', clientid\\: int\\|string, values\\?\\: array\\{serverid\\: mixed, modifiedtime\\: mixed, _modifiedtime\\: mixed\\}\\}\\.$#',
@@ -20666,13 +20570,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
@@ -20690,13 +20594,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between float and string results in an error\\.$#',
+	'message' => '#^Binary operation "\\+" between 0\\|array\\<mixed\\>\\|string and 1 results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between mixed and 1 results in an error\\.$#',
+	'message' => '#^Binary operation "\\+" between float and string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -20720,7 +20624,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
+	'message' => '#^Cannot access offset 0\\|array\\<mixed\\>\\|string on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -20738,55 +20642,55 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getDescription\\(\\) should return string but returns mixed\\.$#',
+	'message' => '#^Method Webforms_Model\\:\\:getDescription\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getEnabled\\(\\) should return string but returns mixed\\.$#',
+	'message' => '#^Method Webforms_Model\\:\\:getEnabled\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getId\\(\\) should return string but returns mixed\\.$#',
+	'message' => '#^Method Webforms_Model\\:\\:getId\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getOwnerId\\(\\) should return string but returns mixed\\.$#',
+	'message' => '#^Method Webforms_Model\\:\\:getOwnerId\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getPublicId\\(\\) should return string but returns mixed\\.$#',
+	'message' => '#^Method Webforms_Model\\:\\:getPublicId\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getReturnUrl\\(\\) should return string but returns mixed\\.$#',
+	'message' => '#^Method Webforms_Model\\:\\:getReturnUrl\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getRoundrobin\\(\\) should return string but returns mixed\\.$#',
+	'message' => '#^Method Webforms_Model\\:\\:getRoundrobin\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getRoundrobinOwnerId\\(\\) should return string but returns mixed\\.$#',
+	'message' => '#^Method Webforms_Model\\:\\:getRoundrobinOwnerId\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getTargetModule\\(\\) should return string but returns mixed\\.$#',
+	'message' => '#^Method Webforms_Model\\:\\:getTargetModule\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -20798,13 +20702,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$fieldNames of method Webforms_Model\\:\\:setFields\\(\\) expects array\\<int\\|string, string\\>, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$fieldNames of method Webforms_Model\\:\\:setFields\\(\\) expects array\\<int\\|string, string\\>, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$json of function json_decode expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$json of function json_decode expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -20816,7 +20720,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -20834,13 +20738,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$required of method Webforms_Model\\:\\:setFields\\(\\) expects array\\<string\\>, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$required of method Webforms_Model\\:\\:setFields\\(\\) expects array\\<string\\>, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$value of method Webforms_Model\\:\\:setFields\\(\\) expects array\\<string, mixed\\>, mixed given\\.$#',
+	'message' => '#^Parameter \\#3 \\$value of method Webforms_Model\\:\\:setFields\\(\\) expects array\\<string, mixed\\>, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -21140,13 +21044,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
@@ -21368,12 +21266,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkFlowScheduler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method WorkFlowScheduler\\:\\:getWorkflowQuery\\(\\) should return string but returns string\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkFlowScheduler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'emailoptout\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -21411,24 +21303,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function vtlib_isModuleActive expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkflowComponents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function getTranslatedString expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkflowComponents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getTabModuleName expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkflowComponents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$module of function getTranslatedString expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkflowComponents.php',
@@ -21812,7 +21686,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$crmid of function getSalesEntityType expects int\\|string, float\\|int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$crmid of function getSalesEntityType expects int\\|string\\|null, float\\|int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
@@ -21836,25 +21710,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int, float\\|int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int, string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int\\|string, float\\|int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
@@ -22088,18 +21944,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'email\' on true\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'name\' on true\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method getFileDetails\\(\\) on ModComments_Record_Model\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -22202,12 +22046,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -22304,12 +22142,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$user of method DateTimeField\\:\\:getDisplayDate\\(\\) expects Users\\|null, CRMEntity given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -22323,12 +22155,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$id of method CRMEntity\\:\\:trash\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$from_name of function send_mail expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
@@ -22425,30 +22251,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$ownerId of function vtws_getOwnerType expects int\\|string, float\\|int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',

@@ -26,9 +26,9 @@ require_once 'include/utils/VTCacheUtils.php';
   *   $attachment	-- whether we want to attach the currently selected file or all vtiger_files.[values = current,all] - optional
   *   $emailid		-- id of the email object which will be used to get the vtiger_attachments
   * @param string $module
-  * @param string $to_email
-  * @param string $from_name
-  * @param string $from_email
+  * @param string|null $to_email null は trim() で '' になり、宛先なしとして扱う
+  * @param string|null $from_name null は '' と同じく扱われる（ユーザー名・署名が見つからない）
+  * @param string|null $from_email null は '' と同じく、$from_name のユーザーのメールアドレスに置き換える
   * @param string $subject
   * @param string $contents
   * @param string $cc
@@ -88,7 +88,7 @@ function send_mail($module,$to_email,$from_name,$from_email,$subject,$contents,$
 	}
 	$mail = new PHPMailer();
 
-	setMailerProperties($mail,$subject,$contents,$from_email,$from_name,trim($to_email,","),$attachment,$emailid,$module,$logo);
+	setMailerProperties($mail,$subject,$contents,$from_email,$from_name,trim((string) $to_email,","),$attachment,$emailid,$module,$logo);
 	setCCAddress($mail,'cc',$cc);
 	setCCAddress($mail,'bcc',$bcc);
 	if(!empty($replyToEmail)) {
@@ -129,7 +129,7 @@ function send_mail($module,$to_email,$from_name,$from_email,$subject,$contents,$
   *	$name -- column name of the vtiger_users vtiger_table
   *	$val  -- column value
   * @param string $name
-  * @param int|string $val
+  * @param int|string|null $val null や '' は '' を返す
   * @return string|null
   */
 function getUserEmailId($name,$val)
@@ -164,8 +164,8 @@ function getUserEmailId($name,$val)
   *	$contents -- where we want to add the signature
   *	$fromname -- which user's signature will be added to the contents
   * @param string $contents
-  * @param string $fromname
-  * @param string $fromEmail
+  * @param string|null $fromname send_mail() の $from_name（null もありうる）
+  * @param string|null $fromEmail
   * @return string
   */
 function addSignature($contents, $fromname, $fromEmail = '') {
@@ -210,8 +210,8 @@ function addSignature($contents, $fromname, $fromEmail = '') {
   * @param PHPMailer $mail
   * @param string $subject
   * @param string $contents
-  * @param string $from_email
-  * @param string $from_name
+  * @param string|null $from_email
+  * @param string|null $from_name send_mail() の $from_name（null もありうる）
   * @param string $to_email
   * @param string $attachment
   * @param string $emailid
@@ -534,7 +534,7 @@ function getParentMailId($parentmodule,$parentid)
   *	return -- Mail error occured during the mail sending process
   * @param PHPMailer $mail
   * @param int|string $mail_status
-  * @param string $to
+  * @param string|null $to 未使用
   * @return int|string|false|null 送信エラーの種類（connect_host など）。当てはまらなければ null
   */
 function getMailError($mail,$mail_status,$to)

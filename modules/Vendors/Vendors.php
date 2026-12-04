@@ -17,6 +17,7 @@ class Vendors extends CRMEntity {
 	var $tab_name_index = Array('vtiger_crmentity'=>'crmid','vtiger_vendor'=>'vendorid','vtiger_vendorcf'=>'vendorid');
 	/**
 	 * Mandatory table for supporting custom fields.
+	 * @var array<int, string> [テーブル名, ID 列名]
 	 */
 	var $customFieldTable = Array('vtiger_vendorcf', 'vendorid');
 	var $column_fields = Array();

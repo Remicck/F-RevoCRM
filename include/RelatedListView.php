@@ -18,11 +18,11 @@ require_once("include/ListView/RelatedListViewSession.php");
 if(!function_exists('GetRelatedList')) {
 	/**
 	 * @param string $module
-	 * @param CRMEntity $focus
+	 * @param CRMEntity|string $focus 関連レコードを持たない呼び出し（CRMEntity::get_history など）は '' を渡す。中では使っていない
 	 * @param string $query
 	 * @param int|string $id
-	 * @return array<string, string>
-	 * @param string $relatedmodule
+	 * @return array{query: string}
+	 * @param string|null $relatedmodule vtlib_getModuleNameById() の結果をそのまま渡す呼び出しがある。中では使っていない
 	 * @param string $button
 	 * @param string $returnset
 	 * @param string $edit_val
@@ -51,7 +51,7 @@ if(!function_exists('GetHistory')) {
 /** Function to get related list entries in detailed array format
   * @param string $module -- modulename:: Type string
   * @param $relatedmodule -- relatedmodule:: Type string
-  * @param CRMEntity $focus -- focus:: Type object
+  * @param CRMEntity|string $focus -- focus:: Type object
   * @param string $query -- query:: Type string
   * @param $button -- buttons:: Type string
   * @param $returnset -- returnset:: Type string
@@ -60,8 +60,8 @@ if(!function_exists('GetHistory')) {
   * @param $del_val -- delete value:: Type string
   * @returns $related_entries -- related entires:: Type string array
   *
-  * @return array<string, string>
- * @param string $relatedmodule
+  * @return array{query: string}
+ * @param string|null $relatedmodule
  * @param string $button
  * @param string $returnset
  * @param string $edit_val

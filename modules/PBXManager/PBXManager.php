@@ -30,6 +30,7 @@ class PBXManager extends CRMEntity {
     var $db;
     var $table_name = 'vtiger_pbxmanager';
     var $table_index = 'pbxmanagerid';
+    /** @var array<int, string> [テーブル名, ID 列名] */
     var $customFieldTable = Array('vtiger_pbxmanagercf', 'pbxmanagerid');
     var $tab_name = Array('vtiger_crmentity', 'vtiger_pbxmanager', 'vtiger_pbxmanagercf');
     var $tab_name_index = Array(

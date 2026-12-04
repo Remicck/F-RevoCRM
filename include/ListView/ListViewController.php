@@ -32,7 +32,7 @@ class ListViewController {
 	protected $typeList;
 	/** @var array<string, array<int|string, string|null>> 担当者項目名 => ID => 名前 */
 	protected $ownerNameList;
-	/** @var Users */
+	/** @var Users|Users_Record_Model 使うのは id・roleid・currency_id プロパティだけで、どちらでも動く */
 	protected $user;
 	/** @var array<string, mixed> 項目名 => getAllPickListValues() の結果 */
 	protected $picklistValueMap;
@@ -43,7 +43,7 @@ class ListViewController {
 	/**
 	 * @param EnhancedQueryGenerator $generator
 	 * @param PearDatabase $db
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 */
 	public function __construct($db, $user, $generator) {
 		$this->queryGenerator = $generator;

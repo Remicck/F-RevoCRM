@@ -706,9 +706,12 @@ $__htmlpurifier_instance = false;
 /**
  * Purify (Cleanup) malicious snippets of code from the input
  *
+ * 配列は要素ごとに浄化した配列（$ignore なら元の配列）を返す。配列以外は HTMLPurifier の結果の文字列を返すが、
+ * $ignore（浄化しない）ときは、真と評価される値は str_replace() で文字列になり、偽と評価される値（null・0・false など）はそのまま返る。
+ *
  * @param mixed $input
  * @param bool $ignore Skip cleaning of the input
- * @return ($input is string ? string : ($input is array ? array<mixed> : mixed))
+ * @return ($input is array ? array<mixed> : ($input is string ? string : ($ignore is false ? string : string|int|float|bool|null)))
  */
 function vtlib_purify($input, $ignore = false) {
     global $__htmlpurifier_instance, $root_directory, $default_charset;

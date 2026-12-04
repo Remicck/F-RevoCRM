@@ -10,7 +10,7 @@
 
 /**
  * @param string $module
- * @param string $relatedmodule
+ * @param string|null $relatedmodule
  * @param CRMEntity|string $focus
  * @param string $query
  * @param string $button

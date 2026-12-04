@@ -19,6 +19,7 @@ class ServiceContracts extends CRMEntity {
 
 	/**
 	 * Mandatory table for supporting custom fields.
+	 * @var array<int, string> [テーブル名, ID 列名]
 	 */
 	var $customFieldTable = Array('vtiger_servicecontractscf', 'servicecontractsid');
 

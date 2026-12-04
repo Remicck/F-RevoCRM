@@ -55,6 +55,18 @@ class Vtiger_Base_Model {
 	 * @return bool
 	 */
 	public function has($key) {}
+
+	/**
+	 * 本体の PHPDoc は `@return Value for the given key`（mixed と解釈される）。
+	 * Vtiger_Util_Helper::validateStringForSql() に値を渡し、vtlib_purifyForSql() が真を返したときだけ
+	 * 値（英数字と _ . : - だけの値。get() の値をそのまま返すので数値・true もありうる）を返し、それ以外は false を返す。
+	 * 空の値も、vtlib_purifyForSql() が空の値をそのまま返して偽になるため false になる。
+	 *
+	 * @param string $key
+	 * @param bool $skipEmtpy
+	 * @return string|int|float|bool
+	 */
+	public function getForSql($key, $skipEmtpy=true) {}
 }
 
 
@@ -114,6 +126,24 @@ class Vtiger_Functions {
 	 * @return array<int, int|string>
 	 */
 	static function getAttachmentIds($crmid, $WsEntityId) {}
+
+	/**
+	 * 本体に PHPDoc が無い。小数点があれば末尾の 0 と小数点を削る。
+	 * strpos()・rtrim() に渡すだけなので、数値（strict_types なしで文字列に変換される）や
+	 * null（'' として扱われる。非推奨警告あり）も渡される。戻り値は常に rtrim() の文字列。
+	 *
+	 * @param string|int|float|null $value
+	 * @return string
+	 */
+	static function formatDecimal($value) {}
+
+	/**
+	 * 本体の PHPDoc は `@return Array` と `@return Boolean` の 2 行で、型が正しく読まれない。
+	 *
+	 * @param string $string "名前<メールアドレス>" の形式の文字列
+	 * @return array{name: string, email: string}|false 形式に合わないときは false
+	 */
+	static function extractNameEmail($string) {}
 }
 
 
@@ -160,3 +190,56 @@ abstract class Vtiger_Api_Controller {
 	protected function sendError($message, $httpStatusCode = 500) {}
 }
 
+
+class Vtiger_Record_Model extends Vtiger_Base_Model {
+	/**
+	 * 本体の PHPDoc は `@return <Number>`（型として読めない）。値は get('id') で、
+	 * DB から読んだ値は文字列、保存直後は int、未保存のレコードでは null。
+	 *
+	 * @return int|string|null
+	 */
+	public function getId() {}
+
+	/**
+	 * 本体の PHPDoc は `@return Vtiger_Record_Model or ...` で、サブクラスから呼んでも Vtiger_Record_Model と解釈されていた。
+	 * 実装は $this を返す。
+	 *
+	 * @param string $moduleName
+	 * @return $this
+	 */
+	public function setModule($moduleName) {}
+}
+
+
+class Vtiger_ListView_Model extends Vtiger_Base_Model {
+
+	/**
+	 * 本体の PHPDoc は書式が崩れていて読まれない（`/*` で始まる通常のコメント）。
+	 *
+	 * @return list<array<string, string>> linktype・linklabel・linkurl・linkicon を持つリンクの値
+	 */
+	public function getBasicLinks() {}
+
+	/**
+	 * 本体の PHPDoc は `@return type`（何でもよい型と解釈される）。
+	 * モジュールごとの ListView モデル（Vtiger_ListView_Model のサブクラス）に module を設定して返す。
+	 *
+	 * @param string $moduleName
+	 * @return Vtiger_ListView_Model
+	 */
+	public static function getCleanInstance($moduleName) {}
+}
+
+
+class Vtiger_Viewer {
+	/**
+	 * 本体に戻り値の PHPDoc が無い。$fetch なら描画結果の文字列（Smarty::fetch()）、
+	 * そうでなければ表示して true を返す。テンプレートが見つからないときは false。
+	 *
+	 * @param string $templateName
+	 * @param string $moduleName
+	 * @param bool $fetch
+	 * @return ($fetch is true ? string|false : bool)
+	 */
+	public function view($templateName, $moduleName='', $fetch=false) {}
+}

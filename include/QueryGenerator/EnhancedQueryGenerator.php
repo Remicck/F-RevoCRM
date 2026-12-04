@@ -20,7 +20,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 
 	/**
 	 * @param string $module
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 */
 	public function __construct($module, $user) {
 		parent::__construct($module, $user);
@@ -964,7 +964,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 	/**
 	 * Function get the date value and comparator
 	 * @param string $comparator - date comparator
-	 * @param int $value - date value
+	 * @param int|string $value - date value（日数・時間数。条件の値（文字列）がそのまま渡される）
 	 * @param string $type - date type D or DT
 	 * @param bool $queryGenerator - for querygenerator the format is different
 	 * @return array{comparator: string, date: string|array{string, string}}|'' with comparator and calculated date values
@@ -1064,7 +1064,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 	/**
 	 * Function to get the condition query for special date condtions
 	 * @param string $comparator
-	 * @param string $date or <array> $date - date value or array of dates for between condition 
+	 * @param string|list<string> $date - date value or array of dates for between condition（getSpecialDateConditionValue() の 'date'。'bw' のときは [開始, 終了] の配列か、"開始,終了" の文字列） 
 	 * @return string condition query
 	 */
 	static function getSpecialDateConditionQuery($comparator, $date) {

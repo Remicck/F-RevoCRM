@@ -652,14 +652,14 @@ class VTCacheUtils {
     static $_userSignature = array();
     /**
      * @return void
-     * @param string $userName
+     * @param string|null $userName null はキー '' として扱われる（send_mail() の送信者名が null のとき）
      * @param string $signature
      */
     public static function setUserSignature($userName, $signature) {
         self::$_userSignature[$userName] = $signature;
     }
     /**
-     * @param string $userName
+     * @param string|null $userName null はキー '' として扱われる（send_mail() の送信者名が null のとき）
      * @return string
      */
     public static function getUserSignature($userName) {
@@ -670,14 +670,14 @@ class VTCacheUtils {
     static $_userFullName = array();
     /**
      * @return void
-     * @param string $userName
+     * @param string|null $userName null はキー '' として扱われる（send_mail() の送信者名が null のとき）
      * @param string $fullName
      */
     public static function setUserFullName($userName, $fullName) {
         self::$_userFullName[$userName] = $fullName;
     }
     /**
-     * @param string $userName
+     * @param string|null $userName null はキー '' として扱われる（send_mail() の送信者名が null のとき）
      * @return string
      */
     public static function getUserFullName($userName) {

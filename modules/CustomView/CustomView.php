@@ -109,7 +109,7 @@ class CustomView extends CRMEntity {
 	/** To get the customViewId of the specified module
 	 * @param string $module -- The module Name:: Type String
 	 * @returns  customViewId :: Type Integer
-	 * @return mixed
+	 * @return int|string|null cvid（セッションの値・既定のビュー・DB の値。見つからなければ null）
 	 */
 	function getViewId($module) {
 		global $adb, $current_user;
@@ -166,7 +166,7 @@ class CustomView extends CRMEntity {
 	/**
 	 * @param string $viewname
 	 * @param string $module
-	 * @return mixed
+	 * @return string|int|null cvid（query_result() の値。見つからなければ null、$viewname が null なら 0）
 	 */
 	function getViewIdByName($viewname, $module) {
 		global $adb;
@@ -922,7 +922,7 @@ class CustomView extends CRMEntity {
 
 	/**
 	 * @param array<int|string, string|null> $dateFilterRow
-	 * @return array<string, mixed>
+	 * @return array{columnname: string|null, stdfilter: string|null, startdate?: string, enddate?: string} startdate・enddate は custom などで日付が空のときは無い
 	 */
 	function resolveDateFilterValue ($dateFilterRow) {
 		$stdfilterlist = array();
