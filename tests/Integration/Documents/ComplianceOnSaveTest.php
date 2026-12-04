@@ -127,7 +127,7 @@ final class ComplianceOnSaveTest extends DocumentsTestCase
     /**
      * 保存されている適合状態と不適合理由を返す
      *
-     * @return array{status:mixed,notes:mixed,checked_at:mixed}
+     * @return array{status:string|null,notes:string|null,checked_at:string|null}
      */
     private function complianceOf(int $notesId): array
     {
@@ -137,6 +137,7 @@ final class ComplianceOnSaveTest extends DocumentsTestCase
             [$notesId]
         );
         $row = $this->db->query_result_rowdata($result, 0);
+        $this->assertIsArray($row, '保存したドキュメントの行を取得できる');
 
         return [
             'status' => $row['compliance_status'],

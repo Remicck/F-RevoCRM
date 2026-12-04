@@ -102,11 +102,13 @@ final class DispatchTest extends TestCase
         $this->allowParallel();
         $dispatcher = new FR_CronDispatcher();
         $summary = $dispatcher->dispatch([$this->reload($this->taskA), $this->reload($this->taskB)]);
+        $skipped = $summary['skipped'];
+        self::assertIsArray($skipped);
 
         self::assertSame([$this->taskA], $summary['dispatched'], 'C1 実行時刻を迎えたタスクが振り分けられる');
         self::assertSame(
             'not due',
-            $summary['skipped'][$this->taskB] ?? null,
+            $skipped[$this->taskB] ?? null,
             'C2 実行時刻前のタスクは not due で除外される'
         );
 
@@ -140,11 +142,13 @@ final class DispatchTest extends TestCase
         $GLOBALS['cron_max_parallel'] = FR_CronDispatcher::countRunning();
         $dispatcher = new FR_CronDispatcher();
         $summary = $dispatcher->dispatch([$this->reload($this->taskA), $this->reload($this->taskB)]);
+        $skipped = $summary['skipped'];
+        self::assertIsArray($skipped);
 
         self::assertSame([], $summary['dispatched'], 'C3 空きスロットが無ければ振り分けない');
         self::assertSame(
             ['no free slot', 'no free slot'],
-            [$summary['skipped'][$this->taskA] ?? null, $summary['skipped'][$this->taskB] ?? null],
+            [$skipped[$this->taskA] ?? null, $skipped[$this->taskB] ?? null],
             'C3 no free slot として報告される'
         );
     }
@@ -166,15 +170,17 @@ final class DispatchTest extends TestCase
         $GLOBALS['cron_serial_tasks'] = [$this->taskA, $this->taskB];
         $dispatcher = new FR_CronDispatcher();
         $summary = $dispatcher->dispatch([$this->reload($this->taskA), $this->reload($this->taskB)]);
+        $skipped = $summary['skipped'];
+        self::assertIsArray($skipped);
 
         self::assertSame(
             'serial task already running',
-            $summary['skipped'][$this->taskB] ?? null,
+            $skipped[$this->taskB] ?? null,
             'C4 直列指定タスクが実行中なら他の直列タスクを振り分けない'
         );
         self::assertSame(
             'already running',
-            $summary['skipped'][$this->taskA] ?? null,
+            $skipped[$this->taskA] ?? null,
             'C7 実行中（自ホスト）のタスクは already running で除外される'
         );
     }
@@ -194,10 +200,12 @@ final class DispatchTest extends TestCase
         $this->allowParallel();
         $dispatcher = new FR_CronDispatcher();
         $summary = $dispatcher->dispatch([$this->reload($this->taskA)]);
+        $skipped = $summary['skipped'];
+        self::assertIsArray($skipped);
 
         self::assertSame(
             'running on ' . self::OTHER_HOST,
-            $summary['skipped'][$this->taskA] ?? null,
+            $skipped[$this->taskA] ?? null,
             'C8 実行中（他ホスト）のタスクは振り分けない'
         );
     }

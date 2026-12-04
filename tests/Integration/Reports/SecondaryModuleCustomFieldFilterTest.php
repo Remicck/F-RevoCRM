@@ -136,7 +136,7 @@ final class SecondaryModuleCustomFieldFilterTest extends ReportsTestCase
     }
 
     /**
-     * @param list<array<string, mixed>> $rows
+     * @param list<array<int|string, string|null>> $rows
      */
     private function assertOnlyMatchedContact(array $rows): void
     {

@@ -209,7 +209,7 @@ abstract class ReportsTestCase extends TestCase
     /**
      * SQL を実行し、全行を返す。SQL エラーはテスト失敗にする
      *
-     * @return list<array<string, mixed>>
+     * @return list<array<int|string, string|null>>
      */
     protected function fetchAll(string $sql): array
     {
@@ -220,7 +220,9 @@ abstract class ReportsTestCase extends TestCase
         } finally {
             $this->db->dieOnError = $dieOnError;
         }
-        self::assertNotFalse($result, 'レポートの SQL がエラーになった: ' . $this->db->database->ErrorMsg() . "\n" . $sql);
+        $connection = $this->db->database;
+        $errorMessage = $connection instanceof \ADOConnection ? $connection->ErrorMsg() : '';
+        self::assertNotFalse($result, 'レポートの SQL がエラーになった: ' . $errorMessage . "\n" . $sql);
 
         $rows = [];
         while ($row = $this->db->fetchByAssoc($result, -1, false)) {

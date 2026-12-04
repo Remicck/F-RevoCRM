@@ -88,6 +88,7 @@ final class DownloadAuditLogTest extends DocumentsTestCase
 
         // 添付ファイルのIDは crmentity のIDを使う（vtiger_attachments は crmid を参照する）
         $attachmentsId = $this->db->getUniqueID('vtiger_crmentity');
+        $this->assertIsInt($attachmentsId, '添付ファイルのIDを採番できる');
         $this->db->pquery(
             'INSERT INTO vtiger_crmentity (crmid, setype, description, createdtime, modifiedtime, smcreatorid, smownerid, deleted)
              VALUES (?, ?, ?, ?, ?, ?, ?, 0)',

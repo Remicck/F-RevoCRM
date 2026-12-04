@@ -398,7 +398,9 @@ final class BusinessDayTest extends DocumentsTestCase
             if (FR_BusinessDay::isBusinessDay($current)) {
                 $count++;
             }
-            $current = date('Y-m-d', strtotime($current . ' +1 day'));
+            $next = strtotime($current . ' +1 day');
+            $this->assertNotFalse($next, '翌日の日付を計算できる');
+            $current = date('Y-m-d', $next);
         }
 
         return $count;

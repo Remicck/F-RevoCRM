@@ -36,10 +36,10 @@ abstract class DocumentsTestCase extends TestCase
     /** F-RevoCRM の初期化を1度だけ行うためのフラグ */
     private static bool $initialized = false;
 
-    /** 退避したドキュメント設定 */
+    /** @var array<string, string|null> 退避したドキュメント設定 */
     private array $savedSettings = [];
 
-    /** 退避した週休の曜日 */
+    /** @var list<int> 退避した週休の曜日 */
     private array $savedWeeklyHolidays = [];
 
     protected PearDatabase $db;
@@ -362,6 +362,7 @@ abstract class DocumentsTestCase extends TestCase
         if ($result !== false) {
             for ($i = 0; $i < $this->db->num_rows($result); $i++) {
                 $row = $this->db->query_result_rowdata($result, $i);
+                $this->assertIsArray($row, 'フォルダの権限行を取得できる');
                 $rows[] = $row['permission_type'] . '/' . $row['target_type'] . '/'
                     . ($row['target_id'] === null ? '-' : $row['target_id']);
             }
@@ -439,7 +440,7 @@ abstract class DocumentsTestCase extends TestCase
     /**
      * ドキュメント設定を退避する
      *
-     * @return array<string,string>
+     * @return array<string,string|null>
      */
     protected function backupDocumentsSettings(): array
     {
@@ -448,7 +449,10 @@ abstract class DocumentsTestCase extends TestCase
         if ($result !== false) {
             for ($i = 0; $i < $this->db->num_rows($result); $i++) {
                 $row = $this->db->query_result_rowdata($result, $i);
-                $settings[$row['name']] = $row['value'];
+                $this->assertIsArray($row, 'ドキュメント設定の行を取得できる');
+                $name = $row['name'];
+                $this->assertIsString($name, 'ドキュメント設定の名前は文字列');
+                $settings[$name] = $row['value'];
             }
         }
 
@@ -458,7 +462,7 @@ abstract class DocumentsTestCase extends TestCase
     /**
      * 退避したドキュメント設定を書き戻す
      *
-     * @param array<string,string> $settings
+     * @param array<string,string|null> $settings
      */
     protected function restoreDocumentsSettings(array $settings): void
     {

@@ -111,7 +111,7 @@ final class CronSchedulerStabilityDatabaseTest extends TestCase
         return $output;
     }
 
-    /** @return array<string, mixed> 検証用タスクの行 */
+    /** @return array<int|string, string|null> 検証用タスクの行 */
     private function fetchTask(): array
     {
         $result = $this->db()->pquery('SELECT * FROM vtiger_cron_task WHERE name = ?', [self::TASK_NAME]);

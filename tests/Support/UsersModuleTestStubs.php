@@ -43,13 +43,13 @@ class UsersModuleTestDatabase extends PearDatabase
      * @param array<mixed> $params
      * @param bool $dieOnError
      * @param string $msg
-     * @return array<mixed>
+     * @return ADORecordSet_empty 結果は常に 0 件
      */
-    public function pquery($sql, $params = [], $dieOnError = false, $msg = ''): array
+    public function pquery($sql, $params = [], $dieOnError = false, $msg = ''): ADORecordSet_empty
     {
         $this->executed[] = ['sql' => $sql, 'params' => $params];
 
-        return [];
+        return new ADORecordSet_empty();
     }
 
     /**

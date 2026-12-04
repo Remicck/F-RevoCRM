@@ -94,7 +94,7 @@ final class SettingsScreenTest extends TestCase
      */
     private function saveViaSettings(array $values): void
     {
-        $record = Settings_CronTasks_Record_Model::getInstanceById($this->recordId, 'Settings:CronTasks');
+        $record = $this->loadCronRecord($this->recordId);
         foreach ($values as $field => $value) {
             $record->set($field, $value);
         }
@@ -105,7 +105,7 @@ final class SettingsScreenTest extends TestCase
     {
         $this->clearCronInstanceCache();
 
-        return Settings_CronTasks_Record_Model::getInstanceById($this->recordId, 'Settings:CronTasks');
+        return $this->loadCronRecord($this->recordId);
     }
 
     public function test_J1_周期の変更で次回実行予定が引き直される(): void
@@ -290,7 +290,7 @@ final class SettingsScreenTest extends TestCase
             'retry_timeout'  => 0,
         ]);
 
-        $display = $this->record()->getDisplayValue('retry_timeout');
+        $display = $this->displayString($this->record(), 'retry_timeout');
         self::assertStringStartsWith('01:00', $display, 'J5 未設定なら既定値を表示する');
         self::assertStringContainsString('(', $display, 'J5 未設定なら「既定」の注記を添える');
     }
@@ -310,7 +310,7 @@ final class SettingsScreenTest extends TestCase
         $record = $this->record();
         self::assertSame('DEAD', $record->getRuntimeState(), 'J6 プロセスが無い実行中タスクの実行状態は DEAD');
 
-        $display = $record->getDisplayValue('status');
+        $display = $this->displayString($record, 'status');
         self::assertStringContainsString('label-danger', $display, 'J6 ステータス列が異常を強調表示する');
         self::assertStringNotContainsString(
             '>' . vtranslate('LBL_RUNNING', 'Settings:CronTasks') . '<',
@@ -321,7 +321,7 @@ final class SettingsScreenTest extends TestCase
         $this->setCols($this->taskName, ['status' => Vtiger_Cron::$STATUS_ENABLED]);
         self::assertStringContainsString(
             'label-success',
-            $this->record()->getDisplayValue('status'),
+            $this->displayString($this->record(), 'status'),
             'J6 有効なタスクは通常表示'
         );
     }
@@ -333,7 +333,7 @@ final class SettingsScreenTest extends TestCase
             'run_at_minutes' => 3 * 60 + 30,
             'frequency'      => 86400,
         ]);
-        self::assertStringContainsString('03:30', $this->record()->getDisplayValue('frequency'), 'J7 毎日実行なら時刻を表示する');
+        self::assertStringContainsString('03:30', $this->displayString($this->record(), 'frequency'), 'J7 毎日実行なら時刻を表示する');
 
         $this->setCols($this->taskName, [
             'schedule_type'   => 'weekly',
@@ -341,7 +341,7 @@ final class SettingsScreenTest extends TestCase
             'run_on_weekdays' => '1',
             'frequency'       => 604800,
         ]);
-        $display = $this->record()->getDisplayValue('frequency');
+        $display = $this->displayString($this->record(), 'frequency');
         self::assertStringContainsString(vtranslate('LBL_MONDAY', 'Settings:CronTasks'), $display, 'J7 毎週実行なら曜日を表示する');
         self::assertStringContainsString('09:00', $display, 'J7 毎週実行なら時刻を表示する');
 
@@ -352,14 +352,14 @@ final class SettingsScreenTest extends TestCase
             'run_on_day'      => 15,
             'frequency'       => 2592000,
         ]);
-        $display = $this->record()->getDisplayValue('frequency');
+        $display = $this->displayString($this->record(), 'frequency');
         self::assertStringContainsString('15', $display, 'J7 毎月実行なら日を表示する');
         self::assertStringContainsString('02:00', $display, 'J7 毎月実行なら時刻を表示する');
 
         $this->setCols($this->taskName, ['run_on_day' => Vtiger_Cron::RUN_ON_LAST_DAY_OF_MONTH]);
         self::assertStringContainsString(
             vtranslate('LBL_LAST_DAY_OF_MONTH', 'Settings:CronTasks'),
-            $this->record()->getDisplayValue('frequency'),
+            $this->displayString($this->record(), 'frequency'),
             'J7 月末指定なら「月末」と表示する'
         );
 
@@ -383,7 +383,7 @@ final class SettingsScreenTest extends TestCase
             'frequency'       => 604800,
         ]);
 
-        $display = $this->record()->getDisplayValue('frequency');
+        $display = $this->displayString($this->record(), 'frequency');
         $monday = vtranslate('LBL_MONDAY', 'Settings:CronTasks');
         $wednesday = vtranslate('LBL_WEDNESDAY', 'Settings:CronTasks');
         $friday = vtranslate('LBL_FRIDAY', 'Settings:CronTasks');
@@ -406,7 +406,7 @@ final class SettingsScreenTest extends TestCase
 
         $record = $this->record();
         foreach (['laststart' => '14:30', 'lastend' => '14:31', 'next_run_at' => '15:30'] as $field => $expectedTime) {
-            $display = $record->getDisplayValue($field);
+            $display = $this->displayString($record, $field);
             self::assertStringContainsString('2026', $display, 'J9 ' . $field . ' に年が含まれる');
             self::assertStringContainsString('08', $display, 'J9 ' . $field . ' に月が含まれる');
             self::assertStringContainsString($expectedTime, $display, 'J9 ' . $field . ' に時刻 ' . $expectedTime . ' が含まれる');

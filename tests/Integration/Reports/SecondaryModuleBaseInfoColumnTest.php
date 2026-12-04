@@ -299,8 +299,8 @@ final class SecondaryModuleBaseInfoColumnTest extends ReportsTestCase
     /**
      * テストで投入した顧客担当者の行だけを、姓をキーにして返す
      *
-     * @param list<array<string, mixed>> $rows
-     * @return array<string, array<string, mixed>>
+     * @param list<array<int|string, string|null>> $rows
+     * @return array<string, array<int|string, string|null>>
      */
     private function rowsByLastname(array $rows): array
     {

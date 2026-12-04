@@ -115,7 +115,7 @@ final class RecentActivitiesOrderTest extends TestCase
 
         $oldest = $this->lastOf($records);
         $this->assertTrue($oldest->isCreate(), '一覧の末尾は作成の履歴になる');
-        $this->assertSame(self::FIRST_ID, (int) $oldest->get('id'));
+        $this->assertSame(self::FIRST_ID, self::idOf($oldest));
     }
 
     /**
@@ -187,7 +187,16 @@ final class RecentActivitiesOrderTest extends TestCase
      */
     private function idsOf(array $records): array
     {
-        return array_map(static fn ($record) => (int) $record->get('id'), array_values($records));
+        return array_map(static fn (ModTracker_Record_Model $record): int => self::idOf($record), array_values($records));
+    }
+
+    /** 履歴の id を整数で取り出す。数値でなければテストを失敗させる */
+    private static function idOf(ModTracker_Record_Model $record): int
+    {
+        $id = $record->get('id');
+        self::assertIsNumeric($id, '履歴の id は数値');
+
+        return (int) $id;
     }
 
     /**

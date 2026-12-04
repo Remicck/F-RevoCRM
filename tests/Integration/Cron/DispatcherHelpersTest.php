@@ -256,7 +256,9 @@ final class DispatcherHelpersTest extends TestCase
         $dispatcher->releaseLock();
         self::assertTrue($dispatcher->acquireLock(), 'M7 解放後に再取得できる');
         $dispatcher->releaseLock();
-        self::assertNull($dispatcher->releaseLock(), 'M7 解放を 2 回呼んでも壊れない');
+        $dispatcher->releaseLock();
+        self::assertTrue($dispatcher->acquireLock(), 'M7 解放を 2 回呼んでも壊れない');
+        $dispatcher->releaseLock();
     }
 
     public function test_M10_describe_が返す配列の形(): void
@@ -288,10 +290,10 @@ final class DispatcherHelpersTest extends TestCase
             'last_heartbeat' => $now,
         ]);
         $this->clearCronInstanceCache();
-        $record = Settings_CronTasks_Record_Model::getInstanceById($id, 'Settings:CronTasks');
+        $record = $this->loadCronRecord($id);
 
         self::assertSame('REMOTE', $record->getRuntimeState(), 'M13 実行状態は REMOTE');
-        $display = $record->getDisplayValue('status');
+        $display = $this->displayString($record, 'status');
         self::assertStringContainsString('app01', $display, 'M13 サーバー名を表示に添える');
         self::assertStringNotContainsString('<script>', $display, 'M13 記号は取り除く（HTML を混ぜない）');
 
@@ -301,12 +303,12 @@ final class DispatcherHelpersTest extends TestCase
         // ここでは変換の影響を受けない文字だけで確かめる。
         $this->setCols($name, ['owner_host' => 'app01; rm -rf /x']);
         $this->clearCronInstanceCache();
-        $dirty = Settings_CronTasks_Record_Model::getInstanceById($id, 'Settings:CronTasks');
+        $dirty = $this->loadCronRecord($id);
         self::assertSame('app01rm-rfx', $this->invokeProtectedString($dirty, 'getSafeOwnerHost'), 'M13 ホスト名から記号と空白を落とす');
 
         $this->setCols($name, ['owner_host' => 'app-01.example.com']);
         $this->clearCronInstanceCache();
-        $clean = Settings_CronTasks_Record_Model::getInstanceById($id, 'Settings:CronTasks');
+        $clean = $this->loadCronRecord($id);
         self::assertSame('app-01.example.com', $this->invokeProtectedString($clean, 'getSafeOwnerHost'), 'M13 通常のホスト名はそのまま通す');
 
         // ハートビート途絶
@@ -317,10 +319,10 @@ final class DispatcherHelpersTest extends TestCase
         // getRuntimeState() は Vtiger_Cron::getInstance() を通るためプロセス内キャッシュが効く。
         // 実際の画面は 1 リクエストにつき 1 回しか読まないので、新しいリクエストを模して捨てる。
         $this->clearCronInstanceCache();
-        $stale = Settings_CronTasks_Record_Model::getInstanceById($id, 'Settings:CronTasks');
+        $stale = $this->loadCronRecord($id);
 
         self::assertSame('STALE', $stale->getRuntimeState(), 'M13 ハートビート途絶なら STALE');
-        self::assertStringContainsString('label-warning', $stale->getDisplayValue('status'), 'M13 STALE は注意として強調する');
+        self::assertStringContainsString('label-warning', $this->displayString($stale, 'status'), 'M13 STALE は注意として強調する');
     }
 
     public function test_M18_ログ保持世代数の表示(): void
@@ -330,21 +332,21 @@ final class DispatcherHelpersTest extends TestCase
 
         $this->setCols($name, ['log_retention_count' => null]);
         $this->clearCronInstanceCache();
-        $record = Settings_CronTasks_Record_Model::getInstanceById($id, 'Settings:CronTasks');
+        $record = $this->loadCronRecord($id);
         self::assertStringStartsWith(
             (string) FR_CronDispatcher::getLogRetentionCount(),
-            $record->getDisplayValue('log_retention_count'),
+            $this->displayString($record, 'log_retention_count'),
             'M18 未設定なら既定値と注記を出す'
         );
 
         $this->setCols($name, ['log_retention_count' => 5]);
         $this->clearCronInstanceCache();
-        $record = Settings_CronTasks_Record_Model::getInstanceById($id, 'Settings:CronTasks');
+        $record = $this->loadCronRecord($id);
         self::assertSame('5', $record->getDisplayValue('log_retention_count'), 'M18 指定した世代数をそのまま出す');
 
         $this->setCols($name, ['log_retention_count' => 0]);
         $this->clearCronInstanceCache();
-        $record = Settings_CronTasks_Record_Model::getInstanceById($id, 'Settings:CronTasks');
+        $record = $this->loadCronRecord($id);
         self::assertSame(
             vtranslate('LBL_LOG_RETENTION_UNLIMITED', 'Settings:CronTasks'),
             $record->getDisplayValue('log_retention_count'),
@@ -399,12 +401,12 @@ final class DispatcherHelpersTest extends TestCase
 
         $this->setCols($name, ['schedule_type' => Vtiger_Cron::SCHEDULE_DAILY, 'run_at_minutes' => 3 * 60]);
         $this->clearCronInstanceCache();
-        $record = Settings_CronTasks_Record_Model::getInstanceById($id, 'Settings:CronTasks');
+        $record = $this->loadCronRecord($id);
         self::assertCount(12, $this->invokeProtectedArray($view, 'getMinuteChoices', [$record]), 'M16 分の候補は 5 分刻みで 12 個');
 
         $this->setCols($name, ['run_at_minutes' => 3 * 60 + 7]);
         $this->clearCronInstanceCache();
-        $record = Settings_CronTasks_Record_Model::getInstanceById($id, 'Settings:CronTasks');
+        $record = $this->loadCronRecord($id);
         $minutes = $this->invokeProtectedArray($view, 'getMinuteChoices', [$record]);
         self::assertCount(13, $minutes, 'M16 5 分刻みでない現在値を候補に足す');
         self::assertContains('07', $minutes, 'M16 現在値（07）が候補に含まれる');

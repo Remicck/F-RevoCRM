@@ -534,10 +534,12 @@ final class Utf8mb4ConversionTest extends TestCase
         $migration = new Utf8mb4Migration();
         $method = new \ReflectionMethod($migration, 'tryQueryQuietly');
 
-        $this->db()->database->StartTrans();
+        $connection = $this->db()->database;
+        self::assertInstanceOf(\ADOConnection::class, $connection, '15 前提: データベースに接続している');
+        $connection->StartTrans();
         $error = $method->invoke($migration, 'ALTER DATABASE `__frtest_no_such_db__` CHARACTER SET utf8mb4');
-        $transOk = $this->db()->database->_transOK;
-        $this->db()->database->CompleteTrans();
+        $transOk = $connection->_transOK;
+        $connection->CompleteTrans();
 
         self::assertNotNull($error, '15 前提: 失敗するクエリを使っている');
         self::assertTrue($transOk, '15 握り潰したはずの失敗でトランザクションが失敗扱いになり、台帳に記録されなくなる');

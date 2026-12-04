@@ -241,6 +241,28 @@ trait CronTestSupport
         return Vtiger_Cron::getInstance($name);
     }
 
+    /**
+     * 管理画面のレコードモデルを取り出す。取り出せなければテストを失敗させる。
+     *
+     * @param int|string $recordId
+     */
+    protected function loadCronRecord($recordId): \Settings_CronTasks_Record_Model
+    {
+        $record = \Settings_CronTasks_Record_Model::getInstanceById($recordId, 'Settings:CronTasks');
+        \PHPUnit\Framework\Assert::assertInstanceOf(\Settings_CronTasks_Record_Model::class, $record);
+
+        return $record;
+    }
+
+    /** 管理画面の表示値を文字列で取り出す。文字列でなければテストを失敗させる */
+    protected function displayString(\Settings_CronTasks_Record_Model $record, string $fieldName): string
+    {
+        $display = $record->getDisplayValue($fieldName);
+        \PHPUnit\Framework\Assert::assertIsString($display, $fieldName . ' の表示値は文字列');
+
+        return $display;
+    }
+
     /** Vtiger_Cron のプロセス内キャッシュを捨てる（新しいリクエストを模す） */
     protected function clearCronInstanceCache(): void
     {
