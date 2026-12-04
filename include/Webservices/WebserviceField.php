@@ -22,7 +22,7 @@ class WebserviceField{
 	private $blockName;
 	/** @var bool */
 	private $nullable;
-	/** @var mixed */
+	/** @var string|null vtiger_field.defaultvalue の列の値、または DB の列の既定値 */
 	private $default;
 	/** @var string */
 	private $tableName;
@@ -73,6 +73,18 @@ class WebserviceField{
 	private $readOnly = 0;
 	/** @var bool|int */
 	private $isunique = 0;
+
+	// 次のプロパティは、参照先モジュールの項目を一覧で扱うときに EnhancedQueryGenerator が設定する
+	/** @var string|null 項目のモジュール名（参照元の項目では参照先のモジュール名） */
+	public $moduleName;
+	/** @var WebserviceField|null 参照先モジュールの項目のときの、参照元の項目 */
+	public $parentReferenceField;
+	/** @var string|null 参照先モジュールの項目のときの名前（"(参照元の項目 ; (モジュール) 項目)"） */
+	public $referenceFieldName;
+	/** @var string|null 参照先モジュールの項目のときのラベル（"参照元のラベル-項目のラベル"） */
+	public $referenceFieldLabel;
+	/** @var bool|null 参照先モジュールの名前の項目のときは true */
+	public $isNameField;
 
 	/**
 	 * @param PearDatabase $adb
@@ -133,7 +145,9 @@ class WebserviceField{
 		$this->readOnly = $readOnly;
 
 		if(array_key_exists('defaultvalue', $row)) {
-			$this->setDefault($row['defaultvalue']);
+			/** @var string|null $defaultValue vtiger_field.defaultvalue の列の値 */
+			$defaultValue = $row['defaultvalue'];
+			$this->setDefault($defaultValue);
 		}
 	}
 
@@ -232,7 +246,7 @@ class WebserviceField{
 	}
 
 	/**
-	 * @return mixed
+	 * @return string|null
 	 */
 	public function getDefault(){
 		if($this->dataFromMeta !== true && $this->explicitDefaultValue !== true){
@@ -316,7 +330,7 @@ class WebserviceField{
 	}
 
 	/**
-	 * @param mixed $value
+	 * @param string|null $value
 	 * @return void
 	 */
 	public function setDefault($value){

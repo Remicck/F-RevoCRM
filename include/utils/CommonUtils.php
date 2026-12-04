@@ -72,7 +72,7 @@ function popup_from_html($string, $encode = true) {
 }
 
 /**
- * @param int|string $id
+ * @param int|string|null $id null や存在しないユーザー ID は null を返す
  * @return numeric-string|null
  */
 function fetchCurrency($id) {
@@ -98,8 +98,8 @@ function getTabid($module) {
 
 /**
  * @param bool $onlyactive
- * @param int|string $tabid
- * @param string $fieldname
+ * @param int|string|null $tabid 空のときは $fieldname を項目 ID として探す。見つからなければ false
+ * @param string|null $fieldname
  * @return int|string|false
  */
 function getFieldid($tabid, $fieldname, $onlyactive = true) {
@@ -349,9 +349,9 @@ function create_parenttab_data_file() {
 
 /**
  * @param bool $compute
- * @param string $module
- * @param array<int|string>|int|string $ids_list
- * @return array<int|string, string|null>
+ * @param string|null $module null（や空文字）のときは、$compute なら null を返す（Vtiger_Functions::computeCRMRecordLabels() が何も返さない）
+ * @param array<int|string|null>|int|string|null $ids_list
+ * @return ($compute is false ? array<int|string, string|null> : ($module is null ? null : array<int|string, string|null>))
  */
 function getEntityName($module, $ids_list, $compute=true) {
 	if ($compute) {
@@ -392,10 +392,10 @@ function getTemplateDetails($templateid) {
 
 /**
  * 	This function is used to merge the Template Details with the email description
- *  @param string $description
- *  @param string $parent_type
+ *  @param string|null $description null は空文字と同じに扱われる
+ *  @param string $parent_type null は EmailTemplate の処理で WebServiceException になるため受け付けない
  * 	return string $description - Returns description, merged with the input template.
- * @param int|string $id
+ * @param int|string|null $id null のときは該当レコードなしとして扱われる
  * @param bool $removeTags
  * @return string
  */
@@ -609,7 +609,7 @@ function isFileAccessible($filepath) {
 }
 
 /** Function to get the ActivityType for the given entity id
- *  @param int|string $id
+ *  @param int|string|null $id null は該当なしとして null を返す
  *  return the activity type for the given id
  * @return string|null
  */
@@ -619,7 +619,7 @@ function getActivityType($id) {
 
 /**
  * Function to get owner name either user or group
- * @param int|string $id
+ * @param int|string|null $id null は該当なしとして null を返す
  * @return string|null
  */
 function getOwnerName($id) {

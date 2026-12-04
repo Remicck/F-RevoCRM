@@ -37,6 +37,20 @@ require_once 'includes/runtime/Cache.php';
 // User is used to store customer information.
 /** Main class for the user module
  *
+ * 次はユーザーの項目の値。retrieveCurrentUserInfoFromFile() などが column_fields と同じ値を動的プロパティとして入れる。
+ * 実プロパティとして宣言すると、Users_Record_Model::getInstanceFromUserObject()（get_object_vars で写す）を通して
+ * Users_Record_Model::get()（プロパティを先に見る）の結果が変わるため、宣言せずに型だけを書く。
+ *
+ * @property string|null $first_name 名
+ * @property string|null $last_name 姓
+ * @property string|null $roleid ロール ID
+ * @property string|null $hour_format 時刻の表示形式（'12' / '24'）
+ * @property string|null $callduration 通話の既定の長さ（分）
+ * @property string|null $othereventduration その他の活動の既定の長さ（分）
+ * @property string|null $theme テーマ名
+ * @property string|null $currency_id 通貨 ID
+ * @property string|null $language 言語（'ja_jp' など）
+ * @property string|null $phone_crm_extension PBXManager の内線番号
  */
 class Users extends CRMEntity {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した

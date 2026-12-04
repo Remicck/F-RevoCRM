@@ -529,7 +529,7 @@ function getColumnFields($module)
 }
 
 /** Function to get a users's mail id
-  * @param int|string $userid -- userid :: Type integer
+  * @param int|string|null $userid -- userid :: Type integer（null・空文字は null を返す）
     * @returns $email -- email :: Type string
       * @return string|null
        */
@@ -1762,7 +1762,7 @@ function getRelationTables($module,$secmodule){
   * @param string $module
   * @param string $return_module
   * @param CRMEntity $focus
-  * @param int|string $return_id
+  * @param int|string|null $return_id 空のときは関連の解除でなくレコードを削除する
   * @return void
   */
 function DeleteEntity($module,$return_module,$focus,$record,$return_id) {
@@ -2088,11 +2088,11 @@ function getValidDBInsertDateValue($value) {
 		}
 
 /**
- * @param string $value
+ * @param string|null $value null は trim() で '' と同じに扱われる
  * @return string|null
  */
 function getValidDBInsertDateTimeValue($value) {
-	$value = trim($value);
+	$value = trim((string)$value);
 	$valueList = explode(' ',$value);
     //checking array count = 3 if datatime format is 12hr.
 	if(php7_count($valueList) == 2 || php7_count($valueList) == 3) {

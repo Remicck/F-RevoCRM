@@ -143,11 +143,11 @@ function vtws_getUserWebservicesGroups($tabId,$user){
 }
 
 /**
- * @param string $elementid
+ * @param string|null $elementid null は explode() で空文字と同じに扱われる（[''] を返す）
  * @return list<string>
  */
 function vtws_getIdComponents($elementid){
-	return explode("x",$elementid);
+	return explode("x",(string)$elementid);
 }
 
 /**

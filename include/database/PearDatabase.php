@@ -719,7 +719,7 @@ class PearDatabase{
     /**
      * @template TResult of ADORecordSet|ADORecordSet_empty|false|''|null
      * @param TResult $result
-     * @return int|null 結果が空（false など）のときは未定義の変数を返すため null
+     * @return (TResult is ADORecordSet|ADORecordSet_empty ? int : null) 結果が空（false など）のときは null
      */
     function getRowCount(&$result){
 		global $log;
@@ -733,7 +733,7 @@ class PearDatabase{
     /**
      * @template TResult of ADORecordSet|ADORecordSet_empty|false|''|null
      * @param TResult $result
-     * @return int|null 結果が空（false など）のときは null
+     * @return (TResult is ADORecordSet|ADORecordSet_empty ? int : null) 結果が空（false など）のときは null
      */
     function num_rows(&$result) {
 		return $this->getRowCount($result);

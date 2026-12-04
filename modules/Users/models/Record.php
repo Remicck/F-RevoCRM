@@ -27,6 +27,7 @@ use Webauthn\AttestationStatement\NoneAttestationStatementSupport;
  * @property string $email1
  * @property string $language
  * @property string $time_zone
+ * @property string|null $phone_crm_extension PBXManager の内線番号（getInstanceFromUserObject() で写したときだけある）
  * @property string $date_format
  * @property string $roleid
  * @property int|string $currency_id

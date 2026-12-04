@@ -163,9 +163,9 @@ class Users_Privileges_Model extends Users_Record_Model {
 
 	/**
 	 * Function to check permission for a Module/Action/Record
-	 * @param string $moduleName
+	 * @param string|null $moduleName null は有効なモジュールでないため false を返す
 	 * @param string $actionName
-	 * @param int|string|false $record
+	 * @param int|string|false|null $record false・null はレコードを指定しないのと同じ
 	 * @return bool
 	 */
 	public static function isPermitted($moduleName, $actionName, $record=false) {

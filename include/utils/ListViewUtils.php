@@ -710,7 +710,7 @@ function decode_emptyspace_html($str){
 }
 
 /**
- * @param string|null $str DB の列の値（NULL の列は null）も渡される
+ * @param int|float|string|bool|null $str DB の列の値（NULL の列は null）や数値も渡される。中で (string) にする
  * @return string
  */
 function decode_html($str) {
@@ -737,7 +737,7 @@ function popup_decode_html($str) {
 
 //function added to check the text length in the listview.
 /**
- * @param string $field_val
+ * @param string|null $field_val null は preg_replace() などで '' と同じに扱われる
  * @return string|null
  */
 function textlength_check($field_val) {
@@ -840,7 +840,7 @@ function getRecordRangeMessage($listResult, $limitStartRecord, $totalRows = '') 
  * @param string $query
  * @param string $module
  * @param string $scope
- * @return string|null
+ * @return string
  */
 function listQueryNonAdminChange($query, $module, $scope = '') {
 	$instance = CRMEntity::getInstance($module);

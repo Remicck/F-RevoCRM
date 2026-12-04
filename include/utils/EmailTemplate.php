@@ -24,7 +24,7 @@ class EmailTemplate {
 	protected $rawDescription;
 	/** @var string|null */
 	protected $processedDescription;
-	/** @var int|string */
+	/** @var int|string|null null のときは該当レコードなしとして扱われる */
 	protected $recordId;
 	/** @var bool */
 	protected $processed;
@@ -45,8 +45,8 @@ class EmailTemplate {
 
 	/**
 	 * @param string $module
-	 * @param int|string $recordId
-	 * @param string $description
+	 * @param int|string|null $recordId
+	 * @param string|null $description
 	 * @param Users $user
 	 */
 	public function __construct($module, $description, $recordId, $user) {
@@ -59,11 +59,12 @@ class EmailTemplate {
 
 	/**
 	 * @return void
-	 * @param string $description
+	 * @param string|null $description null は preg_replace() で空文字と同じに扱われる
 	 */
 	public function setDescription($description) {
         // Because if we have two dollars like this "$$" it's not working because it'll be like escape char
-        $description = preg_replace("/\\$\\$/","$ $",$description);
+        // null は以前も preg_replace() が空文字として扱っていた
+        $description = preg_replace("/\\$\\$/","$ $",(string)$description);
 		$this->rawDescription = $description;
 		$this->processedDescription = $description;
         $result = preg_match_all("/\\$(?:[a-zA-Z0-9]+)-(?:[a-zA-Z0-9]+)(?:_[a-zA-Z0-9]+)?(?::[a-zA-Z0-9]+)?(?:_[a-zA-Z0-9]+)*\\$/", (string)$this->rawDescription, $matches);

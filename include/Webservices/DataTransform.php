@@ -381,9 +381,10 @@
         }
 
 		/**
-		 * @param array<string, mixed> $row
+		 * 受け取った配列（または CRMEntity::$column_fields の TrackableObject）の値を書き換えて返す
+		 * @param array<string, mixed>|TrackableObject $row
 		 * @param EntityMeta $meta
-		 * @return array<string, mixed>
+		 * @return ($row is TrackableObject ? TrackableObject : array<string, mixed>)
 		 */
 		static function sanitizeDateFieldsForInsert($row,$meta){
 			global $current_user;
@@ -400,9 +401,10 @@
 		}
 
 		/**
-		 * @param array<string, mixed> $row
+		 * 受け取った配列（または CRMEntity::$column_fields の TrackableObject）の値を書き換えて返す
+		 * @param array<string, mixed>|TrackableObject $row
 		 * @param EntityMeta $meta
-		 * @return array<string, mixed>
+		 * @return ($row is TrackableObject ? TrackableObject : array<string, mixed>)
 		 */
 		static function sanitizeCurrencyFieldsForInsert($row,$meta){
 			global $current_user;

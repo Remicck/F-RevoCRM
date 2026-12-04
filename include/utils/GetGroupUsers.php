@@ -22,14 +22,14 @@ class GetGroupUsers {
 	var $group_users = array();
 	/** @var array<int|string, list<int|string|null>> */
 	var $group_subgroups = array();
-	/** @var array<int|string, int|string> */
+	/** @var array<int|string, int|string|null> */
 	static $groupIdsList = array();
 
 	/** to get all the vtiger_users and vtiger_groups of the specified group
 	 * @params $groupId --> Group Id :: Type Integer
 	 * @returns the vtiger_users present in the group in the variable $parent_groups of the class
 	 * @returns the sub vtiger_groups present in the group in the variable $group_subgroups of the class
-	 * @param int|string $groupid
+	 * @param int|string|null $groupid null（グループ ID が未設定）のときは該当なしとして扱われる
 	 * @return void
 	 */
 	function getAllUsersInGroup($groupid) {

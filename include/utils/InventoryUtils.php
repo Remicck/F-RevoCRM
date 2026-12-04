@@ -159,7 +159,7 @@ function getPrdReOrderLevel($product_id)
 }
 
 /**	function to get the taxid
- *	@param string $type - tax type (VAT or Sales or Service)
+ *	@param string|null $type - tax type（null は該当なしとして null を返す） (VAT or Sales or Service)
  *	return int   $taxid - taxid corresponding to the Tax type from vtiger_inventorytaxinfo vtiger_table
  *	@return string|null
  */
@@ -176,7 +176,7 @@ function getTaxId($type)
 }
 
 /**	function to get the taxpercentage
- *	@param string $type       - tax type (VAT or Sales or Service)
+ *	@param string|null $type       - tax type（null は該当なしとして null を返す） (VAT or Sales or Service)
  *	return int $taxpercentage - taxpercentage corresponding to the Tax type from vtiger_inventorytaxinfo vtiger_table
  *	@return string|null
  */
@@ -195,8 +195,8 @@ function getTaxPercentage($type)
 }
 
 /**	function to get the product's taxpercentage
- *	@param string $type       - tax type (VAT or Sales or Service)
- *	@param int|string $productid id - productid to which we want the tax percentage
+ *	@param string|null $type       - tax type (VAT or Sales or Service)（null は該当なしとして扱われる）
+ *	@param int|string|null $productid id - productid to which we want the tax percentage
  *	@param string $default id - if 'default' then first look for product's tax percentage and product's tax is empty then it will return the default configured tax percentage, else it will return the product's tax (not look for default value)
  *	return int $taxpercentage - taxpercentage corresponding to the Tax type from vtiger_inventorytaxinfo vtiger_table
  *	@return array{percentage: mixed, regions: mixed}
@@ -363,7 +363,7 @@ function getAllTaxes($available='all', $sh='',$mode='',$id='')
 
 
 /**	Function used to get all the tax details which are associated to the given product
- *	@param int|string $productid - product id to which we want to get all the associated taxes
+ *	@param int|string|null $productid - product id to which we want to get all the associated taxes（空・null のときは空の配列を返す）
  *	@param string $available - available or empty or available_associated where as default is all, if available then the taxes which are available now will be returned, if all then all taxes will be returned otherwise if the value is available_associated then all the associated taxes even they are not available and all the available taxes will be retruned
  *	@return array<int, array{productid: string|null, taxid: string|null, taxname: string|null, taxlabel: string|null, percentage: string|null, deleted: string|null, method: string|null, type: string|null, regions: mixed, compoundon: mixed, productregions: mixed}> $tax_details - tax details as a array with productid, taxid, taxname, percentage and deleted
  */
@@ -939,8 +939,8 @@ function getInventoryTaxType($module, $id)
 
 /**	function used to get the price type for the entity (PO, SO, Quotes or Invoice)
  *	@param string $module - module name
- *	@param int $id - id of the PO or SO or Quotes or Invoice
- *	@return array<string, string|null> currency info of the given entity
+ *	@param int|string|null $id - id of the PO or SO or Quotes or Invoice（null は該当なしとして各値が null になる）
+ *	@return array{currency_id: string|null, conversion_rate: string|null, currency_name: string|null, currency_code: string|null, currency_symbol: string|null} currency info of the given entity
  */
 function getInventoryCurrencyInfo($module, $id)
 {
@@ -1057,7 +1057,7 @@ function getAllCurrencies($available='available') {
 }
 
 /**	Function used to get all the price details for different currencies which are associated to the given product
- *	@param int|string $productid - product id to which we want to get all the associated prices
+ *	@param int|string|null $productid - product id to which we want to get all the associated prices（空・null のときは作成画面用にユーザーの通貨から求める）
  *  @param float|string|null $unit_price decimal - Unit price of the product
  *  @param string $available - available or available_associated where as default is available, if available then the prices in the currencies which are available now will be returned, otherwise if the value is available_associated then prices of all the associated currencies will be retruned
  *  @param string $itemtype
@@ -1196,8 +1196,8 @@ function getProductBaseCurrency($productid,$module='Products') {
 }
 
 /**	Function used to get the conversion rate for the product base currency with respect to the CRM base currency
- *	@param int|string $productid - product id for which we want to get the conversion rate of the base currency
- *  @param string $mode - Mode in which the function is called
+ *	@param int|string|null $productid - product id for which we want to get the conversion rate of the base currency（$mode が 'edit' のときだけ使う）
+ *  @param string|null $mode - Mode in which the function is called（'edit' 以外・null はユーザーの通貨から求める）
  * @param string $module
  *  @return int|float $conversion_rate - conversion rate of the base currency for the given product based on the CRM base currency
  */

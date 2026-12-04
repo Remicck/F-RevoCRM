@@ -88,7 +88,7 @@ function getConvertSoToInvoice($focus,$so_focus,$soid)
 * Return type is an object array
 * @param CRMEntity|Vtiger_Record_Model $focus 在庫系モジュールのレコードの CRMEntity（Products の getDetailsForInventoryModule() からはレコードモデル）
 * @param string $module
- * @param int|string $seid
+ * @param int|string|null $seid null は既定値の空文字と同じく、該当レコードなしとして扱われる
  * @param string|false $refModuleName
  * @return array<int, array<string, mixed>>
  */

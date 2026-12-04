@@ -122,6 +122,8 @@ class CRMEntity {
 	public $sortby_fields;
 	/** @var array<int, string>|null [テーブル名, ID 列名]（既定値は null。カスタム項目テーブルを持たないモジュールは設定しない） */
 	public $customFieldTable;
+	/** @var bool|null 在庫系の行の保存の後のイベントで、新規作成として扱うときに true（VtigerInventoryOperation が設定する） */
+	public $newDelta;
 	/** @var array<string, array<int|string, string>> 項目ラベル => [テーブル名 => 列名]（vtlib で生成したモジュールは [テーブル名, 列名] のリスト形式） */
 	public $list_fields;
 	/** @var array<string, string> */
@@ -3531,12 +3533,13 @@ class CRMEntity {
 	/**
 	 * @param string $query
 	 * @param string $scope
-	 * @return string|null
+	 * @return string
 	 */
 	public function listQueryNonAdminChange($query, $scope = '') {
 		//make the module base table as left hand side table for the joins,
 		//as mysql query optimizer puts crmentity on the left side and considerably slow down
-		$query = preg_replace('/\s+/', ' ', $query);
+		// このパターン（u 修飾子なし）では preg_replace() は失敗せず、null を返さない
+		$query = (string) preg_replace('/\s+/', ' ', $query);
 		if (strripos($query, ' WHERE ') !== false) {
 			vtlib_setup_modulevars($this->moduleName, $this);
 			$query = str_ireplace(' where ', " WHERE ", $query);

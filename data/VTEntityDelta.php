@@ -189,7 +189,7 @@ class VTEntityDelta extends VTEventHandler {
 	 * @param string $moduleName
 	 * @param string $fieldName
 	 * @param string|int $recordId
-	 * @param string|null $fieldValue 「～に変更された」条件の値。null なら変更されたかだけを見る
+	 * @param int|float|string|bool|null $fieldValue 「～に変更された」条件の値（ワークフローの条件の JSON の値なので数値なども来る）。null なら変更されたかだけを見る
 	 * @param bool $isCheckOrg 保存前（ID."_org"）のデータと比べるか
 	 * @return bool
 	 */
@@ -212,7 +212,7 @@ class VTEntityDelta extends VTEventHandler {
 			$fieldDelta_currentValue = explode(' |##| ', $fieldDelta['currentValue']);
 			$result = !empty(array_diff($fieldDelta_oldValue, $fieldDelta_currentValue)) || !empty(array_diff($fieldDelta_currentValue, $fieldDelta_oldValue));
 			if ($fieldValue !== NULL) { //$fieldValueは「～に変更された」条件のとき
-				$fieldValue = explode(' |##| ', $fieldValue);
+				$fieldValue = explode(' |##| ', (string) $fieldValue);
 				$result = $result && (empty(array_diff($fieldValue, $fieldDelta_currentValue)) && empty(array_diff($fieldDelta_currentValue, $fieldValue)));
 			}
 		} else {

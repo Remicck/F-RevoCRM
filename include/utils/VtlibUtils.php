@@ -44,7 +44,7 @@ function vtiger_imageurl($imagename, $themename) {
 
 /**
  * Get module name by id.
- * @param int|string $tabid
+ * @param int|string|null $tabid null は該当なしとして null を返す
  * @return string|null
  */
 function vtlib_getModuleNameById($tabid) {
@@ -103,7 +103,7 @@ function vtlib_prefetchModuleActiveInfo($force = true) {
 
 /**
  * Check if module is set active (or enabled)
- * @param string $module
+ * @param string|null $module null や登録の無いモジュール名は false を返す
  * @return bool
  */
 function vtlib_isModuleActive($module) {
