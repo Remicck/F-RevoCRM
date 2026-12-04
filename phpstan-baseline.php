@@ -11258,24 +11258,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/views/SubProductsPopup.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'test/product/\' and array\\<mixed\\>\\|string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/CreatePDF.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Vtiger_InventoryPDFController\\:\\:loadRecord\\(\\) expects string, array\\<mixed\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/CreatePDF.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$recordId of function getModuleSequenceNumber expects string, array\\<mixed\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/CreatePDF.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$_REQUEST in isset\\(\\) always exists and is not nullable\\.$#',
 	'identifier' => 'isset.variable',
 	'count' => 1,
@@ -15776,24 +15758,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'test/product/\' and array\\<mixed\\>\\|string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/CreatePDF.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Vtiger_InventoryPDFController\\:\\:loadRecord\\(\\) expects string, array\\<mixed\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/CreatePDF.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$recordId of function getModuleSequenceNumber expects string, array\\<mixed\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/CreatePDF.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$entries_list might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -15822,72 +15786,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/RecycleBin/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always false\\.$#',
-	'identifier' => 'booleanNot.alwaysFalse',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 4 might not exist on \'All\'\\|non\\-empty\\-list\\<string\\>\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getPrimaryColumns_AdvFilterHTML expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getSecondaryColumns_AdvFilterHTML expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportid of class Reports constructor expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportid of method Reports\\:\\:getAdvancedFilterList\\(\\) expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, list\\<mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of && is always false\\.$#',
-	'identifier' => 'booleanAnd.alwaysFalse',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$report_std_filter might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$selected in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/AdvancedFilter.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$queryid of function insertAdvFilter expects int\\|string, int\\|false given\\.$#',
@@ -16146,66 +16044,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method assign\\(\\) on an unknown class vtigerCRM_Smarty\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 12,
-	'path' => __DIR__ . '/modules/Reports/ReportSharing.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method display\\(\\) on an unknown class vtigerCRM_Smarty\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportSharing.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class vtigerCRM_Smarty not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportSharing.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$current_language might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportSharing.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$recordid might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportSharing.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method assign\\(\\) on an unknown class vtigerCRM_Smarty\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method display\\(\\) on an unknown class vtigerCRM_Smarty\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class vtigerCRM_Smarty not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportid of class Reports constructor expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$current_language might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportType.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot cast mixed to float\\.$#',

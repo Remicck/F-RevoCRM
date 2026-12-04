@@ -53,6 +53,14 @@ parameters:
             # - include/ChartUtils.php: 読み込んでいるのは modules/Reports/*.php_deprecated（読み込まれない）だけで、
             #   依存先の PEAR Image_Graph も同梱されていない
             - include/ChartUtils.php
+            # - 次のファイルは public/index.php（クラス名で処理を振り分ける）から到達せず、どこからも読み込まれていない。
+            #   Reports の 3 つは存在しないクラス vtigerCRM_Smarty を使う vtiger 5 時代の画面。
+            #   CreatePDF.php は actions/ExportPDF.php に置き換わった古い PDF 出力。
+            - modules/Reports/ReportSharing.php
+            - modules/Reports/ReportType.php
+            - modules/Reports/AdvancedFilter.php
+            - modules/Invoice/CreatePDF.php
+            - modules/Quotes/CreatePDF.php
         # テスト用に本物と同名のクラス（Vtiger_Record_Model・Users_Record_Model など）を
         # class_exists() で無いときだけ定義するスタブ。解析・クラス探索に含めると、PHPStan が
         # 本物の代わりにこちらを使い、アプリ全体で「未定義のメソッド」などの誤った指摘が出る。
