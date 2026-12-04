@@ -18,7 +18,7 @@ use Tests\Support\WebauthnTestVectors;
 use Users_MultiFactorAuthentication_Helper;
 use Users_PublicKeyCredentialSourceRepository_Model;
 use Users_Record_Model;
-use Webauthn\PublicKeyCredentialSource;
+use Webauthn\CredentialRecord;
 
 /**
  * パスキーの資格情報を vtiger_user_credentials（passkey_credential は MySQL の JSON 型）に保存し、
@@ -117,7 +117,7 @@ final class PasskeyCredentialStorageTest extends TestCase
             self::USER_ID,
             'admin'
         );
-        self::assertInstanceOf(PublicKeyCredentialSource::class, $source);
+        self::assertInstanceOf(CredentialRecord::class, $source);
         Users_Record_Model::getInstanceById(self::USER_ID, 'Users')
             ->passkeyRegisterUserCredential(self::DEVICE_PREFIX . 'registered', $source);
 

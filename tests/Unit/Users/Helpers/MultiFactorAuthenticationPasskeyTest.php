@@ -18,14 +18,14 @@ use Tests\Support\PasskeyTestCase;
 use Tests\Support\WebauthnTestVectors;
 use Users_MultiFactorAuthentication_Helper;
 use Users_Record_Model;
-use Webauthn\PublicKeyCredentialSource;
+use Webauthn\CredentialRecord;
 
 require_once dirname(__DIR__, 4) . '/tests/Support/PasskeyTestCase.php';
 
 /**
  * パスキー（WebAuthn）の登録とログインの検証（Users_MultiFactorAuthentication_Helper）。
  *
- * - passkeyRegisterVerifyKey(): 登録応答を検証し、保存する資格情報（PublicKeyCredentialSource）を返す。失敗は false
+ * - passkeyRegisterVerifyKey(): 登録応答を検証し、保存する資格情報（3.3.12 は PublicKeyCredentialSource、5.x は CredentialRecord）を返す。失敗は false
  * - passkeyLoginVerifyKey(): 認証応答を、保存済みの資格情報で検証する。成功は null（return が無い）、失敗は false
  *   （呼び出し側の MultiFactorAuthLogin は `!== false` で成功と判定している）
  *
@@ -46,7 +46,7 @@ final class MultiFactorAuthenticationPasskeyTest extends PasskeyTestCase
     {
         $source = $this->register(WebauthnTestVectors::registrationCredential(['signCount' => 0]));
 
-        self::assertInstanceOf(PublicKeyCredentialSource::class, $source, implode("\n", $this->logger->errors));
+        self::assertInstanceOf(CredentialRecord::class, $source, implode("\n", $this->logger->errors));
         self::assertSame([
             'publicKeyCredentialId' => WebauthnTestVectors::CREDENTIAL_ID,
             'credentialPublicKey' => WebauthnTestVectors::cosePublicKey(),
@@ -62,14 +62,14 @@ final class MultiFactorAuthenticationPasskeyTest extends PasskeyTestCase
     {
         $source = $this->register(WebauthnTestVectors::registrationCredential(['signCount' => 7]));
 
-        self::assertInstanceOf(PublicKeyCredentialSource::class, $source, implode("\n", $this->logger->errors));
+        self::assertInstanceOf(CredentialRecord::class, $source, implode("\n", $this->logger->errors));
         self::assertSame(7, self::sourceFields($source)['counter']);
     }
 
     public function test_登録_保存するJSONは今の形式(): void
     {
         $source = $this->register(WebauthnTestVectors::registrationCredential());
-        self::assertInstanceOf(PublicKeyCredentialSource::class, $source, implode("\n", $this->logger->errors));
+        self::assertInstanceOf(CredentialRecord::class, $source, implode("\n", $this->logger->errors));
 
         Users_Record_Model::getInstanceById(self::USER_ID, 'Users')->passkeyRegisterUserCredential('my device', $source);
 
@@ -107,7 +107,7 @@ final class MultiFactorAuthenticationPasskeyTest extends PasskeyTestCase
             self::USER_NAME
         );
 
-        self::assertInstanceOf(PublicKeyCredentialSource::class, $result, implode("\n", $this->logger->errors));
+        self::assertInstanceOf(CredentialRecord::class, $result, implode("\n", $this->logger->errors));
     }
 
     public function test_登録_ユーザー検証のフラグが無くても通る(): void
@@ -118,7 +118,7 @@ final class MultiFactorAuthenticationPasskeyTest extends PasskeyTestCase
             'flags' => WebauthnTestVectors::FLAG_UP | WebauthnTestVectors::FLAG_AT,
         ]));
 
-        self::assertInstanceOf(PublicKeyCredentialSource::class, $source, implode("\n", $this->logger->errors));
+        self::assertInstanceOf(CredentialRecord::class, $source, implode("\n", $this->logger->errors));
     }
 
     public function test_登録_ユーザー検証のフラグがあっても通る(): void
@@ -127,7 +127,7 @@ final class MultiFactorAuthenticationPasskeyTest extends PasskeyTestCase
             'flags' => WebauthnTestVectors::FLAG_UP | WebauthnTestVectors::FLAG_UV | WebauthnTestVectors::FLAG_AT,
         ]));
 
-        self::assertInstanceOf(PublicKeyCredentialSource::class, $source, implode("\n", $this->logger->errors));
+        self::assertInstanceOf(CredentialRecord::class, $source, implode("\n", $this->logger->errors));
     }
 
     public function test_登録_localhostはhttpでも通る(): void
@@ -138,7 +138,7 @@ final class MultiFactorAuthenticationPasskeyTest extends PasskeyTestCase
             'rpId' => 'localhost',
         ]));
 
-        self::assertInstanceOf(PublicKeyCredentialSource::class, $source, implode("\n", $this->logger->errors));
+        self::assertInstanceOf(CredentialRecord::class, $source, implode("\n", $this->logger->errors));
     }
 
     public function test_登録_rpIdはSERVER_NAMEで決まる(): void
@@ -146,7 +146,7 @@ final class MultiFactorAuthenticationPasskeyTest extends PasskeyTestCase
         $_SERVER['HTTP_HOST'] = 'login.example.org';
         $source = $this->register(WebauthnTestVectors::registrationCredential());
 
-        self::assertInstanceOf(PublicKeyCredentialSource::class, $source, implode("\n", $this->logger->errors));
+        self::assertInstanceOf(CredentialRecord::class, $source, implode("\n", $this->logger->errors));
     }
 
     public function test_登録_サブドメインのオリジンは通る(): void
@@ -155,7 +155,7 @@ final class MultiFactorAuthenticationPasskeyTest extends PasskeyTestCase
             'origin' => 'https://www.crm.example.com',
         ]));
 
-        self::assertInstanceOf(PublicKeyCredentialSource::class, $source, implode("\n", $this->logger->errors));
+        self::assertInstanceOf(CredentialRecord::class, $source, implode("\n", $this->logger->errors));
     }
 
     /**
@@ -224,7 +224,7 @@ final class MultiFactorAuthenticationPasskeyTest extends PasskeyTestCase
 
         $source = $this->register(WebauthnTestVectors::registrationCredential(['credentialId' => str_repeat("\x22", 16)]));
 
-        self::assertInstanceOf(PublicKeyCredentialSource::class, $source, implode("\n", $this->logger->errors));
+        self::assertInstanceOf(CredentialRecord::class, $source, implode("\n", $this->logger->errors));
         self::assertSame(str_repeat("\x22", 16), self::sourceFields($source)['publicKeyCredentialId']);
     }
 
@@ -276,7 +276,7 @@ final class MultiFactorAuthenticationPasskeyTest extends PasskeyTestCase
     {
         $_SESSION['registration_userid'] = self::USER_ID;
         $source = $this->register(WebauthnTestVectors::registrationCredential());
-        self::assertInstanceOf(PublicKeyCredentialSource::class, $source, implode("\n", $this->logger->errors));
+        self::assertInstanceOf(CredentialRecord::class, $source, implode("\n", $this->logger->errors));
         Users_Record_Model::getInstanceById(self::USER_ID, 'Users')->passkeyRegisterUserCredential('my device', $source);
         unset($_SESSION['registration_userid']);
 

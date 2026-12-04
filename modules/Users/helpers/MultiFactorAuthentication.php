@@ -1,29 +1,26 @@
 <?php
 use Cose\Algorithm\Manager;
 use Cose\Algorithm\Signature\ECDSA;
-use Cose\Algorithm\Signature\EdDSA;
 use Cose\Algorithm\Signature\RSA;
+use Webauthn\PublicKeyCredential;
 use Webauthn\PublicKeyCredentialCreationOptions;
 use Webauthn\PublicKeyCredentialParameters;
 use Webauthn\AuthenticatorSelectionCriteria;
 use Webauthn\AuthenticatorAttestationResponseValidator;
 use Webauthn\AuthenticatorAttestationResponse;
 use Webauthn\AuthenticatorAssertionResponse;
-use Webauthn\AttestationStatement\AttestationObjectLoader;
-use Webauthn\PublicKeyCredentialLoader;
-use Webauthn\PublicKeyCredentialSource;
+use Webauthn\CeremonyStep\CeremonyStepManagerFactory;
+use Webauthn\CredentialRecord;
+use Webauthn\Denormalizer\WebauthnSerializerFactory;
 use Webauthn\PublicKeyCredentialRequestOptions;
-use Webauthn\AuthenticationExtensions\ExtensionOutputCheckerHandler;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Nyholm\Psr7Server\ServerRequestCreator;
 use Webauthn\AttestationStatement\AttestationStatementSupportManager;
 use Webauthn\AttestationStatement\NoneAttestationStatementSupport;
-use Webauthn\TokenBinding\TokenBindingNotSupportedHandler;
 use Webauthn\AuthenticatorAssertionResponseValidator;
 use Webauthn\PublicKeyCredentialUserEntity;
 use Webauthn\PublicKeyCredentialRpEntity;
-use Symfony\Component\HttpFoundation\Request;
-use Webauthn\PublicKeyCredentialDescriptor; 
+use Webauthn\PublicKeyCredentialDescriptor;
 
 use PragmaRX\Google2FA\Google2FA;
 
@@ -101,84 +98,58 @@ class Users_MultiFactorAuthentication_Helper {
         }
 
         try {
-            $attestationStatementSupportManager = new AttestationStatementSupportManager();
-            $attestationStatementSupportManager->add(new NoneAttestationStatementSupport());
-            
-            $attestationObjectLoader = new AttestationObjectLoader($attestationStatementSupportManager);
-            $publicKeyCredentialLoader = new PublicKeyCredentialLoader($attestationObjectLoader);
-            $publicKeyCredential = $publicKeyCredentialLoader->load(json_encode($credential));
+            $attestationStatementSupportManager = AttestationStatementSupportManager::create([
+                new NoneAttestationStatementSupport(),
+            ]);
+            $publicKeyCredential = self::loadPublicKeyCredential($credential, $attestationStatementSupportManager);
 
-            $authenticatorAssertionResponse = $publicKeyCredential->getResponse();
+            $authenticatorAssertionResponse = $publicKeyCredential->response;
             if (!$authenticatorAssertionResponse instanceof AuthenticatorAssertionResponse) {
                 $log->error("Invalid credential response type");
                 return false;
             }
 
-            $psr17Factory = new Psr17Factory();
-            $creator = new ServerRequestCreator(
-                $psr17Factory, // ServerRequestFactory
-                $psr17Factory, // UriFactory
-                $psr17Factory, // UploadedFileFactory
-                $psr17Factory  // StreamFactory
-            );
-
             $publicKeyCredentialSourceRepository = new Users_PublicKeyCredentialSourceRepository_Model();
-            $userEntity = new PublicKeyCredentialUserEntity(
-                $username,
-                $userid,
-                $username
+            $userEntity = PublicKeyCredentialUserEntity::create(
+                (string) $username,
+                (string) $userid,
+                (string) $username
             );
 
-            $serverRequest = $creator->fromGlobals();
+            // ユーザーの資格情報を allowCredentials にする
+            $allowCredentialDescriptors = self::credentialDescriptors(
+                $publicKeyCredentialSourceRepository->findAllForUserEntity($userEntity)
+            );
 
-            $excludeCredentials  = $publicKeyCredentialSourceRepository->findAllForUserEntity($userEntity);
-            if (!is_array($excludeCredentials)) {
-                $excludeCredentials = [];
+            $authenticatorAssertionResponseValidator = AuthenticatorAssertionResponseValidator::create(
+                self::createCeremonyStepManagerFactory($attestationStatementSupportManager)->requestCeremony()
+            );
+
+            // rpId は渡さず、リクエストの Host で決める。
+            // 3.3.12 では rpId に SERVER_NAME を渡していたが、userVerification に null を渡すと rpId も null になり、
+            // リクエストの Host が使われていた。同じ動作にするため
+            $publicKeyCredentialRequestOptions = PublicKeyCredentialRequestOptions::create(
+                (string) self::decodeChallenge($challenge),
+                null,
+                $allowCredentialDescriptors,
+                null,
+                60000
+            );
+
+            $publicKeyCredentialSource = $publicKeyCredentialSourceRepository->findOneByCredentialId($publicKeyCredential->rawId);
+            if ($publicKeyCredentialSource === null) {
+                $log->error("User credential error: The credential ID is invalid.");
+                return false;
             }
 
-            // PublicKeyCredentialDescriptor配列に変換
-            $excludeCredentialDescriptors = [];
-            foreach ($excludeCredentials as $credential) {
-                if ($credential instanceof PublicKeyCredentialSource) {
-                    $excludeCredentialDescriptors[] = new PublicKeyCredentialDescriptor(
-                        'public-key',
-                        $credential->getPublicKeyCredentialId()
-                    );
-                }
-            }
-
-            $coseAlgorithmManager = new Manager();
-            $coseAlgorithmManager->add(new ECDSA\ES256());
-            $coseAlgorithmManager->add(new RSA\RS256());
-
-            $publicKeyCredentialSourceRepository = new Users_PublicKeyCredentialSourceRepository_Model();
-            $authenticatorAssertionResponseValidator = new AuthenticatorAssertionResponseValidator(
-                $publicKeyCredentialSourceRepository,
-                new TokenBindingNotSupportedHandler(),
-                new ExtensionOutputCheckerHandler(),
-                $coseAlgorithmManager,
-                null,
-                null
-            );
-            
-            $publicKeyCredentialRequestOptions = new PublicKeyCredentialRequestOptions(
-                self::decodeChallenge($challenge),
-                60000,
-                $_SERVER['SERVER_NAME'], 
-                $excludeCredentialDescriptors,
-                null,
-                null
-            );
-
-            $publicKeyCredentialSource = $authenticatorAssertionResponseValidator->check(
-                $publicKeyCredential->getRawId(),
+            $authenticatorAssertionResponseValidator->check(
+                $publicKeyCredentialSource,
                 $authenticatorAssertionResponse,
                 $publicKeyCredentialRequestOptions,
-                $serverRequest,
-                null,
-                ['localhost']
+                self::requestHost(),
+                null
             );
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $errMsg = "User credential error: "
                         .$e->getMessage().":".$e->getTraceAsString();
             $log->error($errMsg);
@@ -197,101 +168,175 @@ class Users_MultiFactorAuthentication_Helper {
         }
 
         try {
-            // The manager will receive data to load and select the appropriate 
-            $attestationStatementSupportManager = new AttestationStatementSupportManager();
-            $attestationStatementSupportManager->add(new NoneAttestationStatementSupport());
-            
-            $attestationObjectLoader = new AttestationObjectLoader($attestationStatementSupportManager);
-            $publicKeyCredentialLoader = new PublicKeyCredentialLoader($attestationObjectLoader);
-            $publicKeyCredential = $publicKeyCredentialLoader->load(json_encode($credential));
+            // The manager will receive data to load and select the appropriate
+            $attestationStatementSupportManager = AttestationStatementSupportManager::create([
+                new NoneAttestationStatementSupport(),
+            ]);
+            $publicKeyCredential = self::loadPublicKeyCredential($credential, $attestationStatementSupportManager);
 
-            $authenticatorAttestationResponse = $publicKeyCredential->getResponse();
-            if (!$authenticatorAttestationResponse instanceof Webauthn\AuthenticatorAttestationResponse) {
+            $authenticatorAttestationResponse = $publicKeyCredential->response;
+            if (!$authenticatorAttestationResponse instanceof AuthenticatorAttestationResponse) {
                 $log->error("Invalid credential response type");
                 return false;
             }
 
-            $psr17Factory = new Psr17Factory();
-            $creator = new ServerRequestCreator(
-                $psr17Factory, // ServerRequestFactory
-                $psr17Factory, // UriFactory
-                $psr17Factory, // UploadedFileFactory
-                $psr17Factory  // StreamFactory
-            );
-
             $publicKeyCredentialSourceRepository = new Users_PublicKeyCredentialSourceRepository_Model();
-            $userEntity = new PublicKeyCredentialUserEntity(
-                $username,
-                $userid,
-                $username
+            $userEntity = PublicKeyCredentialUserEntity::create(
+                (string) $username,
+                (string) $userid,
+                (string) $username
             );
 
-            $serverRequest = $creator->fromGlobals();
-            $relyingrpEntityParty = new PublicKeyCredentialRpEntity(
+            $serverName = $_SERVER['SERVER_NAME'] ?? null;
+            $relyingrpEntityParty = PublicKeyCredentialRpEntity::create(
                 'F-RevoCRM', // The application name
-                $_SERVER['SERVER_NAME']
+                is_string($serverName) ? $serverName : null
             );
-            $tokenBindingHandler = new TokenBindingNotSupportedHandler();
-            $extensionOutputCheckerHandler = new ExtensionOutputCheckerHandler();
-            $pubKeyCredParams = 
+            $pubKeyCredParams =
             [
-                new PublicKeyCredentialParameters("public-key", -7), // ES256
-                new PublicKeyCredentialParameters("public-key", -8), // EdDSA
-                new PublicKeyCredentialParameters("public-key", -257), // RS256
+                PublicKeyCredentialParameters::create("public-key", -7), // ES256
+                PublicKeyCredentialParameters::create("public-key", -8), // EdDSA
+                PublicKeyCredentialParameters::create("public-key", -257), // RS256
             ];
-            $excludeCredentials  = $publicKeyCredentialSourceRepository->findAllForUserEntity($userEntity);
-            if (!is_array($excludeCredentials)) {
-                $excludeCredentials = [];
-            }
-
-            // PublicKeyCredentialDescriptor配列に変換
-            $excludeCredentialDescriptors = [];
-            foreach ($excludeCredentials as $credential) {
-                if ($credential instanceof PublicKeyCredentialSource) {
-                    $excludeCredentialDescriptors[] = new PublicKeyCredentialDescriptor(
-                        'public-key',
-                        $credential->getPublicKeyCredentialId()
-                    );
-                }
-            }
-            $authenticatorSelection = new AuthenticatorSelectionCriteria(
-                AuthenticatorSelectionCriteria::AUTHENTICATOR_ATTACHMENT_PLATFORM,
-                AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_REQUIRED,
-                AuthenticatorSelectionCriteria::RESIDENT_KEY_REQUIREMENT_DISCOURAGED
+            $excludeCredentialDescriptors = self::credentialDescriptors(
+                $publicKeyCredentialSourceRepository->findAllForUserEntity($userEntity)
             );
-                
-            $publicKeyCredentialCreationOptions = new PublicKeyCredentialCreationOptions(
+            // 3.3.12 のときは引数の位置がずれていて（2 番目に USER_VERIFICATION_REQUIREMENT_REQUIRED、
+            // 3 番目に RESIDENT_KEY_REQUIREMENT_DISCOURAGED を渡していた）、requireResidentKey が true、
+            // userVerification が discouraged になっていた。登録の検証が同じ結果になるよう、その値をそのまま指定する
+            // （userVerification が required でないため、ユーザー検証のフラグが無い応答も通る）
+            $authenticatorSelection = AuthenticatorSelectionCriteria::create(
+                AuthenticatorSelectionCriteria::AUTHENTICATOR_ATTACHMENT_PLATFORM,
+                AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_DISCOURAGED,
+                AuthenticatorSelectionCriteria::RESIDENT_KEY_REQUIREMENT_REQUIRED
+            );
+
+            $publicKeyCredentialCreationOptions = PublicKeyCredentialCreationOptions::create(
                 $relyingrpEntityParty,
                 $userEntity,
-                self::decodeChallenge($challenge),
+                (string) self::decodeChallenge($challenge),
                 $pubKeyCredParams,
-                60000,
+                $authenticatorSelection,
+                PublicKeyCredentialCreationOptions::ATTESTATION_CONVEYANCE_PREFERENCE_NONE,
                 $excludeCredentialDescriptors,
-                $authenticatorSelection
+                60000
             );
 
-            $authenticatorAttestationResponseValidator = new AuthenticatorAttestationResponseValidator(
-                $attestationStatementSupportManager,
-                $publicKeyCredentialSourceRepository,
-                $tokenBindingHandler,
-                $extensionOutputCheckerHandler
+            $authenticatorAttestationResponseValidator = AuthenticatorAttestationResponseValidator::create(
+                self::createCeremonyStepManagerFactory($attestationStatementSupportManager)->creationCeremony()
             );
 
             $publicKeyCredentialSource = $authenticatorAttestationResponseValidator->check(
                 $authenticatorAttestationResponse,
                 $publicKeyCredentialCreationOptions,
-                $serverRequest,
-                ['localhost']
+                self::requestHost()
             );
 
+            // 登録済みの資格情報 ID は登録しない（3.3.12 では検証の中で確かめていた）
+            if ($publicKeyCredentialSourceRepository->findOneByCredentialId($publicKeyCredentialSource->publicKeyCredentialId) !== null) {
+                $log->error("User credential error: The credential ID already exists.");
+                return false;
+            }
+
             return $publicKeyCredentialSource; // 検証成功
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             global $log;
             $errMsg = "User credential error: "
                         .$e->getMessage().":".$e->getTraceAsString();
             $log->error($errMsg);
             return false; // 検証失敗
         }
+    }
+
+    /**
+     * ブラウザから受け取った資格情報（配列）を読み込む
+     *
+     * 登録の画面は rawId・clientDataJSON・attestationObject を通常の base64（btoa）で送ってくる。
+     * 新しいライブラリは clientDataJSON などを base64url（パディングなし）でしか受け付けないため、
+     * 3.3.12 と同じく両方を受け付けるよう、base64url にそろえてから読み込む。
+     *
+     * @param mixed $credential
+     */
+    private static function loadPublicKeyCredential($credential, AttestationStatementSupportManager $attestationStatementSupportManager): PublicKeyCredential
+    {
+        if (!is_array($credential)) {
+            throw new InvalidArgumentException('Invalid credential');
+        }
+        $normalized = $credential;
+        foreach (['id', 'rawId'] as $key) {
+            if (isset($credential[$key]) && is_string($credential[$key])) {
+                $normalized[$key] = self::toBase64Url($credential[$key]);
+            }
+        }
+        if (isset($credential['response']) && is_array($credential['response'])) {
+            $response = $credential['response'];
+            foreach (['clientDataJSON', 'attestationObject', 'authenticatorData', 'signature', 'userHandle'] as $key) {
+                if (isset($response[$key]) && is_string($response[$key])) {
+                    $response[$key] = self::toBase64Url($response[$key]);
+                }
+            }
+            $normalized['response'] = $response;
+        }
+
+        $serializer = (new WebauthnSerializerFactory($attestationStatementSupportManager))->create();
+
+        return $serializer->deserialize(
+            json_encode($normalized, JSON_THROW_ON_ERROR),
+            PublicKeyCredential::class,
+            'json'
+        );
+    }
+
+    private static function toBase64Url(string $value): string
+    {
+        return rtrim(strtr($value, '+/', '-_'), '=');
+    }
+
+    /**
+     * @param CredentialRecord[] $credentialRecords
+     * @return PublicKeyCredentialDescriptor[]
+     */
+    private static function credentialDescriptors(array $credentialRecords): array
+    {
+        $descriptors = [];
+        foreach ($credentialRecords as $credentialRecord) {
+            $descriptors[] = PublicKeyCredentialDescriptor::create(
+                'public-key',
+                $credentialRecord->publicKeyCredentialId
+            );
+        }
+
+        return $descriptors;
+    }
+
+    /**
+     * 検証の手順。3.3.12 のときと同じく、attestation は none だけ、署名は ES256・RS256、
+     * http を許すのは localhost だけにする
+     */
+    private static function createCeremonyStepManagerFactory(AttestationStatementSupportManager $attestationStatementSupportManager): CeremonyStepManagerFactory
+    {
+        $factory = new CeremonyStepManagerFactory();
+        $factory->setAttestationStatementSupportManager($attestationStatementSupportManager);
+        $factory->setAlgorithmManager(Manager::create()->add(ECDSA\ES256::create(), RSA\RS256::create()));
+        $factory->setSecuredRelyingPartyId(['localhost']);
+
+        return $factory;
+    }
+
+    /**
+     * リクエストのホスト名（3.3.12 のときに検証へ渡していた ServerRequest と同じく、Host ヘッダから決める）
+     */
+    private static function requestHost(): string
+    {
+        $psr17Factory = new Psr17Factory();
+        $creator = new ServerRequestCreator(
+            $psr17Factory, // ServerRequestFactory
+            $psr17Factory, // UriFactory
+            $psr17Factory, // UploadedFileFactory
+            $psr17Factory  // StreamFactory
+        );
+
+        return $creator->fromGlobals()->getUri()->getHost();
     }
 
     private static function decodeChallenge($challenge) {
