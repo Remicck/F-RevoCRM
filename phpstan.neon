@@ -65,6 +65,14 @@ parameters:
             #   （存在しない setCurrentLanguage()・Smarty_setup.php を使う）
             - include/utils/export.php
             - include/utils/ExportRecords.php
+            # - ワークフローのタスク編集の vtiger 5 時代の画面。どこからも読み込まれず、使うテンプレートも無い
+            - modules/com_vtiger_workflow/edittask.php
+            - modules/com_vtiger_workflow/VTWorkflowApplication.inc
+            # - CustomerPortal の apis/Request.php・apis/Response.php は helpers/ の同名クラスの古い複製（読まれるのは helpers/）
+            - modules/CustomerPortal/apis/Request.php
+            - modules/CustomerPortal/apis/Response.php
+            # - 存在しない include/Ajax/CommonAjax.php を読むだけの vtiger 5 の残骸
+            - modules/WSAPP/WSAPPAjax.php
         # テスト用に本物と同名のクラス（Vtiger_Record_Model・Users_Record_Model など）を
         # class_exists() で無いときだけ定義するスタブ。解析・クラス探索に含めると、PHPStan が
         # 本物の代わりにこちらを使い、アプリ全体で「未定義のメソッド」などの誤った指摘が出る。
