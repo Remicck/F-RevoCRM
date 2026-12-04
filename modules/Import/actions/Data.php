@@ -101,6 +101,22 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
+	 * 値を、文字列を受け取る組み込み関数に渡したときと同じ変換で文字列にする（null は空文字）。
+	 * 文字列にできない値（配列など）は、組み込み関数に渡したときと同じく TypeError で止める
+	 * @param mixed $value
+	 * @return string
+	 */
+	private static function toStringValue($value) {
+		if (is_string($value)) {
+			return $value;
+		}
+		if (is_scalar($value) || $value === null) {
+			return (string) $value;
+		}
+		throw new TypeError('The value must be of type string, '.gettype($value).' given');
+	}
+
+	/**
 	 * @param EntityMeta $moduleMeta
 	 * @return array<mixed>
 	 */
@@ -241,7 +257,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		$adb = PearDatabase::getInstance();
 		$recordId = null;
 		if (!empty($entityInfo['id'])) {
-			$entityIdComponents = vtws_getIdComponents($entityInfo['id']);
+			$entityIdComponents = vtws_getIdComponents(self::toStringValue($entityInfo['id']));
 			$recordId = $entityIdComponents[1];
 		}
 		$adb->pquery('UPDATE '.Import_Utils_Helper::getDbTableName($this->user, $this->id).' SET status=?, recordid=? WHERE id=?', array($entityInfo['status'], $recordId, $entryId));
@@ -353,7 +369,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 			if ($createRecordExists && method_exists($focus, 'importRecord')) {
 				$entityInfo = $focus->importRecord($this, $fieldData);
 				if ($entityInfo) {
-					$entityIdComponents = vtws_getIdComponents($entityInfo['id']);
+					$entityIdComponents = vtws_getIdComponents(self::toStringValue($entityInfo['id']));
 					$createdRecords[] = $entityIdComponents[1];
 				}
 			} else {
@@ -412,7 +428,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 									$fieldData['id'] = $baseEntityId;
 									$entityInfo = $this->importRecord($fieldData, 'update');
 									if ($entityInfo) {
-										$entityIdComponents = vtws_getIdComponents($entityInfo['id']);
+										$entityIdComponents = vtws_getIdComponents(self::toStringValue($entityInfo['id']));
 										$createdRecords[] = $entityIdComponents[1];
 										$mergedRecords[] = $entityIdComponents[1];
 									}
@@ -455,7 +471,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 									if ($userPriviligesModel->hasModuleActionPermission($tabId, 'EditView')) {
 										$entityInfo = $this->importRecord($filteredFieldData, 'revise');
 										if ($entityInfo) {
-											$entityIdComponents = vtws_getIdComponents($entityInfo['id']);
+											$entityIdComponents = vtws_getIdComponents(self::toStringValue($entityInfo['id']));
 											$createdRecords[] = $entityIdComponents[1];
 											$mergedRecords[] = $entityIdComponents[1];
 										}
@@ -487,7 +503,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 								$fieldData['source'] = $this->recordSource;
 								$entityInfo = $this->importRecord($fieldData, 'create');
 								if ($entityInfo) {
-									$entityIdComponents = vtws_getIdComponents($entityInfo['id']);
+									$entityIdComponents = vtws_getIdComponents(self::toStringValue($entityInfo['id']));
 									$createdRecords[] = $entityIdComponents[1];
 								}
 							} catch (Exception $e) {
@@ -508,17 +524,21 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 				$entityInfo['status'] = self::$IMPORT_RECORD_CREATED;
 			}
 			if ($createRecord || $mergeType == Import_Utils_Helper::$AUTO_MERGE_MERGEFIELDS || $mergeType == Import_Utils_Helper::$AUTO_MERGE_OVERWRITE) {
-				$entityIdComponents = vtws_getIdComponents($entityInfo['id']);
+				$entityIdComponents = vtws_getIdComponents(self::toStringValue($entityInfo['id']));
 				$recordId = $entityIdComponents[1];
 				$label = '';
 				if (!empty($recordId)) {
+					// レコードを作成・更新できたとき（$recordId がある）は、$fieldData は配列になっている
+					/** @var array<string, mixed> $fieldData */
 					$entityfields = getEntityFieldNames($this->module);
-					if (is_array($entityfields['fieldname'])) {
-						foreach ($entityfields['fieldname'] as $field) {
-							$label .= $fieldData[$field]." ";
+					/** @var list<string>|string|null $entityFieldName vtiger_entityname.fieldname（複数のときはカンマで分けた配列） */
+					$entityFieldName = $entityfields['fieldname'];
+					if (is_array($entityFieldName)) {
+						foreach ($entityFieldName as $field) {
+							$label .= self::toStringValue($fieldData[$field] ?? null)." ";
 						}
 					} else {
-						$label = $fieldData[$entityfields['fieldname']];
+						$label = self::toStringValue($fieldData[(string) $entityFieldName] ?? null);
 					}
 
 					$adb->pquery('UPDATE vtiger_crmentity SET label=? WHERE crmid=?', array(trim($label), $recordId));
@@ -564,7 +584,12 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 				$focus = $recordModel->getEntity();
 				$entityInfos[] = VTEntityData::fromCRMEntity($focus);
 			}
-			$this->entitydata = array_merge($this->entitydata, $entityInfos);
+			$entitydata = $this->entitydata;
+			// createRecords() の最後で null にするため、同じインスタンスで 2 回呼ぶと null になる（array_merge() と同じく止める）
+			if ($entitydata === null) {
+				throw new TypeError('array_merge(): Argument #1 must be of type array, null given');
+			}
+			$this->entitydata = array_merge($entitydata, $entityInfos);
 		}
 
 		//Triggering post save events
@@ -618,7 +643,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 			if ($fieldInstance) {
 				$fieldDataType = $fieldInstance->getFieldDataType();
 				if ($fieldDataType == 'datetime' && !empty($defaultFieldValues[$defaultFieldName])) {
-					$defaultFieldValues[$defaultFieldName] = getValidDBInsertDateTimeValue($defaultFieldValues[$defaultFieldName]);
+					$defaultFieldValues[$defaultFieldName] = getValidDBInsertDateTimeValue(self::toStringValue($defaultFieldValues[$defaultFieldName]));
 				}
 			}
 		}
@@ -642,7 +667,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 				$trimmedValue = trim($fieldValue);
 
 				if (!$trimmedValue && isset($defaultFieldValues[$fieldName])) {
-					$explodedValue = explode(',', $defaultFieldValues[$fieldName]);
+					$explodedValue = explode(',', self::toStringValue($defaultFieldValues[$fieldName]));
 				} else {
 					$explodedValue = explode(' |##| ', $trimmedValue);
 				}
@@ -724,7 +749,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 					}
 					// 翻訳後の値とも比較する（hdnTaxTypeなど の特殊なフィールド用）
 					$translatedValue = vtranslate($picklistDetails['value'], $moduleName);
-					if (trim($fieldValue) === trim($translatedValue)) {
+					if (trim(self::toStringValue($fieldValue)) === trim($translatedValue)) {
 						$fieldValue = $picklistDetails['value'];
 						break;
 					}
@@ -1101,12 +1126,12 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 						$fieldModel = $moduleFields[$fieldName];
 						$fieldDataType = ($fieldModel) ? $fieldModel->getFieldDataType() : '';
 						if (in_array($fieldDataType, array('reference', 'owner'))) {
-							$valueComponents = vtws_getIdComponents($fieldValue);
+							$valueComponents = vtws_getIdComponents(self::toStringValue($fieldValue));
 							$recordData[$fieldName] = $valueComponents[1];
 						} else if($fieldDataType == 'time') {
 							$recordData[$fieldName] = Vtiger_Time_UIType::getTimeValueWithSeconds($fieldValue);
 						} else if($fieldDataType == 'boolean') {
-							if($fieldValue == 1 || strtolower($fieldValue) == 'on' || strtolower($fieldValue) == 'yes') {
+							if($fieldValue == 1 || strtolower(self::toStringValue($fieldValue)) == 'on' || strtolower(self::toStringValue($fieldValue)) == 'yes') {
 								$recordData[$fieldName] = true;
 							} else {
 								$recordData[$fieldName] = false;
@@ -1269,11 +1294,11 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 									$entityInfo['status'] = self::$IMPORT_RECORD_CREATED;
 									break;
 
-					case 'update' : $entityInfo = vtws_update($recordData, $user);
+					case 'update' : $entityInfo = vtws_update(self::requireWebserviceId($recordData), $user);
 									$entityInfo['status'] = self::$IMPORT_RECORD_UPDATED;
 									break;
 
-					case 'revise' : $entityInfo = vtws_revise($recordData, $user);
+					case 'revise' : $entityInfo = vtws_revise(self::requireWebserviceId($recordData), $user);
 									$entityInfo['status'] = self::$IMPORT_RECORD_MERGED;
 									break;
 				}
@@ -1289,6 +1314,19 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		}
 
 		return $entityInfo;
+	}
+
+	/**
+	 * 更新・マージする値に、対象のレコードの id（vtws_getId() で作ったウェブサービス形式の文字列）があるか確かめる。
+	 * 無いときは、vtws_update() / vtws_revise() が id を確かめるときと同じ例外にする
+	 * @param array<string, mixed> $recordData
+	 * @return array{id: string, ...<string, mixed>}
+	 */
+	private static function requireWebserviceId($recordData) {
+		if (!isset($recordData['id']) || !is_string($recordData['id'])) {
+			throw new WebServiceException(WebServiceErrorCode::$INVALIDID, 'Id specified is incorrect');
+		}
+		return $recordData;
 	}
 
 	/**

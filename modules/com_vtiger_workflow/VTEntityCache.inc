@@ -82,6 +82,19 @@ class VTWorkflowEntity{
 	}
 
 	/**
+	 * レコードの値の id（Webservice ID）を、explode() に渡したときと同じ変換で文字列にする。
+	 * レコードを取得できなかったとき（data が null）は空文字。文字列にできない値は explode() と同じく TypeError で止める
+	 * @return string
+	 */
+	private function getWebserviceIdString() {
+		$wsId = $this->data['id'] ?? null;
+		if ($wsId !== null && !is_scalar($wsId)) {
+			throw new TypeError('The webservice id must be of type string, '.gettype($wsId).' given');
+		}
+		return (string) $wsId;
+	}
+
+	/**
 	 * Get the name of the module represented by the entity data object.
 	 *
 	 * Returns: The module name.
@@ -92,7 +105,7 @@ class VTWorkflowEntity{
 
 		if($this->moduleName==null){
 			global $adb;
-			$wsId = $this->data['id'];
+			$wsId = $this->getWebserviceIdString();
 			$parts = explode('x', $wsId);
 			if($cache->getModuleName($parts[0])){
 				$this->moduleName=$cache->getModuleName($parts[0]);
@@ -140,7 +153,7 @@ class VTWorkflowEntity{
 	 * @return bool
 	 */
 	function isNew() {
-		$wsId = $this->data['id'];
+		$wsId = $this->getWebserviceIdString();
 		$parts = explode('x', $wsId);
 		$recordId = $parts[1];
 		$entityDelta = new VTEntityDelta();

@@ -2888,18 +2888,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Contacts/actions/RelationAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'viewname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method getModuleFields\\(\\) on EntityMeta\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -2934,42 +2922,6 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of class CustomView constructor expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of class QueryGenerator constructor expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getListQuery expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewid of method CustomView\\:\\:getModifiedCvListQuery\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$module of method CustomView\\:\\:getModifiedCvListQuery\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Path in require_once\\(\\) "include/ListView/ListView\\.php" is not a file or it does not exist\\.$#',
@@ -3008,21 +2960,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset int\\<0, max\\> might not exist on list\\<string\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset int\\<0, max\\> on array\\<string, array\\{columns\\: array\\<int\\<0, max\\>, array\\{columnname\\: string, comparator\\: string\\|null, value\\: mixed, column_condition\\: string\\|null\\}\\>, condition\\: string\\|null\\}\\> in empty\\(\\) does not exist\\.$#',
 	'identifier' => 'empty.offset',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$moduleName of method CustomView_Record_Model\\:\\:setModule\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -3326,12 +3266,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Expression "\\$fieldData\\[\'eventstatus\'\\] \\=\\= \\$fieldData\\[\'taskstatus\'\\]" on a separate line does not do anything\\.$#',
 	'identifier' => 'expr.resultUnused',
 	'count' => 1,
@@ -3344,33 +3278,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset mixed might not exist on array\\<string, mixed\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$element of function vtws_revise expects array\\{id\\: string, \\.\\.\\.\\<string, mixed\\>\\}, non\\-empty\\-array\\<string, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$element of function vtws_update expects array\\{id\\: string, \\.\\.\\.\\<string, mixed\\>\\}, non\\-empty\\-array\\<string, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$elementType of function vtws_create expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 5,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
@@ -3410,33 +3320,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function trim expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$tabId of method Users_Privileges_Model\\:\\:hasModuleActionPermission\\(\\) expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function getValidDBInsertDateTimeValue expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<VTEntityData\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
@@ -3458,32 +3344,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$col of method PearDatabase\\:\\:query_result\\(\\) expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property CRMEntity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\|TrackableObject\\) does not accept array\\<string, mixed\\>\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Import_Data_Action\\:\\:\\$entitydata \\(list\\<VTEntityData\\>\\|null\\) does not accept array\\<mixed, mixed\\>\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
@@ -4994,12 +4856,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$params of method PearDatabase\\:\\:pquery\\(\\) expects array\\<mixed\\>\\|null, list\\<int\\|string\\>\\|string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
@@ -5018,25 +4874,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset int\\<0, max\\> might not exist on array\\<int, array\\{id\\: int\\|string, type\\: string\\}\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset string might not exist on array\\<string, array\\<string, array\\<string, string\\>\\|null\\>\\|null\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$recordId of static method Reports_ScheduleReports_Model\\:\\:getInstanceById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportId of static method Vtiger_Report_Model\\:\\:getInstance\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
@@ -5812,7 +5650,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset \'id\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
-	'count' => 3,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityCache.inc',
 ];
 $ignoreErrors[] = [
@@ -5825,12 +5663,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$moduleName of method VTEntityDelta\\:\\:getOldEntity\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityCache.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityCache.inc',
 ];
 $ignoreErrors[] = [
@@ -6026,12 +5858,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getChanged\\(\\) on array\\<string, mixed\\>\\|TrackableObject\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method getFieldDataType\\(\\) on WebserviceField\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 2,
@@ -6041,18 +5867,6 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot call method getReferenceList\\(\\) on WebserviceField\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method pauseTracking\\(\\) on array\\<string, mixed\\>\\|TrackableObject\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method resumeTracking\\(\\) on array\\<string, mixed\\>\\|TrackableObject\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [

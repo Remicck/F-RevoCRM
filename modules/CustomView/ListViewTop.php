@@ -144,7 +144,7 @@ function getKeyMetrics($maxval,$calCnt)
 			           )	
 	 */
 /**
- * @return list<array<string, mixed>>
+ * @return list<array{id: string, name: string, module: string, user: string, count: string}>
  */
 function getMetricList()
 {
@@ -168,6 +168,7 @@ function getMetricList()
 
 	while($cvrow=$adb->fetch_array($result))
 	{
+		/** @var array{cvid: string, viewname: string, entitytype: string, userid: string|null} $cvrow vtiger_customview の行（cvid・viewname・entitytype は NOT NULL） */
 		$metricslist = Array();
 		
 		if(vtlib_isModuleActive($cvrow['entitytype'])){

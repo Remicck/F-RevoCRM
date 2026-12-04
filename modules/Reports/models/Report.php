@@ -16,7 +16,7 @@ class Vtiger_Report_Model extends Reports {
 	public $joinColumn;
 
 	/**
-	 * @param int|string $reportId
+	 * @param int|string|null $reportId 空（''・null）のときは新しいレポート
 	 * @return Vtiger_Report_Model
 	 */
 	static function getInstance($reportId = "") {
@@ -25,7 +25,7 @@ class Vtiger_Report_Model extends Reports {
 	}
 
 	/**
-	 * @param int|string $reportId
+	 * @param int|string|null $reportId 空（''・null）のときは新しいレポート
 	 * @return $this
 	 */
 	function Reports($reportId = "") {

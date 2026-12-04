@@ -124,8 +124,12 @@ class CustomView extends CRMEntity {
 		1(前回のセッションで開いていたリスト), 2(デフォルトチェックボックスに✓が入れられたリスト), 3(DBでデフォルトに設定されているリスト), 4(All)
 		*/
 		if (empty($_REQUEST['viewname'])) {
-			if (isset($_SESSION['lvs'][$module]["viewname"]) && $_SESSION['lvs'][$module]["viewname"] != '') {
-				$viewid = $_SESSION['lvs'][$module]["viewname"];
+			// 前回のセッションで開いていたリスト（$_SESSION['lvs'][モジュール名]['viewname']。この関数などが cvid を入れる）
+			$sessionListViewState = $_SESSION['lvs'] ?? null;
+			$sessionModuleState = is_array($sessionListViewState) ? ($sessionListViewState[$module] ?? null) : null;
+			$sessionViewId = is_array($sessionModuleState) ? ($sessionModuleState['viewname'] ?? null) : null;
+			if ((is_int($sessionViewId) || is_string($sessionViewId)) && $sessionViewId != '') {
+				$viewid = $sessionViewId;
 			} elseif ($this->setdefaultviewid != "") {
 				$viewid = $this->setdefaultviewid;
 			} else {
@@ -159,8 +163,29 @@ class CustomView extends CRMEntity {
 			$viewid = $adb->query_result($cvresult, 0, 'cvid');
 		}
 
-		$_SESSION['lvs'][$module]["viewname"] = $viewid;
+		// $_SESSION['lvs'][$module]['viewname'] に書く（途中が未設定なら、入れ子の書き込みと同じく空の配列から作る）
+		$listViewState = self::toWritableArray($_SESSION['lvs'] ?? null);
+		$moduleState = self::toWritableArray($listViewState[$module] ?? null);
+		$moduleState['viewname'] = $viewid;
+		$listViewState[$module] = $moduleState;
+		$_SESSION['lvs'] = $listViewState;
 		return $viewid;
+	}
+
+	/**
+	 * 入れ子の書き込みの途中の値を配列にする（未設定・null・false は空の配列）。
+	 * 文字列などの配列でない値は、入れ子の書き込みと同じく止める
+	 * @param mixed $value
+	 * @return array<mixed>
+	 */
+	private static function toWritableArray($value) {
+		if (is_array($value)) {
+			return $value;
+		}
+		if ($value === null || $value === false) {
+			return array();
+		}
+		throw new TypeError('Cannot use a scalar value as an array');
 	}
 
 	/**

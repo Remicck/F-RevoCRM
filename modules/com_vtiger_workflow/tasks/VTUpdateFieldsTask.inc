@@ -85,11 +85,11 @@ class VTUpdateFieldsTask extends VTTask {
 			//$util->loggedInUser();
 
 			// The data is transformed from db format to user format, there is a chance that date and currency fields might get tracked for changes which should be avoided
-			$focus->column_fields->pauseTracking();
+			self::trackableColumnFields($focus)->pauseTracking();
 			$focus->column_fields = DataTransform::sanitizeDateFieldsForInsert($focus->column_fields,$handlerMeta);
 			$focus->column_fields = DataTransform::sanitizeCurrencyFieldsForInsert($focus->column_fields,$handlerMeta);
 			$entityFields = $referenceEntityFields = false;
-			$focus->column_fields->resumeTracking();
+			self::trackableColumnFields($focus)->resumeTracking();
 
 			//ここまでの内容を保存する
 			$handler = new ModTrackerHandler();
@@ -504,7 +504,7 @@ class VTUpdateFieldsTask extends VTTask {
 			//For workflows we need to update all the fields irrespective if the logged in user has the
 			//permission or not.
 			$focus->isWorkFlowFieldUpdate = true;
-			$changedFields = $focus->column_fields->getChanged();
+			$changedFields = self::trackableColumnFields($focus)->getChanged();
 			if(php7_count($changedFields) > 0){
 				// save only if any field is changed
 				if (strpos($fieldInfo['value'], 'aggregate') !== false) {
@@ -644,6 +644,21 @@ class VTUpdateFieldsTask extends VTTask {
 	}
 
 	/**
+	 * 項目の値（column_fields）を TrackableObject として返す。CRMEntity::getInstance() は getColumnFields() の
+	 * TrackableObject を入れる（モジュールが見つからないときだけ配列）。配列のときは、以前もメソッドの呼び出しで
+	 * Error になっていたので、同じく Error で止める
+	 * @param CRMEntity $focus
+	 * @return TrackableObject
+	 */
+	private static function trackableColumnFields($focus) {
+		$columnFields = $focus->column_fields;
+		if (!($columnFields instanceof TrackableObject)) {
+			throw new Error('Call to a member function on array: column_fields is not a TrackableObject');
+		}
+		return $columnFields;
+	}
+
+	/**
 	 * @param string $referencedModule
 	 * @param string $referenceField
 	 * @param int|string $referenceRecordId
@@ -663,10 +678,10 @@ class VTUpdateFieldsTask extends VTTask {
 
 		$referenceModuleHandler = vtws_getModuleHandlerFromName($referencedModule, $current_user);
 		$referenceHandlerMeta = $referenceModuleHandler->getMeta();
-		$referenceRecordFocus->column_fields->pauseTracking();
+		self::trackableColumnFields($referenceRecordFocus)->pauseTracking();
 		$referenceRecordFocus->column_fields = DataTransform::sanitizeDateFieldsForInsert($referenceRecordFocus->column_fields, $referenceHandlerMeta);
 		$referenceRecordFocus->column_fields = DataTransform::sanitizeCurrencyFieldsForInsert($referenceRecordFocus->column_fields, $referenceHandlerMeta);
-		$referenceRecordFocus->column_fields->resumeTracking();
+		self::trackableColumnFields($referenceRecordFocus)->resumeTracking();
 			$this->referenceFieldFocusList[$referenceField][$referenceRecordId] = $referenceRecordFocus;
 		}
 

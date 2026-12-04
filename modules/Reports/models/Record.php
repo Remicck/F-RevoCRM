@@ -657,6 +657,10 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		$reportId = $this->getId();
 		/** @var array<int, array{id: int|string, type: string}>|null $sharingInfo 設定している箇所は無く、常に null */
 		$sharingInfo = $this->get('sharingInfo');
+		// null のときは、以前も件数 0 として何もしなかった
+		if ($sharingInfo === null) {
+			$sharingInfo = array();
+		}
 		for($i=0; $i<php7_count($sharingInfo); $i++) {
 			$db->pquery('INSERT INTO vtiger_reportsharing(reportid, shareid, setype) VALUES (?,?,?)',
 					array($reportId, $sharingInfo[$i]['id'], $sharingInfo[$i]['type']));
@@ -1087,8 +1091,10 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 			for ($i=0; $i<$count; $i++) {
 				$calculationFields = array();
 				$secondaryModule = $secondaryModulesList[$i];
-				if ($secondaryModuleFields[$secondaryModule]) {
-					foreach ($secondaryModuleFields[$secondaryModule] as $blocks) {
+				// 項目が無いとき（null・未設定）は、以前も null として飛ばしていた
+				$secondaryModuleBlocks = $secondaryModuleFields[$secondaryModule] ?? null;
+				if ($secondaryModuleBlocks) {
+					foreach ($secondaryModuleBlocks as $blocks) {
 						if (!empty($blocks)) {
 							foreach ($blocks as $fieldType => $fieldName) {
 								$fieldDetails = explode(':', $fieldType);

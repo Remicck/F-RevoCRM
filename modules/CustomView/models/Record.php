@@ -575,6 +575,10 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 			$db->pquery('DELETE FROM vtiger_cv2rs WHERE cvid=?',array($cvId));
 			/** @var list<string>|null $members リクエストの members（"Users:1" などの修飾 ID） */
 			$members = $this->get('members');
+			// 共有先が無い（null）ときは、以前も件数 0 として何もしなかった
+			if ($members === null) {
+				$members = array();
+			}
 
 			$noOfMembers = php7_count($members);
 			for ($i = 0; $i < $noOfMembers; ++$i) {
@@ -1332,7 +1336,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 				continue;
 			}
 			$customView = new self();
-			$cv = $customView->setData($row)->setModule($row['entitytype']);
+			/** @var string $entityType vtiger_customview.entitytype（NOT NULL） */
+			$entityType = $row['entitytype'];
+			$cv = $customView->setData($row)->setModule($entityType);
 			// 「すべて」のリストは各モジュールでの標準のリストとして運用されるものであるが、
 			// 現状でも「All」であることから上部に表示されやすいとはいえ、00.---といったリストがあると下になってしまう為
 			// 共有リストの中では常に一番上に表示するようにする。
@@ -1363,7 +1369,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 				return null;
 			}
 			$customView = new self();
-			return $customView->setData($row)->setModule($row['entitytype']);
+			/** @var string $entityType vtiger_customview.entitytype（NOT NULL） */
+			$entityType = $row['entitytype'];
+			return $customView->setData($row)->setModule($entityType);
 		}
 		return null;
 	}

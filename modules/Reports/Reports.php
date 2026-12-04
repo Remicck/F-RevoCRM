@@ -143,7 +143,7 @@ class Reports extends CRMEntity{
 	/** Function to set primodule,secmodule,reporttype,reportname,reportdescription,folderid for given vtiger_reportid
 	 *  This function accepts the vtiger_reportid as argument
 	 *  It sets primodule,secmodule,reporttype,reportname,reportdescription,folderid for the given vtiger_reportid
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid 空（''・null）のときは新しいレポート
 	 */
         function __construct($reportid="") {
             global $adb,$current_user,$theme,$mod_strings;
@@ -238,7 +238,7 @@ class Reports extends CRMEntity{
             }
         }
 	/**
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid 空（''・null）のときは新しいレポート
 	 * @return void
 	 */
 	function Reports($reportid="")

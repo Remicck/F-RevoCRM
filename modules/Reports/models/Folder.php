@@ -396,7 +396,8 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 		if($skipRecords && php7_count($skipRecords) > 0) {
 			$listQuery .= ' AND '.$baseTableName.'.'.$baseTableId.' NOT IN ('. generateQuestionMarks($skipRecords) .')';
 		}
-		$result = $db->pquery($listQuery, $skipRecords);
+		// 除く ID が無いとき（''・false）は、pquery() が null と同じに扱っていた（パラメータ無し）
+		$result = $db->pquery($listQuery, $skipRecords ?: null);
 		$noOfRecords = $db->num_rows($result);
 		$recordIds = array();
 		for($i=0; $i<$noOfRecords; ++$i) {
