@@ -16,7 +16,7 @@ require_once 'include/Webservices/DescribeObject.php';
 	/**
 	 * @param string|Users $syncType Users のときはその利用者で同期する
 	 * @param string $elementType
-	 * @param string $modifiedTime
+	 * @param int|string $modifiedTime 前回同期した時刻（UNIX 時刻。API からは文字列、WSAPP からは前回の戻り値の整数）
 	 * @param Users|Users_Record_Model $user
 	 * @return array<string, mixed>
 	 */
@@ -27,7 +27,16 @@ require_once 'include/Webservices/DescribeObject.php';
 		$ignoreModules = array("Users");
 		$typed = true;
 		$dformat = "Y-m-d H:i:s";
-		$datetime = date($dformat, $modifiedTime);
+		$timestamp = $modifiedTime;
+		if (is_string($timestamp)) {
+			if (!is_numeric($timestamp)) {
+				// date() と同じく、数値でない文字列は TypeError にする
+				throw new TypeError('date(): Argument #2 ($timestamp) must be of type ?int, string given');
+			}
+			// date() に渡したときと同じく整数にする
+			$timestamp = (int)$timestamp;
+		}
+		$datetime = date($dformat, $timestamp);
 		$setypeArray = array();
 		$setypeData = array();
 		$setypeHandler = array();
@@ -330,7 +339,7 @@ require_once 'include/Webservices/DescribeObject.php';
      * @param string $module
      * @param EntityMeta $moduleMeta
      * @param Users|Users_Record_Model $user
-     * @return list<int|string>
+     * @return list<string>
      */
     function getSelectClauseFields($module,$moduleMeta,$user){
         $moduleFieldNames = $moduleMeta->getModuleFields();

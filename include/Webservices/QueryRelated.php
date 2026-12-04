@@ -29,7 +29,8 @@ function vtws_query_related($query, $id, $relatedLabel, $user, $filterClause = n
     /** @var WebserviceEntityOperation $handler */
     $handler = new $handlerClass($webserviceObject, $user, $adb, $log);
     $meta = $handler->getMeta();
-    $entityName = $meta->getObjectEntityName($id);
+    // ID は分解するときに explode() で文字列として扱われるため、文字列にして渡す
+    $entityName = $meta->getObjectEntityName((string)$id);
 
 	// Extract related module name from query.
     $relatedType = null;
@@ -60,7 +61,7 @@ function vtws_query_related($query, $id, $relatedLabel, $user, $filterClause = n
     $relatedHandlerClass = $relatedWebserviceObject->getHandlerClass();
     require_once $relatedHandlerPath;
     $relatedHandler = new $relatedHandlerClass($relatedWebserviceObject, $user, $adb, $log);
-    $relatedIds = $handler->relatedIds($id, $relatedType, $relatedLabel, $relatedHandler);
+    $relatedIds = $handler->relatedIds((string)$id, $relatedType, $relatedLabel, $relatedHandler);
 
 	// Initialize return value
 	$relatedRecords = array();

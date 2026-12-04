@@ -41,6 +41,25 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 	}
 
 	/**
+	 * 値を配列のキーにしたときと同じ値にする（null は空文字、bool・float は整数）。
+	 * キーにできない値（配列など）は、PHP と同じく TypeError にする
+	 * @param mixed $value
+	 * @return int|string
+	 */
+	private static function toArrayKey($value) {
+		if (is_int($value) || is_string($value)) {
+			return $value;
+		}
+		if ($value === null) {
+			return '';
+		}
+		if (is_bool($value) || is_float($value)) {
+			return (int)$value;
+		}
+		throw new TypeError('Illegal offset type');
+	}
+
+	/**
 	 * @param VtigerWebserviceObject $webserviceObject
 	 * @param PearDatabase $adb
 	 * @param Logger $log
@@ -78,7 +97,7 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 		$sql = "alter table vtiger_inventoryproductrel add column $taxName decimal(7,3)";
 		$result = $this->pearDB->pquery($sql,array());
 		if(!is_object($result)) {
-			list($typeId,$id) = vtws_getIdComponents($element['id']);
+			list($typeId,$id) = vtws_getIdComponents(self::toStringValue($element['id']));
 			$this->dropRow($id);
 			throw new WebServiceException(WebServiceErrorCode::$DATABASEQUERYERROR,
 				"Database error while adding tax column($taxName) for inventory lineitem table");
@@ -260,7 +279,7 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 			$regionName = strtolower(str_replace(' ', '_', self::toStringValue($regionInfo['name'])));
 			if (array_key_exists($regionName, $element)) {
 				$regionValue = $element[$regionName];
-				$regionsList[$regionValue][] = $regionId;
+				$regionsList[self::toArrayKey($regionValue)][] = $regionId;
 			}
 		}
 

@@ -180,8 +180,9 @@ abstract class WebserviceEntityOperation{
 	}
 	
 	/**
-	 * @param string $label
-	 * @return array{name: string, label: string, mandatory: false, editable: false, type: array{name: string}, nullable: false, default: string}
+	 * @template TLabel of string|null
+	 * @param TLabel $label 項目のラベル（ID の列名を渡す呼び出し元では、列名を取得できないとき null）
+	 * @return array{name: string, label: TLabel, mandatory: false, editable: false, type: array{name: string}, nullable: false, default: string}
 	 */
 	function getIdField($label){
 		return array('name'=>'id','label'=>$label,'mandatory'=>false,'editable'=>false,'type'=>

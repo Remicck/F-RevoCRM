@@ -17,7 +17,7 @@ class VtigerCRMObject{
 	/** @var CRMEntity */
 	private $instance ;
 	/**
-	 * @param string|int $moduleCredential module name, or tabid when $isId is true
+	 * @param string|int|null $moduleCredential module name, or tabid when $isId is true
 	 * @param bool $isId
 	 */
 	function __construct($moduleCredential, $isId=false)
@@ -31,8 +31,7 @@ class VtigerCRMObject{
 			$this->moduleName = (string)$moduleCredential;
 			$this->moduleId = $this->getObjectTypeId($this->moduleName);
 		}
-		$this->instance = null;
-		$this->getInstance();
+		$this->instance = $this->getModuleClassInstance($this->moduleName);
 	}
 	/**
 	 * @param int|string $moduleCredential
@@ -125,7 +124,7 @@ class VtigerCRMObject{
 	}
 	
 	/**
-	 * @param int|string $moduleId
+	 * @param int|string|null $moduleId
 	 * @return string|null
 	 */
 	private function getObjectTypeName($moduleId){

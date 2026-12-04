@@ -244,8 +244,9 @@ abstract class EntityMeta{
 	}
 	
 	/**
+	 * 必須項目に値が無いときは WebServiceException を投げる（戻り値は常に true）
 	 * @param array<string, mixed> $row
-	 * @return bool
+	 * @return true
 	 */
 	function hasMandatoryFields($row){
 		
@@ -385,7 +386,7 @@ abstract class EntityMeta{
 
 	/**
 	 * @param string $operation
-	 * @param string $webserviceId
+	 * @param string|null $webserviceId Actor の一覧取得では crmid 列が無く null のことがある
 	 * @return bool
 	 */
 	abstract function hasPermission($operation,$webserviceId);

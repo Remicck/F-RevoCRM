@@ -914,44 +914,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/ConvertPotential.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Function vtws_create\\(\\) should return array\\<string, mixed\\> but returns null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Create.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_flip expects array\\<int\\|string\\>, array\\<string, string\\|null\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/DataTransform.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$recordId might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/FileRetrieve.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$fields of method QueryGenerator\\:\\:setFields\\(\\) expects array\\<int, string\\>, list\\<int\\|string\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/GetUpdates.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always false\\.$#',
 	'identifier' => 'booleanNot.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/History.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$modulename of static method ModTracker\\:\\:isTrackingEnabledForModule\\(\\) expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/History.php',
 ];
@@ -962,39 +932,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/History.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "/" between mixed and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'percent\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'taxes\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 5,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'value\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\|string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
+	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
@@ -1006,13 +946,19 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset string on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
+	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset int\\|string might not exist on array\\<string, array\\<string, string\\|null\\>\\>\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 3,
+	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$tabid of function getTabname expects int\\|string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
@@ -1106,18 +1052,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Users\\:\\:\\$callduration\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -1154,26 +1088,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method OperationManager\\:\\:encode\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Non\\-static access to static property Zend_Json\\:\\:\\$useBuiltinEncoderDecoder\\.$#',
 	'identifier' => 'staticProperty.nonStaticAccess',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$callback of function call_user_func expects callable\\(\\)\\: mixed, array\\{object, string\\} given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function stripslashes expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/OperationManager.php',
 ];
@@ -1188,18 +1104,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/QueryParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method WebserviceEntityOperation\\:\\:relatedIds\\(\\) expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$webserviceId of method EntityMeta\\:\\:getObjectEntityName\\(\\) expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$user of function vtws_relatedtypes expects Users, Users\\|Users_Record_Model given\\.$#',
@@ -1220,25 +1124,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_object\\(\\) with ADORecordSet will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$callback of function array_map expects \\(callable\\(mixed\\)\\: mixed\\)\\|null, \'addslashes\' given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function get_current_user_access_groups expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function addslashes expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/Utils.php',
@@ -1460,18 +1346,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$elemId of function vtws_getId expects int\\|string\\|null, int\\|false\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$webserviceId of method EntityMeta\\:\\:hasPermission\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$element in isset\\(\\) always exists and is not nullable\\.$#',
 	'identifier' => 'isset.variable',
 	'count' => 1,
@@ -1514,8 +1388,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VtigerCRMObject\\:\\:\\$instance \\(CRMEntity\\) does not accept null\\.$#',
-	'identifier' => 'assign.propertyType',
+	'message' => '#^Parameter \\#1 \\$moduleName of method VtigerCRMObject\\:\\:getModuleClassInstance\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
 ];
@@ -1538,12 +1412,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of function vtws_getUsersInTheSameGroup expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function getEntityFieldNames expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -1551,12 +1419,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$moduleId of function vtws_getUserAccessibleGroups expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
@@ -1574,57 +1436,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$label of method WebserviceEntityOperation\\:\\:getIdField\\(\\) expects string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#4 \\$itemtype of function getPriceDetailsForProduct expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$webserviceId of method EntityMeta\\:\\:hasPermission\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VtigerModuleOperation\\:\\:\\$tabId \\(int\\) does not accept string\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of static method CurrencyField\\:\\:convertToDBFormat\\(\\) expects float\\|int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$elemId of function vtws_getId expects int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$entityName of method VtigerProductOperation\\:\\:retrieveTaxesAndCurrency\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$currencyId \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 2,
 	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
 ];
 $ignoreErrors[] = [
@@ -1648,18 +1462,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Users\\:\\:\\$roleid\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method MetaColumns\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method WebserviceField\\:\\:getFieldDataType\\(\\) should return string but returns string\\|null\\.$#',
-	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
@@ -5888,7 +5690,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$modifiedTime of function vtws_sync expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$modifiedTime of function vtws_sync expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',

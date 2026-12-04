@@ -96,6 +96,7 @@ class VtigerProductOperation extends VtigerModuleOperation {
 			$describe['fields'][] = $taxField;
 		}
 		$currency = array();
+		/** @var array<int, array{curid: string|null, currencylabel: string|null, currencycode: string|null}> $currencyDetails getPriceDetailsForProduct() の結果（使う項目のみ。通貨の行の値） */
 		$currencyDetails = getPriceDetailsForProduct('', '', 'available', $elementType);
 
 		foreach ($currencyDetails as $currencyDetail) {
@@ -190,7 +191,7 @@ class VtigerProductOperation extends VtigerModuleOperation {
 
 	/**
 	 * @param string $wsId
-	 * @param string $entityName
+	 * @param string|null $entityName レコードが見つからないときは null
 	 * @return array<string, mixed>
 	 */
 	Public function retrieveTaxesAndCurrency($wsId, $entityName) {
@@ -212,6 +213,7 @@ class VtigerProductOperation extends VtigerModuleOperation {
 			}
 		}
 
+		/** @var array<int, array{curid: string|null, curvalue: string|int|float|null, is_basecurrency: bool}> $priceDetails getPriceDetailsForProduct() の結果（使う項目のみ。商品 ID があるときは通貨ごとにすべての項目がある） */
 		$priceDetails = getPriceDetailsForProduct($productId, '', '', $entityName);
 		foreach ($priceDetails as $priceDetail) {
 			$currencyId = $priceDetail['curid'];

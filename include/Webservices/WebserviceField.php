@@ -363,7 +363,12 @@ class WebserviceField{
 		if(isset(WebserviceField::$tableMeta[$this->getTableName()])){
 			$tableFields = WebserviceField::$tableMeta[$this->getTableName()];
 		}else{
-			$dbMetaColumns = $this->pearDB->database->MetaColumns($this->getTableName());
+			$database = $this->pearDB->database;
+			if (!($database instanceof ADOConnection)) {
+				// 接続が無いときは、メソッドを呼んだときと同じく Error にする
+				throw new Error('Call to a member function MetaColumns() on '.($database === null ? 'null' : 'bool'));
+			}
+			$dbMetaColumns = $database->MetaColumns($this->getTableName());
 			$tableFields = array();
 			foreach ($dbMetaColumns as $key => $dbField) {
 				$tableFields[$dbField->name] = $dbField;
@@ -400,7 +405,8 @@ class WebserviceField{
 			}
 			if($fieldDataType == 'date' || $fieldDataType == 'datetime' || $fieldDataType == 'time') {
 				$tableFieldDataType = $this->getFieldTypeFromTable();
-				if($tableFieldDataType == 'datetime'){
+				// 値は文字列か null のため、厳密な比較でも同じ結果
+				if($tableFieldDataType === 'datetime'){
 					$fieldDataType = $tableFieldDataType;
 				}
 			}

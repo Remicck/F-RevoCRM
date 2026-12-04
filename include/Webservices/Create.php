@@ -76,39 +76,36 @@ function vtws_create($elementType, $element, $user) {
 		}
 	}
 
-	if ($meta->hasMandatoryFields($element)) {
+	// 必須項目に値が無いときは WebServiceException を投げる（戻り値は常に true のため、元の else の分岐には進まない）
+	$meta->hasMandatoryFields($element);
 
-		$ownerFields = $meta->getOwnerFields();
-		if (sizeof($ownerFields) > 0) {
-			foreach ($ownerFields as $ownerField) {
-				$ownerValue = isset($element[$ownerField]) ? $element[$ownerField] : null;
-				if ($ownerValue !== null && !is_scalar($ownerValue)) {
-					// 文字列にできない値は explode() と同じく TypeError にする
-					throw new TypeError('explode(): Argument #2 ($string) must be of type string');
-				}
-				if (isset($element[$ownerField]) &&
-						!$meta->hasAssignPrivilege((string)$ownerValue)){
-					throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, "Cannot assign record to the given user");
-				}
+	$ownerFields = $meta->getOwnerFields();
+	if (sizeof($ownerFields) > 0) {
+		foreach ($ownerFields as $ownerField) {
+			$ownerValue = isset($element[$ownerField]) ? $element[$ownerField] : null;
+			if ($ownerValue !== null && !is_scalar($ownerValue)) {
+				// 文字列にできない値は explode() と同じく TypeError にする
+				throw new TypeError('explode(): Argument #2 ($string) must be of type string');
+			}
+			if (isset($element[$ownerField]) &&
+					!$meta->hasAssignPrivilege((string)$ownerValue)){
+				throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, "Cannot assign record to the given user");
 			}
 		}
-
-		
-		// 空白項目のfieldNameを取得
-		$blankFields = $meta->getBlankFields();
-
-		// fieldNameををキーにした配列に変換
-		$blankFieldsFlipped = array_flip($blankFields);
-
-		// 空白項目を除外する
-		$element = array_diff_key($element, $blankFieldsFlipped);
-
-		$entity = $handler->create($elementType, $element);
-		VTWS_PreserveGlobal::flush();
-		return $entity;
-	} else {
-
-		return null;
 	}
+
+	
+	// 空白項目のfieldNameを取得
+	$blankFields = $meta->getBlankFields();
+
+	// fieldNameををキーにした配列に変換
+	$blankFieldsFlipped = array_flip($blankFields);
+
+	// 空白項目を除外する
+	$element = array_diff_key($element, $blankFieldsFlipped);
+
+	$entity = $handler->create($elementType, $element);
+	VTWS_PreserveGlobal::flush();
+	return $entity;
 }
 ?>

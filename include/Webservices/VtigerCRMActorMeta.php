@@ -278,7 +278,7 @@ class VtigerCRMActorMeta extends EntityMeta {
 	
 	/**
 	 * @param string $operation
-	 * @param string $webserviceId
+	 * @param string|null $webserviceId 使っていない
 	 * @return bool
 	 */
 	public function hasPermission($operation,$webserviceId){

@@ -54,7 +54,8 @@
 				return DataTransform::sanitizeDataWithCountColumn($row,$meta);
 			}
 			$fieldColumnMapping = $meta->getFieldColumnMapping();
-			$columnFieldMapping = array_flip($fieldColumnMapping);
+			// 列名が null の項目は array_flip() でも読み飛ばされるため、先に除く
+			$columnFieldMapping = array_flip(array_filter($fieldColumnMapping, 'is_string'));
 			foreach($row as $col=>$val){
 				if(array_key_exists($col,$columnFieldMapping))
 					$newRow[$columnFieldMapping[$col]] = $val;

@@ -267,7 +267,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 
 	/**
 	 * @param string $operation
-	 * @param string $webserviceId
+	 * @param string|null $webserviceId
 	 * @return bool
 	 */
 	function hasPermission($operation,$webserviceId){
@@ -480,7 +480,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		$module_info = $cv->getCustomViewModuleInfo($this->getTabName());
 		$blockArray = array();
 		foreach($cv->module_list[$this->getTabName()] as $label=>$blockList){
-			$blockArray = array_merge($blockArray,explode(',',$blockList));
+			$blockArray = array_merge($blockArray,explode(',',(string)$blockList));
 		}
 		$this->retrieveMetaForBlock($blockArray);
 

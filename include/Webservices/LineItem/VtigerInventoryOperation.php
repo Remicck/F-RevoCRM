@@ -71,6 +71,83 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 	}
 
 	/**
+	 * 配列の入れ子の位置に値を書き込んだ配列を返す（$a[k1][k2] = v と同じ結果）
+	 * 未設定（null）・false の位置は、PHP が書き込み時に行うのと同じく空の配列として扱う
+	 * それ以外の配列でない値は、書き込み時の PHP と同じく Error にする
+	 * @param mixed $target
+	 * @param non-empty-list<int|string> $path
+	 * @param mixed $value
+	 * @return array<mixed>
+	 */
+	private static function withNestedValue($target, array $path, $value) {
+		if ($target === null || $target === false) {
+			$target = array();
+		}
+		if (!is_array($target)) {
+			throw new Error('Cannot use a scalar value as an array');
+		}
+		$key = array_shift($path);
+		if ($path === array()) {
+			$target[$key] = $value;
+			return $target;
+		}
+		$target[$key] = self::withNestedValue($target[$key] ?? null, $path, $value);
+		return $target;
+	}
+
+	/**
+	 * 配列の入れ子の位置の値を消した結果を返す（unset($a[k1][k2]) と同じ結果）
+	 * 途中が未設定（null）・false のときは、unset() と同じく何もしない
+	 * 文字列などの配列でない値は、unset() と同じく Error にする
+	 * @param mixed $target
+	 * @param non-empty-list<int|string> $path
+	 * @return mixed
+	 */
+	private static function withoutNestedValue($target, array $path) {
+		if ($target === null || $target === false) {
+			return $target;
+		}
+		if (is_string($target)) {
+			throw new Error('Cannot unset string offsets');
+		}
+		if (!is_array($target)) {
+			throw new Error('Cannot unset offset in a non-array variable');
+		}
+		$key = array_shift($path);
+		if ($path === array()) {
+			unset($target[$key]);
+			return $target;
+		}
+		if (!array_key_exists($key, $target)) {
+			return $target;
+		}
+		$target[$key] = self::withoutNestedValue($target[$key], $path);
+		return $target;
+	}
+
+	/**
+	 * $_REQUEST['charges'] の入れ子の位置の値を消す（unset($_REQUEST['charges'][k1][k2]) と同じ結果）
+	 * @param non-empty-list<int|string> $path
+	 * @return void
+	 */
+	private static function unsetRequestCharge(array $path) {
+		if (!array_key_exists('charges', $_REQUEST)) {
+			return;
+		}
+		$_REQUEST['charges'] = self::withoutNestedValue($_REQUEST['charges'], $path);
+	}
+
+	/**
+	 * $_REQUEST['charges'] の入れ子の位置に値を書き込む（$_REQUEST['charges'][k1][k2] = v と同じ結果）
+	 * @param non-empty-list<int|string> $path
+	 * @param mixed $value
+	 * @return void
+	 */
+	private static function setRequestCharge(array $path, $value) {
+		$_REQUEST['charges'] = self::withNestedValue($_REQUEST['charges'] ?? null, $path, $value);
+	}
+
+	/**
 	 * @param string $elementType
 	 * @param array<string, mixed> $element
 	 * @return array<string, mixed>
@@ -427,19 +504,19 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 				$chargeValue	= str_replace('%', '', $chargeValue);
 
 				if ($pos !== FALSE) {
-					$_REQUEST['charges'][$chargeId]['percent'] = $chargeValue;
+					self::setRequestCharge(array($chargeId, 'percent'), $chargeValue);
 					$chargeValue = ((float)$itemsTotalAfterOverAllDiscount * (float)$chargeValue) / 100;
 				}
 				$totalSHAmount = $totalSHAmount + self::toNumber($chargeValue);
 				$totalSHTaxesAmount = $totalSHTaxesAmount + self::toNumber($chargeValue);
-				$_REQUEST['charges'][$chargeId]['value'] = $chargeValue;
+				self::setRequestCharge(array($chargeId, 'value'), $chargeValue);
 			}
 
 			// taxes が null のときは繰り返さない（foreach に null を渡したときと同じ）
 			foreach ((array)$chargeInfo['taxes'] as $taxId) {
 				$taxKey = $chargeName."_shtax$taxId";
 				if (array_key_exists($taxKey, $element) && !empty($shippingTaxes[$taxId])) {
-					$_REQUEST['charges'][$chargeId]['taxes'][$taxId] = $element[$taxKey];
+					self::setRequestCharge(array($chargeId, 'taxes', $taxId), $element[$taxKey]);
 				}
 			}
 		}
@@ -448,12 +525,13 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 			$_REQUEST['shipping_handling_charge'] = $element['hdnS_H_Amount'] = $totalSHAmount;
 			$_REQUEST['s_h_percent'] = $totalSHTaxesAmount;
 		} else {
-			$_REQUEST['shipping_handling_charge'] = $_REQUEST['charges'][1]['value'] = $element['hdnS_H_Amount'];
+			self::setRequestCharge(array(1, 'value'), $element['hdnS_H_Amount']);
+			$_REQUEST['shipping_handling_charge'] = $element['hdnS_H_Amount'];
 			foreach ($shippingTaxes as $shTaxId => $shTaxInfo) {
-				unset($_REQUEST['charges'][1]['taxes'][$shTaxId]);
+				self::unsetRequestCharge(array(1, 'taxes', $shTaxId));
 				if(isset($element['hdnS_H_Percent']) && $element['hdnS_H_Percent'] != 0 && $element['hdnS_H_Amount'] != 0) {
-					$_REQUEST['charges'][1]['taxes'][$shTaxId] = $element['hdnS_H_Percent'];
-                    $_REQUEST['s_h_percent'] = ($element['hdnS_H_Percent']/$element['hdnS_H_Amount'])*100;
+					self::setRequestCharge(array(1, 'taxes', $shTaxId), $element['hdnS_H_Percent']);
+                    $_REQUEST['s_h_percent'] = (self::toNumber($element['hdnS_H_Percent'])/self::toNumber($element['hdnS_H_Amount']))*100;
                     $_REQUEST['charges'][$firstActiveCharge]['taxes'][$shTaxId] = $_REQUEST['s_h_percent'];
 					$element['hdnS_H_Percent'] = $_REQUEST['s_h_percent'];
 					break;
@@ -462,7 +540,7 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 					if(isset($element[$shTaxInfo['taxname'] . '_sh_percent'])) {
 						$shTaxValue = $element[$shTaxInfo['taxname'] . '_sh_percent'];
 					}
-					$_REQUEST['charges'][1]['taxes'][$shTaxId] = $shTaxValue;
+					self::setRequestCharge(array(1, 'taxes', $shTaxId), $shTaxValue);
 				}
 			}
 		}

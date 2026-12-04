@@ -29,9 +29,9 @@
 				"postCreate"=>"setBuiltIn"
 			)
 		);
-		/** @var array<string, array{encode: array{object, string}, decode: array{object, string}}> */
+		/** @var array<string, array{encode: callable(mixed): (string|false), decode: callable(string): mixed}> */
 		private $formatObjects ;
-		/** @var array<string, array{object, string}> */
+		/** @var array<string, callable(string): mixed> */
 		private $inParamProcess ;
 		/** @var SessionManager */
 		private $sessionManager;
@@ -66,8 +66,14 @@
 			foreach($this->formatsData as $frmt=>$frmtData){
 				require_once($frmtData["includePath"]);
 				$instance = new $frmtData["class"]();
-				$this->formatObjects[$frmt]["encode"] = array(&$instance,$frmtData["encodeMethod"]);
-				$this->formatObjects[$frmt]["decode"] = array(&$instance,$frmtData["decodeMethod"]);
+				$encode = array(&$instance,$frmtData["encodeMethod"]);
+				$decode = array(&$instance,$frmtData["decodeMethod"]);
+				if (!is_callable($encode) || !is_callable($decode)) {
+					// 呼び出せないときは call_user_func() と同じく TypeError にする
+					throw new TypeError('call_user_func(): Argument #1 ($callback) must be a valid callback');
+				}
+				$this->formatObjects[$frmt]["encode"] = $encode;
+				$this->formatObjects[$frmt]["decode"] = $decode;
 				if($frmtData["postCreate"]){
 					call_user_func($frmtData["postCreate"],$instance);
 				}
@@ -198,7 +204,12 @@
 		 */
 		function handleType($type,$value){
 			$result = null;
-			$value = stripslashes($value);
+			if ($value !== null && !is_scalar($value)) {
+				// 文字列にできない値は stripslashes() と同じく TypeError にする
+				throw new TypeError('stripslashes(): Argument #1 ($string) must be of type string, '.gettype($value).' given');
+			}
+			// stripslashes() と同じく文字列にする（null は空文字）
+			$value = stripslashes((string)$value);
 			$type = strtolower($type);
 			// 値は空でない配列のため、キーがあるかどうかと同じ
 			if(isset($this->inParamProcess[$type])){
@@ -267,7 +278,7 @@
 		
 		/**
 		 * @param mixed $param
-		 * @return string
+		 * @return string|false 変換に失敗したときは false（json_encode() と同じ）
 		 */
 		function encode($param){
 			return call_user_func($this->formatObjects[$this->format]["encode"],$param);

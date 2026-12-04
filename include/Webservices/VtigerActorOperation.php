@@ -149,6 +149,11 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 				vtws_getWebserviceTranslatedString('LBL_'.
 							WebServiceErrorCode::$DATABASEQUERYERROR));
 		}
+		if ($this->id === false || $this->id === null) {
+			// 採番できなかったときは、ID が空のレコードを取得したときと同じく、見つからない扱いにする
+			throw new WebServiceException(WebServiceErrorCode::$RECORDNOTFOUND,
+				"Record not found");
+		}
 		return $this->retrieve(vtws_getId($this->meta->getEntityId(),$this->id));
 	}
 	

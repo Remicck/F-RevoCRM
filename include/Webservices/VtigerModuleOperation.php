@@ -11,7 +11,7 @@
 class VtigerModuleOperation extends WebserviceEntityOperation {
 	/** @var VtigerCRMObjectMeta */
 	protected $meta;
-	/** @var int */
+	/** @var numeric-string|null モジュールの tabid（vtiger_tab に無いモジュールでは null） */
 	protected $tabId;
 	/** @var bool */
 	protected $isEntity = true;

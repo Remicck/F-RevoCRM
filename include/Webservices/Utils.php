@@ -29,7 +29,7 @@ require_once 'include/Webservices/PreserveGlobal.php';
  * returns Array:UserIds userid of all the users in the groups that this user is part of.
  */
 /**
- * @param int|string $id
+ * @param int|string|null $id null のときは所属グループが無いものとして扱われる
  * @return array<int|string, mixed>
  */
 function vtws_getUsersInTheSameGroup($id){
@@ -107,7 +107,7 @@ function vtws_getUserAccessibleGroups($moduleId, $user){
 	}
 
 	$groups = array();
-	if($result != null && $result != '' && is_object($result)){
+	if($result != null && $result != ''){
 		$rowCount = $adb->num_rows($result);
 		for ($i = 0; $i < $rowCount; $i++) {
 			$nameArray = $adb->query_result_rowdata($result,$i);
@@ -185,10 +185,18 @@ function getEmailFieldId($meta, $entityId){
 function vtws_getParameter($parameterArray, $paramName,$default=null){
 
 	if (!get_magic_quotes_gpc()) {
-		if(is_array($parameterArray[$paramName])) {
-			$param = array_map('addslashes', $parameterArray[$paramName]);
+		// addslashes() に渡したときと同じく文字列にする（null は空文字、文字列にできない値は TypeError）
+		$addslashes = static function ($value) {
+			if ($value !== null && !is_scalar($value)) {
+				throw new TypeError('addslashes(): Argument #1 ($string) must be of type string, '.gettype($value).' given');
+			}
+			return addslashes((string)$value);
+		};
+		$value = $parameterArray[$paramName];
+		if(is_array($value)) {
+			$param = array_map($addslashes, $value);
 		} else {
-			$param = addslashes($parameterArray[$paramName]);
+			$param = $addslashes($value);
 		}
 	} else {
 		$param = $parameterArray[$paramName];

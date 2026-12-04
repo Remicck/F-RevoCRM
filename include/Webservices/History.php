@@ -51,6 +51,10 @@ function vtws_history($element, $user) {
 		$moduleName = Mobile_WS_Utils::detectModulenameFromRecordId($record);
 	}
 
+	if (!$acrossAllModule && $moduleName === false) {
+		// モジュールを特定できないときは、追跡対象のモジュールが無いときと同じく扱う
+		throw new WebServiceException("Module_NOT_TRACKED", "Module not tracked for changes.");
+	}
 	if (!$acrossAllModule && !ModTracker::isTrackingEnabledForModule($moduleName)) {
 		throw new WebServiceException("Module_NOT_TRACKED", "Module not tracked for changes.");
 	}
