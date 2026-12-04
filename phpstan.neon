@@ -49,6 +49,10 @@ parameters:
             - modules/Settings/ExtensionStore/libraries
             - modules/Emails/class.phpmailer.php
             - modules/Emails/class.smtp.php
+            # 使われていない古いファイル（解析しない）
+            # - include/ChartUtils.php: 読み込んでいるのは modules/Reports/*.php_deprecated（読み込まれない）だけで、
+            #   依存先の PEAR Image_Graph も同梱されていない
+            - include/ChartUtils.php
         # テスト用に本物と同名のクラス（Vtiger_Record_Model・Users_Record_Model など）を
         # class_exists() で無いときだけ定義するスタブ。解析・クラス探索に含めると、PHPStan が
         # 本物の代わりにこちらを使い、アプリ全体で「未定義のメソッド」などの誤った指摘が出る。
