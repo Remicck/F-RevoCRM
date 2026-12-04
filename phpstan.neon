@@ -73,6 +73,10 @@ parameters:
             - modules/CustomerPortal/apis/Response.php
             # - 存在しない include/Ajax/CommonAjax.php を読むだけの vtiger 5 の残骸
             - modules/WSAPP/WSAPPAjax.php
+            # - Mobile の ui/ は Mobile-CHANGES で「削除した」とされているフォルダの残り（ui/ の外から参照されない）。
+            #   api.test.php は開発用のテストスクリプト（どこからも読まれず、public/ からも開けない）
+            - modules/Mobile/ui
+            - modules/Mobile/api.test.php
         # テスト用に本物と同名のクラス（Vtiger_Record_Model・Users_Record_Model など）を
         # class_exists() で無いときだけ定義するスタブ。解析・クラス探索に含めると、PHPStan が
         # 本物の代わりにこちらを使い、アプリ全体で「未定義のメソッド」などの誤った指摘が出る。
