@@ -335,7 +335,7 @@ class Calendar_RepeatEvents {
 	 * 末尾の回に変更が届かなくなるため、削除時には必ず取り除く。
 	 * 系列の親を取り除いた場合も、残りの回は同じ親の系列にとどまる。
 	 *
-	 * @param int|string $recordId
+	 * @param int|string|null $recordId int に変換して使う（null は 0 になり何も消さない）
 	 * @return void
 	 */
 	static function removeFromSeries($recordId) {

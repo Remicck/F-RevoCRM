@@ -1167,7 +1167,7 @@ function getRelatedModuleSharingArray($par_mod,$share_mod,$mod_sharingrule_membe
 									else
 									{	
 
-										$share_role_users=getRoleUserIds($shareEntId);
+										$share_role_users=getRoleUserIds((string) $shareEntId);
 									}
 
 									$role_read_per[$shareEntId]=$share_role_users;
@@ -1187,7 +1187,7 @@ function getRelatedModuleSharingArray($par_mod,$share_mod,$mod_sharingrule_membe
 								else
 								{	
 
-									$share_role_users=getRoleUserIds($shareEntId);
+									$share_role_users=getRoleUserIds((string) $shareEntId);
 
 								}
 
@@ -1209,7 +1209,7 @@ function getRelatedModuleSharingArray($par_mod,$share_mod,$mod_sharingrule_membe
 								else
 								{	
 
-									$share_role_users=getRoleUserIds($shareEntId);
+									$share_role_users=getRoleUserIds((string) $shareEntId);
 								}
 
 								$role_read_per[$shareEntId]=$share_role_users;

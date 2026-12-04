@@ -142,19 +142,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function isPermitted expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 7,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
+	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 7,
+	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -167,12 +161,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of method PearDatabase\\:\\:sql_escape_string\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -200,19 +188,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of static method VTCacheUtils\\:\\:updateFieldInfo\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$table of method ReportRunQueryDependencyMatrix\\:\\:addDependency\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$text of function vtlib_tosingular expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -225,6 +201,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function getValidDBInsertDateTimeValue expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/data/CRMEntity.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of function sizeof expects array\\|Countable, array\\<int, int\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
@@ -356,51 +338,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_groups might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$defaultOrgSharingPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fldvalue might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$profileGlobalPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$rel_tab_name might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$selectedColumns in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -2972,30 +2912,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Assets/Assets.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array\\<string, array\\{oldValue\\: mixed, currentValue\\: mixed\\}\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:get_calendars\\(\\) should return array\\{list\\: list\\<array\\<string, mixed\\>\\>, row_count\\: int, next_offset\\: null, previous_offset\\: null\\} but returns array\\{list\\: list\\<array\\<string, mixed\\>\\>, row_count\\: int\\|null, next_offset\\: null, previous_offset\\: null\\}\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Activity\\:\\:get_tasks\\(\\) should return array\\{list\\: list\\<array\\<string, mixed\\>\\>, row_count\\: int, next_offset\\: null, previous_offset\\: null\\} but returns array\\{list\\: list\\<array\\<string, mixed\\>\\>, row_count\\: int\\|null, next_offset\\: null, previous_offset\\: null\\}\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$row of function return_name expects array\\<string, string\\|null\\>, array\\<int\\|string, string\\|null\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$fileid of method CRMEntity\\:\\:saveentity\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -3004,24 +2920,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$recordId of method VTEntityDelta\\:\\:getEntityDelta\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$invitee_array \\(array\\<int, int\\|string\\>\\|null\\) does not accept array\\<int, int\\|string\\|null\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Activity\\:\\:\\$invitee_array \\(array\\<int, int\\|string\\>\\|null\\) does not accept list\\<int\\|string\\|null\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$row in PHPDoc tag @var does not match any variable in the foreach loop\\: \\$columnName$#',
-	'identifier' => 'varTag.differentVariable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
@@ -3146,27 +3044,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userId of method Calendar_Feed_Action\\:\\:getGroupsIdsForUsers\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userId of method Calendar_Feed_Action\\:\\:getGroupsIdsForUsers\\(\\) expects int\\|string, int\\|string\\|true\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/actions/Feed.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$user of method DateTimeField\\:\\:getDisplayDateTimeValue\\(\\) expects Users\\|null, Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/actions/FetchAgendaEvents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userId of method Calendar_FetchAgendaEvents_Action\\:\\:getGroupsIdsForUsers\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/actions/FetchAgendaEvents.php',
 ];
 $ignoreErrors[] = [
@@ -3212,12 +3092,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$rawData of method Calendar_Module_Model\\:\\:getRecordFromArray\\(\\) expects array\\<string, mixed\\>\\|false, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$viewid of static method ListViewSession\\:\\:setSessionQuery\\(\\) expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -3254,24 +3128,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property CRMEntity\\:\\:\\$is_not_invitees_update \\(bool\\) does not accept mixed\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Calendar_Record_Model\\:\\:delete\\(\\) should return list\\<int\\|string\\> but returns list\\<mixed\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of static method Calendar_RepeatEvents\\:\\:removeFromSeries\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$recurringEndDate in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
 	'count' => 1,
@@ -3290,32 +3146,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/views/Edit.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'eventstatus\' on non\\-empty\\-array\\<string, float\\|int\\|string\\> in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.offset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$format of function date expects string, float\\|int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$format of function date expects string, float\\|int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, float\\|int\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, float\\|int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$key of method Vtiger_Base_Model\\:\\:get\\(\\) expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of && is always false\\.$#',
-	'identifier' => 'booleanAnd.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
 ];
@@ -6902,12 +6740,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$roleId of function getRoleUserIds expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Users/CreateUserPrivilegeFile.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -6948,18 +6780,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/actions/DeleteAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to private property \\$focus of parent class Vtiger_ExportData_Action\\.$#',
-	'identifier' => 'property.private',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/actions/ExportData.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to private property \\$moduleInstance of parent class Vtiger_ExportData_Action\\.$#',
-	'identifier' => 'property.private',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/actions/ExportData.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function purifyHtmlEventAttributes expects string, array\\<mixed\\>\\|string given\\.$#',

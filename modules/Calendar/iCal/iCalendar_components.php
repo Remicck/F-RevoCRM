@@ -274,7 +274,7 @@ class iCalendar_component {
 
 	/**
 	 * @param array<string, array<string, string>|string> $ical_activity
-	 * @return array<string, string|int|float>
+	 * @return array<string, string|int|float|null> iCal に無い項目・日時が取れない項目は null
 	 */
 	function generateArray($ical_activity){
 		global $current_user;

@@ -110,7 +110,7 @@ class Calendar_FetchAgendaEvents_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
-	 * @param int|string $userId
+	 * @param int|string|null $userId ユーザー ID（null ならどのグループにも属さないとして空になる）
 	 * @return list<string|null>
 	 */
 	protected function getGroupsIdsForUsers($userId) {

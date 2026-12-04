@@ -51,11 +51,11 @@ class CRMEntity {
 	public $email1;
 	/** @var array<string, mixed> */
 	public $importable_fields;
-	/** @var array<int, int|string>|null */
+	/** @var array<int, int|string|null>|null グループのユーザー（GetGroupUsers::$group_users）を展開したものも入る */
 	public $invitee_array;
 	/** @var int|string|false|null */
 	public $invitee_parentid;
-	/** @var array<int, int|string>|null */
+	/** @var array<int, int|string|null>|null */
 	public $invitees_array;
 	/** @var bool */
 	public $isLineItemUpdate;
@@ -63,7 +63,7 @@ class CRMEntity {
 	public $isWorkFlowFieldUpdate;
 	/** @var int|string|bool|null */
 	public $is_allday;
-	/** @var bool */
+	/** @var bool|null Calendar_Module_Model::saveRecord() でレコードモデルの値（未設定なら null）を入れる */
 	public $is_not_invitees_update;
 	/** @var array<string, string> */
 	public $list_fields_names;
@@ -649,6 +649,8 @@ class CRMEntity {
 			$noofrows = php7_count($result);
 		}
 
+		// 前の項目の値を引き継ぐ分岐があるため、ループの外で一度だけ初期化する（未定義のときに PHP が使う値と同じ null）
+		$fldvalue = null;
 		for ($i = 0; $i < $noofrows; $i++) {
 
 			$fieldname = $this->resolve_query_result_value($result, $i, "fieldname");
@@ -1059,7 +1061,8 @@ class CRMEntity {
 			$sql0 = "SELECT fieldname, fieldid, fieldlabel, columnname, tablename, uitype, typeofdata,presence FROM vtiger_field WHERE tabid=?";
 			// NOTE: Need to skip in-active fields which we will be done later.
 			$result0 = $adb->pquery($sql0, array($tabid));
-			if ($adb->num_rows($result0)) {
+			// モジュールが見つからない（tabid が null）ときは行が返らないため処理しない
+			if ($tabid !== null && $adb->num_rows($result0)) {
 				while ($resultrow = $adb->fetch_array($result0)) {
 					// Update cache
 					VTCacheUtils::updateFieldInfo(
@@ -1654,6 +1657,10 @@ class CRMEntity {
 			$columnName = $this->db->query_result($fieldRes, $i, 'columnname');
 
 			$relatedModule = vtlib_getModuleNameById($tabId);
+			if ($relatedModule === null) {
+				// モジュールが見つからないときは getInstance() が処理を止めていたため、ここで止める
+				throw new Exception('Module not found for tabid');
+			}
 			$focusObj = CRMEntity::getInstance($relatedModule);
 
 			//Backup Field Relations for the deleted entity
@@ -1700,6 +1707,10 @@ class CRMEntity {
 				$columnName = $this->db->query_result($fieldRes, $i, 'columnname');
 
 				$relatedModule = vtlib_getModuleNameById($tabId);
+				if ($relatedModule === null) {
+					// モジュールが見つからないときは getInstance() が処理を止めていたため、ここで止める
+					throw new Exception('Module not found for tabid');
+				}
 				$focusObj = CRMEntity::getInstance($relatedModule);
 
 				$updateQuery = "UPDATE $tableName SET $columnName=? WHERE $columnName=? AND $focusObj->table_index=?";
@@ -2030,6 +2041,10 @@ class CRMEntity {
 		$parenttab = getParentTab();
 
 		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		if ($related_module === null) {
+			// モジュールが見つからないときは getInstance() が処理を止めていたため、ここで止める
+			throw new Exception('Module not found for tabid');
+		}
 		$other = CRMEntity::getInstance($related_module);
 
 		// Some standard module class doesn't have required variables
@@ -2226,6 +2241,10 @@ class CRMEntity {
 		$parenttab = getParentTab();
 
 		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		if ($related_module === null) {
+			// モジュールが見つからないときは getInstance() が処理を止めていたため、ここで止める
+			throw new Exception('Module not found for tabid');
+		}
 		$other = CRMEntity::getInstance($related_module);
 
 		// Some standard module class doesn't have required variables
@@ -2313,6 +2332,10 @@ class CRMEntity {
 		$parenttab = getParentTab();
 
 		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		if ($related_module === null) {
+			// モジュールが見つからないときは getInstance() が処理を止めていたため、ここで止める
+			throw new Exception('Module not found for tabid');
+		}
 		$other = CRMEntity::getInstance($related_module);
 
 		// Some standard module class doesn't have required variables
@@ -2399,6 +2422,10 @@ class CRMEntity {
 		$parenttab = getParentTab();
 
 		$related_module = vtlib_getModuleNameById($rel_tab_id);
+		if ($related_module === null) {
+			// モジュールが見つからないときは getInstance() が処理を止めていたため、ここで止める
+			throw new Exception('Module not found for tabid');
+		}
 		$other = CRMEntity::getInstance($related_module);
 
 		// Some standard module class doesn't have required variables
@@ -2915,19 +2942,26 @@ class CRMEntity {
 	function getListViewSecurityParameter($module) {
 		$tabid = getTabid($module);
 		global $current_user;
+		// 以下は user_privileges_*.php / sharing_privileges_*.php で定義される（管理者のファイルは $is_admin だけを定義する）。
+		// 定義されないときに PHP が使う値（null）で初期化しておく
+		/** @var bool|null $is_admin */
+		$is_admin = null;
+		/** @var array<int, int>|null $profileGlobalPermission */
+		$profileGlobalPermission = null;
+		/** @var array<int, int>|null $defaultOrgSharingPermission */
+		$defaultOrgSharingPermission = null;
+		/** @var string|null $current_user_parent_role_seq */
+		$current_user_parent_role_seq = null;
+		/** @var array<int, int>|null $current_user_groups */
+		$current_user_groups = null;
 		if ($current_user) {
 			require('user_privileges/user_privileges_' . $current_user->id . '.php');
 			require('user_privileges/sharing_privileges_' . $current_user->id . '.php');
-			// 以下は user_privileges_*.php / sharing_privileges_*.php で定義される
-			/** @var bool $is_admin */
-			/** @var array<int, int> $profileGlobalPermission */
-			/** @var array<int, int> $defaultOrgSharingPermission */
-			/** @var string $current_user_parent_role_seq */
-			/** @var array<int, int> $current_user_groups */
 		}
 		$sec_query = '';
-		if($is_admin==false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1
-			&& $defaultOrgSharingPermission[$tabid] == 3) {
+		// 権限ファイルで定義されない（null の）ときは、元も各要素を null として比べて条件を満たさなかった
+		if($is_admin==false && is_array($profileGlobalPermission) && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1
+			&& is_array($defaultOrgSharingPermission) && $defaultOrgSharingPermission[$tabid] == 3) {
 			$sec_query .= " and (vtiger_crmentity.smownerid in($current_user->id) or vtiger_crmentity.smownerid
 					in (select vtiger_user2role.userid from vtiger_user2role
 							inner join vtiger_users on vtiger_users.id=vtiger_user2role.userid
@@ -3569,8 +3603,14 @@ class CRMEntity {
 	function getSortOrder() {
 		global $log,$currentModule;
 		$log->debug("Entering getSortOrder() method ...");
-		if (isset($_REQUEST['sorder']))
-			$sorder = $this->db->sql_escape_string($_REQUEST['sorder']);
+		if (isset($_REQUEST['sorder'])) {
+			$requestSortOrder = $_REQUEST['sorder'];
+			// 配列などは sql_escape_string() の中で TypeError になっていたため、同じ例外で止める
+			if (!is_string($requestSortOrder)) {
+				throw new TypeError('sorder must be a string');
+			}
+			$sorder = $this->db->sql_escape_string($requestSortOrder);
+		}
 		else
 			$sorder = (($_SESSION[$currentModule . '_Sort_Order'] != '') ? ($_SESSION[$currentModule . '_Sort_Order']) : ($this->default_sort_order));
 		$log->debug("Exiting getSortOrder() method ...");
@@ -3591,8 +3631,14 @@ class CRMEntity {
 			$use_default_order_by = $this->default_order_by;
 		}
 
-		if (isset($_REQUEST['order_by']))
-			$order_by = $this->db->sql_escape_string($_REQUEST['order_by']);
+		if (isset($_REQUEST['order_by'])) {
+			$requestOrderBy = $_REQUEST['order_by'];
+			// 配列などは sql_escape_string() の中で TypeError になっていたため、同じ例外で止める
+			if (!is_string($requestOrderBy)) {
+				throw new TypeError('order_by must be a string');
+			}
+			$order_by = $this->db->sql_escape_string($requestOrderBy);
+		}
 		else
 			$order_by = (($_SESSION[$currentModule.'_Order_By'] != '') ? ($_SESSION[$currentModule.'_Order_By']) : ($use_default_order_by));
 		$log->debug("Exiting getOrderBy method ...");
@@ -3681,7 +3727,7 @@ class CRMEntity {
 			}
 		}
 
-		if (isset($selectedColumns) && trim($selectedColumns) != '') {
+		if (trim($selectedColumns) != '') {
 			$sub_query = "SELECT $selectedColumns FROM $this->table_name AS t " .
 					" INNER JOIN vtiger_crmentity AS crm ON crm.crmid = t." . $this->table_index;
 			// Consider custom table join as well.

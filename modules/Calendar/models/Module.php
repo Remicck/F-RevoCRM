@@ -121,7 +121,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	/**
 	 * Function to get a Vtiger Record Model instance from an array of key-value mapping
 	 * @param array<string, mixed> $valueArray
-	 * @param array<string, mixed>|false $rawData
+	 * @param array<int|string, mixed>|false $rawData DB の行（query_result_rowdata() は列番号のキーも含む）
 	 * @return Vtiger_Record_Model or Module Specific Record Model instance
 	 */
 	public function getRecordFromArray($valueArray, $rawData = false) {
@@ -1222,7 +1222,9 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		/** @var bool|int|string|null $isAllDay 終日の項目の値 */
 		$isAllDay = $recordModel->get('is_allday');
 		$focus->is_allday = $isAllDay;
-		$focus->is_not_invitees_update = $recordModel->get('is_not_invitees_update');
+		/** @var bool|null $isNotInviteesUpdate 招待のコピーを作らないか（Activity::insertIntoInviteeTable() が true を設定する。未設定なら null） */
+		$isNotInviteesUpdate = $recordModel->get('is_not_invitees_update');
+		$focus->is_not_invitees_update = $isNotInviteesUpdate;
 		/** @var int|string|false|null $inviteeParentId 招待の元の活動の ID */
 		$inviteeParentId = $recordModel->get('invitee_parentid');
 		$focus->invitee_parentid = $inviteeParentId;

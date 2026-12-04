@@ -296,7 +296,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
-	 * @param int|string $userId
+	 * @param int|string|null $userId ユーザー ID（null ならどのグループにも属さないとして空になる）
 	 * @return list<string|null>
 	 */
 	protected function getGroupsIdsForUsers($userId) {
@@ -334,7 +334,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 	 * @param string $start
 	 * @param string $end
 	 * @param list<array<string, mixed>> $result
-	 * @param int|string|bool $userid
+	 * @param int|string|false $userid false なら現在のユーザー
 	 * @param string|null $color
 	 * @param string $textColor
 	 * @param string|bool $isGroupId

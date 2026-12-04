@@ -99,7 +99,8 @@ class Calendar_Import_View extends Vtiger_Import_View {
 
 				$skipRecord = false;
 				foreach($requiredFields[$module] as $key) {
-					$value = $recordModel->get($key);
+					// $key は項目名（array_keys() で取り出したので型は int|string になる）。配列のキーとして使うので文字列にしても同じ
+					$value = $recordModel->get((string) $key);
 					if(empty ($value)) {
 						$skipCount[$module]++;
 						$skipRecord = true;

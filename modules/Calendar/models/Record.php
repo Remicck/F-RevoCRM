@@ -115,7 +115,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function to delete the current Record Model
-	 * @return list<int|string> 削除したレコードの ID
+	 * @return list<int|string|null> 削除したレコードの ID（getId() の値を含む）
 	 */
 	public function delete() {
 		$adb = PearDatabase::getInstance();
@@ -307,7 +307,7 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 	}
 	
 	/**
-	 * @return list<mixed> 削除した招待コピーの活動 ID
+	 * @return list<string|null> 削除した招待コピーの活動 ID（query_result() の値）
 	 */
 	public function deleteInviteeRecord() {
 		global $adb;

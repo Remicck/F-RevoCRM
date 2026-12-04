@@ -13,6 +13,12 @@ class Users_ExportData_Action extends Vtiger_ExportData_Action {
     // 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
     /** @var array<string, Vtiger_Field_Model> */
     public $moduleFieldInstances;
+    // 親クラス（Vtiger_ExportData_Action）の同名のプロパティは private で、このクラスからは見えない。
+    // これまでは代入で動的プロパティになっていたため、このクラスのプロパティとして宣言した
+    /** @var Vtiger_Module_Model|false */
+    public $moduleInstance;
+    /** @var CRMEntity */
+    public $focus;
 
     /**
      * @return array<int, array<string, mixed>>

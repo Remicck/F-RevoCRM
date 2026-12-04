@@ -521,7 +521,7 @@ function insertIntoRecurringTable(& $recurObj)
 	/** Function to insert values in vtiger_invitees table for the specified module,tablename ,invitees_array
 	  * @param $table_name -- table name:: Type varchar
 	  * @param string $module -- module:: Type varchar
-	  * @param array<int, int|string> $invitees_array
+	  * @param array<int, int|string|null> $invitees_array 参加者のユーザー ID（グループを展開した ID を含む）
 	 * @return void
 	 */
 	function insertIntoInviteeTable($module,$invitees_array)
@@ -682,7 +682,7 @@ function insertIntoRecurringTable(& $recurObj)
 
 	/** Function to insert values in vtiger_salesmanactivityrel table for the specified module
 	  * @param string $module -- module:: Type varchar
-	 * @param array<int, int|string> $invitees_array
+	 * @param array<int, int|string|null> $invitees_array 参加者のユーザー ID（グループを展開した ID を含む）
 	 * @return void
 	 */
 
@@ -997,7 +997,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * @param string $user_name
 	 * @param int|string $from_index
 	 * @param int|string $offset
-	 * @return array{list: list<array<string, mixed>>, row_count: int, next_offset: null, previous_offset: null}
+	 * @return array{list: list<array<string, mixed>>, row_count: int|null, next_offset: null, previous_offset: null}
 	 */
 	function get_calendars($user_name,$from_index,$offset)
 	{
@@ -1034,7 +1034,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * @param  string   $from_index       - query string
 	 * @param  string   $offset           - query string
 	 * returns tasks in array format
-	 * @return array{list: list<array<string, mixed>>, row_count: int, next_offset: null, previous_offset: null}
+	 * @return array{list: list<array<string, mixed>>, row_count: int|null, next_offset: null, previous_offset: null}
 	 */
 	function get_tasks($user_name,$from_index,$offset)
 	{
@@ -1065,7 +1065,6 @@ function insertIntoRecurringTable(& $recurObj)
 			  for($index = 0 , $row = $this->db->fetchByAssoc($result, $index); $row && $index <$rows_found;$index++, $row = $this->db->fetchByAssoc($result, $index))
 
 			 {
-				/** @var array<string, string|null> $row 列名をキーにした行 */
 				foreach($this->range_fields as $columnName)
 				{
 					if (isset($row[$columnName])) {
@@ -1083,6 +1082,7 @@ function insertIntoRecurringTable(& $recurObj)
 					}
 				}
 
+				/** @var array<string, string|null> $row 列名をキーにした行 */
 				$task['contact_name'] = return_name($row, 'cfn', 'cln');
 
 					$list[] = $task;
@@ -1890,7 +1890,7 @@ function insertIntoRecurringTable(& $recurObj)
 		require_once 'data/VTEntityDelta.php';
 		$vtEntityDelta = new VTEntityDelta();
 		$delta = $vtEntityDelta->getEntityDelta('Events', $this->id, true);
-		if(!is_array($delta))						{	return 0;	}
+		// forceFetch で差分を計算し直すため、$delta は常に配列
 		if ( empty($delta['assigned_user_id']) )	{	return 0;	}
 		/** @var array{oldValue: int|string, currentValue: int|string} $assignedUserDelta */
 		$assignedUserDelta = $delta['assigned_user_id'];
