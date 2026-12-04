@@ -57,10 +57,13 @@ class PriceBooks_RelationListView_Model extends Vtiger_RelationListView_Model {
                             $comparator = $fieldValue[1];
                             $searchValue = $fieldValue[2];
                             $type = $fieldValue[3];
+                            // 検索条件はリクエストの文字列（[列, 比較演算子, 値, 型]）。文字列でなければ検索できないので止まる
+                            if (!is_string($comparator) || !is_string($searchValue)) {
+                                throw new Exception('Invalid search condition');
+                            }
                             if ($type == 'time') {
                                 $searchValue = Vtiger_Time_UIType::getTimeValueWithSeconds($searchValue);
                             } else if($type == 'owner' || ($type == 'reference' && in_array('Users', $referenceModuleList))) {
-                                $searchValue = $fieldValue[2];
                                 if(!$fieldModel->isCustomField()) {
                                     $userFieldValues = explode(',', $searchValue);
                                     $userValues = array();

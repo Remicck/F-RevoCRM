@@ -429,6 +429,7 @@ class PurchaseOrder extends CRMEntity {
 		//Not Accessible - picklist is permitted in profile but picklist value is not permitted
 		$error_msg = ($postatus_access != 1)? 'Not Accessible': '-';
 
+		$entries_list = null;
 		while($row = $adb->fetch_array($result))
 		{
 			$entries = Array();

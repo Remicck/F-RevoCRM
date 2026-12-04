@@ -524,6 +524,7 @@ class ServiceContracts extends CRMEntity {
 		$ticketFocus = CRMEntity::getInstance('HelpDesk');
 		$totalUsedUnits = 0;
 		for($i=0; $i < $noOfTickets; ++$i) {
+			/** @var string $ticketId 行番号は行数より小さいので値は必ずある（チケットの ID） */
 			$ticketId = $this->db->query_result($contractTicketsResult, $i, 'relcrmid');
 			$ticketFocus->id = $ticketId;
 			if(isRecordExists($ticketId)) {
@@ -639,7 +640,8 @@ class ServiceContracts extends CRMEntity {
 		// Update the Progress based on Used Units and Total Units (in percentage)
 		if(!empty($usedUnits) && !empty($totalUnits)) {
 			$progressUpdate = 'progress = ?';
-			$progressUpdateParams = floatval(($usedUnits * 100) / $totalUnits);
+			// decimalFormat() は数値の文字列を返す。計算で数値に変える場合と同じく (float) で数値にする
+			$progressUpdateParams = floatval(((float)$usedUnits * 100) / (float)$totalUnits);
 		} else {
 			$progressUpdate = 'progress = ?';
 			$progressUpdateParams = null;

@@ -179,6 +179,7 @@ class Products_Module_Model extends Vtiger_Module_Model {
 
 			$matchingRecords = array();
 			for($i=0; $i<$noOfRows; ++$i) {
+				/** @var array<int|string, string|null> $row 行番号は行数より小さいので行は必ずある */
 				$row = $db->query_result_rowdata($result, $i);
 				if(Users_Privileges_Model::isPermitted($row['setype'], 'DetailView', $row['crmid'])) {
 					$row['id'] = $row['crmid'];
@@ -256,6 +257,7 @@ class Products_Module_Model extends Vtiger_Module_Model {
 			$taxHeaders = array();
 			$allRegions = Inventory_TaxRegion_Model::getAllTaxRegions();
 			foreach ($taxModels as $taxId => $taxModel) {
+				/** @var string $tax 税の名前（vtiger_inventorytaxinfo.taxname） */
 				$tax = $taxModel->get('taxname');
 				$taxName = $taxModel->getName();
 				$taxHeaders[$tax] = decode_html($taxName);
@@ -263,7 +265,7 @@ class Products_Module_Model extends Vtiger_Module_Model {
 				$regions = $taxModel->getRegionTaxes();
 				foreach ($regions as $regionsTaxInfo) {
 					foreach(array_fill_keys($regionsTaxInfo['list'], $regionsTaxInfo['value']) as $regionId => $taxPercentage) {
-						if ($allRegions[$regionId]) {
+						if (isset($allRegions[$regionId])) {
 							$taxRegionName = $taxName.'-'.$allRegions[$regionId]->getName();
 							$taxHeaders[$tax."_$regionId"] = decode_html($taxRegionName);
 						}

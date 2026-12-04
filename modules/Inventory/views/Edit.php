@@ -37,7 +37,9 @@ Class Inventory_Edit_View extends Vtiger_Edit_View {
 				$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 			}
 			$relatedProducts = $recordModel->convertRequestToProducts($request);
-			$taxes = $relatedProducts[1]['final_details']['taxes'];
+			/** @var array<string, mixed>|null $requestFinalDetails 明細の 1 行目に入れた合計欄の値（明細が無いときは無い） */
+			$requestFinalDetails = $relatedProducts[1]['final_details'] ?? null;
+			$taxes = $requestFinalDetails ? $requestFinalDetails['taxes'] : null;
 		} else if(!empty($record)  && $request->get('isDuplicate') == true) {
 			/** @var Inventory_Record_Model $recordModel */
 			$recordModel = Inventory_Record_Model::getInstanceById($record, $moduleName);
@@ -114,6 +116,9 @@ Class Inventory_Edit_View extends Vtiger_Edit_View {
 				} else if($request->get('productid')) {
 					/** @var Products_Record_Model $productRecordModel */
 					$productRecordModel = Products_Record_Model::getInstanceById($request->get('productid'));
+				} else {
+					// 製品の指定が無いときは、製品を読み込めないので止まる（元は null のメソッド呼び出しで止まっていた）
+					throw new Error('Product record is not specified');
 				}
 				$relatedProducts = $productRecordModel->getDetailsForInventoryModule($recordModel);
 			} elseif ($request->get('service_id') || $sourceModule === 'Services') {
@@ -137,12 +142,14 @@ Class Inventory_Edit_View extends Vtiger_Edit_View {
 			}
 		}
 
-		$deductTaxes = $relatedProducts ? $relatedProducts[1]['final_details']['deductTaxes'] : null;
+		/** @var array<string, mixed>|null $finalDetails 明細の 1 行目に入れた合計欄の値 */
+		$finalDetails = $relatedProducts ? $relatedProducts[1]['final_details'] : null;
+		$deductTaxes = $finalDetails ? $finalDetails['deductTaxes'] : null;
 		if (!$deductTaxes) {
 			$deductTaxes = Inventory_TaxRecord_Model::getDeductTaxesList();
 		}
 
-		$taxType = $relatedProducts ? $relatedProducts[1]['final_details']['taxtype'] : null;
+		$taxType = $finalDetails ? $finalDetails['taxtype'] : null;
 		$moduleModel = $recordModel->getModule();
 		$fieldList = $moduleModel->getFields();
 		$requestFieldList = array_intersect_key($request->getAllPurified(), $fieldList);

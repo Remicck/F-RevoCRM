@@ -285,9 +285,14 @@ class Products extends CRMEntity {
 			/** @var array{name: string, type: string, tmp_name: string, error: int, size: int, original_name?: string|null} $files */
 			if($files['name'] != '' && $files['size'] > 0)
 			{
-				  if($_REQUEST[$fileindex.'_hidden'] != '')
-					  $files['original_name'] = vtlib_purify($_REQUEST[$fileindex.'_hidden']);
-				  else
+				  if($_REQUEST[$fileindex.'_hidden'] != '') {
+					  $hiddenFileName = vtlib_purify($_REQUEST[$fileindex.'_hidden']);
+					  // ファイル名は文字列で送られる。文字列でなければファイル名にできないので止まる
+					  if (!is_string($hiddenFileName)) {
+						  throw new TypeError('The file name must be a string');
+					  }
+					  $files['original_name'] = $hiddenFileName;
+				  } else
 					  $files['original_name'] = stripslashes($files['name']);
 				  $files['original_name'] = str_replace('"','',$files['original_name']);
 				$file_saved = $this->uploadAndSaveFile($id,$module,$files);
@@ -313,7 +318,12 @@ class Products extends CRMEntity {
 		//Remove the deleted vtiger_attachments from db - Products
 		if($module == 'Products' && $_REQUEST['del_file_list'] != '')
 		{
-			$del_file_list = explode("###",trim($_REQUEST['del_file_list'],"###"));
+			$delFileListValue = $_REQUEST['del_file_list'];
+			// 削除するファイル名の一覧は文字列で送られる（文字列でなければ trim() で止まっていた）
+			if (!is_string($delFileListValue)) {
+				throw new TypeError('del_file_list must be a string');
+			}
+			$del_file_list = explode("###",trim($delFileListValue,"###"));
 			foreach($del_file_list as $del_file_name)
 			{
 				$attach_res = $adb->pquery("select vtiger_attachments.attachmentsid from vtiger_attachments inner join vtiger_seattachmentsrel on vtiger_attachments.attachmentsid=vtiger_seattachmentsrel.attachmentsid where crmid=? and name=?", array($id,$del_file_name));

@@ -29,8 +29,11 @@ class PurchaseOrder_Record_Model extends Inventory_Record_Model {
 			if($relatedProduct['qty'.$key]){
 				$productId = $relatedProduct['hdnProductId'.$key];
 				$result = $db->pquery("SELECT qtyinstock FROM vtiger_products WHERE productid=?", array($productId));
+				/** @var numeric-string|null $qty 在庫数（vtiger_products.qtyinstock。decimal の列） */
 				$qty = $db->query_result($result,0,"qtyinstock");
-				$stock = $qty + $relatedProduct['qty'.$key];
+				/** @var numeric-string $lineQty getAssociatedProducts() が decimalFormat() で入れた数量 */
+				$lineQty = $relatedProduct['qty'.$key];
+				$stock = $qty + $lineQty;
 				$db->pquery("UPDATE vtiger_products SET qtyinstock=? WHERE productid=?", array($stock, $productId));
 			}
 		}

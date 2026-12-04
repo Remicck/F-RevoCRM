@@ -164,6 +164,7 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 			$selectedChargesAndItsTaxes = array();
 		}
 
+		/** @var array<int|string, array<string, string|null>> $shippingTaxes 税 ID（数字の文字列は int のキーになる）=> 税の情報 */
 		$shippingTaxes = array();
 		$allShippingTaxes = getAllTaxes('all', 'sh');
 		foreach ($allShippingTaxes as $shTaxInfo) {
@@ -172,22 +173,29 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 
 		$selectedTaxesList = array();
 		foreach ($selectedChargesAndItsTaxes as $chargeId => $chargeInfo) {
-			if ($chargeInfo['taxes']) {
-				foreach ($chargeInfo['taxes'] as $taxId => $taxPercent) {
+			// 保存した JSON の値は型を確かめてから使う（スカラー・null は計算で数値に変える場合と同じ値にし、配列などは TypeError で止める）
+			$chargeTaxes = $chargeInfo['taxes'];
+			if ($chargeTaxes && is_array($chargeTaxes)) {
+				foreach ($chargeTaxes as $taxId => $taxPercent) {
 					$taxInfo = array();
-					$amount = $calculatedOn = $chargeInfo['value'];
+					$amount = $calculatedOn = (is_scalar($chargeInfo['value']) || $chargeInfo['value'] === null ? (float)$chargeInfo['value'] : throw new TypeError('Unsupported operand types'));
 
 					if ($shippingTaxes[$taxId]['method'] === 'Compound') {
 						$compoundTaxes = Zend_Json::decode(html_entity_decode((string)$shippingTaxes[$taxId]['compoundon']));
 						if (is_array($compoundTaxes)) {
 							foreach ($compoundTaxes as $comTaxId) {
-								$calculatedOn += ((float)$amount * (float)$chargeInfo['taxes'][$comTaxId]) / 100;
+								// 税 ID の一覧（JSON）の要素は税 ID。それ以外は配列のキーにできないので止まる
+								if (!is_int($comTaxId) && !is_string($comTaxId)) {
+									throw new TypeError('Illegal offset type');
+								}
+								$compoundTaxPercent = $chargeTaxes[$comTaxId];
+								$calculatedOn += ($amount * ((is_scalar($compoundTaxPercent) || $compoundTaxPercent === null ? (float)$compoundTaxPercent : throw new TypeError('Unsupported operand types')))) / 100;
 							}
 							$taxInfo['method']		= 'Compound';
 							$taxInfo['compoundon']	= $compoundTaxes;
 						}
 					}
-					$calculatedAmount = ((float)$calculatedOn * (float)$taxPercent) / 100;
+					$calculatedAmount = ($calculatedOn * ((is_scalar($taxPercent) || $taxPercent === null ? (float)$taxPercent : throw new TypeError('Unsupported operand types')))) / 100;
 
 					$taxInfo['name']	= $shippingTaxes[$taxId]['taxlabel'];
 					$taxInfo['percent']	= $taxPercent;

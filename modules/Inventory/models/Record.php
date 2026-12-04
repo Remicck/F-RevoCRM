@@ -39,8 +39,10 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		$record = $this->getId();
 		if ($record) {
 			$relatedProducts = getAssociatedProducts($this->getModuleName(), $this->getEntity());
+			/** @var array<string, mixed> $finalDetails getAssociatedProducts() が 1 行目に必ず入れる合計欄の値 */
+			$finalDetails = $relatedProducts[1]['final_details'];
 			/** @var array<int|string, array<string, mixed>> $taxDetails getAssociatedProducts() が final_details に入れた税 */
-			$taxDetails = $relatedProducts[1]['final_details']['taxes'];
+			$taxDetails = $finalDetails['taxes'];
 		} else {
 			$taxDetailsFromDB = getAllTaxes('available', '', $this->getEntity()->mode, $this->getId());
 			$taxDetails = array();
@@ -76,8 +78,10 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		$record = $this->getId();
 		if ($record) {
 			$relatedProducts = getAssociatedProducts($this->getModuleName(), $this->getEntity());
+			/** @var array<string, mixed> $finalDetails getAssociatedProducts() が 1 行目に必ず入れる合計欄の値 */
+			$finalDetails = $relatedProducts[1]['final_details'];
 			/** @var array<int|string, array<string, mixed>> $shippingTaxDetails getAssociatedProducts() が final_details に入れた諸費用の税 */
-			$shippingTaxDetails = $relatedProducts[1]['final_details']['sh_taxes'];
+			$shippingTaxDetails = $finalDetails['sh_taxes'];
 		} else {
 			$shippingTaxDetails = getAllTaxes('available', 'sh', 'edit', $this->getId());
 		}
@@ -101,7 +105,9 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		$productIdsList = array();
 		for ($i=1;$i<=$productsCount; $i++) {
 			$product = $relatedProducts[$i];
+			/** @var string|null $productId 明細の製品・サービスの ID（vtiger_inventoryproductrel.productid。明細が無いときは無い） */
 			$productId = $product['hdnProductId'.$i];
+			/** @var numeric-string|null $totalAfterDiscount getAssociatedProducts() が number_format() で入れた値（明細が無いときは無い） */
 			$totalAfterDiscount = $product['totalAfterDiscount'.$i];
 
 			if ($taxtype == 'individual') {
@@ -109,19 +115,24 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 				$taxCount = php7_count($taxDetails);
 				$taxTotal = '0';
 
+				// 明細の税は書き換えてから最後に明細へ戻す（税の無い製品では taxes が無い）
+				/** @var list<array{percentage: numeric-string|int|null, taxid: string|null, compoundon: mixed, ...<string, mixed>}> $productLineTaxes getAssociatedProducts() が入れた明細の税（税率は DB の数値の列の値） */
+				$productLineTaxes = $product['taxes'] ?? array();
+				$lineTaxes = $productLineTaxes;
 				for($j=0; $j<$taxCount; $j++) {
-					$taxValue = $product['taxes'][$j]['percentage'];
+					$taxValue = $productLineTaxes[$j]['percentage'];
 
 					$taxAmount = $totalAfterDiscount * $taxValue / 100;
 					$taxTotal = $taxTotal + $taxAmount;
 
-					$product['taxes'][$j]['amount'] = $taxAmount;
-					$relatedProducts[$i]['taxes'][$j]['amount'] = $taxAmount;
+					$lineTaxes[$j]['amount'] = $taxAmount;
 				}
 
+				/** @var array<int|string, array{percentage: numeric-string|int|null, taxid: string|null, compoundon: mixed, amount: float|int, key: int, ...<string, mixed>}> $productTaxes 税 ID（数字の文字列は int のキーになる）=> 明細の税 */
 				$productTaxes = array();
-				if ($product['taxes']) {
-					foreach ($product['taxes'] as $key => $taxInfo) {
+				if ($lineTaxes) {
+					/** @var array{percentage: numeric-string|int|null, taxid: string|null, compoundon: mixed, amount: float|int, ...<string, mixed>} $taxInfo getTaxDetailsForProduct() は明細を作ったときと同じ税を返すので、どの税にも上で税額が入る */
+					foreach ($lineTaxes as $key => $taxInfo) {
 						$taxInfo['key'] = $key;
 						$productTaxes[$taxInfo['taxid']] = $taxInfo;
 					}
@@ -132,21 +143,32 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 					$taxAmount = $taxInfo['amount'];
 					if ($taxInfo['compoundon']) {
 						$amount = $totalAfterDiscount;
-						foreach ($taxInfo['compoundon'] as $compTaxId) {
-							$amount = $amount + $productTaxes[$compTaxId]['amount'];
+						$compoundOn = $taxInfo['compoundon'];
+						if (is_array($compoundOn)) {
+							foreach ($compoundOn as $compTaxId) {
+								// 税 ID の一覧（JSON）の要素は税 ID。それ以外は配列のキーにできないので止まる
+								if (!is_int($compTaxId) && !is_string($compTaxId)) {
+									throw new TypeError('Illegal offset type');
+								}
+								$amount = $amount + $productTaxes[$compTaxId]['amount'];
+							}
 						}
 						$taxAmount = $amount * $taxInfo['percentage'] / 100;
 					}
 					$taxTotal = $taxTotal + $taxAmount;
 
-					$relatedProducts[$i]['taxes'][$taxInfo['key']]['amount'] = $taxAmount;
+					$lineTaxes[$taxInfo['key']]['amount'] = $taxAmount;
 					$relatedProducts[$i]['taxTotal'.$i]	= number_format($taxTotal, $numOfCurrencyDecimalPlaces, '.', '');
+				}
+				if ($taxCount > 0 || $productTaxes) {
+					$relatedProducts[$i]['taxes'] = $lineTaxes;
 				}
 				$netPrice = $totalAfterDiscount + $taxTotal;
 				$relatedProducts[$i]['netPrice'.$i] = number_format($netPrice, $numOfCurrencyDecimalPlaces, '.', '');
 			}
 
-			if ($relatedProducts[$i]['entityType'.$i] == 'Products') {
+			// 種類が入っているのは明細がある行だけなので、そのとき製品 ID（NOT NULL の列）は必ずある
+			if ($productId !== null && $relatedProducts[$i]['entityType'.$i] == 'Products') {
 				$productIdsList[] = $productId;
 			}
 		}
@@ -183,6 +205,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 			}
 		}
 
+		/** @var array<int|string, array<string, string|null>> $shippingTaxes 税 ID（数字の文字列は int のキーになる）=> 税の情報 */
 		$shippingTaxes = array();
 		$allShippingTaxes = getAllTaxes('all', 'sh');
 		foreach ($allShippingTaxes as $shTaxInfo) {
@@ -191,20 +214,31 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 		$totalAmount = 0.00;
 		foreach ($selectedChargesAndItsTaxes as $chargeId => $chargeInfo) {
-			foreach ($chargeInfo['taxes'] as $taxId => $taxPercent) {
-				$amount = $calculatedOn = $chargeInfo['value'];
+			// 上で配列でない taxes は空の配列にしてある
+			$chargeTaxes = $chargeInfo['taxes'];
+			if (!is_array($chargeTaxes)) {
+				continue;
+			}
+			foreach ($chargeTaxes as $taxId => $taxPercent) {
+				// 保存した JSON の値は型を確かめてから使う（スカラー・null は計算で数値に変える場合と同じ値にし、配列などは TypeError で止める）
+				$amount = $calculatedOn = (is_scalar($chargeInfo['value']) || $chargeInfo['value'] === null ? (float)$chargeInfo['value'] : throw new TypeError('Unsupported operand types'));
 
 				if ($shippingTaxes[$taxId]['method'] === 'Compound') {
 					$compoundTaxes = Zend_Json::decode(html_entity_decode((string)$shippingTaxes[$taxId]['compoundon']));
 					if (is_array($compoundTaxes)) {
 						foreach ($compoundTaxes as $comTaxId) {
+							// 税 ID の一覧（JSON）の要素は税 ID。それ以外は配列のキーにできないので止まる
+							if (!is_int($comTaxId) && !is_string($comTaxId)) {
+								throw new TypeError('Illegal offset type');
+							}
 							if ($shippingTaxes[$comTaxId]) {
-								$calculatedOn += ((float)$amount * (float)$chargeInfo['taxes'][$comTaxId]) / 100;
+								$compoundTaxPercent = $chargeTaxes[$comTaxId];
+								$calculatedOn += ($amount * ((is_scalar($compoundTaxPercent) || $compoundTaxPercent === null ? (float)$compoundTaxPercent : throw new TypeError('Unsupported operand types')))) / 100;
 							}
 						}
 					}
 				}
-				$totalAmount += ((float)$calculatedOn * (float)$taxPercent) / 100;
+				$totalAmount += ($calculatedOn * ((is_scalar($taxPercent) || $taxPercent === null ? (float)$taxPercent : throw new TypeError('Unsupported operand types')))) / 100;
 			}
 		}
 		$finalDetails['shtax_totalamount'] = number_format($totalAmount, $numOfCurrencyDecimalPlaces, '.', '');
@@ -232,6 +266,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 			for ($i=1; $i<=$productsCount; $i++) {
 				$product = $relatedProducts[$i];
+				/** @var string|null $productId 明細の製品・サービスの ID（明細が無いときは無い） */
 				$productId = $product['hdnProductId'.$i];
 				$imageDetails = $imageDetailsList[$productId];
 				if ($imageDetails) {
@@ -318,7 +353,9 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 		$productIdsList = array();
 		foreach ($productDetails as $key => $lineItemDetail) {
+			/** @var string|null $productId 明細の製品・サービスの ID（vtiger_inventoryproductrel.productid。明細が無いときは無い） */
 			$productId	= $lineItemDetail['hdnProductId'.$key];
+			/** @var string|null $entityType 明細の種類（Products / Services。明細が無いときは無い） */
 			$entityType = $lineItemDetail['entityType'.$key];
 			$productIdsList[$entityType][] = $productId;
 		}
@@ -331,19 +368,23 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 		//Getting image details of each product
 		$imageDetailsList = array();
-		if ($productIdsList['Products']) {
+		if (!empty($productIdsList['Products'])) {
 			$imageDetailsList = Products_Record_Model::getProductsImageDetails($productIdsList['Products']);
 		}
 
 		foreach ($productDetails as $key => $lineItemDetail) {
+			/** @var string|null $productId 明細の製品・サービスの ID（vtiger_inventoryproductrel.productid。明細が無いときは無い） */
 			$productId = $lineItemDetail['hdnProductId'.$key];
+			/** @var string|null $entityType 明細の種類（Products / Services。明細が無いときは無い） */
 			$entityType = $lineItemDetail['entityType'.$key];
 
 			//updating list price details
 			$productDetails[$key]['listPrice'.$key] = number_format((float)$convertedPriceDetails[$entityType][$productId], $numOfCurrencyDecimals, '.', '');
 
 			//updating cost price details
-			$purchaseCost = (float)$userCurrencyInfo['conversion_rate'] * (float)$lineItemDetail['purchaseCost'.$key];
+			/** @var numeric-string|null $linePurchaseCost getAssociatedProducts() が number_format() で入れた値（仕入れ値が無いときは無い） */
+			$linePurchaseCost = $lineItemDetail['purchaseCost'.$key];
+			$purchaseCost = (float)$userCurrencyInfo['conversion_rate'] * (float)$linePurchaseCost;
 			$productDetails[$key]['purchaseCost'.$key] = number_format($purchaseCost, $numOfCurrencyDecimals, '.', '');
 
 			if($moduleName === 'PurchaseOrder') {
@@ -382,10 +423,10 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get deduct taxes
-	 * @return array<int|string, array<int|string, mixed>> 税 ID => 税の情報
+	 * @return array<int|string, array<int|string, string|float|bool|null>> 税 ID => 税の情報（vtiger_inventorytaxinfo の行に、選んだ税は selected・percentage を足したもの）
 	 */
 	public function getDeductTaxes() {
-		/** @var array<int|string, array<string, mixed>>|null $deductTaxes この関数で前回求めた値 */
+		/** @var array<int|string, array<int|string, string|float|bool|null>>|null $deductTaxes この関数で前回求めた値 */
 		$deductTaxes = $this->get('deductTaxes');
 		if ($deductTaxes) {
 			return $deductTaxes;
@@ -405,7 +446,8 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 				$percent = $db->query_result($result, 0, $taxInfo['taxname']);
 				if ($percent !== NULL && $percent < 0) {
 					$deductTaxes[$taxId]['selected']	= true;
-					$deductTaxes[$taxId]['percentage']	= -$percent;
+					// 列は decimal なので、数値に変えて符号を戻す（-"5.000" と同じ値）
+					$deductTaxes[$taxId]['percentage']	= -(float)$percent;
 				}
 			}
 		}
@@ -426,11 +468,18 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 			$relatedProducts[$i]['discount_percent'.$i] = 0;
 			$relatedProducts[$i]['discount_amount'.$i]=0;
 			$relatedProducts[$i]['checked_discount_zero'.$i] = 'checked';
-			$relatedProducts[$i]['listPrice'.$i] = $relatedProducts[$i]['purchaseCost'.$i] / $relatedProducts[$i]['qty'.$i];
+			/** @var numeric-string|null $linePurchaseCost getAssociatedProducts() が number_format() で入れた値（仕入れ値が無いときは無い） */
+			$linePurchaseCost = $relatedProducts[$i]['purchaseCost'.$i];
+			/** @var numeric-string|null $lineQty getAssociatedProducts() が decimalFormat() で入れた数量（明細が無いときは無い） */
+			$lineQty = $relatedProducts[$i]['qty'.$i];
+			$relatedProducts[$i]['listPrice'.$i] = $linePurchaseCost / $lineQty;
 		}
-		$relatedProducts[1]['final_details']['discount_percentage_final'] = 0;
-		$relatedProducts[1]['final_details']['discount_amount_final'] = 0;
-		$relatedProducts[1]['final_details']['discount_type_final'] = 'zero';
+		/** @var array<string, mixed> $finalDetails getProducts() が 1 行目に必ず入れる合計欄の値 */
+		$finalDetails = $relatedProducts[1]['final_details'];
+		$finalDetails['discount_percentage_final'] = 0;
+		$finalDetails['discount_amount_final'] = 0;
+		$finalDetails['discount_type_final'] = 'zero';
+		$relatedProducts[1]['final_details'] = $finalDetails;
 		return $relatedProducts;
 	}
 
@@ -477,7 +526,9 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 			}
 
 			$chargeInfo['isPercent'] = ($chargeModel->get('format') === 'Percent') ? true : false;
-			$chargeInfo['taxes'] = Zend_Json::decode(html_entity_decode($chargeModel->get('taxes')));
+			/** @var string|null $chargeTaxesJson 諸費用にかかる税 ID の一覧の JSON（vtiger_inventorycharges.taxes） */
+			$chargeTaxesJson = $chargeModel->get('taxes');
+			$chargeInfo['taxes'] = Zend_Json::decode(html_entity_decode((string)$chargeTaxesJson));
 			$chargesForRegions[$chargeId] = $chargeInfo;
 		}
 
@@ -503,10 +554,13 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		$allRegionsList = array();
 		$taxes = $this->getProductTaxes();
 		$selectedCharges = $this->getCharges();
-		$conversionRateInfo = getCurrencySymbolandCRate($this->get('currency_id'));
+		/** @var int|string|null $recordCurrencyId レコードの通貨（currency_id 項目） */
+		$recordCurrencyId = $this->get('currency_id');
+		$conversionRateInfo = getCurrencySymbolandCRate($recordCurrencyId);
 		foreach ($selectedCharges as $chargeId => $chargeInfo) {
 			if($conversionRateInfo['rate'] != 0) {
-				$selectedCharges[$chargeId]['value'] = (float)$chargeInfo['value'] / (float)$conversionRateInfo['rate'];
+				// 保存した JSON の値（スカラー・null は (float) と同じ値にし、配列などは TypeError で止める）
+				$selectedCharges[$chargeId]['value'] = ((is_scalar($chargeInfo['value']) || $chargeInfo['value'] === null ? (float)$chargeInfo['value'] : throw new TypeError('Unsupported operand types'))) / (float)$conversionRateInfo['rate'];
 			}
 		}
 
@@ -558,6 +612,10 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 				if (is_array($chargeInfo['taxes'])) {
 					foreach ($chargeInfo['taxes'] as $taxId) {
+						// 税 ID の一覧（JSON）の要素は税 ID。それ以外は配列のキーにできないので止まる
+						if (!is_int($taxId) && !is_string($taxId)) {
+							throw new TypeError('Illegal offset type');
+						}
 						$taxInfo = $chargeTaxesForRegions[$taxId];
 
 						$taxValue = $taxInfo['values']['default'];
@@ -567,10 +625,12 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 						$taxChecked = $checked;
 						if ($recordId) {
-							if ($selectedCharges[$chargeId]['taxes'][$taxId]) {
+							// 保存した諸費用の税（JSON）は配列のときだけ見る（選ばれていない諸費用では無い）
+							$selectedChargeTaxes = $selectedCharges[$chargeId]['taxes'];
+							if (is_array($selectedChargeTaxes) && $selectedChargeTaxes[$taxId]) {
 								$taxChecked = true;
 								if ($selectedRegionId == $regionId) {
-									$taxValue = $selectedCharges[$chargeId]['taxes'][$taxId];
+									$taxValue = $selectedChargeTaxes[$taxId];
 								}
 							}
 						}
@@ -626,15 +686,21 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 			if (is_array($chargeInfo['taxes'])) {
 				foreach ($chargeInfo['taxes'] as $taxId) {
+					// 税 ID の一覧（JSON）の要素は税 ID。それ以外は配列のキーにできないので止まる
+					if (!is_int($taxId) && !is_string($taxId)) {
+						throw new TypeError('Illegal offset type');
+					}
 					$taxInfo = $chargeTaxesForRegions[$taxId];
 					$taxValue = $taxInfo['values']['default'];
 
 					$taxChecked = $checked;
 					if ($recordId) {
-						if ($selectedCharges[$chargeId]['taxes'][$taxId]) {
+						// 保存した諸費用の税（JSON）は配列のときだけ見る（選ばれていない諸費用では無い）
+						$selectedChargeTaxes = $selectedCharges[$chargeId]['taxes'];
+						if (is_array($selectedChargeTaxes) && $selectedChargeTaxes[$taxId]) {
 							$taxChecked = true;
 							if (!$selectedRegionId) {
-								$taxValue = $selectedCharges[$chargeId]['taxes'][$taxId];
+								$taxValue = $selectedChargeTaxes[$taxId];
 							}
 						}
 					}
@@ -687,6 +753,9 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 		$productIdsList = array();
 		$relatedProducts = array();
+		// 明細が 0 件のときは下のループで決まらない（未定義のときと同じ null）
+		$taxType = null;
+		$totalAfterDiscount = null;
 		for ($i=1; $i<=$totalProductsCount; $i++) {
 			$productId = $requestData["hdnProductId$i"];
 			$productIdsList[] = $productId;
@@ -713,6 +782,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 			$subQtysList = array();
 			$subProducts = $requestData["subproduct_ids$i"];
+			/** @var list<string> $subProducts 固定の区切りで分割するため false にならない */
 			$subProducts = split(',', rtrim($subProducts, ','));
 
 			foreach ($subProducts as $subProductInfo) {
@@ -768,7 +838,9 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 			$taxDetails = array();
 
 			foreach ($itemTaxDetails as &$taxInfo) {
+				/** @var string $taxId 税 ID（vtiger_inventorytaxinfo.taxid） */
 				$taxId = $taxInfo['taxid'];
+				/** @var string $taxName 税の名前（vtiger_inventorytaxinfo.taxname） */
 				$taxName = $taxInfo['taxname'];
 				$taxValue = 0;
 				$taxAmount = 0;
@@ -886,6 +958,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 			}
 		}
 
+		/** @var array<int|string, array<string, string|null>> $shippingTaxes 税 ID（数字の文字列は int のキーになる）=> 税の情報 */
 		$shippingTaxes = array();
 		$allShippingTaxes = getAllTaxes('all', 'sh');
 		foreach ($allShippingTaxes as $shTaxInfo) {
@@ -894,20 +967,31 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 		$totalAmount = 0;
 		foreach ($selectedChargesAndItsTaxes as $chargeId => $chargeInfo) {
-			foreach ($chargeInfo['taxes'] as $taxId => $taxPercent) {
-				$amount = $calculatedOn = $chargeInfo['value'];
+			// 上で配列でない taxes は空の配列にしてある
+			$chargeTaxes = $chargeInfo['taxes'];
+			if (!is_array($chargeTaxes)) {
+				continue;
+			}
+			foreach ($chargeTaxes as $taxId => $taxPercent) {
+				// 送られた値は型を確かめてから使う（スカラー・null は計算で数値に変える場合と同じ値にし、配列などは TypeError で止める）
+				$amount = $calculatedOn = (is_scalar($chargeInfo['value']) || $chargeInfo['value'] === null ? (float)$chargeInfo['value'] : throw new TypeError('Unsupported operand types'));
 
 				if ($shippingTaxes[$taxId]['method'] === 'Compound') {
 					$compoundTaxes = Zend_Json::decode(html_entity_decode((string)$shippingTaxes[$taxId]['compoundon']));
 					if (is_array($compoundTaxes)) {
 						foreach ($compoundTaxes as $comTaxId) {
+							// 税 ID の一覧（JSON）の要素は税 ID。それ以外は配列のキーにできないので止まる
+							if (!is_int($comTaxId) && !is_string($comTaxId)) {
+								throw new TypeError('Illegal offset type');
+							}
 							if ($shippingTaxes[$comTaxId]) {
-								$calculatedOn += ((float) $amount * (float) $chargeInfo['taxes'][$comTaxId]) / 100;
+								$compoundTaxPercent = $chargeTaxes[$comTaxId];
+								$calculatedOn += ($amount * ((is_scalar($compoundTaxPercent) || $compoundTaxPercent === null ? (float)$compoundTaxPercent : throw new TypeError('Unsupported operand types')))) / 100;
 							}
 						}
 					}
 				}
-				$totalAmount += ((float) $calculatedOn * (float) $taxPercent) / 100;
+				$totalAmount += ($calculatedOn * ((is_scalar($taxPercent) || $taxPercent === null ? (float)$taxPercent : throw new TypeError('Unsupported operand types')))) / 100;
 			}
 		}
 		$finalDetails['shtax_totalamount'] = number_format($totalAmount, $noOfDecimalPlaces, '.', '');
@@ -939,7 +1023,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 			}
 		}
 
-		if ($relatedProducts[1]) {
+		if (!empty($relatedProducts[1])) {
 			$relatedProducts[1]['final_details'] = $finalDetails;
 		}
 		return $relatedProducts;

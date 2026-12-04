@@ -119,9 +119,11 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
     
     /**
 	* Function is used to give links in the All menu bar
-	* @return list<Vtiger_Link_Model>
+	* @return list<Vtiger_Link_Model>|null リンクが無いときは null
 	*/
 	public function getQuickMenuModels() {
+		$basicListViewLinks = null;
+		$links = null;
 		if($this->isEntityModule()) {
 			$moduleName = $this->getName();
 			$listViewModel = Vtiger_ListView_Model::getCleanInstance($moduleName);

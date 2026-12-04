@@ -41,16 +41,25 @@ class InvoiceHandler extends VTEventHandler {
             $entityDelta = new VTEntityDelta();
             $oldCurrency = $entityDelta->getOldValue($entityData->getModuleName(), $entityData->getId(), 'currency_id');
             $newCurrency = $entityDelta->getCurrentValue($entityData->getModuleName(), $entityData->getId(), 'currency_id');
+            /** @var string|null $oldConversionRate 保存前の換算レート（vtiger_invoice.conversion_rate） */
             $oldConversionRate = $entityDelta->getOldValue($entityData->getModuleName(), $entityData->getId(), 'conversion_rate');
             $db = PearDatabase::getInstance();
             $wsid = vtws_getWebserviceEntityId('Invoice', $entityData->getId());
             $wsrecord = vtws_retrieve($wsid,$current_user);
+            // 数値の列の値（文字列）は、計算で数値に変える場合と同じく (float) で数値にする
+            /** @var string|float|null $received 入金額（vtiger_invoice.received） */
+            $received = $wsrecord['received'];
             if ($oldCurrency != $newCurrency && $oldCurrency != '') {
               if($oldConversionRate != ''){ 
-                $wsrecord['received'] = floatval(($wsrecord['received']/$oldConversionRate) * $wsrecord['conversion_rate']);
+                /** @var string|null $conversionRate 換算レート（vtiger_invoice.conversion_rate） */
+                $conversionRate = $wsrecord['conversion_rate'];
+                $received = floatval(((float)$received/(float)$oldConversionRate) * (float)$conversionRate);
+                $wsrecord['received'] = $received;
               }  
             }
-            $wsrecord['balance'] = floatval($wsrecord['hdnGrandTotal'] - $wsrecord['received']);
+            /** @var string|null $grandTotal 合計（vtiger_invoice.total） */
+            $grandTotal = $wsrecord['hdnGrandTotal'];
+            $wsrecord['balance'] = floatval((float)$grandTotal - (float)$received);
             if ($wsrecord['balance'] == 0) {
                 $wsrecord['invoicestatus'] = 'Paid';
             }

@@ -62,7 +62,7 @@ class PurchaseOrder_GetTaxes_Action extends Inventory_GetTaxes_Action {
 			$baseCurrencyIdsList[$id] = getProductBaseCurrency($id, $recordModel->getModuleName());
 
 			foreach($currencies as $currency) {
-				$listPriceValuesList[$id][$currency['currency_id']] = $currency['conversionrate'] * (float)$purchaseCost;
+				$listPriceValuesList[$id][$currency['currency_id']] = (float)$currency['conversionrate'] * (float)$purchaseCost;
 			}
 
 			if ($recordModel->getModuleName() == 'Products') {
@@ -79,6 +79,7 @@ class PurchaseOrder_GetTaxes_Action extends Inventory_GetTaxes_Action {
 			}
 		}
 
+		$info = null;
 		foreach($idList as $id) {
 			$resultData = array(
 								'id'					=> $id,

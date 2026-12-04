@@ -28,7 +28,9 @@
 
 				$modelColumnLeft = $modelColumns[0];
 
-				list($imageWidth, $imageHeight, $imageType, $imageAttr) = getimagesize($modelColumnLeft['logo']);
+				$imageSize = getimagesize($modelColumnLeft['logo']);
+				// 画像を読めないときは各値を null にする（false を分割代入したときと同じ）
+				list($imageWidth, $imageHeight, $imageType, $imageAttr) = ($imageSize !== false) ? $imageSize : array(null, null, null, null);
 				//division because of mm to px conversion
 				$w = $imageWidth/3;
 				if($w > 60) {

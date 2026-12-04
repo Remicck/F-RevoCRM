@@ -112,6 +112,7 @@ class Inventory_GetTaxes_Action extends Vtiger_Action_Controller {
 			}
 		}
 
+		$info = null;
 		foreach($idList as $id) {
 			$recordModel = Vtiger_Record_Model::getInstanceById($id);
 			$resultData = array(

@@ -186,6 +186,7 @@ class Products_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 			}
 
 			$currentUserModel = Users_Record_Model::getCurrentUserModel();
+			/** @var string $currencyId ユーザー設定の通貨 ID（vtiger_users.currency_id） */
 			$currencyId = $currentUserModel->get('currency_id');
 			$curNameId = 'curname'.$currencyId;
 			$curCheckName = 'cur_'.$currencyId.'_check';

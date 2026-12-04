@@ -113,6 +113,7 @@ class PriceBooks_ProductPriceBookPopup_View extends Vtiger_Popup_View {
 		
 		//get the unit prices for the pricebooks based on the product currency
 		$productUnitPrice = Vtiger_Functions::getUnitPrice($sourceRecord, $sourceModule);
+		/** @var array<int, array{curid: string|null, curvalue: string|int|float|null, ...<string, mixed>}> $productPriceDetails getPriceDetailsForProduct() が通貨ごとに作る行（通貨 ID は DB の列の値） */
 		$productPriceDetails = getPriceDetailsForProduct($sourceRecord, $productUnitPrice, 'available', $sourceModule);
 		
 		$productCurrencyPrice = array();

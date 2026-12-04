@@ -40,6 +40,7 @@ class Products_MoreCurrenciesList_View extends Vtiger_IndexAjax_View {
 			$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 			$priceDetails = $recordModel->getPriceDetails();
 
+			$baseCurrencyConversionRate = null;
 			foreach ($priceDetails as $key => $currencyDetails) {
 				if ($currencyDetails['curname'] === $currencyName) {
 					$baseCurrencyConversionRate = $currencyDetails['conversionrate'];
@@ -52,6 +53,10 @@ class Products_MoreCurrenciesList_View extends Vtiger_IndexAjax_View {
 					$currencyDetails['conversionrate'] = 1;
 					$currencyDetails['is_basecurrency'] = 1;
 				} else {
+					// 基準の通貨が見つからないときは割れない（元は null で割って DivisionByZeroError になっていた）
+					if ($baseCurrencyConversionRate === null) {
+						throw new DivisionByZeroError('Division by zero');
+					}
 					$currencyDetails['conversionrate'] = $currencyDetails['conversionrate'] / $baseCurrencyConversionRate;
 					$currencyDetails['is_basecurrency'] = 0;
 				}

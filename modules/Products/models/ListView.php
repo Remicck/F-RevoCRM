@@ -126,7 +126,7 @@ class Products_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
 	 * @return bool
-	 * @param int|string $subProductId
+	 * @param int|string|null $subProductId 空（null を含む）のときは調べずに false
 	 */
 	public function getSubProducts($subProductId){
 		$flag = false;

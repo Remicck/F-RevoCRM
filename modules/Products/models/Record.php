@@ -61,7 +61,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get values of more currencies listprice
-	 * @param int|string $id
+	 * @param int|string|null $id null のときは該当する行が無く空の配列を返す
 	 * @return array<int|string, string|null> 通貨 ID => 価格
 	 */
 	static function getListPriceValues($id) {
@@ -174,12 +174,16 @@ class Products_Record_Model extends Vtiger_Record_Model {
 		$productDetails[1]['listPrice1'] = number_format((int)$convertedPriceDetails[$productId], $numOfCurrencyDecimals,'.','');
 
 		//updating total after discount details
-		$totalAfterDiscount = (float)$productDetails[1]['listPrice1'] - (float)$productDetails[1]['discountTotal1'];
+		/** @var numeric-string|null $lineDiscountTotal getAssociatedProducts() が number_format() で入れた値（製品が見つからないときは無い） */
+		$lineDiscountTotal = $productDetails[1]['discountTotal1'];
+		$totalAfterDiscount = (float)$productDetails[1]['listPrice1'] - (float)$lineDiscountTotal;
 		$productDetails[1]['totalAfterDiscount1'] = number_format($totalAfterDiscount, $numOfCurrencyDecimals, '.', '');
 
 		//updating cost price details
 		$currencyInfo = Vtiger_Util_Helper::getUserCurrencyInfo();
-		$purchaseCost = (float)$currencyInfo['conversion_rate'] * (float)$productDetails[1]['purchaseCost1'];
+		/** @var numeric-string|null $linePurchaseCost getAssociatedProducts() が number_format() で入れた値（仕入れ値が無いときは無い） */
+		$linePurchaseCost = $productDetails[1]['purchaseCost1'];
+		$purchaseCost = (float)$currencyInfo['conversion_rate'] * (float)$linePurchaseCost;
 		$productDetails[1]['purchaseCost1'] = number_format((float)$purchaseCost, $numOfCurrencyDecimals, '.', '');
 
 		//updating margin details
@@ -194,23 +198,32 @@ class Products_Record_Model extends Vtiger_Record_Model {
 			}
 		}
 
-		$productTaxes = $productDetails[1]['taxes'];
+		// 税の無い製品では taxes が無い（件数 0 として扱う）
+		/** @var list<array{percentage: numeric-string|int|null, ...<string, mixed>}> $productLineTaxes getAssociatedProducts() が入れた明細の税（税率は DB の数値の列の値） */
+		$productLineTaxes = $productDetails[1]['taxes'] ?? array();
+		$productTaxes = $productLineTaxes;
 		$taxCount = php7_count($productTaxes);
 		$taxTotal = 0;
 
 		for($i=0; $i<$taxCount; $i++) {
-			$taxValue = $productTaxes[$i]['percentage'];
+			$taxValue = $productLineTaxes[$i]['percentage'];
 
 			$taxAmount = $totalAfterDiscount * $taxValue / 100;
 			$taxTotal = $taxTotal + $taxAmount;
 
-			$productDetails[1]['taxes'][$i]['amount'] = $taxAmount;
+			$productTaxes[$i]['amount'] = $taxAmount;
 			$productDetails[1]['taxTotal1'] = $taxTotal;
+		}
+		if ($taxCount > 0) {
+			$productDetails[1]['taxes'] = $productTaxes;
 		}
 		$netPrice = $totalAfterDiscount + $taxTotal;
 		$productDetails[1]['netPrice1'] = $netPrice;
-		$productDetails[1]['final_details']['hdnSubTotal'] = $netPrice;
-		$productDetails[1]['final_details']['grandTotal'] = $netPrice;
+		/** @var array<string, mixed> $finalDetails getAssociatedProducts() が 1 行目に入れた合計欄の値 */
+		$finalDetails = $productDetails[1]['final_details'];
+		$finalDetails['hdnSubTotal'] = $netPrice;
+		$finalDetails['grandTotal'] = $netPrice;
+		$productDetails[1]['final_details'] = $finalDetails;
 
 		for ($i=1; $i<=php7_count($productDetails); $i++) {
 			$productId = $productDetails[$i]['hdnProductId'.$i];
@@ -244,8 +257,8 @@ class Products_Record_Model extends Vtiger_Record_Model {
 					unset($taxClassDetails[$key]);
 					continue;
 				}
-				$taxClassDetails[$key]['regions'] = Zend_Json::decode(html_entity_decode($taxClassDetails[$key]['regions']));
-				$taxClassDetails[$key]['compoundon'] = Zend_Json::decode(html_entity_decode($taxClassDetails[$key]['compoundon']));
+				$taxClassDetails[$key]['regions'] = Zend_Json::decode(html_entity_decode((string)$taxInfo['regions']));
+				$taxClassDetails[$key]['compoundon'] = Zend_Json::decode(html_entity_decode((string)$taxInfo['compoundon']));
 			}
 			return $taxClassDetails;
 		}
@@ -290,10 +303,10 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get all taxes
-	 * @return array<int, array<string, mixed>> List of taxes
+	 * @return array<int, array<string, string|int|null>> List of taxes（getAllTaxes() の行に check_name・check_value を足したもの）
 	 */
 	public function getAllTaxes() {
-		/** @var array<int, array<string, mixed>>|null $allTaxesList この関数で前回求めた値 */
+		/** @var array<int, array<string, string|int|null>>|null $allTaxesList この関数で前回求めた値 */
 		$allTaxesList = $this->get('alltaxes');
 		if (!empty($allTaxesList)) {
 			return $allTaxesList;
@@ -313,16 +326,17 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get price details
-	 * @return array<int, array<string, mixed>> List of prices
+	 * @return array<int, array{productid?: int|string, currencylabel: string|null, currencycode: string|null, currencysymbol: string|null, curid: string|null, curname: string, check_value: bool, curvalue: string|int|float|null, conversionrate: float|int, is_basecurrency: bool}> List of prices
 	 */
 	public function getPriceDetails() {
-		/** @var array<int, array<string, mixed>>|null $priceDetails この関数で前回求めた値 */
+		/** @var array<int, array{productid?: int|string, currencylabel: string|null, currencycode: string|null, currencysymbol: string|null, curid: string|null, curname: string, check_value: bool, curvalue: string|int|float|null, conversionrate: float|int, is_basecurrency: bool}>|null $priceDetails この関数で前回求めた値 */
 		$priceDetails = $this->get('priceDetails');
 		if (!empty($priceDetails)) {
 			return $priceDetails;
 		}
 		/** @var float|string|null $unitPrice unit_price 項目 */
 		$unitPrice = $this->get('unit_price');
+		/** @var array<int, array{productid?: int|string, currencylabel: string|null, currencycode: string|null, currencysymbol: string|null, curid: string|null, curname: string, check_value: bool, curvalue: string|int|float|null, conversionrate: float|int, is_basecurrency: bool}> $priceDetails getPriceDetailsForProduct() が通貨ごとに作る行（換算レートは掛け算で求めた数値） */
 		$priceDetails = getPriceDetailsForProduct($this->getId(), $unitPrice, 'available', $this->getModuleName());
 		$this->set('priceDetails', $priceDetails);
 		return $priceDetails;

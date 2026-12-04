@@ -155,7 +155,7 @@ class Invoice extends CRMEntity {
 			// We are getting called from the RecurringInvoice cron service!
 			$this->createRecurringInvoiceFromSO();
 
-		} else if(isset($_REQUEST)) {
+		} else {
 			if($_REQUEST['action'] != 'InvoiceAjax' && $_REQUEST['ajxaction'] != 'DETAILVIEW'
 					&& $_REQUEST['action'] != 'MassEditSave' && $_REQUEST['action'] != 'ProcessDuplicates'
 					&& $_REQUEST['action'] != 'SaveAjax' && $this->isLineItemUpdate != false && $_REQUEST['action'] != 'FROM_WS') {
@@ -347,6 +347,7 @@ class Invoice extends CRMEntity {
 		//Not Accessible - picklist is permitted in profile but picklist value is not permitted
 		$error_msg = ($invoicestatus_access != 1)? 'Not Accessible': '-';
 
+		$entries_list = null;
 		while($row = $adb->fetch_array($result))
 		{
 			$entries = Array();

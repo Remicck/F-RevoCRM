@@ -22,6 +22,7 @@ class PriceBooks_ExportData_Action extends Vtiger_ExportData_Action {
 	 */
 	function sanitizeValues($arr, $format) {
 		$db = PearDatabase::getInstance();
+		/** @var string|null $relatedto エクスポートの行の関連する製品・サービスの ID（DB の列の値） */
 		$relatedto = $arr['relatedto'];
 		$listPrice = $arr['listprice'];
 

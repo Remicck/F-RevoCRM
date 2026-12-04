@@ -929,8 +929,10 @@ class Services extends CRMEntity {
 		if(isPermitted("PriceBooks","EditView","") == 'yes' || isPermitted("PriceBooks","Delete","") == 'yes')
 			$header[]=$app_strings['LBL_ACTION'];
 
+		/** @var int|string|null $currency_id 価格表の通貨（vtiger_pricebook.currency_id） */
 		$currency_id = $focus->column_fields['currency_id'];
 		$numRows = $adb->num_rows($list_result);
+		$entries_list = null;
 		for($i=0; $i<$numRows; $i++) {
 			$entity_id = $adb->query_result($list_result,$i,"crmid");
 			$unit_price = 	$adb->query_result($list_result,$i,"unit_price");
@@ -955,12 +957,11 @@ class Services extends CRMEntity {
 			}
 			if(isPermitted("PriceBooks","Delete","") == 'yes' && isPermitted('Services', 'Delete', $entity_id) == 'yes')
 			{
-				if($action != "")
-					$action .= '&nbsp;|&nbsp;';
+				// $action には上で必ず画像のタグが入っている
+				$action .= '&nbsp;|&nbsp;';
 				$action .= '<img src="themes/images/delete.gif" onclick="if(confirm(\''.$app_strings['ARE_YOU_SURE'].'\')) deletePriceBookProductRel('.$entity_id.','.$pricebook_id.');" alt="'.$app_strings["LBL_DELETE"].'" title="'.$app_strings["LBL_DELETE"].'" style="cursor:pointer;" border="0">';
 			}
-			if($action != "")
-				$entries[] = $action;
+			$entries[] = $action;
 			$entries_list[] = $entries;
 		}
 		$navigationOutput[] =  getRecordRangeMessage($list_result, $limit_start_rec,$noofrows);
@@ -1234,6 +1235,8 @@ class Services extends CRMEntity {
 		$log->fatal('id:--'.$id);
 		$log->fatal('return_module:--'.$return_module);
 		$log->fatal('return_id:---'.$return_id);
+		// Documents のときは使わない（下の DELETE は Documents 以外で、どちらかの分岐で値が入る）
+		$entityIds = $return_modules = null;
 		if($return_module == 'Accounts') {
 			/** @var Accounts $focus */
 			$focus = CRMEntity::getInstance($return_module);

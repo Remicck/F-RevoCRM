@@ -97,6 +97,7 @@ class PriceBooks extends CRMEntity {
 	function updateListPrices() {
 		global $log, $adb;
 		$log->debug("Entering function updateListPrices...");
+		/** @var int|string|null $pricebook_currency 価格表の通貨（vtiger_pricebook.currency_id） */
 		$pricebook_currency = $this->column_fields['currency_id'];
 		$prod_res = $adb->pquery("select * from vtiger_pricebookproductrel where pricebookid=? AND usedcurrency != ?",
 							array($this->id, $pricebook_currency));
@@ -290,7 +291,7 @@ class PriceBooks extends CRMEntity {
 				$modulecfindex = $this->customFieldTable[1];
 
 				$cfquery = '';
-				if(isset($modulecftable) && $queryplanner->requireTable($modulecftable) ){
+				if($queryplanner->requireTable($modulecftable) ){
 					$cfquery = "inner join $modulecftable as $modulecftable on $modulecftable.$modulecfindex=$moduletable.$moduleindex";
 				}
 
@@ -439,10 +440,10 @@ class PriceBooks extends CRMEntity {
 			$count = $adb->num_rows($subjectResult);
 			$subjectRowIDs = $fieldArray = $productList = array();
 			for ($j = 0; $j < $count; ++$j) {
+				/** @var array<string, string|null> $subjectRow インポート用の一時テーブルの行 */
 				$subjectRow = $adb->raw_query_result_rowdata($subjectResult, $j);
 				array_push($subjectRowIDs, $subjectRow['id']);
-				$productList[$j]['relatedto'] = $subjectRow['relatedto'];
-				$productList[$j]['listprice'] = $subjectRow['listprice'];
+				$productList[] = array('relatedto' => $subjectRow['relatedto'], 'listprice' => $subjectRow['listprice']);
 			}
 			// 項目の対応が無いときは、値を取り出さない
 			foreach ($fieldMapping ?? array() as $fieldName => $index) {
@@ -564,7 +565,9 @@ class PriceBooks extends CRMEntity {
                 $presence = isRecordExists($productId);
                 if($presence){
                     $productInstance = Vtiger_Record_Model::getInstanceById($productId);
-                    $pricebookId = vtws_getIdComponents($entityinfo['id']);
+                    /** @var string $pricebookWsId vtws_create() が返した id（"<モジュール ID>x<レコード ID>"） */
+                    $pricebookWsId = $entityinfo['id'];
+                    $pricebookId = vtws_getIdComponents($pricebookWsId);
                     if($productInstance){
                         /** @var PriceBooks_Record_Model $recordModel */
                         $recordModel = Vtiger_Record_Model::getInstanceById($pricebookId[1]);

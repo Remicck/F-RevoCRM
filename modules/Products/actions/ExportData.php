@@ -59,7 +59,7 @@ class Products_ExportData_Action extends Vtiger_ExportData_Action {
 				foreach ($regions as $regionsTaxInfo) {
 					$allRegions = $this->getAllRegions();
 					foreach (array_fill_keys($regionsTaxInfo['list'], $regionsTaxInfo['value']) as $regionId => $taxPercentage) {
-						if ($allRegions[$regionId]) {
+						if (isset($allRegions[$regionId])) {
 							$taxRegionName = $taxName . '-' . $allRegions[$regionId]->getName();
 							$taxRegionName = decode_html($taxRegionName);
 							$translatedHeaders[] = $taxRegionName;
@@ -79,6 +79,7 @@ class Products_ExportData_Action extends Vtiger_ExportData_Action {
 	 * @return array<string, mixed>
 	 */
 	public function sanitizeValues($arr, $format) {
+		/** @var string $recordId エクスポートの行のレコード ID（vtiger_crmentity.crmid） */
 		$recordId = $arr['crmid'];
 		$arr = parent::sanitizeValues($arr, $format);
 
@@ -88,14 +89,16 @@ class Products_ExportData_Action extends Vtiger_ExportData_Action {
 
 		foreach ($taxModels as $taxId => $taxModel) {
 			$taxName = $taxModel->getName();
-			$taxPercentageInfo = getProductTaxPercentage($taxModel->get('taxname'), $recordId);
+			/** @var string $taxDbName 税の名前（vtiger_inventorytaxinfo.taxname） */
+			$taxDbName = $taxModel->get('taxname');
+			$taxPercentageInfo = getProductTaxPercentage($taxDbName, $recordId);
 			$taxValues[$taxName] = $taxPercentageInfo['percentage'];
 
 			if ($taxPercentageInfo['regions']) {
 				foreach ($taxPercentageInfo['regions'] as $regionsTaxInfo) {
 					$allRegions = $this->getAllRegions();
 					foreach (array_fill_keys($regionsTaxInfo['list'], $regionsTaxInfo['value']) as $regionId => $taxPercentage) {
-						if ($allRegions[$regionId]) {
+						if (isset($allRegions[$regionId])) {
 							$regionTaxName = $taxName . '-' . $allRegions[$regionId]->getName();
 							$taxValues[$regionTaxName] = $taxPercentage;
 						}

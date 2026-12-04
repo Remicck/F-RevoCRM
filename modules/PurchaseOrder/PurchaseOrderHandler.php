@@ -40,17 +40,26 @@ class PurchaseOrderHandler extends VTEventHandler {
                 return;
             $entityDelta = new VTEntityDelta();
             $oldCurrency = $entityDelta->getOldValue($entityData->getModuleName(), $entityData->getId(), 'currency_id');
+            /** @var string|null $oldConversionRate 保存前の換算レート（vtiger_purchaseorder.conversion_rate） */
             $oldConversionRate = $entityDelta->getOldValue($entityData->getModuleName(), $entityData->getId(), 'conversion_rate');
             $newCurrency = $entityDelta->getCurrentValue($entityData->getModuleName(), $entityData->getId(), 'currency_id');
             $db = PearDatabase::getInstance();
             $wsid = vtws_getWebserviceEntityId('PurchaseOrder', $entityData->getId());
             $wsrecord = vtws_retrieve($wsid,$current_user);
+            // 数値の列の値（文字列）は、計算で数値に変える場合と同じく (float) で数値にする
+            /** @var string|float|null $paid 支払額（vtiger_purchaseorder.paid） */
+            $paid = $wsrecord['paid'];
             if ($oldCurrency != $newCurrency && $oldCurrency != '') {
                 if($oldConversionRate != ''){
-                    $wsrecord['paid'] = floatval(($wsrecord['paid']/$oldConversionRate)) * floatval($wsrecord['conversion_rate']);
+                    /** @var string|null $conversionRate 換算レート（vtiger_purchaseorder.conversion_rate） */
+                    $conversionRate = $wsrecord['conversion_rate'];
+                    $paid = floatval(((float)$paid/(float)$oldConversionRate)) * floatval($conversionRate);
+                    $wsrecord['paid'] = $paid;
                 } 
             }
-            $wsrecord['balance'] = floatval($wsrecord['hdnGrandTotal']) - floatval($wsrecord['paid']);
+            /** @var string|null $grandTotal 合計（vtiger_purchaseorder.total） */
+            $grandTotal = $wsrecord['hdnGrandTotal'];
+            $wsrecord['balance'] = floatval($grandTotal) - floatval($paid);
             if ($wsrecord['balance'] == 0)
                 $wsrecord['postatus'] = 'Received Shipment';
             $query = "UPDATE vtiger_purchaseorder SET balance=?,paid=? WHERE purchaseorderid=?";

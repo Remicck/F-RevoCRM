@@ -29,6 +29,7 @@ Class Products_Edit_View extends Vtiger_Edit_View {
 		$taxDetails = array();
 		$recordTaxDetails = $recordModel->getTaxClassDetails();
 
+		$taxPercentage = null;
 		foreach ($recordTaxDetails as $taxInfo) {
 			$taxName = $taxInfo['taxname'];
 			$taxCheck = $taxName.'_check';
