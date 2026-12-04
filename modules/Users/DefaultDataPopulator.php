@@ -34,6 +34,7 @@ class DefaultDataPopulator extends CRMEntity {
             self::__construct();
 	}
 
+	/** @var bool */
 	var $new_schema = true;
 
 	/** Function to populate the default required data during installation
@@ -1931,6 +1932,7 @@ Should any need arise,please do give us a call.';
 
 		//version file is included here because without including this file version cannot be get
 		include('vtigerversion.php');
+		/** @var string $vtiger_current_version vtigerversion.php で定義 */
 		$this->db->query("insert into vtiger_version values(" . $this->db->getUniqueID('vtiger_version') . ",'" . $vtiger_current_version . "','" . $vtiger_current_version . "')");
 
 		//Register default language English
@@ -1974,6 +1976,7 @@ Should any need arise,please do give us a call.';
 		$this->db->query("insert into vtiger_reportfilters values(3,'Shared')");
 
 		require('modules/Utilities/Currencies.php');
+		/** @var array<string, array{0: string, 1: string}> $currencies modules/Utilities/Currencies.php で定義（通貨名 => [コード, 記号]） */
 		foreach ($currencies as $key => $value) {
 			$this->db->query("insert into vtiger_currencies values(" . $this->db->getUniqueID("vtiger_currencies") . ",'$key','" . $value[0] . "','" . $value[1] . "')");
 		}

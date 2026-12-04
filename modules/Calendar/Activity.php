@@ -447,11 +447,8 @@ function insertIntoRecurringTable(& $recurObj)
 	global $log,$adb;
 	$st_date = $recurObj->startdate->get_DB_formatted_date();
 	$end_date = $recurObj->enddate->get_DB_formatted_date();
-	// 未定義のまま使っていた箇所がある（null として扱われていた）
-	$recurringenddate = null;
-	if(!empty($recurObj->recurringenddate)){
-		$recurringenddate = $recurObj->recurringenddate->get_DB_formatted_date();
-	}
+	// RecurringType のコンストラクタで常に設定される
+	$recurringenddate = $recurObj->recurringenddate->get_DB_formatted_date();
 	$type = $recurObj->getRecurringType();
 	$flag="true";
 
@@ -869,6 +866,7 @@ function insertIntoRecurringTable(& $recurObj)
 		$log->debug("Entering get_contacts(".$id.") method ...");
 		$this_module = $currentModule;
 
+		/** @var string $related_module 関連リストの設定にあるモジュールは必ずある */
 		$related_module = vtlib_getModuleNameById($rel_tab_id);
 		require_once("modules/$related_module/$related_module.php");
 		/** @var CRMEntity $other */
@@ -991,7 +989,8 @@ function insertIntoRecurringTable(& $recurObj)
 	  $rows_found =  $this->db->getRowCount($result);
 	  $row = $this->db->fetchByAssoc($result, 0);
 	$log->debug("Exiting getCount_Meeting method ...");
-	  return $row["count(*)"];
+	  // 行が無いときは null
+	  return is_array($row) ? $row["count(*)"] : null;
 	}
 
 	/**
@@ -1025,7 +1024,8 @@ function insertIntoRecurringTable(& $recurObj)
 		$row = $this->db->fetchByAssoc($result, 0);
 
 	$log->debug("Exiting getCount method ...");
-		return $row["count(*)"];
+		// 行が無いときは null
+		return is_array($row) ? $row["count(*)"] : null;
 	}
 
 	/**
@@ -1050,7 +1050,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * Function to process the activity list query
 	 * @param  string   $query     - query string
 	 * return  array    $response  - activity lists
-	 * @return array{list: list<array<string, mixed>>, row_count: int, next_offset: null, previous_offset: null}
+	 * @return array{list: list<array<string, mixed>>, row_count: int|null, next_offset: null, previous_offset: null}
 	 */
 	function process_list_query1($query)
 	{
@@ -1065,6 +1065,7 @@ function insertIntoRecurringTable(& $recurObj)
 			  for($index = 0 , $row = $this->db->fetchByAssoc($result, $index); $row && $index <$rows_found;$index++, $row = $this->db->fetchByAssoc($result, $index))
 
 			 {
+				/** @var array<string, string|null> $row 列名をキーにした行 */
 				foreach($this->range_fields as $columnName)
 				{
 					if (isset($row[$columnName])) {

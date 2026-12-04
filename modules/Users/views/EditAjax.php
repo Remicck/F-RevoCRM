@@ -97,6 +97,7 @@ Class Users_EditAjax_View extends Vtiger_IndexAjax_View {
         $type = $request->get('type');
 
         $currentUserModel = Users_Record_Model::getCurrentUserModel();
+        /** @var string $username ログイン中のユーザーのユーザー名 */
         $username = $currentUserModel->get('user_name');
 		
         if( $type == "totp") { 

@@ -50,15 +50,9 @@ class Users_DeleteAjax_Action extends Vtiger_Delete_Action {
         $currentUser = Users_Record_Model::getInstanceById($userid, 'Users');
 
         try {
-            $result = $currentUser->deleteMultiFactorAuthentication($credentialId);
-            if ($result === true) {
-                $response->setResult(['success' => true]);
-            } else {
-                $response->setResult([
-                    'success' => false,
-                    'message' => 'LBL_USER_CREDENTIAL_DELETE_FAILED_NOT_FOUND',
-                ]);
-            }
+            // deleteMultiFactorAuthentication() は常に true を返す
+            $currentUser->deleteMultiFactorAuthentication($credentialId);
+            $response->setResult(['success' => true]);
         } catch (Exception $e) {
             $response->setResult([
                 'success' => false,

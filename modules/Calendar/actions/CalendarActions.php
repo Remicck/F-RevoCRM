@@ -53,7 +53,9 @@ class Calendar_CalendarActions_Action extends Vtiger_BasicAjax_Action {
 			$moduleModel = Vtiger_Module_Model::getInstance('Events');
 			$recordModel = Events_Record_Model::getInstanceById($eventId);
 
-			$result[vtranslate('Assigned To')] = getUserFullName($recordModel->get('assigned_user_id'));
+			/** @var int|string|null $assignedUserId 担当者の ID */
+			$assignedUserId = $recordModel->get('assigned_user_id');
+			$result[vtranslate('Assigned To')] = getUserFullName($assignedUserId);
 			if ($recordModel->get('priority')) {
 				$result[vtranslate('Priority', $moduleName)] = $recordModel->get('priority');
 			}

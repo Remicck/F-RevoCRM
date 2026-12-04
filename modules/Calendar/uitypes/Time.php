@@ -22,7 +22,9 @@ class Calendar_Time_UIType extends Vtiger_Time_UIType {
 
 		$specialTimeFields = array('time_start', 'time_end');
 
-		$fieldInstance = $this->get('field')->getWebserviceFieldObject();
+		/** @var Vtiger_Field_Model $fieldModel UIType の項目 */
+		$fieldModel = $this->get('field');
+		$fieldInstance = $fieldModel->getWebserviceFieldObject();
 		$fieldName = $fieldInstance->getFieldName();
 
 		if(!in_array($fieldName, $specialTimeFields)){

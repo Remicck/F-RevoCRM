@@ -36,7 +36,9 @@ Class Users_Edit_View extends Users_PreferenceEdit_View {
 		} elseif(!empty($moduleName) && $moduleName != 'Vtiger') {
 			$fieldItem = Settings_Vtiger_Index_View::getSelectedFieldFromModule($menuModels,$moduleName);
 			if($fieldItem){
-				$selectedMenu = Settings_Vtiger_Menu_Model::getInstanceById($fieldItem->get('blockid'));
+				/** @var int|string|null $menuBlockId vtiger_settings_field.blockid */
+				$menuBlockId = $fieldItem->get('blockid');
+				$selectedMenu = Settings_Vtiger_Menu_Model::getInstanceById($menuBlockId);
 				$fieldId = $fieldItem->get('fieldid');
 			} else {
 				reset($menuModels);
@@ -54,7 +56,9 @@ Class Users_Edit_View extends Users_PreferenceEdit_View {
         foreach($menuModels as $menuModel) {
             $menuItems = $menuModel->getMenuItems();
             foreach($menuItems as $menuItem) {
-                $settingsMenItems[$menuItem->get('name')] = $menuItem;
+                /** @var string $menuItemName vtiger_settings_field.name */
+                $menuItemName = $menuItem->get('name');
+                $settingsMenItems[$menuItemName] = $menuItem;
             }
         }
         $viewer->assign('SETTINGS_MENU_ITEMS', $settingsMenItems);

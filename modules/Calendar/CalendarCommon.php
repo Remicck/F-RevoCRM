@@ -187,13 +187,17 @@ function sendInvitation($inviteesid,$mode,$recordModel,$desc) {
     } else {
         $subject = vtranslate("LBL_INVITATION", "Calendar").' : ';
     }
-	$subject .= $recordModel->get('subject');
+	/** @var string|null $eventSubject 活動の件名 */
+	$eventSubject = $recordModel->get('subject');
+	$subject .= $eventSubject;
+	/** @var int|string $eventRecordId 保存済みの活動の ID */
+	$eventRecordId = $recordModel->getId();
 	$current_user_id = $current_user->id;
 	foreach($invitees_array as $inviteeid) {
 		if($inviteeid != '' && $inviteeid != $current_user_id) {
 			$attachment = generateIcsAttachment($desc, $inviteeid);
 			$description=getActivityDetails($desc,$inviteeid,"invite",$recordModel);
-			$description = getMergedDescription($description, $recordModel->getId(), 'Events');
+			$description = getMergedDescription($description, $eventRecordId, 'Events');
 			$to_email = decode_html(getUserEmailId('id',$inviteeid));
 			$to_name = getUserFullName($inviteeid);
             $mail = new Vtiger_Mailer();

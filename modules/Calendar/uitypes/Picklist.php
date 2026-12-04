@@ -17,7 +17,9 @@ class Calendar_Picklist_UIType extends Vtiger_Picklist_UIType {
      */
     public function getListSearchTemplateName() {
         
-        $fieldName = $this->get('field')->get('name');
+        /** @var Vtiger_Field_Model $fieldModel UIType の項目 */
+        $fieldModel = $this->get('field');
+        $fieldName = $fieldModel->get('name');
         
         if($fieldName == 'taskstatus') {
             return 'uitypes/StatusPickListFieldSearchView.tpl';

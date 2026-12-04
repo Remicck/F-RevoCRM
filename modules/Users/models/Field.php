@@ -108,6 +108,7 @@ class Users_Field_Model extends Vtiger_Field_Model {
 
                     $moduleData = array('Home' => vtranslate('Home','Home'));
                     for ($i = 0; $i < $numOfRows; $i++) {
+                        /** @var string $tabId tabid 列は NOT NULL */
                         $tabId = $db->query_result($result, $i, 'tabid');
                         // check the module access permission, if user has permission then show it in default module list
                         if($currentUserPriviligesModel->hasModulePermission($tabId)){

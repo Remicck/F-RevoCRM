@@ -160,8 +160,17 @@ class Calendar_DragDropAjax_Action extends Calendar_SaveAjax_Action {
 	function setRecurrenceInfo($recordModel) {
 		//Activity.php insertIntoRecurringTable api depends on $_REQUEST mode edit
 		$_REQUEST['mode'] = 'edit';
-		$startDateTime = DateTimeField::convertToUserTimeZone($recordModel->get('date_start') . ' ' . $recordModel->get('time_start'));
-		$endDateTime = DateTimeField::convertToUserTimeZone($recordModel->get('due_date') . ' ' . $recordModel->get('time_end'));
+		// 日付・時刻はレコードに保存されている文字列（未入力なら null）
+		/** @var string|null $dateStart */
+		$dateStart = $recordModel->get('date_start');
+		/** @var string|null $timeStart */
+		$timeStart = $recordModel->get('time_start');
+		/** @var string|null $dueDate */
+		$dueDate = $recordModel->get('due_date');
+		/** @var string|null $timeEnd */
+		$timeEnd = $recordModel->get('time_end');
+		$startDateTime = DateTimeField::convertToUserTimeZone($dateStart . ' ' . $timeStart);
+		$endDateTime = DateTimeField::convertToUserTimeZone($dueDate . ' ' . $timeEnd);
 		$_REQUEST['date_start'] = $startDateTime->format('Y-m-d');
 		$_REQUEST['time_start'] = $startDateTime->format('H:i');
 		$_REQUEST['due_date'] = $endDateTime->format('Y-m-d');

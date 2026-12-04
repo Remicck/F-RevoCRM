@@ -72,7 +72,9 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 	public function getDisplayValue($value, $record = false, $recordInstance = false, $removeTags = false) {
 		if ($recordInstance) {
 			if ($this->getName() == 'date_start') {
-				$dateTimeValue = $value . ' '. $recordInstance->get('time_start');
+				/** @var string|null $timeStart 開始時刻 */
+				$timeStart = $recordInstance->get('time_start');
+				$dateTimeValue = $value . ' '. $timeStart;
 				$value = $this->getUITypeModel()->getDisplayValue($dateTimeValue);
 				list($startDate, $startTime) = explode(' ', $value);
 
@@ -82,7 +84,9 @@ class Calendar_Field_Model extends Vtiger_Field_Model {
 
 				return $startDate . ' ' . $startTime;
 			} else if ($this->getName() == 'due_date') {
-				$dateTimeValue = $value . ' '. $recordInstance->get('time_end');
+				/** @var string|null $timeEnd 終了時刻 */
+				$timeEnd = $recordInstance->get('time_end');
+				$dateTimeValue = $value . ' '. $timeEnd;
 				$value = $this->getUITypeModel()->getDisplayValue($dateTimeValue);
 				list($startDate, $startTime) = explode(' ', $value);
 

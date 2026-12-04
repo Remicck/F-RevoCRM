@@ -59,6 +59,7 @@ class Users_Import_View extends Vtiger_Import_View {
             $activeAdminId = Users::getActiveAdminId();
             $userModel = Users_Record_Model::getCurrentUserModel();
             for($i=0; $i<$noOfRecords; $i++) {
+                /** @var string $recordId recordid IS NOT NULL の行だけを取っている */
                 $recordId = $db->query_result($result, $i, 'recordid');
                 $userId = vtws_getWebserviceEntityId($moduleName, $recordId);
                 $transformUserId = vtws_getWebserviceEntityId($moduleName, $activeAdminId);

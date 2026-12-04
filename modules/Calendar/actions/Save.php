@@ -42,10 +42,12 @@ class Calendar_Save_Action extends Vtiger_Save_Action {
 				$explodedParams = explode('=', $searchParam);
 				$parsedParams[$explodedParams[0]] =$explodedParams[1];
 			}
+			/** @var string|null $calendarStartDate 活動の開始日 */
+			$calendarStartDate = $recordModel->get('date_start');
 			if($parsedParams['referer'] == 'SharedCalendar') {
-				$loadUrl = 'index.php?module=Calendar&view=SharedCalendar&calendarStartDate='. $recordModel->get('date_start');
+				$loadUrl = 'index.php?module=Calendar&view=SharedCalendar&calendarStartDate='. $calendarStartDate;
 			} else {
-				$loadUrl = 'index.php?module=Calendar&view=Calendar&calendarStartDate='. $recordModel->get('date_start');
+				$loadUrl = 'index.php?module=Calendar&view=Calendar&calendarStartDate='. $calendarStartDate;
 			}
 
 			if ($request->get('fromQuickCreate')) {
@@ -66,12 +68,14 @@ class Calendar_Save_Action extends Vtiger_Save_Action {
 				if ($recordModel->get('visibility') === 'Private') {
 					$loadUrl = $listViewUrl;
 				} else {
+					/** @var int|string $userId 活動の担当者の ID */
 					$userId = $recordModel->get('assigned_user_id');
 					$sharedType = $moduleModel->getSharedType($userId);
 					if ($sharedType === 'selectedusers') {
 						$currentUserModel = Users_Record_Model::getCurrentUserModel();
 						$sharedUserIds = Calendar_Module_Model::getCaledarSharedUsers($userId);
-						if (!array_key_exists($currentUserModel->id, $sharedUserIds)) {
+						// キーとして比べるので文字列にしても同じ（null は '' として扱われていた）
+						if (!array_key_exists((string) $currentUserModel->id, $sharedUserIds)) {
 							$loadUrl = $listViewUrl;
 						}
 					} else if ($sharedType === 'private') {

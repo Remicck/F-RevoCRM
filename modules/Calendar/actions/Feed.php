@@ -325,7 +325,9 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 			$query .= " AND assigned_user_id IN ('".implode("','",$userAndGroupIds)."')";
 		}
 		// TODO take care of pulling 100+ records
-		return vtws_query($query.';', $user);
+		$records = vtws_query($query.';', $user);
+		// 件数（count(*)）の問い合わせではないので、文字列は返らない
+		return is_array($records) ? $records : array();
 	}
 
 	/**
@@ -403,13 +405,13 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		$creatorfield = Vtiger_Field_Model::getInstance('creator', $moduleModel);
 
 		while($record = $db->fetchByAssoc($queryResult)){
-			if(!array_key_exists($record['smownerid'], $this->cacheUser)) {
+			if(!array_key_exists((string) $record['smownerid'], $this->cacheUser)) {
 				$this->cacheUser[$record['smownerid']] = Vtiger_Functions::getUserRecordLabel($record['smownerid']);
 			}
-			if(!array_key_exists($record['smcreatorid'], $this->cacheUser)) {
+			if(!array_key_exists((string) $record['smcreatorid'], $this->cacheUser)) {
 				$this->cacheUser[$record['smcreatorid']] = Vtiger_Functions::getUserRecordLabel($record['smcreatorid']);
 			}
-			if(!array_key_exists($record['modifiedby'], $this->cacheUser)) {
+			if(!array_key_exists((string) $record['modifiedby'], $this->cacheUser)) {
 				$this->cacheUser[$record['modifiedby']] = Vtiger_Functions::getUserRecordLabel($record['modifiedby']);
 			}
 			$item = array();
@@ -590,7 +592,7 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		$queryResult = $db->pquery($query,$params);
 
 		while($record = $db->fetchByAssoc($queryResult)){
-			if(!array_key_exists($record['smownerid'], $this->cacheUser)) {
+			if(!array_key_exists((string) $record['smownerid'], $this->cacheUser)) {
 				$this->cacheUser[$record['smownerid']] = Vtiger_Functions::getUserRecordLabel($record['smownerid']);
 			}
 
@@ -694,8 +696,8 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 	}
 
 	/**
-	 * @param int|string $activityid
-	 * @return array<int|string, string> ユーザー ID => 名前
+	 * @param int|string|null $activityid
+	 * @return array<int|string, string|null> ユーザー ID => 名前（グループ名は null のことがある）
 	 */
 	private function getInviteeNames($activityid) {
 		global $adb;
@@ -716,11 +718,15 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 		$num_rows = $adb->num_rows($result);
 
 		for($i=0; $i<$num_rows; $i++) {
+			/** @var string $userid inviteeid 列は NOT NULL */
 			$userid = $adb->query_result($result, $i, 'inviteeid');
 			$name = $adb->query_result($result, $i, 'last_name').''.$adb->query_result($result, $i, 'first_name');
 			if(empty($name)) {
 				$group = Settings_Groups_Record_Model::getInstance($userid);
-				$name = $group->getName();
+				// グループも見つからないときは空の名前のままにする
+				if ($group) {
+					$name = $group->getName();
+				}
 			}
 			$inviteeDetails[$userid] = $name;
 		}

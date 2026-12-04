@@ -65,6 +65,7 @@ function createUserPrivilegesfile($userid)
 			$tabsPermissionArr=getCombinedUserTabsPermissions($userid);
 			//$tabsPermissionArr=getCombinedUserTabsPermissions($userid);
 			$actionPermissionArr=getCombinedUserActionPermissions($userid);
+			/** @var string $user_role 管理者でないユーザーには必ずロールがある */
 			$user_role=fetchUserRole($userid);
 			$user_role_info=getRoleInformation($user_role);
 			$user_role_parent=$user_role_info[$user_role][1];
@@ -157,7 +158,8 @@ if($handle)
                 	{
                         	$parTabId=$adb->query_result($result,$i,'tabid');
                         	$relTabId=$adb->query_result($result,$i,'relatedto_tabid');
-				if(is_array($relModSharArr[$relTabId]))
+				// 値は常に配列なので、あるかどうかで分ける
+				if(isset($relModSharArr[$relTabId]))
 				{
 					$temArr=$relModSharArr[$relTabId];
 					$temArr[]=$parTabId;
@@ -550,7 +552,8 @@ function getUserModuleSharingObjects($module,$userid,$def_org_share,$current_use
 		$groupList = $current_user_groups;
 		if (empty($groupList)) $groupList = array(0);
 		
-		if (!empty($groupList)) {
+		// 上で空なら array(0) にしているので、常に処理する
+		{
 			$query="select vtiger_datashare_role2group.* from vtiger_datashare_role2group inner join vtiger_datashare_module_rel on vtiger_datashare_module_rel.shareid=vtiger_datashare_role2group.shareid where vtiger_datashare_module_rel.tabid=?";
 			$qparams = array($mod_tabid);
 
@@ -1380,10 +1383,11 @@ function constructArray($var)
 function constructSingleStringValueArray($var)
 {
 
-        $size = sizeof($var);
         $i=1;
         if (is_array($var))
         {
+                // 配列のときだけ数える（sizeof() は配列以外を受け取れない）
+                $size = sizeof($var);
                 $code = 'array(';
                 foreach ($var as $key => $value)
                 {
@@ -1412,10 +1416,11 @@ function constructSingleStringValueArray($var)
 function constructSingleStringKeyAndValueArray($var)
 {
 
-        $size = sizeof($var);
         $i=1;
         if (is_array($var))
         {
+                // 配列のときだけ数える（sizeof() は配列以外を受け取れない）
+                $size = sizeof($var);
                 $code = 'array(';
                 foreach ($var as $key => $value)
                 {
@@ -1445,13 +1450,15 @@ function constructSingleStringKeyAndValueArray($var)
  */
 function constructSingleStringKeyValueArray($var) {
 	global $adb;
-    $size = sizeof($var);
     $i=1;
     if (is_array($var)) {
+		// 配列のときだけ数える（sizeof() は配列以外を受け取れない）
+		$size = sizeof($var);
 		$code = 'array(';
 		foreach ($var as $key => $value) {
 		    //fix for signatue quote(') issue
-            $value = escape_single_quotes($value);
+            // 文字列にできない値（配列など）は空とする
+            $value = escape_single_quotes(is_scalar($value) ? (string) $value : null);
 			if($i<$size) {
 				$code .= "'".$key."'=>'".$value."',";
 			} else {
@@ -1654,9 +1661,12 @@ function populateSharingtmptables($userid)
 	//Populating Values into the temp related sharing tables
 	foreach($related_module_share as $rel_tab_id => $tabid_arr)
 	{
+		// 関連モジュールの共有設定にあるモジュールは必ずある
+		/** @var string $rel_tab_name */
 		$rel_tab_name=getTabname($rel_tab_id);
 		foreach($tabid_arr as $taid)
 		{
+			/** @var string $tab_name */
 			$tab_name=getTabname($taid);
 
 			$relmodule_sharing_read_permvar    = $tab_name.'_'.$rel_tab_name.'_share_read_permission';

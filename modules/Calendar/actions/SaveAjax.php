@@ -45,7 +45,9 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 				if($fieldModel->isViewable()){
 					$recordFieldValue = $recordModel->get($fieldName);
 					if(is_array($recordFieldValue) && $fieldModel->getFieldDataType() == 'multipicklist') {
-						$recordFieldValue = implode(' |##| ', $recordFieldValue);
+						/** @var array<string> $multiPicklistValues 複数選択の値 */
+						$multiPicklistValues = $recordFieldValue;
+						$recordFieldValue = implode(' |##| ', $multiPicklistValues);
 					}
 					$fieldValue = $displayValue = Vtiger_Util_Helper::toSafeHTML($recordFieldValue);
 					if ($fieldModel->getFieldDataType() !== 'currency' && $fieldModel->getFieldDataType() !== 'datetime' && $fieldModel->getFieldDataType() !== 'date') { 
@@ -166,7 +168,9 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 			$recordModel->set('time_start', $startTime);
 		} else {
 			$startTime = Vtiger_Time_UIType::getTimeValueWithSeconds($recordModel->get('time_start'));
-			$startDateTime = Vtiger_Datetime_UIType::getDBDateTimeValue($recordModel->get('date_start')." ".$startTime);
+			/** @var string|null $recordDateStart 活動の開始日 */
+			$recordDateStart = $recordModel->get('date_start');
+			$startDateTime = Vtiger_Datetime_UIType::getDBDateTimeValue($recordDateStart." ".$startTime);
 			list($startDate, $startTime) = explode(' ', $startDateTime);
 
 			if($recordModel->get("is_allday")) {
@@ -202,7 +206,9 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 
 			if ($endTime) {
 				$endTime = Vtiger_Time_UIType::getTimeValueWithSeconds($endTime);
-				$endDateTime = Vtiger_Datetime_UIType::getDBDateTimeValue($recordModel->get('due_date')." ".$endTime);
+				/** @var string|null $recordDueDate 活動の終了日 */
+				$recordDueDate = $recordModel->get('due_date');
+				$endDateTime = Vtiger_Datetime_UIType::getDBDateTimeValue($recordDueDate." ".$endTime);
 				list($endDate, $endTime) = explode(' ', $endDateTime);
 			}
 
@@ -225,12 +231,14 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 		// 編集時にリクエストへ visibility が含まれない場合、既存の値を保持する
 		// （インライン編集で非公開の活動が公開に変わってしまう問題への対応）
 		if(empty($visibility) && empty($recordModel->get('visibility'))) {
+			/** @var int|string $assignedUserId 活動の担当者の ID */
 			$assignedUserId = $recordModel->get('assigned_user_id');
 			$sharedType = Calendar_Module_Model::getSharedType($assignedUserId);
 			if($sharedType == 'selectedusers') {
 				$sharedType = 'public';
 			}
-			$recordModel->set('visibility', ucfirst($sharedType));
+			// 担当者がいない（null）ときは、元も ucfirst() が空文字にしていた
+			$recordModel->set('visibility', ucfirst((string) $sharedType));
 		}
 
 		// リクエストに set_reminder が含まれない編集（インライン編集など）では、既存のリマインダー設定を変更しない
@@ -247,12 +255,15 @@ class Calendar_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 	/**
 	 * Helper API. See #1301 on code.vtiger.com
 	 * *
-	 * @param string|null $date
-	 * @param string|null $time
+	 * @param mixed $date レコードの date_start・due_date の値（文字列か null）
+	 * @param mixed $time レコードの time_start・time_end の値（文字列か null）
 	 * @return string
 	 */
 	public function getFormattedDateTime($date, $time) {
-        return trim($date . ' ' . $time);
+		// 文字列にできない値は空として扱う
+		$dateText = is_scalar($date) ? (string) $date : '';
+		$timeText = is_scalar($time) ? (string) $time : '';
+        return trim($dateText . ' ' . $timeText);
     }
 
 }

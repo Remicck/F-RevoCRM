@@ -23,6 +23,7 @@ class Users_ForgotPassword_Handler {
         $companyName = $companyModel->get('organizationname');
         $organisationDetails = $companyModel->getLogo();
         $logoTitle = $organisationDetails->get('title');
+		/** @var string|null $logoName ロゴのファイル名（未設定なら null） */
 		$logoName = $organisationDetails->get('imagename');
         $moduleName = 'Users';
 		$viewer->assign('LOGOURL', $site_URL.'/logo/'.$logoName);

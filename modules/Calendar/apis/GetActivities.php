@@ -122,11 +122,8 @@ class Calendar_GetActivities_Api extends Vtiger_Api_Controller {
                 throw new Exception("Module '$parentModule' not found");
             }
 
-            // Validate parent record exists
+            // Validate parent record exists（見つからないときは getInstanceById() が例外を投げる）
             $parentRecordModel = Vtiger_Record_Model::getInstanceById($parentId, $parentModule);
-            if (empty($parentRecordModel)) {
-                throw new Exception("Record '$parentId' not found in module '$parentModule'");
-            }
 
             // Create paging model
             $pagingModel = new Vtiger_Paging_Model();
@@ -180,8 +177,10 @@ class Calendar_GetActivities_Api extends Vtiger_Api_Controller {
      */
     private function formatActivity($activityModel) {
         try {
+            /** @var int|string $activityId DB から取得した活動の ID */
             $activityId = $activityModel->getId();
             $activityType = $activityModel->get('activitytype');
+            /** @var string|null $subject */
             $subject = $activityModel->get('subject');
             // Status can be in different fields depending on which Module's getCalendarActivities is used:
             // - Accounts_Module_Model uses 'status' (from CASE WHEN in SQL)
@@ -191,7 +190,9 @@ class Calendar_GetActivities_Api extends Vtiger_Api_Controller {
             $timeStart = $activityModel->get('time_start');
             $dueDate = $activityModel->get('due_date');
             $timeEnd = $activityModel->get('time_end');
+            /** @var string|null $description */
             $description = $activityModel->get('description');
+            /** @var int|string|null $smownerId 担当者（ユーザーかグループ）の ID */
             $smownerId = $activityModel->get('smownerid');
 
             // Get assigned user information
@@ -241,12 +242,14 @@ class Calendar_GetActivities_Api extends Vtiger_Api_Controller {
             }
 
             // Add location if available (for Events)
+            /** @var string|null $location */
             $location = $activityModel->get('location');
             if (!empty($location)) {
                 $activityData['location'] = decode_html($location);
             }
 
             // Add common memo if available
+            /** @var string|null $commonMemo */
             $commonMemo = $activityModel->get('common_memo');
             if (!empty($commonMemo)) {
                 $activityData['commonMemo'] = decode_html($commonMemo);

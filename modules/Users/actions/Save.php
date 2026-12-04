@@ -43,7 +43,7 @@ class Users_Save_Action extends Vtiger_Save_Action {
 	/**
 	 * Function to get the record model based on the request parameters
 	 * @param Vtiger_Request $request
-	 * @return Vtiger_Record_Model or Module specific Record Model instance
+	 * @return Users_Record_Model
 	 */
 	public function getRecordModelFromRequest(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -60,6 +60,7 @@ class Users_Save_Action extends Vtiger_Save_Action {
 				$recordModel->set('calendarsharedtype', $request->get('sharedtype'));
 			$recordModel->set('mode', 'edit');
 		} else {
+			/** @var Users_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 			$modelData = $recordModel->getData();
 			$recordModel->set('mode', '');

@@ -346,7 +346,7 @@ class vt_DateTime
 
 	/**
 	 * function to set values for vt_DateTime object
-	 * @param int|string|null $ts - Time stamp
+	 * @param int|string|false|null $ts - Time stamp（strtotime() が失敗した false などの空の値なら現在時刻）
 	 * @return void
 	 */
 	function setDateTime($ts){

@@ -61,7 +61,7 @@ class Appointment
 	var $tempmin;
 	/** @var string|null */
 	var $image_name;
-	/** @var mixed */
+	/** @var string|null readResult() で入れる表示用の日時（月表示などは月だけ）。読み込む前は null */
 	var $formatted_datetime;
 	/** @var string|null */
 	var $duration_min;

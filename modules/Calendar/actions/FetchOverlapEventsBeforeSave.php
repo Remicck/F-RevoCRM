@@ -117,19 +117,22 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 		if((empty($ownerId) || empty($invitiesIds)) && !empty($recordId)) {
 			/** @var Events_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getInstanceById($recordId, 'Events');
+			/** @var int|string|null $recordOwnerId 活動の担当者の ID */
+			$recordOwnerId = $recordModel->get('assigned_user_id');
 			
 			$ownerId     = !empty($ownerId) 
 						 ? (int)$ownerId 
-						 : (int)$recordModel->get('assigned_user_id');
+						 : (int)$recordOwnerId;
 			$invitiesIds = !empty($invitiesIds) 
 						 ? $invitiesIds 
 						 : $recordModel->getInvities();
 		}
 		
 		// 所有者がグループの場合はユーザーID、ユーザーの場合はグループIDを取得する
-		$userOrGroupIds = $this->isUsersGroup($ownerId) 
-						? $this->getGroupUsers($ownerId) 
-						: $this->getUserGroups($ownerId);
+		// 引数は string 型宣言なので、元も int は文字列に変換されていた
+		$userOrGroupIds = $this->isUsersGroup((string) $ownerId) 
+						? $this->getGroupUsers((string) $ownerId) 
+						: $this->getUserGroups((string) $ownerId);
 		
 		// 参加者の各ユーザーが所属するグループのIDを取得する
 		/** @var list<int|string> $invitiesIds 画面からはユーザー ID の配列、レコードからは getInvities() の値 */
@@ -160,8 +163,10 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 									  WHERE recurrenceid = ?) AND recurrenceid > ?';
 		$result = $db->pquery($query, [$recordId, $recordId]);
 		if($db->num_rows($result) > 0) {
+			/** @var string $nextRecordId recurrenceid 列は NOT NULL */
 			$nextRecordId    = $db->query_result($result, 0,"recurrenceid");
 			$nextRecordModel = Vtiger_Record_Model::getInstanceById($nextRecordId, 'Events');
+			/** @var string $nextRecordTime 活動の開始日（Y-m-d） */
 			$nextRecordTime  = $nextRecordModel->get('date_start');
 		}
 		
@@ -302,12 +307,16 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 		
 		if($db->num_rows($result)) {
 			$recurringDataRow = $db->query_result_rowdata($result, 0);
+			if ($recurringDataRow === false) {
+				// 件数があるので行は必ずある
+				return $recurringDates;
+			}
 			// 開始日時、終了日時はFormからのリクエスト値がある場合は優先する
 			// 活動の開始日時の設定
 			$requestDateStart = $request->get('date_start');
 			if(!empty($requestDateStart)) {
 				// DBからの開始日とRequestからの開始日に差分があれば取得
-				$diffDate = strtotime($recurringDataRow['date_start']) - strtotime($requestDateStart);
+				$diffDate = strtotime((string) $recurringDataRow['date_start']) - strtotime($requestDateStart);
 				$recurringDataRow['date_start'] = $requestDateStart;
 			}
 			
@@ -626,6 +635,7 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 			// 対象のユーザーのみを返却する
 			$userIds = array_flip($checkOverlapUserIds);
 			for($i = 0; $i < $db->num_rows($result); $i++) {
+				/** @var string $ownerId smownerid 列は NOT NULL */
 				$ownerId = $db->query_result($result, $i, 'smownerid');
 				$userOrGroupIds = $this->isUsersGroup($ownerId) 
 								? $this->getGroupUsers($ownerId) 
@@ -678,8 +688,17 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 				
 				/** @var Events_Record_Model $recordModel */
 				$recordModel   = Vtiger_Record_Model::getInstanceById($id, 'Events');
-				$startDateTime = new DateTime($recordModel->get('date_start').' '.$recordModel->get('time_start'));
-				$endDateTime   = new DateTime($recordModel->get('due_date').' '.$recordModel->get('time_end'));
+				// 日付・時刻は活動に保存されている文字列（未入力なら null）
+				/** @var string|null $eventDateStart */
+				$eventDateStart = $recordModel->get('date_start');
+				/** @var string|null $eventTimeStart */
+				$eventTimeStart = $recordModel->get('time_start');
+				/** @var string|null $eventDueDate */
+				$eventDueDate = $recordModel->get('due_date');
+				/** @var string|null $eventTimeEnd */
+				$eventTimeEnd = $recordModel->get('time_end');
+				$startDateTime = new DateTime($eventDateStart.' '.$eventTimeStart);
+				$endDateTime   = new DateTime($eventDueDate.' '.$eventTimeEnd);
 				$isSameDay     = $startDateTime->format('Y-m-d') === $endDateTime->format('Y-m-d');
 				$isAllDay      = $recordModel->isAllDay();
 				$isVisible     = $this->canVisiblePrivateEvent($recordModel);

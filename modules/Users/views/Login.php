@@ -64,7 +64,8 @@ class Users_Login_View extends Vtiger_View_Controller {
 					$dataCount = 0;
 			} else {
 					$xml = new SimpleXMLElement($data);
-					$jsonData = json_decode(json_encode($xml));
+					// JSON にできないとき（false）は、文字列にしたときと同じく空として扱う
+					$jsonData = json_decode((string) json_encode($xml));
 					$dataCount = php7_count($jsonData->channel->item);
 			}
 
@@ -166,7 +167,9 @@ class Users_Login_View extends Vtiger_View_Controller {
 	 */
 	function getPageTitle(Vtiger_Request $request) {
 		$companyDetails = Vtiger_CompanyDetails_Model::getInstanceById();
-		return $companyDetails->get('organizationname');
+		/** @var string $organizationName vtiger_organizationdetails.organizationname */
+		$organizationName = $companyDetails->get('organizationname');
+		return $organizationName;
 	}
 
 	/**

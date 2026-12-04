@@ -21,8 +21,9 @@ class Users_SaveCalendarSettings_Action extends Users_Save_Action {
 		$this->saveCalendarSharing($request);
 
 		$arrayofViews = array('ListView' => 'List', 'MyCalendar' => 'Calendar','SharedCalendar'=>'SharedCalendar');
+		/** @var string|null $calendarViewName ユーザーの defaultcalendarview の値 */
 		$calendarViewName = $recordModel->get('defaultcalendarview');
-		if(array_key_exists($calendarViewName, $arrayofViews)) {
+		if(is_string($calendarViewName) && array_key_exists($calendarViewName, $arrayofViews)) {
 			$calendarViewName = $arrayofViews[$calendarViewName];
 		}
 		if(empty($calendarViewName)) {

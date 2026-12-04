@@ -52,10 +52,17 @@ class Users_Module_Model extends Vtiger_Module_Model {
 			$matchingRecords = array();
 			for($i=0; $i<$noOfRows; ++$i) {
 				$row = $db->query_result_rowdata($result, $i);
+				if (!is_array($row)) {
+					// 件数の範囲内なので行は必ずある
+					continue;
+				}
 				$modelClassName = Vtiger_Loader::getComponentClassName('Model', 'Record', 'Users');
 				/** @var Users_Record_Model $recordInstance */
 				$recordInstance = new $modelClassName();
-				$matchingRecords['Users'][$row['id']] = $recordInstance->setData($row)->setModuleFromInstance($this);
+				// setData()・setModuleFromInstance() は自身を返す
+				$recordInstance->setData($row);
+				$recordInstance->setModuleFromInstance($this);
+				$matchingRecords['Users'][$row['id']] = $recordInstance;
 			}
 			return $matchingRecords;
 		}
@@ -154,6 +161,10 @@ class Users_Module_Model extends Vtiger_Module_Model {
 		$filename = 'config.inc.php';
 		if (file_exists($filename)) {
 			$contents = file_get_contents($filename);
+			// 読み込めないときは書き換えない
+			if ($contents === false) {
+				return;
+			}
 			$currentBaseCurrenyName = $this->getBaseCurrencyName();
 			$contents = str_replace('$currency_name = \''.$currentBaseCurrenyName.'\'', $currencyName, $contents);
 			file_put_contents($filename, $contents);
@@ -161,7 +172,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
-	 * @return string
+	 * @return string|null currency_name 列は NULL を許す
 	 */
 	public function getBaseCurrencyName() {
 		$db = PearDatabase::getInstance();
@@ -307,11 +318,14 @@ class Users_Module_Model extends Vtiger_Module_Model {
 			if (is_array($fieldValue)) {
 				$focus->column_fields[$fieldName] = $fieldValue;
 			} else if ($fieldValue !== null) {
-				$focus->column_fields[$fieldName] = decode_html($fieldValue);
+				// 文字列にして渡す（decode_html() も文字列にしている。文字列にできない値は空とする）
+				$focus->column_fields[$fieldName] = decode_html((is_scalar($fieldValue) || $fieldValue instanceof Stringable) ? (string) $fieldValue : '');
 			}
 		}
 
-		$focus->mode = $recordModel->get('mode');
+		/** @var string|null $saveMode 'edit' か ''（新規） */
+		$saveMode = $recordModel->get('mode');
+		$focus->mode = $saveMode;
 		$focus->id = $recordModel->getId();
 		$focus->save($moduleName);
 		return $recordModel->setId($focus->id);

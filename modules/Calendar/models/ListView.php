@@ -184,6 +184,7 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
 
 		$moduleName = $this->getModule()->get('name');
 		$moduleFocus = CRMEntity::getInstance($moduleName);
+		/** @var Calendar_Module_Model $moduleModel 一覧のモジュール（Calendar）は必ずある */
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 		$currentUser = Users_Record_Model::getCurrentUserModel();
 		require('user_privileges/user_privileges_'.$currentUser->id.'.php');
@@ -199,6 +200,7 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
 		$querySetFields = $queryGenerator->getFields();
 		$queryGenerator->setFields(array_unique(array_merge($querySetFields, $listViewFields)));
 		
+        /** @var array<int|string, array{columns: array<int|string, array<string, mixed>>, condition?: string|null}>|null $searchParams Vtiger_Util_Helper::transferListSearchParamsToFilterCondition() の値 */
         $searchParams = $this->get('search_params');
         if(empty($searchParams)) {
             $searchParams = array();
@@ -269,7 +271,8 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
 		foreach($listViewEntries as $recordId => $record) {
 			$rawData = $db->query_result_rowdata($listResult, $index++);
 			$visibleFields = array('activitytype','date_start','due_date','assigned_user_id','visibility','smownerid');
-			$ownerId = $rawData['smownerid'];
+			// 行が無い（false）ときは、元も各列を null として扱っていた
+			$ownerId = is_array($rawData) ? $rawData['smownerid'] : null;
 			$visibility = true;
 			if(in_array($ownerId, $groupsIds)) {
 				$visibility = false;
@@ -283,7 +286,7 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
 				$visibility = false;
 			}
 
-			if(!$currentUser->isAdminUser() && $rawData['visibility'] == 'Private' && $ownerId && $visibility) {
+			if(!$currentUser->isAdminUser() && is_array($rawData) && $rawData['visibility'] == 'Private' && $ownerId && $visibility) {
 				foreach($record as $data => $value) {
 					if(in_array($data, $visibleFields) != -1) {
 						unset($rawData[$data]);
@@ -295,7 +298,7 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
 
 			$record['id'] = $recordId;
             $listViewRecordModels[$recordId] = $moduleModel->getRecordFromArray($record, $rawData);
-            if($rawData['activitytype'] == 'Task' && !$currentUser->isAdminUser() && $rawData['visibility'] == 'Private' && $ownerId && $visibility) {
+            if(is_array($rawData) && $rawData['activitytype'] == 'Task' && !$currentUser->isAdminUser() && $rawData['visibility'] == 'Private' && $ownerId && $visibility) {
 				$recordsToUnset[] = $recordId;
 			}
 		}

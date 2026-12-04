@@ -22,7 +22,7 @@ include_once "includes/runtime/EntryPoint.php";
 class Users_ForgotPassword_Action {
 
 	/**
-	 * @param Vtiger_Request $request
+	 * @param array<mixed> $request $_REQUEST（ここで Vtiger_Request にする）
 	 * @return void
 	 */
 	public function changePassword($request){
@@ -63,7 +63,7 @@ class Users_ForgotPassword_Action {
 	}
 
 	/**
-	 * @param Vtiger_Request $request
+	 * @param array<mixed> $request $_REQUEST
 	 * @return void
 	 */
 	public static function run($request){

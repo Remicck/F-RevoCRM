@@ -150,10 +150,12 @@ class Calendar_CalendarUserActions_Action extends Vtiger_Action_Controller{
 
 		if($target == 'Roles') {
 			$role = Settings_Roles_Record_Model::getInstanceById($id);
-			$users = $role->getUserNameList();
+			// ロールが見つからないときはユーザーがいないものとする
+			$users = $role ? $role->getUserNameList() : array();
 		} else if($target == 'Groups') {
 			$group = Settings_Groups_Record_Model::getInstance($id);
-			$users = $group->getUserNameList();
+			// グループが見つからないときはユーザーがいないものとする
+			$users = $group ? $group->getUserNameList() : array();
 		} else {
 			// default my user list.
 			$users = Calendar_Module_Model::getSharedUserList();

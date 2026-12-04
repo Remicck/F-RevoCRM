@@ -91,7 +91,7 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 	/**
 	 * Function to get the record model based on the request parameters
 	 * @param Vtiger_Request $request
-	 * @return Vtiger_Record_Model or Module specific Record Model instance
+	 * @return Users_Record_Model
 	 */
 	public function getRecordModelFromRequest(Vtiger_Request $request) {
 		$moduleName = $request->getModule();
@@ -109,6 +109,7 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 			$recordModel->set('mode', 'edit');
 			
 		} else {
+			/** @var Users_Record_Model $recordModel */
 			$recordModel = Vtiger_Record_Model::getCleanInstance($moduleName);
 			$modelData = $recordModel->getData();
 			$recordModel->set('mode', '');
@@ -218,7 +219,7 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 		$wsStatus = vtws_changePassword($wsUserId, $oldPassword, $newPassword, $newPassword, $userModel);
 
 		$response = new Vtiger_Response();
-		if ($wsStatus['message']) {
+		if (!empty($wsStatus['message'])) {
 			$response->setResult($wsStatus);
 		} else {
 			$response->setError('JS_PASSWORD_INCORRECT_OLD', 'JS_PASSWORD_INCORRECT_OLD');
@@ -264,6 +265,7 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 	public function transferOwner(Vtiger_Request $request) {
 		$moduleName = $request->getModule(false);
 		$record = $request->get('record');
+		/** @var Users $usersInstance */
 		$usersInstance = CRMEntity::getInstance($moduleName);
 		$status = $usersInstance->transferOwnership($record);
 		$response = new Vtiger_Response();
@@ -305,6 +307,7 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 			$recordModel = Users_Record_Model::getInstanceById($recordId, $moduleName);
 			$oldAccessKey = $recordModel->get('accesskey');
 
+			/** @var Users $entity */
 			$entity = $recordModel->getEntity();
 			// createAccessKey() で生成した新しいアクセスキーをそのまま受け取る。
 			// 直後に再生成する user_privileges ファイルから読み戻すと、同一リクエスト内では

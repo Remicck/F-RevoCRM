@@ -37,10 +37,11 @@ class Users_MultiFactorAuthentication_Helper {
      */
     public static function getQRcodeUrl($username, $totp_secret) {
         $google2fa = new Google2FA;
+        // 秘密鍵を生成できなかった（false・null）ときは、URL に連結したときと同じく空とする
         return $google2fa->getQRCodeUrl(
                 'F-RevoCRM', // Company name or identifier
                 $username,                   // User's email or username
-                $totp_secret
+                is_string($totp_secret) ? $totp_secret : ''
             );
     }
 
@@ -67,7 +68,7 @@ class Users_MultiFactorAuthentication_Helper {
     }
 
     /**
-     * @param string $totp_secret
+     * @param string|false $totp_secret 登録が無ければ false（Users_Record_Model::getTotpSecret()）
      * @param string $totp_code
      * @return bool|int
      */
@@ -75,7 +76,8 @@ class Users_MultiFactorAuthentication_Helper {
     {
         $google2fa = new Google2FA;
         try {
-            return $google2fa->verifyKey($totp_secret, $totp_code);
+            // 登録が無い（false）ときは、文字列にしたときと同じく空の秘密鍵として扱う
+            return $google2fa->verifyKey(is_string($totp_secret) ? $totp_secret : '', $totp_code);
         } catch (Exception $e) {
             global $log;
             $errMsg = "TOTP verification error: "

@@ -595,6 +595,7 @@ class Calendar_RepeatEvents {
 				} else if($key == 'due_date') {
 					$new_focus->column_fields['due_date']   = $endDate;
 				} else if($key == 'is_allday') {
+					/** @var bool|int|string|null $value 終日の項目の値 */
 					$new_focus->is_allday                   = $value;
 					$new_focus->column_fields[$key]         = $value;
 				} else {
@@ -660,6 +661,7 @@ class Calendar_RepeatEvents {
 	 */
 	static function deleteRepeatEvents($parentId) {
 		$adb = PearDatabase::getInstance();
+		/** @var Events_Record_Model $recordModel */
 		$recordModel = Vtiger_Record_Model::getCleanInstance('Events');
 		$recordModel->set('id', $parentId);
 		$recurringRecordsList = $recordModel->getRecurringRecordsList();

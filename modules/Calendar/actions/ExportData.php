@@ -67,7 +67,7 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 	/**
 	 * Function that create the exported file
 	 * @param Vtiger_Request $request
-	 * @param ADORecordSet $result
+	 * @param ADORecordSet|ADORecordSet_empty|false $result PearDatabase::pquery() の結果
 	 * @param Vtiger_Module_Model $moduleModel
 	 * @return void
 	 */
@@ -103,7 +103,8 @@ class Calendar_ExportData_Action extends Vtiger_ExportData_Action {
 		$myiCal = new iCalendar;
 		$myiCal->add_component($timeZone);
 
-		while (!$result->EOF) {
+		// 取得に失敗したとき（false）は出力する予定が無いものとする
+		while ($result && !$result->EOF) {
 			/** @var array<string, string> $eventFields EOF でなければ現在の行 */
 			$eventFields = $result->fields;
 			$id = $eventFields['activityid'];

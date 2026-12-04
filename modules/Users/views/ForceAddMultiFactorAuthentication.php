@@ -52,6 +52,7 @@ class Users_ForceAddMultiFactorAuthentication_View extends Vtiger_View_Controlle
 			exit;
 		}
         $userid = $_SESSION['registration_userid'];
+        /** @var string $username ログイン時（Users_Login_Action）に保存したユーザー名 */
         $username = $_SESSION['registration_username'];
         $viewer->assign('USERID', $userid);
         $viewer->assign('USERNAME', $username);

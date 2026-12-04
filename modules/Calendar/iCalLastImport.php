@@ -15,14 +15,14 @@ class iCalLastImport {
 	var $tableName = 'vtiger_ical_import';
 	/** @var list<string> */
 	var $fields = array('id', 'userid', 'entitytype', 'crmid');
-	/** @var array<string, int|string> 列名 => 値 */
+	/** @var array<string, int|string|null> 列名 => 値 */
 	var $fieldData = array();
 	
 	function  __construct() {
 	}
 
 	/**
-	 * @param int|string $userId
+	 * @param int|string|null $userId ログイン中のユーザーの ID（Users_Record_Model::getId()）
 	 * @return void
 	 */
 	function clearRecords($userId) {
@@ -33,7 +33,7 @@ class iCalLastImport {
 	}
 
 	/**
-	 * @param array<string, int|string> $data 列名 => 値
+	 * @param array<string, int|string|null> $data 列名 => 値（ID は Vtiger_Record_Model::getId() の値）
 	 * @return void
 	 */
 	function setFields($data) {
@@ -70,7 +70,7 @@ class iCalLastImport {
 
 	/**
 	 * @param string $moduleName
-	 * @param int|string $userId
+	 * @param int|string|null $userId ログイン中のユーザーの ID（Users_Record_Model::getId()）
 	 * @return mixed 取り消した件数（ADOdb の Affected_Rows() の値）。表が無ければ null
 	 */
 	function undo($moduleName, $userId) {

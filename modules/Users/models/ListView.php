@@ -183,7 +183,8 @@ class Users_ListView_Model extends Vtiger_ListView_Model {
 		if ($rawFieldName == 'roleid') {
 			return 'vtiger_role.rolename';
 		}
-		if ($rawFieldName == 'first_name') {
+		// getOrderByColumn() は EnhancedQueryGenerator だけが持つ（一覧の QueryGenerator は EnhancedQueryGenerator）
+		if ($rawFieldName == 'first_name' && $queryGenerator instanceof EnhancedQueryGenerator) {
 			return $queryGenerator->getOrderByColumn($rawFieldName);
 		}
 		return parent::getSortColumnSql($queryGenerator, $rawFieldName);

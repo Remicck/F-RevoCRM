@@ -55,6 +55,7 @@ class Calendar_Detail_View extends Vtiger_Detail_View {
 
 		$detailViewLinkParams = array('MODULE'=>$moduleName,'RECORD'=>$recordId);
 		$detailViewLinks = $detailViewModel->getDetailViewLinks($detailViewLinkParams);
+		/** @var array<int|string, list<int|string>>|null $navigationInfo 開始ページ => レコード ID の一覧（無ければ null） */
 		$navigationInfo = ListViewSession::getListViewNavigation($recordId);
 
 		$viewer = $this->getViewer($request);

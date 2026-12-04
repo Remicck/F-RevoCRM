@@ -33,7 +33,8 @@ class Users_UI5_Action extends Vtiger_Action_Controller {
 		}
 
 		$module = $action = $record = $mode = '';
-		if (isset($params['module'])) {
+		// URL の値は文字列だけを使う（module[]= のような配列は使わない）
+		if (isset($params['module']) && is_string($params['module'])) {
 			$module = $params['module'];
 			if ($module == 'Vtiger')
 				$module = '';
@@ -67,15 +68,15 @@ class Users_UI5_Action extends Vtiger_Action_Controller {
 			}
 		}
 
-		if (isset($params['action'])) {
+		if (isset($params['action']) && is_string($params['action'])) {
 			$action = $params['action'];
 		}
 
-		if (isset($params['record'])) {
+		if (isset($params['record']) && is_string($params['record'])) {
 			$record = $params['record'];
 		}
 
-		if (isset($params['mode'])) {
+		if (isset($params['mode']) && is_string($params['mode'])) {
 			$mode = $params['mode'];
 		}
 

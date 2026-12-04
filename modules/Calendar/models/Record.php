@@ -33,7 +33,9 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 	public function setActivityReminder($reminderSent = 0, $recurId = '', $reminderMode = '') {
 		/** @var Activity $moduleInstance */
 		$moduleInstance = CRMEntity::getInstance($this->getModuleName());
-		$moduleInstance->activity_reminder($this->getId(), $this->get('reminder_time'), $reminderSent, $recurId, $reminderMode);
+		/** @var int|string $reminderTime リマインダーの分数 */
+		$reminderTime = $this->get('reminder_time');
+		$moduleInstance->activity_reminder($this->getId(), $reminderTime, $reminderSent, $recurId, $reminderMode);
 	}
 
 	/**
@@ -166,6 +168,8 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 			$recurringInfoDisplayData['recurringcheck_raw'] = 'Yes';
 			$recurringEndDate = $recurringObject->getRecurringEndDate();
 		} else {
+			// 未定義のまま参照して null になっていたため、同じ値で初期化しておく
+			$currentModule = null;
 			$recurringInfoDisplayData['recurringcheck'] = vtranslate('LBL_NO', $currentModule);
 			$recurringInfoDisplayData['recurringcheck_raw'] = 'No';
 			$recurringInfoDisplayData['repeat_str'] = '';
@@ -382,8 +386,11 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 	 * @return string
 	 */
 	public function getPlainTextDescription(){
-		$html = html_entity_decode($this->get('description'), ENT_QUOTES, 'UTF-8');
-		$plainText = trim(strip_tags(preg_replace('/<(head|title|style|script)[^>]*>.*?<\/\\1>/si', '', $html)));
+		/** @var string|null $description 説明（未入力なら null） */
+		$description = $this->get('description');
+		$html = html_entity_decode((string) $description, ENT_QUOTES, 'UTF-8');
+		// 置き換えに失敗した（null）ときは、strip_tags() と同じく空として扱う
+		$plainText = trim(strip_tags((string) preg_replace('/<(head|title|style|script)[^>]*>.*?<\/\\1>/si', '', $html)));
 		return nl2br($plainText);
 	}
 }

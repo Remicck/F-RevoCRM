@@ -25,6 +25,7 @@ class Users_SaveMultiFactorAuthenticationAjax_Action extends Vtiger_SaveAjax_Act
 
         if( isset($_SESSION['registration_userid']) )
         {
+            /** @var int|string $userId ログイン時（Users_Login_Action）に保存したユーザー ID */
             $userId = $_SESSION['registration_userid'];
 			/** @var Users_Record_Model $currentUser */
 			$currentUser = Users_Record_Model::getInstanceById($userId, 'Users');
@@ -32,6 +33,7 @@ class Users_SaveMultiFactorAuthenticationAjax_Action extends Vtiger_SaveAjax_Act
         else
         {
             $currentUser = Users_Record_Model::getCurrentUserModel();
+            /** @var int|string $userId ログイン中のユーザーの ID */
             $userId = $currentUser->getId();
         }
         

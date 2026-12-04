@@ -35,6 +35,10 @@ use Webauthn\AttestationStatement\NoneAttestationStatementSupport;
  */
 #[\AllowDynamicProperties]
 class Users_Record_Model extends Vtiger_Record_Model {
+
+	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var mixed 左のパネルを隠すか（画面から送られた showPanel の値） */
+	public $leftpanelhide;
 	
 	/**
 	 * Checks if the key is in property or data.
@@ -211,11 +215,9 @@ class Users_Record_Model extends Vtiger_Record_Model {
         $tabs = array("1"=>array('name'=>"My Dashboard",'app'=>'','module' =>''));
         $isDefault = 1;
         foreach($tabs as $seq => $tabName){
-            if(is_array($tabName)) {
-                $appName = $tabName['app'];
-                $moduleName = $tabName['module'];
-                $tabName = $tabName['name'];
-            }
+            $appName = $tabName['app'];
+            $moduleName = $tabName['module'];
+            $tabName = $tabName['name'];
            
             $db->pquery("INSERT INTO vtiger_dashboard_tabs(tabname,userid,isdefault,sequence,appname,modulename) VALUES(?,?,?,?,?,?) ON DUPLICATE KEY UPDATE tabname=?,userid=?,appname=?,modulename=?",
                     array($tabName, $this->getId(),$isDefault,$seq,$appName,$moduleName,$tabName, $this->getId(),$appName, $moduleName));
@@ -274,7 +276,13 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		foreach($objectProperties as $properName=>$propertyValue){
 			$userModel->$properName = $propertyValue;
 		}
-		return $userModel->setData($userObject->column_fields)->setModule('Users')->setEntity($userObject);
+		/** @var array<string, mixed> $userColumnFields Users の column_fields は常に配列（retrieve_entity_info() も配列に入れる） */
+		$userColumnFields = $userObject->column_fields;
+		// setData()・setModule()・setEntity() は自身を返す
+		$userModel->setData($userColumnFields);
+		$userModel->setModule('Users');
+		$userModel->setEntity($userObject);
+		return $userModel;
 	}
 
 	/**
@@ -299,6 +307,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		if($noOfUsers > 0) {
 			$focus = new Users();
 			for($i=0; $i<$noOfUsers; ++$i) {
+				/** @var string $userId id 列は NOT NULL */
 				$userId = $db->query_result($result, $i, 'id');
 				$focus->id = $userId;
 				$focus->retrieve_entity_info($userId, 'Users');
@@ -482,19 +491,34 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * @return array<int|string, string> ユーザー ID => 名前
 	 */
 	public function getAccessibleUsers($private="",$module = false) {
-		$currentUserRoleModel = Settings_Roles_Record_Model::getInstanceById($this->getRole());
-		$accessibleUser = Vtiger_Cache::get('vtiger-'.$this->getRole().'-'.$currentUserRoleModel->get('allowassignedrecordsto'), 'accessibleusers');
+		$currentUserRoleModel = $this->getRoleModel();
+		/** @var string|null $allowAssignedRecordsTo vtiger_role.allowassignedrecordsto（'1' '2' '3'） */
+		$allowAssignedRecordsTo = $currentUserRoleModel->get('allowassignedrecordsto');
+		$accessibleUser = Vtiger_Cache::get('vtiger-'.$this->getRole().'-'.$allowAssignedRecordsTo, 'accessibleusers');
         if(empty($accessibleUser)) {
-			if($currentUserRoleModel->get('allowassignedrecordsto') === '1' || $private == 'Public') {
+			if($allowAssignedRecordsTo === '1' || $private == 'Public') {
 				$accessibleUser = get_user_array(false, "ACTIVE", "", $private,$module);
-			} else if($currentUserRoleModel->get('allowassignedrecordsto') === '2'){
+			} else if($allowAssignedRecordsTo === '2'){
 				$accessibleUser = $this->getSameLevelUsersWithSubordinates();
-			} else if($currentUserRoleModel->get('allowassignedrecordsto') === '3') {
+			} else if($allowAssignedRecordsTo === '3') {
 				$accessibleUser = $this->getRoleBasedSubordinateUsers();
 			}
-			Vtiger_Cache::set('vtiger-'.$this->getRole().'-'.$currentUserRoleModel->get('allowassignedrecordsto'), 'accessibleusers',$accessibleUser);
+			Vtiger_Cache::set('vtiger-'.$this->getRole().'-'.$allowAssignedRecordsTo, 'accessibleusers',$accessibleUser);
 		}
 		return $accessibleUser;
+	}
+
+	/**
+	 * ユーザーのロールのモデルを返す
+	 * @return Settings_Roles_Record_Model
+	 */
+	private function getRoleModel() {
+		$roleModel = Settings_Roles_Record_Model::getInstanceById($this->getRole());
+		if ($roleModel === null) {
+			// ユーザーには必ずロールがある。見つからないときは、元の処理（null に対するメソッド呼び出し）と同じく Error にする
+			throw new Error('Role not found: '.$this->getRole());
+		}
+		return $roleModel;
 	}
 
 	/**
@@ -502,7 +526,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * @return array<int|string, mixed> Users
 	 */
 	public function getSameLevelUsersWithSubordinates(){
-		$currentUserRoleModel = Settings_Roles_Record_Model::getInstanceById($this->getRole());
+		$currentUserRoleModel = $this->getRoleModel();
 		$sameLevelRoles = $currentUserRoleModel->getSameLevelRoles();
 		$sameLevelUsers = $this->getAllUsersOnRoles($sameLevelRoles);
 		$subordinateUsers = $this->getRoleBasedSubordinateUsers();
@@ -517,7 +541,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 * @return array<int|string, mixed> Users
 	 */
 	public function getRoleBasedSubordinateUsers(){
-		$currentUserRoleModel = Settings_Roles_Record_Model::getInstanceById($this->getRole());
+		$currentUserRoleModel = $this->getRoleModel();
 		$childernRoles = $currentUserRoleModel->getAllChildren();
 		$users = $this->getAllUsersOnRoles($childernRoles);
         $currentUserDetail = array($this->getId() => $this->get('userlabel'));
@@ -528,7 +552,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function to get the users based on Roles
 	 * @param array<int|string, Settings_Roles_Record_Model> $roles
-	 * @return array<int|string, string> ユーザー ID => ラベル
+	 * @return array<int|string, string|null> ユーザー ID => ラベル
 	 */
 	public function getAllUsersOnRoles($roles) {
 		$db = PearDatabase::getInstance();
@@ -667,7 +691,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	function getTagCloudStatus() {
 		$db = PearDatabase::getInstance();
 		$query = "SELECT visible FROM vtiger_homestuff WHERE userid=? AND stufftype='Tag Cloud'";
-		$visibility = $db->query_result($db->pquery($query, array($this->getId())), 0, 'visible');
+		$visibilityResult = $db->pquery($query, array($this->getId()));
+		$visibility = $db->query_result($visibilityResult, 0, 'visible');
 		if($visibility == 0) {
 			return true;
 		} 
@@ -691,7 +716,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	 */
 	public static function getUserGroups($userId){
         self::getAllUserGroups();
-        return self::$allUserGroups[$userId];
+        // グループに属していないユーザーは null
+        return self::$allUserGroups[$userId] ?? null;
 	}
     
 	/** @var array<int|string, list<string>>|null ユーザー ID => グループ ID の一覧 */
@@ -707,8 +733,10 @@ class Users_Record_Model extends Vtiger_Record_Model {
             $result = $db->pquery($query, array());
             for ($i = 0; $i < $db->num_rows($result); $i++) {
                 $userId = $db->query_result($result, $i, 'userid');
-                $userGroups = self::$allUserGroups[$userId];
-                $userGroups[] = $db->query_result($result, $i, 'groupid');
+                $userGroups = self::$allUserGroups[$userId] ?? array();
+                /** @var string $groupId groupid 列は NOT NULL */
+                $groupId = $db->query_result($result, $i, 'groupid');
+                $userGroups[] = $groupId;
                 self::$allUserGroups[$userId] = $userGroups;
             }
         }
@@ -758,7 +786,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 
         $result = $db->pquery($query,$params);
         
-        $numOfUsers = $db->num_rows($result);
+        // 取得に失敗したとき（null）は 0 件とする
+        $numOfUsers = (int) $db->num_rows($result);
         return $numOfUsers;
     }
 	
@@ -803,7 +832,8 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	public function isAccountOwner() {
 		$db = PearDatabase::getInstance();
 		$query = 'SELECT is_owner FROM vtiger_users WHERE id = ?';
-		$isOwner = $db->query_result($db->pquery($query, array($this->getId())), 0, 'is_owner');
+		$isOwnerResult = $db->pquery($query, array($this->getId()));
+		$isOwner = $db->query_result($isOwnerResult, 0, 'is_owner');
 		if($isOwner == 1) {
 			return true;
 		} 
@@ -824,6 +854,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 		if($noOfUsers > 0) {
 			for($i=0; $i<$noOfUsers; ++$i) {
                 $focus = new Users();
+				/** @var string $userId id 列は NOT NULL */
 				$userId = $db->query_result($result, $i, 'id');
 				$focus->id = $userId;
 				$focus->retrieve_entity_info($userId, 'Users');
@@ -836,7 +867,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	}
 	
 	/**
-	 * @param int|string $userId
+	 * @param int|string|null $userId ログイン中のユーザーの ID（Users_Record_Model::$id）
 	 * @return bool
 	 */
 	public function isFirstTimeLogin($userId) {
@@ -948,7 +979,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
      /**
 	 * Function returns List of Accessible Users given Group
 	 * @param int|string $groupId groupid
-	 * @return array<int, int|string> of Users>
+	 * @return list<int|string|null> of Users>
 	 */
 	public function getAccessibleGroupUsers($groupId) {
         vimport('~~/include/utils/GetGroupUsers.php');
@@ -958,7 +989,7 @@ class Users_Record_Model extends Vtiger_Record_Model {
 	}
     /**
 	 * Function returns List of All Group Users
-	 * @return array<int|string, array<int, int|string>> of Group and Users>
+	 * @return array<int|string, list<int|string|null>> of Group and Users>
 	 */
     public function getAllAccessibleGroupUsers(){
        $groups = $this->getAccessibleGroups();

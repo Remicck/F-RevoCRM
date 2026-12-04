@@ -115,7 +115,7 @@ class Users_Privileges_Model extends Users_Record_Model {
 
 	/**
 	 * Static Function to get the instance of the User Privileges model, given the User id
-	 * @param int|string $userId
+	 * @param int|string|null $userId 空なら null を返す
 	 * @param string|null $module
 	 * @return Users_Privileges_Model object
 	 */

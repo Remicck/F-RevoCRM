@@ -129,7 +129,9 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		$recordInstance->setData($valueArray)->setModuleFromInstance($this)->setRawData($rawData);
 		// added to fix picklist colorizer issue, list page not showing color for records
 		if (is_array($rawData) && $rawData['status'] && empty($rawData['taskstatus'])) {
-			$recordInstance->rawData['taskstatus'] = $recordInstance->rawData['status'];
+			// 上の setRawData() で入れた値に taskstatus を足して入れ直す
+			$rawData['taskstatus'] = $rawData['status'];
+			$recordInstance->setRawData($rawData);
 		}
 
 		return $recordInstance;
@@ -274,6 +276,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	 */
 	public function getExportQuery($focus, $where) {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
+		/** @var int|string $userId ログイン中のユーザーの ID */
 		$userId = $currentUserModel->getId();
 		$userGroup = new GetUserGroups();
 		$userGroup->getAllUserGroups($userId);
@@ -348,7 +351,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* To get the lists of sharedids
-	* @param int|string $id --  user id
+	* @param int|string|null $id --  user id
 	* @return array<int|string, mixed> $sharedids
 	*/
 	public static function getCaledarSharedUsers($id){
@@ -401,7 +404,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* To get the lists of accessible groups
-	* @param int|string $id --  user id
+	* @param int|string|null $id --  user id
 	* @return array<int|string, string> accessible groups
 	*/
 	public static function getSharedCalendarGroupsList($id) {
@@ -463,7 +466,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	* To get the lists of sharedids and colors
-	* @param int|string $id --  user id
+	* @param int|string|null $id --  user id
 	* @return array{visible?: list<array{module: string, fieldname: string, fieldlabel: string, visible: string, color: string, type: string, is_own: string, isdefault: string, conditions: array{name: string, rules: string}}>, invisible?: list<array{module: string, fieldname: string, fieldlabel: string, visible: string, color: string, type: string, is_own: string, isdefault: string, conditions: array{name: string, rules: string}}>} $sharedUsers
 	*/
 	public static function getCalendarViewTypes($id){
@@ -604,7 +607,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
-	 * @param int|string $userId
+	 * @param int|string|null $userId
 	 * @return array<string, array<string, string>>
 	 */
 	public static function getCalendarViewTypesToAdd($userId) {
@@ -631,7 +634,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 	}
 
 	/**
-	 * @param int|string $userId
+	 * @param int|string|null $userId
 	 * @return array<string, array<string, string>>
 	 */
 	public static function getVisibleCalendarViewTypes($userId) {
@@ -837,8 +840,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * Function to get shared type
-	 * @param int|string $currentUserId
-	 * @return mixed
+	 * @param int|string|null $currentUserId
+	 * @return string|null calendarsharedtype（'public' 'private' 'selectedusers'）。ユーザーがいなければ null
 	 */
 	public static function getSharedType($currentUserId){
 		$db = PearDatabase::getInstance();
@@ -884,6 +887,11 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		$recentRecords = array();
 		for($i=0; $i<$noOfRows; ++$i) {
 			$row = $db->query_result_rowdata($result, $i);
+			if (!is_array($row)) {
+				// 件数の範囲内なので行は必ずある
+				continue;
+			}
+			/** @var array<string, string|null> $row 列名をキーにした行 */
 			$row['id'] = $row['crmid'];
 			$recentRecords[$row['id']] = $this->getRecordFromArray($row);
 		}
@@ -932,6 +940,10 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		$priority = null;
 		for($i=0;$i<$noOfRows;$i++){
 			$newRow = $db->query_result_rowdata($result, $i);
+			if (!is_array($newRow)) {
+				// 件数の範囲内なので行は必ずある
+				continue;
+			}
 			$model = Vtiger_Record_Model::getCleanInstance('Calendar');
 			$model->setData($newRow);
 			$model->setId($newRow['activityid']);
@@ -970,6 +982,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 			$model->set("basicInfo",  $basicInfo);
 
+			/** @var string|null $priority taskpriority の値 */
 			$priority = $model->get('priority');
 			if($priority){
 				$tasks[$priority][$model->getId()] = $model;
@@ -1202,15 +1215,24 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 				$focus->column_fields[$fieldName] = $value;
 			}
 		}
-		$focus->mode = $recordModel->get('mode');
+		/** @var string|null $saveMode 'edit' か ''（新規） */
+		$saveMode = $recordModel->get('mode');
+		$focus->mode = $saveMode;
 		$focus->id = $recordModel->getId();
-		$focus->is_allday = $recordModel->get('is_allday');
+		/** @var bool|int|string|null $isAllDay 終日の項目の値 */
+		$isAllDay = $recordModel->get('is_allday');
+		$focus->is_allday = $isAllDay;
 		$focus->is_not_invitees_update = $recordModel->get('is_not_invitees_update');
-		$focus->invitee_parentid = $recordModel->get('invitee_parentid');
-		$focus->invitee_array = $recordModel->get('invitee_array');
+		/** @var int|string|false|null $inviteeParentId 招待の元の活動の ID */
+		$inviteeParentId = $recordModel->get('invitee_parentid');
+		$focus->invitee_parentid = $inviteeParentId;
+		/** @var array<int, int|string>|null $inviteeArray 参加者のユーザー ID */
+		$inviteeArray = $recordModel->get('invitee_array');
+		$focus->invitee_array = $inviteeArray;
 
 		$focus->save($moduleName);
 		//活動保存後に参加者(担当者抜き)がいるかつメール送信フラグがONの場合、参加者にメール送信する
+		/** @var array<int, int|string>|''|null $selectUsers 参加者のユーザー ID（画面から送られた値。未選択なら空） */
 		$selectUsers = $recordModel->get('selectedusers');
 		$sendMailValue = $recordModel->get('send_mail');
 		if ($sendMailValue !== null && method_exists($recordModel, 'syncRecurringSendMail')) {
@@ -1224,6 +1246,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 
 			// 担当にも招待・更新メールが送信されるようにする
 			require_once 'include/utils/GetGroupUsers.php';
+			/** @var int|string $assigneduserId 担当者（ユーザーかグループ）の ID */
 			$assigneduserId = $recordModel->get('assigned_user_id');
 			$userGroups = new GetGroupUsers();
 			$userGroups->getAllUsersInGroup($assigneduserId);

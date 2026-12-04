@@ -34,7 +34,7 @@ class Calendar
 	var $month_array;
 	/** @var array<int|string, string> */
 	var $week_hour_slices = Array();
-	/** @var array<int|string, string> */
+	/** @var array<int|string, string|null> vt_DateTime の z_hour・z_day・z_month など（z_day・z_month は null のことがある） */
 	var $slices = Array();
 	/* for dayview */
 	/** @var int */

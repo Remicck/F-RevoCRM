@@ -95,11 +95,8 @@ class Calendar_GetRecord_Api extends Vtiger_GetRecord_Api {
 
         try {
             // モジュール指定でレコードを取得
+            // 見つからないときは getInstanceById() が例外を投げる
             $recordModel = Vtiger_Record_Model::getInstanceById($recordId, $sourceModule);
-
-            if (!$recordModel) {
-                return $this->sendError('Record not found', 404);
-            }
 
             $data = $recordModel->getData();
 

@@ -108,6 +108,8 @@ class Users_List_View extends Settings_Vtiger_List_View {
 			$operator = '';
 		}
 		if($request->get('mode') == 'removeSorting') {
+			// 未定義のまま参照して null になっていたため、同じ値で初期化しておく
+			$listViewSessionKey = null;
 			Vtiger_ListView_Model::deleteParamsSession($listViewSessionKey, array('orderby', 'sortorder'));
 			$orderBy = '';
 			$sortOrder = '';
@@ -134,7 +136,9 @@ class Users_List_View extends Settings_Vtiger_List_View {
 		foreach($searchParams as $fieldListGroup){
 			foreach($fieldListGroup as $fieldSearchInfo){
 				$fieldSearchInfo['searchValue'] = $fieldSearchInfo[2];
-				$fieldSearchInfo['fieldName'] = $fieldName = $fieldSearchInfo[0];
+				/** @var string $fieldName 項目名 */
+				$fieldName = $fieldSearchInfo[0];
+				$fieldSearchInfo['fieldName'] = $fieldName;
 				$fieldSearchInfo['comparator'] = $fieldSearchInfo[1];
 				$searchParams[$fieldName] = $fieldSearchInfo;
 			}
