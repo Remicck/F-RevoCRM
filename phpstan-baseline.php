@@ -6632,7 +6632,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -10754,12 +10754,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of method CRMEntity\\:\\:updateMissingSeqNumber\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -14354,13 +14348,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string, string\\|false given\\.$#',
+	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string\\|null, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
