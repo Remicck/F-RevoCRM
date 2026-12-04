@@ -150,6 +150,9 @@ class Reports extends CRMEntity{
             $this->initListOfModules();
             if($reportid != "")
             {
+                // $is_admin は下の require で定義される。キャッシュから読んだときは require しないので null のまま
+                /** @var bool|null $is_admin */
+                $is_admin = null;
                 // Lookup information in cache first
                 $cachedInfo = VTCacheUtils::lookupReport_Info($current_user->id, $reportid);
                 $subordinate_users = VTCacheUtils::lookupReport_SubordinateUsers($reportid);
@@ -245,7 +248,7 @@ class Reports extends CRMEntity{
 
 	// Update the module list for listing columns for report creation.
 	/**
-	 * @param string $module
+	 * @param string|null $module null のときは何もしない
 	 * @return void
 	 */
 	function updateModuleList($module) {
@@ -508,10 +511,9 @@ class Reports extends CRMEntity{
                             
             $sql.= " OR vtiger_report.reportid IN (SELECT vtiger_report_sharerole.reportid FROM vtiger_report_sharerole WHERE vtiger_report_sharerole.roleid =?)";
             $params[] = $userRole;
-            if(!empty($parentRolelist)){
-                $sql.= " OR vtiger_report.reportid IN (SELECT vtiger_report_sharers.reportid FROM vtiger_report_sharers WHERE vtiger_report_sharers.rsid IN (". generateQuestionMarks($parentRolelist) ."))";
-				$params = array_merge($params,$parentRolelist);
-            }
+            // $parentRolelist には必ず自分のロールが入っているので、空かどうかは確かめない
+            $sql.= " OR vtiger_report.reportid IN (SELECT vtiger_report_sharers.reportid FROM vtiger_report_sharers WHERE vtiger_report_sharers.rsid IN (". generateQuestionMarks($parentRolelist) ."))";
+			$params = array_merge($params,$parentRolelist);
                             
             $sql.= ")) ";
 		}
@@ -571,6 +573,11 @@ class Reports extends CRMEntity{
 			$sql .= $searchCondition;
 		}
 
+		// 次の 2 つは下の require で定義される。管理者のときは require しないので null のまま
+		/** @var bool|null $is_admin */
+		$is_admin = null;
+		/** @var string|null $current_user_parent_role_seq */
+		$current_user_parent_role_seq = null;
 		if (strtolower($current_user->is_admin) != "on") {
 			require('user_privileges/user_privileges_'.$current_user->id.'.php');
 			require_once('include/utils/GetUserGroups.php');
@@ -638,10 +645,9 @@ class Reports extends CRMEntity{
 
 				$sql.= " OR vtiger_report.reportid IN (SELECT vtiger_report_sharerole.reportid FROM vtiger_report_sharerole WHERE vtiger_report_sharerole.roleid =?)";
 				array_push($params, $userRole);
-				if(!empty($parentRolelist)){
-					$sql.= " OR vtiger_report.reportid IN (SELECT vtiger_report_sharers.reportid FROM vtiger_report_sharers WHERE vtiger_report_sharers.rsid IN (". generateQuestionMarks($parentRolelist) ."))";
-					$params = array_merge($params,$parentRolelist);
-				}
+				// $parentRolelist には必ず自分のロールが入っているので、空かどうかは確かめない
+				$sql.= " OR vtiger_report.reportid IN (SELECT vtiger_report_sharers.reportid FROM vtiger_report_sharers WHERE vtiger_report_sharers.rsid IN (". generateQuestionMarks($parentRolelist) ."))";
+				$params = array_merge($params,$parentRolelist);
 			}
 			$queryObj = new stdClass();
             $queryObj->query = $sql;
@@ -950,7 +956,7 @@ class Reports extends CRMEntity{
 			$optionvalue = $fieldtablename.":".$fieldcolname.":".$module."_".$fieldlabel1.":".$fieldname.":".$fieldtypeofdata;
 
 			$adv_rel_field_tod_value = '$'.$module.'#'.$fieldname.'$'."::".getTranslatedString($module,$module)." ".getTranslatedString($fieldlabel,$module);
-			if (!is_array($this->adv_rel_fields[$fieldtypeofdata]) ||
+			if (!isset($this->adv_rel_fields[$fieldtypeofdata]) ||
 					!in_array($adv_rel_field_tod_value, $this->adv_rel_fields[$fieldtypeofdata])) {
 				$this->adv_rel_fields[$fieldtypeofdata][] = $adv_rel_field_tod_value;
 			}
@@ -2134,9 +2140,10 @@ function updateAdvancedCriteria($reportid, $advft_criteria, $advft_criteria_grou
 
 		if(empty($group_condition_info)) continue;
 		if(empty($group_condition_info["conditionexpression"])) continue; // Case when the group doesn't have any column criteria
+		// 条件のグループが送られていないときは groupcondition が無い（以前も null として保存していた）
 
 		$irelcriteriagroupsql = "insert into vtiger_relcriteria_grouping(GROUPID,QUERYID,GROUP_CONDITION,CONDITION_EXPRESSION) values (?,?,?,?)";
-		$irelcriteriagroupresult = $adb->pquery($irelcriteriagroupsql, array($group_index, $reportid, $group_condition_info["groupcondition"], $group_condition_info["conditionexpression"]));
+		$irelcriteriagroupresult = $adb->pquery($irelcriteriagroupsql, array($group_index, $reportid, $group_condition_info["groupcondition"] ?? null, $group_condition_info["conditionexpression"]));
 	}
 }
 ?>

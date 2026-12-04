@@ -284,14 +284,16 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	}
 	/**
 	 * Function returns Primary Module Fields
-	 * @return array<string, array<string, array<string, string>|null>>|null
+	 * @return array<string, array<string, array<string, string>|null>>
 	 */
 	function getPrimaryModuleFields() {
 		$report = $this->report;
 		$primaryModule = $this->getPrimaryModule();
 		$report->getPriModuleColumnsList($primaryModule);
 		//need to add this vtiger_crmentity:crmid:".$module."_ID:crmid:I
-		return $report->pri_module_columnslist;
+		/** @var array<string, array<string, array<string, string>|null>> $columns getPriModuleColumnsList() が必ず配列を設定する */
+		$columns = $report->pri_module_columnslist;
+		return $columns;
 	}
 
 	/**
@@ -1410,8 +1412,9 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		$primaryModuleModel = Vtiger_Module_Model::getInstance($primaryModule);
 		$primaryModuleFieldInstances = $primaryModuleModel->getFields();
 
-		if(is_array($fields)) foreach($fields as $module => $blocks) {
-			if(is_array($blocks)) foreach($blocks as $blockLabel => $blockFields) {
+		// getPrimaryModuleFields() は必ずブロックの配列を返す
+		foreach($fields as $module => $blocks) {
+			foreach($blocks as $blockLabel => $blockFields) {
 				if(is_array($blockFields)) foreach($blockFields as $reportFieldInfo => $fieldLabel) {
 					$fieldInfo = explode(':',$reportFieldInfo);
 
@@ -1441,17 +1444,16 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 
 		$secondaryModules = @explode(':', $secondaryModules);
 		$eventModuleFieldInstances = array();
-		if(is_array($secondaryModules)) {
-			$secondaryModuleFieldInstances = array();
-			foreach($secondaryModules as $secondaryModule) {
-				if(!empty($secondaryModule)) {
-					if($secondaryModule == "Calendar"){
-						$eventModuleModel = Vtiger_Module_Model::getInstance('Events');
-						$eventModuleFieldInstances['Events'] = $eventModuleModel->getFields();
-					}
-					$secondaryModuleModel = Vtiger_Module_Model::getInstance($secondaryModule);
-					$secondaryModuleFieldInstances[$secondaryModule] = $secondaryModuleModel->getFields();
+		// explode() は必ず配列を返すので、配列かどうかは確かめない
+		$secondaryModuleFieldInstances = array();
+		foreach($secondaryModules as $secondaryModule) {
+			if(!empty($secondaryModule)) {
+				if($secondaryModule == "Calendar"){
+					$eventModuleModel = Vtiger_Module_Model::getInstance('Events');
+					$eventModuleFieldInstances['Events'] = $eventModuleModel->getFields();
 				}
+				$secondaryModuleModel = Vtiger_Module_Model::getInstance($secondaryModule);
+				$secondaryModuleFieldInstances[$secondaryModule] = $secondaryModuleModel->getFields();
 			}
 		}
 		if(is_array($fields)) foreach($fields as $module => $blocks) {
@@ -1459,7 +1461,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 				if(is_array($blockFields)) foreach($blockFields as $reportFieldInfo => $fieldLabel) {
 					$fieldInfo = explode(':',$reportFieldInfo);
 					$fieldInstance = $secondaryModuleFieldInstances[$module][$fieldInfo[3]];
-					if(!$fieldInstance && $eventModuleFieldInstances['Events']){
+					if(!$fieldInstance && !empty($eventModuleFieldInstances['Events'])){
 						$fieldInstance = $eventModuleFieldInstances['Events'][$fieldInfo[3]];
 					}
 					if(empty($fieldInstance) || $fieldInfo[0] == 'vtiger_inventoryproductrel'
@@ -1612,15 +1614,13 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 		}
 
 		if($cnt == 0) {
-			if(method_exists($primary_obj,'setRelationTables')){
-				$reltables = $primary_obj->setRelationTables($secondaryModuleName);
-				$array[$secondaryModuleName.'::'.$primaryModuleName."::default::LBL_DEFAULT"] = $reltables;
-			} else {
-				$reltables = '';
-			}
+			// setRelationTables() は CRMEntity が持つので必ず呼べる
+			$reltables = $primary_obj->setRelationTables($secondaryModuleName);
+			$array[$secondaryModuleName.'::'.$primaryModuleName."::default::LBL_DEFAULT"] = $reltables;
 		}
 
-		if(is_array($reltables) && !empty($reltables)){
+		// $reltables は上のどちらの経路でも配列になる
+		if(!empty($reltables)){
 			$rel_array = $reltables;
 		} else {
 			$rel_array = array("vtiger_crmentityrel"=>array("crmid","relcrmid"),"".$primary_obj->table_name."" => "".$primary_obj->table_index."");

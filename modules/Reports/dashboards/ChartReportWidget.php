@@ -50,7 +50,11 @@ class Reports_ChartReportWidget_Dashboard extends Vtiger_IndexAjax_View {
         $viewer->assign('PRIMARY_MODULE', $primaryModule);
 
 		$isPercentExist = false;
-		$selectedDataFields = $reportChartModel->get('datafields');
+		$selectedDataFields = $reportChartModel->getDataFields();
+		// 保存時は必ず配列にしている。配列でない（未設定など）ときは以前も foreach で回らなかった
+		if (!is_array($selectedDataFields)) {
+			$selectedDataFields = array();
+		}
 		foreach ($selectedDataFields as $dataField) {
 			list($tableName, $columnName, $moduleField, $fieldName, $single) = explode(':', $dataField);
 			list($relModuleName, $fieldLabel) = explode('_', $moduleField);

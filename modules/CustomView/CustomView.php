@@ -286,22 +286,21 @@ class CustomView extends CRMEntity {
 			}
 
 			// Add the option to combo box at appropriate section
-			if ($option != '') {
-				if ($cvrow['status'] == CV_STATUS_DEFAULT || $cvrow['userid'] == $current_user->id) {
-					$shtml_user .= $option;
-				} elseif ($cvrow['status'] == CV_STATUS_PUBLIC) {
-					if ($shtml_public == '')
-						$shtml_public = "<option disabled>--- " . $app_strings['LBL_PUBLIC'] . " ---</option>";
-					$shtml_public .= $option;
-				} elseif ($cvrow['status'] == CV_STATUS_PENDING) {
-					if ($shtml_pending == '')
-						$shtml_pending = "<option disabled>--- " . $app_strings['LBL_PENDING'] . " ---</option>";
-					$shtml_pending .= $option;
-				} else {
-					if ($shtml_others == '')
-						$shtml_others = "<option disabled>--- " . $app_strings['LBL_OTHERS'] . " ---</option>";
-					$shtml_others .= $option;
-				}
+			// $option は上のどの分岐でも空でない文字列になる
+			if ($cvrow['status'] == CV_STATUS_DEFAULT || $cvrow['userid'] == $current_user->id) {
+				$shtml_user .= $option;
+			} elseif ($cvrow['status'] == CV_STATUS_PUBLIC) {
+				if ($shtml_public == '')
+					$shtml_public = "<option disabled>--- " . $app_strings['LBL_PUBLIC'] . " ---</option>";
+				$shtml_public .= $option;
+			} elseif ($cvrow['status'] == CV_STATUS_PENDING) {
+				if ($shtml_pending == '')
+					$shtml_pending = "<option disabled>--- " . $app_strings['LBL_PENDING'] . " ---</option>";
+				$shtml_pending .= $option;
+			} else {
+				if ($shtml_others == '')
+					$shtml_others = "<option disabled>--- " . $app_strings['LBL_OTHERS'] . " ---</option>";
+				$shtml_others .= $option;
 			}
 		}
 		$shtml = $shtml_user;
@@ -1230,46 +1229,45 @@ class CustomView extends CRMEntity {
 		$filtercolumn = null;
 		$startDateTime = null;
 		$endDateTime = null;
-		if (isset($stdfilterlist)) {
+		// $stdfilterlist は上で必ず配列にしている
 
-			foreach ($stdfilterlist as $columnname => $value) {
+		foreach ($stdfilterlist as $columnname => $value) {
 
-				if ($columnname == "columnname") {
-					$filtercolumn = $value;
-				} elseif ($columnname == "stdfilter") {
-					$filtertype = $value;
-				} elseif ($columnname == "startdate") {
-					$startDateTime = new DateTimeField($value . ' ' . date('H:i:s'));
-					$userStartDate = $startDateTime->getDisplayDate();
-					$userStartDateTime = new DateTimeField($userStartDate . ' 00:00:00');
-					$startDateTime = $userStartDateTime->getDBInsertDateTimeValue();
-				} elseif ($columnname == "enddate") {
-					$endDateTime = new DateTimeField($value . ' ' . date('H:i:s'));
-					$userEndDate = $endDateTime->getDisplayDate();
-					$userEndDateTime = new DateTimeField($userEndDate . ' 23:59:00');
-					$endDateTime = $userEndDateTime->getDBInsertDateTimeValue();
-				}
-				if ($startDateTime != "" && $endDateTime != "") {
-					$columns = explode(":", $filtercolumn);
-					// Fix for http://trac.vtiger.com/cgi-bin/trac.cgi/ticket/5423
-					if ($columns[1] == 'birthday') {
-						$tableColumnSql = "DATE_FORMAT(" . $columns[0] . "." . $columns[1] . ", '%m%d')";
-						$startDateTime = "DATE_FORMAT('$startDateTime', '%m%d')";
-						$endDateTime = "DATE_FORMAT('$endDateTime', '%m%d')";
-						$stdfiltersql = $tableColumnSql . " BETWEEN " . $startDateTime . " and " . $endDateTime;
-					} else {
-						if ($this->customviewmodule == 'Calendar' && ($columns[1] == 'date_start' || $columns[1] == 'due_date')) {
-							$tableColumnSql = '';
-							if ($columns[1] == 'date_start') {
-								$tableColumnSql = "CAST((CONCAT(date_start,' ',time_start)) AS DATETIME)";
-							} else {
-								$tableColumnSql = "CAST((CONCAT(due_date,' ',time_end)) AS DATETIME)";
-							}
+			if ($columnname == "columnname") {
+				$filtercolumn = $value;
+			} elseif ($columnname == "stdfilter") {
+				$filtertype = $value;
+			} elseif ($columnname == "startdate") {
+				$startDateTime = new DateTimeField($value . ' ' . date('H:i:s'));
+				$userStartDate = $startDateTime->getDisplayDate();
+				$userStartDateTime = new DateTimeField($userStartDate . ' 00:00:00');
+				$startDateTime = $userStartDateTime->getDBInsertDateTimeValue();
+			} elseif ($columnname == "enddate") {
+				$endDateTime = new DateTimeField($value . ' ' . date('H:i:s'));
+				$userEndDate = $endDateTime->getDisplayDate();
+				$userEndDateTime = new DateTimeField($userEndDate . ' 23:59:00');
+				$endDateTime = $userEndDateTime->getDBInsertDateTimeValue();
+			}
+			if ($startDateTime != "" && $endDateTime != "") {
+				$columns = explode(":", $filtercolumn);
+				// Fix for http://trac.vtiger.com/cgi-bin/trac.cgi/ticket/5423
+				if ($columns[1] == 'birthday') {
+					$tableColumnSql = "DATE_FORMAT(" . $columns[0] . "." . $columns[1] . ", '%m%d')";
+					$startDateTime = "DATE_FORMAT('$startDateTime', '%m%d')";
+					$endDateTime = "DATE_FORMAT('$endDateTime', '%m%d')";
+					$stdfiltersql = $tableColumnSql . " BETWEEN " . $startDateTime . " and " . $endDateTime;
+				} else {
+					if ($this->customviewmodule == 'Calendar' && ($columns[1] == 'date_start' || $columns[1] == 'due_date')) {
+						$tableColumnSql = '';
+						if ($columns[1] == 'date_start') {
+							$tableColumnSql = "CAST((CONCAT(date_start,' ',time_start)) AS DATETIME)";
 						} else {
-							$tableColumnSql = $columns[0] . "." . $columns[1];
+							$tableColumnSql = "CAST((CONCAT(due_date,' ',time_end)) AS DATETIME)";
 						}
-						$stdfiltersql = $tableColumnSql . " BETWEEN '" . $startDateTime . "' and '" . $endDateTime . "'";
+					} else {
+						$tableColumnSql = $columns[0] . "." . $columns[1];
 					}
+					$stdfiltersql = $tableColumnSql . " BETWEEN '" . $startDateTime . "' and '" . $endDateTime . "'";
 				}
 			}
 		}
@@ -1355,7 +1353,7 @@ class CustomView extends CRMEntity {
 					}
 
 					$advfiltergroupsql .= $advfiltersql;
-					if ($columncondition != NULL && $columncondition != '' && php7_count($groupcolumns) > $columnindex) {
+					if ($columncondition != NULL && php7_count($groupcolumns) > $columnindex) { // != NULL は空文字も弾く
 						$advfiltergroupsql .= ' ' . $columncondition . ' ';
 					}
 				}
@@ -1363,7 +1361,7 @@ class CustomView extends CRMEntity {
 
 			if (trim($advfiltergroupsql) != "") {
 				$advfiltergroupsql = "( $advfiltergroupsql ) ";
-				if ($groupcondition != NULL && $groupcondition != '' && $advfilter > $groupid) {
+				if ($groupcondition != NULL && $advfilter > $groupid) { // != NULL は空文字も弾く
 					$advfiltergroupsql .= ' ' . $groupcondition . ' ';
 				}
 
@@ -2205,10 +2203,9 @@ class CustomView extends CRMEntity {
 
 							$sql.= "OR vtiger_customview.cvid IN (SELECT vtiger_cv2role.cvid FROM vtiger_cv2role WHERE vtiger_cv2role.roleid =?)";
 							$params[] = $userRole;
-							if(!empty($parentRolelist)){
-								$sql.= "OR vtiger_customview.cvid IN (SELECT vtiger_cv2rs.cvid FROM vtiger_cv2rs WHERE vtiger_cv2rs.rsid IN (". generateQuestionMarks($parentRolelist) ."))";
-								$params = array_merge($params,$parentRolelist);
-							}
+							// $parentRolelist には必ず自分のロールが入っているので、空かどうかは確かめない
+							$sql.= "OR vtiger_customview.cvid IN (SELECT vtiger_cv2rs.cvid FROM vtiger_cv2rs WHERE vtiger_cv2rs.rsid IN (". generateQuestionMarks($parentRolelist) ."))";
+							$params = array_merge($params,$parentRolelist);
 
 							$sql.= ")";
 

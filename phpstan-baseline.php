@@ -3386,18 +3386,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\!\\= between non\\-empty\\-string and \'\' will always evaluate to true\\.$#',
-	'identifier' => 'notEqual.alwaysTrue',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\!\\= between non\\-falsy\\-string and \'\' will always evaluate to true\\.$#',
-	'identifier' => 'notEqual.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'LBL_STATUS_PUBLIC_APPROVE\' might not exist on array\\<string, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -3412,18 +3400,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset mixed might not exist on array\\<string, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$parentRolelist in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$stdfilterlist in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
@@ -3488,28 +3464,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$moduleModel might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/actions/Approve.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-array\\<int\\|string\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\!\\= between int\\<min, 0\\>\\|int\\<2, max\\> and 1 will always evaluate to true\\.$#',
-	'identifier' => 'notEqual.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method CustomView_Record_Model\\:\\:getInstanceById\\(\\) should return CustomView_Record_Model but returns null\\.$#',
@@ -3554,32 +3512,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, float\\|int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$ids_list of function getEntityName expects array\\<int\\|string\\>\\|int\\|string, array\\<int, int\\|string\\|null\\> given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$parentRolelist in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$selectedFields in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$skipRecords in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
@@ -5990,36 +5924,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'comparator\' might not exist on \'\'\\|array\\{comparator\\: string, date\\: array\\{string, string\\}\\|string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'date\' might not exist on \'\'\\|array\\{comparator\\: string, date\\: array\\{string, string\\}\\|string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'tablename\' might not exist on array\\{tabid\\: int\\|string, fieldid\\: int\\|string, fieldname\\: string, fieldlabel\\: string, columnname\\: string, tablename\\: string, uitype\\: int\\|string, typeofdata\\: string, \\.\\.\\.\\}\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'typeofdata\' might not exist on array\\{tabid\\: int\\|string, fieldid\\: int\\|string, fieldname\\: string, fieldlabel\\: string, columnname\\: string, tablename\\: string, uitype\\: int\\|string, typeofdata\\: string, \\.\\.\\.\\}\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'uitype\' might not exist on array\\{tabid\\: int\\|string, fieldid\\: int\\|string, fieldname\\: string, fieldlabel\\: string, columnname\\: string, tablename\\: string, uitype\\: int\\|string, typeofdata\\: string, \\.\\.\\.\\}\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 9,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset 0 might not exist on array\\<int, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
@@ -6056,12 +5960,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_keys expects array, array\\<string, string\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$array of function array_keys expects array, array\\<string, string\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -6087,12 +5985,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$tabid of function getFieldid expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$fieldInfo of method ReportRun\\:\\:getReferenceFieldColumnList\\(\\) expects array\\<string, mixed\\>, array\\<string, int\\|string\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
@@ -6164,12 +6056,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'uitype\' might not exist on array\\{tabid\\: int\\|string\\|null, fieldid\\: int\\|string, fieldname\\: string, fieldlabel\\: string, columnname\\: string, tablename\\: string, uitype\\: int\\|string, typeofdata\\: string, \\.\\.\\.\\}\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset 1 might not exist on array\\<int\\|string, mixed\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -6218,19 +6104,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'Emails\' might not exist on array\\<string, array\\<string, array\\<string, string\\>\\|null\\>\\|null\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'groupcondition\' might not exist on array\\{groupcondition\\?\\: string, conditionexpression\\: non\\-falsy\\-string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
@@ -6260,82 +6134,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user_parent_role_seq might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$is_admin might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$module in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$parentRolelist in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$selectedfields might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$address of method PHPMailer\\:\\:addAddress\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportid of static method ReportRun\\:\\:getInstance\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$roleid of function getRoleName expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of function getUserEmail expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of static method VTCacheUtils\\:\\:lookupReport_ScheduledInfo\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of static method VTCacheUtils\\:\\:updateReport_ScheduledInfo\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$name of method PHPMailer\\:\\:addAddress\\(\\) expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ScheduledReports.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Reports_Record_Model\\:\\:\\$report \\(Vtiger_Report_Model\\) does not accept Reports\\.$#',
@@ -6348,48 +6150,6 @@ $ignoreErrors[] = [
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/dashboards/ChartReportWidget.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/dashboards/ChartReportWidget.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type list\\<Vtiger_Field_Model\\>\\|null supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on Vtiger_Field_Model\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFieldDataType\\(\\) on Vtiger_Field_Model\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getName\\(\\) on Vtiger_Field_Model\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset \'comparator\' might not exist on array\\{columnname\\: string, comparator\\: string, value\\: mixed, column_condition\\: string\\}\\|array\\{columnname\\: string\\}\\.$#',
@@ -6417,12 +6177,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$data of method VerticalbarChart\\:\\:sortReportByMonth\\(\\) expects array\\{labels\\: array\\<int, string\\>, values\\: array\\<int, mixed\\>, links\\: array\\<int, string\\>\\}, array\\{labels\\: non\\-empty\\-list\\<string\\>\\|null, values\\: array\\<int\\<0, max\\>, non\\-empty\\-list\\<float\\|int\\>\\>, links\\: list\\<string\\>, type\\: \'multiBar\'\\|\'singleBar\', data_labels\\: list\\<string\\>, data_type\\: list\\<string\\>, graph_label\\: string\\|null\\} given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Reports_Chart_Model\\:\\:setId\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
@@ -6458,25 +6212,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$folderId of method Reports_Folder_Model\\:\\:getListViewQuery\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$filterId of function getReportSearchCondition expects int\\|string\\|false, int\\|string\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
@@ -6500,12 +6236,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Reports_Module_Model\\:\\:getRecentRecords\\(\\) should return array\\<int\\|string, Reports_Record_Model\\> but returns array\\<string, Vtiger_Record_Model\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$reportId of static method Vtiger_Widget_Model\\:\\:deleteChartReportWidgets\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -6518,39 +6248,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array\\<string, array\\<string, string\\>\\|null\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-list\\<string\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function method_exists\\(\\) with CRMEntity and \'setRelationTables\' will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'Events\' might not exist on array\\{\\}\\|array\\{Events\\: mixed\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset int\\<0, max\\> might not exist on array\\<int, array\\{id\\: int\\|string, type\\: string\\}\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset string might not exist on array\\<string, array\\<string, array\\<string, string\\>\\|null\\>\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -6620,76 +6320,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userid of function getUserEmail expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/ScheduleReports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method Reports_ChartDetail_View\\:\\:getReport\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'method.void',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartDetail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartSaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/ChartSaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\<string, string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Result of method Reports_Detail_View\\:\\:getReport\\(\\) \\(void\\) is used\\.$#',
-	'identifier' => 'method.void',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$module might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\<string, array\\<string, array\\<string, string\\>\\|null\\>\\>\\|null supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type array\\<string, array\\<string, string\\>\\|null\\>\\|null supplied for foreach, only iterables are supported\\.$#',
@@ -6700,12 +6340,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$modules of method Reports_Record_Model\\:\\:setSecondaryModule\\(\\) expects string, array\\|float\\|int\\|string\\|false\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$secondaryModuleRecordStructures might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
 ];

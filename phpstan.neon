@@ -60,6 +60,8 @@ parameters:
             - modules/Reports/ReportType.php
             - modules/Reports/AdvancedFilter.php
             - modules/Invoice/CreatePDF.php
+            # - VTScheduledReport（定期レポートの古い実装）。今は Reports_ScheduleReports_Model が使われ、このファイルはどこからも読み込まれていない。
+            - modules/Reports/ScheduledReports.php
             - modules/Quotes/CreatePDF.php
             # - include/utils の 2 つは、どこからも読み込まれず関数も呼ばれていない古いエクスポート処理
             #   （存在しない setCurrentLanguage()・Smarty_setup.php を使う）

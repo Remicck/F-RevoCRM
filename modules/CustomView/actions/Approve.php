@@ -19,6 +19,9 @@ class CustomView_Approve_Action extends Vtiger_Action_Controller {
 			$customViewModel = CustomView_Record_Model::getInstanceById($request->get('record'));
 			$moduleModel = $customViewModel->getModule();
 			$customViewModel->approve();
+		} else {
+			// 管理者でないときは $moduleModel が無く、下の getListViewUrl() の呼び出しで止まっていた
+			throw new Error('Call to a member function getListViewUrl() on null');
 		}
 		$listViewUrl = $moduleModel->getListViewUrl();
 		header("Location: $listViewUrl");

@@ -256,7 +256,7 @@ function getReportFieldValue ($report, $picklistArray, $dbField, $valueArray, $f
 	}
 
 	// Added to render html tag for description fields
-	if($fieldInfo['uitype'] == '19' && ($module == 'Documents' || $module == 'Emails')) {
+	if($fieldInfo !== null && $fieldInfo['uitype'] == '19' && ($module == 'Documents' || $module == 'Emails')) {
 		return $fieldvalue;
 	}
 	if ( is_object($field) ) {
@@ -340,7 +340,7 @@ function transformAdvFilterListToDBFormat($advFilterList) {
 
 /**
  * @param array<int, array{0: string, 1: string, 2: string}>|null $searchParams
- * @param int|string|false $filterId
+ * @param int|string|false|null $filterId 'All' かどうかだけを見る
  * @return string|false|null 検索条件が無いときは false。PearDatabase::convert2Sql() の戻り値は null のこともある
  */
 function getReportSearchCondition($searchParams, $filterId) {

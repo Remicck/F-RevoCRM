@@ -221,7 +221,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		$recipientEmails = $this->getRecipientEmails();
 		Vtiger_Utils::ModuleLog('ScheduleReprots', $recipientEmails);
 		foreach ($recipientEmails as $name => $email) {
-			$vtigerMailer->AddAddress($email, decode_html($name));
+			$vtigerMailer->AddAddress($email, decode_html((string) $name));
 		}
 		vimport('~modules/Report/models/Record.php');
 		/** @var int|string $reportId vtiger_schedulereports.reportid */
@@ -246,7 +246,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 		$vtigerMailer->Body = $this->getEmailContent($reportRecordModel);
 		$plainBody = decode_html($vtigerMailer->Body);
 		$plainBody = preg_replace(array("/<p>/i","/<br>/i","/<br \/>/i"),array("\n","\n","\n"),$plainBody);
-		$plainBody = strip_tags($plainBody);
+		$plainBody = strip_tags((string) $plainBody);
 		$plainBody = Emails_Mailer_Model::convertToAscii($plainBody);
 		$vtigerMailer->AltBody = $plainBody;
 

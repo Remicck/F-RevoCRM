@@ -171,7 +171,8 @@ class Reports_Detail_View extends Vtiger_Index_View {
 			$this->invokeExposedMethod($mode, $request);
 			return;
 		}
-		echo $this->getReport($request);
+		// getReport() は画面を出力して何も返さない
+		$this->getReport($request);
 	}
 
 	/**
@@ -203,6 +204,10 @@ class Reports_Detail_View extends Vtiger_Index_View {
 		}
 
 		$groupingList = ReportRun::getInstance($record)->_groupinglist;
+		// まだグループ化の一覧を読んでいない（false）ときは、以前も foreach で回らなかった
+		if ($groupingList === false) {
+			$groupingList = array();
+		}
 		$groupingModules = null;
 		$includedUnderbar = null;
 		foreach($groupingList as $groupingKey => $groupingValues){

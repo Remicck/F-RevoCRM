@@ -306,6 +306,8 @@ Class Reports_Edit_View extends Vtiger_Edit_View {
 		/** With out checking whether secondary is removed from related module field we should not send  
 		*  secondary module info to next step 
 		*/ 
+		// 関連モジュールが無いときは未定義のまま画面に渡していた（null として扱われていた）
+		$secondaryModuleRecordStructures = null;
 		if($secondaryModules){ 
 			$secondaryModuleRecordStructures = $recordStructureInstance->getSecondaryModuleRecordStructure(); 
 		} 

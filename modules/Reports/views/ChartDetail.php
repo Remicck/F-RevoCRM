@@ -138,7 +138,8 @@ class Reports_ChartDetail_View extends Vtiger_Index_View {
 			$this->invokeExposedMethod($mode, $request);
 			return;
 		}
-		echo $this->getReport($request);
+		// getReport() は画面を出力して何も返さない
+		$this->getReport($request);
 	}
 
 	/**
@@ -158,7 +159,11 @@ class Reports_ChartDetail_View extends Vtiger_Index_View {
 		}
 
 		$isPercentExist = false;
-		$selectedDataFields = $reportChartModel->get('datafields');
+		$selectedDataFields = $reportChartModel->getDataFields();
+		// 保存時は必ず配列にしている。配列でない（未設定など）ときは以前も foreach で回らなかった
+		if (!is_array($selectedDataFields)) {
+			$selectedDataFields = array();
+		}
 		foreach ($selectedDataFields as $dataField) {
 			list($tableName, $columnName, $moduleField, $fieldName, $single) = explode(':', $dataField);
 			list($relModuleName, $fieldLabel) = explode('_', $moduleField);

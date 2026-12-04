@@ -108,7 +108,9 @@ class Reports_Module_Model extends Vtiger_Module_Model {
 		for($i=0; $i<$rows; ++$i) {
 			/** @var array<int|string, string|null> $row 行の範囲内なので false にはならない */
 			$row = $db->query_result_rowdata($result, $i);
-			$recentRecords[$row['reportid']] = $this->getRecordFromArray($row);
+			/** @var Reports_Record_Model $recordModel Reports モジュールなので Reports_Record_Model が作られる */
+			$recordModel = $this->getRecordFromArray($row);
+			$recentRecords[$row['reportid']] = $recordModel;
 		}
 		return $recentRecords;
 	}

@@ -215,7 +215,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function which provides the records for the current view
-	 * @param array<int|string>|false $skipRecords - List of the RecordIds to be skipped
+	 * @param array<int|string>|string|false|null $skipRecords - List of the RecordIds to be skipped（リクエストの excluded_ids をそのまま渡す呼び出し元があり、配列のときだけ使う）
 	 * @param string|bool $module
 	 * @return list<string|null> List of RecordsIds
 	 */
@@ -268,7 +268,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 		}
 
 		$params = null;
-		if($skipRecords && !empty($skipRecords) && is_array($skipRecords) && php7_count($skipRecords) > 0) {
+		if($skipRecords && is_array($skipRecords) && php7_count($skipRecords) > 0) { // 空でないことは先頭の $skipRecords で確かめている
 			$listQuery .= ' AND '.$baseTableName.'.'.$baseTableId.' NOT IN ('. generateQuestionMarks($skipRecords) .')';
             $params = array($skipRecords);
 		}
@@ -680,75 +680,74 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	 * @return array<int, string>
 	 */
 	function renameSelectedFields($selectedFields){
-		if(isset($selectedFields)){
-			$table_array = array();
-			$columnlist = array();
-			$tabid = array();
-			$columnname = array();
-			$tablename = array();
-			$fieldname = array();
-			$fieldlabel = array();
-			for($i=0; $i<php7_count($selectedFields); $i++){
-				$columnlist[$i] = explode(':', $selectedFields[$i]);
-				if($columnlist[$i][0]){
-					$moduleFieldLabel_array = explode('_', $columnlist[$i][3]);
-					$fieldlabelLinking = $moduleFieldLabel_array[1];
-					for($j=1; $j<php7_count($moduleFieldLabel_array)-1; $j++){
-						$fieldlabelLinking .= '_'.$moduleFieldLabel_array[$j+1];
-					}
-					array_push($columnlist[$i],$moduleFieldLabel_array[0],$fieldlabelLinking);
-					if(!in_array($columnlist[$i][0],$table_array)){
-						array_push($table_array,$columnlist[$i][0]);
-					}
+		// 呼び出し元は必ず配列を渡す
+		$table_array = array();
+		$columnlist = array();
+		$tabid = array();
+		$columnname = array();
+		$tablename = array();
+		$fieldname = array();
+		$fieldlabel = array();
+		for($i=0; $i<php7_count($selectedFields); $i++){
+			$columnlist[$i] = explode(':', $selectedFields[$i]);
+			if($columnlist[$i][0]){
+				$moduleFieldLabel_array = explode('_', $columnlist[$i][3]);
+				$fieldlabelLinking = $moduleFieldLabel_array[1];
+				for($j=1; $j<php7_count($moduleFieldLabel_array)-1; $j++){
+					$fieldlabelLinking .= '_'.$moduleFieldLabel_array[$j+1];
+				}
+				array_push($columnlist[$i],$moduleFieldLabel_array[0],$fieldlabelLinking);
+				if(!in_array($columnlist[$i][0],$table_array)){
+					array_push($table_array,$columnlist[$i][0]);
 				}
 			}
-			// クエリを何度も飛ばすことを避けるため、$tabid等をまとめて取得する
-			for($i=0; $i<php7_count($table_array); $i++){
-				$db = PearDatabase::getInstance();
-				$query = 'SELECT tabid,columnname,tablename,fieldname,fieldlabel FROM vtiger_field WHERE tablename = ?';
-				$params = array($table_array[$i]);
-				$result = $db->pquery($query, $params);
-				$rows = $db->num_rows($result);
-				for($j=0; $j<$rows; $j++){
-					$tabid[$i][] = $db->query_result($result, $j, 'tabid');
-					$columnname[$i][] = $db->query_result($result, $j, 'columnname');
-					$tablename[$i][] = $db->query_result($result, $j, 'tablename');
-					$fieldname[$i][] = $db->query_result($result, $j, 'fieldname');
-					$fieldlabel[$i][] = $db->query_result($result, $j, 'fieldlabel');
-				}
-			}
-			for($i=0; $i<php7_count($columnlist); $i++){
-				$table_key = array_search($columnlist[$i][0],$table_array);
-				$fieldlabel_key = array();
-				//DBのfieldlabelと比較する
-				for($j=0; $j<php7_count($fieldlabel[$table_key]); $j++){
-					if(str_replace(' ', '_', (string) $fieldlabel[$table_key][$j]) == $columnlist[$i][6]){
-						array_push($fieldlabel_key, $j);
-					}
-				}
-				// DBに一致するfieldlabelが無かった場合、$columnname,$tabid,$fieldnameを元にfieldlabelを変更する(3項目が全て一致していなければ変更しない)
-				if(empty($fieldlabel_key)){
-					for($k=0; $k<php7_count($columnname[$table_key]); $k++){
-						if($columnname[$table_key][$k] == $columnlist[$i][1]){
-							$columnname_key = $k;
-							break;
-						}
-					}
-					$ExistenceCheck = true;
-					if(isset($columnname_key)){
-						if($tabid[$table_key][$columnname_key] != getTabid($columnlist[$i][5])){
-							$ExistenceCheck = false;
-						}
-						if($fieldname[$table_key][$columnname_key] != $columnlist[$i][2]){
-							$ExistenceCheck = false;
-						}
-						if($ExistenceCheck){
-							$selectedFields[$i] = $columnlist[$i][0].':'.$columnlist[$i][1].':'.$columnlist[$i][2].':'.$columnlist[$i][5].'_'.$fieldlabel[$table_key][$columnname_key].':'.$columnlist[$i][4];
-						}
-					}
-				}
-			}			
 		}
+		// クエリを何度も飛ばすことを避けるため、$tabid等をまとめて取得する
+		for($i=0; $i<php7_count($table_array); $i++){
+			$db = PearDatabase::getInstance();
+			$query = 'SELECT tabid,columnname,tablename,fieldname,fieldlabel FROM vtiger_field WHERE tablename = ?';
+			$params = array($table_array[$i]);
+			$result = $db->pquery($query, $params);
+			$rows = $db->num_rows($result);
+			for($j=0; $j<$rows; $j++){
+				$tabid[$i][] = $db->query_result($result, $j, 'tabid');
+				$columnname[$i][] = $db->query_result($result, $j, 'columnname');
+				$tablename[$i][] = $db->query_result($result, $j, 'tablename');
+				$fieldname[$i][] = $db->query_result($result, $j, 'fieldname');
+				$fieldlabel[$i][] = $db->query_result($result, $j, 'fieldlabel');
+			}
+		}
+		for($i=0; $i<php7_count($columnlist); $i++){
+			$table_key = array_search($columnlist[$i][0],$table_array);
+			$fieldlabel_key = array();
+			//DBのfieldlabelと比較する
+			for($j=0; $j<php7_count($fieldlabel[$table_key]); $j++){
+				if(str_replace(' ', '_', (string) $fieldlabel[$table_key][$j]) == $columnlist[$i][6]){
+					array_push($fieldlabel_key, $j);
+				}
+			}
+			// DBに一致するfieldlabelが無かった場合、$columnname,$tabid,$fieldnameを元にfieldlabelを変更する(3項目が全て一致していなければ変更しない)
+			if(empty($fieldlabel_key)){
+				for($k=0; $k<php7_count($columnname[$table_key]); $k++){
+					if($columnname[$table_key][$k] == $columnlist[$i][1]){
+						$columnname_key = $k;
+						break;
+					}
+				}
+				$ExistenceCheck = true;
+				if(isset($columnname_key)){
+					if($tabid[$table_key][$columnname_key] != getTabid($columnlist[$i][5])){
+						$ExistenceCheck = false;
+					}
+					if($fieldname[$table_key][$columnname_key] != $columnlist[$i][2]){
+						$ExistenceCheck = false;
+					}
+					if($ExistenceCheck){
+						$selectedFields[$i] = $columnlist[$i][0].':'.$columnlist[$i][1].':'.$columnlist[$i][2].':'.$columnlist[$i][5].'_'.$fieldlabel[$table_key][$columnname_key].':'.$columnlist[$i][4];
+					}
+				}
+			}
+		}			
 		return $selectedFields;
 	}
 
@@ -911,7 +910,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 					}
 					$advfilterval = implode(",", $val);
 				}
-				$criteria['value'] = Vtiger_Util_Helper::toSafeHTML(decode_html($advfilterval));
+				$criteria['value'] = Vtiger_Util_Helper::toSafeHTML(decode_html((string) $advfilterval));
 				$criteria['column_condition'] = $relcriteriarow["column_condition"];
 
 				$groupId = $relcriteriarow['groupid'];
@@ -1315,10 +1314,9 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 
 			$sql.= "OR vtiger_customview.cvid IN (SELECT vtiger_cv2role.cvid FROM vtiger_cv2role WHERE vtiger_cv2role.roleid =?)";
 			$params[] = $userRole;
-			if(!empty($parentRolelist)){
-				$sql.= "OR vtiger_customview.cvid IN (SELECT vtiger_cv2rs.cvid FROM vtiger_cv2rs WHERE vtiger_cv2rs.rsid IN (". generateQuestionMarks($parentRolelist) ."))";
-				$params = array_merge($params,$parentRolelist);
-			}
+			// $parentRolelist には必ず自分のロールが入っているので、空かどうかは確かめない
+			$sql.= "OR vtiger_customview.cvid IN (SELECT vtiger_cv2rs.cvid FROM vtiger_cv2rs WHERE vtiger_cv2rs.rsid IN (". generateQuestionMarks($parentRolelist) ."))";
+			$params = array_merge($params,$parentRolelist);
 
 			$sql.= ")";
 		}
@@ -1457,7 +1455,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 						++$or;
 					}
 				}
-				if($and == php7_count($columns)-1 && php7_count($columns) != 1) {
+				if($and == php7_count($columns)-1) { // 件数が 1 でないことは外側の if で確かめている
 					$allGroupColumns = array_merge($allGroupColumns, $group['columns']);
 				} else {
 					$anyGroupColumns = array_merge($anyGroupColumns, $group['columns']);

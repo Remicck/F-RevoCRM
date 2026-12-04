@@ -896,7 +896,7 @@ class ReportRun extends CRMEntity {
 			$queryColumn = "trim(case when (vtiger_usersModComments.user_name not like '' and vtiger_crmentity.crmid!='') then $concatSql end) AS ModComments_Creator";
 			$this->queryPlanner->addTable('vtiger_usersModComments');
 			$this->queryPlanner->addTable("vtiger_usersModComments");
-		} elseif ((($fieldInfo['uitype'] == '10' || isReferenceUIType($fieldInfo['uitype'])) && $fieldInfo['tablename'] != 'vtiger_inventoryproductrel') && $fieldInfo['uitype'] != '52' && $fieldInfo['uitype'] != '53') {
+		} elseif ($fieldInfo !== null && (($fieldInfo['uitype'] == '10' || isReferenceUIType($fieldInfo['uitype'])) && $fieldInfo['tablename'] != 'vtiger_inventoryproductrel') && $fieldInfo['uitype'] != '52' && $fieldInfo['uitype'] != '53') {
 			$fieldSqlColumns = $this->getReferenceFieldColumnList($moduleName, $fieldInfo);
 			if (php7_count($fieldSqlColumns) > 0) {
 				$queryColumn = "(CASE WHEN $tableName.$columnName NOT LIKE '' THEN (CASE";
@@ -1344,11 +1344,19 @@ class ReportRun extends CRMEntity {
 									$advfiltergroupsql .= "$tableColumnSql BETWEEN '$start' AND '$end'";
 								} else if (in_array($comparator, Vtiger_Functions::getSpecialDateConditions())) {
 									$values = EnhancedQueryGenerator::getSpecialDateConditionValue($comparator, $value, $selectedFields[4]);
+									if (!is_array($values)) {
+										// 日付・時刻の特別な条件では必ず配列が返る。返らないときは配列として読めないので止める
+										throw new TypeError('Unsupported date condition: '.$comparator);
+									}
 									$tableColumnSql = $selectedFields[0] . '.' . $selectedFields[1];
 									$condtionQuery = EnhancedQueryGenerator::getSpecialDateConditionQuery($values['comparator'], $values['date']);
 									$advfiltergroupsql .= "date($tableColumnSql) $condtionQuery";
 								} else if (in_array($comparator, Vtiger_Functions::getSpecialTimeConditions())) {
 									$values = EnhancedQueryGenerator::getSpecialDateConditionValue($comparator, $value, $selectedFields[4]);
+									if (!is_array($values)) {
+										// 日付・時刻の特別な条件では必ず配列が返る。返らないときは配列として読めないので止める
+										throw new TypeError('Unsupported date condition: '.$comparator);
+									}
 									$condtionQuery = EnhancedQueryGenerator::getSpecialDateConditionQuery($values['comparator'], $values['date']);
 									$advfiltergroupsql .= "$tableColumnSql $condtionQuery";
 								} else if ($comparator == 'a' || $comparator == 'b') {
@@ -1562,7 +1570,7 @@ class ReportRun extends CRMEntity {
                                                 else vtiger_activity.eventstatus end)" . $this->getAdvComparator($comparator, trim($value), $datatype);
 							}
 						} else if ($comparator == 'ny') {
-							if ($fieldInfo['uitype'] == '10' || isReferenceUIType($fieldInfo['uitype']))
+							if ($fieldInfo !== null && ($fieldInfo['uitype'] == '10' || isReferenceUIType($fieldInfo['uitype'])))
 								$fieldvalue = "(" . $selectedfields[0] . "." . $selectedfields[1] . " IS NOT NULL AND " . $selectedfields[0] . "." . $selectedfields[1] . " != '' AND " . $selectedfields[0] . "." . $selectedfields[1] . "  != '0')";
 							else if($fieldDataType == "date" || $fieldDataType == "datetime")
 								$fieldvalue = $selectedfields[0] . "." . $selectedfields[1] . " IS NOT NULL";
@@ -1572,7 +1580,7 @@ class ReportRun extends CRMEntity {
 							if ($selectedfields[0] == 'vtiger_inventoryproductrel') {
 								$selectedfields[0] = 'vtiger_inventoryproductreltmp' . $moduleName;
 							}
-							if ($fieldInfo['uitype'] == '10' || isReferenceUIType($fieldInfo['uitype']))
+							if ($fieldInfo !== null && ($fieldInfo['uitype'] == '10' || isReferenceUIType($fieldInfo['uitype'])))
 								$fieldvalue = "(" . $selectedfields[0] . "." . $selectedfields[1] . " IS NULL OR " . $selectedfields[0] . "." . $selectedfields[1] . " = '' OR " . $selectedfields[0] . "." . $selectedfields[1] . " = '0')";
 							else if($fieldDataType == "date" || $fieldDataType == "datetime")
 								$fieldvalue = $selectedfields[0] . "." . $selectedfields[1] . " IS NULL";
@@ -1591,7 +1599,7 @@ class ReportRun extends CRMEntity {
 								$selectedfields[0] = 'vtiger_inventoryproductreltmp' . $moduleName;
 								$fieldvalue = $selectedfields[0] . "." . $selectedfields[1] . $this->getAdvComparator($comparator, $value, $datatype);
 							}
-						} elseif ($fieldInfo['uitype'] == '10' || isReferenceUIType($fieldInfo['uitype'])) {
+						} elseif ($fieldInfo !== null && ($fieldInfo['uitype'] == '10' || isReferenceUIType($fieldInfo['uitype']))) {
 
 							$fieldSqlColumns = $this->getReferenceFieldColumnList($moduleName, $fieldInfo);
 							$comparatorValue = $this->getAdvComparator($comparator, trim($value), $datatype, $fieldSqlColumns[0]);
@@ -1603,11 +1611,19 @@ class ReportRun extends CRMEntity {
 							$fieldvalue = ' (' . implode(' OR ', $fieldSqls) . ') ';
 						} else if (in_array($comparator, Vtiger_Functions::getSpecialDateConditions())) {
 							$values = EnhancedQueryGenerator::getSpecialDateConditionValue($comparator, $value, $selectedFields[4]);
+							if (!is_array($values)) {
+								// 日付・時刻の特別な条件では必ず配列が返る。返らないときは配列として読めないので止める
+								throw new TypeError('Unsupported date condition: '.$comparator);
+							}
 							$tableColumnSql = $selectedFields[0] . '.' . $selectedFields[1];
 							$condtionQuery = EnhancedQueryGenerator::getSpecialDateConditionQuery($values['comparator'], $values['date']);
 							$fieldvalue = "date($tableColumnSql) $condtionQuery";
 						} else if (in_array($comparator, Vtiger_Functions::getSpecialTimeConditions())) {
 							$values = EnhancedQueryGenerator::getSpecialDateConditionValue($comparator, $value, $selectedFields[4]);
+							if (!is_array($values)) {
+								// 日付・時刻の特別な条件では必ず配列が返る。返らないときは配列として読めないので止める
+								throw new TypeError('Unsupported date condition: '.$comparator);
+							}
 							$condtionQuery = EnhancedQueryGenerator::getSpecialDateConditionQuery($values['comparator'], $values['date']);
 							$fieldvalue = "$tableColumnSql $condtionQuery";
 						} else {
@@ -1700,7 +1716,8 @@ class ReportRun extends CRMEntity {
 				$moduleFieldLabel = $selectedfields[3];
 				list($moduleName, $fieldLabel) = explode('_', $moduleFieldLabel, 2);
 				$fieldInfo = getFieldByReportLabel($moduleName, $fieldLabel);
-				$typeOfData = $fieldInfo['typeofdata'];
+				// 項目が見つからないときは空文字（以前も null が空文字として扱われていた）
+				$typeOfData = $fieldInfo !== null ? $fieldInfo['typeofdata'] : '';
 				list($type, $typeOtherInfo) = explode('~', $typeOfData, 2);
 
 				if ($datefilter != "custom") {
@@ -4000,6 +4017,10 @@ class ReportRun extends CRMEntity {
 				$secondField = '';
 				$thirdField = '';
 				$firstRow = reset($data);
+				if ($firstRow === false) {
+					// 件数が 1 以上なら先頭の行がある。無いときは見出しを読めないので止める
+					throw new TypeError('Report data has no rows');
+				}
 				$headers = array_keys($firstRow);
 				foreach ($headers as $headerName) {
 					if ($headerName == 'ACTION' || $headerName == vtranslate('LBL_ACTION', $this->primarymodule) || $headerName == vtranslate($this->primarymodule, $this->primarymodule) . " " . vtranslate('LBL_ACTION', $this->primarymodule) || $headerName == vtranslate('LBL ACTION', $this->primarymodule) || $headerName == vtranslate($this->primarymodule, $this->primarymodule) . " " . vtranslate('LBL ACTION', $this->primarymodule)) {
@@ -4507,7 +4528,7 @@ class ReportRun extends CRMEntity {
 		$curr_symb = "";
 		$fieldLabel = ltrim(str_replace($rep_module, '', $rep_header), '_');
 		$fieldInfo = getFieldByReportLabel($rep_module, $fieldLabel);
-		if ($fieldInfo['uitype'] == '71') {
+		if ($fieldInfo !== null && $fieldInfo['uitype'] == '71') {
 			$curr_symb = " (" . $app_strings['LBL_IN'] . " " . $current_user->currency_symbol . ")";
 		}
 		$rep_header .=$curr_symb;

@@ -43,7 +43,7 @@ class Reports_Chart_Model extends Vtiger_Base_Model {
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param int|string|null $id
 	 * @return void
 	 */
 	function setId($id) {
@@ -85,10 +85,10 @@ class Reports_Chart_Model extends Vtiger_Base_Model {
 	}
 
 	/**
-	 * @return string|list<string>
+	 * @return string|list<string>|null グラフの設定が無いときは null
 	 */
 	function getDataFields() {
-		/** @var string|list<string> $dataFields */
+		/** @var string|list<string>|null $dataFields */
 		$dataFields = $this->get('datafields');
 		return $dataFields;
 	}
@@ -212,7 +212,7 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 	}
 
 	/**
-	 * @param string|list<string> $columns
+	 * @param string|list<string>|null $columns null のときは何も設定しない
 	 * @return void
 	 */
 	function setQueryColumns($columns) {
@@ -558,7 +558,11 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 	 */
 	public function getDataTypes() {
 		$chartModel = $this->getParent();
-		$selectedDataFields = $chartModel->get('datafields');
+		$selectedDataFields = $chartModel->getDataFields();
+		// 保存時は必ず配列にしている。配列でない（未設定など）ときは以前も foreach で回らなかった
+		if (!is_array($selectedDataFields)) {
+			$selectedDataFields = array();
+		}
 		$dataTypes = array();
 		foreach ($selectedDataFields as $dataField) {
 			list($tableName, $columnName, $moduleField, $fieldName, $single) = explode(':', $dataField);
@@ -615,6 +619,10 @@ class PieChart extends Base_Chart {
 				$legendField = $groupField;
 			}
 		}
+		if ($legendField === null) {
+			// 集計の単位にする項目が無いときは、下の $legendField->getFieldDataType() で止まっていた
+			throw new Error('Call to a member function getFieldDataType() on null');
+		}
 
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		$currencyRateAndSymbol = getCurrencySymbolandCRate($currentUserModel->currency_id);
@@ -629,44 +637,41 @@ class PieChart extends Base_Chart {
 			$row = $db->query_result_rowdata($result, $i);
 			$row[1]=  decode_html($row[1]);
 			//translate picklist and multiselect picklist values
-			if ($legendField) {
-				$fieldDataType = $legendField->getFieldDataType();
-				if ($fieldDataType == 'picklist') {
-					if(vtws_isRoleBasedPicklist($legendField->getName()) && !in_array($row[1], $picklistvaluesmap)) continue;
-					$label = vtranslate($row[strtolower($legend)], $legendField->getModuleName());
-				} else if ($fieldDataType == 'multipicklist') {
-					$multiPicklistValue = $row[strtolower($legend)];
-					$multiPicklistValues = explode(' |##| ', $multiPicklistValue);
-					foreach($multiPicklistValues as $multiPicklistValue) {
-						$labelList[] = vtranslate($multiPicklistValue, $legendField->getModuleName());
-					}
-					$label = implode(',', $labelList);
-					unset($labelList);
-				} else if ($fieldDataType == 'date') {
-					if($row[strtolower($legendField->get('reportlabel'))]) {
-						$groupByDataField = explode(':', $this->getParent()->getGroupByField());
-						if ($groupByDataField[5] == 'M' || $groupByDataField[5] == 'Y' || $groupByDataField[5] == 'MY') {
-							$label = $row[strtolower($legendField->get('reportlabel'))];
-						} else {
-							$label = Vtiger_Date_UIType::getDisplayDateValue($row[strtolower($legendField->get('reportlabel'))]);
-						}
+			// $legendField は上で null でないことを確かめている
+			$fieldDataType = $legendField->getFieldDataType();
+			if ($fieldDataType == 'picklist') {
+				if(vtws_isRoleBasedPicklist($legendField->getName()) && !in_array($row[1], $picklistvaluesmap)) continue;
+				$label = vtranslate($row[strtolower($legend)], $legendField->getModuleName());
+			} else if ($fieldDataType == 'multipicklist') {
+				$multiPicklistValue = $row[strtolower($legend)];
+				$multiPicklistValues = explode(' |##| ', (string) $multiPicklistValue);
+				foreach($multiPicklistValues as $multiPicklistValue) {
+					$labelList[] = vtranslate($multiPicklistValue, $legendField->getModuleName());
+				}
+				$label = implode(',', $labelList);
+				unset($labelList);
+			} else if ($fieldDataType == 'date') {
+				if($row[strtolower($legendField->get('reportlabel'))]) {
+					$groupByDataField = explode(':', $this->getParent()->getGroupByField());
+					if ($groupByDataField[5] == 'M' || $groupByDataField[5] == 'Y' || $groupByDataField[5] == 'MY') {
+						$label = $row[strtolower($legendField->get('reportlabel'))];
 					} else {
-						$label = '--';
-					}
-
-				} else if ($fieldDataType == 'datetime') {
-					if($row[strtolower($legendField->get('reportlabel'))]) {
-						$groupByDataField = explode(':', $this->getParent()->getGroupByField());
-						if ($groupByDataField[5] == 'M' || $groupByDataField[5] == 'Y' || $groupByDataField[5] == 'MY') {
-							$label = $row[strtolower($legendField->get('reportlabel'))];
-						} else {
-							$label = Vtiger_Date_UIType::getDisplayDateTimeValue($row[strtolower($legendField->get('reportlabel'))]);
-						}
-					} else {
-						$label = '--';
+						$label = Vtiger_Date_UIType::getDisplayDateValue($row[strtolower($legendField->get('reportlabel'))]);
 					}
 				} else {
-					$label = $row[strtolower($legend)];
+					$label = '--';
+				}
+
+			} else if ($fieldDataType == 'datetime') {
+				if($row[strtolower($legendField->get('reportlabel'))]) {
+					$groupByDataField = explode(':', $this->getParent()->getGroupByField());
+					if ($groupByDataField[5] == 'M' || $groupByDataField[5] == 'Y' || $groupByDataField[5] == 'MY') {
+						$label = $row[strtolower($legendField->get('reportlabel'))];
+					} else {
+						$label = Vtiger_Date_UIType::getDisplayDateTimeValue($row[strtolower($legendField->get('reportlabel'))]);
+					}
+				} else {
+					$label = '--';
 				}
 			} else {
 				$label = $row[strtolower($legend)];
@@ -723,10 +728,13 @@ class VerticalbarChart extends Base_Chart {
 		}
 
 		$groupByColumnsByFieldModel = $this->getGroupbyColumnsByFieldModel();
-		foreach($groupByColumnsByFieldModel as $eachGroupByField) {
-			if($eachGroupByField->getFieldDataType() == 'picklist'){
-				$currentUserModel = Users_Record_Model::getCurrentUserModel();
-				$picklistValueMap[$eachGroupByField->getName()] = getAllPickListValues($eachGroupByField->getName(),$currentUserModel->getRole());
+		// 集計の単位が無い（null）ときは、以前も foreach で回らなかった
+		if (is_array($groupByColumnsByFieldModel)) {
+			foreach($groupByColumnsByFieldModel as $eachGroupByField) {
+				if($eachGroupByField->getFieldDataType() == 'picklist'){
+					$currentUserModel = Users_Record_Model::getCurrentUserModel();
+					$picklistValueMap[$eachGroupByField->getName()] = getAllPickListValues($eachGroupByField->getName(),$currentUserModel->getRole());
+				}
 			}
 		}
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
@@ -749,7 +757,7 @@ class VerticalbarChart extends Base_Chart {
 						$label = vtranslate($picklistValue, $gFieldModel->getModuleName());
 					} else if ($fieldDataType == 'multipicklist') {
 						$multiPicklistValue = $row[strtolower($gFieldModel->get('reportlabel'))];
-						$multiPicklistValues = explode(' |##| ', $multiPicklistValue);
+						$multiPicklistValues = explode(' |##| ', (string) $multiPicklistValue);
 						foreach ($multiPicklistValues as $multiPicklistValue) {
 							$labelList[] = vtranslate($multiPicklistValue, $gFieldModel->getModuleName());
 						}
