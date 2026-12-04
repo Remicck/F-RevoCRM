@@ -18,12 +18,53 @@ include_once 'vtlib/Vtiger/PDF/viewers/PagerViewer.php';
 include_once 'vtlib/Vtiger/PDF/PDFGenerator.php';
 include_once 'data/CRMEntity.php';
 
+/**
+ * getAssociatedProducts() が明細の 1 行目に入れる合計欄の値
+ * @phpstan-type FinalDetails array{
+ *     taxtype: string|null,
+ *     discount_type_final: string,
+ *     hdnSubTotal: numeric-string,
+ *     discount_percentage_final: int|numeric-string,
+ *     discount_amount_final: float|int|numeric-string,
+ *     discountTotal_final: numeric-string,
+ *     taxes: array<int|string, array{percentage: numeric-string|int|null, ...<string, mixed>}>,
+ *     taxinfo_invoice?: array<int|string, array<string, numeric-string>>,
+ *     tax_totalamount: numeric-string|0,
+ *     shipping_handling_charge: numeric-string,
+ *     sh_taxes?: list<array{percentage: numeric-string|int, ...<string, mixed>}>,
+ *     shtax_totalamount: numeric-string,
+ *     adjustment: numeric-string,
+ *     grandTotal: numeric-string,
+ *     ...<string, mixed>
+ * }
+ * Inventory_Record_Model::getProducts() が final_details に足した値を含めたもの
+ * @phpstan-type ProductsFinalDetails array{
+ *     taxtype: string|null,
+ *     discount_type_final: string,
+ *     hdnSubTotal: numeric-string,
+ *     discount_percentage_final: int|numeric-string,
+ *     discount_amount_final: float|int|numeric-string,
+ *     discountTotal_final: numeric-string,
+ *     taxes: array<int|string, array{percentage: numeric-string|int|null, ...<string, mixed>}>,
+ *     taxinfo_invoice?: array<int|string, array<string, numeric-string>>,
+ *     tax_totalamount: numeric-string|0,
+ *     shipping_handling_charge: numeric-string,
+ *     sh_taxes?: list<array{percentage: numeric-string|int, ...<string, mixed>}>,
+ *     shtax_totalamount: numeric-string,
+ *     adjustment: numeric-string,
+ *     grandTotal: numeric-string,
+ *     preTaxTotal: numeric-string,
+ *     ...<string, mixed>
+ * }
+ * Inventory_Record_Model::getProducts() の結果（行番号 1 始まりの明細。明細が無くても 1 行目に final_details がある）
+ * @phpstan-type RelatedProducts array{1: array{final_details: ProductsFinalDetails, ...<string, mixed>}, ...<int, array<string, mixed>>}
+ */
 class Vtiger_InventoryPDFController {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
 	/** @var array<int, array<string, mixed>> getAssociatedProducts() の結果（行番号 1 始まり） */
 	public $associated_products;
-	/** @var string|int 税額の合計（number_format() した文字列。明細が無ければ 0） */
+	/** @var numeric-string|int 税額の合計（number_format() した文字列。明細が無ければ 0） */
 	public $totaltaxes;
 
 	/** @var mixed 使っていない */
@@ -147,15 +188,22 @@ class Vtiger_InventoryPDFController {
 			$tax_amount = ''; $producttotal = '';
 
 
+			// 値は getAssociatedProducts() が数量は decimalFormat()、価格・値引きは number_format() で作った文字列
+			/** @var numeric-string $quantity */
 			$quantity	= $productLineItem["qty{$productLineItemIndex}"];
+			/** @var numeric-string $listPrice */
 			$listPrice	= $productLineItem["listPrice{$productLineItemIndex}"];
+			/** @var numeric-string $discount */
 			$discount	= $productLineItem["discountTotal{$productLineItemIndex}"];
 			$taxable_total = $quantity * $listPrice - $discount;
 			$taxable_total = number_format($taxable_total, $no_of_decimal_places,'.','');
 			$producttotal = $taxable_total;
 			if($this->focus?->column_fields["hdnTaxType"] == "individual") {
-				for($tax_count=0;$tax_count<php7_count($productLineItem['taxes']);$tax_count++) {
-					$tax_percent = $productLineItem['taxes'][$tax_count]['percentage'];
+				/** @var list<array{percentage: numeric-string|int|null, ...<string, mixed>}>|null $lineItemTaxes 製品に税が無ければキーが無い */
+				$lineItemTaxes = $productLineItem['taxes'];
+				// 税の一覧は 0 始まりの連番なので、先頭から順に読むのと同じ
+				foreach ($lineItemTaxes ?? array() as $lineItemTax) {
+					$tax_percent = $lineItemTax['percentage'];
 					$total_tax_percent += $tax_percent;
 					$tax_amount = (($taxable_total*$tax_percent)/100);
 					$producttotal_taxes += $tax_amount;
@@ -168,10 +216,15 @@ class Vtiger_InventoryPDFController {
 			$tax = $producttotal_taxes;
 			$totaltaxes += $tax;
 			$totaltaxes = number_format($totaltaxes, $no_of_decimal_places,'.','');
+			/** @var int|string $discountPercentage 値引きが無ければ 0 */
 			$discountPercentage = $productLineItem["discount_percent{$productLineItemIndex}"];
-			$productName = decode_html($productLineItem["productName{$productLineItemIndex}"]);
+			/** @var string|null $lineItemProductName */
+			$lineItemProductName = $productLineItem["productName{$productLineItemIndex}"];
+			$productName = decode_html($lineItemProductName);
 			if (!empty($productLineItem["displayname{$productLineItemIndex}"])) {
-				$productName = decode_html($productLineItem["displayname{$productLineItemIndex}"]);
+				/** @var string $lineItemDisplayName */
+				$lineItemDisplayName = $productLineItem["displayname{$productLineItemIndex}"];
+				$productName = decode_html($lineItemDisplayName);
 			}
 			//get the sub product
 			$subProducts = $productLineItem["subProductArray{$productLineItemIndex}"];
@@ -181,13 +234,17 @@ class Vtiger_InventoryPDFController {
 				}
 			}
 			$contentModel->set('Name', $productName);
-			$contentModel->set('Code', decode_html($productLineItem["hdnProductcode{$productLineItemIndex}"]));
+			/** @var string|null $lineItemProductCode */
+			$lineItemProductCode = $productLineItem["hdnProductcode{$productLineItemIndex}"];
+			$contentModel->set('Code', decode_html($lineItemProductCode));
 			$contentModel->set('Quantity', $quantity);
 			$contentModel->set('Price',     $this->formatPrice($listPrice));
 			$contentModel->set('Discount',  $this->formatPrice($discount)."\n ($discountPercentage%)");
 			$contentModel->set('Tax',       $this->formatPrice($tax)."\n ($total_tax_percent%)");
 			$contentModel->set('Total',     $this->formatPrice($producttotal));
-			$contentModel->set('Comment',   decode_html($productLineItem["comment{$productLineItemIndex}"]));
+			/** @var string|null $lineItemComment */
+			$lineItemComment = $productLineItem["comment{$productLineItemIndex}"];
+			$contentModel->set('Comment',   decode_html($lineItemComment));
 
 			$contentModels[] = $contentModel;
 		}
@@ -217,6 +274,7 @@ class Vtiger_InventoryPDFController {
 	 */
 	function buildSummaryModel() {
 		$associated_products = $this->associated_products;
+		/** @var FinalDetails $final_details */
 		$final_details = $associated_products[1]['final_details'];
 
 		$summaryModel = new Vtiger_PDF_Model();
@@ -228,7 +286,9 @@ class Vtiger_InventoryPDFController {
 		$sh_tax_percent = 0;
 		foreach($associated_products as $productLineItem) {
 			++$productLineItemIndex;
-			$netTotal += $productLineItem["netPrice{$productLineItemIndex}"];
+			/** @var numeric-string $lineItemNetPrice getAssociatedProducts() が number_format() で作った文字列 */
+			$lineItemNetPrice = $productLineItem["netPrice{$productLineItemIndex}"];
+			$netTotal += $lineItemNetPrice;
 		}
 		$netTotal = number_format(($netTotal + $this->totaltaxes), getCurrencyDecimalPlaces(),'.', '');
 		$summaryModel->set(getTranslatedString("Net Total", $this->moduleName), $this->formatPrice($netTotal));
@@ -256,9 +316,11 @@ class Vtiger_InventoryPDFController {
 			$summaryModel->set(getTranslatedString("Tax:", $this->moduleName)."($group_total_tax_percent%)", $this->formatPrice($final_details['tax_totalamount']));
 		}
 		//Shipping & Handling taxes
-		$sh_tax_details = $final_details['sh_taxes'];
-		for($i=0;$i<php7_count($sh_tax_details);$i++) {
-			$sh_tax_percent = $sh_tax_percent + $sh_tax_details[$i]['percentage'];
+		// 送料の税が 1 つも無いときはキーが無い
+		$sh_tax_details = $final_details['sh_taxes'] ?? null;
+		// 税の一覧は 0 始まりの連番なので、先頭から順に読むのと同じ
+		foreach ($sh_tax_details ?? array() as $sh_tax_detail) {
+			$sh_tax_percent = $sh_tax_percent + $sh_tax_detail['percentage'];
 		}
 		//obtain the Currency Symbol
 		$currencySymbol = $this->buildCurrencySymbol();
@@ -271,6 +333,10 @@ class Vtiger_InventoryPDFController {
 		if ($this->moduleName == 'Invoice') {
 			$receivedVal = $this->focusColumnValue("received");
 			if (!$receivedVal) {
+				if ($this->focus === null) {
+					// Output() はレコードを読み込んでいないときは呼ばない。元のコードと同じく Error を投げる
+					throw new Error('Attempt to assign property "column_fields" on null');
+				}
 				$this->focus->column_fields["received"] = 0;
 			}
 			//If Received value is exist then only Recieved, Balance details should present in PDF
@@ -543,8 +609,8 @@ class Vtiger_InventoryPDFController {
 	}
 
 	/**
-	 * @param mixed $value
-	 * @return mixed DateTimeField::convertToUserFormat() の結果
+	 * @param string $value 日付の文字列（呼び出し元は date() と focusColumnValue() の値を渡す）
+	 * @return string
 	 */
 	function formatDate($value) {
 		return DateTimeField::convertToUserFormat($value);
@@ -589,13 +655,18 @@ class Vtiger_InventoryPDFController {
 	private static function getMergedChildDescription($template, $recordId, $startcount, $limitcount)
 	{
 		$childblocks = preg_split('/<tr((?:(?!<).)*)>((?:(?!<tr).)*)\$loop-child\$.*?<\/tr>/is', $template);
+		if ($childblocks === false) {
+			// 分割に失敗したときは、ブロックが無いときと同じく空文字を返す
+			return '';
+		}
 
 		// $loop-limit-x$ 取得する子レコードの最大数を設定
 		preg_match_all('/(?<=' . preg_quote('$loop-limit-', "/") . ').*?(?=' . preg_quote('$', "/") . ')/', $template, $limitmatch);
 		$looplimit = $limitmatch[0][0];
 
 		preg_match_all('/<tr((?:(?!<).)*)>((?:(?!<tr).)*)\$loop-child\$.*?<\/tr>/is', $template, $blankrowsmatch);
-		$template = preg_replace('/\$loop-limit-.*\$/', '', $template);
+		// 置換に失敗したとき（null）は、preg_match_all() と同じく空文字として扱う
+		$template = (string) preg_replace('/\$loop-limit-.*\$/', '', $template);
 
 		preg_match_all('/\$loop-child\$.*/', $template, $match);
 
@@ -628,7 +699,8 @@ class Vtiger_InventoryPDFController {
 						foreach ($referenceRecordIds as $key => $referenceRecordId) {
 							if (empty($childdescription[$key])) {
 								$loopChildBlock = $childblock;
-								$loopChildBlock = preg_replace('/\$' . strtolower($parentModuleName) . '-child_key_no\$/', (string) ($key + 1), $loopChildBlock);
+								// 置換に失敗したとき（null）は、str_replace() と同じく空文字として扱う
+								$loopChildBlock = (string) preg_replace('/\$' . strtolower($parentModuleName) . '-child_key_no\$/', (string) ($key + 1), $loopChildBlock);
 							} else {
 								$loopChildBlock = $childdescription[$key];
 							}
@@ -643,10 +715,11 @@ class Vtiger_InventoryPDFController {
 							if($limitremainingcount > 0){
 								for ($k=0; $k < $limitremainingcount; $k++) { 
 									$loopChildBlockForLimit = $childblock;
-									$loopChildBlockForLimit = preg_replace('/\$' . strtolower($parentModuleName) . '-child_key_no\$/', "", $loopChildBlockForLimit);
+									// 置換に失敗したとき（null）は、str_replace() と同じく空文字として扱う
+									$loopChildBlockForLimit = (string) preg_replace('/\$' . strtolower($parentModuleName) . '-child_key_no\$/', "", $loopChildBlockForLimit);
 	
 									$loopChildBlockForLimit = str_replace($templateVariablePairChild[$i], strtolower($childModuleName) . "-" . $childModuleColumnName, $loopChildBlockForLimit);
-									$loopChildBlockForLimit = preg_replace('/\[FUNCTION\|.*\|FUNCTION\]/', '', preg_replace("/\\$.*\\$/", '', $loopChildBlockForLimit));
+									$loopChildBlockForLimit = preg_replace('/\[FUNCTION\|.*\|FUNCTION\]/', '', (string) preg_replace("/\\$.*\\$/", '', $loopChildBlockForLimit));
 									$childdescription[$key+$k+1] = $loopChildBlockForLimit;
 								}
 							}
@@ -886,9 +959,14 @@ class Vtiger_InventoryPDFController {
 
 		$relatedProducts = null;
 		if($parentRecordModel instanceof Inventory_Record_Model) {
+			/** @var RelatedProducts $relatedProducts */
 			$relatedProducts = $parentRecordModel->getProducts();
 		}
 
+		if ($blocks === false) {
+			// 分割に失敗したときは、ブロックが無いときと同じく何も処理しない
+			$blocks = array();
+		}
 		$cnt = 0;
 		$description = array();
 		foreach ($blocks as $block) {
@@ -896,10 +974,11 @@ class Vtiger_InventoryPDFController {
 				//奇数の場合（ブロック内）
 				$block = self::getMergeInventoryBlock($block, $relatedProducts, $prefix);
 			}
-			$block = preg_replace('/\$' . $prefix . '-discount_amount\$/', self::getDiscountTotal($relatedProducts), $block);
-			$block = preg_replace('/\$' . $prefix . '-discount_amount_final\$/', self::getDiscountTotal_Final($relatedProducts), $block);
-			$block = preg_replace('/\$' . $prefix . '-pre_tax_total\$/', self::getPreTaxTotal($relatedProducts), $block);
-			$block = preg_replace('/\$' . $prefix . '-total\$/', self::getTotalWithTax($relatedProducts), $block);
+			// 置換に失敗したとき（null）は、次の preg_replace() と同じく空文字として扱う
+			$block = (string) preg_replace('/\$' . $prefix . '-discount_amount\$/', self::getDiscountTotal($relatedProducts), $block);
+			$block = (string) preg_replace('/\$' . $prefix . '-discount_amount_final\$/', self::getDiscountTotal_Final($relatedProducts), $block);
+			$block = (string) preg_replace('/\$' . $prefix . '-pre_tax_total\$/', self::getPreTaxTotal($relatedProducts), $block);
+			$block = (string) preg_replace('/\$' . $prefix . '-total\$/', self::getTotalWithTax($relatedProducts), $block);
 			$block = preg_replace('/\$' . $prefix . '-tax_totalamount\$/', self::getTotalTax($relatedProducts), $block);
 			$block = getMergedDescription($block, $recordId, $moduleName);
 			$description[] = $block;
@@ -912,6 +991,10 @@ class Vtiger_InventoryPDFController {
 		//消費税内訳の作成
 		$description_details = array();
 		$blocks_details = preg_split('/<tr((?:(?!<).)*)>((?:(?!<tr).)*)\$loop-details\$.*?<\/tr>/is', $description);
+		if ($blocks_details === false) {
+			// 分割に失敗したときは、ブロックが無いときと同じく何も処理しない
+			$blocks_details = array();
+		}
 		$cnt = 0;
 		foreach($blocks_details as $block){
 			if($cnt % 2 == 1) {
@@ -930,7 +1013,7 @@ class Vtiger_InventoryPDFController {
 	 * @param string $blocktemplate
 	 * @param string $prefix
 	 * @return string
-	 * @param array<int, array<string, mixed>>|null $relatedProducts
+	 * @param RelatedProducts|null $relatedProducts 在庫系モジュール以外のレコードでは null
 	 */
 	private static function getMergeInventoryBlock($blocktemplate, $relatedProducts, $prefix) {
 		if(empty($relatedProducts)) {
@@ -955,7 +1038,8 @@ class Vtiger_InventoryPDFController {
 				// 改行が適用されるように修正
 				$value = nl2br($value);
 
-				$block = preg_replace('/\$'.$prefix.'\-'.$fieldname.'\$/', $value, $block);
+				// 置換に失敗したとき（null）は、次の preg_replace() と implode() と同じく空文字として扱う
+				$block = (string) preg_replace('/\$'.$prefix.'\-'.$fieldname.'\$/', $value, $block);
 			}
 			$convertedArray[] = $block;
 			$cnt += 1;
@@ -997,6 +1081,7 @@ class Vtiger_InventoryPDFController {
 									'discountTotal', 'discount_amount', 'totalAfterDiscount');
 
 		foreach ($currencyFieldsList as $fieldName) {
+			/** @var numeric-string|int|null $value 金額の列（仕入単価・利益は値が無ければキーが無い） */
 			$value = $product[$fieldName.$number];
 			// if($fieldName == 'discountTotal' || $fieldName == 'discount_amount' || $fieldName == 'totalAfterDiscount') {
 			// 	$value = '-'.$value;
@@ -1036,12 +1121,14 @@ class Vtiger_InventoryPDFController {
 	 * @param string $blocktemplate
 	 * @param string $prefix
 	 * @return string
-	 * @param array<int, array<string, mixed>>|null $relatedProducts
+	 * @param RelatedProducts|null $relatedProducts 在庫系モジュール以外のレコードでは null
 	 */
 	private static function getMergeTaxInfoBlock($blocktemplate, $relatedProducts, $prefix) {
 		$convertedArray = array();
 		$cnt = 1;
-		foreach($relatedProducts[1]['final_details']['taxinfo_invoice'] as $key => $info) {
+		// 在庫系モジュール以外のレコード・明細が無いときは内訳が無い（空文字を返す）
+		$taxInfoList = $relatedProducts[1]['final_details']['taxinfo_invoice'] ?? array();
+		foreach($taxInfoList as $key => $info) {
 			if($key != "0.000"){
 				$block = $blocktemplate;
 				$info = self::getPDFDisplayValuefortax($info, $cnt);
@@ -1053,7 +1140,8 @@ class Vtiger_InventoryPDFController {
 					$fieldname = preg_replace('/'.$cnt.'$/', '', $fieldname);
 					// 改行が適用されるように修正
 					$value = nl2br($value);
-					$block = preg_replace('/\$'.$prefix.'\-'.$fieldname.'\$/', $value, $block);
+					// 置換に失敗したとき（null）は、次の preg_replace() と implode() と同じく空文字として扱う
+					$block = (string) preg_replace('/\$'.$prefix.'\-'.$fieldname.'\$/', $value, $block);
 				}
 				$convertedArray[] = $block;
 				$cnt += 1;
@@ -1063,7 +1151,7 @@ class Vtiger_InventoryPDFController {
 	}
 	/**
 	 * @param int $number
-	 * @param array<string, mixed> $info
+	 * @param array<string, numeric-string> $info getAssociatedProducts() の taxinfo_invoice の 1 件（number_format() した文字列）
 	 * @return array<string, mixed>
 	 */
 	private static function getPDFDisplayValuefortax($info, $number) {
@@ -1090,7 +1178,7 @@ class Vtiger_InventoryPDFController {
 	}
 	
 	/**
-	 * @param array<int, array<string, mixed>>|null $relatedProducts
+	 * @param RelatedProducts|null $relatedProducts 在庫系モジュール以外のレコードでは null
 	 * @return string
 	 */
 	private static function getDiscountTotal($relatedProducts) {
@@ -1101,6 +1189,7 @@ class Vtiger_InventoryPDFController {
 		foreach($relatedProducts as $product) {
 			foreach($product as $key => $value) {
 				if(preg_match('/discountTotal[0-9]+/', $key)) {
+					/** @var numeric-string $value 明細の値引き額（getAssociatedProducts() が number_format() で作った文字列） */
 					$discount += intval($value);
 				}
 			}
@@ -1112,11 +1201,12 @@ class Vtiger_InventoryPDFController {
 	}
 
 	/**
-	 * @param array<int, array<string, mixed>>|null $relatedProducts
+	 * @param RelatedProducts|null $relatedProducts 在庫系モジュール以外のレコードでは null
 	 * @return string
 	 */
 	private static function getDiscountTotal_Final($relatedProducts){
-		$discountTotal = $relatedProducts[1]['final_details']['discountTotal_final'];
+		// 在庫系モジュール以外のレコードでは値が無い（null）
+		$discountTotal = $relatedProducts === null ? null : $relatedProducts[1]['final_details']['discountTotal_final'];
 		$currencyField = new CurrencyField($discountTotal);
 		$discountTotal = $currencyField->getDisplayValueWithSymbol();
 
@@ -1124,7 +1214,7 @@ class Vtiger_InventoryPDFController {
 	}
 
 	/**
-	 * @param array<int, array<string, mixed>>|null $relatedProducts
+	 * @param RelatedProducts|null $relatedProducts 在庫系モジュール以外のレコードでは null
 	 * @return string
 	 */
 	private static function getPreTaxTotal($relatedProducts) {
@@ -1142,7 +1232,7 @@ class Vtiger_InventoryPDFController {
 	}
 
 	/**
-	 * @param array<int, array<string, mixed>>|null $relatedProducts
+	 * @param RelatedProducts|null $relatedProducts 在庫系モジュール以外のレコードでは null
 	 * @return string
 	 */
 	private static function getTotalTax($relatedProducts) {
@@ -1157,7 +1247,7 @@ class Vtiger_InventoryPDFController {
 	}
 
 	/**
-	 * @param array<int, array<string, mixed>>|null $relatedProducts
+	 * @param RelatedProducts|null $relatedProducts 在庫系モジュール以外のレコードでは null
 	 * @return string
 	 */
 	private static function getTotalWithTax($relatedProducts) {
@@ -1265,7 +1355,8 @@ class Vtiger_InventoryPDFController {
 
 			switch ($functionname) {
 				case 'if':
-					$returnvalue = self::customFunction_if($comparator, $param2, $param3, $param4, $param5);
+					// テンプレートの if は真・偽の値に文字列を渡すので結果は文字列（str_replace() と同じ変換）
+					$returnvalue = (string) self::customFunction_if($comparator, $param2, $param3, $param4, $param5);
 					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, $returnvalue, $template);
 					break;
 				
@@ -1275,7 +1366,8 @@ class Vtiger_InventoryPDFController {
 					break;
 
 				case 'strreplace':
-					$returnvalue = self::customFunction_strreplace($comparator, $param2, $param3);
+					// 置換に失敗したとき（null）は、str_replace() と同じく空文字として扱う
+					$returnvalue = (string) self::customFunction_strreplace($comparator, $param2, $param3);
 					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, $returnvalue, $template);
 					break;
 				case 'ifs':
@@ -1405,7 +1497,7 @@ class Vtiger_InventoryPDFController {
 	/**
 	 * @param string $type
 	 * @param mixed $comparator
-	 * @return mixed 数値型（int）なら数字だけを取り出した int、それ以外はそのまま
+	 * @return ($type is 'int' ? int : mixed) 数値型（int）なら数字だけを取り出した int、それ以外はそのまま
 	 */
 	private static function convertComparator($comparator, $type)
 	{
@@ -1518,6 +1610,8 @@ class Vtiger_InventoryPDFController {
 		if($ifjoincount > 0){
 			// 最初の条件では未定義の変数（null）を使っていたため、null で初期化する
 			$andor = null;
+			// 以下はループで必ず上書きされる（$ifjoincount が 1 以上なので 1 回は回る）。初期値は使われない
+			$parentModuleName = $childModuleReferenceColumn = $childModuleName = '';
 			for ($i = 0; $i < $ifjoincount; $i++) {
 				if($i > 0){
 					$andor = $matchingvaluearray[$i * 4 + 1];
@@ -1576,7 +1670,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param string $agg_columnname
-	 * @param array<int, string|null> $referenceRecordIds
+	 * @param array<int, int|string|null> $referenceRecordIds Vtiger_Functions::getChildReferenceRecordId() の結果
 	 * @return mixed
 	 */
 	private static function getAggsetSum($referenceRecordIds, $agg_columnname)
@@ -1608,7 +1702,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param string $agg_columnname
-	 * @param array<int, string|null> $referenceRecordIds
+	 * @param array<int, int|string|null> $referenceRecordIds Vtiger_Functions::getChildReferenceRecordId() の結果
 	 * @return mixed
 	 */
 	private static function getAggsetAverage($referenceRecordIds, $agg_columnname)
@@ -1641,7 +1735,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param string $agg_columnname
-	 * @param array<int, string|null> $referenceRecordIds
+	 * @param array<int, int|string|null> $referenceRecordIds Vtiger_Functions::getChildReferenceRecordId() の結果
 	 * @return mixed
 	 */
 	private static function getAggsetMin($referenceRecordIds, $agg_columnname)
@@ -1673,7 +1767,7 @@ class Vtiger_InventoryPDFController {
 
 	/**
 	 * @param string $agg_columnname
-	 * @param array<int, string|null> $referenceRecordIds
+	 * @param array<int, int|string|null> $referenceRecordIds Vtiger_Functions::getChildReferenceRecordId() の結果
 	 * @return mixed
 	 */
 	private static function getAggsetMax($referenceRecordIds, $agg_columnname)
@@ -1759,6 +1853,10 @@ class Vtiger_InventoryPDFController {
 		$childcnt = 0;
 		$loopcount = 0;
 		$childrecordcount = 0;
+		if ($childblocks === false) {
+			// 分割に失敗したときは、ブロックが無いときと同じく子レコードを数えない
+			$childblocks = array();
+		}
 		foreach ($childblocks as $key => $childblock) {
 			if ($childcnt % 2 == 1) {
 				//奇数の場合（ブロック内）	

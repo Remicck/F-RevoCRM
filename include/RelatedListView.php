@@ -98,7 +98,7 @@ function GetHistoryBase($parentmodule,$query,$id)
  * @param string $query
  * @param PriceBooks $focus
  * @param string $returnset
- * @return array{header: list<string>, entries: list<list<string|int|float|null>>, navigation: list<mixed>}
+ * @return array{header: list<string>, entries: list<list<string|int|float|null>>|null, navigation: list<mixed>}
  */
 function getPriceBookRelatedProducts($query,$focus,$returnset='')
 {
@@ -169,6 +169,8 @@ function getPriceBookRelatedProducts($query,$focus,$returnset='')
 		$header[]=$mod_strings['LBL_ACTION'];
 
 	$currency_id = $focus->column_fields['currency_id'];
+	// 行が無いときは未定義のまま返していた（null）ため、null で初期化する
+	$entries_list = null;
 	$numRows = $adb->num_rows($list_result);
 	for($i=0; $i<$numRows; $i++) {
 		$entity_id = $adb->query_result($list_result,$i,"crmid");
@@ -195,12 +197,11 @@ function getPriceBookRelatedProducts($query,$focus,$returnset='')
 			$action .= '<img src="'. vtiger_imageurl('blank.gif', $theme).'" border="0" />';
 		}
 		if(isPermitted("PriceBooks","Delete","") == 'yes' && isPermitted('Products', 'Delete', $entity_id) == 'yes') {
-			if($action != "")
-				$action .= '&nbsp;|&nbsp;';
+			// 直前の if / else で必ず画像のタグを足しているので $action は空ではない
+			$action .= '&nbsp;|&nbsp;';
 			$action .= '<img src="'. vtiger_imageurl('delete.gif', $theme).'" onclick="if(confirm(\''.$app_strings['ARE_YOU_SURE'].'\')) deletePriceBookProductRel('.$entity_id.','.$pricebook_id.');" alt="'.$app_strings["LBL_DELETE"].'" title="'.$app_strings["LBL_DELETE"].'" style="cursor:pointer;" border="0">';
 		}
-		if($action != "")
-			$entries[] = $action;
+		$entries[] = $action;
 		$entries_list[] = $entries;
 	}
 	$navigationOutput[] =  getRecordRangeMessage($list_result, $limit_start_rec,$noofrows);

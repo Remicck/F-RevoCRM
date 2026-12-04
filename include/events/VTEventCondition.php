@@ -72,6 +72,10 @@
 					$evaled = array_map(array($this, 'evaluate'), array_slice($expr, 1));
 					switch($oper){
 						case "in":
+							if (!is_array($evaled[1])) {
+								// in の右辺はリスト。リストでなければ元のコードと同じく in_array() の TypeError にする
+								throw new TypeError('in_array(): Argument #2 ($haystack) must be of type array, ' . get_debug_type($evaled[1]) . ' given');
+							}
 							return in_array($evaled[0], $evaled[1]);
 						case "==":
 							return $evaled[0] == $evaled[1];

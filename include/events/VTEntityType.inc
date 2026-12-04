@@ -48,7 +48,7 @@ class VTEntityType{
 	}
 
 	/**
-	 * @return list<string|null>
+	 * @return list<string>
 	 */
 	function getFieldNames(){
 		$adb = $this->adb;
@@ -57,7 +57,9 @@ class VTEntityType{
 			array($this->getTabId()));
 		$it = new SqlResultIterator($adb, $result);
 		foreach($it as $row){
-			$arr[] = $row->get('fieldname');
+			/** @var string $fieldName vtiger_field.fieldname は NOT NULL */
+			$fieldName = $row->get('fieldname');
+			$arr[] = $fieldName;
 		}
 		return $arr;
 	}
