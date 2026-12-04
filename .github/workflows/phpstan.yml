@@ -74,9 +74,21 @@ jobs:
               -e "s#_USER_SUPPORT_EMAIL_#support@example.com#g" \
               config.template.php > config.inc.php
 
-      # --error-format=github で、指摘が PR の該当行に注釈として表示される
+      # --error-format=github で、指摘が PR の該当行に注釈として表示される。
+      # この形式は指摘が無いと何も出力しないため、結果と baseline の件数をログと実行の Summary に書く。
       - name: PHPStan 実行
-        run: composer phpstan -- --no-progress --error-format=github
+        run: |
+          baseline_count="$(php -r '$b = require "phpstan-baseline.php"; echo array_sum(array_column($b["parameters"]["ignoreErrors"], "count"));')"
+          if composer phpstan -- --no-progress --error-format=github; then
+            message="PHPStan level 9: 新しい指摘なし（既存の指摘 ${baseline_count} 件は phpstan-baseline.php で許容）"
+            echo "$message"
+            echo "✅ $message" >> "$GITHUB_STEP_SUMMARY"
+          else
+            message="PHPStan level 9: baseline に無い指摘がある（このジョブの注釈、または PR の Files changed を参照）"
+            echo "$message"
+            echo "❌ $message" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
 
       - name: baseline の件数が増えていないか確認
         if: ${{ github.event_name == 'pull_request' }}
