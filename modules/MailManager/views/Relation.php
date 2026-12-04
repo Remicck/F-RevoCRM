@@ -111,7 +111,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 
 			$linkto = $request->get('_mlinkto');
 			$foldername = $request->get('_folder');
-			$connector = $this->getConnector($foldername);
+			$connector = $this->getMailServerConnector($foldername);
 
 			// This is to handle larger uploads
 			$memory_limit = MailManager_Config_Model::get('MEMORY_LIMIT');
@@ -142,7 +142,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 			$parent =  $request->get('_mlinkto');
 			$foldername = $request->get('_folder');
 
-			$connector = $this->getConnector($foldername);
+			$connector = $this->getMailServerConnector($foldername);
 			$mail = $connector->openMail($request->get('_msgno'), $foldername);
 			$folder = $connector->folderInstance($foldername);
 			$isSentFolder = $mail->from()[0] == $currentUserModel->get('email1') || $folder->isSentFolder();
@@ -152,13 +152,15 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 			}
 
 			$linkedto = MailManager_Relate_Action::getSalesEntityInfo($parent);
+			// 関連先が見つからないときは null（以前も null の要素を読んで null になっていた）
+			$linkedModule = $linkedto !== null ? $linkedto['module'] : null;
 			$referenceFieldName = null; // 関連先の種類が合わないときは未定義（null）のままだった
 			switch ($moduleName) {
 				case 'HelpDesk' :   $from = $mail->from();
 									if ($parent) {
-										if($linkedto['module'] == 'Contacts') {
+										if($linkedModule == 'Contacts') {
 											$referenceFieldName = 'contact_id';
-										} elseif ($linkedto['module'] == 'Accounts') {
+										} elseif ($linkedModule == 'Accounts') {
 											$referenceFieldName = 'parent_id';
 										}
 										$request->set($referenceFieldName, $this->setParentForHelpDesk($parent, $from));
@@ -166,9 +168,9 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 									break;
 									
 				case 'Potentials' : if ($parent) {
-										if($linkedto['module'] == 'Contacts') {
+										if($linkedModule == 'Contacts') {
 											$referenceFieldName = 'contact_id';
-										} elseif ($linkedto['module'] == 'Accounts') {
+										} elseif ($linkedModule == 'Accounts') {
 											$referenceFieldName = 'related_to';
 										}
 										$request->set($referenceFieldName, $request->get('_mlinkto'));
@@ -176,9 +178,9 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 									break;
 				case 'Events'	:
 				case 'Calendar' :   if ($parent) {
-										if($linkedto['module'] == 'Contacts') {
+										if($linkedModule == 'Contacts') {
 											$referenceFieldName = 'contact_id';
-										} elseif ($linkedto['module'] == 'Accounts') {
+										} elseif ($linkedModule == 'Accounts') {
 											$referenceFieldName = 'parent_id';
 										}
 										$request->set($referenceFieldName, $parent);
@@ -211,18 +213,21 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 
 			$parent =  $request->get('_mlinkto');
 			$foldername = $request->get('_folder');
+			$mail = null; // フォルダの指定が無いときは未定義（null）のままだった
 
 			if(!empty($foldername)) {
 				// This is to handle larger uploads
 				$memory_limit = MailManager_Config_Model::get('MEMORY_LIMIT');
 				ini_set('memory_limit', $memory_limit);
 
-				$connector = $this->getConnector($foldername);
+				$connector = $this->getMailServerConnector($foldername);
 				$mail = $connector->openMail($request->get('_msgno'), $foldername);
 				$attachments = $mail->attachments(); // Initialize attachments
 			}
 
 			$linkedto = MailManager_Relate_Action::getSalesEntityInfo($parent);
+			// 関連先が見つからないときは null（以前も null の要素を読んで null になっていた）
+			$linkedModule = $linkedto !== null ? $linkedto['module'] : null;
 			$recordModel = Vtiger_Record_Model::getCleanInstance($linkModule);
 			$referenceFieldName = null; // 関連先の種類が合わないときは未定義（null）のままだった
 
@@ -271,7 +276,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 									$recordModel->set('due_date', $endDate);
 
 									if($parent) {
-										if($linkedto['module'] == 'Contacts') {
+										if($linkedModule == 'Contacts') {
 											$recordModel->set('contact_id', $parent);
 										} else {
 											$recordModel->set('parent_id', $parent);
@@ -280,16 +285,20 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 									$recordModel->set('visibility', 'Public');
 									break;
 
-				case 'HelpDesk' :   $from = $mail->from();
+				case 'HelpDesk' :   if ($mail === null) {
+										throw new Error('Call to a member function from() on null');
+									}
+									$from = $mail->from();
 									if ($parent) {
-										if($linkedto['module'] == 'Contacts') {
+										if($linkedModule == 'Contacts') {
 											$referenceFieldName = 'contact_id';
-										} elseif ($linkedto['module'] == 'Accounts') {
+										} elseif ($linkedModule == 'Accounts') {
 											$referenceFieldName = 'parent_id';
 										}
 									}
 									if(!$request->has($referenceFieldName)) {
-										$recordModel->set($referenceFieldName, $this->setParentForHelpDesk($parent, $from));
+										// 配列のキーとしては null も空文字になる
+										$recordModel->set((string) $referenceFieldName, $this->setParentForHelpDesk($parent, $from));
 									}
 									break;
 
@@ -307,7 +316,12 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 				// This condition is added so that emails are not created for Tickets and Todo without Parent,
 				// as there is no way to relate them
 				if(empty($parent) && $linkModule != 'HelpDesk' && $linkModule != 'Calendar') {
-					$linkedto = MailManager_Relate_Action::associate($mail, $recordModel->getId());
+					$createdRecordId = $recordModel->getId();
+					if ($createdRecordId === null) {
+						// 保存後は必ず id がある（無いときは以前も associate() の中で止まっていた）
+						throw new Exception('Record not found: ');
+					}
+					$linkedto = MailManager_Relate_Action::associate($mail, $createdRecordId);
 				}
 
 				if ($linkModule === 'Calendar') {
@@ -329,8 +343,10 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 						$currentUser = Users_Record_Model::getCurrentUserModel();
 						$activityType = $recordModel->get('activitytype');
 						if($activityType == 'Call') {
+							/** @var int|string $minutes ユーザーの callduration（分。DB からは数字の文字列） */
 							$minutes = $currentUser->get('callduration');
 						} else {
+							/** @var int|string $minutes ユーザーの othereventduration（分。DB からは数字の文字列） */
 							$minutes = $currentUser->get('othereventduration');
 						}
 						$dueDateTime = date('Y-m-d H:i:s', (int) strtotime("$startDateTime+$minutes minutes"));
@@ -345,7 +361,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 				}
 
 				// add attachments to the tickets as Documents
-				if($linkModule == 'HelpDesk' && !empty($attachments)) {
+				if($linkModule == 'HelpDesk' && !empty($attachments) && $mail !== null) {
 					$relationController = new MailManager_Relate_Action();
 					$relationController->__SaveAttachements($mail, $linkModule, $recordModel);
 				}
@@ -396,7 +412,9 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 			if(!empty($from)) {
 				$parentInfo = MailManager::lookupMailInVtiger($from[0], $currentUserModel);
 				if(!empty($parentInfo[0]['record'])) {
-					$parentId = vtws_getIdComponents($parentInfo[0]['record']);
+					/** @var string $parentWsId webservice の id（"12x34" の形） */
+					$parentWsId = $parentInfo[0]['record'];
+					$parentId = vtws_getIdComponents($parentWsId);
 					return $parentId[1];
 				}
 			}
@@ -424,14 +442,17 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 			if(!empty($email)) $mail_address = is_array($email) ? implode(',', $email) : $email;
 		}
 
+		// メールアドレスが無いときは未定義（null）のままだった
+		$name = null;
+		$companyName = null;
 		if(!empty($mail_address)) $name = explode('@', $mail_address);
 		if(!empty($name[1])) $companyName = explode('.', $name[1]);
 
-		$defaultFieldValueMap =  array( 'lastname'	=>	$name[0],
+		$defaultFieldValueMap =  array( 'lastname'	=>	$name[0] ?? null,
 				'email'			=> $email[0],
 				'email1'		=> $email[0],
-				'accountname'	=> $companyName[0],
-				'company'		=> $companyName[0],
+				'accountname'	=> $companyName[0] ?? null,
+				'company'		=> $companyName[0] ?? null,
 				'ticket_title'	=> $subject,
 				'potentialname' => $subject,
 				'subject'		=> $subject,
@@ -516,6 +537,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 			$labelFields[$i] = $columnFieldMapping[$columnname];
 		}
 
+		$searchFields = array(); // 一致する列が無いときは未定義（null）のままだった
 		foreach($labelFields as $fieldName){
 			foreach($describe['fields'] as $describefield){
 				if($describefield['name'] == $fieldName){
@@ -531,6 +553,10 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 				$whereClause .= sprintf( " %s LIKE '%%%s%%' OR", $field['name'], $text );
 			}
 		}
+		if (!$searchFields) {
+			// 以前も未定義（null）の配列を implode() に渡した時点で止まっていた
+			throw new TypeError('implode(): If argument #1 ($separator) is of type string, argument #2 ($array) must be of type array, null given');
+		}
 		return sprintf( "SELECT %s FROM %s WHERE %s;", implode(',',$searchFields), $module, rtrim($whereClause, 'OR') );
 	}
 
@@ -539,7 +565,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	 * @global Users Instance $currentUserModel
 	 * @param String $module
 	 * @param string $email Email Address $email
-	 * @return list<array{wsid: mixed, id: string, label: string, parent?: string}>
+	 * @return list<array{wsid: string, id: string, label: string, parent?: string}>
 	 */
 	public function lookupModuleRecordsWithEmail($module, $email) {
 		/** @var Users $currentUserModel */
@@ -561,6 +587,9 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 		if(php7_count($activeEmailFields) > 0) {
 			$query = $this->buildSearchQuery($module, $email, 'EMAIL');
 			$qresults = vtws_query( $query, $currentUserModel );
+			if (!is_array($qresults)) {
+				$qresults = array(); // 文字列のときは foreach で何もしていなかった
+			}
 			$describe = $this->ws_describe($module);
 			$labelFields = explode(',', $describe['labelFields']);
 
@@ -575,10 +604,16 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 			foreach($qresults as $qresult) {
 				$labelValues = array();
 				foreach($labelFields as $fieldname) {
-					if(isset($qresult[$fieldname])) $labelValues[] = $qresult[$fieldname];
+					if(isset($qresult[$fieldname])) {
+						/** @var string $labelValue vtws_query() の値（DB の値の文字列） */
+						$labelValue = $qresult[$fieldname];
+						$labelValues[] = $labelValue;
+					}
 				}
-				$ids = vtws_getIdComponents($qresult['id']);
-				$results[] = array( 'wsid' => $qresult['id'], 'id' => $ids[1], 'label' => implode(' ', $labelValues));
+				/** @var string $qresultWsId webservice の id（"12x34" の形） */
+				$qresultWsId = $qresult['id'];
+				$ids = vtws_getIdComponents($qresultWsId);
+				$results[] = array( 'wsid' => $qresultWsId, 'id' => $ids[1], 'label' => implode(' ', $labelValues));
 			}
 		}
 
@@ -595,7 +630,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 	/**
 	 * Function to lookup rel records(which supports emails only) of records
 	 * @param string $wsId
-	 * @return list<array{wsid: mixed, id: string, label: string, parent: string}> $results
+	 * @return list<array{wsid: string, id: string, label: string, parent: string}> $results
 	 */
 	public function lookupRelModuleRecords($wsId) {
 		/** @var Users $currentUser */
@@ -611,6 +646,7 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 		$relModules = array('Project');
 		*/
 
+		/** @var list<string> $relModules 今は対象のモジュールが無い */
 		$relModules = [];
 		$db = PearDatabase::getInstance();
 		$wsObject = VtigerWebserviceObject::fromId($db, $wsId);
@@ -635,14 +671,23 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 
 			$sql = sprintf("SELECT %s FROM %s",  implode(',', $labelFields),$relModule);
 			$relQResults = vtws_query_related($sql, $wsId, $relation->get('label'), $currentUser);
+			if (!is_array($relQResults)) {
+				$relQResults = array(); // 文字列のときは foreach で何もしていなかった
+			}
 
 			foreach($relQResults as $qresult) {
 				$labelValues = array();
 				foreach($labelFields as $fieldname) {
-					if(isset($qresult[$fieldname])) $labelValues[] = $qresult[$fieldname];
+					if(isset($qresult[$fieldname])) {
+						/** @var string $labelValue vtws_query() の値（DB の値の文字列） */
+						$labelValue = $qresult[$fieldname];
+						$labelValues[] = $labelValue;
+					}
 				}
-				$ids = vtws_getIdComponents($qresult['id']);
-				$results[] = array( 'wsid' => $qresult['id'], 'id' => $ids[1], 'label' => implode(' ', $labelValues),'parent' => $wsId);
+				/** @var string $qresultWsId webservice の id（"12x34" の形） */
+				$qresultWsId = $qresult['id'];
+				$ids = vtws_getIdComponents($qresultWsId);
+				$results[] = array( 'wsid' => $qresultWsId, 'id' => $ids[1], 'label' => implode(' ', $labelValues),'parent' => $wsId);
 			}
 		}
 		return $results;

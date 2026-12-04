@@ -44,6 +44,10 @@ class MailManager_Draft_Model {
 		if($type == "all") {
 			$where = $this->constructAllClause($q);
 		} else {
+			if ($type !== null && !is_string($type)) {
+				// 画面からは列名の文字列が送られる
+				throw new Exception('Invalid search type');
+			}
 			$where = $type ." LIKE '%". $q ."%'" ;
 		}
 		$where = " AND ".$where;
@@ -94,7 +98,9 @@ class MailManager_Draft_Model {
 			foreach($draftMails[$i] as $fieldname=>$fieldvalue) {
 				if($fieldname == "saved_toid" || $fieldname == "ccmail" || $fieldname == "bccmail") {
 					if(!empty($fieldvalue)) {
-						$value = implode(',',Zend_Json::decode($fieldvalue));
+						/** @var list<string> $addresses 宛先は JSON の配列で保存している */
+						$addresses = Zend_Json::decode($fieldvalue);
+						$value = implode(',',$addresses);
 						if(strlen($value) > 45) {
 							$value = substr($value, 0, 45)."....";
 						}
@@ -153,15 +159,20 @@ class MailManager_Draft_Model {
 		}
 		$id = vtws_getWebserviceEntityId('Emails', $request->get('id'));
 		$draftMail = vtws_query("SELECT * FROM Emails where id = $id;", $currentUserModel);
+		if (!is_array($draftMail)) {
+			// 問い合わせのエラー（文字列）のときは、以前も下で添字を付けて代入した時点で止まっていた
+			throw new TypeError('Cannot access offset of type string on string');
+		}
 		$emailId = vtws_getIdComponents($id);
-		$draftMail['attachments'] = $this->getAttachmentDetails($emailId[1]);
+		// 戻り値の配列のキーの順序だけが以前と変わる（以前は 'attachments' を先に入れていた）
 		$draftMail[0]['id'] = $request->get('id');
+		$draftMail['attachments'] = $this->getAttachmentDetails($emailId[1]);
 		return $draftMail;
 	}
 
 	/**
 	 * @param string $crmid
-	 * @return array<int, array{name: string|null, size: string|null, docid: string|null, path: string|null, fileid: string|null, attachment: string|null}>|false|null 添付が無いときは未定義変数（null）を返していた
+	 * @return array<int, array{name: string|null, size: string|null, docid: string|null, path: string|null, fileid: string|null, attachment: string}>|false|null 添付が無いときは未定義変数（null）を返していた
 	 */
 	public function getAttachmentDetails($crmid) {
 		$db = PearDatabase::getInstance();
@@ -183,7 +194,7 @@ class MailManager_Draft_Model {
 				$draftMail[$i]['docid'] = $db->query_result($documentRes, $i, 'notesid');
 				$draftMail[$i]['path'] = $db->query_result($documentRes, $i, 'path');
 				$draftMail[$i]['fileid'] = $db->query_result($documentRes, $i, 'attachmentsid');
-				$draftMail[$i]['attachment'] = $db->query_result($documentRes, $i, 'name');
+				$draftMail[$i]['attachment'] = (string) $db->query_result($documentRes, $i, 'name'); // vtiger_attachments.name は NOT NULL の列
 			}
 		}
 		return $draftMail;
@@ -220,7 +231,7 @@ class MailManager_Draft_Model {
 		$email->column_fields['subject'] =  (!empty($subject)) ? $subject : "No Subject";
 		$email->column_fields['description'] = $request->get('body');
 		$email->column_fields['activitytype'] = 'Emails';
-		$email->column_fields['from_email'] = $fromEmail;
+		$email->column_fields['from_email'] = null; // 以前から未定義の変数（null）を入れていた
 		$email->column_fields['saved_toid'] = $to_string;
 		$email->column_fields['ccmail'] = $cc_string;
 		$email->column_fields['bccmail'] = $bcc_string;
@@ -401,16 +412,17 @@ class MailManager_Draft_Model {
 	}
 
 	/**
-	 * @param string|null $filesize
+	 * @param string|null $filesize 数字の文字列（vtiger_notes.filesize）
 	 * @return string|null
 	 */
 	public function getFormattedFileSize($filesize) {
+		// 数字の文字列・null は round() や割り算でも数値として扱われていた
 		if($filesize < 1024)
-			$filesize = sprintf("%0.2f",round($filesize, 2)).'b';
+			$filesize = sprintf("%0.2f",round((float) $filesize, 2)).'b';
 		elseif($filesize > 1024 && $filesize < 1048576)
-			$filesize = sprintf("%0.2f",round($filesize/1024, 2)).'kB';
+			$filesize = sprintf("%0.2f",round((float) $filesize/1024, 2)).'kB';
 		else if($filesize > 1048576)
-			$filesize = sprintf("%0.2f",round($filesize/(1024*1024), 2)).'MB';
+			$filesize = sprintf("%0.2f",round((float) $filesize/(1024*1024), 2)).'MB';
 		return $filesize;
 	}
 }

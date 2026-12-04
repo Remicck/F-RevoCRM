@@ -88,6 +88,10 @@ class Vtiger_MailScanner {
 		// Build ignore folder list
 		$ignoreFolders = Array();
 		$folderinfoList = $this->_scannerinfo->getFolderInfo();
+		if ($folderinfoList === false) {
+			// フォルダの情報が無いときは、以前も array_keys() で止まっていた
+			throw new TypeError('array_keys(): Argument #1 ($array) must be of type array, false given');
+		}
 		$allFolders = array_keys($folderinfoList);
 		foreach ($folders as $folder) {
 			if (!in_array($folder, $allFolders))
@@ -264,14 +268,14 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Convert string to integer value.
-	 * @param string $strvalue
+	 * @param string|false $strvalue
 	 * @returns false if given contain non-digits, else integer value
 	 * @return bool|int
 	 */
 	function __toInteger($strvalue) {
 		$ival = intval($strvalue);
 		$intvalstr = "$ival";
-		if(strlen($strvalue) == strlen($intvalstr)) {
+		if(strlen((string) $strvalue) == strlen($intvalstr)) { // false は strlen() で空文字と同じに扱われていた
 			return $ival;
 		}
 		return false;
@@ -382,7 +386,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Lookup Ticket record based on the subject or id given.
-	 * @param string $subjectOrId
+	 * @param string|false $subjectOrId 正規表現で一致した部分（一致しないときは false）か件名
 	 * @return int|string|false|null
 	 */
 	function LookupTicket($subjectOrId) {
@@ -437,13 +441,17 @@ class Vtiger_MailScanner {
 		if($accountid) {
 			if (isset($this->_cachedAccounts[$accountid])) { // 値は常にオブジェクトなので、真偽の判定と同じ
 				$account_focus = $this->_cachedAccounts[$accountid];
-				$this->log("Reusing Cached Account [" . $account_focus->column_fields["accountname"] . "]");
+				/** @var string|null $accountName retrieve_entity_info() で読み込んだ値 */
+				$accountName = $account_focus->column_fields["accountname"];
+				$this->log("Reusing Cached Account [" . $accountName . "]");
 			} else {
 				$account_focus = CRMEntity::getInstance('Accounts');
 				$account_focus->retrieve_entity_info($accountid, 'Accounts');
 				$account_focus->id = $accountid;
 
-				$this->log("Caching Account [" . $account_focus->column_fields["accountname"] . "]");
+				/** @var string|null $accountName retrieve_entity_info() で読み込んだ値 */
+				$accountName = $account_focus->column_fields["accountname"];
+				$this->log("Caching Account [" . $accountName . "]");
 				$this->_cachedAccounts[$accountid] = $account_focus;
 			}
 		}
@@ -464,15 +472,23 @@ class Vtiger_MailScanner {
 		if($contactid) {
 			if (isset($this->_cachedContacts[$contactid])) { // 値は常にオブジェクトなので、真偽の判定と同じ
 				$contact_focus = $this->_cachedContacts[$contactid];
-				$this->log("Reusing Cached Contact [" . $contact_focus->column_fields["lastname"] .
-				   	'-' . $contact_focus->column_fields["firstname"] . "]");
+				/** @var string|null $lastName retrieve_entity_info() で読み込んだ値 */
+				$lastName = $contact_focus->column_fields["lastname"];
+				/** @var string|null $firstName retrieve_entity_info() で読み込んだ値 */
+				$firstName = $contact_focus->column_fields["firstname"];
+				$this->log("Reusing Cached Contact [" . $lastName .
+				   	'-' . $firstName . "]");
 			} else {
 				$contact_focus = CRMEntity::getInstance('Contacts');
 				$contact_focus->retrieve_entity_info($contactid, 'Contacts');
 				$contact_focus->id = $contactid;
 
-				$this->log("Caching Contact [" . $contact_focus->column_fields["lastname"] .
-				   	'-' . $contact_focus->column_fields["firstname"] . "]");
+				/** @var string|null $lastName retrieve_entity_info() で読み込んだ値 */
+				$lastName = $contact_focus->column_fields["lastname"];
+				/** @var string|null $firstName retrieve_entity_info() で読み込んだ値 */
+				$firstName = $contact_focus->column_fields["firstname"];
+				$this->log("Caching Contact [" . $lastName .
+				   	'-' . $firstName . "]");
 				$this->_cachedContacts[$contactid] = $contact_focus;
 			}
 		}
@@ -491,15 +507,23 @@ class Vtiger_MailScanner {
 		if ($leadid) {
 			if (isset($this->_cachedLeads[$leadid])) { // 値は常にオブジェクトなので、真偽の判定と同じ
 				$lead_focus = $this->_cachedLeads[$leadid];
-				$this->log("Reusing Cached Lead [" . $lead_focus->column_fields["lastname"] .
-						'-' . $lead_focus->column_fields["firstname"] . "]");
+				/** @var string|null $lastName retrieve_entity_info() で読み込んだ値 */
+				$lastName = $lead_focus->column_fields["lastname"];
+				/** @var string|null $firstName retrieve_entity_info() で読み込んだ値 */
+				$firstName = $lead_focus->column_fields["firstname"];
+				$this->log("Reusing Cached Lead [" . $lastName .
+						'-' . $firstName . "]");
 			} else {
 				$lead_focus = CRMEntity::getInstance('Leads');
 				$lead_focus->retrieve_entity_info($leadid, 'Leads');
 				$lead_focus->id = $leadid;
 
-				$this->log("Caching Lead [" . $lead_focus->column_fields["lastname"] .
-						'-' . $lead_focus->column_fields["firstname"] . "]");
+				/** @var string|null $lastName retrieve_entity_info() で読み込んだ値 */
+				$lastName = $lead_focus->column_fields["lastname"];
+				/** @var string|null $firstName retrieve_entity_info() で読み込んだ値 */
+				$firstName = $lead_focus->column_fields["firstname"];
+				$this->log("Caching Lead [" . $lastName .
+						'-' . $firstName . "]");
 				$this->_cachedLeads[$leadid] = $lead_focus;
 			}
 		}
@@ -524,7 +548,7 @@ class Vtiger_MailScanner {
 
 	/**
 	 * Get Ticket record information based on subject or id.
-	 * @param string $subjectOrId
+	 * @param string|false $subjectOrId 正規表現で一致した部分（一致しないときは false）か件名
 	 * @param string|false $fromemail
 	 * @return CRMEntity|false
 	 */
@@ -540,7 +564,9 @@ class Vtiger_MailScanner {
 					$ticket_focus = false;
 				}
 				if($ticket_focus) {
-					$this->log("Reusing Cached Ticket [" . $ticket_focus->column_fields["ticket_title"] ."]");
+					/** @var string|null $ticketTitle retrieve_entity_info() で読み込んだ値 */
+					$ticketTitle = $ticket_focus->column_fields["ticket_title"];
+					$this->log("Reusing Cached Ticket [" . $ticketTitle ."]");
 				}
 			} else {
 				$ticket_focus = CRMEntity::getInstance('HelpDesk');
@@ -551,7 +577,9 @@ class Vtiger_MailScanner {
 					$ticket_focus = false;
 				}
 				if($ticket_focus) {
-					$this->log("Caching Ticket [" . $ticket_focus->column_fields["ticket_title"] . "]");
+					/** @var string|null $ticketTitle retrieve_entity_info() で読み込んだ値 */
+					$ticketTitle = $ticket_focus->column_fields["ticket_title"];
+					$this->log("Caching Ticket [" . $ticketTitle . "]");
 					$this->_cachedTickets[$ticketid] = $ticket_focus;
 				}
 			}

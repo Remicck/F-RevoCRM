@@ -85,6 +85,10 @@ $adb->pquery('ALTER TABLE `vtiger_mailscanner_actions`
 			$functionName = $data['function_name'];
 			if(file_exists((string) $functionPath)){ // file_exists() は null を '' と同じに扱う
 			require_once($functionPath);
+			if (!is_callable($functionName)) {
+				// 呼び出せない名前（null や無い関数）は、以前も呼び出した時点で止まっていた
+				throw new Error('Value of type ' . get_debug_type($functionName) . ' is not callable');
+			}
 			$functionName($params);}
 		}
 		}
@@ -94,7 +98,7 @@ $adb->pquery('ALTER TABLE `vtiger_mailscanner_actions`
 	
 	/**
 	 * @param string $moduleName
-	 * @return list<mixed>
+	 * @return list<string|null>
 	 */
 	function methodsForModule($moduleName){
 		$adb = $this->adb;
@@ -102,7 +106,7 @@ $adb->pquery('ALTER TABLE `vtiger_mailscanner_actions`
 		$it = new SqlResultIterator($adb, $result);
 		$methodNames = array();
 		foreach($it as $row){
-			$methodNames[] = $row->method_name;
+			$methodNames[] = $row->get('method_name'); // $row->method_name（__get()）と同じ
 		}
 		return $methodNames;
 	}

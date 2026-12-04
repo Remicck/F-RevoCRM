@@ -28,7 +28,7 @@ class MailManager_Folder_View extends MailManager_Abstract_View {
 			$foldername = $request->get('_folder');
 			$type = $request->get('type');
 
-			$connector = $this->getConnector($foldername);
+			$connector = $this->getMailServerConnector($foldername);
 			$folder = $connector->folderInstance($foldername);
 
 			if (empty($q)) {

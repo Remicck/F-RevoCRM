@@ -148,12 +148,18 @@ class Vtiger_MailRecord {
 
 	/**
 	 * Fetch the mail body from server.
-	 * @param IMAP\Connection $imap
+	 * @param IMAP\Connection|false $imap 接続できていないときは false
 	 * @param int|string $messageid
 	 * @return void
 	 */
 	function fetchBody($imap, $messageid) {
-		if(!$this->_bodyparsed) $this->__parseBody($imap, $messageid);
+		if(!$this->_bodyparsed) {
+			if ($imap === false) {
+				// 接続できていないときは、以前も imap_fetchstructure() で止まっていた
+				throw new TypeError('imap_fetchstructure(): Argument #1 ($imap) must be of type IMAP\Connection, false given');
+			}
+			$this->__parseBody($imap, $messageid);
+		}
 	}
 
 	/**

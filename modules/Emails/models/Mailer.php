@@ -107,7 +107,8 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 		$existingResultObject = $db->pquery("SELECT refids FROM vtiger_mailscanner_ids WHERE crmid=? AND refids != 'null'", array($crmId));
 		$num_rows = $db->num_rows($existingResultObject);
 		if ($num_rows > 0) {
-			$existingResult = json_decode($db->query_result($existingResultObject, 'refids', 0), true);
+			// null は json_decode() で空文字と同じく null になる
+			$existingResult = json_decode((string) $db->query_result($existingResultObject, 'refids', 0), true);
 			// Checking if first parameter is not an array
 			if (is_array($existingResult)) {
 				$existingResultValue = array_merge($existingResult, array($messageId));

@@ -16,7 +16,7 @@ require_once "include/events/SqlResultIterator.inc";
 class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
-	/** @var array<string, Vtiger_MailScannerAction>|null actionid => 処理 */
+	/** @var non-empty-array<string, Vtiger_MailScannerAction>|null actionid => 処理（getActions() で 1 件以上あるときだけ入れる） */
 	public $actions;
 
 	// 以下は Settings_MailConverter_SaveRule_Action がリクエストの値を入れる
@@ -55,10 +55,12 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Scanner id of this record
-	 * @return mixed Scanner id（DB の値か、リクエストの値）
+	 * @return int|string|null Scanner id（DB の値か、リクエストの値）
 	 */
 	public function getScannerId() {
-		return $this->get('scannerid');
+		/** @var int|string|null $scannerId vtiger_mailscanner_rules.scannerid の値か、getCleanInstance() で設定した ID（リクエストの値） */
+		$scannerId = $this->get('scannerid');
+		return $scannerId;
 	}
 
 	/**
@@ -117,7 +119,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 
 	/**
 	 * Function to get Actions of this record
-	 * @return array<string, Vtiger_MailScannerAction>|null List of actions <Vtiger_MailScannerAction>
+	 * @return non-empty-array<string, Vtiger_MailScannerAction>|null List of actions <Vtiger_MailScannerAction>
 	 */
 	public function getActions() {
 		$ruleId = $this->getId();
@@ -153,8 +155,7 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 		$fieldsList = $this->getFields();
 		$ruleModel->scannerid = $this->get('scannerid');
 		$ruleModel->assigned_to = $this->assignedTo;
-		$ruleModel->cc = $this->cc;
-		$ruleModel->bcc = $this->bcc;
+		// cc・bcc は下のループで getFields() の値に上書きしていた（以前の $this->cc・$this->bcc の代入は効いていなかった）
 		foreach ($fieldsList as $fieldName) {
 			$ruleModel->$fieldName = $this->get($fieldName);
 		}
@@ -173,7 +174,12 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 			}
 			//Svaing the Action info
 			// 以前は $actionModel->actionid を渡し、処理が無いときは未定義変数（null）だった。'' と null は updateAction() で同じに扱われる
-			$ruleModel->updateAction($actionId, str_replace('_', ',', $newActionString));
+			if ($newActionString !== null && !is_string($newActionString)) {
+				// 画面からは処理名の文字列が送られる
+				throw new Exception('Invalid action');
+			}
+			// null は str_replace() で空文字と同じに扱われていた
+			$ruleModel->updateAction($actionId, str_replace('_', ',', $newActionString ?? ''));
 		}
 		return $ruleModel->ruleid;
 	}
@@ -199,11 +205,17 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT * FROM vtiger_mailscanner_rules WHERE ruleid = ?', array($recordId));
 		if ($db->num_rows($result)) {
+			$rowData = $db->query_result_rowdata($result);
+			if ($rowData === false) return false; // 件数がある結果なので起きない
 			$recordModel = new self();
-			$recordModel->setData($db->query_result_rowdata($result));
+			$recordModel->setData($rowData);
 			$actions = $recordModel->getActions();
+			if ($actions === null) {
+				// 処理が無いときは、以前も reset() で止まっていた
+				throw new TypeError('reset(): Argument #1 ($array) must be of type array, null given');
+			}
 			$action = reset($actions);
-			return $recordModel->set('action', str_replace(',', '_', $action->actiontext));
+			return $recordModel->set('action', str_replace(',', '_', (string) $action->actiontext)); // 読み込めなかった処理の false は空文字と同じに扱われていた
 		}
 		return false;
 	}
@@ -221,11 +233,16 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 		$numOfRows = $db->num_rows($result);
 		for($i=0; $i<$numOfRows; $i++) {
 			$rowData = $db->query_result_rowdata($result,$i);
+			if ($rowData === false) continue; // 件数の範囲内なので起きない
 			$ruleModel = new self();
 			$ruleModel->setData($rowData);
 			$actions = $ruleModel->getActions();
+			if ($actions === null) {
+				// 処理が無いときは、以前も reset() で止まっていた
+				throw new TypeError('reset(): Argument #1 ($array) must be of type array, null given');
+			}
 			$action = reset($actions);
-			$ruleModel->set('action', str_replace(',', '_', $action->actiontext));
+			$ruleModel->set('action', str_replace(',', '_', (string) $action->actiontext)); // 読み込めなかった処理の false は空文字と同じに扱われていた
 			$assignedTo = Settings_MailConverter_RuleRecord_Model::getAssignedTo($rowData['scannerid'], $rowData['ruleid']);
 			$ruleModel->set('assigned_to', $assignedTo[1]);
 			$ruleModelsList[$rowData['ruleid']] = $ruleModel;
@@ -245,13 +262,18 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
 		$result = $db->pquery("SELECT * FROM vtiger_mailscanner_rules WHERE scannerid = ? AND ruleid = ?", array($scannerId, $ruleId));
 		if ($db->num_rows($result)) {
 			$rowData = $db->query_result_rowdata($result);
+			if ($rowData === false) return false; // 件数がある結果なので起きない
 			$ruleModel = new self();
 			$ruleModel->setData($rowData);
 			$assignedTo = Settings_MailConverter_RuleRecord_Model::getAssignedTo($scannerId, $ruleId);
 			$ruleModel->set('assigned_to', $assignedTo[1]);
 			$actions = $ruleModel->getActions();
+			if ($actions === null) {
+				// 処理が無いときは、以前も reset() で止まっていた
+				throw new TypeError('reset(): Argument #1 ($array) must be of type array, null given');
+			}
 			$action = reset($actions);
-			 return $ruleModel->set('action', str_replace(',', '_', $action->actiontext));
+			 return $ruleModel->set('action', str_replace(',', '_', (string) $action->actiontext)); // 読み込めなかった処理の false は空文字と同じに扱われていた
 		}
 		return false;
 	}
@@ -283,8 +305,9 @@ class Settings_MailConverter_RuleRecord_Model extends Settings_Vtiger_Record_Mod
         $methodNames = array();
         foreach ($it as $row) {
             unset($method_name);
-            $method_name = $row->method_name;
-            $module_name = $row->module_name;
+            // $row->method_name（__get()）と同じく get() で読む
+            $method_name = $row->get('method_name');
+            $module_name = $row->get('module_name');
 
             $methodNames[] = $method_name . "_" . $module_name . "_" . "FROM";
             $methodNames[] = $method_name . "_" . $module_name . "_" . "TO";

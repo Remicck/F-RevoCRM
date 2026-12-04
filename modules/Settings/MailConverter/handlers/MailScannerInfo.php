@@ -304,7 +304,8 @@ class Vtiger_MailScannerInfo {
 		if($this->scannerid && !empty($foldernames)) {
 			global $adb;
 			$qmarks = Array();
-			foreach($foldernames as $foldername) {
+			// 一覧を取れなかったとき（エラーの文字列）は、以前も foreach が警告を出して 1 回も回らなかった
+			foreach(is_array($foldernames) ? $foldernames : array() as $foldername) {
 				$qmarks[] = '?';
 				$this->updateLastscan($foldername, $rescanFolder);
 			}

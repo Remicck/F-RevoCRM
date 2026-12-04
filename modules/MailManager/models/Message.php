@@ -308,7 +308,18 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 					if($withContent) {
 						$binFile = sanitizeUploadFileName((string) $atResultRow['aname'], $upload_badext);
 						$saved_filename = $atResultRow['path'] . $atResultRow['attachid']. '_' .$binFile;
-						if(file_exists($saved_filename)) $fileContent = @fread(fopen($saved_filename, "r"), filesize($saved_filename));
+						if(file_exists($saved_filename)) {
+							$fp = @fopen($saved_filename, "r");
+							$savedFileSize = @filesize($saved_filename);
+							// 開けない・空のファイルは、以前も fread() で止まっていた
+							if ($fp === false) {
+								throw new TypeError('fread(): Argument #1 ($stream) must be of type resource, false given');
+							}
+							if ($savedFileSize === false || $savedFileSize < 1) {
+								throw new ValueError('fread(): Argument #2 ($length) must be greater than 0');
+							}
+							$fileContent = @fread($fp, $savedFileSize);
+						}
 					}
 					if(!empty($atResultRow['cid'])) {
 						$this->_inline_attachments[] = array('filename'=>$atResultRow['aname'], 'cid'=>$atResultRow['cid']);
@@ -320,7 +331,7 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 					unset($fileContent); // Clear immediately
 				}
 
-				$atResult->free();
+				if ($atResult instanceof ADORecordSet) $atResult->free(); // 件数がある結果なので ADORecordSet（false・空の結果ではない）
 				unset($atResult); // Indicate cleanup
 			}
 		}
@@ -419,6 +430,10 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 		$saveasfile = "$dirname/$attachid". "_" .$binFile;
 
 		$fh = fopen($saveasfile, 'wb');
+		if ($fh === false) {
+			// 開けないときは、以前も fwrite() で止まっていた
+			throw new TypeError('fwrite(): Argument #1 ($stream) must be of type resource, false given');
+		}
 		fwrite($fh, (string) $filecontent);
 		fclose($fh);
 
@@ -601,7 +616,12 @@ class MailManager_Message_Model extends Vtiger_MailRecord  {
 					return vtranslate('LBL_TODAY').' '.$time. ' ' .$AMorPM;
 				}
 			} else {
-				return Vtiger_Util_Helper::convertDateTimeIntoUsersDisplayFormat(date('Y-m-d H:i:s', $date));
+				if (!is_int($date) && !is_numeric($date)) {
+					// 数字でない文字列は、以前も date() で止まっていた
+					throw new TypeError('date(): Argument #2 ($timestamp) must be of type ?int, string given');
+				}
+				// 数字の文字列は date() でも整数として扱われていた
+				return Vtiger_Util_Helper::convertDateTimeIntoUsersDisplayFormat(date('Y-m-d H:i:s', (int) $date));
 			}
 		}
 		return '';

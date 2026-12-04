@@ -25,7 +25,7 @@ class MailManager {
 	/**
 	 * @param string $searchTerm
 	 * @param Users_Record_Model $user
-	 * @return list<array{id: mixed, name: string, record: mixed, module: string}>
+	 * @return list<array{id: mixed, name: string, record: string, module: string}>
 	 */
 	static function lookupMailInVtiger($searchTerm, $user) {
 		$handler = vtws_getModuleHandlerFromName('Emails', $user);
@@ -35,6 +35,7 @@ class MailManager {
 		$referenceModules = $parentIdFieldInstance->getReferenceList();
 
 		$filteredResult = array();
+		$referenceModuleEntityFieldsArray = null; // モジュールが無いときは未定義（null）、または前のモジュールの値のままだった
 		foreach($referenceModules as $referenceModule) {
 			$referenceModuleHandler = vtws_getModuleHandlerFromName($referenceModule, $user);
 			$referenceModuleMeta = $referenceModuleHandler->getMeta();
@@ -42,6 +43,10 @@ class MailManager {
 			$referenceModuleModel = Vtiger_Module_Model::getInstance($referenceModule);
 			if($referenceModuleModel){
 				$referenceModuleEntityFieldsArray = $referenceModuleModel->getNameFields();
+			}
+			if ($referenceModuleEntityFieldsArray === null) {
+				// 以前も null を array_merge() に渡した時点で止まっていた
+				throw new TypeError('array_merge(): Argument #2 must be of type array, null given');
 			}
 			$searchFieldList = array_merge($referenceModuleEmailFields, $referenceModuleEntityFieldsArray);
 			if(!empty($searchFieldList) && !empty($referenceModuleEmailFields)) {
@@ -72,14 +77,19 @@ class MailManager {
 					}
 				}else{
 					$result = vtws_query("select $searchFieldListString from $referenceModule $where;", $user);
+					if (!is_array($result)) {
+						$result = array(); // 文字列のときは foreach で何もしていなかった
+					}
 				}
 
 
 				foreach($result as $record) {
 					foreach($searchFieldList as $searchField) {
 						if(!empty($record[$searchField])) {
+							/** @var string $recordWsId webservice の id（"12x34" の形） */
+							$recordWsId = $record['id'];
 							$filteredResult[] = array('id'=> $record[$searchField], 'name'=>$record[$searchField]." - ".getTranslatedString($referenceModule),
-													'record'=>$record['id'], 'module'=>$referenceModule);
+													'record'=>$recordWsId, 'module'=>$referenceModule);
 						}
 					}
 				}

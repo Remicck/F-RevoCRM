@@ -97,51 +97,58 @@ class MailManager_ComposeEmail_View extends Vtiger_ComposeEmail_View {
 		if ($sourceRecordId) {
 			$sourceRecordModel = Vtiger_Record_Model::getInstanceById($sourceRecordId);
 			if ($sourceRecordModel->get('email_flag') === 'SAVED') {
-				$selectIds = explode('|', $sourceRecordModel->get('parent_id'));
+				$parentIdValue = $sourceRecordModel->get('parent_id');
+				// 値が無い（null）ときも explode() は空文字と同じ結果になる
+				$selectIds = explode('|', is_string($parentIdValue) ? $parentIdValue : '');
 			}
 		}
 
 		$fallBack = false;
 		if (!empty($selectedFields)) {
 			if ($request->get('emailSource') == 'ListView') {
+				$emailValue = null; // 最初に値が見つかるまでは未定義（null）のままだった
+				$moduleLabel = null; // 最初に値が見つかるまでは未定義（null）のままだった
 				foreach ($selectIds as $recordId) {
 					$sourceModule = getSalesEntityType($recordId);
+					// getInstanceById() は必ずオブジェクトを返す（以前の if ($recordModel) は常に真だった）
 					$recordModel = Vtiger_Record_Model::getInstanceById($recordId, $sourceModule);
-					if ($recordModel) {
-						if ($recordModel->get('emailoptout')) {
-							continue;
-						}
-						foreach ($selectedFields as $selectedFieldJson) {
-							$selectedFieldInfo = Zend_Json::decode($selectedFieldJson);
-							if (!empty($selectedFieldInfo['basefield'])) {
-								$refField = $selectedFieldInfo['basefield'];
-								$refModule = getTabModuleName($selectedFieldInfo['module_id']);
-								$fieldName = $selectedFieldInfo['field'];
-								$refFieldValue = $recordModel->get($refField);
-								if (!empty($refFieldValue)) {
-									try {
-										$refRecordModel = Vtiger_Record_Model::getInstanceById($refFieldValue, $refModule);
-										$emailValue = $refRecordModel->get($fieldName);
-										$moduleLabel = $refModule;
-									} catch (Exception $e) {
-										continue;
-									}
+					if ($recordModel->get('emailoptout')) {
+						continue;
+					}
+					foreach ($selectedFields as $selectedFieldJson) {
+						/** @var array{field: string, field_id: int|string, module_id: int|string, basefield?: string|null} $selectedFieldInfo SelectEmailFields.tpl（一覧から複数選んだとき）の JSON */
+						$selectedFieldInfo = Zend_Json::decode($selectedFieldJson);
+						if (!empty($selectedFieldInfo['basefield'])) {
+							$refField = $selectedFieldInfo['basefield'];
+							$refModule = getTabModuleName($selectedFieldInfo['module_id']);
+							$fieldName = $selectedFieldInfo['field'];
+							$refFieldValue = $recordModel->get($refField);
+							if (!empty($refFieldValue)) {
+								try {
+									$refRecordModel = Vtiger_Record_Model::getInstanceById($refFieldValue, $refModule);
+									$emailValue = $refRecordModel->get($fieldName);
+									$moduleLabel = $refModule;
+								} catch (Exception $e) {
+									continue;
 								}
-							} else {
-								$fieldName = $selectedFieldInfo['field'];
-								$emailValue = $recordModel->get($fieldName);
-								$moduleLabel = $sourceModule;
 							}
-							if (!empty($emailValue)) {
-								$to[] = $emailValue;
-								$toMailInfo[$recordId][] = $emailValue;
-								$toMailNamesList[$recordId][] = array('label' => decode_html($recordModel->get('label')) . ' : ' . vtranslate('SINGLE_' . $moduleLabel, $moduleLabel), 'value' => $emailValue);
-							}
+						} else {
+							$fieldName = $selectedFieldInfo['field'];
+							$emailValue = $recordModel->get($fieldName);
+							$moduleLabel = $sourceModule;
+						}
+						if (!empty($emailValue)) {
+							$to[] = $emailValue;
+							$toMailInfo[$recordId][] = $emailValue;
+							/** @var string|null $recordLabel レコードのラベル */
+							$recordLabel = $recordModel->get('label');
+							$toMailNamesList[$recordId][] = array('label' => decode_html($recordLabel) . ' : ' . vtranslate('SINGLE_' . $moduleLabel, $moduleLabel), 'value' => $emailValue);
 						}
 					}
 				}
 			} else {
 				foreach ($selectedFields as $selectedFieldJson) {
+					/** @var array{record: int|string, field_value: string, record_label: string, field_id: int|string, module_id: int|string}|null $selectedFieldInfo SelectEmailFields.tpl の JSON（JSON でないときは null） */
 					$selectedFieldInfo = Zend_Json::decode($selectedFieldJson);
 					if ($selectedFieldInfo) {
 						$to[] = $selectedFieldInfo['field_value'];
@@ -173,6 +180,7 @@ class MailManager_ComposeEmail_View extends Vtiger_ComposeEmail_View {
 					}
 					if ($selectedFields) {
 						foreach ($selectedFields as $field) {
+							/** @var string|null $value メールアドレスの項目の値 */
 							$value = $recordModel->get($field);
 							$emailOptOutValue = $recordModel->get('emailoptout');
 							if (!empty($value) && (!$emailOptOutValue)) {

@@ -313,7 +313,9 @@ class MailManager_Connector_Connector {
 		// Optimization to avoid trigger for ever mail open (with interval specified)
 		$lastClearTimeFromSession = false;
 		if ($interval && isset($_SESSION) && isset($_SESSION['mailmanager_clearDBCacheIntervalLast'])) {
-			$lastClearTimeFromSession = intval($_SESSION['mailmanager_clearDBCacheIntervalLast']);
+			/** @var int $lastClearTime 下で strtotime("now") の値を保存している */
+			$lastClearTime = $_SESSION['mailmanager_clearDBCacheIntervalLast'];
+			$lastClearTimeFromSession = intval($lastClearTime);
 			if (($timenow - $lastClearTimeFromSession) < ($timenow - $interval)) {
 				$interval = false; 
 			}

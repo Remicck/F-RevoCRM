@@ -18,7 +18,7 @@ class MailManager_MassActionAjax_View extends Vtiger_MassActionAjax_View {
 	}
     
     /**
-     * @return array<string, array<int|string, array<string, Vtiger_Field_Model>>>
+     * @return array<string, array<int|string, array<string, Vtiger_Field_Model>>>|null モジュールが無いときは未定義変数（null）を返していた
      */
     protected function getEmailFieldsInfo(Vtiger_Request $request) {
 		$sourceModules = Array();
@@ -35,6 +35,12 @@ class MailManager_MassActionAjax_View extends Vtiger_MassActionAjax_View {
 		}
 
 		$totalRecordCount = 0;
+		// 以下はモジュールが無いとき・条件に合わないときは未定義（null）、または前のモジュールの値のままだった
+		$emailFieldsInfo = null;
+		$recipientPrefModel = null;
+		$recipientPrefs = null;
+		$emailFields = null;
+		$recordIds = null;
 
 		foreach ($sourceModules as $sourceModule) {
 			$emailFieldsInfo = array();
@@ -43,7 +49,7 @@ class MailManager_MassActionAjax_View extends Vtiger_MassActionAjax_View {
 
 			if ($recipientPrefModel)
 				$recipientPrefs = $recipientPrefModel->getPreferences();
-			$moduleEmailPrefs = $recipientPrefs[$moduleModel->getId()];
+			$moduleEmailPrefs = $recipientPrefs[$moduleModel->getId()] ?? null;
 			$emailFields = $moduleModel->getFieldsByType('email');
 			$accesibleEmailFields = array();
 

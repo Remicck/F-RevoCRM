@@ -226,7 +226,12 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 		
 		$isConnected = true;
 		$mailBox = null;
-		$scannerOldInfo = new Vtiger_MailScannerInfo($this->get('scannerOldName'));
+		$scannerOldName = $this->get('scannerOldName');
+		if ($scannerOldName !== null && !is_string($scannerOldName)) {
+			// 画面（Step1.tpl の hidden）からは名前の文字列が送られる
+			throw new Exception('Invalid scanner name');
+		}
+		$scannerOldInfo = new Vtiger_MailScannerInfo($scannerOldName);
 
 		if(!$scannerOldInfo->compare($scannerLatestInfo)) {
             vimport('~~modules/Settings/MailConverter/handlers/MailBox.php');
@@ -360,8 +365,10 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery('SELECT * FROM vtiger_mailscanner WHERE scannerid = ?', array($recordId));
 		if ($db->num_rows($result)) {
+			$rowData = $db->query_result_rowdata($result);
+			if ($rowData === false) return false; // 件数がある結果なので起きない
 			$recordModel = self::getCleanInstance();
-			$recordModel->setData($db->query_result_rowdata($result));
+			$recordModel->setData($rowData);
 			/** @var string|null $password vtiger_mailscanner.password の値 */
 			$password = $recordModel->get('password');
             return $recordModel->set('password', $recordModel->__crypt($password,false));
@@ -384,6 +391,7 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
 		$recordModelsList = array();
 		for ($i=0; $i<$numOfRows; $i++) {
 			$rowData = $db->query_result_rowdata($result, $i);
+			if ($rowData === false) continue; // 件数の範囲内なので起きない
 			$recordModel = new self();
 			$recordModelsList[$rowData['scannerid']] = $recordModel->setData($rowData)->setModule($moduleModel);
 		}
@@ -437,7 +445,9 @@ class Settings_MailConverter_Record_Model extends Settings_Vtiger_Record_Model {
             return 'Disabled';
         }
         else if($fieldName == 'time_zone') {
-            return Settings_MailConverter_Field_Model::$timeZonePickListValues[$value];
+            /** @var string|null $timeZone vtiger_mailscanner.time_zone の値 */
+            $timeZone = $value;
+            return Settings_MailConverter_Field_Model::$timeZonePickListValues[$timeZone];
         }
         return $value;
     }

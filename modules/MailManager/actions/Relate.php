@@ -15,16 +15,16 @@ require_once 'modules/MailManager/MailManager.php';
 class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 
 	/**
-	 * @param int|string $foractionid 親クラス（Vtiger_MailScannerAction）とそろえた引数。使わない
+	 * 親クラス（Vtiger_MailScannerAction）のコンストラクタは呼ばない
 	 */
-	public function __construct($foractionid = 0) {
+	public function __construct() {
 	}
 
 	/**
 	 * Create new Email record (and link to given record) including attachments
 	 * @global Users $current_user
 	 * @global PearDataBase $db
-	 * @param  MailManager_Message_Model $mailrecord
+	 * @param  MailManager_Message_Model|null $mailrecord フォルダの指定が無いときの MailManager_Relation_View からは null
 	 * @param string|null $module
 	 * @param CRMEntity $linkfocus
 	 * @return int|string|false|null
@@ -37,6 +37,10 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 		$meta = $handler->getMeta();
 		if ($meta->hasWriteAccess() != true) {
 			return false;
+		}
+		if ($mailrecord === null) {
+			// メールが無いときは、以前も下の getBodyHTML() を呼んだ時点で止まっていた
+			throw new Error('Call to a member function getBodyHTML() on null');
 		}
 		$mailBoxModel = MailManager_Mailbox_Model::activeInstance();
 		$username = $mailBoxModel->username();
@@ -149,7 +153,7 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	/**
 	 *
 	 * @global Users $current_user
-	 * @param MailManager_Message_Model $mailrecord
+	 * @param MailManager_Message_Model|null $mailrecord フォルダの指定が無いときの MailManager_Relation_View からは null
 	 * @param int|string $linkto
 	 * @return array{record: int|string|null, module: string|null, label: string|null, detailviewlink: string}
 	 */
@@ -157,13 +161,18 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 		$instance = new self();
 
 		$modulename = getSalesEntityType($linkto);
+		if ($modulename === null) {
+			// レコードが無いときは、以前も CRMEntity::getInstance() で止まっていた
+			throw new Exception('Record not found: ' . $linkto);
+		}
 		$linkfocus = CRMEntity::getInstance($modulename);
 		$linkfocus->retrieve_entity_info($linkto, $modulename);
 		$linkfocus->id = $linkto;
 
 		$emailid = $instance->__CreateNewEmail($mailrecord, $modulename, $linkfocus);
 
-		if (!empty($emailid)) {
+		// メールが無いときは __CreateNewEmail() で止まるか、Emails の書き込み権限が無く false が返る
+		if (!empty($emailid) && $mailrecord !== null) {
 			MailManager::updateMailAssociation($mailrecord->uniqueid(), $emailid, $linkfocus->id);
 			// To add entry in ModTracker for email relation
 			relateEntities($linkfocus, $modulename, $linkto, 'Emails', $emailid);
@@ -208,10 +217,15 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	 * @return array{record: int|string|null, module: string|null, label: string|null, detailviewlink: string}|null
 	 */
 	public static function getSalesEntityInfo($crmid) {
+		if ($crmid === null) {
+			// crmid が NULL の行は無いので、問い合わせても見つからない
+			return null;
+		}
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery("SELECT setype FROM vtiger_crmentity WHERE crmid=? AND deleted=0", array($crmid));
 		if ($db->num_rows($result)) {
-			$modulename = $db->query_result($result, 0, 'setype');
+			// setype は NOT NULL の列
+			$modulename = (string) $db->query_result($result, 0, 'setype');
 			$recordlabels = getEntityName($modulename, array($crmid));
 			return self::buildDetailViewLink($modulename, $crmid, $recordlabels[$crmid]);
 		}
@@ -234,7 +248,7 @@ class MailManager_Relate_Action extends Vtiger_MailScannerAction {
 	/**
 	 * Related an attachment to a Email record
 	 * @global PearDataBase $db
-	 * @param int $crmId
+	 * @param int|string $crmId
 	 * @param int $attachId
 	 * @return void
 	 */

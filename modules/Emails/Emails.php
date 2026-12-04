@@ -608,7 +608,7 @@ class Emails extends CRMEntity {
 		$query = ' ';
 		$tabId = getTabid($module);
 		if ($is_admin == false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2]
-				== 1 && $defaultOrgSharingPermission[$tabId] == 3) {
+				== 1 && $defaultOrgSharingPermission[(int) $tabId] == 3) { // キーは整数（モジュールが無い null のときはどちらも存在しないキー）
 			$tableName = 'vt_tmp_u' . $user->id;
 			$sharingRuleInfoVariable = $module . '_share_read_permission';
 			$sharingRuleInfo = isset($$sharingRuleInfoVariable) ? $$sharingRuleInfoVariable : null;
@@ -722,7 +722,7 @@ class Emails extends CRMEntity {
 	 * @param - $mailid
 	 */
 	/**
-	 * @param int|string $mailid
+	 * @param int|string|null $mailid
 	 * @return void
 	 */
 	function setEmailAccessCountValue($mailid) {

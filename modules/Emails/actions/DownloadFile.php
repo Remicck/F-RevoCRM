@@ -53,7 +53,15 @@ class Emails_DownloadFile_Action extends Vtiger_Action_Controller {
                 }
                 $disk_file_size = filesize($filepath.$saved_filename);
                 $filesize = $disk_file_size + ($disk_file_size % 1024);
-                $fileContent = fread(fopen($filepath.$saved_filename, "r"), $filesize);
+                $fp = fopen($filepath.$saved_filename, "r");
+                // 開けない・空のファイルは、以前も fread() で止まっていた
+                if ($fp === false) {
+                    throw new TypeError('fread(): Argument #1 ($stream) must be of type resource, false given');
+                }
+                if ($filesize < 1) {
+                    throw new ValueError('fread(): Argument #2 ($length) must be greater than 0');
+                }
+                $fileContent = fread($fp, $filesize);
 
                 header("Content-type: $fileType");
                 header("Pragma: public");

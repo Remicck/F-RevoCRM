@@ -118,10 +118,20 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 				// 以前は new MailManager_Draft_View() の connectorWithModel() で作っていた（新しいインスタンスでは必ず下の値になる）
 				$this->mConnector = MailManager_Draft_Model::getInstance();
 			} else {
-				if ($this->mConnector) $this->mConnector->close();
+				if ($this->mConnector instanceof MailManager_Connector_Connector) {
+					$this->mConnector->close();
+				} elseif ($this->mConnector) {
+					// 下書きの Connector には close() が無く、以前もここで止まっていた
+					throw new Error('Call to undefined method MailManager_Draft_Model::close()');
+				}
 
 				$model = $this->getMailboxModel();
-				$this->mConnector = MailManager_Connector_Connector::connectorWithModel($model, $folder);
+				if ($folder !== null && !is_scalar($folder)) {
+					// 画面からはフォルダ名の文字列が送られる
+					throw new Exception('Invalid folder');
+				}
+				// sprintf() の %s に渡しており、文字列にしても同じ値になる
+				$this->mConnector = MailManager_Connector_Connector::connectorWithModel($model, (string) $folder);
 			}
 			$this->mFolder = $folder;
 		}
@@ -133,10 +143,27 @@ abstract class MailManager_Abstract_View extends Vtiger_Index_View {
 	 * @return void
 	 */
 	public function closeConnector() {
-		if ($this->mConnector) {
+		if ($this->mConnector instanceof MailManager_Connector_Connector) {
 			$this->mConnector->close();
 			$this->mConnector = false;
+		} elseif ($this->mConnector) {
+			// 下書きの Connector には close() が無く、以前もここで止まっていた
+			throw new Error('Call to undefined method MailManager_Draft_Model::close()');
 		}
+	}
+
+	/**
+	 * メールサーバーへの Connector を返す
+	 * 下書きフォルダ（MailManager_Draft_Model）にはメールサーバー用のメソッドが無く、以前も呼び出した時点で止まっていた
+	 * @param mixed $folder - Name of the folder（リクエストの値）
+	 * @return MailManager_Connector_Connector
+	 */
+	protected function getMailServerConnector($folder='') {
+		$connector = $this->getConnector($folder);
+		if (!($connector instanceof MailManager_Connector_Connector)) {
+			throw new Error('Call to undefined method MailManager_Draft_Model on mail server operation');
+		}
+		return $connector;
 	}
 }
 ?>

@@ -25,7 +25,7 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 
 		if ('open' == $this->getOperationArg($request)) {
 			$foldername = $request->get('_folder');
-			$connector = $this->getConnector($foldername);
+			$connector = $this->getMailServerConnector($foldername);
 
 			$folder = $connector->folderInstance($foldername);
 			$connector->markMailRead($request->get('_msgno'));
@@ -36,7 +36,8 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 			$viewer = $this->getViewer($request);
 			$viewer->assign('FOLDER', $folder);
 			$viewer->assign('MAIL', $mail);
-			$viewer->assign('USERNAME', $this->mMailboxModel->mUsername);
+			// getConnector() で読み込み済みの MailManager_Mailbox_Model を返す
+			$viewer->assign('USERNAME', $this->getMailboxModel()->mUsername);
 			$viewer->assign('ATTACHMENTS', $mail->attachments(false));
 			$body = $mail->body();
 			$inlineAttachments = $mail->inlineAttachments();
@@ -69,7 +70,7 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 		} else if ('mark' == $this->getOperationArg($request) && $request->validateWriteAccess()) {
 
 			$foldername = $request->get('_folder');
-			$connector = $this->getConnector($foldername);
+			$connector = $this->getMailServerConnector($foldername);
 
 			$folder = $connector->folderInstance($foldername);
 			$connector->updateFolder($folder, SA_UNSEEN);
@@ -104,7 +105,7 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 			$foldername = $request->get('_folder');
 
 			$moveToFolder = $request->get('_moveFolder');
-			$connector = $this->getConnector($foldername);
+			$connector = $this->getMailServerConnector($foldername);
 			$connector->moveMail($msg_no, $moveToFolder);
 
 			$response->setResult(array('folder' => $foldername,'status'=>true));
@@ -118,6 +119,8 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 			$to_string = rtrim($request->get('to'), ',');
 			$connector = $this->getConnector('__vt_drafts');
 			$status = null; // 宛先が無いときは未定義（null）のままだった
+			$parentIds = null; // 関連先が見つかるまでは未定義（null）のままだった
+			$relateto = null; // 関連先が見つかるまでは未定義（null）のままだった
 
 			if (!empty($to_string)) {
 				$toArray = explode(',', $to_string);
@@ -155,12 +158,12 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 					$subject   = $request->get('subject');
 					$body      = $request->get('body');
 
-					if($relateto[1]!= NULL && $relateto[0] != '19') {
+					if($relateto !== null && $relateto[1]!= NULL && $relateto[0] != '19') {
 						$entityId = $relateto[1];
 						$parent_module = getSalesEntityType($entityId);
 						$description = getMergedDescription($body,$entityId,$parent_module);
 					} else {
-						if($relateto[0] == '19') $parentIds = $relateto[1].'@-1';
+						if($relateto !== null && $relateto[0] == '19') $parentIds = $relateto[1].'@-1';
 						$description = $body;
 					}
 
@@ -189,7 +192,9 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 
 					if(is_array($attachments)) {
 						foreach($attachments as $attachment) {
-							$fileNameWithPath = vglobal('root_directory').$attachment['path'].$attachment['fileid']."_".$attachment['attachment'];
+							/** @var string $root_directory config.inc.php の文字列 */
+							$root_directory = vglobal('root_directory');
+							$fileNameWithPath = $root_directory.$attachment['path'].$attachment['fileid']."_".$attachment['attachment'];
 							if(is_file($fileNameWithPath)) {
 								$mailer->AddAttachment($fileNameWithPath, $attachment['attachment']);
 							}
@@ -220,7 +225,8 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 							$email->save('Emails');
 						}
 
-						$realid = explode("@", $parentIds);
+						// 関連先が無い（null）ときも explode() は空文字と同じ結果になる
+						$realid = explode("@", (string) $parentIds);
 						$mycrmid = $realid[0];
 						$params = array($mycrmid, $email->id);
 
@@ -255,7 +261,7 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 				$mail->readFromDB($request->get('_muid'));
 				$attachment = $mail->attachments(true, $attachmentName, $attachmentId);
 				//As we are sending attachment name, it will return only that attachment details
-				if($attachment[0]['data']) {
+				if($attachment !== false && $attachment[0]['data']) {
 					header("Content-type: application/octet-stream");
 					header("Pragma: public");
 					header("Cache-Control: private");
@@ -300,7 +306,7 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 			$messageId = $request->get('messageid');
 			$folderName = $request->get('folder');
 
-			$connector = $this->getConnector($folderName);
+			$connector = $this->getMailServerConnector($folderName);
 			$mail = $connector->openMail($messageId, $folderName);
 			$attachments = $mail->attachments(true);
 
@@ -309,6 +315,7 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 			$draftId = $draftConnector->saveDraft($request);
 
 			$inline_cid = null; // インライン添付が無いときは未定義（null）のままだった
+			$body = ''; // 以前は未定義（null）の本文を置き換えていた（結果は空文字で、使っていない）
 			$attachmentInfo = null; // 保存する添付が無いときは未定義（null）のままだった
 			if(is_array($inlineAttachments)) {
 				foreach($inlineAttachments as $index => $att) {
@@ -316,7 +323,7 @@ class MailManager_Mail_View extends MailManager_Abstract_View {
 					$attch_name = imap_utf8((string) $att['filename']);
 					$id = $mail->muid();
 					$src = "index.php?module=MailManager&view=Index&_operation=mail&_operationarg=attachment_dld&_muid=$id&_atname=$attch_name";
-					$body = preg_replace('/cid:'.$cid.'/', $src, $body);
+					$body = preg_replace('/cid:'.$cid.'/', $src, (string) $body); // null は空文字と同じに扱われていた
 					$inline_cid[$attch_name] = $cid;
 				}
 			}

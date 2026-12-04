@@ -63,6 +63,7 @@ function send_mail($module,$to_email,$from_name,$from_email,$subject,$contents,$
 	//if the newly defined from email field is set, then use this email address as the from address
 	//and use the username as the reply-to address
 	$cachedFromEmail = VTCacheUtils::getOutgoingMailFromEmailAddress();
+	$from_email_field = null; // キャッシュがあるときは未定義（null）のままだった
 	if($cachedFromEmail === null) {
 		$query = "select from_email_field from vtiger_systems where server_type=?";
 		$params = array('email');
@@ -312,9 +313,12 @@ function setMailServerProperties($mail)
 	$adb->println("Inside the function setMailServerProperties");
 
 	$res = $adb->pquery("select * from vtiger_systems where server_type=?", array('email'));
+	// リクエストに server だけがあるときは、以下は未定義（null）のままだった
+	$username = null;
+	$password = null;
 	if(isset($_REQUEST['server'])) {
 		$server = $_REQUEST['server'];
-	} else if(!isset($_REQUEST['server'])) {
+	} else { // 以前の else if(!isset($_REQUEST['server'])) は常に真だった
 		$server = $adb->query_result($res,0,'server');
 	}
 
@@ -442,6 +446,7 @@ function setCCAddress($mail,$cc_mod,$cc_val)
 	global $adb;
 	$adb->println("Inside the functin setCCAddress");
 
+	$method = null; // cc・bcc 以外のときは未定義（null）のままだった
 	if($cc_mod == 'cc')
 		$method = 'AddCC';
 	if($cc_mod == 'bcc')
@@ -458,8 +463,13 @@ function setCCAddress($mail,$cc_mod,$cc_val)
 				$cc_name = $name_addr_pair[0];
 				$addr = trim($name_addr_pair[1],">");
 			}
-			if($ccmail[$i] != '')
+			if($ccmail[$i] != '') {
+				if ($method === null) {
+					// 以前も未定義のメソッド名で呼び出した時点で止まっていた
+					throw new Error('Method name must be a string');
+				}
 				$mail->$method($addr,$cc_name);
+			}
 		}
 	}
 }
@@ -496,6 +506,11 @@ function getParentMailId($parentmodule,$parentid)
 {
 	global $adb;
 	$adb->println("Inside the function getParentMailId. \n parent module and id => ".$parentmodule."&".$parentid);
+	// Contacts・Accounts 以外のときは未定義（null）のままで、問い合わせが失敗して query_result() で止まっていた
+	$tablename = '';
+	$idname = '';
+	$first_email = '';
+	$second_email = '';
 
 		if($parentmodule == 'Contacts')
 		{

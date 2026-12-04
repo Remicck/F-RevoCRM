@@ -24,6 +24,7 @@ class MailManager_UploadFileXHR extends qqUploadedFileXhr {
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 
 		if(!MailManager::checkModuleWriteAccessForCurrentUser('Documents')) {
+			$currentModule = null; // 以前から未定義の変数（null）を渡していた
 			$errorMessage = getTranslatedString('LBL_WRITE_ACCESS_FOR', $currentModule)." ".getTranslatedString('Documents')." ".getTranslatedString('LBL_MODULE_DENIED', $currentModule);
 			return array('success'=>true, 'error'=>$errorMessage);
 		}
@@ -120,7 +121,10 @@ class MailManager_UploadFileForm extends qqUploadedFileForm {
 		global $root_directory;
 		if(is_file($root_directory."/".$path)) {
 			return true;
-		} else if(move_uploaded_file($_FILES['qqfile']['tmp_name'], $path)) {
+		}
+		/** @var array{tmp_name: string} $uploadedFile アップロードされたファイルの情報 */
+		$uploadedFile = $_FILES['qqfile'];
+		if(move_uploaded_file($uploadedFile['tmp_name'], $path)) {
 			return true;
 		}
 		return false;

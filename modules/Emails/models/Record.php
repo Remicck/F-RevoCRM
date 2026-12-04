@@ -76,6 +76,8 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		$toEmailInfoValue = $this->get('toemailinfo');
 		$toEmailInfo = array_filter($toEmailInfoValue);
 		$emailsInfo = array();
+		// 下の送信処理では、このループの最後のキーを $id として使っている（宛先の情報が無いときは未定義（null）のままだった）
+		$id = null;
 		foreach ($toEmailInfo as $id => $emails) {
 			foreach($emails as $key => $value){
 				array_push($emailsInfo, $value);
@@ -131,7 +133,8 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 			$description = $rawDescription;
 			$subject = $rawSubject;
 			$parentModule = $this->getEntityType($id);
-			if ($parentModule) {
+			// $id が無い（null）ときは getEntityType() が空文字を返すので、$id !== null は常に成り立つ
+			if ($parentModule && $id !== null) {
 				$currentLanguage = Vtiger_Language_Handler::getLanguage();
 				$moduleLanguageStrings = Vtiger_Language_Handler::getModuleStringsFromFile($currentLanguage,$parentModule);
 				vglobal('mod_strings', $moduleLanguageStrings['languageStrings']);
@@ -177,7 +180,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
                 $mailer->AddAddress($email);
             }
             $mailer->Body = $description;
-            if ($parentModule) {
+            if ($parentModule && $id !== null) { // $id !== null は上と同じく常に成り立つ
                 $mailer->Body = $this->convertUrlsToTrackUrls($mailer->Body, $id);;
                 $mailer->Body .= $this->getTrackImageDetails($id, $this->isEmailTrackEnabled());
             }
@@ -265,6 +268,10 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 					$message = str_replace("\n", "\r\n", $mailString);
 					if (function_exists('mb_convert_encoding')) {
 						$folderName = mb_convert_encoding($folderName, "UTF7-IMAP", "UTF-8");
+					}
+					if ($connector->mBox === false || $connector->mBox === null) {
+						// 接続できなかったときは、以前も imap_append() で止まっていた
+						throw new TypeError('imap_append(): Argument #1 ($imap) must be of type IMAP\\Connection, ' . get_debug_type($connector->mBox) . ' given');
 					}
 					imap_append($connector->mBox, $connector->mBoxUrl.$folderName, $message, "\\Seen");
 				}
@@ -639,7 +646,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param int|string|null $id 無いときは空文字を返す
 	 * @return string|null
 	 */
 	function getEntityType($id) {
@@ -777,7 +784,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * @param string $content
-	 * @param int|string $crmid
+	 * @param int|string|null $crmid 送信先が無いとき（send() の宛先の情報が無いとき）は null
 	 * @param string $type
 	 * @return string
 	 */
@@ -816,7 +823,7 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param int|string $parentId
+	 * @param int|string|null $parentId
 	 * @param string|false $redirectUrl
 	 * @param string|false $linkName
 	 * @return string

@@ -496,6 +496,10 @@ class Vtiger_MailScannerRule {
                 if($actionid == '') {
             $action = new Vtiger_MailScannerAction($actionid);
             }
+            if ($action === false) {
+                // 処理が読み込まれていないときは、以前も下の代入で止まっていた
+                throw new Error('Attempt to assign property "scannerid" on false');
+            }
             $action->scannerid = $this->scannerid;
             $action->update($this->ruleid, $actiontext);
         }

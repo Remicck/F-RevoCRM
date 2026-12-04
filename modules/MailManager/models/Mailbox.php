@@ -45,7 +45,8 @@ class MailManager_Mailbox_Model {
 	public function decrypt($value) {
 		require_once('include/utils/encryption.php');
 		$e = new Encryption();
-		return $e->decrypt($value);
+		// null は str_replace() などで空文字と同じに扱われていた
+		return $e->decrypt((string) $value);
 	}
 
 	/**

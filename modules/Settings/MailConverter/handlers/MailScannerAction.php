@@ -493,6 +493,7 @@ class Vtiger_MailScannerAction {
 		if(!$current_user) {
 			$current_user = Users::getActiveAdminUser();
 		}
+		/** @var int|string $assignedToId 担当者（ユーザー・グループ）の ID */
 		$assignedToId = $linkfocus->column_fields['assigned_user_id'];
 		if(vtws_getOwnerType($assignedToId) == 'Groups') {
 			$assignedToId = Users::getActiveAdminId();
@@ -586,7 +587,10 @@ class Vtiger_MailScannerAction {
 					Array($basefocus->id, $document->id));
 
 				// Link document to Parent entity - Account/Contact/...
-				list($eid,$junk)=explode('@',$basefocus->column_fields['parent_id']);
+				/** @var string|null $parentIdValue メールの関連先（"12@-1|" の形）。メール以外のレコードでは無い（null） */
+				$parentIdValue = $basefocus->column_fields['parent_id'];
+				// null は explode() で空文字と同じに扱われていた
+				list($eid,$junk)=explode('@',(string) $parentIdValue);
 				$adb->pquery("INSERT INTO vtiger_senotesrel(crmid, notesid) VALUES(?,?)",
 					Array($eid, $document->id));
 
@@ -618,6 +622,10 @@ class Vtiger_MailScannerAction {
 			$this->log("Saved attachement as $saveasfile\n");
 
 			$fh = fopen($saveasfile, 'wb');
+			if ($fh === false) {
+				// 開けないときは、以前も fwrite() で止まっていた
+				throw new TypeError('fwrite(): Argument #1 ($stream) must be of type resource, false given');
+			}
 			fwrite($fh, (string) $filecontent);
 			fclose($fh);
 		}

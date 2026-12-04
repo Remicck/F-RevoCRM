@@ -227,6 +227,10 @@ class Vtiger_MailBox {
 	 * @return Vtiger_MailRecord
 	 */
 	function getMessage($messageid, $fetchbody=true) {
+		if ($this->_imap === false) {
+			// 接続できていないときは、以前も imap_headerinfo() で止まっていた
+			throw new TypeError('imap_headerinfo(): Argument #1 ($imap) must be of type IMAP\Connection, false given');
+		}
 		return new Vtiger_MailRecord($this->_imap, $messageid, $fetchbody);
 	}
 
@@ -253,6 +257,10 @@ class Vtiger_MailBox {
 	 */
 	function close() {
 		if($this->_needExpunge) {
+			if ($this->_imap === false) {
+				// 接続できていないときは、以前も imap_expunge() で止まっていた
+				throw new TypeError('imap_expunge(): Argument #1 ($imap) must be of type IMAP\Connection, false given');
+			}
 			imap_expunge($this->_imap);
 		}
 		$this->_needExpunge = false;
