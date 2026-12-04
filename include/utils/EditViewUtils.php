@@ -104,11 +104,15 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 	$theme_path="themes/".$theme."/";
 	$image_path=$theme_path."images/";
 	$product_Detail = Array();
+	// Products・Services の getDetailsForInventoryModule() からはレコードモデルが渡される。
+	// レコードモデルには CRMEntity のプロパティ（id・mode・object_name・column_fields）が無く、読むと null になる
+	$focusEntity = $focus instanceof CRMEntity ? $focus : null;
+	$focusId = $focusEntity?->id;
 
 	$inventoryModules = getInventoryModules();
 	$taxtype = null;
 	if (in_array($module, $inventoryModules)) {
-		$taxtype = getInventoryTaxType($module, $focus->id);
+		$taxtype = getInventoryTaxType($module, $focusId);
 	}
 
 	$additionalProductFieldsString = $additionalServiceFieldsString = '';
@@ -132,7 +136,7 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 					LEFT JOIN vtiger_products ON vtiger_products.productid=vtiger_inventoryproductrel.productid
 					LEFT JOIN vtiger_service ON vtiger_service.serviceid=vtiger_inventoryproductrel.productid
 					WHERE id=? ORDER BY sequence_no";
-			$params = array($focus->id);
+			$params = array($focusId);
 	}
 	elseif(in_array($module, $lineItemSupportedModules))
 	{
@@ -253,7 +257,7 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 			$product_Detail[$i]['delRow'.$i]="Del";
 		}
 
-		if (in_array($module, $lineItemSupportedModules) || $module === 'Vendors' || (!$focus->mode && $seid)) {
+		if (in_array($module, $lineItemSupportedModules) || $module === 'Vendors' || (!$focusEntity?->mode && $seid)) {
 			$subProductsQuery = 'SELECT vtiger_seproductsrel.crmid AS prod_id, quantity FROM vtiger_seproductsrel
 								 INNER JOIN vtiger_crmentity ON vtiger_crmentity.crmid = vtiger_seproductsrel.crmid
 								 INNER JOIN vtiger_products ON vtiger_products.productid = vtiger_seproductsrel.crmid
@@ -266,7 +270,7 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 			array_push($subParams, 'Products');
 		} else {
 			$subProductsQuery = 'SELECT productid AS prod_id, quantity FROM vtiger_inventorysubproductrel WHERE id=? AND sequence_no=?';
-			$subParams = array($focus->id, $i);
+			$subParams = array($focusId, $i);
 		}
 		$subProductsResult = $adb->pquery($subProductsQuery, $subParams);
 		$subProductsCount = $adb->num_rows($subProductsResult);
@@ -305,7 +309,7 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 		}
 		$product_Detail[$i]['displayname'.$i] = from_html($displayname);
 
-		if($module != 'PurchaseOrder' && $focus->object_name != 'Order') {
+		if($module != 'PurchaseOrder' && $focusEntity?->object_name != 'Order') {
 			$checkpresenceresult = $adb->pquery("SELECT * FROM vtiger_field WHERE fieldname=? AND tabid=?",array("qtyinstock", Vtiger_Functions::getModuleId('Products')));
 			$presence = $adb->query_result($checkpresenceresult,0,'presence');
 			if(in_array($presence, array(0, 2))){
@@ -340,7 +344,7 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 			$product_Detail[$i]['checked_discount_percent'.$i] = ' checked';
 			$product_Detail[$i]['style_discount_percent'.$i] = ' style="visibility:visible"';
 			$product_Detail[$i]['style_discount_amount'.$i] = ' style="visibility:hidden"';
-			$discountTotal = $productTotal*$discount_percent/100;
+			$discountTotal = $productTotal*getInventoryNumericValue($discount_percent)/100;
 		} elseif(!empty($discount_amount)) {
 			$product_Detail[$i]['discount_type'.$i] = "amount";
 			$product_Detail[$i]['discount_amount'.$i] = $discount_amount;
@@ -353,9 +357,9 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 		{
 			$product_Detail[$i]['checked_discount_zero'.$i] = ' checked';
 		}
-		$totalAfterDiscount = $productTotal-$discountTotal;
+		$totalAfterDiscount = $productTotal-getInventoryNumericValue($discountTotal);
 		$totalAfterDiscount = number_format($totalAfterDiscount, $no_of_decimal_places,'.','');
-		$discountTotal = number_format($discountTotal, $no_of_decimal_places,'.','');
+		$discountTotal = number_format(getInventoryNumericValue($discountTotal), $no_of_decimal_places,'.','');
 		$product_Detail[$i]['discountTotal'.$i] = $discountTotal;
 		$product_Detail[$i]['totalAfterDiscount'.$i] = $totalAfterDiscount;
 		$product_Detail[$i]['usageunit'.$i]=$usageunit;
@@ -382,8 +386,15 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 		$regionsList = array();
 		foreach ($tax_details as $taxInfo) {
 			$regionsInfo = array('default' => $taxInfo['percentage']);
-			foreach ($taxInfo['productregions'] as $list) {
-				if (is_array($list['list'])) {
+			// 製品の地域ごとの税率（JSON を配列にしたもの）。配列でないときは、foreach と同じく何もしない
+			$productRegions = is_array($taxInfo['productregions']) ? $taxInfo['productregions'] : array();
+			foreach ($productRegions as $list) {
+				if (is_string($list)) {
+					// 文字列の要素は、元のコードも要素を読むところで止まっていた
+					throw new TypeError('Cannot access offset of type string on string');
+				}
+				// 配列でない要素は、要素を読むと null になる
+				if (is_array($list) && is_array($list['list'] ?? null)) {
 					foreach(array_fill_keys($list['list'], $list['value']) as $key => $value) {
 						$regionsInfo[$key] = $value;
 					}
@@ -399,10 +410,14 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 			$tax_value = 0;
 
 			$tax_value = $tax_details[$tax_count]['percentage'];
-			if($focus->id != '' && $taxtype == 'individual') {
+			if($focusId != '' && $taxtype == 'individual') {
 				$lineItemId = $adb->query_result($result, $i-1, 'lineitem_id');
-				$tax_value = getInventoryProductTaxValue($focus->id, $hdnProductId, $tax_name, $lineItemId);
-				$selectedRegionId = $focus->column_fields['region_id'];
+				$tax_value = getInventoryProductTaxValue($focusId, $hdnProductId, $tax_name, $lineItemId);
+				$selectedRegionId = $focusEntity->column_fields['region_id'];
+				if ($selectedRegionId && !is_int($selectedRegionId) && !is_string($selectedRegionId)) {
+					// 地域 ID（DB の値）は配列のキーに使うので、整数・文字列でない値は止める
+					throw new TypeError('The region id must be of type int|string, '.gettype($selectedRegionId).' given');
+				}
 				if ($selectedRegionId) {
 					$regionsList[$tax_details[$tax_count]['taxid']][$selectedRegionId] = $tax_value;
 				} else {
@@ -431,14 +446,14 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 	$finalDiscount = 0;
 	$product_Detail[1]['final_details']['discount_type_final'] = 'zero';
 
-	$subTotal = ($focus->column_fields['hdnSubTotal'] != '')?$focus->column_fields['hdnSubTotal']:0;
-	$subTotal = number_format($subTotal, $no_of_decimal_places,'.','');
+	$subTotal = ($focusEntity?->column_fields['hdnSubTotal'] != '')?$focusEntity->column_fields['hdnSubTotal']:0;
+	$subTotal = number_format(getInventoryNumericValue($subTotal), $no_of_decimal_places,'.','');
 
 	$product_Detail[1]['final_details']['hdnSubTotal'] = $subTotal;
-	$discountPercent = ($focus->column_fields['hdnDiscountPercent'] != '')?$focus->column_fields['hdnDiscountPercent']:0;
-	$discountAmount = ($focus->column_fields['hdnDiscountAmount'] != '')?$focus->column_fields['hdnDiscountAmount']:0;
+	$discountPercent = ($focusEntity?->column_fields['hdnDiscountPercent'] != '')?$focusEntity->column_fields['hdnDiscountPercent']:0;
+	$discountAmount = ($focusEntity?->column_fields['hdnDiscountAmount'] != '')?$focusEntity->column_fields['hdnDiscountAmount']:0;
     if($discountPercent != '0'){
-        $discountAmount = ($product_Detail[1]['final_details']['hdnSubTotal'] * $discountPercent / 100);
+        $discountAmount = ($product_Detail[1]['final_details']['hdnSubTotal'] * getInventoryNumericValue($discountPercent) / 100);
     }
 
 	//To avoid NaN javascript error, here we assign 0 initially to' %of price' and 'Direct Price reduction'(For Final Discount)
@@ -447,25 +462,25 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
     $product_Detail[1]['final_details']['discount_percentage_final'] = 0;
 	$product_Detail[1]['final_details']['discount_amount_final'] = $discount_amount_final;
 
-	$hdnDiscountPercent = (float) $focus->column_fields['hdnDiscountPercent'];
-	$hdnDiscountAmount	= (float) $focus->column_fields['hdnDiscountAmount'];
+	$hdnDiscountPercent = (float) $focusEntity?->column_fields['hdnDiscountPercent'];
+	$hdnDiscountAmount	= (float) $focusEntity?->column_fields['hdnDiscountAmount'];
 
 	if(!empty($hdnDiscountPercent)) {
-		$finalDiscount = ($subTotal*$discountPercent/100);
+		$finalDiscount = ($subTotal*getInventoryNumericValue($discountPercent)/100);
 		$product_Detail[1]['final_details']['discount_type_final'] = 'percentage';
 		$product_Detail[1]['final_details']['discount_percentage_final'] = $discountPercent;
 		$product_Detail[1]['final_details']['checked_discount_percentage_final'] = ' checked';
 		$product_Detail[1]['final_details']['style_discount_percentage_final'] = ' style="visibility:visible"';
 		$product_Detail[1]['final_details']['style_discount_amount_final'] = ' style="visibility:hidden"';
 	} elseif(!empty($hdnDiscountAmount)) {
-		$finalDiscount = $focus->column_fields['hdnDiscountAmount'];
+		$finalDiscount = $focusEntity?->column_fields['hdnDiscountAmount'];
 		$product_Detail[1]['final_details']['discount_type_final'] = 'amount';
 		$product_Detail[1]['final_details']['discount_amount_final'] = $discountAmount;
 		$product_Detail[1]['final_details']['checked_discount_amount_final'] = ' checked';
 		$product_Detail[1]['final_details']['style_discount_amount_final'] = ' style="visibility:visible"';
 		$product_Detail[1]['final_details']['style_discount_percentage_final'] = ' style="visibility:hidden"';
 	}
-	$finalDiscount = number_format($finalDiscount, $no_of_decimal_places,'.','');
+	$finalDiscount = number_format(getInventoryNumericValue($finalDiscount), $no_of_decimal_places,'.','');
 	$product_Detail[1]['final_details']['discountTotal_final'] = $finalDiscount;
 
 	//To set the Final Tax values
@@ -473,7 +488,7 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 	//suppose user want to change individual to group or vice versa in edit time the we have to show all taxes. so that here we will store all the taxes and based on need we will show the corresponding taxes
 
 	//First we should get all available taxes and then retrieve the corresponding tax values
-	$tax_details = getAllTaxes('available','','edit',$focus->id);
+	$tax_details = getAllTaxes('available','','edit',$focusId);
 	$taxDetails = array();
 
 	for($tax_count=0;$tax_count<php7_count($tax_details);$tax_count++)
@@ -509,7 +524,7 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 		$taxDetails[$taxId]['compoundon']	= Zend_Json::decode(html_entity_decode((string)$tax_details[$tax_count]['compoundon']));
 	}
 
-	$compoundTaxesInfo = getCompoundTaxesInfoForInventoryRecord($focus->id, $module);
+	$compoundTaxesInfo = getCompoundTaxesInfoForInventoryRecord($focusId, $module);
 	//Calculating compound info
 	$taxTotal = 0;
 	foreach ($taxDetails as $taxId => $taxInfo) {
@@ -568,15 +583,15 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 	}
 
 	//To set the Shipping & Handling charge
-	$shCharge = ($focus->column_fields['hdnS_H_Amount'] != '')?$focus->column_fields['hdnS_H_Amount']:0;
-	$shCharge = number_format($shCharge, $no_of_decimal_places,'.','');
+	$shCharge = ($focusEntity?->column_fields['hdnS_H_Amount'] != '')?$focusEntity->column_fields['hdnS_H_Amount']:0;
+	$shCharge = number_format(getInventoryNumericValue($shCharge), $no_of_decimal_places,'.','');
 	$product_Detail[1]['final_details']['shipping_handling_charge'] = $shCharge;
 
 	//To set the Shipping & Handling tax values
 	//calculate S&H tax
 	$shtaxtotal = 0;
 	//First we should get all available taxes and then retrieve the corresponding tax values
-	$shtax_details = getAllTaxes('available','sh','edit',$focus->id);
+	$shtax_details = getAllTaxes('available','sh','edit',$focusId);
 
 	//if taxtype is group then the tax should be same for all products in vtiger_inventoryproductrel table
 	for($shtax_count=0;$shtax_count<php7_count($shtax_details);$shtax_count++)
@@ -586,9 +601,9 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 		$shtax_percent = 0;
 		//if condition is added to call this function when we create PO/SO/Quotes/Invoice from Product module
 		if (in_array($module, $inventoryModules)) {
-			$shtax_percent = getInventorySHTaxPercent($focus->id,$shtax_name);
+			$shtax_percent = getInventorySHTaxPercent($focusId,$shtax_name);
 		}
-		$shtaxamount = $shCharge*$shtax_percent/100;
+		$shtaxamount = $shCharge*getInventoryNumericValue($shtax_percent)/100;
 		$shtaxtotal = $shtaxtotal + $shtaxamount;
 		$product_Detail[1]['final_details']['sh_taxes'][$shtax_count]['taxname']	= $shtax_name;
 		$product_Detail[1]['final_details']['sh_taxes'][$shtax_count]['taxlabel']	= $shtax_label;
@@ -604,13 +619,13 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 	$product_Detail[1]['final_details']['shtax_totalamount'] = $shtaxtotal;
 
 	//To set the Adjustment value
-	$adjustment = ($focus->column_fields['txtAdjustment'] != '')?$focus->column_fields['txtAdjustment']:0;
-	$adjustment = number_format($adjustment, $no_of_decimal_places,'.','');
+	$adjustment = ($focusEntity?->column_fields['txtAdjustment'] != '')?$focusEntity->column_fields['txtAdjustment']:0;
+	$adjustment = number_format(getInventoryNumericValue($adjustment), $no_of_decimal_places,'.','');
 	$product_Detail[1]['final_details']['adjustment'] = $adjustment;
 
 	//To set the grand total
-	$grandTotal = ($focus->column_fields['hdnGrandTotal'] != '')?$focus->column_fields['hdnGrandTotal']:0;
-	$grandTotal = number_format($grandTotal, $no_of_decimal_places,'.','');
+	$grandTotal = ($focusEntity?->column_fields['hdnGrandTotal'] != '')?$focusEntity->column_fields['hdnGrandTotal']:0;
+	$grandTotal = number_format(getInventoryNumericValue($grandTotal), $no_of_decimal_places,'.','');
 	$product_Detail[1]['final_details']['grandTotal'] = $grandTotal;
 
 	$log->debug("Exiting getAssociatedProducts method ...");

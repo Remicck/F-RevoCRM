@@ -133,6 +133,10 @@ function get_user_array($add_blank=true, $status="Active", $assigned_user="",$pr
 	static $user_array = null;
 	if(!$module){
         $module=$_REQUEST['module'];
+		// リクエストのモジュール名（文字列）。無いときは null（getTabid() は null を受け付ける）
+		if ($module !== null && !is_string($module)) {
+			throw new TypeError('The module name must be of type string, '.gettype($module).' given');
+		}
     }
 
 
@@ -219,6 +223,10 @@ function get_group_array($add_blank=true, $status="Active", $assigned_user="",$p
 	static $group_array = null;
 	if(!$module){
         $module=$_REQUEST['module'];
+		// リクエストのモジュール名（文字列）。無いときは null（getTabid() は null を受け付ける）
+		if ($module !== null && !is_string($module)) {
+			throw new TypeError('The module name must be of type string, '.gettype($module).' given');
+		}
     }
 
 	if($group_array == null)
@@ -513,6 +521,10 @@ function getColumnFields($module)
 		if (!$cachedModuleFields) {
             $cachedModuleFields = $cachedEventsFields;
 		} else {
+			if ($cachedEventsFields === false) {
+				// array_merge() に false を渡したときと同じく止める
+				throw new TypeError('array_merge(): Argument #2 must be of type array, bool given');
+			}
             $cachedModuleFields = array_merge($cachedModuleFields, $cachedEventsFields);
         }
     }
@@ -639,7 +651,8 @@ function getActionname($actionid)
 	{
 		include('tabdata.php');
 		/** @var array<int, string> $action_name_array */
-		$actionname= $action_name_array[$actionid];
+		// 該当するアクションが無いときは null（未定義の要素を読んだときと同じ値）
+		$actionname= $action_name_array[$actionid] ?? null;
 	}
 	else
 	{
@@ -2415,6 +2428,10 @@ function getSelectedRecords($input,$module,$idstring,$excludedRecords) {
 	if($idstring == 'relatedListSelectAll') {
 
 		$recordid = vtlib_purify($input['recordid']);
+		// 画面からはレコード ID（文字列）が送られる
+		if (is_array($recordid)) {
+			throw new TypeError('The record id must be of type string, array given');
+		}
 		$result = null;
 		if($module == 'Accounts') {
 			$result = getCampaignAccountIds($recordid);
@@ -2484,6 +2501,10 @@ function getSelectAllQuery($input,$module) {
 	global $adb,$current_user;
 
 	$viewid = vtlib_purify($input['viewname']);
+	// 画面からはリストの ID（文字列）が送られる
+	if (is_array($viewid)) {
+		throw new TypeError('The view id must be of type string, array given');
+	}
 
 	if($module == "Calendar") {
 		$listquery = getListQuery($module);
@@ -2509,6 +2530,10 @@ function getSelectAllQuery($input,$module) {
 
 		if($module == 'Documents') {
 			$folderid = vtlib_purify($input['folderidstring']);
+			// 画面からはフォルダ ID を ; で区切った文字列が送られる
+			if (is_array($folderid)) {
+				throw new TypeError('The folder ids must be of type string, array given');
+			}
 			$folderid = str_replace(';', ',', $folderid);
 			$query .= " AND vtiger_notes.folderid in (".$folderid.")";
 		}
@@ -2599,6 +2624,10 @@ function getExportRecordIds($moduleName, $viewid, $input) {
 
 	$idstring = vtlib_purify($input['idstring']);
 	$export_data = vtlib_purify($input['export_data']);
+	// 画面からは ID を ; で区切った文字列と、出力する範囲の名前（文字列）が送られる
+	if (is_array($idstring) || is_array($export_data)) {
+		throw new TypeError('The export parameters must be of type string, array given');
+	}
 
 	if (in_array($moduleName, getInventoryModules()) && $export_data == 'currentpage') {
 		$queryGenerator = new QueryGenerator($moduleName, $current_user);
@@ -2851,7 +2880,11 @@ function sendMailToUserOnDuplicationPrevention($moduleName, $fieldData, $mailBod
 			$fieldValue = $fieldData[$fieldName];
 
 			switch($fieldModel->getFieldDataType()) {
-				case 'reference'		:	list($refModuleId, $refRecordId) = vtws_getIdComponents($fieldValue);
+				case 'reference'		:	if ($fieldValue !== null && !is_scalar($fieldValue)) {
+												// explode() に渡したときと同じく、文字列にできない値は止める
+												throw new TypeError('The reference value must be of type string, '.gettype($fieldValue).' given');
+											}
+											list($refModuleId, $refRecordId) = vtws_getIdComponents($fieldValue === null ? null : (string) $fieldValue);
 											$fieldValue = Vtiger_Functions::getCRMRecordLabel($refRecordId);
 											break;
 				case 'date'				:

@@ -9,6 +9,27 @@
  **************************************************************************************/
 
 /**
+ * 明細の金額・率の値（DB の数値の列の値・項目の値）を、算術演算や number_format() に渡すための数値にする。
+ * null は 0（number_format() に null を渡したときと同じ）。数値でない値は、元のコードも算術演算や number_format() で
+ * TypeError になっていたので、ここで TypeError にする
+ * @param mixed $value
+ * @return int|float
+ */
+function getInventoryNumericValue($value)
+{
+	if ($value === null) {
+		return 0;
+	}
+	if (is_int($value) || is_float($value)) {
+		return $value;
+	}
+	if (is_string($value) && is_numeric($value)) {
+		return $value + 0;
+	}
+	throw new TypeError('The inventory value must be numeric, '.gettype($value).' given');
+}
+
+/**
  * This function updates the stock information once the product is ordered.
  * Param $productid - product id
  * Param $qty - product quantity in no's
@@ -38,7 +59,7 @@ function updateStk($product_id,$qty,$mode,$ext_prod_arr,$module)
 	$qtyinstk= getProductQtyInStock($product_id);
 	$log->debug("Prd Qty in Stock ".$qtyinstk);
 
-	$upd_qty = $qtyinstk-$qty;
+	$upd_qty = $qtyinstk-getInventoryNumericValue($qty);
 	sendPrdStckMail($product_id,$upd_qty,$prod_name,$qtyinstk,$qty,$module);
 
 	$log->debug("Exiting updateStk method ...");
@@ -491,9 +512,11 @@ function updateInventoryProductRel($entity) {
 	$vtEntityDelta = new VTEntityDelta ();
 	$oldEntity = $vtEntityDelta->getOldValue($moduleName, $entity_id, $statusFieldName);
 	$recordDetails = $entity->getData();
+	// 状態の項目が無いモジュール（項目名が null）や値が無いときは null（未定義の要素を読んだときと同じ値）
+	$recordStatusValue = $recordDetails[$statusFieldName] ?? null;
 	$statusChanged = $vtEntityDelta->hasChanged($moduleName, $entity_id, $statusFieldName);
 	if($statusChanged && $moduleName === 'Invoice') {
-		if($recordDetails[$statusFieldName] == $statusFieldValue) {
+		if($recordStatusValue == $statusFieldValue) {
 			$adb->pquery("UPDATE vtiger_inventoryproductrel SET incrementondel=0 WHERE id=?",array($entity_id));
 			$updateInventoryProductRel_deduct_stock = false;
 			if(empty($update_product_array)) {
@@ -503,7 +526,7 @@ function updateInventoryProductRel($entity) {
 			$updateInventoryProductRel_deduct_stock = false;
 			deductProductsFromStock($entity_id);
 		}
-	} elseif($recordDetails[$statusFieldName] == $statusFieldValue) {
+	} elseif($recordStatusValue == $statusFieldValue) {
 		$updateInventoryProductRel_deduct_stock = false;
 	}
 
@@ -536,7 +559,8 @@ function updateInventoryProductRel($entity) {
 
 	if ($moduleName === 'PurchaseOrder') {
 		$statusFieldName = 'postatus';
-		$statusFieldValue = $recordDetails[$statusFieldName];
+		// 値が無いときは null（未定義の要素を読んだときと同じ値）
+		$statusFieldValue = $recordDetails[$statusFieldName] ?? null;
 
 		if ($statusFieldValue === 'Cancelled') {
 			global $itemQuantitiesList;

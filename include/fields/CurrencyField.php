@@ -222,6 +222,10 @@ class CurrencyField {
         $currencySeparator = $this->currencySeparator;
         $decimalSeparator  = $this->decimalSeparator;
 		$currencyDecimalPlaces = $this->numberOfDecimal;
+		if (is_string($value) && !is_numeric($value)) {
+			// 数値でない文字列は number_format() に渡したときと同じく止める
+			throw new TypeError('number_format(): Argument #1 ($num) must be of type float, string given');
+		}
 		$value = number_format($value, $currencyDecimalPlaces,'.','');
 		if(empty($currencySeparator)) $currencySeparator = ' ';
 		if(empty($decimalSeparator)) $decimalSeparator = ' ';
@@ -488,7 +492,12 @@ class CurrencyField {
 				$decimalSeparator = $user->currency_decimal_separator;
 			}
 
-			$fieldValue = explode(decode_html($decimalSeparator), $value);
+			$decimalSeparatorText = decode_html($decimalSeparator);
+			if ($decimalSeparatorText === '') {
+				// 区切り文字が空のときは explode() と同じく止める
+				throw new ValueError('explode(): Argument #1 ($separator) cannot be empty');
+			}
+			$fieldValue = explode($decimalSeparatorText, $value);
 			if(strlen($fieldValue[1]) <= 1){
 				if(strlen($fieldValue[1]) == 1) {
 					return $value = $fieldValue[0].$decimalSeparator.$fieldValue[1];

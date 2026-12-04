@@ -65,7 +65,7 @@ class FR_JapaneseHolidays {
      * @throws Exception 解析できない場合
      */
     public static function parseOfficialCsv($content) {
-        if (!is_string($content) || trim($content) === '') {
+        if (trim($content) === '') {
             throw new Exception(vtranslate('LBL_CSV_EMPTY', 'Settings:Holidays'));
         }
         // Shift_JIS で公開されているため UTF-8 に変換する（既に UTF-8 の場合はそのまま）

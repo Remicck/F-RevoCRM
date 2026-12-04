@@ -526,6 +526,27 @@ function getListQuery($module, $where = '') {
  * @param int $max_ent
  */
 function setSessionVar($lv_array, $noofrows, $max_ent, $module = '', $related = '') {
+	// 一覧の状態（$_SESSION['lvs'] / $_SESSION['rlvs']）を、入れ子の添字アクセスと同じ動作で読み書きする
+	// （配列ならその値、文字列なら TypeError、それ以外は null）
+	$readSessionOffset = function ($container, $key) {
+		if (is_array($container)) {
+			return $container[$key] ?? null;
+		}
+		if (is_string($container)) {
+			throw new TypeError('Cannot access offset of type string on string');
+		}
+		return null;
+	};
+	// 書き込みの途中の値は、未設定・null・false なら空の配列から作り、それ以外の配列でない値は止める
+	$toWritableArray = function ($value) {
+		if (is_array($value)) {
+			return $value;
+		}
+		if ($value === null || $value === false) {
+			return array();
+		}
+		throw new Error('Cannot use a scalar value as an array');
+	};
 	$start = '';
 	if ($noofrows >= 1) {
 		$lv_array['start'] = 1;
@@ -541,20 +562,32 @@ function setSessionVar($lv_array, $noofrows, $max_ent, $module = '', $related = 
 	if (isset($_REQUEST['start']) && $_REQUEST['start'] != '') {
 		$lv_array['start'] = ListViewSession::getRequestStartPage();
 		$start = ListViewSession::getRequestStartPage();
-	} elseif ($_SESSION['rlvs'][$module][$related]['start'] != '') {
+	} elseif (($relatedStart = $readSessionOffset($readSessionOffset($readSessionOffset($_SESSION['rlvs'] ?? null, $module), $related), 'start')) != '') {
 
 		if ($related != '') {
-			$lv_array['start'] = $_SESSION['rlvs'][$module][$related]['start'];
-			$start = $_SESSION['rlvs'][$module][$related]['start'];
+			$lv_array['start'] = $relatedStart;
+			$start = $relatedStart;
 		}
 	}
 	if (isset($_REQUEST['viewname']) && $_REQUEST['viewname'] != '')
 		$lv_array['viewname'] = vtlib_purify($_REQUEST['viewname']);
 
-	if ($related == '')
-		$_SESSION['lvs'][$_REQUEST['module']] = $lv_array;
-	else
-		$_SESSION['rlvs'][$module][$related] = $lv_array;
+	if ($related == '') {
+		$requestModule = $_REQUEST['module'];
+		if ($requestModule !== null && !is_string($requestModule)) {
+			// 添字にできない値は、元のコードも書き込むところで止まっていた。null は空文字の添字になる
+			throw new TypeError('Illegal offset type');
+		}
+		$listViewState = $toWritableArray($_SESSION['lvs'] ?? null);
+		$listViewState[(string) $requestModule] = $lv_array;
+		$_SESSION['lvs'] = $listViewState;
+	} else {
+		$relatedListState = $toWritableArray($_SESSION['rlvs'] ?? null);
+		$moduleState = $toWritableArray($relatedListState[$module] ?? null);
+		$moduleState[$related] = $lv_array;
+		$relatedListState[$module] = $moduleState;
+		$_SESSION['rlvs'] = $relatedListState;
+	}
 
 	if ($start < ceil($noofrows / $max_ent) && $start != '') {
 		$start = ceil($noofrows / $max_ent);
@@ -743,13 +776,14 @@ function popup_decode_html($str) {
 function textlength_check($field_val) {
 	global $listview_max_textlength, $default_charset;
 	if ($listview_max_textlength && $listview_max_textlength > 0) {
-		$temp_val = preg_replace("/(<\/?)(\w+)([^>]*>)/i", "", $field_val);
+		// null は '' と同じに扱う（組み込み関数に null を渡したときと同じ）
+		$temp_val = preg_replace("/(<\/?)(\w+)([^>]*>)/i", "", (string) $field_val);
 		if (function_exists('mb_strlen')) {
 			if (mb_strlen(decode_html($temp_val)) > $listview_max_textlength) {
 				$temp_val = mb_substr((string) preg_replace("/(<\/?)(\w+)([^>]*>)/i", "", decode_html($field_val)), 0, $listview_max_textlength, $default_charset) . '...';
 			}
-		} elseif (strlen(html_entity_decode($field_val)) > $listview_max_textlength) {
-			$temp_val = substr((string) preg_replace("/(<\/?)(\w+)([^>]*>)/i", "", $field_val), 0, $listview_max_textlength) . '...';
+		} elseif (strlen(html_entity_decode((string) $field_val)) > $listview_max_textlength) {
+			$temp_val = substr((string) preg_replace("/(<\/?)(\w+)([^>]*>)/i", "", (string) $field_val), 0, $listview_max_textlength) . '...';
 		}
 	} else {
 		$temp_val = $field_val;

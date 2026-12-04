@@ -317,7 +317,15 @@ function isPermitted($module,$actionname,$record_id='')
 		return $permission;
 	}
 
+	// モジュール名が無いときは有効なモジュールではないので、下の判定でも "no" になる
+	if($module === null)
+	{
+		$log->debug("Exiting isPermitted method ...");
+		return "no";
+	}
+
 	//Retreiving the Tabid and Action Id
+	// タブの無いモジュール（CustomView など）は null
 	$tabid = getTabid($module);
 	$actionid=getActionid($actionname);
 	$checkModule = $module;
@@ -339,7 +347,8 @@ function isPermitted($module,$actionname,$record_id='')
 		//If no actionid, then allow action is vtiger_tab permission is available
 		if($actionid === '')
 		{
-			if($profileTabsPermission[$tabid] ==0)
+			// 設定が無いときは null（未定義の要素を読んだときと同じ値）
+			if(($profileTabsPermission[$tabid] ?? null) ==0)
 				{
 						$permission = "yes";
 				$log->debug("Exiting isPermitted method ...");
@@ -376,21 +385,27 @@ function isPermitted($module,$actionname,$record_id='')
 			}
 		}
 		//Checking for vtiger_tab permission
-		if($profileTabsPermission[$tabid] !=0)
+		// 設定が無いときは null（未定義の要素を読んだときと同じ値）
+		if(($profileTabsPermission[$tabid] ?? null) !=0)
 		{
 			$permission = "no";
 			$log->debug("Exiting isPermitted method ...");
 			return $permission;
 		}
 		//Checking for Action Permission
-		if(strlen($profileActionPermission[$tabid][$actionid]) <  1 && $profileActionPermission[$tabid][$actionid] == '')
+		// 設定が無いときは null（未定義の要素を読んだときと同じ値）。設定の値は整数なので、
+		// 元の条件（strlen() が 1 未満かつ空文字と等しい）は設定が無いときだけ成り立つ。
+		// タブの無いモジュールは設定も無いので、ここで返る
+		$actionPermission = $profileActionPermission[$tabid][$actionid] ?? null;
+		if($tabid === null || $actionPermission === null)
 		{
 			$permission = "yes";
 			$log->debug("Exiting isPermitted method ...");
 			return $permission;
 		}
 
-		if($profileActionPermission[$tabid][$actionid] != 0 && $profileActionPermission[$tabid][$actionid] != '')
+		// 設定の値は整数なので、空文字との比較（!= ''）は常に成り立つ
+		if($actionPermission != 0)
 		{
 			$permission = "no";
 			$log->debug("Exiting isPermitted method ...");
@@ -428,7 +443,8 @@ function isPermitted($module,$actionname,$record_id='')
 			$recOwnId=$id;
 		}
 		//Retreiving the default Organisation sharing Access
-		$others_permission_id = $defaultOrgSharingPermission[$tabid];
+		// 設定が無いときは null（未定義の要素を読んだときと同じ値）
+		$others_permission_id = $defaultOrgSharingPermission[$tabid] ?? null;
 
 		if($recOwnType == 'Users')
 		{
@@ -607,7 +623,8 @@ function isPermitted($module,$actionname,$record_id='')
 			$permission = "yes";
 		}
 	}else {
-		if($module === 'PDFTemplates' && $profileTabsPermission[$tabid] === 0) {
+		// 設定が無いときは null（未定義の要素を読んだときと同じ値）
+		if($module === 'PDFTemplates' && ($profileTabsPermission[$tabid] ?? null) === 0) {
 			$permission = "yes";
 		}else {
 			$permission = "no";
@@ -957,7 +974,8 @@ $log->debug("Entering getProfileTabsPermission(".$profileid.") method ...");
   // Once that is done, Webmails need to be removed permanently.
   $emailsTabId = getTabid('Emails');
   $webmailsTabid = getTabid('Webmails');
-  if(array_key_exists($emailsTabId, $copy)) {
+  // モジュールが無いとき（null）は、空文字のキーを探すのと同じで見つからない
+  if($emailsTabId !== null && array_key_exists($emailsTabId, $copy)) {
 	  $copy[$webmailsTabid] = $copy[$emailsTabId];
   }
 
@@ -1599,7 +1617,8 @@ function getCombinedUserTabsPermissions($userId)
 	}
 
 	$homeTabid = getTabid('Home');
-	if(!array_key_exists($homeTabid, $userTabPerrArr)) {
+	// モジュールが無いとき（null）は、空文字のキーを探すのと同じで見つからない
+	if($homeTabid === null || !array_key_exists($homeTabid, $userTabPerrArr)) {
 		$userTabPerrArr[$homeTabid] = 0;
 	}
 	$log->debug("Exiting getCombinedUserTabsPermissions method ...");
@@ -1868,6 +1887,19 @@ function constructList($array,$data_type)
 }
 
 /**
+ * user_privileges_*.php の $current_user_groups を返す。sizeof() に渡したときと同じく、定義されていない（null の）ときは TypeError にする
+ * @param list<int>|null $groups
+ * @return list<int>
+ */
+function userPrivilegeGroupsOrFail($groups)
+{
+	if ($groups === null) {
+		throw new TypeError('sizeof(): Argument #1 ($value) must be of type Countable|array, null given');
+	}
+	return $groups;
+}
+
+/**
  * @param string $module
  * @return string
  */
@@ -1898,7 +1930,7 @@ function getListViewSecurityParameter($module)
 						or vtiger_crmentity.smownerid in(select shareduserid from vtiger_tmp_read_user_sharing_per where userid=".$current_user->id." and tabid=".$tabid.")
 						or (";
 
-						if(sizeof($current_user_groups) > 0)
+						if(sizeof($current_user_groups = userPrivilegeGroupsOrFail($current_user_groups)) > 0)
 						{
 							  $sec_query .= " vtiger_groups.groupid in (". implode(",", $current_user_groups) .") or ";
 						}
@@ -1910,7 +1942,7 @@ function getListViewSecurityParameter($module)
 				"or vtiger_crmentity.smownerid in(select vtiger_user2role.userid from vtiger_user2role inner join vtiger_users on vtiger_users.id=vtiger_user2role.userid inner join vtiger_role on vtiger_role.roleid=vtiger_user2role.roleid where vtiger_role.parentrole like '".$current_user_parent_role_seq."::%') " .
 				"or vtiger_crmentity.smownerid in(select shareduserid from vtiger_tmp_read_user_sharing_per where userid=".$current_user->id." and tabid=".$tabid.") or (";
 
-				if(sizeof($current_user_groups) > 0)
+				if(sizeof($current_user_groups = userPrivilegeGroupsOrFail($current_user_groups)) > 0)
 				{
 					$sec_query .= " vtiger_groups.groupid in (". implode(",", $current_user_groups) .") or ";
 				}
@@ -1923,7 +1955,7 @@ function getListViewSecurityParameter($module)
 				"or vtiger_crmentity.smownerid in(select vtiger_user2role.userid from vtiger_user2role inner join vtiger_users on vtiger_users.id=vtiger_user2role.userid inner join vtiger_role on vtiger_role.roleid=vtiger_user2role.roleid where vtiger_role.parentrole like '".$current_user_parent_role_seq."::%') " .
 				"or vtiger_crmentity.smownerid in(select shareduserid from vtiger_tmp_read_user_sharing_per where userid=".$current_user->id." and tabid=".$tabid.") or (";
 
-				if(sizeof($current_user_groups) > 0)
+				if(sizeof($current_user_groups = userPrivilegeGroupsOrFail($current_user_groups)) > 0)
 				{
 					$sec_query .= " vtiger_groups.groupid in (". implode(",", $current_user_groups) .") or ";
 				}
@@ -1938,7 +1970,7 @@ function getListViewSecurityParameter($module)
 
 		$sec_query .= " or (";
 
-		if(sizeof($current_user_groups) > 0)
+		if(sizeof($current_user_groups = userPrivilegeGroupsOrFail($current_user_groups)) > 0)
 		{
 			$sec_query .= " vtiger_groups.groupid in (". implode(",", $current_user_groups) .") or ";
 		}
@@ -1950,7 +1982,7 @@ function getListViewSecurityParameter($module)
 		$sec_query .= " and (vtiger_crmentity.smownerid in($current_user->id) or vtiger_crmentity.smownerid in(select vtiger_user2role.userid from vtiger_user2role inner join vtiger_users on vtiger_users.id=vtiger_user2role.userid inner join vtiger_role on vtiger_role.roleid=vtiger_user2role.roleid where vtiger_role.parentrole like '".$current_user_parent_role_seq."::%') or vtiger_crmentity.smownerid in(select shareduserid from vtiger_tmp_read_user_sharing_per where userid=".$current_user->id." and tabid=".$tabid.") ";
 
 		$sec_query .= " or (";
-				if(sizeof($current_user_groups) > 0)
+				if(sizeof($current_user_groups = userPrivilegeGroupsOrFail($current_user_groups)) > 0)
 				{
 					$sec_query .= " vtiger_groups.groupid in (". implode(",", $current_user_groups) .") or ";
 				}
@@ -1972,7 +2004,7 @@ function getListViewSecurityParameter($module)
 			$condition = null;
 		$sec_query .= " and (vtiger_crmentity.smownerid in($current_user->id) $condition or vtiger_crmentity.smownerid in(select vtiger_user2role.userid from vtiger_user2role inner join vtiger_users on vtiger_users.id=vtiger_user2role.userid inner join vtiger_role on vtiger_role.roleid=vtiger_user2role.roleid where vtiger_role.parentrole like '".$current_user_parent_role_seq."::%')";
 
-		if(sizeof($current_user_groups) > 0)
+		if(sizeof($current_user_groups = userPrivilegeGroupsOrFail($current_user_groups)) > 0)
 		{
 			$sec_query .= " or ((vtiger_groups.groupid in (". implode(",", $current_user_groups) .")))";
 		}
@@ -1985,7 +2017,7 @@ function getListViewSecurityParameter($module)
 		//Adding crteria for group sharing
 		 $sec_query .= " or ((";
 
-				if(sizeof($current_user_groups) > 0)
+				if(sizeof($current_user_groups = userPrivilegeGroupsOrFail($current_user_groups)) > 0)
 				{
 					$sec_query .= " vtiger_groups.groupid in (". implode(",", $current_user_groups) .") or ";
 				}
@@ -1996,7 +2028,7 @@ function getListViewSecurityParameter($module)
 	{
 		$sec_query .= " and (vtiger_crmentity.smownerid in($current_user->id) or vtiger_crmentity.smownerid in(select vtiger_user2role.userid from vtiger_user2role inner join vtiger_users on vtiger_users.id=vtiger_user2role.userid inner join vtiger_role on vtiger_role.roleid=vtiger_user2role.roleid where vtiger_role.parentrole like '".$current_user_parent_role_seq."::%') or vtiger_crmentity.smownerid in(select shareduserid from vtiger_tmp_read_user_sharing_per where userid=".$current_user->id." and tabid=".$tabid.") or (";
 
-				if(sizeof($current_user_groups) > 0)
+				if(sizeof($current_user_groups = userPrivilegeGroupsOrFail($current_user_groups)) > 0)
 				{
 					$sec_query .= " vtiger_groups.groupid in (". implode(",", $current_user_groups) .") or ";
 				}
@@ -2010,7 +2042,7 @@ function getListViewSecurityParameter($module)
 		//Adding crteria for group sharing
 		 $sec_query .= " or (";
 
-				if(sizeof($current_user_groups) > 0)
+				if(sizeof($current_user_groups = userPrivilegeGroupsOrFail($current_user_groups)) > 0)
 				{
 					$sec_query .= " vtiger_groups.groupid in (". implode(",", $current_user_groups) .") or ";
 				}
@@ -2024,7 +2056,7 @@ function getListViewSecurityParameter($module)
 		//Adding crteria for group sharing
 		 $sec_query .= " or ((";
 
-				if(sizeof($current_user_groups) > 0)
+				if(sizeof($current_user_groups = userPrivilegeGroupsOrFail($current_user_groups)) > 0)
 				{
 					$sec_query .= " vtiger_groups.groupid in (". implode(",", $current_user_groups) .") or ";
 				}
@@ -2036,7 +2068,7 @@ function getListViewSecurityParameter($module)
 
 		$sec_query .= " and (vtiger_crmentity.smownerid in($current_user->id) or vtiger_crmentity.smownerid in(select vtiger_user2role.userid from vtiger_user2role inner join vtiger_users on vtiger_users.id=vtiger_user2role.userid inner join vtiger_role on vtiger_role.roleid=vtiger_user2role.roleid where vtiger_role.parentrole like '".$current_user_parent_role_seq."::%') or vtiger_crmentity.smownerid in(select shareduserid from vtiger_tmp_read_user_sharing_per where userid=".$current_user->id." and tabid=".$tabid.") or ((";
 
-		if(sizeof($current_user_groups) > 0)
+		if(sizeof($current_user_groups = userPrivilegeGroupsOrFail($current_user_groups)) > 0)
 		{
 			$sec_query .= " vtiger_groups.groupid in (". implode(",", $current_user_groups) .") or ";
 		}
@@ -2049,7 +2081,7 @@ function getListViewSecurityParameter($module)
 	{
 		$sec_query .= " and (vtiger_crmentity.smownerid in($current_user->id) or vtiger_crmentity.smownerid in(select vtiger_user2role.userid from vtiger_user2role inner join vtiger_users on vtiger_users.id=vtiger_user2role.userid inner join vtiger_role on vtiger_role.roleid=vtiger_user2role.roleid where vtiger_role.parentrole like '".$current_user_parent_role_seq."::%') or vtiger_crmentity.smownerid in(select shareduserid from vtiger_tmp_read_user_sharing_per where userid=".$current_user->id." and tabid=".$tabid.") or ((";
 
-				if(sizeof($current_user_groups) > 0)
+				if(sizeof($current_user_groups = userPrivilegeGroupsOrFail($current_user_groups)) > 0)
 				{
 					$sec_query .= " vtiger_groups.groupid in (". implode(",", $current_user_groups) .") or ";
 				}
@@ -2065,7 +2097,7 @@ function getListViewSecurityParameter($module)
 
 		$sec_query .= " or (";
 
-		if(sizeof($current_user_groups) > 0)
+		if(sizeof($current_user_groups = userPrivilegeGroupsOrFail($current_user_groups)) > 0)
 		{
 			$sec_query .= " vtiger_groups.groupid in (". implode(",", $current_user_groups) .") or ";
 		}
@@ -2229,7 +2261,8 @@ function getColumnVisibilityPermission($userid, $columnname, $module, $accessmod
 	$tabid = getTabid($module);
 
 	// Look at cache if information is available.
-	$cacheFieldInfo = VTCacheUtils::lookupFieldInfoByColumn($tabid, $columnname);
+	// タブの無いモジュール（null）の項目はキャッシュに入らないので、データベースから探す
+	$cacheFieldInfo = $tabid === null ? false : VTCacheUtils::lookupFieldInfoByColumn($tabid, $columnname);
 	$fieldname = false;
 	if($cacheFieldInfo === false) {
 		$res = $adb->pquery("select fieldname from vtiger_field where tabid=? and columnname=? and vtiger_field.presence in (0,2)", array($tabid, $columnname));
@@ -2453,9 +2486,15 @@ function isToDoPermittedBySharing($recordId) {
 	$permission = 'no';
 	$recordOwnerArr = getRecordOwnerId($recordId);
 	$recordOwnerId = end($recordOwnerArr);
-	if (vtws_getOwnerType($recordOwnerId) == "Groups" || ($profileGlobalPermission[1] == 0 || $profileGlobalPermission[2] == 0)) {
+	// 担当者が見つからない（false の）ときは、担当者の種類も false（vtws_getOwnerType() に false を渡したときと同じ）
+	$recordOwnerType = $recordOwnerId === false ? false : vtws_getOwnerType($recordOwnerId);
+	if ($recordOwnerType == "Groups" || ($profileGlobalPermission[1] == 0 || $profileGlobalPermission[2] == 0)) {
 		$permission = "Yes";
 	} else {
+		if ($recordOwnerId === false) {
+			// 担当者が見つからないときは、担当者の権限ファイルを読み込むところで止まっていた
+			throw new Exception('The record owner is not found');
+		}
 		$recordOwnerParentRoleSeq = Vtiger_Cache::get('parentRoleSeq', $recordOwnerId);
 		$recordOwnerModel = Users_Record_Model::getInstanceFromPreferenceFile($recordOwnerId);
 		if (!$recordOwnerParentRoleSeq) {
