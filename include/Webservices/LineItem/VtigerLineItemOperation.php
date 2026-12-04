@@ -35,8 +35,6 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	private $taxType = null;
 	/** @var string */
 	private $Individual = 'Individual';
-	/** @var string */
-	private $Group = 'Group';
 	/** @var string|null */
 	private $newId = null;
 	/** @var array<string, array{label?: mixed, percentage: mixed}> */
@@ -83,8 +81,75 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 			$row = $this->pearDB->query_result($result, $i, 'maxvalue_lineitem_id');
 		}
 
-		$id = $row + 1;
+		$id = (int)$row + 1;
 		return $id;
+	}
+
+	/**
+	 * 要素の webservice ID（"<モジュールの番号>x<レコードの番号>" の文字列）を取り出す
+	 * 明細の商品が削除済みのときなどは null のため、元の処理と同じく空文字として扱う
+	 * @param array<string, mixed> $element
+	 * @param string $key
+	 * @return string
+	 */
+	private function getElementWsId($element, $key) {
+		$id = $element[$key];
+		if ($id !== null && !is_scalar($id)) {
+			// 文字列にできない値は explode() と同じく TypeError にする
+			throw new TypeError('explode(): Argument #2 ($string) must be of type string');
+		}
+		// explode() などに渡したときと同じく文字列にする（null は空文字）
+		return (string)$id;
+	}
+
+	/**
+	 * 計算に使う値を数値にする（算術演算と同じ変換をし、数値にできない値は算術演算と同じく TypeError）
+	 * @param mixed $value
+	 * @return int|float
+	 */
+	private static function toNumber($value) {
+		if (is_int($value) || is_float($value)) {
+			return $value;
+		}
+		if (is_numeric($value)) {
+			return $value + 0;
+		}
+		if (is_string($value) && preg_match('/^\s*[+-]?(\d+(\.\d*)?|\.\d+)/', $value)) {
+			// 先頭だけが数値の文字列は、算術演算と同じく先頭の数値を使う
+			return (float)$value;
+		}
+		if ($value === null || is_bool($value)) {
+			return (int)$value;
+		}
+		throw new TypeError('Unsupported operand types');
+	}
+
+	/**
+	 * 親（在庫系のレコード）の税の種類（individual / group）
+	 * @param array<string, mixed> $parent
+	 * @return string
+	 */
+	private static function getParentTaxType($parent) {
+		$taxType = $parent['hdnTaxType'];
+		if ($taxType !== null && !is_scalar($taxType)) {
+			// 文字列にできない値は strcasecmp() と同じく TypeError にする
+			throw new TypeError('strcasecmp(): Argument #1 ($string1) must be of type string');
+		}
+		// strcasecmp() に渡していた値と同じ文字列にする（null は空文字）
+		return (string)$taxType;
+	}
+
+	/**
+	 * 数値の項目の値を (float) と同じ変換で float にする
+	 * @param mixed $value
+	 * @return float
+	 */
+	private static function toFloat($value) {
+		if (is_scalar($value) || $value === null) {
+			return (float)$value;
+		}
+		// 配列・オブジェクトは (float) と同じく、空の配列は 0、それ以外は 1 になる
+		return (float)(bool)$value;
 	}
 
 	/**
@@ -93,7 +158,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	 * @return void
 	 */
 	public function recreate($lineItem,$parent){
-		$components = vtws_getIdComponents($lineItem['id']);
+		$components = vtws_getIdComponents($this->getElementWsId($lineItem, 'id'));
 		$this->newId = $components[1];
 		$elementType = 'LineItem';
 		$this->initTax($lineItem, $parent);
@@ -126,11 +191,16 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		if($result){
 			$rowCount = $this->pearDB->num_rows($result);
 			for ($i = 0 ; $i < $rowCount ; ++$i) {
-				$rowElement = $element = $this->pearDB->query_result_rowdata($result,$i);
+				$rowElement = $this->pearDB->query_result_rowdata($result,$i);
+				if ($rowElement === false) {
+					// 件数の範囲内の行は必ず取得できる
+					continue;
+				}
+				$element = $rowElement;
 				$element['parent_id'] = $parentId;
 				$productName = $element['productname'];
 				$entityType = $element['entitytype'];
-				$id = vtws_getId($this->meta->getEntityId(), $element['lineitem_id']);
+				$id = vtws_getId($this->meta->getEntityId(), $rowElement['lineitem_id']);
 				$element = DataTransform::filterAndSanitize($element,$this->meta);
 				$element['product_name'] = $productName;
 				$element['entity_type'] = $entityType;
@@ -149,13 +219,14 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	 */
 	public function _create($elementType, $element){
 		$createdElement = parent::create($elementType, $element);
-		$productId = vtws_getIdComponents($element['productid']);
+		$productId = vtws_getIdComponents($this->getElementWsId($element, 'productid'));
 		$productId = $productId[1];
 
-		$parentTypeHandler = vtws_getModuleHandlerFromId($element['parent_id'], $this->user);
+		$parentWsId = $this->getElementWsId($element, 'parent_id');
+		$parentTypeHandler = vtws_getModuleHandlerFromId($parentWsId, $this->user);
 		$parentTypeMeta = $parentTypeHandler->getMeta();
 		$parentType = $parentTypeMeta->getEntityName();
-		$parent = $this->getParentById($element['parent_id']);
+		$parent = $this->getParentById($parentWsId);
 		if($parentType != 'PurchaseOrder') {
 			//update the stock with existing details
 			updateStk($productId,$element['quantity'],'',array(),$parentType);
@@ -164,7 +235,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$this->initTax($element, $parent);
 		$this->updateTaxes($createdElement);
 		$createdElement['incrementondel'] = '1';
-		if(strcasecmp($parent['hdnTaxType'], $this->Individual) ===0){
+		if(strcasecmp(self::getParentTaxType($parent), $this->Individual) ===0){
 			$createdElement = $this->appendTaxInfo($createdElement);
 		}
 		return $createdElement;
@@ -179,7 +250,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$moduleFields = $meta->getModuleFields();
 		foreach ($moduleFields as $fieldName=>$field) {
 			if(preg_match('/tax\d+/', $fieldName) != 0){
-				if(is_array($this->taxList[$fieldName])){
+				if(isset($this->taxList[$fieldName])){
 					$element[$fieldName] = $this->taxList[$fieldName]['percentage'];
 				}else{
 					$element[$fieldName] = '0.000';
@@ -197,10 +268,10 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	private function resetTaxInfo($element, $parent) {
 		$productTaxInfo = array();
 		if(empty($this->taxType)){
-			list($typeId,$recordId) = vtws_getIdComponents($element['productid']);
+			list($typeId,$recordId) = vtws_getIdComponents($this->getElementWsId($element, 'productid'));
 			$productTaxInfo = $this->getProductTaxList($recordId);
 		}
-		if(php7_count($productTaxInfo) == 0 && strcasecmp($parent['hdnTaxType'], $this->Individual) !==0) {
+		if(php7_count($productTaxInfo) == 0 && strcasecmp(self::getParentTaxType($parent), $this->Individual) !==0) {
 			$meta = $this->getMeta();
 			$moduleFields = $meta->getModuleFields();
 			foreach ($moduleFields as $fieldName=>$field) {
@@ -222,7 +293,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 			if (is_array($this->inActiveTaxList) && php7_count($this->inActiveTaxList) > 0) {
 				$taxList = array_merge($taxList, $this->inActiveTaxList);
 			}
-			$id = vtws_getIdComponents($createdElement['id']);
+			$id = vtws_getIdComponents($this->getElementWsId($createdElement, 'id'));
 			$id = $id[1];
 			$sql = 'UPDATE vtiger_inventoryproductrel set ';
 			$sql .= implode('=?,',array_keys($taxList));
@@ -252,9 +323,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		if (!empty($element['parent_id'])) {
 			$this->taxType = $parent['hdnTaxType'];
 		}
-		$productId = vtws_getIdComponents($element['productid']);
+		$productId = vtws_getIdComponents($this->getElementWsId($element, 'productid'));
 		$productId = $productId[1];
-		if (strcasecmp($parent['hdnTaxType'], $this->Individual) === 0) {
+		if (strcasecmp(self::getParentTaxType($parent), $this->Individual) === 0) {
 			$found = false;
 			$meta = $this->getMeta();
 			$moduleFields = $meta->getModuleFields();
@@ -265,7 +336,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 					if (preg_match('/tax\d+/', $fieldName) != 0) {
 						if (isset($element[$fieldName])) {
 							$found = true;
-							if (is_array($productTaxList[$fieldName])) {
+							if (isset($productTaxList[$fieldName])) {
 								$this->providedTaxList[$fieldName] = array(
 									'label' => $field->getFieldLabelKey(),
 									'percentage' => $element[$fieldName]
@@ -306,7 +377,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 			}
 		}
 		foreach ($allTaxes as $taxInfo) {
-			if ($taxInfo['deleted'] == '1' && !array_key_exists($taxInfo['taxname'], $this->taxList)) {
+			if ($taxInfo['deleted'] == '1' && !array_key_exists((string)$taxInfo['taxname'], $this->taxList)) {
 				$this->inActiveTaxList[$taxInfo['taxname']] = array('percentage' => NULL);
 			}
 		}
@@ -345,7 +416,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$lineItem['parent_id'] = $parent['id'];
 			$lineItem['sequence_no'] = $sequenceNo++;
 			$this->initTax($lineItem, $parent);
-			$id = vtws_getIdComponents($lineItem['parent_id']);
+			$id = vtws_getIdComponents($this->getElementWsId($lineItem, 'parent_id'));
 			$this->newId = $id[1];
 			$this->create($elementType, $lineItem);
 		}
@@ -361,17 +432,18 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	 * @return array<string, mixed>
 	 */
 	public function create($elementType, $element) {
-		$parentId = vtws_getIdComponents($element['parent_id']);
+		$parentWsId = $this->getElementWsId($element, 'parent_id');
+		$parentId = vtws_getIdComponents($parentWsId);
 		$parentId = $parentId[1];
 
-		$parent = $this->getParentById($element['parent_id']);
+		$parent = $this->getParentById($parentWsId);
 		if (!isset($element['listprice']) && $element['listprice'] == '') {
-			$productId = vtws_getIdComponents($element['productid']);
+			$productId = vtws_getIdComponents($this->getElementWsId($element, 'productid'));
 			$productId = $productId[1];
 			$element['listprice'] = $this->getProductPrice($productId);
 		}
 		$element = $this->calculateNetprice($element); 
-		$id = vtws_getIdComponents($element['parent_id']);
+		$id = vtws_getIdComponents($parentWsId);
 		$this->newId = $id[1];
 		$createdLineItem = $this->_create($elementType, $element);
 		$updatedLineItemList = $createdLineItem;
@@ -386,30 +458,30 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	 */
 	public function calculateNetprice($element) {
 		global $current_user;
-		$productId = $element['parent_id'];
+		$productId = $this->getElementWsId($element, 'parent_id');
 		$parent = $this->getParentById($productId);
 		$listPrice = $element['listprice'];
 		$quantity = $element['quantity'];
 		$discount_amount = $element['discount_amount'];
 		$discount_percent = $element['discount_percent'];
-		$productTotal = (double)$listPrice * (double)$quantity;
+		$productTotal = self::toFloat($listPrice) * self::toFloat($quantity);
 		$total_after_discount = $productTotal;
 
 		if (!empty($discount_amount)) {
-			$total_after_discount -= $discount_amount;
+			$total_after_discount -= self::toNumber($discount_amount);
 		}
 		if (!empty($discount_percent)) {
-			$percentage_discount = ((double)$productTotal * (double)$discount_percent) / 100;
+			$percentage_discount = ((double)$productTotal * self::toFloat($discount_percent)) / 100;
 			$total_after_discount -= $percentage_discount;
 		}
 
 		$this->initTax($element, $parent);
 		$tax_net = null;
-		if (strcasecmp($parent['hdnTaxType'], $this->Individual) === 0) {
+		if (strcasecmp(self::getParentTaxType($parent), $this->Individual) === 0) {
 			$tax_net = 0;
 			foreach ($this->taxList as $taxname => $taxArray) {
 				$taxValue = $taxArray['percentage'];
-				$tax_net += ($taxValue * $total_after_discount) / 100;
+				$tax_net += (self::toNumber($taxValue) * $total_after_discount) / 100;
 			}
 		}
 
@@ -425,7 +497,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	public function retrieve($id) {
 		$element = parent::retrieve($id);
 		$element['id'] = $id;
-		$parent = $this->getParentById($element['parent_id']);
+		$parent = $this->getParentById($this->getElementWsId($element, 'parent_id'));
 		return $this->resetTaxInfo($element, $parent);
 	}
 
@@ -434,21 +506,22 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	 * @return array<string, mixed>
 	 */
 	public function update($element) {
-		$parentId = vtws_getIdComponents($element['parent_id']);
+		$parentWsId = $this->getElementWsId($element, 'parent_id');
+		$parentId = vtws_getIdComponents($parentWsId);
 		$parentId = $parentId[1];
-		$parentTypeHandler = vtws_getModuleHandlerFromId($element['parent_id'], $this->user);
+		$parentTypeHandler = vtws_getModuleHandlerFromId($parentWsId, $this->user);
 		$parentTypeMeta = $parentTypeHandler->getMeta();
 		$parentType = $parentTypeMeta->getEntityName();
 		$parentObject = CRMEntity::getInstance($parentType);
 		$parentObject->id = $parentId;
 		$lineItemList = $this->getAllLineItemForParent($parentId);
-		$parent = $this->getParentById($element['parent_id']);
+		$parent = $this->getParentById($parentWsId);
 		$location = $this->getLocationById($lineItemList, $element['id']);
 		if($location === false){
 			throw new WebServiceException('UNKOWN_CHILD','given line item is not child of parent');
 		}
 		if(empty($element['listprice'])){
-			$productId = vtws_getIdComponents($element['productid']);
+			$productId = vtws_getIdComponents($this->getElementWsId($element, 'productid'));
 			$productId = $productId[1];
 			$element['listprice'] = $this->getProductPrice($productId);
 		}
@@ -457,8 +530,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$this->resetInventoryStock($element, $parent);
 		$updatedLineItemList = array();
 		$elementType = 'LineItem';
+		$createdElement = null;
 		foreach ($lineItemList as $lineItem) {
-			$id = vtws_getIdComponents($lineItem['id']);
+			$id = vtws_getIdComponents($this->getElementWsId($lineItem, 'id'));
 			$this->newId = $id[1];
 			$updatedLineItemList[] = $this->_create($elementType, $lineItem);
 			if($element == $lineItem){
@@ -468,6 +542,10 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$this->setCache($parentId, $updatedLineItemList);
 		$this->updateInventoryStock($element,$parent);
 		$this->updateParent($element, $parent);
+		if ($createdElement === null) {
+			// 更新した明細は必ず一覧に含まれる（含まれないときは親の子でないときと同じ扱い）
+			throw new WebServiceException('UNKOWN_CHILD','given line item is not child of parent');
+		}
 		return $createdElement;
 	}
 
@@ -513,13 +591,16 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	 */
 	public function delete($id){
 		$element = vtws_retrieve($id, $this->user);
-		if(!empty($element['parent_id'])){
-			$parent = $this->getParentById($element['parent_id']);
+		$parentWsId = $this->getElementWsId($element, 'parent_id');
+		if(empty($parentWsId)){
+			// 明細は必ず親を持つ（親が無いときは処理しない）
+			throw new WebServiceException(WebServiceErrorCode::$INVALIDID, 'Id specified is incorrect');
 		}
-		$parentId = vtws_getIdComponents($element['parent_id']);
+		$parent = $this->getParentById($parentWsId);
+		$parentId = vtws_getIdComponents($parentWsId);
 		$parentId = $parentId[1];
 		$lineItemList = $this->getAllLineItemForParent($parentId);
-		$this->cleanLineItemList($element['parent_id']);
+		$this->cleanLineItemList($parentWsId);
 		$this->initTax($element, $parent);
 		$result = parent::delete($id);
 		$updatedList = array();
@@ -547,14 +628,15 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	}
 
 	/**
-	 * @param array<mixed> $createdElement
+	 * @param array<mixed>|null $createdElement 明細の一覧、または 1 件の明細（削除時は null のことがある）
 	 * @param array<string, mixed> $parent
 	 * @return void
 	 */
 	public function updateParent($createdElement,$parent){
 		$discount = 0;
 		$individualPreTaxTotal = null;
-		$parentId = vtws_getIdComponents($parent['id']);
+		$parentWsId = $this->getElementWsId($parent, 'id');
+		$parentId = vtws_getIdComponents($parentWsId);
 		$parentId = $parentId[1];
 		$lineItemList = $this->getAllLineItemForParent($parentId);
 		$parent['hdnSubTotal'] = 0;
@@ -565,6 +647,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		foreach ($allItemTaxes as $taxInfo) {
 			$taxCompoundOnInfo = array();
 			if ($taxInfo['compoundon']) {
+				/** @var array<int|string> $taxCompoundOnInfo 複合税の元になる税の taxid の一覧（JSON） */
 				$taxCompoundOnInfo = Zend_Json::decode(html_entity_decode($taxInfo['compoundon']));
 			}
 			$compoundOn[$taxInfo['taxid']] = $taxCompoundOnInfo;
@@ -573,9 +656,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 
 		foreach ($lineItemList as $lineItem) {
 			$discount = 0;
-			$lineItemTotal = $lineItem['listprice'] * $lineItem['quantity'];
-			$lineItem['discount_amount'] = (float)($lineItem['discount_amount']);
-			$lineItem['discount_percent'] = (float)($lineItem['discount_percent']);
+			$lineItemTotal = self::toNumber($lineItem['listprice']) * self::toNumber($lineItem['quantity']);
+			$lineItem['discount_amount'] = self::toFloat($lineItem['discount_amount']);
+			$lineItem['discount_percent'] = self::toFloat($lineItem['discount_percent']);
 			if(!empty($lineItem['discount_amount'])){
 				$discount = ($lineItem['discount_amount']);
 			}elseif(!empty($lineItem['discount_percent'])) {
@@ -584,19 +667,20 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 			$this->initTax($lineItem, $parent);
 			$lineItemTotal = $lineItemTotal - $discount;
 			$parent['hdnSubTotal'] = ($parent['hdnSubTotal'] ) + $lineItemTotal;
-			if(strcasecmp($parent['hdnTaxType'], $this->Individual) ===0){
+			if(strcasecmp(self::getParentTaxType($parent), $this->Individual) ===0){
 				$taxAmountsList = array();
 				foreach ($this->taxList as $taxName => $taxInfo) {
-					$taxAmountsList[$allTaxes[$taxName]['taxid']] = array('percentage' => $taxInfo['percentage'], 'amount' => ($lineItemTotal * $taxInfo['percentage']) / 100);
+					$taxAmountsList[$allTaxes[$taxName]['taxid']] = array('percentage' => $taxInfo['percentage'], 'amount' => ($lineItemTotal * self::toNumber($taxInfo['percentage'])) / 100);
 				}
 
 				foreach ($taxAmountsList as $taxId => $taxInfo) {
 					if ($compoundOn[$taxId]) {
 						$amount = $lineItemTotal;
 						foreach ($compoundOn[$taxId] as $comTaxId) {
-							$amount += $taxAmountsList[$comTaxId]['amount'];
+							// 一覧に無い税は 0 として足す（未定義のときの null と同じ結果）
+							$amount += $taxAmountsList[$comTaxId]['amount'] ?? 0;
 						}
-						$taxAmountsList[$taxId]['amount'] = ($amount * $taxInfo['percentage']) / 100;
+						$taxAmountsList[$taxId]['amount'] = ($amount * self::toNumber($taxInfo['percentage'])) / 100;
 					}
 
 					$parent['hdnSubTotal'] += $taxInfo['amount'];
@@ -605,22 +689,23 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 			}
 		}
 
-		if(!empty($parent['hdnDiscountAmount']) && ((double)$parent['hdnDiscountAmount']) > 0){
-			$discount = ($parent['hdnDiscountAmount']);
+		if(!empty($parent['hdnDiscountAmount']) && self::toFloat($parent['hdnDiscountAmount']) > 0){
+			$discount = self::toNumber($parent['hdnDiscountAmount']);
 		} elseif(!empty($parent['hdnDiscountPercent'])){
-			$discount = ((double)$parent['hdnDiscountPercent']/100 * (double)$parent['hdnSubTotal']);
+			$discount = (self::toFloat($parent['hdnDiscountPercent'])/100 * (double)$parent['hdnSubTotal']);
 		} else {
 			$discount = 0;
 		}
-		$parent['pre_tax_total'] = $total = $parent['hdnSubTotal'] - $discount + $parent['hdnS_H_Amount'];
+		$parent['pre_tax_total'] = $total = $parent['hdnSubTotal'] - $discount + self::toNumber($parent['hdnS_H_Amount']);
 		if ($parent['hdnTaxType'] === 'individual') {
-			$parent['pre_tax_total'] = $individualPreTaxTotal - $discount + $parent['hdnS_H_Amount'];
+			$parent['pre_tax_total'] = $individualPreTaxTotal - $discount + self::toNumber($parent['hdnS_H_Amount']);
 		}
 
 		$taxTotal = $parent['hdnSubTotal'] - $discount;
-		if (strcasecmp($parent['hdnTaxType'], $this->Individual) !== 0) {
+		if (strcasecmp(self::getParentTaxType($parent), $this->Individual) !== 0) {
 			$newTaxList = array();
-			foreach ($createdElement as $element) {
+			// null のときは繰り返さない（foreach に null を渡したときと同じ）
+			foreach ((array)$createdElement as $element) {
 				$this->initTax($element, $parent);
 				$newTaxList[] = $this->taxList;
 			}
@@ -629,16 +714,17 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 			}
 			$taxAmountsList = array();
 			foreach ($this->taxList as $taxName => $taxInfo) {
-				$taxAmountsList[$allTaxes[$taxName]['taxid']] = array('percentage' => $taxInfo['percentage'], 'amount' => ((double)$taxTotal * (double)$taxInfo['percentage']) / 100);
+				$taxAmountsList[$allTaxes[$taxName]['taxid']] = array('percentage' => $taxInfo['percentage'], 'amount' => ((double)$taxTotal * self::toFloat($taxInfo['percentage'])) / 100);
 			}
 
 			foreach ($taxAmountsList as $taxId => $taxInfo) {
 				if ($compoundOn[$taxId]) {
 					$amount = $taxTotal;
 					foreach ($compoundOn[$taxId] as $comTaxId) {
-						$amount += $taxAmountsList[$comTaxId]['amount'];
+						// 一覧に無い税は 0 として足す（未定義のときの null と同じ結果）
+						$amount += $taxAmountsList[$comTaxId]['amount'] ?? 0;
 					}
-					$taxInfo['amount'] = $taxAmountsList[$taxId]['amount'] = ((double)$amount * (double)$taxInfo['percentage']) / 100;
+					$taxInfo['amount'] = $taxAmountsList[$taxId]['amount'] = ((double)$amount * self::toFloat($taxInfo['percentage'])) / 100;
 				}
 
 				$taxAmount += $taxInfo['amount'];
@@ -648,40 +734,44 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		//Calculating charge values
 		$result = $this->pearDB->pquery('SELECT * FROM vtiger_inventorychargesrel WHERE recordid = ?', array($parentId));
 		$rowData = $this->pearDB->fetch_array($result);
-		if ($rowData['charges']) {
+		if (is_array($rowData) && $rowData['charges']) {
 			$allShippingTaxes = array();
 			$shippingTaxes = getAllTaxes('all', 'sh', 'edit', $parentId);
 			foreach ($shippingTaxes as $shippingTaxInfo) {
 				$compoundOnInfo = array();
 				if ($shippingTaxInfo['compoundon']) {
+					/** @var array<int|string> $compoundOnInfo 複合税の元になる税の taxid の一覧（JSON） */
 					$compoundOnInfo = Zend_Json::decode(html_entity_decode($shippingTaxInfo['compoundon']));
 				}
 
+				$shippingTaxId = $shippingTaxInfo['taxid'];
 				$shippingTaxInfo['compoundon'] = $compoundOnInfo;
-				$allShippingTaxes[$shippingTaxInfo['taxid']] = $shippingTaxInfo;
+				$allShippingTaxes[$shippingTaxId] = $shippingTaxInfo;
 			}
 
+			/** @var array<int|string, array<string, mixed>> $charges vtiger_inventorychargesrel.charges に保存した JSON */
 			$charges = Zend_Json::decode(html_entity_decode($rowData['charges']));
 			foreach ($charges as $chargeId => $chargeInfo) {
 				$chargeTaxes = $chargeInfo['taxes'];
-				if ($chargeTaxes) {
+				// 配列でないときは foreach が繰り返さないため処理しない
+				if ($chargeTaxes && is_array($chargeTaxes)) {
 					foreach ($chargeTaxes as $shTaxId => $shTaxPercentage) {
-						$amount = $calculatedOn = $chargeInfo['value'];
+						$amount = $calculatedOn = self::toNumber($chargeInfo['value']);
 						if ($allShippingTaxes[$shTaxId]['method'] === 'Compound') {
 							foreach ($allShippingTaxes[$shTaxId]['compoundon'] as $comShTaxId) {
-								$calculatedOn += ($amount * $chargeTaxes[$comShTaxId]) / 100;
+								$calculatedOn += ($amount * self::toNumber($chargeTaxes[$comShTaxId])) / 100;
 							}
 						}
 
-						$shTaxAmount = ($calculatedOn * $shTaxPercentage) / 100;
+						$shTaxAmount = ($calculatedOn * self::toNumber($shTaxPercentage)) / 100;
 						$taxAmount += $shTaxAmount;
 					}
 				}
 			}
 		}
-		$parent['hdnGrandTotal'] = $total + $taxAmount + $parent['txtAdjustment'];
+		$parent['hdnGrandTotal'] = $total + $taxAmount + self::toNumber($parent['txtAdjustment']);
 
-		$parentTypeHandler = vtws_getModuleHandlerFromId($parent['id'], $this->user);
+		$parentTypeHandler = vtws_getModuleHandlerFromId($parentWsId, $this->user);
 		$parentTypeMeta = $parentTypeHandler->getMeta();
 		$parentType = $parentTypeMeta->getEntityName();
 
@@ -690,7 +780,7 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$parentInstance->tab_name_index[$parentInstance->table_name].'=?';
 		$params = array($parent['hdnSubTotal'],$parent['hdnGrandTotal'],$parent['pre_tax_total'],$parentId);
 		$transactionSuccessful = vtws_runQueryAsTransaction($sql,$params,$result);
-		$this->setParent($parent['id'], $parent);
+		$this->setParent($parentWsId, $parent);
 		if(!$transactionSuccessful){
 			throw new WebServiceException(WebServiceErrorCode::$DATABASEQUERYERROR, 'Database error while performing required operation');
 		}
@@ -765,12 +855,12 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 	 */
 	private function resetInventoryStock($element,$parent){
 		if(!empty($parent['id'])){
-			$this->resetInventoryStockById($parent['id']);
+			$this->resetInventoryStockById($this->getElementWsId($parent, 'id'));
 		}
 	}
 
 	/**
-	 * @param int|string $parentId
+	 * @param string $parentId
 	 * @return void
 	 */
 	private function resetInventoryStockById($parentId){
@@ -827,6 +917,9 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		return $success;
 	}
 
+	/**
+	 * @return array<int|string, mixed>|null DB の行（列番号のキーを含むことがある）
+	 */
 	protected function getElement(){
 		if(!empty($this->element['id'])) {
 			$this->element['parent_id'] = $this->element['id'];

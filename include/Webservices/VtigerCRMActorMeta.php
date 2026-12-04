@@ -11,7 +11,7 @@
 class VtigerCRMActorMeta extends EntityMeta {
 	/** @var PearDatabase */
 	protected $pearDB;
-	/** @var array<string, array<string, array{fieldtypeid: int|string, table_name: string, field_name: string, fieldtype: string}|'null'>> */
+	/** @var array<string, array<string, array<int|string, string|null>|'null'>> テーブル名 => 列名 => vtiger_ws_entity_fieldtype の行（無いときは 'null'） */
 	protected static $fieldTypeMapping = array();
 	/** @var array<int|string, list<string>> */
 	protected static $referenceTypeMapping = array();
@@ -175,13 +175,20 @@ class VtigerCRMActorMeta extends EntityMeta {
 			$result = $this->pearDB->pquery($sql, array());
 			for ($index =0, $count = $this->pearDB->num_rows($result); $index < $count; ++$index) {
 				$row = $this->pearDB->query_result_rowdata($result, $index);
-				VtigerCRMActorMeta::$referenceTypeMapping[$row['fieldtypeid']][] = $row['type'];
+				if ($row === false) {
+					// 件数の範囲内の行は必ず取得できる
+					continue;
+				}
+				// vtiger_ws_entity_referencetype の列は NOT NULL のため、文字列のまま
+				VtigerCRMActorMeta::$referenceTypeMapping[(string)$row['fieldtypeid']][] = (string)$row['type'];
 			}
 		}
 		
 		$referenceTypes = array();
-		if (isset(VtigerCRMActorMeta::$referenceTypeMapping[$fieldTypeData['fieldtypeid']])) {
-			$referenceTypes = VtigerCRMActorMeta::$referenceTypeMapping[$fieldTypeData['fieldtypeid']];
+		// 参照でない列（'null'）は isset() が false になるのと同じく対象外
+		$fieldTypeId = is_array($fieldTypeData) ? $fieldTypeData['fieldtypeid'] : null;
+		if ($fieldTypeId !== null && isset(VtigerCRMActorMeta::$referenceTypeMapping[$fieldTypeId])) {
+			$referenceTypes = VtigerCRMActorMeta::$referenceTypeMapping[$fieldTypeId];
 		}
 		// update private cache
 		$referenceList[$dbField->name] = $referenceTypes;
@@ -211,7 +218,10 @@ class VtigerCRMActorMeta extends EntityMeta {
 			$rowCount = $this->pearDB->num_rows($result);
 			while ($rowCount) {
 				$row = $this->pearDB->query_result_rowdata($result,$rowCount-1);
-				VtigerCRMActorMeta::$fieldTypeMapping[$row['table_name']][$row['field_name']] = $row;
+				if ($row !== false) {
+					// 件数の範囲内の行は必ず取得できる。table_name・field_name は NOT NULL
+					VtigerCRMActorMeta::$fieldTypeMapping[(string)$row['table_name']][(string)$row['field_name']] = $row;
+				}
 				--$rowCount;
 			}
 		}
@@ -220,7 +230,9 @@ class VtigerCRMActorMeta extends EntityMeta {
 			VtigerCRMActorMeta::$fieldTypeMapping[$tableName][$dbField->name] = 'null';
 			return null;
 		}
-		return VtigerCRMActorMeta::$fieldTypeMapping[$tableName][$dbField->name]['fieldtype'];
+		$row = VtigerCRMActorMeta::$fieldTypeMapping[$tableName][$dbField->name];
+		// 'null' のときは上の isset() で処理済み（ここに来るのは行の配列）
+		return is_array($row) ? $row['fieldtype'] : null;
 	}
 	
 	/**
@@ -398,7 +410,8 @@ class VtigerCRMActorMeta extends EntityMeta {
 		if($result){
 			$rowCount = $this->pearDB->num_rows($result);
 			if($rowCount > 0){
-				$fieldNames = $this->pearDB->query_result($result,0,'name_fields');
+				// vtiger_ws_entity_name.name_fields は NOT NULL
+				$fieldNames = (string)$this->pearDB->query_result($result,0,'name_fields');
 			}
 		}
 		return $fieldNames;
@@ -406,7 +419,7 @@ class VtigerCRMActorMeta extends EntityMeta {
 	
 	/**
 	 * @param string $webserviceId
-	 * @return string
+	 * @return string|null
 	 */
 	public function getName($webserviceId){
 		

@@ -81,7 +81,7 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $id webservice の ID
 	 * @return array<string, string>
 	 */
 	public function delete($id) {
@@ -165,7 +165,7 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param string $id webservice の ID
 	 */
 	public function retrieve($id) {
 		$element = parent::retrieve($id);

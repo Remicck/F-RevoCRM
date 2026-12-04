@@ -14,7 +14,7 @@ require_once('include/utils/GetUserGroups.php');
 require_once 'include/Webservices/DescribeObject.php';
 
 	/**
-	 * @param string $syncType
+	 * @param string|Users $syncType Users のときはその利用者で同期する
 	 * @param string $elementType
 	 * @param string $modifiedTime
 	 * @param Users|Users_Record_Model $user
@@ -39,7 +39,7 @@ require_once 'include/Webservices/DescribeObject.php';
 		
 		$applicationSync = false;
 		$userAndGroupSync = false;
-		if(is_object($syncType) && ($syncType instanceof Users)){
+		if($syncType instanceof Users){
 			$user = $syncType;
 		} else if($syncType == 'application'){
 			$applicationSync = true;
@@ -328,7 +328,7 @@ require_once 'include/Webservices/DescribeObject.php';
     /**
      * @param string $module
      * @param EntityMeta $moduleMeta
-     * @param Users $user
+     * @param Users|Users_Record_Model $user
      * @return list<int|string>
      */
     function getSelectClauseFields($module,$moduleMeta,$user){
@@ -336,6 +336,7 @@ require_once 'include/Webservices/DescribeObject.php';
         $inventoryModules = getInventoryModules();
         if(in_array($module, $inventoryModules)){
 			
+            /** @var array{fields: list<array{name: string}>} $fields vtws_describe() の結果（使う部分のみ） */
             $fields = vtws_describe('LineItem', $user);
             foreach($fields['fields'] as $field){
                 unset($moduleFieldNames[$field['name']]);

@@ -146,6 +146,10 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 	 * @return array<string, mixed>
 	 */
 	public function update($element){
+		if (!is_string($element["id"])) {
+			// ID は文字列でしか扱えないため処理しない
+			throw new WebServiceException(WebServiceErrorCode::$INVALIDID, 'Id specified is incorrect');
+		}
 		$ids = vtws_getIdComponents($element["id"]);
 		$element = DataTransform::sanitizeForInsert($element,$this->meta);
 		
@@ -175,6 +179,10 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 	 * @return array<string, mixed>
 	 */
 	public function revise($element){
+		if (!is_string($element["id"])) {
+			// ID は文字列でしか扱えないため処理しない
+			throw new WebServiceException(WebServiceErrorCode::$INVALIDID, 'Id specified is incorrect');
+		}
 		$ids = vtws_getIdComponents($element["id"]);
 		$element = DataTransform::sanitizeForInsert($element,$this->meta);
 
@@ -249,6 +257,10 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		$output = array();
 		for($i=0; $i<$noofrows; $i++){
 			$row = $this->pearDB->fetchByAssoc($result,$i);
+			if (!is_array($row)) {
+				// 件数の範囲内の行は必ず取得できる
+				continue;
+			}
 			if(!$meta->hasPermission(EntityMeta::$RETRIEVE,$row[$tableIdColumn])){
 				continue;
 			}
@@ -278,6 +290,7 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 	 * @return array{label: mixed, name: string, createable: bool, updateable: bool, deleteable: bool, retrieveable: bool, fields: list<array<string, mixed>>, idPrefix: int|string, isEntity: bool, allowDuplicates: bool|null, labelFields: string}
 	 */
 	public function describe($elementType){
+		/** @var array<string, string> $app_strings 言語ファイルの文言 */
 		$app_strings = VTWS_PreserveGlobal::getGlobal('app_strings');
 		$current_user = vtws_preserveGlobal('current_user',$this->user);;
 		

@@ -32,6 +32,13 @@ function vtws_history($element, $user) {
 
 	$moduleName = $element['module'];
 	$record = $element['record'];
+	if ((!is_scalar($moduleName) && $moduleName !== null) || (!is_scalar($record) && $record !== null)) {
+		// 文字列にできない値は explode() などと同じく TypeError にする
+		throw new TypeError('module and record must be of type string');
+	}
+	// explode() などに渡したときと同じく文字列にする（null は空文字）
+	$moduleName = (string)$moduleName;
+	$record = (string)$record;
 	$mode = empty($element['mode'])? 'Private' : $element['mode']; // Private or All
 	$page = empty($element['page'])? 0 : intval($element['page']); // Page to start
 	$idComponents = vtws_getIdComponents($record); // We have it - as the input is validated.

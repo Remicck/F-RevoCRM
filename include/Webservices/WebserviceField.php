@@ -59,7 +59,7 @@ class WebserviceField{
 	private $dataFromMeta;
 	/** @var array<string, array<string, ADOFieldObject>> */
 	private static $tableMeta = array();
-	/** @var array<int|string, array{fieldtypeid: int|string, uitype: int|string, fieldtype: string}|false> */
+	/** @var array<int|string, array<int|string, string|null>|false> uitype => vtiger_ws_fieldtype の行（無いときは false） */
 	private static $fieldTypeMapping = array();
 	/** @var list<string>|null */
 	private $referenceList;
@@ -410,7 +410,8 @@ class WebserviceField{
 			$referenceTypes = array();
 			if($this->getUIType() != $this->genericUIType){
 				$sql = "select type from vtiger_ws_referencetype where fieldtypeid=?";
-				$params = array($fieldTypeData['fieldtypeid']);
+				// 行が無い（false）ときは、false の要素を読んだときと同じく null
+				$params = array(is_array($fieldTypeData) ? $fieldTypeData['fieldtypeid'] : null);
 			}else{
 				$sql = 'SELECT relmodule AS type FROM vtiger_fieldmodulerel WHERE fieldid=? ORDER BY sequence ASC';
 				$params = array($this->getFieldId());
@@ -418,7 +419,8 @@ class WebserviceField{
 			$result = $this->pearDB->pquery($sql,$params);
 			$numRows = $this->pearDB->num_rows($result);
 			for($i=0;$i<$numRows;++$i){
-				array_push($referenceTypes,$this->pearDB->query_result($result,$i,"type"));
+				// type・relmodule は NOT NULL のため、文字列のまま
+				array_push($referenceTypes,(string)$this->pearDB->query_result($result,$i,"type"));
 			}
             if($hideDisabledModules) {
 				global $current_user;
@@ -522,7 +524,8 @@ class WebserviceField{
 
                 $picklistDetails[] = array('value' => 'Home', 'label' => vtranslate('Home', 'Home'));
                 for ($i = 0; $i < $numOfRows; $i++) {
-                    $moduleName = $this->pearDB->query_result($result, $i, 'name');
+                    // vtiger_tab.name は NOT NULL のため、文字列のまま
+                    $moduleName = (string)$this->pearDB->query_result($result, $i, 'name');
 
                     // check the module access permission, if user has permission then show it in default module list
                     if (vtlib_isModuleActive($moduleName)) {
@@ -577,6 +580,7 @@ class WebserviceField{
 				array_push($options,$elem);
 			}
 		}else{
+			/** @var Users $user webservice の処理中は利用者が設定されている */
 			$user = VTWS_PreserveGlobal::getGlobal('current_user');
 			$details = getPickListValues($fieldName,$user->roleid);
 			for($i=0;$i<sizeof($details);++$i){

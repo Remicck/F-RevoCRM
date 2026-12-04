@@ -19,6 +19,58 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 	public static $CREATE_OPERATI0N;
 
 	/**
+	 * 要素の webservice ID（"<モジュールの番号>x<レコードの番号>" の文字列）を取り出す
+	 * 明細の商品が削除済みのときなどは null のため、元の処理と同じく空文字として扱う
+	 * @param array<string, mixed> $element
+	 * @param string $key
+	 * @return string
+	 */
+	private static function getElementWsId($element, $key) {
+		$id = $element[$key];
+		if ($id !== null && !is_scalar($id)) {
+			// 文字列にできない値は explode() と同じく TypeError にする
+			throw new TypeError('explode(): Argument #2 ($string) must be of type string');
+		}
+		// explode() などに渡したときと同じく文字列にする（null は空文字）
+		return (string)$id;
+	}
+
+	/**
+	 * 数値の項目の値を (float) と同じ変換で float にする
+	 * @param mixed $value
+	 * @return float
+	 */
+	private static function toFloat($value) {
+		if (is_scalar($value) || $value === null) {
+			return (float)$value;
+		}
+		// 配列・オブジェクトは (float) と同じく、空の配列は 0、それ以外は 1 になる
+		return (float)(bool)$value;
+	}
+
+	/**
+	 * 計算に使う値を数値にする（算術演算と同じ変換をし、数値にできない値は算術演算と同じく TypeError）
+	 * @param mixed $value
+	 * @return int|float
+	 */
+	private static function toNumber($value) {
+		if (is_int($value) || is_float($value)) {
+			return $value;
+		}
+		if (is_numeric($value)) {
+			return $value + 0;
+		}
+		if (is_string($value) && preg_match('/^\s*[+-]?(\d+(\.\d*)?|\.\d+)/', $value)) {
+			// 先頭だけが数値の文字列は、算術演算と同じく先頭の数値を使う
+			return (float)$value;
+		}
+		if ($value === null || is_bool($value)) {
+			return (int)$value;
+		}
+		throw new TypeError('Unsupported operand types');
+	}
+
+	/**
 	 * @param string $elementType
 	 * @param array<string, mixed> $element
 	 * @return array<string, mixed>
@@ -53,14 +105,15 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 			/** @var VtigerLineItemOperation $handler */
 			$handler = vtws_getModuleHandlerFromName('LineItem', $this->user);
 			$handler->setLineItems('LineItem', $lineItems, $element);
-			$parent = $handler->getParentById($element['id']);
+			$parentWsId = self::getElementWsId($element, 'id');
+			$parent = $handler->getParentById($parentWsId);
 			$handler->updateParent($lineItems, $parent);
-			$updatedParent = $handler->getParentById($element['id']);
+			$updatedParent = $handler->getParentById($parentWsId);
 			//since subtotal and grand total is updated in the update parent api
 			$parent['hdnSubTotal'] = $updatedParent['hdnSubTotal'];
 			$parent['hdnGrandTotal'] = $updatedParent['hdnGrandTotal'];
 			$parent['pre_tax_total'] = $updatedParent['pre_tax_total'];
-			$components = vtws_getIdComponents($element['id']);
+			$components = vtws_getIdComponents($parentWsId);
 			$parentId = $components[1];
 			$parent['LineItems'] = $handler->getAllLineItemForParent($parentId);
 
@@ -110,9 +163,10 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 			vglobal('VTIGER_BULK_SAVE_MODE', $currentBulkSaveMode);
 
 			$handler->setLineItems('LineItem', $lineItemList, $updatedElement);
-			$parent = $handler->getParentById($element['id']);
+			$parentWsId = self::getElementWsId($element, 'id');
+			$parent = $handler->getParentById($parentWsId);
 			$handler->updateParent($lineItemList, $parent);
-			$updatedParent = $handler->getParentById($element['id']);
+			$updatedParent = $handler->getParentById($parentWsId);
 			//since subtotal and grand total is updated in the update parent api
 			$parent['hdnSubTotal'] = $updatedParent['hdnSubTotal'];
 			$parent['hdnGrandTotal'] = $updatedParent['hdnGrandTotal'];
@@ -144,7 +198,7 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 		$element = $this->sanitizeShippingTaxes($element);
 		/** @var VtigerLineItemOperation $handler */
 		$handler = vtws_getModuleHandlerFromName('LineItem', $this->user);
-		$components = vtws_getIdComponents($element['id']);
+		$components = vtws_getIdComponents(self::getElementWsId($element, 'id'));
 		$parentId = $components[1];
 
 		if (!empty($element['LineItems'])) {
@@ -169,9 +223,10 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 			vglobal('VTIGER_BULK_SAVE_MODE', $currentBulkSaveMode);
 
 			$handler->setLineItems('LineItem', $lineItemList, $updatedElement);
-			$parent = $handler->getParentById($element['id']);
+			$parentWsId = self::getElementWsId($element, 'id');
+			$parent = $handler->getParentById($parentWsId);
 			$handler->updateParent($lineItemList, $parent);
-			$updatedParent = $handler->getParentById($element['id']);
+			$updatedParent = $handler->getParentById($parentWsId);
 			//since subtotal and grand total is updated in the update parent api
 			$parent['hdnSubTotal'] = $updatedParent['hdnSubTotal'];
 			$parent['hdnGrandTotal'] = $updatedParent['hdnGrandTotal'];
@@ -238,9 +293,8 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 			$finalDetails = array();
 			/** @var Inventory_Record_Model $recordModel */
 			$recordModel = Inventory_Record_Model::getInstanceById($record);
-			if($recordModel) {
-				$finalDetails = $recordModel->getProducts();
-			}
+			// getInstanceById() は常にオブジェクトを返す
+			$finalDetails = $recordModel->getProducts();
 			return $finalDetails;
 	}
 
@@ -276,10 +330,10 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 			$_REQUEST['subtotal'] = $element['hdnSubTotal'];
 		}
 
-		if ((float) $element['hdnDiscountAmount'] && $element['hdnDiscountAmount'] !== '') {
+		if (self::toFloat($element['hdnDiscountAmount']) && $element['hdnDiscountAmount'] !== '') {
 			$_REQUEST['discount_type_final'] = 'amount';
 			$_REQUEST['discount_amount_final'] = $element['hdnDiscountAmount'];
-		} elseif ((float) $element['hdnDiscountPercent'] && $element['hdnDiscountPercent'] !== '') {
+		} elseif (self::toFloat($element['hdnDiscountPercent']) && $element['hdnDiscountPercent'] !== '') {
 			$_REQUEST['discount_type_final'] = 'percentage';
 			$_REQUEST['discount_percentage_final'] = $element['hdnDiscountPercent'];
 		} else {
@@ -287,9 +341,9 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 			$_REQUEST['discount_percentage_final'] = '';
 		}
 
-		if ((float) $element['txtAdjustment']) {
-			$_REQUEST['adjustmentType'] = ((float) $element['txtAdjustment'] < 0) ? '-' : '+';
-			$_REQUEST['adjustment'] = abs($element['txtAdjustment']);
+		if (self::toFloat($element['txtAdjustment'])) {
+			$_REQUEST['adjustmentType'] = (self::toFloat($element['txtAdjustment']) < 0) ? '-' : '+';
+			$_REQUEST['adjustment'] = abs(self::toNumber($element['txtAdjustment']));
 		} else {
 			$_REQUEST['adjustmentType'] = '';
 			$_REQUEST['adjustment'] = '';
@@ -331,12 +385,12 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 	 * @return array<string, mixed>
 	 */
 	public function sanitizeShippingTaxes($element){
-		$subTotal = (float)$element['hdnSubTotal'];
+		$subTotal = self::toFloat($element['hdnSubTotal']);
 		$overallDiscountAmount = $element['hdnDiscountAmount'];
 		if ($element['hdnDiscountPercent']) {
-			$overallDiscountAmount = ($subTotal * (float)$element['hdnDiscountPercent']) / 100;
+			$overallDiscountAmount = ($subTotal * self::toFloat($element['hdnDiscountPercent'])) / 100;
 		}
-		$itemsTotalAfterOverAllDiscount = $subTotal - $overallDiscountAmount;
+		$itemsTotalAfterOverAllDiscount = $subTotal - self::toNumber($overallDiscountAmount);
 
 		$shippingTaxes = array();
 		$allShippingTaxes = getAllTaxes('available', 'sh');
@@ -346,12 +400,19 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 		$totalSHAmount = 0;
 		$totalSHTaxesAmount = 0;
+		/** @var array<int|string, array{name: string, format: string|null, value: string|null, taxes: array<int|string>|null}> $allCharges getAllCharges() の戻り値（taxes は税 ID の一覧の JSON を戻したもの） */
 		$allCharges = getAllCharges();
 		foreach ($allCharges as $chargeId => $chargeInfo) {
 			$chargeName = html_entity_decode(strtolower(str_replace(' ', '_', $chargeInfo['name'])));
 
 			if (array_key_exists($chargeName, $element)) {
 				$chargeValue	= $element[$chargeName];
+				if (!is_scalar($chargeValue) && $chargeValue !== null) {
+					// 文字列として扱えない値は strpos() と同じく TypeError にする
+					throw new TypeError('strpos(): Argument #1 ($haystack) must be of type string');
+				}
+				// strpos() と str_replace() が行うのと同じく文字列にする
+				$chargeValue	= (string)$chargeValue;
 				$pos			= strpos($chargeValue, '%');
 				$chargeValue	= str_replace('%', '', $chargeValue);
 
@@ -359,14 +420,15 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 					$_REQUEST['charges'][$chargeId]['percent'] = $chargeValue;
 					$chargeValue = ((float)$itemsTotalAfterOverAllDiscount * (float)$chargeValue) / 100;
 				}
-				$totalSHAmount = $totalSHAmount + $chargeValue;
-				$totalSHTaxesAmount = $totalSHTaxesAmount + $chargeValue;
+				$totalSHAmount = $totalSHAmount + self::toNumber($chargeValue);
+				$totalSHTaxesAmount = $totalSHTaxesAmount + self::toNumber($chargeValue);
 				$_REQUEST['charges'][$chargeId]['value'] = $chargeValue;
 			}
 
-			foreach ($chargeInfo['taxes'] as $taxId) {
+			// taxes が null のときは繰り返さない（foreach に null を渡したときと同じ）
+			foreach ((array)$chargeInfo['taxes'] as $taxId) {
 				$taxKey = $chargeName."_shtax$taxId";
-				if (array_key_exists($taxKey, $element) && $shippingTaxes[$taxId]) {
+				if (array_key_exists($taxKey, $element) && !empty($shippingTaxes[$taxId])) {
 					$_REQUEST['charges'][$chargeId]['taxes'][$taxId] = $element[$taxKey];
 				}
 			}
@@ -418,6 +480,7 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 			$shippingTaxes[$shTaxInfo['taxid']] = $shTaxInfo;
 		}
 
+		/** @var array<int|string, array{name: string, format: string|null, value: string|null, taxes: array<int|string>|null}> $allCharges getAllCharges() の戻り値（taxes は税 ID の一覧の JSON を戻したもの） */
 		$allCharges = getAllCharges();
 		foreach ($allCharges as $chargeId => $chargeInfo) {
 			$chargeField = array();
@@ -431,7 +494,8 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 			$describe['fields'][] = $chargeField;
 
-			foreach ($chargeInfo['taxes'] as $shTaxId) {
+			// taxes が null のときは繰り返さない（foreach に null を渡したときと同じ）
+			foreach ((array)$chargeInfo['taxes'] as $shTaxId) {
 				$shTaxField = array();
 				$shTaxField['name']		= $chargeField['name'].'_'.$shippingTaxes[$shTaxId]['taxname'];
 				$shTaxField['label']	= $chargeInfo['name'].' '.$shippingTaxes[$shTaxId]['taxlabel'];
@@ -506,11 +570,12 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 			$fieldValue = $element[$fieldName];
 			if(is_array($fieldValue)) {
 				$focus->column_fields[$fieldName] = $fieldValue;
-			} else if($fieldValue !== null) {
-				$focus->column_fields[$fieldName] = decode_html($fieldValue);
+			} else if(is_scalar($fieldValue)) {
+				// 要素の値は JSON から戻した値なので、配列・null 以外はスカラー
+				$focus->column_fields[$fieldName] = decode_html((string)$fieldValue);
 			}
 		}
-		$ids = vtws_getIdComponents($element['id']);
+		$ids = vtws_getIdComponents(self::getElementWsId($element, 'id'));
 		$focus->id = $ids[1];
 
 		return $focus;
@@ -522,13 +587,15 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 	 */
 	public function getChargesElement($elementId) {
 		$chargesElement = array();
-		if ($elementId) {
+		// ID は文字列（数値などのときは ID の形でないため取得しない）
+		if ($elementId && is_string($elementId)) {
 			$ids = vtws_getIdComponents($elementId);
 			$id = $ids[1];
 			$result = $this->pearDB->pquery('SELECT * FROM vtiger_inventorychargesrel WHERE recordid = ?', array($id));
 			$rowData = $this->pearDB->fetch_array($result);
 
-			if ($rowData['charges']) {
+			if (is_array($rowData) && $rowData['charges']) {
+				/** @var array<int|string, array{name: string, format: string|null, value: string|null, taxes: array<int|string>|null}> $allCharges getAllCharges() の戻り値（taxes は税 ID の一覧の JSON を戻したもの） */
 				$allCharges = getAllCharges();
 				$shippingTaxes = array();
 				$allShippingTaxes = getAllTaxes('all', 'sh');
@@ -536,6 +603,7 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 					$shippingTaxes[$shTaxInfo['taxid']] = $shTaxInfo;
 				}
 
+				/** @var array<int|string, array<string, mixed>> $charges vtiger_inventorychargesrel.charges に保存した JSON */
 				$charges = Zend_Json::decode(html_entity_decode($rowData['charges']));
 				foreach ($charges as $chargeId => $chargeInfo) {
 					$chargeName = html_entity_decode(strtolower(str_replace(' ', '_', $allCharges[$chargeId]['name'])));
@@ -546,7 +614,8 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 					}
 					$chargesElement[$chargeName] = $chargeValue;
 
-					if ($chargeInfo['taxes']) {
+					// 配列でないときは foreach が繰り返さないため処理しない
+					if ($chargeInfo['taxes'] && is_array($chargeInfo['taxes'])) {
 						foreach ($chargeInfo['taxes'] as $taxId => $taxPercent) {
 							if ($shippingTaxes[$taxId]) {
 								$chargesElement[$chargeName.'_shtax'.$taxId] = $taxPercent;
@@ -565,17 +634,17 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 	 * @return array<string, mixed>
 	 */
 	public function getCompoundTaxesElement($element, $lineItems) {
-		$idComponents = vtws_getIdComponents($element['id']);
+		$idComponents = vtws_getIdComponents(self::getElementWsId($element, 'id'));
 		$recordId = $idComponents[1];
 		$compoundTaxesElement = array();
 		$recordTaxesCompoundInfo = array();
 
-		$compoundInfo = getCompoundTaxesInfoForInventoryRecord($recordId, getSalesEntityType($recordId));
-		if (is_array($compoundInfo)) {
-			foreach ($compoundInfo as $taxId => $comInfo) {
-				foreach ($comInfo as $cTaxId) {
-					$recordTaxesCompoundInfo["tax$taxId"][] = "tax$cTaxId";
-				}
+		// モジュール名が取れないとき（null）は空文字と同じく対象外になる
+		/** @var array<int|string, array<int|string>> $compoundInfo compound_taxes_info 列の JSON（税 ID => 元になる税 ID の一覧） */
+		$compoundInfo = getCompoundTaxesInfoForInventoryRecord($recordId, (string)getSalesEntityType($recordId));
+		foreach ($compoundInfo as $taxId => $comInfo) {
+			foreach ($comInfo as $cTaxId) {
+				$recordTaxesCompoundInfo["tax$taxId"][] = "tax$cTaxId";
 			}
 		}
 

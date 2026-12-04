@@ -64,7 +64,7 @@ function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPo
 
 	$leadHasImage = false;
 	$imageAttachmentId = null;
-	if($leadInfo['imagename'] && $element['imageAttachmentId']) {
+	if($leadInfo['imagename'] && !empty($element['imageAttachmentId'])) {
 		$leadHasImage = true;
 		$imageAttachmentId = $element['imageAttachmentId'];
 	}
@@ -166,6 +166,8 @@ function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPo
 		$contactIdComponents = vtws_getIdComponents($entityIds['Contacts']);
 		$contactId = $contactIdComponents[1];
 
+		// 案件を作らないときは null（未定義のまま使っていたときと同じ値）
+		$potentialId = null;
 		if(!empty($entityIds['Potentials'])){
 			$potentialIdComponents = vtws_getIdComponents($entityIds['Potentials']);
 			$potentialId = $potentialIdComponents[1];
@@ -269,7 +271,7 @@ function vtws_populateConvertLeadEntities($entityvalue, $entity, $entityHandler,
 		} while ($row = $adb->fetch_array($result));
 
 		foreach ($entityFields as $fieldName=>$fieldModel) {
-			if(!empty($entityFields[$fieldName]) && $fieldModel->getDefault() && $fieldName !='isconvertedfromlead') {
+			if($fieldModel->getDefault() && $fieldName !='isconvertedfromlead') {
 				if(!isset($entityvalue[$fieldName]) && empty($entity[$fieldName])) {
 					$entityvalue[$fieldName] = $fieldModel->getDefault();
 				}

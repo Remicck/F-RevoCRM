@@ -116,6 +116,7 @@
 		$default_language = VTWS_PreserveGlobal::getGlobal('default_language');
 		global $current_language;
 		if(empty($current_language)) $current_language = $default_language;
+		/** @var string $current_language 言語コード（config.inc.php の既定値か利用者の設定） */
 		$current_language = vtws_preserveGlobal('current_language',$current_language);
 		
 		$appStrings = return_application_language($current_language);

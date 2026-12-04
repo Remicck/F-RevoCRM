@@ -161,8 +161,8 @@ function vtws_getId($objId, $elemId){
 
 /**
  * @param VtigerCRMObjectMeta $meta
- * @param int|string $entityId
- * @return mixed
+ * @param mixed $entityId 使っていない
+ * @return string|null
  */
 function getEmailFieldId($meta, $entityId){
 	global $adb;
@@ -326,6 +326,7 @@ function vtws_getOwnerType($ownerId){
  * @param string $query
  * @param array<mixed> $params
  * @param mixed $result
+ * @param-out ADORecordSet|ADORecordSet_empty|false $result
  * @return bool
  */
 function vtws_runQueryAsTransaction($query,$params,&$result){
@@ -476,9 +477,9 @@ function vtws_addActorTypeName($entityId,$fieldNames,$indexColumn,$tableName){
 }
 
 /**
- * @param int|string $id
+ * @param string $id webservice の ID
  * @param Users $user
- * @return string
+ * @return string|null
  */
 function vtws_getName($id,$user){
 	global $log,$adb;
@@ -652,7 +653,7 @@ function vtws_CreateCompanyLogoFile($fieldname) {
 /**
  * @param list<int|string> $idList
  * @param string $name
- * @return array<int|string, string>
+ * @return array<int|string, string|null>
  */
 function vtws_getActorEntityName ($name, $idList) {
 	$db = PearDatabase::getInstance();
@@ -666,7 +667,7 @@ function vtws_getActorEntityName ($name, $idList) {
 /**
  * @param list<string>|list<int|string> $idList
  * @param int|string $entityId
- * @return array<int|string, string>
+ * @return array<int|string, string|null>
  */
 function vtws_getActorEntityNameById ($entityId, $idList) {
 	$db = PearDatabase::getInstance();
@@ -680,8 +681,12 @@ function vtws_getActorEntityNameById ($entityId, $idList) {
 	if (is_object($result)) {
 		$rowCount = $db->num_rows($result);
 		if ($rowCount > 0) {
+			// vtiger_ws_entity_name の列はすべて NOT NULL
+			/** @var string $nameFields */
 			$nameFields = $db->query_result($result,0,'name_fields');
+			/** @var string $tableName */
 			$tableName = $db->query_result($result,0,'table_name');
+			/** @var string $indexField */
 			$indexField = $db->query_result($result,0,'index_field');
 			if (!(strpos($nameFields,',') === false)) {
 				$fieldList = explode(',',$nameFields);
@@ -1105,8 +1110,13 @@ function vtws_updateWebformsRoundrobinUsersLists($ownerId, $newOwnerId) {
 	$numOfRows = $db->num_rows($result);
 	for ($i = 0; $i < $numOfRows; $i++) {
 		$rowdata = $db->query_result_rowdata($result, $i);
+		if ($rowdata === false) {
+			// 件数の範囲内の行は必ず取得できる
+			continue;
+		}
 		$webformId = $rowdata['id'];
-		$encodedUsersList = $rowdata['roundrobin_userid'];
+		// null は str_replace() に渡したときと同じく空文字として扱う
+		$encodedUsersList = (string)$rowdata['roundrobin_userid'];
 		$encodedUsersList = str_replace("&quot;", "\"", $encodedUsersList);
 		$usersList = json_decode($encodedUsersList, true);
 		if (is_array($usersList)) {
@@ -1164,7 +1174,12 @@ function vtws_transferOwnershipForWorkflowTasks($ownerModel, $newOwnerModel) {
 	$num_rows = $db->num_rows($result);
 	for ($i = 0; $i < $num_rows; $i++) {
 		$row = $db->raw_query_result_rowdata($result, $i);
-		$task = $row['task'];
+		if ($row === false) {
+			// 件数の範囲内の行は必ず取得できる
+			continue;
+		}
+		// null は explode() に渡したときと同じく空文字として扱う
+		$task = (string)$row['task'];
 		$taskComponents = explode(':', $task);
 		$classNameWithDoubleQuotes = $taskComponents[2];
 		$className = str_replace('"', '', $classNameWithDoubleQuotes);
@@ -1551,7 +1566,10 @@ function vtws_filedetails($fileData){
     if(!empty($fileData)) {
         $fileName = $fileData['name'];
         $fileType = $fileData['type'];
-        $fileName = html_entity_decode($fileName, ENT_QUOTES, vglobal('default_charset'));
+        /** @var string $defaultCharset config.inc.php の文字コード */
+        $defaultCharset = vglobal('default_charset');
+        // null は html_entity_decode() に渡したときと同じく空文字として扱う
+        $fileName = html_entity_decode((string)$fileName, ENT_QUOTES, $defaultCharset);
         $filenamewithpath = $fileData['path'].$fileData['attachmentsid'].'_'.$fileData['storedname'];
         $filesize = filesize($filenamewithpath);
         $fileDetails['fileid'] = $fileData['attachmentsid'];

@@ -54,7 +54,7 @@ class VtigerWebserviceObject{
 	}
 	
 	// Cache variables to enable result re-use
-	/** @var array<string, array{id: int|string, name: string, handler_path: string, handler_class: string}|false> */
+	/** @var array<string, array<int|string, string|null>> vtiger_ws_entity の行（name => 行） */
 	private static $_fromNameCache = array();
 		
 	/**
@@ -80,7 +80,10 @@ class VtigerWebserviceObject{
 				$rowCount = $adb->num_rows($result);
 				while ($rowCount > 0) {
 					$rowData = $adb->query_result_rowdata($result,$rowCount-1);
-					self::$_fromNameCache[$rowData['name']] = $rowData;
+					if ($rowData !== false) {
+						// 件数の範囲内の行は必ず取得できる。name は NOT NULL
+						self::$_fromNameCache[(string)$rowData['name']] = $rowData;
+					}
 					--$rowCount;
 				}
 			}
@@ -88,13 +91,14 @@ class VtigerWebserviceObject{
 		
 		$rowData = self::$_fromNameCache[$entityName];
 		if($rowData) {
-			return new VtigerWebserviceObject($rowData['id'],$rowData['name'],$rowData['handler_path'],$rowData['handler_class']);
+			// vtiger_ws_entity の列はすべて NOT NULL のため、文字列のまま
+			return new VtigerWebserviceObject((string)$rowData['id'],(string)$rowData['name'],(string)$rowData['handler_path'],(string)$rowData['handler_class']);
 		}
 		throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED,"Permission to perform the operation is denied for name : $entityName");
 	}
 
 	// Cache variables to enable result re-use
-	/** @var array<int|string, array{id: int|string, name: string, handler_path: string, handler_class: string}|false> */
+	/** @var array<int|string, array<int|string, string|null>|false> vtiger_ws_entity の行（id => 行） */
 	private static $_fromIdCache = array();	
 	
 	/**
@@ -120,8 +124,9 @@ class VtigerWebserviceObject{
 		$rowData = self::$_fromIdCache[$entityId];
 		
 		if($rowData) {
-			return new VtigerWebserviceObject($rowData['id'],$rowData['name'],
-					$rowData['handler_path'],$rowData['handler_class']);
+			// vtiger_ws_entity の列はすべて NOT NULL のため、文字列のまま
+			return new VtigerWebserviceObject((string)$rowData['id'],(string)$rowData['name'],
+					(string)$rowData['handler_path'],(string)$rowData['handler_class']);
 		}
 		
 		throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED,"Permission to perform the operation is denied for id");

@@ -112,7 +112,8 @@ class VtigerProductOperation extends VtigerModuleOperation {
 			unset($_REQUEST[$taxName.'_check']);
 			unset($_REQUEST[$taxName]);
 
-			if (array_key_exists($taxName, $element) && $element[$taxName] !== '') {
+			// null の税名は array_key_exists() と同じく空文字として扱う
+			if (array_key_exists((string)$taxName, $element) && $element[$taxName] !== '') {
 				$_REQUEST[$taxName.'_check'] = 1;
 				$_REQUEST[$taxName] = $element[$taxName];
 			}
@@ -142,7 +143,13 @@ class VtigerProductOperation extends VtigerModuleOperation {
 		unset($_REQUEST['base_currency']);
 
 		if (!empty($element['currency_id'])) {
-			$ids = vtws_getIdComponents($element['currency_id']);
+			$currencyIdValue = $element['currency_id'];
+			if (!is_scalar($currencyIdValue)) {
+				// 文字列にできない値は explode() と同じく TypeError にする
+				throw new TypeError('explode(): Argument #2 ($string) must be of type string');
+			}
+			// インポートからは数値の ID が来るため、explode() と同じく文字列にする
+			$ids = vtws_getIdComponents((string)$currencyIdValue);
 			//Import will be sending currency id not in webservice format .	
 			//So we are taking 0th index as value
 			if (php7_count($ids) == 1) {

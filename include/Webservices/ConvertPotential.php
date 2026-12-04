@@ -145,7 +145,7 @@ function vtws_populateConvertPotentialEntities($entityvalue, $entity, $entityHan
 		} while ($row = $adb->fetch_array($result));
 
 		foreach ($entityFields as $fieldName => $fieldModel) {
-			if (!empty($entityFields[$fieldName]) && $fieldModel->getDefault() && $fieldName != 'isconvertedfrompotential') {
+			if ($fieldModel->getDefault() && $fieldName != 'isconvertedfrompotential') {
 				if (!isset($entityvalue[$fieldName]) && empty($entity[$fieldName])) {
 					$entityvalue[$fieldName] = $fieldModel->getDefault();
 				}

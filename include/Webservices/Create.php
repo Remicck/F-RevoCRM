@@ -29,15 +29,8 @@ function vtws_create($elementType, $element, $user) {
 		$app_strings = $moduleLanguageStrings['languageStrings']; 
 	}
 
-	// Cache the instance for re-use
-	$vtws_create_cache = array();
-	if(!isset($vtws_create_cache[$elementType]['webserviceobject'])) {
-		$webserviceObject = VtigerWebserviceObject::fromName($adb,$elementType);
-		$vtws_create_cache[$elementType]['webserviceobject'] = $webserviceObject;
-	} else {
-		$webserviceObject = $vtws_create_cache[$elementType]['webserviceobject'];
-	}
-	// END			
+	// キャッシュは呼び出しごとに空で作っていたため、常に取得していた
+	$webserviceObject = VtigerWebserviceObject::fromName($adb,$elementType);
 
 	$handlerPath = $webserviceObject->getHandlerPath();
 	$handlerClass = $webserviceObject->getHandlerClass();
@@ -53,8 +46,15 @@ function vtws_create($elementType, $element, $user) {
 
 	$referenceFields = $meta->getReferenceFieldDetails();
 	foreach ($referenceFields as $fieldName => $details) {
-		if (isset($element[$fieldName]) && strlen($element[$fieldName]) > 0) {
-			$ids = vtws_getIdComponents($element[$fieldName]);
+		$referenceValue = isset($element[$fieldName]) ? $element[$fieldName] : null;
+		if ($referenceValue !== null && !is_scalar($referenceValue)) {
+			// 文字列にできない値は strlen() と同じく TypeError にする
+			throw new TypeError('strlen(): Argument #1 ($string) must be of type string');
+		}
+		// strlen() と同じく文字列にして扱う
+		$referenceId = (string)$referenceValue;
+		if (isset($element[$fieldName]) && strlen($referenceId) > 0) {
+			$ids = vtws_getIdComponents($referenceId);
 			$elemTypeId = $ids[0];
 			$elemId = $ids[1];
 			$referenceObject = VtigerWebserviceObject::fromId($adb, $elemTypeId);
@@ -63,7 +63,7 @@ function vtws_create($elementType, $element, $user) {
 						"Invalid reference specified for $fieldName");
 			}
 			if ($referenceObject->getEntityName() == 'Users') {
-				if(!$meta->hasAssignPrivilege($element[$fieldName])) {
+				if(!$meta->hasAssignPrivilege($referenceId)) {
 					throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, "Cannot assign record to the given user");
 				}
 			}
@@ -79,10 +79,15 @@ function vtws_create($elementType, $element, $user) {
 	if ($meta->hasMandatoryFields($element)) {
 
 		$ownerFields = $meta->getOwnerFields();
-		if (is_array($ownerFields) && sizeof($ownerFields) > 0) {
+		if (sizeof($ownerFields) > 0) {
 			foreach ($ownerFields as $ownerField) {
+				$ownerValue = isset($element[$ownerField]) ? $element[$ownerField] : null;
+				if ($ownerValue !== null && !is_scalar($ownerValue)) {
+					// 文字列にできない値は explode() と同じく TypeError にする
+					throw new TypeError('explode(): Argument #2 ($string) must be of type string');
+				}
 				if (isset($element[$ownerField]) &&
-						!$meta->hasAssignPrivilege($element[$ownerField])) {
+						!$meta->hasAssignPrivilege((string)$ownerValue)){
 					throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, "Cannot assign record to the given user");
 				}
 			}

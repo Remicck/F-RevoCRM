@@ -18,9 +18,9 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	protected $moduleFields;
 	/** @var bool */
 	protected $isEntity = false;
-	/** @var array<string, mixed>|null */
+	/** @var array<int|string, mixed>|null DB の行（列番号のキーを含むことがある） */
 	protected $element;
-	/** @var int|null */
+	/** @var int|false|null getNextId() で採番した ID（採番に失敗すると false） */
 	protected $id;
 	
 	/**
@@ -69,6 +69,10 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 			$rowCount = $this->pearDB->num_rows($result);
 			for($i=0;$i<$rowCount;++$i){
 				$row = $this->pearDB->query_result_rowdata($result,$i);
+				if ($row === false) {
+					// 件数の範囲内の行は必ず取得できる
+					continue;
+				}
 				// Cache the result for further re-use
 				$actorTables[$row['webservice_entity_id']] = $row['table_name'];
 			}
@@ -88,7 +92,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	/**
 	 * @param string $elementType
 	 * @param array<string, mixed> $element
-	 * @return int
+	 * @return int|false 採番に失敗すると false
 	 */
 	protected function getNextId($elementType,$element){
 		if(strcasecmp($elementType,'Groups') === 0){
@@ -182,7 +186,12 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		if($result){
 			$rowCount = $db->num_rows($result);
 			if($rowCount >0){
-				$this->element = $db->query_result_rowdata($result,0);
+				$row = $db->query_result_rowdata($result,0);
+				if ($row === false) {
+					// 件数の範囲内の行は必ず取得できる
+					return false;
+				}
+				$this->element = $row;
 				return true;
 			}
 		}
@@ -203,6 +212,11 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 				"Record not found");
 		}
 		$element = $this->getElement();
+		if ($element === null) {
+			// __retrieve() が成功していれば必ず行がある
+			throw new WebServiceException(WebServiceErrorCode::$RECORDNOTFOUND,
+				"Record not found");
+		}
 
 		return DataTransform::filterAndSanitize($element,$this->meta);
 	}
@@ -228,6 +242,10 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	 * @return array<string, mixed>
 	 */
 	public function update($element){
+		if (!is_string($element["id"])) {
+			// ID は文字列でしか扱えないため処理しない
+			throw new WebServiceException(WebServiceErrorCode::$INVALIDID, 'Id specified is incorrect');
+		}
 		$ids = vtws_getIdComponents($element["id"]);
 		$element = DataTransform::sanitizeForInsert($element,$this->meta);
 		$element = $this->restrictFields($element);
@@ -262,6 +280,10 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	 * @return array<string, mixed>
 	 */
 	public function revise($element){
+		if (!is_string($element["id"])) {
+			// ID は文字列でしか扱えないため処理しない
+			throw new WebServiceException(WebServiceErrorCode::$INVALIDID, 'Id specified is incorrect');
+		}
 		$ids = vtws_getIdComponents($element["id"]);
 
 		$element = DataTransform::sanitizeForInsert($element,$this->meta);
@@ -274,6 +296,11 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		}
 
 		$allDetails = $this->getElement();
+		if ($allDetails === null) {
+			// __retrieve() が成功していれば必ず行がある
+			throw new WebServiceException(WebServiceErrorCode::$RECORDNOTFOUND,
+				"Record not found");
+		}
 		foreach ($allDetails as $index=>$value) {
 			if(!isset($element)){
 				$element[$index] = $value;
@@ -324,6 +351,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	 */
 	public function describe($elementType){
 		
+		/** @var array<string, string> $app_strings 言語ファイルの文言 */
 		$app_strings = VTWS_PreserveGlobal::getGlobal('app_strings');
 		$current_user = vtws_preserveGlobal('current_user',$this->user);;
 		$label = (isset($app_strings[$elementType]))? $app_strings[$elementType]:$elementType;
@@ -341,6 +369,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	 * @return list<array{name: string, label: string, mandatory: bool, type: array<string, mixed>, nullable: bool, editable: bool, default?: mixed}>
 	 */
 	function getModuleFields(){
+		/** @var array<string, string> $app_strings 言語ファイルの文言 */
 		$app_strings = VTWS_PreserveGlobal::getGlobal('app_strings');
 		if($this->moduleFields === null){
 			$fields = array();
@@ -365,12 +394,14 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	 * @return array{name: string, label: string, mandatory: bool, type: array<string, mixed>, nullable: bool, editable: bool, default?: mixed}
 	 */
 	function getDescribeFieldArray($webserviceField){
+		/** @var array<string, string> $app_strings 言語ファイルの文言 */
 		$app_strings = VTWS_PreserveGlobal::getGlobal('app_strings');
 		$fieldLabel = $webserviceField->getFieldLabelKey();
 		if(isset($app_strings[$fieldLabel])){
 			$fieldLabel = $app_strings[$fieldLabel];
 		}
-		if(strcasecmp($webserviceField->getFieldName(),$this->meta->getObectIndexColumn()) === 0){
+		// 列名が無い（null）ときは strcasecmp() と同じく空文字として比べる
+		if(strcasecmp($webserviceField->getFieldName(),(string)$this->meta->getObectIndexColumn()) === 0){
 			return $this->getIdField($fieldLabel);
 		}
 		
@@ -418,6 +449,10 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 		$output = array();
 		for($i=0; $i<$noofrows; $i++){
 			$row = $this->pearDB->fetchByAssoc($result,$i);
+			if (!is_array($row)) {
+				// 件数の範囲内の行は必ず取得できる
+				continue;
+			}
 			if(!$meta->hasPermission(EntityMeta::$RETRIEVE,$row["crmid"])){
 				continue;
 			}
@@ -428,7 +463,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	}
 
 	/**
-	 * @return array<string, mixed>|null
+	 * @return array<int|string, mixed>|null DB の行（列番号のキーを含むことがある）
 	 */
 	protected function getElement(){
 		return $this->element;

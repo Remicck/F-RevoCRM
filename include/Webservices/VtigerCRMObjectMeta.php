@@ -654,6 +654,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		$data = getEntityFieldNames(getTabModuleName($this->getEffectiveTabId()));
 		$fieldNames = '';
 		if ($data) {
+			/** @var string|list<string> $fieldNames getEntityFieldNames() の項目名（複数のときは配列） */
 			$fieldNames = $data['fieldname'];
 			if (is_array($fieldNames)) {
 				$fieldNames = implode(',', $fieldNames);

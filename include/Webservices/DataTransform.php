@@ -18,7 +18,7 @@
 		public static $recordSource = 'WEBSERVICE';
 
 		/**
-		 * @param array<string, mixed> $row
+		 * @param array<int|string, mixed> $row DB の行（列番号のキーを含むことがある）
 		 * @param EntityMeta $meta
 		 * @return array<string, mixed>
 		 */
@@ -39,7 +39,7 @@
 		}
 
 		/**
-		 * @param array<string, mixed> $row
+		 * @param array<int|string, mixed> $row
 		 * @param EntityMeta $meta
 		 * @return array<string, mixed>
 		 */
@@ -52,7 +52,7 @@
 		}
 
 		/**
-		 * @param array<string, mixed> $row
+		 * @param array<int|string, mixed> $row DB の行（列番号のキーを含むことがある）
 		 * @param EntityMeta $meta
 		 * @return array<string, mixed>
 		 */
@@ -153,6 +153,7 @@
 					}else{
 						$referenceHandler = vtws_getModuleHandlerFromId($parentTypeId,
 								$meta->getUser());
+						/** @var VtigerCRMObjectMeta $referenceMeta メールの関連先は CRM のレコード（Contacts・Accounts など） */
 						$referenceMeta = $referenceHandler->getMeta();
 						$fieldId = getEmailFieldId($referenceMeta, $row['parent_id']);
 						$row['parent_id'] .= "@$fieldId|";
@@ -179,7 +180,7 @@
 		}
 
 		/**
-		 * @param array<string, mixed> $row
+		 * @param array<int|string, mixed> $row DB の行（列番号のキーを含むことがある）
 		 * @param EntityMeta $meta
 		 * @return array<string, mixed>
 		 */
@@ -205,6 +206,7 @@
 		 * @return array<string, mixed>
 		 */
 		static function sanitizeFields($row,$meta){
+			/** @var string $default_charset config.inc.php の文字コード */
 			$default_charset = VTWS_PreserveGlobal::getGlobal('default_charset');
 			$recordString = DataTransform::$recordString;
 
@@ -232,7 +234,7 @@
 					//TODO Handle this.
 					//echo 'error id noy set' ;
 				}
-			}else if(isset($row[$meta->getObectIndexColumn()]) && strcmp($meta->getObectIndexColumn(),"id")!==0){
+			}else if(isset($row[$meta->getObectIndexColumn()]) && strcmp((string)$meta->getObectIndexColumn(),"id")!==0){
 				unset($row[$meta->getObectIndexColumn()]);
 			}
 
@@ -322,7 +324,7 @@
                 if (in_array($fieldObj->getUIType(), $supportedUITypes)) {
                     //while doing retrieve operation we have record_id and on query operation we have id.
                     $id = $row['record_id'] ? $row['record_id'] : $row['id'];
-                    $ids = Vtiger_Functions::getAttachmentIds($id, $meta->getEntityId());
+                    $ids = Vtiger_Functions::getAttachmentIds($id, (string)$meta->getEntityId());
                 if($ids) {
                         foreach($ids as $id){
                             array_push($attachmentIds, $id);

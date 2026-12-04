@@ -47,9 +47,9 @@
 		private $handlerPath;
 		/** @var callable-string */
 		private $handlerMethod;
-		/** @var int|string */
+		/** @var string vtiger_ws_operation.prelogin（0 / 1） */
 		private $preLogin;
-		/** @var int|string */
+		/** @var string */
 		private $operationId;
 		/** @var list<array<string, string>> */
 		private $operationParams;
@@ -114,14 +114,19 @@
 				$rowCount = $this->pearDB->num_rows($result);
 				if($rowCount > 0){
 					$row = $this->pearDB->query_result_rowdata($result,0);
-					$this->type = $row['type'];
-					$this->handlerMethod = $row['handler_method'];
-					$this->handlerPath = $row['handler_path'];
-					$this->preLogin = $row['prelogin'];
-					$this->operationName = $row['name'];
-					$this->operationId = $row['operationid'];
-					$this->fillOperationParameters();
-					return;
+					if ($row !== false) {
+						// vtiger_ws_operation の列はすべて NOT NULL のため、文字列のまま
+						$this->type = (string)$row['type'];
+						/** @var callable-string $handlerMethod 登録済みの API の関数名 */
+						$handlerMethod = $row['handler_method'];
+						$this->handlerMethod = $handlerMethod;
+						$this->handlerPath = (string)$row['handler_path'];
+						$this->preLogin = (string)$row['prelogin'];
+						$this->operationName = (string)$row['name'];
+						$this->operationId = (string)$row['operationid'];
+						$this->fillOperationParameters();
+						return;
+					}
 				}
 			}
 			throw new WebServiceException(WebServiceErrorCode::$UNKNOWNOPERATION,"Unknown operation requested");
@@ -139,7 +144,12 @@
 				if($rowCount > 0){
 					for ($i=0;$i<$rowCount;++$i){
 						$row = $this->pearDB->query_result_rowdata($result,$i);
-						array_push($this->operationParams,array($row['name']=>$row['type']));
+						if ($row === false) {
+							// 件数の範囲内の行は必ず取得できる
+							continue;
+						}
+						// vtiger_ws_operation_parameters の列はすべて NOT NULL のため、文字列のまま
+						array_push($this->operationParams,array((string)$row['name']=>(string)$row['type']));
 					}
 				}
 			}
@@ -192,7 +202,8 @@
 			$result = null;
 			$value = stripslashes($value);
 			$type = strtolower($type);
-			if($this->inParamProcess[$type]){
+			// 値は空でない配列のため、キーがあるかどうかと同じ
+			if(isset($this->inParamProcess[$type])){
 				$result = call_user_func($this->inParamProcess[$type],$value);
 			}else{
 				$result = $value;

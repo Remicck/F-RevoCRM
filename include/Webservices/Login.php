@@ -17,6 +17,10 @@
 		
 		$user = new Users();
 		$userId = $user->retrieve_user_id($username);
+		if ($userId === null) {
+			// 利用者が無いときはトークンも無いため、トークンが無いときと同じく処理しない
+			throw new WebServiceException(WebServiceErrorCode::$INVALIDTOKEN,"Specified token is invalid or expired");
+		}
 		
 		$token = vtws_getActiveToken($userId);
 		if($token == null){
@@ -42,7 +46,7 @@
 	
 	/**
 	 * @param int|string $userId
-	 * @return mixed
+	 * @return string|null
 	 */
 	function vtws_getActiveToken($userId){
 		global $adb;
@@ -59,7 +63,7 @@
 	
 	/**
 	 * @param int|string $userId
-	 * @return mixed
+	 * @return string|null
 	 */
 	function vtws_getUserAccessKey($userId){
 		global $adb;
