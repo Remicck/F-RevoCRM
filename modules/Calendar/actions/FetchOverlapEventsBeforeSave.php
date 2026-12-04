@@ -633,7 +633,8 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 		
 		if($db->num_rows($result) > 0) {
 			// 対象のユーザーのみを返却する
-			$userIds = array_flip($checkOverlapUserIds);
+			// array_flip() は null を飛ばしていた（警告を出して除いていた）ので、先に除く
+			$userIds = array_flip(array_filter($checkOverlapUserIds, function ($id) { return $id !== null; }));
 			for($i = 0; $i < $db->num_rows($result); $i++) {
 				/** @var string $ownerId smownerid 列は NOT NULL */
 				$ownerId = $db->query_result($result, $i, 'smownerid');
@@ -641,7 +642,8 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 								? $this->getGroupUsers($ownerId) 
 								: [$ownerId];
 				foreach($userOrGroupIds as $userId) {
-					if(array_key_exists($userId, $userIds)) {
+					// null のキーは '' として探していた
+					if(array_key_exists($userId ?? '', $userIds)) {
 						$overlapEventUsers[$userId] = getUserFullName($userId); 
 					}
 				}

@@ -912,6 +912,7 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 		$moduleModel = Vtiger_Module_Model::getInstance("Calendar");
 		$quickCreateFields = $moduleModel->getQuickCreateFields();
 		$mandatoryFields = array("id","taskpriority","parent_id","contact_id");
+		/** @var array<int, string> $fields 項目名（数字だけの名前は無い） */
 		$fields = array_unique(array_merge($mandatoryFields,array_keys($quickCreateFields)));
 		$queryGenerator->setFields($fields);
 		$queryGenerator->addCondition("activitytype","Task","e","AND");
@@ -989,7 +990,8 @@ class Calendar_Module_Model extends Vtiger_Module_Model {
 			}
 		}
 
-		if(php7_count($tasks[$priority]) > $pageLimit){
+		// 行が無い（$priority が null の）ときや、最後の行の優先度の活動が無いときは、元も件数 0 として扱っていた
+		if($priority !== null && php7_count($tasks[$priority] ?? null) > $pageLimit){
 			array_pop($tasks[$priority]);
 			$pagingModel->set('nextPageExists', true);
 		}else{

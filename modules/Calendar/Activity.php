@@ -608,7 +608,9 @@ function insertIntoRecurringTable(& $recurObj)
 						$inviteRecord->getEntity()->mode = "edit";
 						$inviteRecord->getEntity()->workflow_task_id = $this->workflow_task_id;
 						$inviteRecord->getEntity()->workflow_skip_field_array = $this->workflow_skip_field_array;
-						$inviteRecord->getEntity()->saveentity($module, $inviteRecord->getId());
+						/** @var int|string $inviteRecordId getInstanceById() で取得したレコードなので ID がある */
+						$inviteRecordId = $inviteRecord->getId();
+						$inviteRecord->getEntity()->saveentity($module, $inviteRecordId);
 					}else{
 						foreach($this->column_fields as $field => $value) {
 							if(empty($global_workflow_skip_field_array[$activityid])) {
@@ -1788,7 +1790,9 @@ function insertIntoRecurringTable(& $recurObj)
 				} else {
 					$accountRecordModel->set('last_action_date', null);
 				}
-				$accountRecordModel->getEntity()->saveentity($module, $accountRecordModel->getId());
+				/** @var int|string $accountRecordId getInstanceById() で取得したレコードなので ID がある */
+				$accountRecordId = $accountRecordModel->getId();
+				$accountRecordModel->getEntity()->saveentity($module, $accountRecordId);
 		}
 	}
 

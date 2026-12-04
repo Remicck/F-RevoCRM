@@ -52,6 +52,7 @@ require_once 'includes/runtime/Cache.php';
  * @property string|null $language 言語（'ja_jp' など）
  * @property string|null $phone_crm_extension PBXManager の内線番号
  */
+#[\AllowDynamicProperties]
 class Users extends CRMEntity {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
 	/** @var string */

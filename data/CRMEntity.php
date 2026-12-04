@@ -154,6 +154,32 @@ class CRMEntity {
 	}
 
 	/**
+	 * 項目の値（column_fields・DB の行）を文字列にする。文字列を受け取る組み込み関数に渡したときと同じ変換で、null は空文字。
+	 * 文字列にできない値（配列など）は TypeError にする
+	 * @param mixed $value
+	 * @return string
+	 */
+	protected static function columnFieldToString($value) {
+		if ($value !== null && !is_scalar($value) && !($value instanceof Stringable)) {
+			throw new TypeError('The field value must be of type string, '.gettype($value).' given');
+		}
+		return (string)$value;
+	}
+
+	/**
+	 * 金額・数値の項目の値を確かめる（数値・文字列・null。CurrencyField::convertToDBFormat() が受け取る値）。
+	 * それ以外の値（配列など）は TypeError にする
+	 * @param mixed $value
+	 * @return int|float|string|null
+	 */
+	protected static function columnFieldToNumberValue($value) {
+		if ($value !== null && !is_int($value) && !is_float($value) && !is_string($value)) {
+			throw new TypeError('The field value must be of type string, '.gettype($value).' given');
+		}
+		return $value;
+	}
+
+	/**
 	 * @param string $module モジュール名
 	 * @return CRMEntity
 	 */
@@ -487,7 +513,7 @@ class CRMEntity {
 			// END
 
 			if ($this->column_fields['source'] != null && $this->column_fields['source'] != " ") {
-				$source = strtoupper($this->column_fields['source']);
+				$source = strtoupper(self::columnFieldToString($this->column_fields['source']));
 			} else {
 				$source = strtoupper($this->recordSource);
 			}
@@ -709,18 +735,18 @@ class CRMEntity {
 				} elseif ($uitype == 5 || $uitype == 6 || $uitype == 23) {
 					//Added to avoid function call getDBInsertDateValue in ajax save
 					if (isset($current_user->date_format) && !$ajaxSave) {
-						$fldvalue = getValidDBInsertDateTimeValue($this->column_fields[$fieldname]);
+						$fldvalue = getValidDBInsertDateTimeValue(self::columnFieldToString($this->column_fields[$fieldname]));
 					} else {
 						$fldvalue = $this->column_fields[$fieldname];
 					}
 				} elseif ($uitype == 7) {
 					//strip out the spaces and commas in numbers if given ie., in amounts there may be ,
-					$fldvalue = str_replace(",", "", $this->column_fields[$fieldname]); //trim($this->column_fields[$fieldname],",");
+					$fldvalue = str_replace(",", "", self::columnFieldToString($this->column_fields[$fieldname])); //trim($this->column_fields[$fieldname],",");
 					if (in_array($datatype, array('N', 'NN'))) {
-						$fldvalue = CurrencyField::convertToDBFormat($this->column_fields[$fieldname], $current_user, true);
+						$fldvalue = CurrencyField::convertToDBFormat(self::columnFieldToNumberValue($this->column_fields[$fieldname]), $current_user, true);
 					}
 				} elseif ($uitype == 1 && in_array($datatype, array('N', 'NN')) && in_array($fieldname, array('qty_per_unit','qtyinstock','salescommission','exciseduty'))) {
-					$fldvalue = CurrencyField::convertToDBFormat($this->column_fields[$fieldname], $current_user, true);
+					$fldvalue = CurrencyField::convertToDBFormat(self::columnFieldToNumberValue($this->column_fields[$fieldname]), $current_user, true);
 				} elseif ($uitype == 26) {
 					if (empty($this->column_fields[$fieldname])) {
 						$fldvalue = 1; //the documents will stored in default folder
@@ -738,10 +764,10 @@ class CRMEntity {
 							}
 						}
 					} else {
-						$fldvalue = decode_html($this->column_fields[$fieldname]);
+						$fldvalue = decode_html(self::columnFieldToString($this->column_fields[$fieldname]));
 					}
 				} elseif ($uitype == 8) {
-					$this->column_fields[$fieldname] = rtrim($this->column_fields[$fieldname], ',');
+					$this->column_fields[$fieldname] = rtrim(self::columnFieldToString($this->column_fields[$fieldname]), ',');
 					$ids = explode(',', $this->column_fields[$fieldname]);
 					$json = new Zend_Json();
 					$fldvalue = $json->encode($ids);
@@ -761,9 +787,9 @@ class CRMEntity {
 					// END
 				} elseif ($uitype == 72 && !$ajaxSave) {
 					// Some of the currency fields like Unit Price, Totoal , Sub-total - doesn't need currency conversion during save
-					$fldvalue = CurrencyField::convertToDBFormat($this->column_fields[$fieldname], null, true);
+					$fldvalue = CurrencyField::convertToDBFormat(self::columnFieldToNumberValue($this->column_fields[$fieldname]), null, true);
 				} elseif ($uitype == 71 && !$ajaxSave) {
-					$fldvalue = CurrencyField::convertToDBFormat($this->column_fields[$fieldname]);
+					$fldvalue = CurrencyField::convertToDBFormat(self::columnFieldToNumberValue($this->column_fields[$fieldname]));
 				} elseif ($uitype == 69) {
 					$fldvalue = $this->column_fields[$fieldname];
 					if(php7_count($_FILES)) {
@@ -920,7 +946,7 @@ class CRMEntity {
         $db = PearDatabase::getInstance();
         $currentUser = Users_Record_Model::getCurrentUserModel();
 
-        $implodeTagName = $this->column_fields['tags'];
+        $implodeTagName = self::columnFieldToString($this->column_fields['tags']);
         $visibility = 'public'; //インポートしたタグはpublicで固定
 		$userId = $currentUser->getId();
 		$now = date("Y-m-d H:i:s");
@@ -1052,6 +1078,10 @@ class CRMEntity {
 			getColumnFields('Calendar');
 			$cachedEventsFields = VTCacheUtils::lookupFieldInfo_Module('Events');
 			$cachedCalendarFields = VTCacheUtils::lookupFieldInfo_Module('Calendar');
+			// getColumnFields() でキャッシュ済み。取得できないときは array_merge() と同じ TypeError で止める
+			if ($cachedEventsFields === false || $cachedCalendarFields === false) {
+				throw new TypeError('array_merge(): Argument must be of type array, bool given');
+			}
 			$cachedModuleFields = array_merge($cachedEventsFields, $cachedCalendarFields);
 		} else {
 			$cachedModuleFields = VTCacheUtils::lookupFieldInfo_Module($module);
@@ -1780,8 +1810,8 @@ class CRMEntity {
 			$ref_column = $this->db->query_result($result, $i, "ref_column");
 			$related_crm_ids = $this->db->query_result($result, $i, "related_crm_ids");
 
-			if (strtoupper($action) == RB_RECORD_UPDATED) {
-				$related_ids = explode(",", $related_crm_ids);
+			if (strtoupper((string)$action) == RB_RECORD_UPDATED) {
+				$related_ids = explode(",", (string)$related_crm_ids);
 				if ($rel_table == 'vtiger_crmentity' && $rel_column == 'deleted') {
 					$sql = "UPDATE $rel_table set $rel_column = 0 WHERE $ref_column IN (" . generateQuestionMarks($related_ids) . ")";
 					$this->db->pquery($sql, array($related_ids));
@@ -1789,7 +1819,7 @@ class CRMEntity {
 					$sql = "UPDATE $rel_table set $rel_column = ? WHERE $rel_column = 0 AND $ref_column IN (" . generateQuestionMarks($related_ids) . ")";
 					$this->db->pquery($sql, array($record, $related_ids));
 				}
-			} elseif (strtoupper($action) == RB_RECORD_DELETED) {
+			} elseif (strtoupper((string)$action) == RB_RECORD_DELETED) {
 				if ($rel_table == 'vtiger_seproductsrel') {
 					$sql = "INSERT INTO $rel_table($rel_column, $ref_column, 'setype') VALUES (?,?,?)";
 					$this->db->pquery($sql, array($record, $related_crm_ids, getSalesEntityType($related_crm_ids)));
@@ -2838,6 +2868,9 @@ class CRMEntity {
 		$adb = PearDatabase::getInstance();
 		$relquery = '';
 		$matrix = $queryPlanner->newDependencyMatrix();
+		// 下のループで vtiger_entityname に行が無いときは前の値のまま使う。一度も代入されないときに PHP が使う値（null）で初期化しておく
+		/** @var string|null $rel_tab_name */
+		$rel_tab_name = null;
 
 		$params = array($module);
 		if($module == "Calendar") {
@@ -2850,6 +2883,7 @@ class CRMEntity {
 			for ($i = 0; $i < $adb->num_rows($fields_query); $i++) {
 				$field_name = $adb->query_result($fields_query, $i, 'fieldname');
 				$field_id = $adb->query_result($fields_query, $i, 'fieldid');
+				/** @var string $tab_name vtiger_field.tablename（NOT NULL） */
 				$tab_name = $adb->query_result($fields_query, $i, 'tablename');
 				$ui10_modules_query = $adb->pquery("SELECT relmodule FROM vtiger_fieldmodulerel WHERE fieldid=?", array($field_id));
 
@@ -2963,7 +2997,7 @@ class CRMEntity {
 		$sec_query = '';
 		// 権限ファイルで定義されない（null の）ときは、元も各要素を null として比べて条件を満たさなかった
 		if($is_admin==false && is_array($profileGlobalPermission) && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1
-			&& is_array($defaultOrgSharingPermission) && $defaultOrgSharingPermission[$tabid] == 3) {
+			&& is_array($defaultOrgSharingPermission) && ($defaultOrgSharingPermission[$tabid] ?? null) == 3) {
 			$sec_query .= " and (vtiger_crmentity.smownerid in($current_user->id) or vtiger_crmentity.smownerid
 					in (select vtiger_user2role.userid from vtiger_user2role
 							inner join vtiger_users on vtiger_users.id=vtiger_user2role.userid
@@ -2971,6 +3005,10 @@ class CRMEntity {
 							where vtiger_role.parentrole like '" . $current_user_parent_role_seq . "::%') or vtiger_crmentity.smownerid
 					in(select shareduserid from vtiger_tmp_read_user_sharing_per
 						where userid=" . $current_user->id . " and tabid=" . $tabid . ") or (";
+			// 権限ファイルで定義されないときは sizeof() と同じ TypeError で止める
+			if (!is_array($current_user_groups)) {
+				throw new TypeError('sizeof(): Argument #1 ($value) must be of type Countable|array, null given');
+			}
 			if (sizeof($current_user_groups) > 0) {
 				$sec_query .= " vtiger_crmentity.smownerid in (" . implode(",", $current_user_groups) . ") or ";
 			}
@@ -3181,7 +3219,7 @@ class CRMEntity {
 	function add_related_to($module, $fieldname) {
 		global $adb, $imported_ids, $current_user;
 
-		$related_to = $this->column_fields[$fieldname];
+		$related_to = self::columnFieldToString($this->column_fields[$fieldname]);
 
 		if (empty($related_to)) {
 			return false;
@@ -3202,7 +3240,8 @@ class CRMEntity {
 		$focus1 = CRMEntity::getInstance($module);
 
 		$entityNameArr = getEntityField($module);
-		$entityName = $entityNameArr['fieldname'];
+		// 見つからないとき getEntityField() は空の配列を返す（元も未定義のキーとして null を使っていた）
+		$entityName = $entityNameArr['fieldname'] ?? null;
 		$query = "SELECT vtiger_crmentity.deleted, $focus1->table_name.*
 					FROM $focus1->table_name
 					INNER JOIN vtiger_crmentity ON vtiger_crmentity.crmid=$focus1->table_name.$focus1->table_index
@@ -3316,22 +3355,30 @@ class CRMEntity {
 		if($module == 'Calendar' || $module == 'Events') {
 		   $cachedEventsFields = VTCacheUtils::lookupFieldInfo_Module('Events');
 		   $cachedCalendarFields = VTCacheUtils::lookupFieldInfo_Module('Calendar');
+		   // 取得できないときは array_merge() と同じ TypeError で止める
+		   if ($cachedEventsFields === false || $cachedCalendarFields === false) {
+			   throw new TypeError('array_merge(): Argument must be of type array, bool given');
+		   }
 		   $cachedModuleFields = array_merge($cachedEventsFields, $cachedCalendarFields);
 	   }
 
 		$lookuptables = array();
 		$lookupcolumns = array();
-		foreach ($cachedModuleFields as $fieldinfo) {
-			if (in_array($fieldinfo['uitype'], $uitypes)) {
-				$lookuptables[] = $fieldinfo['tablename'];
-				$lookupcolumns[] = $fieldinfo['columnname'];
+		// 項目の情報を取得できないときは、対象の項目なしとして扱う（foreach は false を飛ばしていた）
+		if ($cachedModuleFields !== false) {
+			foreach ($cachedModuleFields as $fieldinfo) {
+				if (in_array($fieldinfo['uitype'], $uitypes)) {
+					$lookuptables[] = $fieldinfo['tablename'];
+					$lookupcolumns[] = $fieldinfo['columnname'];
+				}
 			}
 		}
 
                 $query = "select crmid as id ";
 		$entityfields = getEntityField($module);
 		$querycolumnnames = implode(',', $lookupcolumns);
-		$entitycolumnnames = $entityfields['fieldname'];
+		// 見つからないとき getEntityField() は空の配列を返す（元も未定義のキーとして null を使っていた）
+		$entitycolumnnames = $entityfields['fieldname'] ?? null;
                 if(!empty($querycolumnnames)){
                     $query .= ", $querycolumnnames";
                 }
@@ -3505,7 +3552,7 @@ class CRMEntity {
 		$query = ' ';
 		$tabId = getTabid($module);
 		if ($is_admin == false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2]
-				== 1 && $defaultOrgSharingPermission[$tabId] == 3) {
+				== 1 && ($defaultOrgSharingPermission[$tabId] ?? null) == 3) {
 			$tableName = 'vt_tmp_u' . $user->id;
 			$sharingRuleInfoVariable = $module . '_share_read_permission';
 			$sharingRuleInfo = $$sharingRuleInfoVariable;
@@ -3614,8 +3661,13 @@ class CRMEntity {
 			}
 			$sorder = $this->db->sql_escape_string($requestSortOrder);
 		}
-		else
+		else {
 			$sorder = (($_SESSION[$currentModule . '_Sort_Order'] != '') ? ($_SESSION[$currentModule . '_Sort_Order']) : ($this->default_sort_order));
+			// セッションの値は文字列として使う（アプリ内でこのキーを設定する処理は無く、通常は既定値になる）
+			if (!is_string($sorder)) {
+				throw new TypeError('sort order must be a string');
+			}
+		}
 		$log->debug("Exiting getSortOrder() method ...");
 		return $sorder;
 	}
@@ -3642,8 +3694,13 @@ class CRMEntity {
 			}
 			$order_by = $this->db->sql_escape_string($requestOrderBy);
 		}
-		else
+		else {
 			$order_by = (($_SESSION[$currentModule.'_Order_By'] != '') ? ($_SESSION[$currentModule.'_Order_By']) : ($use_default_order_by));
+			// セッションの値は文字列として使う（アプリ内でこのキーを設定する処理は無く、通常は既定値になる）
+			if (!is_string($order_by)) {
+				throw new TypeError('order by must be a string');
+			}
+		}
 		$log->debug("Exiting getOrderBy method ...");
 		return $order_by;
 	}
@@ -3796,6 +3853,7 @@ class CRMEntity {
 	 * @return string|false ModComments 以外では false
 	 */
 	function get_comments($relatedRecordId = false) {
+		/** @var Users $current_user ログイン中のユーザー */
 		$current_user = vglobal('current_user');
 		$moduleName = $this->moduleName;
 		if($moduleName != 'ModComments') {
@@ -3805,6 +3863,7 @@ class CRMEntity {
 		if(is_object($this->column_fields)) {
 			$fields = $this->column_fields->getColumnFieldNames();
 		} else {
+			/** @var list<string> $fields 項目名（数字だけの名前は無い） */
 			$fields = array_keys($this->column_fields);
 		}
 		array_push($fields, 'id');
@@ -3995,7 +4054,7 @@ class TrackableObject implements ArrayAccess, IteratorAggregate {
 	}
 
 	/**
-	 * @return list<int|string>
+	 * @return list<string> 項目名
 	 */
 	function getColumnFieldNames(){
 		return array_keys($this->storage);

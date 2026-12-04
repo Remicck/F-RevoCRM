@@ -146,6 +146,7 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 				$instyle = new InStyle();
 				$signature = $instyle->convertStylesToInlineCss($requestData['signature']);
 				//#4823970 - Added to remove any action tags like <form>, <input>, <button>..
+				/** @var string $fieldValue convertStylesToInlineCss() は文字列（preg_replace() の結果）を返すので、vtlib_purify() も文字列を返す */
 				$fieldValue = vtlib_purify($signature);
 				// Purify malicious html event attributes
 	                        $fieldValue = purifyHtmlEventAttributes($fieldValue, true);

@@ -14,6 +14,40 @@
 class Calendar_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
+	 * $_SESSION['lvs'][$moduleName][$viewId]['start'] に一覧のページ番号を書く（入れ子の書き込みと同じ結果にする）。
+	 * 途中が未設定（null）・false なら、PHP が入れ子の書き込みで作るのと同じく空の配列から作る。
+	 * 文字列などの配列でない値が入っていたときは、入れ子の書き込みと同じく止める
+	 * @param string $moduleName
+	 * @param int|string $viewId
+	 * @param mixed $page
+	 * @return void
+	 */
+	private static function setListViewStartPage($moduleName, $viewId, $page) {
+		$listViewState = self::toWritableArray($_SESSION['lvs'] ?? null);
+		$moduleState = self::toWritableArray($listViewState[$moduleName] ?? null);
+		$viewState = self::toWritableArray($moduleState[$viewId] ?? null);
+		$viewState['start'] = $page;
+		$moduleState[$viewId] = $viewState;
+		$listViewState[$moduleName] = $moduleState;
+		$_SESSION['lvs'] = $listViewState;
+	}
+
+	/**
+	 * 入れ子の書き込みの途中の値を配列にする（未設定・null・false は空の配列）
+	 * @param mixed $value
+	 * @return array<mixed>
+	 */
+	private static function toWritableArray($value) {
+		if (is_array($value)) {
+			return $value;
+		}
+		if ($value === null || $value === false) {
+			return array();
+		}
+		throw new TypeError('Cannot use a scalar value as an array');
+	}
+
+	/**
 	 * @return list<array<string, string>>
 	 */
 	public function getBasicLinks() {
@@ -138,8 +172,8 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
 		$headerFieldModels = array();
 		$headerFields = $listViewContoller->getListViewHeaderFields();
 		foreach($headerFields as $fieldName => $webserviceField) {
-			if($webserviceField && !in_array($webserviceField->getPresence(), array(0,2))) continue;
-			if($webserviceField && $webserviceField->parentReferenceField && !in_array($webserviceField->parentReferenceField->getPresence(), array(0,2))){
+			if(!in_array($webserviceField->getPresence(), array(0,2))) continue;
+			if($webserviceField->parentReferenceField && !in_array($webserviceField->parentReferenceField->getPresence(), array(0,2))){
 				continue;
 			}
             //to eliminate starred field to be shown in the list view 
@@ -182,6 +216,7 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
 	public function getListViewEntries($pagingModel) {
 		$db = PearDatabase::getInstance();
 
+		/** @var string $moduleName モジュール名（vtiger_tab.name） */
 		$moduleName = $this->getModule()->get('name');
 		$moduleFocus = CRMEntity::getInstance($moduleName);
 		/** @var Calendar_Module_Model $moduleModel 一覧のモジュール（Calendar）は必ずある */
@@ -242,11 +277,13 @@ class Calendar_ListView_Model extends Vtiger_ListView_Model {
 		$startIndex = $pagingModel->getStartIndex();
 		$pageLimit = $pagingModel->getPageLimit();
 
+		/** @var int|string|null $viewid */
 		$viewid = ListViewSession::getCurrentView($moduleName);
         if(empty($viewid)){
+            /** @var int|string $viewid */
             $viewid = $pagingModel->get('viewid');
         }
-        $_SESSION['lvs'][$moduleName][$viewid]['start'] = $pagingModel->get('page');
+        self::setListViewStartPage($moduleName, $viewid, $pagingModel->get('page'));
 		ListViewSession::setSessionQuery($moduleName, $listQuery, $viewid);
 
 		$listQueryWithNoLimit = $listQuery;

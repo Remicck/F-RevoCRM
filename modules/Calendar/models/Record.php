@@ -77,24 +77,25 @@ class Calendar_Record_Model extends Vtiger_Record_Model {
 			$recurringData['recurringcheck'] = 'Yes';
 			$recurringData['repeat_frequency'] = $recurringObject->getRecurringFrequency();
 			$recurringData['eventrecurringtype'] = $recurringObject->getRecurringType();
+			// 繰り返しの終了日は RecurringType のコンストラクタで常に作られる
 			$recurringEndDate = $recurringObject->getRecurringEndDate(); 
-			if(!empty($recurringEndDate)){ 
-				$recurringData['recurringenddate'] = $recurringEndDate->get_formatted_date(); 
-			} 
+			$recurringData['recurringenddate'] = $recurringEndDate->get_formatted_date(); 
 			$recurringInfo = $recurringObject->getUserRecurringInfo();
 
+			// getUserRecurringInfo() が設定しないキーは、元も未定義の要素として null を読んでいた
 			if ($recurringObject->getRecurringType() == 'Weekly') {
-				$noOfDays = php7_count($recurringInfo['dayofweek_to_repeat']);
+				$daysOfWeekToRepeat = $recurringInfo['dayofweek_to_repeat'] ?? array();
+				$noOfDays = php7_count($daysOfWeekToRepeat);
 				for ($i = 0; $i < $noOfDays; ++$i) {
-					$recurringData['week'.$recurringInfo['dayofweek_to_repeat'][$i]] = 'checked';
+					$recurringData['week'.$daysOfWeekToRepeat[$i]] = 'checked';
 				}
 			} elseif ($recurringObject->getRecurringType() == 'Monthly') {
-				$recurringData['repeatMonth'] = $recurringInfo['repeatmonth_type'];
-				if ($recurringInfo['repeatmonth_type'] == 'date') {
-					$recurringData['repeatMonth_date'] = $recurringInfo['repeatmonth_date'];
+				$recurringData['repeatMonth'] = $recurringInfo['repeatmonth_type'] ?? null;
+				if (($recurringInfo['repeatmonth_type'] ?? null) == 'date') {
+					$recurringData['repeatMonth_date'] = $recurringInfo['repeatmonth_date'] ?? null;
 				} else {
-					$recurringData['repeatMonth_daytype'] = $recurringInfo['repeatmonth_daytype'];
-					$recurringData['repeatMonth_day'] = $recurringInfo['dayofweek_to_repeat'][0];
+					$recurringData['repeatMonth_daytype'] = $recurringInfo['repeatmonth_daytype'] ?? null;
+					$recurringData['repeatMonth_day'] = $recurringInfo['dayofweek_to_repeat'][0] ?? null;
 				}
 			}
 		} else {

@@ -66,7 +66,9 @@ class Users_Login_View extends Vtiger_View_Controller {
 					$xml = new SimpleXMLElement($data);
 					// JSON にできないとき（false）は、文字列にしたときと同じく空として扱う
 					$jsonData = json_decode((string) json_encode($xml));
-					$dataCount = php7_count($jsonData->channel->item);
+					// channel・item が無いときは、元もプロパティを null として読んで 0 件にしていた
+					$channel = is_object($jsonData) ? ($jsonData->channel ?? null) : null;
+					$dataCount = is_object($channel) ? php7_count($channel->item ?? null) : 0;
 			}
 
 		}catch(Exception $e){

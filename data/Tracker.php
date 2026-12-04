@@ -257,13 +257,13 @@ $log->info("in  track view method ".$current_module);
 
             $oldest_item = $this->db->fetchByAssoc($result, -1, false);
             // 行が無いときは削除するものが無い（以前も id が null の DELETE で何も消えなかった）
-            if ($oldest_item === false) {
+            if ($oldest_item === false || $oldest_item === null) {
                 break;
             }
             $query = "DELETE from $this->table_name WHERE id=?";
             $this->log->debug("About to delete oldest item: ");
 
-            $result = $this->db->pquery($query, array($oldest_item['id']), true);
+            $result = $this->db->pquery($query, array($oldest_item['id'] ?? null), true);
 
 
             $count--;

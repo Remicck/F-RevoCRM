@@ -375,8 +375,9 @@ class Calendar_RepeatEvents {
 	 */
 	static function repeat($focus, $recurObj, $preSaveData = null) {
 		$adb = PearDatabase::getInstance();
-		$frequency = $recurObj->recur_freq;
-		$repeattype= $recurObj->recur_type;
+		// $recurObj が null のときは、元もプロパティを null として読んでいた
+		$frequency = $recurObj?->recur_freq;
+		$repeattype= $recurObj?->recur_type;
 		
 		$base_focus = CRMEntity::getInstance('Events');
 		$base_focus->column_fields = $focus->column_fields;
