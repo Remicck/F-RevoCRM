@@ -14,7 +14,11 @@ class Mobile_WS_FetchModuleFilters extends Mobile_WS_Controller {
 	 */
 	function process(Mobile_API_Request $request) {
 		$module = $request->get('module');
-		$current_user = $this->getActiveUser();
+		// モジュール名は文字列で届く
+		if (!is_string($module)) {
+			throw new Exception('Invalid module');
+		}
+		$current_user = $this->getLoggedInUser();
 
 		$allFilters = CustomView_Record_Model::getAllByGroup($module);
 		unset($allFilters['Public']);
@@ -68,7 +72,7 @@ class Mobile_WS_FetchModuleFilters extends Mobile_WS_Controller {
 	}
 	
 	/**
-	 * @param array<string, mixed> $resultrow
+	 * @param array<int|string, string|null> $resultrow PearDatabase::fetch_array() の行
 	 * @return array<string, mixed>
 	 */
 	protected function prepareFilterDetailUsingResultRow($resultrow) {

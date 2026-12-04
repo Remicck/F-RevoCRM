@@ -23,6 +23,8 @@ if (defined('VTIGER_UPGRADE')) {
         WHERE f.tablename != "NULL"
         ORDER BY f.tablename, f.columnname;');
     $rows = $adb->num_rows($result);
+    $tablename_old = null;
+    $columnname_old = null;
     for ($i = 0; $i < $rows; $i++) {
         $tablename = $adb->query_result($result, $i, 'tablename');
         $columnname = $adb->query_result($result, $i, 'columnname');

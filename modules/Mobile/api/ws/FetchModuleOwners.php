@@ -18,11 +18,15 @@ class Mobile_WS_FetchModuleOwners extends Mobile_WS_Controller {
         global $current_user;
         
         $response = new Mobile_API_Response();
-        $current_user = $this->getActiveUser();
+        $current_user = $this->getLoggedInUser();
         
         $currentUserModel = Users_Record_Model::getInstanceFromUserObject($current_user);
         
         $moduleName = $request->get('module');
+        // モジュール名は文字列で届く
+        if (!is_string($moduleName)) {
+            throw new Exception('Invalid module');
+        }
         $users = $this->getUsers($currentUserModel, $moduleName);
         $groups = $this->getGroups($currentUserModel, $moduleName);
         
@@ -44,9 +48,13 @@ class Mobile_WS_FetchModuleOwners extends Mobile_WS_Controller {
         $usersWSId = Mobile_WS_Utils::getEntityModuleWSId('Users');
         foreach ($userIds as $userId) {
             $userRecord = Users_Record_Model::getInstanceById($userId, 'Users');
+            /** @var string $lastName vtiger_users.last_name */
+            $lastName = $userRecord->get("last_name");
+            /** @var string $firstName vtiger_users.first_name */
+            $firstName = $userRecord->get('first_name');
             $usersList[] = array(
                 'value' => $usersWSId . 'x' . $userId,
-                'label' => decode_html($userRecord->get("last_name") . ' ' . $userRecord->get('first_name'))
+                'label' => decode_html($lastName . ' ' . $firstName)
             );
         }
         return $usersList;
@@ -66,7 +74,7 @@ class Mobile_WS_FetchModuleOwners extends Mobile_WS_Controller {
             $groupName = getGroupName($groupId);
             $groupsList[] = array(
                 'value' => $groupsWSId . 'x' . $groupId,
-                'label' => decode_html($groupName[0])
+                'label' => decode_html($groupName[0] ?? null)
             );
         }
         return $groupsList;

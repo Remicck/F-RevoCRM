@@ -6512,56 +6512,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method SetFetchMode\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$profileid of function insertProfile2field expects int\\|string, int\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of function createUserPrivilegesfile expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of function createUserSharingPrivilegesfile expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \' \\-\\> \' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method fetchRow\\(\\) on ADORecordSet\\|true\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Comparison operation "\\<" between \'output_buffering\' and \'4096\' is always false\\.$#',
 	'identifier' => 'smaller.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$dir_handle of function readdir expects resource\\|null, resource\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function stripos expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Install/models/Utils.php',
 ];
@@ -6572,106 +6524,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Install/models/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strtoupper expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$version1 of function version_compare expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Result of && is always false\\.$#',
 	'identifier' => 'booleanAnd.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$mysql_server_version might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \'\\:\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\.\\=" between \'\' and mixed results in an error\\.$#',
-	'identifier' => 'assignOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\.\\=" between mixed and mixed results in an error\\.$#',
-	'identifier' => 'assignOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\.\\=" between string and mixed results in an error\\.$#',
-	'identifier' => 'assignOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'authentication_key\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'currency_code\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'currency_symbol\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'default_language\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'password\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'root_directory\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'site_URL\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/views/Index.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot cast mixed to float\\.$#',
@@ -7742,54 +7598,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/views/Relation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$currentVersion might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between string\\|null and 1 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$description on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$executionCondition on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$filtersavedinnew on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$moduleName on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$test on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always true\\.$#',
 	'identifier' => 'booleanNot.alwaysTrue',
 	'count' => 2,
@@ -7802,116 +7610,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getEntityName expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$moduleName of method VTWorkflowManager\\:\\:newWorkflow\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$object of function get_object_vars expects object, VTTask\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$object of function get_object_vars expects object, Workflow\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getBlockId expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getFieldid expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of static method ModTrackerUtils\\:\\:modTrac_changeModuleVisibility\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$taskId of method VTTaskManager\\:\\:deleteTask\\(\\) expects int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$taskId of method VTTaskManager\\:\\:retrieveTask\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$workflow of method VTWorkflowManager\\:\\:save\\(\\) expects Workflow, Workflow\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTEmailTask\\:\\:\\$active \\(bool\\) does not accept mixed\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property VTEmailTask\\:\\:\\$executeImmediately \\(bool\\) does not accept int\\.$#',
 	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTEmailTask\\:\\:\\$id \\(int\\|string\\) does not accept mixed\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTEmailTask\\:\\:\\$summary \\(string\\|null\\) does not accept mixed\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTEmailTask\\:\\:\\$workflowId \\(int\\|string\\|null\\) does not accept mixed\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$value might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Migration/schema/540_to_600RC.php',
 ];
@@ -7922,141 +7628,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\<int\\|string, string\\|null\\>\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'\\(\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'fieldname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'groupid\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'joincondition\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'operation\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'value\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$description on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$filtersavedinnew on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$moduleName on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$test on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$from of static method PBXManager_Record_Model\\:\\:lookUpRelatedWithNumber\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$moduleName of method VTWorkflowManager\\:\\:newWorkflow\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$object of function get_object_vars expects object, VTTask\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$object of function get_object_vars expects object, Workflow\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getBlockId expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$taskId of method VTTaskManager\\:\\:deleteTask\\(\\) expects int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$workflow of method VTWorkflowManager\\:\\:save\\(\\) expects Workflow, Workflow\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
 ];
 $ignoreErrors[] = [
@@ -8066,51 +7640,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTEmailTask\\:\\:\\$active \\(bool\\) does not accept mixed\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property VTEmailTask\\:\\:\\$executeImmediately \\(bool\\) does not accept int\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property VTEmailTask\\:\\:\\$id \\(int\\|string\\) does not accept mixed\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTEmailTask\\:\\:\\$summary \\(string\\|null\\) does not accept mixed\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property VTEmailTask\\:\\:\\$workflowId \\(int\\|string\\|null\\) does not accept mixed\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$actionId might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$activityIds might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$callstatus might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
 ];
 $ignoreErrors[] = [
@@ -8132,21 +7670,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'synctrackerid\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/610_to_620.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method addPickListValues\\(\\) on Settings_Picklist_Module_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
+	'message' => '#^Parameter \\#2 \\$newValue of method Settings_Picklist_Module_Model\\:\\:addPickListValues\\(\\) expects string, int given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/620_to_630.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method updateSequence\\(\\) on Settings_Picklist_Module_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/620_to_630.php',
 ];
 $ignoreErrors[] = [
@@ -8156,15 +7682,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/650_to_660.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\+" between string\\|null and 11 results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
-	'count' => 4,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
@@ -8176,12 +7696,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with array\\<string, string\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access an offset on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
@@ -8198,84 +7712,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'fieldname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'include\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'tag\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'tag_id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'tagger_id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'userid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$description on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$name on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$test on Workflow\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method save\\(\\) on Settings_LayoutEditor_Field_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method set\\(\\) on Settings_LayoutEditor_Field_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 3,
@@ -8288,43 +7724,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$cvId of static method CustomView_Record_Model\\:\\:getInstanceById\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$moduleName of static method Vtiger_Functions\\:\\:getUserSpecificTableName\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tabid of function getBlockId expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
@@ -8332,13 +7732,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$tabid of function getFieldid expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$workflow of method VTWorkflowManager\\:\\:save\\(\\) expects Workflow, Workflow\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
@@ -8348,34 +7742,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$emailFieldIds might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$fieldId might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$otherBlockId might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$selectedFieldKeys might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset 0 might not exist on array\\<int, string\\>\\|null\\.$#',
@@ -8390,75 +7760,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_pop is passed by reference, so it expects variables only\\.$#',
-	'identifier' => 'argument.byRef',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function arsort expects array, array\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function asort expects array, array\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$moduleName of static method Settings_MenuEditor_Module_Model\\:\\:addModuleToApp\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, array\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int, string\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 6,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, array\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\.\\.\\.\\$arrays of function array_merge expects array, array\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
 ];
 $ignoreErrors[] = [
@@ -8474,36 +7778,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/711_to_720.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/720_to_730.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of function createUserPrivilegesfile expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/720_to_730.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of function createUserSharingPrivilegesfile expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/720_to_730.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$columnname_old might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/735_to_736.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$tablename_old might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/735_to_736.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Field\\:\\:\\$diplaytype\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -8538,132 +7812,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/738_to_7381.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$deletedparentId might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/739_to_740.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'\\(\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'fieldname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'groupid\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'joincondition\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'operation\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'value\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/views/Index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/Mobile.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function stripos expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$json of function json_decode expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function stripslashes expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of class Mobile_API_Request constructor expects array\\<mixed\\>\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'Operation not found…\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.v1.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$sessionid of static method Mobile_API_Session\\:\\:init\\(\\) expects string\\|false\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.v1.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Mobile/api.v1.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe usage of new static\\(\\)\\.$#',
-	'identifier' => 'new.static',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api.v1.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_string\\(\\) with array\\{code\\: int\\|string, message\\: string\\}\\|null will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Response.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$name of static method HTTP_Session\\:\\:start\\(\\) expects string, null given\\.$#',
@@ -8672,106 +7820,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/Session.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Static method HTTP_Session\\:\\:destroy\\(\\) invoked with 1 parameter, 0 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/Session.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'assigned_user_id\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/AddRecordComment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/AddRecordComment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/AddRecordComment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$alertid of method Mobile_WS_AlertDetailsWithMessage\\:\\:getAlertDetails\\(\\) expects int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/AlertDetailsWithMessage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$alertid of static method Mobile_WS_AlertModel\\:\\:modelWithId\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/AlertDetailsWithMessage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of method Users\\:\\:retrieveCurrentUserInfoFromFile\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$defvalue$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/DeleteRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/DeleteRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/DeleteRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'default\' might not exist on array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\: non\\-empty\\-array\\<\'groups\'\\|\'users\'\\|int\\<0, max\\>, array\\<int\\|string, string\\>\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$elementType of function vtws_describe expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Describe.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$moduleName of static method CustomView_Record_Model\\:\\:getAllByGroup\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleFilters.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleFilters.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$current_user might not be defined\\.$#',
@@ -8780,260 +7832,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleFilters.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userObject of static method Users_Record_Model\\:\\:getInstanceFromUserObject\\(\\) expects Users, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$moduleName of method Mobile_WS_FetchModuleOwners\\:\\:getGroups\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$moduleName of method Mobile_WS_FetchModuleOwners\\:\\:getUsers\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleOwners.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$user of method Mobile_WS_LoginAndFetchModules\\:\\:getListing\\(\\) expects Users, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModules.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of function vtws_getName expects string, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of function vtws_retrieve expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Mobile_WS_FetchRecord\\:\\:fetchRecordLabelForId\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of static method Mobile_WS_Utils\\:\\:detectFieldnamesToResolve\\(\\) expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method Mobile_WS_FetchRecord\\:\\:resolveRecordValues\\(\\) expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordid of method Mobile_WS_FetchRecord\\:\\:detectModuleName\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$id of function vtws_getWebserviceEntityId expects int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$method of function method_exists expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getName expects Users, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_retrieve expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Static method Vtiger_RelationListView_Model\\:\\:getInstance\\(\\) invoked with 4 parameters, 2\\-3 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'labelFields\' on array\\{label\\: string, name\\: string, createable\\: bool, updateable\\: bool, deleteable\\: bool, retrieveable\\: bool, fields\\: array\\<int, array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\}\\>, idPrefix\\: string, \\.\\.\\.\\}\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'record\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$column_fields on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'default\' might not exist on array\\{name\\: string, value\\: mixed, label\\: string, uitype\\: int\\|string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, \\.\\.\\.\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'type\' might not exist on array\\{name\\: string, value\\: mixed, label\\: string, uitype\\: int\\|string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, \\.\\.\\.\\}\\|array\\{name\\: string, value\\: mixed, label\\: string, uitype\\: int\\|string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'type\' on array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\} in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.offset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$elementType of function vtws_describe expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of static method Mobile_WS_Utils\\:\\:fixDescribeFieldInfo\\(\\) expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordid of method Mobile_WS_FetchRecord\\:\\:detectModuleName\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$resultRecord of method Mobile_WS_FetchRecordWithGrouping\\:\\:transformRecordWithGrouping\\(\\) expects array\\<string, mixed\\>, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$module of method Mobile_WS_FetchRecordWithGrouping\\:\\:transformRecordWithGrouping\\(\\) expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method setUser\\(\\) on Mobile_WS_AlertModel\\|false\\.$#',
 	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$alertid of static method Mobile_WS_AlertModel\\:\\:modelWithId\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of method Mobile_WS_FetchRecordsWithGrouping\\:\\:fetchAlertRecords\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of method Mobile_WS_FetchRecordsWithGrouping\\:\\:fetchRecordsWithId\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$moduleName of static method Mobile_WS_Utils\\:\\:getEntityModuleWSId\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];
@@ -9050,18 +7850,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$idlist of method Mobile_WS_FetchRecordsWithGrouping\\:\\:fetchRecordsWithId\\(\\) expects list\\<string\\>, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, mixed\\>\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -9072,126 +7860,6 @@ $ignoreErrors[] = [
 	'identifier' => 'notIdentical.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type list\\<array\\<string, mixed\\>\\>\\|string supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'label\' might not exist on array\\{\\}\\|array\\{label\\: non\\-falsy\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$elementType of function vtws_describe expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchReferenceRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Mobile_WS_FetchRecord\\:\\:fetchRecordLabelForId\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/History.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Mobile_WS_History\\:\\:fetchResolvedValueForId\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/History.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$items of method Mobile_WS_History\\:\\:resolveReferences\\(\\) expects array\\<int\\|string, array\\<string, mixed\\>\\>, list\\<mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/History.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/History.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_history expects Users, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/History.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_pop expects array, list\\<array\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of class CustomView constructor expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of method CustomView\\:\\:getViewId\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$start of static method Mobile_WS_PagingModel\\:\\:modelWithPageStart\\(\\) expects int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, mixed\\>\\>\\|SqlResultIterator\\|string given\\.$#',
@@ -9218,392 +7886,32 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/ListModuleRecords.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$user_name of method Users\\:\\:retrieve_user_id\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$user_password of method Users\\:\\:doLogin\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of method Users\\:\\:retrieveCurrentUserInfoFromFile\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Login.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'modules\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/LoginAndFetchModules.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_pop expects array, list\\<array\\<string, mixed\\>\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$query of function vtws_query expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function rtrim expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<array\\<string, mixed\\>\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Query.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/QueryWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'query\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{CRMEntity, non\\-falsy\\-string\\} given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function stripos expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string\\|null, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$sourceModule of static method Mobile_WS_Utils\\:\\:getRelatedFunctionHandler\\(\\) expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function substr expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$wsrecordid of static method Mobile_WS_Utils\\:\\:detectModulenameFromRecordId\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$offset of function substr expects int, int\\<0, max\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$targetModule of static method Mobile_WS_Utils\\:\\:getRelatedFunctionHandler\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/RelatedRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$element of function vtws_update expects array\\{id\\: string, \\.\\.\\.\\<string, mixed\\>\\}, non\\-empty\\-array\\<mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$elementType of function vtws_create expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of function vtws_retrieve expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of function vtws_recordExists expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_retrieve expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_update expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$user of function vtws_create expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SaveRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_pop expects array, array\\<mixed\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$datetime of function strtotime expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$elementType of function vtws_describe expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of method Mobile_WS_FetchRecordWithGrouping\\:\\:cachedEntityFieldnames\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of static method Mobile_WS_Utils\\:\\:querySecurityFromSuffix\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string1 of function strcasecmp expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<array\\<string, mixed\\>\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, mixed\\>\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$current_user of static method Mobile_WS_Utils\\:\\:querySecurityFromSuffix\\(\\) expects Users, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$module of method Mobile_WS_FetchRecordWithGrouping\\:\\:transformRecordWithGrouping\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$timestamp of function date expects int\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_describe expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, mixed\\>\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/SyncModuleRecords.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_TaxByType\\:\\:getCharges\\(\\) should return array\\<mixed\\>\\|false but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/TaxByType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of method Mobile_WS_TaxByType\\:\\:getCharges\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/TaxByType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$taxType of method Mobile_WS_TaxByType\\:\\:getTaxDetails\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/TaxByType.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$callduration on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Access to an undefined property Users\\:\\:\\$callduration\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$date_format on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Access to an undefined property Users\\:\\:\\$first_name\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$email1 on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Access to an undefined property Users\\:\\:\\$hour_format\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$first_name on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Access to an undefined property Users\\:\\:\\$last_name\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$hour_format on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$is_admin on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$last_name on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$othereventduration on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$time_zone on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$user_name on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
+	'message' => '#^Access to an undefined property Users\\:\\:\\$othereventduration\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/UserInfo.php',
 ];
@@ -9614,142 +7922,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Mobile_WS_Utils\\:\\:salutationValues\\(\\) should return list\\<array\\{value\\: string, label\\: string\\}\\> but returns list\\<array\\{value\\: string\\|null, label\\: string\\|null\\}\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'picklistValues\' might not exist on array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'uitype\' might not exist on array\\{name\\: \'salutationtype\', label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'uitype\' might not exist on array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\|string\\>\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$uitype of static method Mobile_WS_Utils\\:\\:fixUIType\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter &\\$describeInfo by\\-ref type of method Mobile_WS_Utils\\:\\:fixDescribeFieldInfo\\(\\) expects array\\{label\\: string, name\\: string, createable\\: bool, updateable\\: bool, deleteable\\: bool, retrieveable\\: bool, fields\\: array\\<int, array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\{label\\: string, value\\: string\\}\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\}\\>, idPrefix\\: string, \\.\\.\\.\\}, array\\{label\\: string, name\\: string, createable\\: bool, updateable\\: bool, deleteable\\: bool, retrieveable\\: bool, fields\\: non\\-empty\\-array\\<int, array\\{name\\: string, label\\: string, mandatory\\: bool, type\\: array\\{name\\: string, picklistValues\\?\\: list\\<array\\<string, string\\>\\>, defaultValue\\?\\: string, \\.\\.\\.\\}, isunique\\: bool, nullable\\: bool, editable\\: bool, default\\?\\: mixed, \\.\\.\\.\\}\\>, idPrefix\\: string, \\.\\.\\.\\} given\\.$#',
-	'identifier' => 'parameterByRef.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$viewid of method CustomView\\:\\:getModifiedCvListQuery\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Filter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\*" between int\\<1, max\\>\\|non\\-falsy\\-string and int results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\*" between int\\|string and int results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between int\\|string and 1 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\-" between int\\<1, max\\>\\|string and 1 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/Paging.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_query expects Users\\|Users_Record_Model, Users\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/SearchFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/SearchFilter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/alerts/EventsOfMineToday.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/alerts/PendingTicketsOfMine.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/alerts/ProjectTasksOfMine.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$id on Users\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/models/alerts/Projects.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getError\\(\\) on Mobile_API_Response\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getResult\\(\\) on Mobile_API_Response\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method hasError\\(\\) on Mobile_API_Response\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'code\' might not exist on array\\{code\\: int\\|string, message\\: string\\}\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'message\' might not exist on array\\{code\\: int\\|string, message\\: string\\}\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$errCode of class WebServiceException constructor expects string, int\\|string given\\.$#',
@@ -9758,118 +7934,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/wsapi.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between array\\|string and \'/\'\\|\'\\\\\\\\\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_HTML_Viewer\\:\\:assign\\(\\) should return Smarty_Internal_Data but return statement is missing\\.$#',
-	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always false\\.$#',
 	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/html/Viewer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\*" between non\\-falsy\\-string and 60 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_null\\(\\) with string will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_object\\(\\) with DateTime will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Mobile_ICAL\\:\\:generate\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$date of method Mobile_ICAL\\:\\:formatDateTime\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of method Users\\:\\:retrieveCurrentUserInfoFromFile\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$username of static method Mobile_ICAL\\:\\:process\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of method Mobile_ICAL\\:\\:formatDateTimestamp\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of method Mobile_ICAL\\:\\:formatValue\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$time of method Mobile_ICAL\\:\\:formatDateTime\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/ical.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of method Mobile_HTML_Viewer\\:\\:process\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function stripslashes expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/index.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$view of method Mobile_HTML_Viewer\\:\\:process\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/index.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Static call to instance method HTTP_Session\\:\\:detectID\\(\\)\\.$#',

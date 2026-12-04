@@ -22,7 +22,7 @@ abstract class Mobile_WS_AlertModel {
 	/** @var bool */
 	var $recordsLinked;// TRUE if message is based on records of module, FALSE otherwise
 	
-	/** @var Users|false */
+	/** @var Users */
 	protected $user;
 	
 	function __construct() {
@@ -30,7 +30,7 @@ abstract class Mobile_WS_AlertModel {
 	}
 	
 	/**
-	 * @param Users|false $userInstance
+	 * @param Users $userInstance
 	 * @return void
 	 */
 	function setUser($userInstance) {
@@ -38,7 +38,7 @@ abstract class Mobile_WS_AlertModel {
 	}
 	
 	/**
-	 * @return Users|false
+	 * @return Users
 	 */
 	function getUser() {
 		return $this->user;
@@ -126,7 +126,7 @@ abstract class Mobile_WS_AlertModel {
 	}
 	
 	/**
-	 * @param int|string $alertid
+	 * @param mixed $alertid リクエストの値（alertid と == で比べる）
 	 * @return Mobile_WS_AlertModel|false
 	 */
 	static function modelWithId($alertid) {

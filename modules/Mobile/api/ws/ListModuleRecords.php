@@ -43,8 +43,12 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 	 */
 	function process(Mobile_API_Request $request) {
 		$records = null;
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 		$module = $request->get('module');
+		// モジュール名は文字列で届く
+		if (!is_string($module)) {
+			throw new Exception('Invalid module');
+		}
 		$filterId = $request->get('filterid');
 		$page = $request->get('page','1');
 		$orderBy = $request->getForSql('orderBy');
@@ -118,7 +122,9 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 		$moreRecords = false;
 		if(count($listViewEntries) > $pageLimit) {
 			$moreRecords = true;
-			array_pop($records);
+			if ($records !== null) {
+				array_pop($records);
+			}
 		}
 
 		$response = new Mobile_API_Response();
@@ -138,7 +144,7 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 	 * @return Mobile_API_Response
 	 */
 	function processSearchRecordLabelForCalendar(Mobile_API_Request $request, $pagingModel = false) {
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 		
 		// Fetch both Calendar (Todo) and Event information
 		$moreMetaFields = array('date_start', 'time_start', 'activitytype', 'location');
@@ -170,7 +176,7 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 	
 	/**
 	 * @param string $module
-	 * @param Users|false $user
+	 * @param Users $user
 	 * @param list<string> $morefields
 	 * @param Mobile_WS_FilterModel|Mobile_WS_AlertModel|false $filterOrAlertInstance
 	 * @param Mobile_WS_PagingModel|false $pagingModel

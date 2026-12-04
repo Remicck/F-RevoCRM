@@ -26,19 +26,28 @@ class Mobile_WS_SyncModuleRecords extends Mobile_WS_SaveRecord {
 	 * @return bool
 	 */
 	function isModePrivate(Mobile_API_Request $request, $defmode="PRIVATE") {
-		return (strcasecmp($request->get('mode', $defmode), self::$SYNC_MODE_PRIVATE) === 0);
+		$mode = $request->get('mode', $defmode);
+		return (is_string($mode) && strcasecmp($mode, self::$SYNC_MODE_PRIVATE) === 0);
 	}
 
 	/**
 	 * @return Mobile_API_Response
 	 */
 	function process(Mobile_API_Request $request) {
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 		$current_user_wsid = sprintf("%sx%s", Mobile_WS_Utils::getEntityModuleWSId("Users"), $current_user->id);
 
 		$module = $request->get('module');
 		$lastSyncTime = $request->get('syncToken', 0);
-		$currentPage = intval($request->get('page', 0));
+		// モジュール名は文字列、同期トークンは UNIX 時刻（数値）で届く
+		if (!is_string($module)) {
+			throw new Exception('Invalid module');
+		}
+		if (!is_numeric($lastSyncTime) && !empty($lastSyncTime)) {
+			throw new Exception('Invalid syncToken');
+		}
+		$currentPage = $request->get('page', 0);
+		$currentPage = is_scalar($currentPage) ? intval($currentPage) : 0;
 		$isPrivateMode = $this->isModePrivate($request);
 
 		/** @var int $FETCH_LIMIT */
@@ -74,15 +83,19 @@ class Mobile_WS_SyncModuleRecords extends Mobile_WS_SaveRecord {
 		} else {
 			// Attempt to lookup records from previous state
 			if ($hasAssignedToField && $isPrivateMode) {
-				$queryActive = sprintf("SELECT * FROM %s WHERE assigned_user_id = '%s' AND modifiedtime > '%s'", $module, $current_user_wsid, date("Y-m-d H:i:s", $lastSyncTime));
+				$queryActive = sprintf("SELECT * FROM %s WHERE assigned_user_id = '%s' AND modifiedtime > '%s'", $module, $current_user_wsid, date("Y-m-d H:i:s", (int)$lastSyncTime));
 			} else {
-				$queryActive = sprintf("SELECT * FROM %s WHERE modifiedtime > '%s'", $module, date("Y-m-d H:i:s", $lastSyncTime));
+				$queryActive = sprintf("SELECT * FROM %s WHERE modifiedtime > '%s'", $module, date("Y-m-d H:i:s", (int)$lastSyncTime));
 			}
 		}
 
 		// Try to fetch record with paging (one extra record fetch is attempted to determine presence of next page)
 		$activeQuery = sprintf("%s LIMIT %u,%u;", $queryActive, $startLimit, ($FETCH_LIMIT+1));
 		$activeResult = vtws_query( $activeQuery, $current_user );
+		// 問い合わせの解析に失敗したときは文字列（エラーの内容）が返る
+		if (!is_array($activeResult)) {
+			throw new Exception($activeResult);
+		}
 
 		 // Determine paging
         $hasNextPage = (count($activeResult) > $FETCH_LIMIT);
@@ -91,6 +104,9 @@ class Mobile_WS_SyncModuleRecords extends Mobile_WS_SaveRecord {
         if ($module == 'Calendar') {
             $activeResult2 = vtws_query(str_replace('Calendar', 'Events', $activeQuery), $current_user);
             if (!empty($activeResult2)) {
+                if (!is_array($activeResult2)) {
+                    throw new Exception($activeResult2);
+                }
                 $activeResult = array_merge($activeResult, $activeResult2);
                 if (!$hasNextPage) {
                     // If there was not Calendar next-page of records - check with Events
@@ -120,7 +136,9 @@ class Mobile_WS_SyncModuleRecords extends Mobile_WS_SaveRecord {
 				$transformedRecord['labelFields'] = $this->cachedEntityFieldnames($module);
 				$resolvedModifiedRecords[] = $transformedRecord;
 
-				$modifiedTimeInSeconds = strtotime($recordValues['modifiedtime']);
+				/** @var string $modifiedTime 更新日時の項目の値 */
+				$modifiedTime = $recordValues['modifiedtime'];
+				$modifiedTimeInSeconds = strtotime($modifiedTime);
 				if ($maxSyncTime < $modifiedTimeInSeconds) {
 					$maxSyncTime = $modifiedTimeInSeconds;
 				}
@@ -134,7 +152,7 @@ class Mobile_WS_SyncModuleRecords extends Mobile_WS_SaveRecord {
 		if (!empty($lastSyncTime) && $currentPage === 0) {
 			global $adb;
 
-			$queryDeletedParameters = array($module, date('Y-m-d H:i:s', $lastSyncTime));
+			$queryDeletedParameters = array($module, date('Y-m-d H:i:s', (int)$lastSyncTime));
 			$andsmowneridequal = "";
 
 			if ($hasAssignedToField) {

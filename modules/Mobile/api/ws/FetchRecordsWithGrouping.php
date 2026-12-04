@@ -19,9 +19,13 @@ class Mobile_WS_FetchRecordsWithGrouping extends Mobile_WS_FetchRecordWithGroupi
 	 */
 	function process(Mobile_API_Request $request) {
 		$response = new Mobile_API_Response();
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 		
 		$module = $request->get('module');
+		// モジュール名は文字列で届く
+		if (!is_string($module)) {
+			throw new Exception('Invalid module');
+		}
 		$moduleWSID = Mobile_WS_Utils::getEntityModuleWSId($module);
 
 		if (empty($module)) {
@@ -37,7 +41,19 @@ class Mobile_WS_FetchRecordsWithGrouping extends Mobile_WS_FetchRecordWithGroupi
 
 		// List of ids specified?
 		if (!empty($idlist)) {
+			// ids は ID の配列の JSON 文字列で届く
+			if (!is_string($idlist)) {
+				throw new Exception('Invalid ids');
+			}
 			$idlist = Zend_Json::decode($idlist);
+			if (!is_array($idlist)) {
+				throw new Exception('Invalid ids');
+			}
+			foreach ($idlist as $id) {
+				if (!is_string($id)) {
+					throw new Exception('Invalid ids');
+				}
+			}
 			$records = $this->fetchRecordsWithId($module, $idlist, $current_user);	
 		} 
 		// Alert id specified?
@@ -61,8 +77,8 @@ class Mobile_WS_FetchRecordsWithGrouping extends Mobile_WS_FetchRecordWithGroupi
 	
 	/**
 	 * @param string $module
-	 * @param list<string> $idlist
-	 * @param Users|false $user
+	 * @param array<string> $idlist webservice ID の一覧
+	 * @param Users $user
 	 * @return list<array<string, mixed>>|null
 	 */
 	function fetchRecordsWithId($module, $idlist, $user) {
@@ -72,7 +88,8 @@ class Mobile_WS_FetchRecordsWithGrouping extends Mobile_WS_FetchRecordWithGroupi
 		$wsresult = vtws_query(sprintf("SELECT * FROM {$module} WHERE id IN ('%s');", implode("','", $idlist)), $user);
 		if (!empty($wsresult)) {
 			$resolvedRecords = array();
-			foreach($wsresult as $record) {
+			// 問い合わせの解析に失敗したとき（文字列が返る）は 1 件も無い
+			foreach((is_array($wsresult) ? $wsresult : array()) as $record) {
 				$this->resolveRecordValues($record, $user);
 				$resolvedRecords[] = $this->transformRecordWithGrouping($record, $module, false);
 			}

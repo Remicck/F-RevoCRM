@@ -18,6 +18,7 @@ class Migration_Module_Model extends Vtiger_Module_Model {
 		$db = PearDatabase::getInstance();
 		
 		$result = $db->pquery('SELECT current_version FROM vtiger_version', array());
+		$currentVersion = null;
 		if($db->num_rows($result) > 0){
 			$currentVersion = $db->query_result($result, 0, 'current_version');
 		}

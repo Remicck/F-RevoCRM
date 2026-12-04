@@ -39,6 +39,7 @@ chdir(dirname(__FILE__) . '/../../../');
 require_once 'includes/main/WebUI.php';
 
 $pickListFieldName = 'no_of_currency_decimals'; 
+/** @var Settings_Picklist_Module_Model $moduleModel 標準モジュールなので見つかる */
 $moduleModel = Settings_Picklist_Module_Model::getInstance('Users'); 
 $fieldModel = Vtiger_Field_Model::getInstance($pickListFieldName, $moduleModel); 
 

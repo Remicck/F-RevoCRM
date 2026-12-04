@@ -67,14 +67,20 @@ class Install_Index_view extends Vtiger_View_Controller {
 		parent::preProcess($request);
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
-		if ($chosenLanguage = $request->get('lang')) {
-			$_SESSION['config_file_info']['default_language'] = $chosenLanguage;
-		} elseif (empty($_SESSION['config_file_info']['default_language'])) {
-			$_SESSION['config_file_info']['default_language'] = 'ja_jp';
+		// インストーラの入力値はセッションの配列に貯める
+		if (!isset($_SESSION['config_file_info']) || !is_array($_SESSION['config_file_info'])) {
+			$_SESSION['config_file_info'] = array();
 		}
-		vglobal('default_language', $_SESSION['config_file_info']['default_language']);
+		/** @var array<string, mixed> $configFileInfo */
+		$configFileInfo = &$_SESSION['config_file_info'];
+		if ($chosenLanguage = $request->get('lang')) {
+			$configFileInfo['default_language'] = $chosenLanguage;
+		} elseif (empty($configFileInfo['default_language'])) {
+			$configFileInfo['default_language'] = 'ja_jp';
+		}
+		vglobal('default_language', $configFileInfo['default_language']);
 		
-		$select2Locale = is_string($_SESSION['config_file_info']['default_language']) ? explode('_',$_SESSION['config_file_info']['default_language'])[0] : 'en';
+		$select2Locale = is_string($configFileInfo['default_language']) ? explode('_',$configFileInfo['default_language'])[0] : 'en';
 		$viewer->assign('SELECT2_LOCALE', $select2Locale);
 		
 		define('INSTALLATION_MODE', true);
@@ -180,9 +186,15 @@ class Install_Index_view extends Vtiger_View_Controller {
 		$viewer = $this->getViewer($request);
 		$moduleName = $request->getModule();
 		$requestData = $request->getAll();
+		// インストーラの入力値はセッションの配列に貯める
+		if (!isset($_SESSION['config_file_info']) || !is_array($_SESSION['config_file_info'])) {
+			$_SESSION['config_file_info'] = array();
+		}
+		/** @var array<string, mixed> $configFileInfo */
+		$configFileInfo = &$_SESSION['config_file_info'];
 
 		foreach($requestData as $name => $value) {
-			$_SESSION['config_file_info'][$name] = $value;
+			$configFileInfo[$name] = $value;
 		}
 
 		$rootUser = '';
@@ -195,29 +207,37 @@ class Install_Index_view extends Vtiger_View_Controller {
 			$rootPassword = $request->get('db_password');
 			$createDataBase = true;
 		}
-		$authKey = $_SESSION['config_file_info']['authentication_key'] = md5(microtime());
+		$authKey = $configFileInfo['authentication_key'] = md5(microtime());
 
 		//PHP 5.5+ mysqli is favourable.
 		$dbConnection = Install_Utils_Model::checkDbConnection(function_exists('mysqli_connect')?'mysqli':'mysql', $request->get('db_hostname'),
 			$request->get('db_username'), $request->get('db_password'), $request->get('db_name'),
 			$createDataBase, true, $rootUser, $rootPassword);
 
-		$webRoot = ($_SERVER["HTTP_HOST"]) ? $_SERVER["HTTP_HOST"]:$_SERVER['SERVER_NAME'].':'.$_SERVER['SERVER_PORT'];
-		$webRoot .= $_SERVER["REQUEST_URI"];
+		/** @var string $httpHost */
+		$httpHost = $_SERVER["HTTP_HOST"];
+		/** @var string $serverName */
+		$serverName = $_SERVER['SERVER_NAME'];
+		/** @var string $serverPort */
+		$serverPort = $_SERVER['SERVER_PORT'];
+		/** @var string $requestUri */
+		$requestUri = $_SERVER["REQUEST_URI"];
+		$webRoot = ($httpHost) ? $httpHost:$serverName.':'.$serverPort;
+		$webRoot .= $requestUri;
 
 		$webRoot = str_replace( "index.php", "", $webRoot);
 		$webRoot = (isset($_SERVER['HTTPS']) && !empty($_SERVER['HTTPS']) ? "https://":"http://").$webRoot;
 
-		$_SESSION['config_file_info']['site_URL'] = $webRoot;
+		$configFileInfo['site_URL'] = $webRoot;
 		$viewer->assign('SITE_URL', $webRoot);
 
-		$_SESSION['config_file_info']['root_directory'] = getcwd().'/';
+		$configFileInfo['root_directory'] = getcwd().'/';
 
 		$currencies = Install_Utils_Model::getCurrencyList();
 		$currencyName = $request->get('currency_name');
 		if(isset($currencyName)) {
-			$_SESSION['config_file_info']['currency_code'] = $currencies[$currencyName][0];
-			$_SESSION['config_file_info']['currency_symbol'] = $currencies[$currencyName][1];
+			$configFileInfo['currency_code'] = $currencies[$currencyName][0];
+			$configFileInfo['currency_symbol'] = $currencies[$currencyName][1];
 		}
 		$viewer->assign('DB_CONNECTION_INFO', $dbConnection);
 		$viewer->assign('INFORMATION', $requestData);
@@ -230,10 +250,16 @@ class Install_Index_view extends Vtiger_View_Controller {
 	 * @return void
 	 */
 	public function Step6(Vtiger_Request $request) {
+		// インストーラの入力値はセッションの配列に貯める
+		if (!isset($_SESSION['config_file_info']) || !is_array($_SESSION['config_file_info'])) {
+			$_SESSION['config_file_info'] = array();
+		}
+		/** @var array<string, mixed> $configFileInfo */
+		$configFileInfo = &$_SESSION['config_file_info'];
 		$moduleName = $request->getModule();
 		$viewer = $this->getViewer($request);
 
-		$viewer->assign('AUTH_KEY', $_SESSION['config_file_info']['authentication_key']);
+		$viewer->assign('AUTH_KEY', $configFileInfo['authentication_key']);
 		$viewer->assign('LANGUAGE_STRINGS', $this->getJSLanguageStrings($request));
 		$viewer->view('Step6.tpl', $moduleName);
 	}
@@ -242,11 +268,17 @@ class Install_Index_view extends Vtiger_View_Controller {
 	 * @return Vtiger_Response|null
 	 */
 	public function Step7(Vtiger_Request $request) {
+		// インストーラの入力値はセッションの配列に貯める
+		if (!isset($_SESSION['config_file_info']) || !is_array($_SESSION['config_file_info'])) {
+			$_SESSION['config_file_info'] = array();
+		}
+		/** @var array<string, mixed> $configFileInfo */
+		$configFileInfo = &$_SESSION['config_file_info'];
 		$moduleName = $request->getModule();
 		$webuiInstance = new Vtiger_WebUI();
 		$isInstalled = $webuiInstance->isInstalled();
 		if(!$isInstalled){
-			if($_SESSION['config_file_info']['authentication_key'] != $request->get('auth_key')) {
+			if($configFileInfo['authentication_key'] != $request->get('auth_key')) {
 				die(vtranslate('ERR_NOT_AUTHORIZED_TO_PERFORM_THE_OPERATION', $moduleName));
 			}
 
@@ -278,7 +310,7 @@ class Install_Index_view extends Vtiger_View_Controller {
 			Install_Utils_Model::registerUser($request->get("myname"), $request->get("myemail"), $request->get("industry"));
 
 			$viewer = $this->getViewer($request);
-			$viewer->assign('PASSWORD', $_SESSION['config_file_info']['password']);
+			$viewer->assign('PASSWORD', $configFileInfo['password']);
 			$viewer->assign('APPUNIQUEKEY', $this->retrieveConfiguredAppUniqueKey());
 			$viewer->assign('CURRENT_VERSION', $_SESSION['vtiger_version']);
 			$viewer->assign('INDUSTRY', $request->get('industry'));
@@ -349,10 +381,12 @@ class Install_Index_view extends Vtiger_View_Controller {
 		$reg_survey = $_REQUEST['reg_survey'];
 		if(is_array($reg_survey)) {
 			foreach($reg_survey as $s) {
-				$description .= $s;
+				if (is_string($s)) {
+					$description .= $s;
+				}
 				$description .= "\n";
 			}
-		} else {
+		} elseif (is_string($reg_survey)) {
 			$description .= $reg_survey;
 		}
 		$params = array(

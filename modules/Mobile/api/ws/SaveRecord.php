@@ -26,7 +26,7 @@ class Mobile_WS_SaveRecord extends Mobile_WS_FetchRecordWithGrouping {
 	
 	function process(Mobile_API_Request $request) {
 		global $current_user; // Required for vtws_update API
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 		
 		$module = $request->get('module');
 		$recordid = $request->get('record');
@@ -44,6 +44,10 @@ class Mobile_WS_SaveRecord extends Mobile_WS_FetchRecordWithGrouping {
 			return $response;
 		}
 		try {
+			// レコード ID（webservice ID）とモジュール名は文字列で届く
+			if (!is_string($recordid) || !is_string($module)) {
+				throw new Exception('Invalid record');
+			}
 			if (vtws_recordExists($recordid)) {
 				// Retrieve or Initalize
                 if (!empty($recordid) && !$this->isTemplateRecordRequest($request)) {
@@ -52,12 +56,16 @@ class Mobile_WS_SaveRecord extends Mobile_WS_FetchRecordWithGrouping {
 					$this->recordValues = array();
 				}
 				// Set the modified values
-				foreach($values as $name => $value) {
-                    $this->recordValues[$name] = $value;
+				if (is_array($values)) {
+					foreach($values as $name => $value) {
+						$this->recordValues[$name] = $value;
+					}
 				}
                 // Update or Create
                if (isset($this->recordValues['id'])) {
-                    $this->recordValues = vtws_update($this->recordValues, $current_user);
+                    /** @var array{id: string, ...<string, mixed>} $updateValues id は webservice ID */
+                    $updateValues = $this->recordValues;
+                    $this->recordValues = vtws_update($updateValues, $current_user);
                 } else {
                     // Set right target module name for Calendar/Event record
                     if ($module == 'Calendar') {

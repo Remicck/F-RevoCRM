@@ -72,9 +72,12 @@ if (defined('VTIGER_UPGRADE')) {
 	$operationResult = $db->pquery('SELECT 1 FROM vtiger_ws_operation WHERE name=?', array('add_related'));
 	if (!$db->num_rows($operationResult)) {
 		$operationId = vtws_addWebserviceOperation('add_related', 'include/Webservices/AddRelated.php', 'vtws_add_related', 'POST');
-		vtws_addWebserviceOperationParam($operationId, 'sourceRecordId', 'string', 1);
-		vtws_addWebserviceOperationParam($operationId, 'relatedRecordId', 'string', 2);
-		vtws_addWebserviceOperationParam($operationId, 'relationIdLabel', 'string', 3);
+		// 登録できなかったときは引数を登録しない
+		if ($operationId !== null) {
+			vtws_addWebserviceOperationParam($operationId, 'sourceRecordId', 'string', 1);
+			vtws_addWebserviceOperationParam($operationId, 'relatedRecordId', 'string', 2);
+			vtws_addWebserviceOperationParam($operationId, 'relationIdLabel', 'string', 3);
+		}
 	}
 	echo '<br>Succecssfully added Webforms attachements<br>';
 	//END::Webform Attachements
@@ -120,12 +123,15 @@ if (defined('VTIGER_UPGRADE')) {
 	if ($fieldModel) {
 		$picklistValues = $fieldModel->getPicklistValues();
 
+		/** @var array<string> $utcTimezones 正規表現は固定なので false にならない */
 		$utcTimezones = preg_grep('/\(UTC\)/', $picklistValues);
 		asort($utcTimezones);
 
+		/** @var array<string> $utcPlusTimezones 正規表現は固定なので false にならない */
 		$utcPlusTimezones = preg_grep('/\(UTC\+/', $picklistValues);
 		asort($utcPlusTimezones);
 
+		/** @var array<string> $utcMinusTimezones 正規表現は固定なので false にならない */
 		$utcMinusTimezones = preg_grep('/\(UTC\-/', $picklistValues);
 		arsort($utcMinusTimezones);
 
@@ -153,9 +159,11 @@ if (defined('VTIGER_UPGRADE')) {
 	$db->pquery('UPDATE vtiger_tab SET source=NULL', array());
 
 	$packageModules = array('Project', 'ProjectTask', 'ProjectMilestone'); /* Projects zip is bundle */
-	$packageZips = glob("packages/vtiger/*/*.zip");
+	// 一覧を取れなかったときは何も追加しない
+	$packageZips = glob("packages/vtiger/*/*.zip") ?: array();
 	foreach ($packageZips as $zipfile) {
-		$packageModules[] = str_replace('.zip', '', array_pop(explode("/", $zipfile)));
+		$zipPathParts = explode("/", $zipfile);
+		$packageModules[] = str_replace('.zip', '', array_pop($zipPathParts));
 	}
 
 	$db->pquery('UPDATE vtiger_tab SET source="custom" WHERE version IS NOT NULL AND name NOT IN ('.generateQuestionMarks($packageModules).')', $packageModules);
@@ -236,6 +244,7 @@ if (defined('VTIGER_UPGRADE')) {
 	while ($row = $db->fetch_row($tabResult1)) {
 		$parentFromDb = $row['parent'];
 		if ($parentFromDb) {
+			/** @var string $moduleName vtiger_tab.name（NOT NULL） */
 			$moduleName = $row['name'];
 			$parentTabs = explode(',', $parentFromDb);
 			foreach ($parentTabs as $parentTab) {
@@ -370,6 +379,7 @@ if (defined('VTIGER_UPGRADE')) {
 		$updatedColumnsList = array();
 		$result = $db->pquery("SELECT columnname FROM $tableName WHERE columnname LIKE ? OR columnname LIKE ?", array('vtiger_crmentity:createdtime%:T', 'vtiger_crmentity:modifiedtime%:T'));
 		while ($rowData = $db->fetch_array($result)) {
+			/** @var string $columnName LIKE で絞り込んだ列の値 */
 			$columnName = $rowData['columnname'];
 			if (!array_key_exists($columnName, $updatedColumnsList)) {
 				if (preg_match('/vtiger_crmentity:createdtime:(\w*\:)*T/', $columnName) || preg_match('/vtiger_crmentity:modifiedtime:(\w*\:)*T/', $columnName)) {
@@ -400,6 +410,7 @@ if (defined('VTIGER_UPGRADE')) {
 		$updatedColumnsList = array();
 		$result = $db->pquery("SELECT columnname FROM $tableName WHERE columnname LIKE ? OR columnname LIKE ?", array('vtiger_crmentity%:createdtime:%T', 'vtiger_crmentity%:modifiedtime:%T'));
 		while ($rowData = $db->fetch_array($result)) {
+			/** @var string $columnName LIKE で絞り込んだ列の値 */
 			$columnName = $rowData['columnname'];
 			if (!array_key_exists($columnName, $updatedColumnsList)) {
 				if (preg_match('/vtiger_crmentity(\w*):createdtime:(\w*\:)*T/', $columnName) || preg_match('/vtiger_crmentity(\w*):modifiedtime:(\w*\:)*T/', $columnName)) {

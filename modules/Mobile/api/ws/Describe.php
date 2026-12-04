@@ -19,8 +19,12 @@ class Mobile_WS_Describe extends Mobile_WS_Controller {
 	 */
 	function process(Mobile_API_Request $request) {
 		$newFields = null;
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 		$module = $request->get('module');
+		// モジュール名は文字列で届く
+		if (!is_string($module)) {
+			throw new Exception('Invalid module');
+		}
 		/** @var MobileDescribeInfo $describeInfo */
 		$describeInfo = vtws_describe($module, $current_user);
 
@@ -53,7 +57,7 @@ class Mobile_WS_Describe extends Mobile_WS_Controller {
 				$field['type']['picklistValues']['groups'] = $groups;
 
 				//Special treatment to set default mandatory owner field
-				if (!$field['default']) {
+				if (empty($field['default'])) {
 					$field['default'] = $usersWSId.'x'.$current_user->id;
 				}
 			}

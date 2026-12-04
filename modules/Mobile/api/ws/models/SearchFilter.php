@@ -59,8 +59,9 @@ class Mobile_WS_SearchFilterModel extends Mobile_WS_FilterModel {
 		$limitClause = $pagingModel? " LIMIT {$pagingModel->currentCount()},{$pagingModel->limit()}" : "" ;
 		
 		if (!empty($this->criterias)) {
-			$_sortCriteria = $this->criterias['_sort'];
-			if(!empty($_sortCriteria)) {
+			$_sortCriteria = $this->criterias['_sort'] ?? null;
+			// 並び順の指定は文字列
+			if(!empty($_sortCriteria) && is_string($_sortCriteria)) {
 				$orderClause = $_sortCriteria;
 			}
 		}

@@ -14,7 +14,7 @@ class Mobile_WS_RelatedRecordsWithGrouping extends Mobile_WS_QueryWithGrouping {
 	
 	function process(Mobile_API_Request $request) {
 		global $current_user, $adb, $currentModule;
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 		
 		$response = new Mobile_API_Response();
 
@@ -27,6 +27,10 @@ class Mobile_WS_RelatedRecordsWithGrouping extends Mobile_WS_QueryWithGrouping {
 			$response->setError(1001, 'Record id is empty');
 			return $response;
 		}
+		// レコード ID（webservice ID）と関連モジュール名は文字列で届く
+		if (!is_string($record) || !is_string($relatedmodule)) {
+			throw new Exception('Invalid request');
+		}
 		$recordid = vtws_getIdComponents($record);
 		$recordid = $recordid[1];
 		
@@ -34,12 +38,21 @@ class Mobile_WS_RelatedRecordsWithGrouping extends Mobile_WS_QueryWithGrouping {
 
 		// Initialize global variable
 		$currentModule = $module;
+		// モジュールが分からないときは関連も見つからない
+		if ($module === false) {
+			return $response;
+		}
 		
 		$functionHandler = Mobile_WS_Utils::getRelatedFunctionHandler($module, $relatedmodule); 
 		
 		if ($functionHandler) {
 			$sourceFocus = CRMEntity::getInstance($module);
-			$relationResult = call_user_func_array(	array($sourceFocus, $functionHandler), array($recordid, getTabid($module), getTabid($relatedmodule)) );
+			$relationCallback = array($sourceFocus, $functionHandler);
+			if (!is_callable($relationCallback)) {
+				throw new Exception('Relation not found');
+			}
+			/** @var array{query: string} $relationResult 関連の関数は GetRelatedList()（api/Relation.php）の結果を返す */
+			$relationResult = call_user_func_array($relationCallback, array($recordid, getTabid($module), getTabid($relatedmodule)) );
 			$query = $relationResult['query'];
 		
 			$querySEtype = "vtiger_crmentity.setype as setype";
@@ -47,7 +60,7 @@ class Mobile_WS_RelatedRecordsWithGrouping extends Mobile_WS_QueryWithGrouping {
 				$querySEtype = "vtiger_activity.activitytype as setype";
 			}
 			
-			$query = sprintf("SELECT vtiger_crmentity.crmid, $querySEtype %s", substr($query, stripos($query, 'FROM')));
+			$query = sprintf("SELECT vtiger_crmentity.crmid, $querySEtype %s", substr($query, (int)stripos($query, 'FROM')));
 			$queryResult = $adb->pquery($query, array());
 			
 			// Gather resolved record id's

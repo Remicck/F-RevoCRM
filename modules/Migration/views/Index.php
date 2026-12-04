@@ -287,10 +287,15 @@ class Migration_Index_View extends Vtiger_View_Controller {
 	public static function transformAdvanceFilterToWorkFlowFilter($conditions) {
 		$wfCondition = array();
 
-		if(!empty($conditions)) {
+		if(!empty($conditions) && is_array($conditions)) {
 			$previousConditionGroupId = 0;
 			foreach($conditions as $condition) {
+				// 条件の形をしていない要素は処理しない
+				if (!is_array($condition)) {
+					continue;
+				}
 
+				/** @var string $fieldName 条件の JSON の fieldname */
 				$fieldName = $condition['fieldname'];
 				$fieldNameContents = explode(' ', $fieldName);
 				if (php7_count($fieldNameContents) > 1) {

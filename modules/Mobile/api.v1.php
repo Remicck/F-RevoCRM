@@ -44,6 +44,10 @@ class Mobile_APIV1_Controller {
 	 */
 	protected function initSession(Mobile_API_Request $request) {
 		$sessionid = $request->getSession();
+		// セッション ID は文字列で届く。それ以外は未指定として扱う
+		if (!is_string($sessionid)) {
+			$sessionid = null;
+		}
 		return Mobile_API_Session::init($sessionid);
 	}
 
@@ -52,7 +56,7 @@ class Mobile_APIV1_Controller {
 	 */
 	protected function getController(Mobile_API_Request $request) {
 		$operation = $request->getOperation();
-		if(isset(self::$opControllers[$operation])) {
+		if(is_string($operation) && isset(self::$opControllers[$operation])) {
 			$operationFile = self::$opControllers[$operation]['file'];
 			$operationClass= self::$opControllers[$operation]['class'];
 
@@ -101,7 +105,7 @@ class Mobile_APIV1_Controller {
 
 		} else {
 			$response = new Mobile_API_Response();
-			$response->setError(1404, 'Operation not found: ' . $operation);
+			$response->setError(1404, 'Operation not found: ' . (is_scalar($operation) ? (string)$operation : ''));
 		}
 
 		if($response !== false) {
@@ -110,10 +114,10 @@ class Mobile_APIV1_Controller {
 	}
 
 	/**
-	 * @return static
+	 * @return self
 	 */
 	static function getInstance() {
-		$instance = new static();
+		$instance = new self();
 		return $instance;
 	}
 }

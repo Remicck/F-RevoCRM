@@ -21,7 +21,7 @@ class Mobile_WS_AlertDetailsWithMessage extends Mobile_WS_FetchAllAlerts {
 		$response = new Mobile_API_Response();
 
 		$alertid = $request->get('alertid');
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 
 		$alert = $this->getAlertDetails($alertid);
 		if(empty($alert)) {
@@ -38,7 +38,7 @@ class Mobile_WS_AlertDetailsWithMessage extends Mobile_WS_FetchAllAlerts {
 	// 親（Mobile_WS_FetchAllAlerts::getAlertDetails）は引数なしのため、省略可能にしないと
 	// PHP 8 ではシグネチャ不一致の致命的エラーになる。
 	/**
-	 * @param int|string|null $alertid
+	 * @param mixed $alertid リクエストの値（alertid と == で比べる）
 	 * @return array{alertid: string, name: string, category: string, refreshRate: int, description: string, recordsLinked: bool, message: string}|false
 	 */
 	function getAlertDetails($alertid = null) {
@@ -49,7 +49,7 @@ class Mobile_WS_AlertDetailsWithMessage extends Mobile_WS_FetchAllAlerts {
 		if($alertModel) {
 			$alert = $alertModel->serializeToSend();
 			
-			$alertModel->setUser($this->getActiveUser());
+			$alertModel->setUser($this->getLoggedInUser());
 			$alert['message'] = $alertModel->message();
 		}
 		

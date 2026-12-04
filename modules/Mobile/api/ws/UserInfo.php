@@ -15,7 +15,7 @@ class Mobile_WS_UserInfo extends Mobile_WS_Controller {
 	 * @return Mobile_API_Response
 	 */
 	function process(Mobile_API_Request $request) {
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 		
 		$userinfo = array(
 			'username' => $current_user->user_name,

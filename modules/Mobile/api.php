@@ -36,7 +36,7 @@ require_once 'includes/main/WebUI.php';
  * @return mixed
  */
 function stripslashes_recursive($value) {
-       $value = is_array($value) ? array_map('stripslashes_recursive', $value) : stripslashes($value);
+       $value = is_array($value) ? array_map('stripslashes_recursive', $value) : (is_string($value) ? stripslashes($value) : $value);
        return $value;
 }
 /** END **/
@@ -44,8 +44,9 @@ function stripslashes_recursive($value) {
 if(!defined('MOBILE_API_CONTROLLER_AVOID_TRIGGER')) {
 
 	$clientRequestValues = null;
-	if(stripos($_SERVER['CONTENT_TYPE'], 'application/json')!==false) {
-		$clientRequestValues = json_decode(file_get_contents("php://input"), true);
+	$contentType = (isset($_SERVER['CONTENT_TYPE']) && is_string($_SERVER['CONTENT_TYPE'])) ? $_SERVER['CONTENT_TYPE'] : '';
+	if(stripos($contentType, 'application/json')!==false) {
+		$clientRequestValues = json_decode((string)file_get_contents("php://input"), true);
 	} else {
 		$clientRequestValues = $_POST;
 	}
@@ -54,6 +55,11 @@ if(!defined('MOBILE_API_CONTROLLER_AVOID_TRIGGER')) {
 
 	if (get_magic_quotes_gpc()) {
 	    $clientRequestValues = stripslashes_recursive($clientRequestValues);
+	}
+
+	// 連想配列で届かなかったときは値が無いものとして扱う
+	if (!is_array($clientRequestValues)) {
+		$clientRequestValues = null;
 	}
 
 	require_once dirname(__FILE__) . '/api.v1.php';

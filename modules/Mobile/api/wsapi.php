@@ -197,8 +197,12 @@ class Mobile_WS_API {
 		
 		$wsapiController = new self();
 		$response = $wsapiController->initController($className, $handlerPath, $user)->process($request);
-		if($response->hasError()) {
-			$error = $response->getError();
+		// 応答を返さない操作（対象モジュールが無効なとき）は利用できない扱いにする
+		if ($response === false) {
+			throw new WebServiceException('1501', 'Service not available');
+		}
+		$error = $response->getError();
+		if($error !== null) {
 			throw new WebServiceException($error['code'], $error['message']);
 		}
 		return $response->getResult();

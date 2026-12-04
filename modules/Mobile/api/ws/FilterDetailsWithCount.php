@@ -22,7 +22,7 @@ class Mobile_WS_FilterDetailsWithCount extends Mobile_WS_FetchModuleFilters {
 		$response = new Mobile_API_Response();
 
 		$filterid = $request->get('filterid');
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 		
 		$result = array();
 		$result['filter'] = $this->getModuleFilterDetails($filterid);

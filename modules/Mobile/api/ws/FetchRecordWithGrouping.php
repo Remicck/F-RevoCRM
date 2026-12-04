@@ -62,6 +62,10 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 	 */
 	protected function cachedEntityFieldnames($module) {
 		$describeInfo = $this->cachedDescribeInfo();
+		// 項目情報を取得していないときは空の項目名を 1 つ返す（explode(',', '') と同じ）
+		if ($describeInfo === false) {
+			return array('');
+		}
 		$labelFields = $describeInfo['labelFields'];
 		return explode(',', $labelFields);
 	}
@@ -71,7 +75,7 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 	 */
 	protected function isTemplateRecordRequest(Mobile_API_Request $request) {
 		$recordid = $request->get('record');
-		return (preg_match("/([0-9]+)x0/", $recordid));
+		return (is_string($recordid) && preg_match("/([0-9]+)x0/", $recordid));
 	}
 	
 	/**
@@ -81,10 +85,14 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 		$recordid = $request->get('record');
 
 		// Create a template record for use 
-		if ($this->isTemplateRecordRequest($request)) {
-			$current_user = $this->getActiveUser();
+		if (is_string($recordid) && $this->isTemplateRecordRequest($request)) {
+			$current_user = $this->getLoggedInUser();
 			
 			$module = $this->detectModuleName($recordid);
+			// モジュールが分からないときは vtws_describe() と同じ例外にする
+			if ($module === false) {
+				throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, "Permission to perform the operation is denied for name : ");
+			}
 		 	/** @var MobileDescribeInfo $describeInfo */
 		 	$describeInfo = vtws_describe($module, $current_user);
 		 	Mobile_WS_Utils::fixDescribeFieldInfo($module, $describeInfo);
@@ -94,7 +102,7 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 			$templateRecord = array();
 			foreach($describeInfo['fields'] as $describeField) {
 				$templateFieldValue = '';
-				if (isset($describeField['type']) && isset($describeField['type']['defaultValue'])) {
+				if (isset($describeField['type']['defaultValue'])) {
 					$templateFieldValue = $describeField['type']['defaultValue'];
 				} else if (isset($describeField['default'])) {
 					$templateFieldValue = $describeField['default'];
@@ -127,8 +135,15 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 		$isTemplateRecord = $this->isTemplateRecordRequest($request);
 		$result = $response->getResult();
 		
-		$resultRecord = $result['record'];
-		$module = $this->detectModuleName($resultRecord['id']);
+		// 結果にレコードが無いとき（mode を指定したときの結果など）は空のレコードとして扱う
+		/** @var array<string, mixed> $resultRecord 項目名 => 値 */
+		$resultRecord = (is_array($result) && isset($result['record']) && is_array($result['record'])) ? $result['record'] : array();
+		$recordId = $resultRecord['id'] ?? null;
+		$module = $this->detectModuleName(is_string($recordId) ? $recordId : '');
+		// モジュールが分からないときは空のモジュール名として扱う（項目のグループは見つからない）
+		if ($module === false) {
+			$module = '';
+		}
 		
 		$modifiedRecord = $this->transformRecordWithGrouping($resultRecord, $module, $isTemplateRecord);
 		$response->setResult(array('record' => $modifiedRecord));
@@ -143,7 +158,7 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
 	 * @return array<string, mixed>
 	 */
 	protected function transformRecordWithGrouping($resultRecord, $module, $isTemplateRecord=false) {
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 
 		$moduleFieldGroups = Mobile_WS_Utils::gatherModuleFieldGroupInfo($module);
 
@@ -187,8 +202,8 @@ class Mobile_WS_FetchRecordWithGrouping extends Mobile_WS_FetchRecord {
                     //Special case handling to set defaultValue for visibility field in calendar.
                     else if ($field['name'] == 'visibility' && in_array($module, array('Calendar','Events'))){
    						$field['type']['defaultValue'] = $field['value']; 
-                    } else if($field['type']['name'] != 'reference') {
-                        $field['type']['defaultValue'] = $field['default'];
+                    } else if(($field['type']['name'] ?? null) != 'reference') {
+                        $field['type']['defaultValue'] = $field['default'] ?? null;
                     }
 					$fields[] = $field;
 				}

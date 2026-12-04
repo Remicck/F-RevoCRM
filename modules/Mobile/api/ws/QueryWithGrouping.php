@@ -23,7 +23,7 @@ class Mobile_WS_QueryWithGrouping extends Mobile_WS_Query {
 	// PHP 8 ではシグネチャ不一致の致命的エラーになる。
 	/**
 	 * @param array<string, mixed> $record
-	 * @param Users|false $user
+	 * @param Users $user
 	 * @return array<string, mixed>
 	 */
 	function processQueryResultRecord(&$record, $user) {

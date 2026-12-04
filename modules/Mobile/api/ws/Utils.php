@@ -191,12 +191,12 @@ class Mobile_WS_Utils {
 		return $fieldnames;
 	}
 
-	/** @var array<string, array<string, array<string, array{label: string, uitype: int|string}>>> */
+	/** @var array<string, array<string, array<string, array{label: string, uitype: int|string|null}>>> */
 	static $gatherModuleFieldGroupInfoCache = array();
 	
 	/**
 	 * @param string $module
-	 * @return array<string, array<string, array{label: string, uitype: int|string}>>
+	 * @return array<string, array<string, array{label: string, uitype: int|string|null}>>
 	 */
 	static function gatherModuleFieldGroupInfo($module) {
 		global $adb;
@@ -253,6 +253,7 @@ class Mobile_WS_Utils {
 	static function salutationValues() {
 		$values = vtlib_getPicklistValues('salutationtype');
 		$options = array();
+		/** @var string $value 選択肢の値（NOT NULL の列） */
 		foreach($values as $value) {
 			$options[] = array( 'value' => $value, 'label' => $value);
 		}
@@ -260,7 +261,7 @@ class Mobile_WS_Utils {
 	}
 	
 	/**
-	 * @return list<array<string, string>>
+	 * @return list<array{value: string, label: string}>
 	 */
 	static function visibilityValues() {
 		$options = array();
@@ -273,8 +274,8 @@ class Mobile_WS_Utils {
 	/**
 	 * @param string $module
 	 * @param string $fieldname
-	 * @param int|string $uitype
-	 * @return int|string
+	 * @param int|string|null $uitype 項目情報に uitype が無いときは null
+	 * @return int|string|null
 	 */
 	static function fixUIType($module, $fieldname, $uitype) {
 		if ($module == 'Contacts' || $module == 'Leads') {
@@ -302,7 +303,7 @@ class Mobile_WS_Utils {
 			foreach($describeInfo['fields'] as $index => $fieldInfo) {
 				if ($fieldInfo['name'] == 'salutationtype') {
 					$picklistValues = self::salutationValues();
-					$fieldInfo['uitype'] = self::fixUIType($module, $fieldInfo['name'], $fieldInfo['uitype']) ;
+					$fieldInfo['uitype'] = self::fixUIType($module, $fieldInfo['name'], $fieldInfo['uitype'] ?? null) ;
 					$fieldInfo['type']['name'] = 'picklist';
 					$fieldInfo['type']['picklistValues'] = $picklistValues;
 					//$fieldInfo['type']['defaultValue'] = $picklistValues[0];
@@ -324,14 +325,14 @@ class Mobile_WS_Utils {
 		} 
 		else if($module == 'Calendar' || $module == 'Events') {
 			foreach($describeInfo['fields'] as $index => $fieldInfo) {
-				$fieldInfo['uitype'] = self::fixUIType($module, $fieldInfo['name'], $fieldInfo['uitype']); 				
+				$fieldInfo['uitype'] = self::fixUIType($module, $fieldInfo['name'], $fieldInfo['uitype'] ?? null); 				
 				if ($fieldInfo['name'] == 'activitytype') {
 					// Provide the option to create Todo like anyother Event.
 					$taskTypeFound = false;
-					foreach ($fieldInfo['type']['picklistValues'] as $option) {
+					foreach (($fieldInfo['type']['picklistValues'] ?? array()) as $option) {
 						if ($option['value'] == 'Task') { $taskTypeFound = true; break; }
 					}
-					if (!$taskTypeFound) {
+					if (!$taskTypeFound && isset($fieldInfo['type']['picklistValues'])) {
 						array_unshift($fieldInfo['type']['picklistValues'], array('label' => 'Task', 'value' => 'Task'));
 					}
 				} else if ($fieldInfo['name'] == 'visibility') {
@@ -378,7 +379,7 @@ class Mobile_WS_Utils {
 		$tabid = getTabid($module);
 
 		if($is_admin==false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1 
-			&& $defaultOrgSharingPermission[$tabid] == 3) {
+			&& ($defaultOrgSharingPermission[$tabid] ?? null) == 3) {
 
 				$querySuffix .= " AND (vtiger_crmentity.smownerid in($current_user->id) OR vtiger_crmentity.smownerid IN 
 					(

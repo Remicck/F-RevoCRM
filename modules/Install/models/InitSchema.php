@@ -134,6 +134,10 @@ class Install_InitSchema_Model {
 		$profileId2 = $adb->getUniqueID("vtiger_profile");
 		$profileId3 = $adb->getUniqueID("vtiger_profile");
 		$profileId4 = $adb->getUniqueID("vtiger_profile");
+		// 採番できないときは処理しない
+		if ($profileId1 === false || $profileId2 === false || $profileId3 === false || $profileId4 === false) {
+			return;
+		}
 
 		$adb->pquery("INSERT INTO vtiger_role VALUES('H".$roleId1."','Organisation','H".$roleId1."',0)", array());
         $adb->pquery("INSERT INTO vtiger_role VALUES('H".$roleId2."','CEO','H".$roleId1."::H".$roleId2."',1)", array());
@@ -866,12 +870,16 @@ class Install_InitSchema_Model {
 		$user->column_fields["email1"] = $adminEmail;
 		$roleQuery = "SELECT roleid FROM vtiger_role WHERE rolename='CEO'";
 		$adb->checkConnection();
+		if (!$adb->database) {
+			throw new Exception('Database connection is not available');
+		}
 		$adb->database->SetFetchMode(ADODB_FETCH_ASSOC);
 		$roleResult = $adb->pquery($roleQuery, array());
 		$roleId = $adb->query_result($roleResult,0,"roleid");
 		$user->column_fields["roleid"] = $roleId;
 
         $user->save("Users");
+        /** @var int|string $adminUserId save() で採番された ID */
         $adminUserId = $user->id;
 
 		//Inserting into vtiger_groups table
@@ -1044,8 +1052,10 @@ class Install_InitSchema_Model {
 		$vtWorkFlow->save($invWorkFlow);
 
 		$tm = new VTTaskManager($adb);
+		/** @var int $invWorkFlowId save() で採番された ID */
+		$invWorkFlowId = $invWorkFlow->id;
 		/** @var VTEntityMethodTask $task */
-		$task = $tm->createTask('VTEntityMethodTask', $invWorkFlow->id);
+		$task = $tm->createTask('VTEntityMethodTask', $invWorkFlowId);
 		$task->active=true;
 		$task->methodName = "UpdateInventory";
 		$tm->saveTask($task);
@@ -1085,8 +1095,10 @@ class Install_InitSchema_Model {
 		$vtcWorkFlow->save($conWorkFlow);
 		$id1=$conWorkFlow->id;
 		$tm = new VTTaskManager($adb);
+		/** @var int $conWorkFlowId save() で採番された ID */
+		$conWorkFlowId = $conWorkFlow->id;
 		/** @var VTEmailTask $task */
-		$task = $tm->createTask('VTEmailTask',$conWorkFlow->id);
+		$task = $tm->createTask('VTEmailTask', $conWorkFlowId);
 		$task->active=true;
 		$task->methodName = "NotifyOwner";
 		$task->recepient = "\$(assigned_user_id : (Users) email1)";
@@ -1110,6 +1122,7 @@ class Install_InitSchema_Model {
 		$conpuWorkFlow->executionCondition=2;
 		$conpuWorkFlow->defaultworkflow = 1;
 		$vtcWorkFlow->save($conpuWorkFlow);
+		/** @var int $id1 save() で採番された ID */
 		$id1=$conpuWorkFlow->id;
 
                 $taskManager = new VTTaskManager($adb);
@@ -1157,8 +1170,10 @@ class Install_InitSchema_Model {
 		$workflowManager->save($contactWorkFlow);
 
 		$tm = new VTTaskManager($adb);
+		/** @var int $contactWorkFlowId save() で採番された ID */
+		$contactWorkFlowId = $contactWorkFlow->id;
 		/** @var VTEmailTask $task */
-		$task = $tm->createTask('VTEmailTask',$contactWorkFlow->id);
+		$task = $tm->createTask('VTEmailTask', $contactWorkFlowId);
 
 		$task->active=true;
 		$task->recepient = "\$(assigned_user_id : (Users) email1)";
@@ -1230,8 +1245,10 @@ class Install_InitSchema_Model {
 		$eventsWorkflow->defaultworkflow = 1;
 		$workflowManager->save($eventsWorkflow);
 
+		/** @var int $eventsWorkflowId save() で採番された ID */
+		$eventsWorkflowId = $eventsWorkflow->id;
 		/** @var VTEmailTask $task */
-		$task = $taskManager->createTask('VTEmailTask', $eventsWorkflow->id);
+		$task = $taskManager->createTask('VTEmailTask', $eventsWorkflowId);
 		$task->active = true;
 		$task->summary = 'LBL_ACTIVITY_NOTIFICATION_EMAIL';
 		$task->recepient = "\$(assigned_user_id : (Users) email1)";
@@ -1247,8 +1264,10 @@ class Install_InitSchema_Model {
 		$calendarWorkflow->defaultworkflow = 1;
 		$workflowManager->save($calendarWorkflow);
 
+		/** @var int $calendarWorkflowId save() で採番された ID */
+		$calendarWorkflowId = $calendarWorkflow->id;
 		/** @var VTEmailTask $task */
-		$task = $taskManager->createTask('VTEmailTask', $calendarWorkflow->id);
+		$task = $taskManager->createTask('VTEmailTask', $calendarWorkflowId);
 		$task->active = true;
 		$task->summary = 'LBL_TODO_NOTIFICATION_EMAIL';
 		$task->recepient = "\$(assigned_user_id : (Users) email1)";

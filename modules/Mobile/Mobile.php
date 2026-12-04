@@ -19,7 +19,7 @@ class Mobile {
 	static function isSafari() {
 		if(isset($_SERVER['HTTP_USER_AGENT'])) {
 			$ua = $_SERVER['HTTP_USER_AGENT'];
-			if(preg_match("/safari/i", $ua)) return true;
+			if(is_string($ua) && preg_match("/safari/i", $ua)) return true;
 		}
 		return false;
 	}
@@ -266,6 +266,10 @@ class Mobile_WS_Operation {
 		Vtiger_Utils::Log("Enabling webservice operation {$this->opName}", true);
 		
 		$operationid = vtws_addWebserviceOperation($this->opName, $this->opFile, $this->opClass, $this->opType);
+		// 登録できなかったときは引数を登録しない
+		if ($operationid === null) {
+			return;
+		}
 		for($index = 0; $index < count($this->parameters); ++$index) {
 			vtws_addWebserviceOperationParam($operationid, $this->parameters[$index]['name'], $this->parameters[$index]['type'], ($index+1));
 		}

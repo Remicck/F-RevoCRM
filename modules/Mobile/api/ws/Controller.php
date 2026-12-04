@@ -48,7 +48,8 @@ class Mobile_WS_Controller {
 	protected function getActiveUser() {
 		if($this->activeUser === false) {
 			$userid = $this->sessionGet('_authenticated_user_id');
-			if(!empty($userid)) {
+			// セッションにはユーザー ID（数値か文字列）を保存している
+			if(!empty($userid) && (is_int($userid) || is_string($userid))) {
 				/** @var Users $activeUser */
 				$activeUser = CRMEntity::getInstance('Users');
 				$this->activeUser = $activeUser;
@@ -58,6 +59,19 @@ class Mobile_WS_Controller {
 			}
 		}
 		return $this->activeUser;
+	}
+
+	/**
+	 * ログインが必要な操作で、ログイン中のユーザーを返す。
+	 * process() はログインを確かめてから呼ばれるので、通常はユーザーが必ずいる。
+	 * @return Users
+	 */
+	protected function getLoggedInUser() {
+		$user = $this->getActiveUser();
+		if ($user === false) {
+			throw new WebServiceException('1501', 'Login required');
+		}
+		return $user;
 	}
 	
 	/**

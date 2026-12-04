@@ -19,6 +19,10 @@ class Mobile_WS_LoginAndFetchModules extends Mobile_WS_Login {
 		
 		if ($current_user) {
 			$result = $response->getResult();
+			// Login::process() が設定した配列に追加する
+			if (!is_array($result)) {
+				$result = array();
+			}
 			$result['modules'] = $this->getListing($current_user);
 			$response->setResult($result);
 		}

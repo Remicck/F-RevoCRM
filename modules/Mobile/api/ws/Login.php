@@ -34,6 +34,14 @@ class Mobile_WS_Login extends Mobile_WS_Controller {
 			return $response;
 		}
 
+		// ユーザー名とパスワードは文字列（JSON では数値のこともある）で届く
+		if (!(is_string($username) || is_int($username)) || !(is_string($password) || is_int($password))) {
+			$response->setError(1210, 'Authentication Failed');
+			return $response;
+		}
+		$username = (string)$username;
+		$password = (string)$password;
+
 		if(!$current_user->doLogin($password)) {
 
 			$response->setError(1210, 'Authentication Failed');
@@ -46,8 +54,10 @@ class Mobile_WS_Login extends Mobile_WS_Controller {
 				echo "Session init failed $sessionid\n";
 			}
 
-			$current_user->id = $current_user->retrieve_user_id($username);
-			$current_user->retrieveCurrentUserInfoFromFile($current_user->id);
+			/** @var string $userId ログインに成功したユーザーなので ID が見つかる */
+			$userId = $current_user->retrieve_user_id($username);
+			$current_user->id = $userId;
+			$current_user->retrieveCurrentUserInfoFromFile($userId);
 			$this->setActiveUser($current_user);
 
 			$result = array();

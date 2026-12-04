@@ -28,6 +28,7 @@ class Mobile_HTML_Viewer extends Vtiger_Viewer{
 	 */
 	function assign($key, $value = null, $nocache = false) {
 		$this->parameters[$key] = $value;
+		return $this;
 	}
 
 	/**
@@ -42,7 +43,9 @@ class Mobile_HTML_Viewer extends Vtiger_Viewer{
 		}
 
 		$this->_smarty->assign("IS_SAFARI", Mobile::isSafari());
-		$this->_smarty->assign("TEMPLATE_WEBPATH", "layouts/".Vtiger_Viewer::getLayoutName()."/modules/Mobile/".Mobile::config('Default.Layout'));
+		/** @var string $layout Mobile.Config.php の Default.Layout */
+		$layout = Mobile::config('Default.Layout');
+		$this->_smarty->assign("TEMPLATE_WEBPATH", "layouts/".Vtiger_Viewer::getLayoutName()."/modules/Mobile/".$layout);
 		
 		return $this->_smarty;
 	}
@@ -92,7 +95,11 @@ class Mobile_HTML_Viewer extends Vtiger_Viewer{
 	 */
 	function _getBaseTemplatePath() {
 		$smarty = $this->viewController();
-		return $smarty->getTemplateDir(0) . DIRECTORY_SEPARATOR . "modules/Mobile/". Mobile::config('Default.Layout');
+		/** @var string $templateDir getTemplateDir() に番号を渡すとそのディレクトリ（文字列）を返す */
+		$templateDir = $smarty->getTemplateDir(0);
+		/** @var string $layout Mobile.Config.php の Default.Layout */
+		$layout = Mobile::config('Default.Layout');
+		return $templateDir . DIRECTORY_SEPARATOR . "modules/Mobile/". $layout;
 	}
 
 }
@@ -104,7 +111,11 @@ class Mobile_HTML_Viewer extends Vtiger_Viewer{
  */
 function mobile_templatepath($template, $module) {
     $smarty = Vtiger_Viewer::getInstance();
-    $templateBasePath = $smarty->getTemplateDir(0) . DIRECTORY_SEPARATOR . "modules/Mobile/". Mobile::config('Default.Layout');
+    /** @var string $templateDir getTemplateDir() に番号を渡すとそのディレクトリ（文字列）を返す */
+    $templateDir = $smarty->getTemplateDir(0);
+    /** @var string $layout Mobile.Config.php の Default.Layout */
+    $layout = Mobile::config('Default.Layout');
+    $templateBasePath = $templateDir . DIRECTORY_SEPARATOR . "modules/Mobile/". $layout;
     $templatePath = $templateBasePath. "/{$module}/{$template}";
     if (!$smarty->templateExists($templatePath)) {
         $templatePath = $templateBasePath . "/Vtiger/{$template}";

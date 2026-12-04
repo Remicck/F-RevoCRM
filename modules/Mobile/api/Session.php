@@ -19,7 +19,7 @@ class Mobile_API_Session {
 	 * @return void
 	 */
 	static function destroy($sessionid = false) {
-		HTTP_Session::destroy($sessionid);
+		HTTP_Session::destroy();
 	}
 
 	/**

@@ -53,8 +53,10 @@ class Mobile_ICAL {
 
 		if($authsuccess) {
 			if(!isset($this->userfocus->id)) {
-				$this->userfocus->id = $this->userfocus->retrieve_user_id($username);
-				$this->userfocus->retrieveCurrentUserInfoFromFile($this->userfocus->id);
+				/** @var string $userId ログインに成功したユーザーなので ID が見つかる */
+				$userId = $this->userfocus->retrieve_user_id($username);
+				$this->userfocus->id = $userId;
+				$this->userfocus->retrieveCurrentUserInfoFromFile($userId);
 			}
 		}
 
@@ -76,8 +78,8 @@ class Mobile_ICAL {
 	/**
 	 * Prepare date-time to useable icalendar format
 	 *
-	 * @param String $date yyyy-mm-dd format
-	 * @param String $time hh:ii:ss format
+	 * @param string|null $date yyyy-mm-dd format（DB の値。未設定なら null）
+	 * @param string|null $time hh:ii:ss format（DB の値。未設定なら null）
 	 * Returns: yyyymmddThhiissZ
 	 * @return string
 	 */
@@ -92,29 +94,27 @@ class Mobile_ICAL {
 
 		$dateTime = DateTimeField::convertToUserTimeZone($date.' '.$time, $this->userfocus);
 
-		if(is_object($dateTime)) {
-			$dateTimeValue = $dateTime->format('Y-m-d H:i:s');
-			list($date, $time) = explode(' ', $dateTimeValue);
-		}
+		$dateTimeValue = $dateTime->format('Y-m-d H:i:s');
+		list($date, $time) = explode(' ', $dateTimeValue);
 		return sprintf("%sT%sZ", $this->formatDate($date), str_replace(':','',$time));
 	}
 
 	/**
 	 * Prepare date-timestamp to useable icalendar format
 	 *
-	 * @param String $value yyyy-mm-dd hh:ii:ss format
+	 * @param string|null $value yyyy-mm-dd hh:ii:ss format（DB の値）
 	 * Returns: yyyymmddThhiissZ
 	 * @return string
 	 */
 	function formatDateTimestamp($value) {
-		return str_replace(array('-', ':', ' '), array('','','T'), trim($value)) . 'Z';
+		return str_replace(array('-', ':', ' '), array('','','T'), trim((string)$value)) . 'Z';
 	}
 
 	/**
 	 * Format value based on its current state.
 	 *
-	 * @param String $value
-	 * @param String $defvalue
+	 * @param string|null $value
+	 * @param string $defvalue
 	 * Returns: (unknown | unknown)
 	 * @return string
 	 */
@@ -174,7 +174,7 @@ class Mobile_ICAL {
 
 				if(!empty($resultrow['reminder_time'])) {
 					$alarmProperties = array();
-					$alarmProperties['trigger'] = $resultrow['reminder_time'] * 60;
+					$alarmProperties['trigger'] = (int)$resultrow['reminder_time'] * 60;
 					$icalComponent->attach(new qCal_Component_Valarm($alarmProperties));
 				}
 			}
@@ -182,7 +182,9 @@ class Mobile_ICAL {
 			$ical->attach($icalComponent);
 		}
 
-		return $ical->render();
+		/** @var string $icalContent */
+		$icalContent = $ical->render();
+		return $icalContent;
 	}
 
 	/**
@@ -213,14 +215,14 @@ class Mobile_ICAL {
 
 // Retrieve username and password from the URL
 $pathinfo = $_SERVER['PATH_INFO'];
-if(empty($pathinfo)) $pathinfo = "/";
+if(empty($pathinfo) || !is_string($pathinfo)) $pathinfo = "/";
 
 
 // Extract username and password
 $parts = explode('/', $pathinfo);
 $matches = array();
-$matches[2] = array_pop($parts);
-$matches[1] = array_pop($parts);
+$matches[2] = (string)array_pop($parts);
+$matches[1] = (string)array_pop($parts);
 
 // Process the request
 if (vtlib_isModuleActive('Mobile')) {

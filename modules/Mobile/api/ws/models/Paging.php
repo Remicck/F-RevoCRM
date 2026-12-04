@@ -13,7 +13,7 @@ class Mobile_WS_PagingModel {
 	var $_start;
 	/** @var int */
 	var $_limit;
-	/** @var int|string */
+	/** @var int|float|numeric-string */
 	var $_page;
 	
 	function __construct() {
@@ -44,7 +44,7 @@ class Mobile_WS_PagingModel {
 	}
 	
 	/**
-	 * @return int|string
+	 * @return int|float|numeric-string
 	 */
 	function current() {
 		return $this->_page;
@@ -80,12 +80,13 @@ class Mobile_WS_PagingModel {
 	}
 	
 	/**
-	 * @param int|string|null $page
+	 * @param mixed $page リクエストの値（数値でなければ先頭ページ）
 	 * @return void
 	 */
 	function initStart($page) {
 		
-		if(empty($page)) $page = 0;
+		// 数値でないページ番号は先頭ページとして扱う
+		if(empty($page) || !is_numeric($page)) $page = 0;
 		$this->_page = $page;		
 		
 		if($page < 1) $this->_start = 0;
@@ -101,7 +102,7 @@ class Mobile_WS_PagingModel {
 	}
 	
 	/**
-	 * @param int|string|null $start
+	 * @param mixed $start リクエストの値（数値でなければ先頭ページ）
 	 * @return Mobile_WS_PagingModel
 	 */
 	static function modelWithPageStart($start) {

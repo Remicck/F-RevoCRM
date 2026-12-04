@@ -51,13 +51,13 @@ class Mobile_API_TestController {
 	/**
 	 * @param bool $printResponse
 	 * @param array<string, mixed> $parameters
-	 * @return array{success: bool, result?: mixed, error?: array{code: int|string, message: string}}
+	 * @return array{success: true, result: mixed}|array{success: false, error: array{code: int|string, message: string}|null}
 	 */
 	function doPost($parameters, $printResponse = false) {
 		$client = new Vtiger_Net_Client($this->URL);
 		$response = $client->doPost($parameters);
 		if($printResponse) echo $response;
-		/** @var array{success: bool, result?: mixed, error?: array{code: int|string, message: string}} $responseJSON */
+		/** @var array{success: true, result: mixed}|array{success: false, error: array{code: int|string, message: string}|null} $responseJSON */
 		$responseJSON = Zend_Json::decode($response);
 		return $responseJSON;
 	}

@@ -42,13 +42,15 @@ if(defined('VTIGER_UPGRADE')) {
 	$result = $db->pquery('SELECT DISTINCT workflow_id FROM com_vtiger_workflows WHERE summary=?', array('Ticket Creation From Portal : Send Email to Record Owner and Contact'));
 	if ($db->num_rows($result)) {
 		$wfs = new VTWorkflowManager($db);
+		/** @var Workflow $workflowModel 取得した workflow_id のワークフローなので見つかる */
 		$workflowModel = $wfs->retrieve($db->query_result($result, 0, 'workflow_id'));
 
 		$selectedFields = array();
-		$conditions = Zend_Json::decode(html_entity_decode($workflowModel->test));
-		if ($conditions) {
+		$conditions = Zend_Json::decode(html_entity_decode((string)$workflowModel->test));
+		$selectedFieldKeys = array();
+		if ($conditions && is_array($conditions)) {
 			foreach ($conditions as $conditionKey => $condition) {
-				if ($condition['fieldname'] == 'from_portal') {
+				if (is_array($condition) && $condition['fieldname'] == 'from_portal') {
 					$selectedFieldKeys[] = $conditionKey;
 				}
 			}
@@ -203,6 +205,7 @@ if(defined('VTIGER_UPGRADE')) {
 
 	$inventoryModules = getInventoryModules();
 	foreach ($inventoryModules as $moduleName) {
+		/** @var string $tabId 在庫モジュールの tabid */
 		$tabId = getTabid($moduleName);
 		$blockId = getBlockId($tabId, 'LBL_ITEM_DETAILS');
 		$db->pquery('UPDATE vtiger_field SET displaytype=?, block=? WHERE tabid=? AND fieldname IN (?, ?)', array(5, $blockId, $tabId, 'hdnDiscountAmount', 'hdnDiscountPercent'));
@@ -529,6 +532,7 @@ if(defined('VTIGER_UPGRADE')) {
 	$emailSupportedModulesList = $EmailsModuleModel->getEmailRelatedModules();
 
 	$recordModel = new Emails_Record_Model();
+	$emailFieldIds = array();
 	foreach ($emailSupportedModulesList as $module) {
 		if ($module != 'Users') {
 			$moduleInstance = CRMEntity::getInstance($module);
@@ -691,6 +695,7 @@ if(defined('VTIGER_UPGRADE')) {
 		$modules[] = $row['name'];
 	}
 
+	/** @var list<string> $modules vtiger_tab.name（NOT NULL）の一覧 */
 	foreach ($modules as $module) {
 		$moduleInstance = Vtiger_Module::getInstance($module);
 		if ($moduleInstance) {
@@ -750,6 +755,7 @@ if(defined('VTIGER_UPGRADE')) {
 	//making priority as mandatory field in Tickets.
 	$module = 'HelpDesk';
 	$fieldModel = Vtiger_Functions::getModuleFieldInfo(getTabid($module), 'ticketpriorities');
+	/** @var Settings_LayoutEditor_Field_Model $fieldInstance 標準の項目なので見つかる */
 	$fieldInstance = Settings_LayoutEditor_Field_Model::getInstance($fieldModel['fieldid']);
 	$fieldInstance->set('typeofdata', 'V~M');
 	$fieldInstance->save();
@@ -761,7 +767,7 @@ if(defined('VTIGER_UPGRADE')) {
 		$sequenceQuery = 'SELECT max(sequence) AS sequence FROM vtiger_customerportal_tabs';
 		$seqResult = $db->pquery($sequenceQuery, array());
 		$sequence = $db->query_result($seqResult, 0, 'sequence');
-		$db->pquery('INSERT INTO vtiger_customerportal_tabs(tabid,visible,sequence) VALUES (?,?,?)', array($moduleId, 1, $sequence+11));
+		$db->pquery('INSERT INTO vtiger_customerportal_tabs(tabid,visible,sequence) VALUES (?,?,?)', array($moduleId, 1, (int)$sequence+11));
 	}
 
 	if (Vtiger_Utils::CheckTable('vtiger_customerportal_fields')) {
@@ -859,6 +865,7 @@ if(defined('VTIGER_UPGRADE')) {
 	$moduleContacts = 'Contacts';
 	$contactsFieldModel = Vtiger_Functions::getModuleFieldInfo(getTabid($moduleContacts), 'portal');
 	$contactsFieldId = $contactsFieldModel['fieldid'];
+	/** @var Settings_LayoutEditor_Field_Model $contactsFieldInstance 標準の項目なので見つかる */
 	$contactsFieldInstance = Settings_LayoutEditor_Field_Model::getInstance($contactsFieldId);
 	$contactsFieldInstance->set('masseditable', '1');
 	$contactsFieldInstance->save();
@@ -901,6 +908,10 @@ if(defined('VTIGER_UPGRADE')) {
 		$rs = $db->pquery('SELECT 1 FROM vtiger_ws_operation WHERE name=?', array($operation['name']));
 		if (!$db->num_rows($rs)) {
 			$operationId = vtws_addWebserviceOperation($operation['name'], $operation['path'], $operation['method'], $operation['type']);
+			// 登録できなかったときは引数を登録しない
+			if ($operationId === null) {
+				continue;
+			}
 			$sequence = 1;
 			foreach ($operation['params'] as $param) {
 				vtws_addWebserviceOperationParam($operationId, $param['name'], $param['type'], $sequence++);
@@ -1113,6 +1124,7 @@ if(defined('VTIGER_UPGRADE')) {
 	$taskResultCount = $db->num_rows($taskResult);
 	for ($i=0; $i<$taskResultCount; $i++) {
 		$taskId = $db->query_result($taskResult, $i, 'id');
+		/** @var array<string, list<string>> $modules 対象モジュールの JSON（include / exclude） */
 		$modules = Zend_Json::decode(decode_html($db->query_result($taskResult, $i, 'modules')));
 		$modules['include'][] = 'Project';
 		$modulesJson = Zend_Json::encode($modules);
@@ -1230,6 +1242,7 @@ if(defined('VTIGER_UPGRADE')) {
 		$modules[] = $row['name'];
 	}
 
+	/** @var list<string> $modules vtiger_tab.name（NOT NULL）の一覧 */
 	foreach ($modules as $module) {
 		$moduleUserSpecificTable = Vtiger_Functions::getUserSpecificTableName($module);
 		if (!Vtiger_Utils::CheckTable($moduleUserSpecificTable)) {
@@ -1327,6 +1340,7 @@ if(defined('VTIGER_UPGRADE')) {
 		$tagNamesList = array();
 		$visibility = Vtiger_Tag_Model::PRIVATE_TYPE;
 		for ($i=0; $i<$num_rows; $i++) {
+			/** @var array<int|string, string|null> $row 件数の範囲内の行 */
 			$row = $db->query_result_rowdata($result, $i);
 			$tagId = $row['tag_id'];
 			$tagOwners[$tagId][] = $row['tagger_id'];
@@ -1423,6 +1437,7 @@ if(defined('VTIGER_UPGRADE')) {
 	$result = $db->pquery('SELECT * FROM vtiger_module_dashboard_widgets', array());
 	$num_rows = $db->num_rows($result);
 	for ($i=0; $i<$num_rows; $i++) {
+		/** @var array<int|string, string|null> $rowdata 件数の範囲内の行 */
 		$rowdata = $db->query_result_rowdata($result, $i);
 		$result1 = $db->pquery('SELECT id FROM vtiger_dashboard_tabs WHERE userid=? AND tabname IN (?, ?)', array($rowdata['userid'], 'My Dashboard', 'Default'));
 		if ($db->num_rows($result1) > 0) {
@@ -1698,7 +1713,7 @@ if(defined('VTIGER_UPGRADE')) {
 	if (!$existingTabId) {
 		$seqResult = $db->pquery('SELECT max(sequence) as sequence FROM vtiger_app2tab WHERE appname=?', array('SALES'));
 		$sequence = $db->query_result($seqResult, 0, 'sequence');
-		$db->pquery('INSERT INTO vtiger_app2tab(tabid,appname,sequence,visible) values(?,?,?,?)', array(getTabid('SMSNotifier'), 'SALES', $sequence+11, 1));
+		$db->pquery('INSERT INTO vtiger_app2tab(tabid,appname,sequence,visible) values(?,?,?,?)', array(getTabid('SMSNotifier'), 'SALES', (int)$sequence+11, 1));
 	}
 
 	$tabIdResult = $db->pquery('SELECT tabid FROM vtiger_app2tab WHERE appname=? AND tabid=?', array('SUPPORT', getTabid('SMSNotifier')));
@@ -1706,7 +1721,7 @@ if(defined('VTIGER_UPGRADE')) {
 	if (!$existingTabId) {
 		$seqResult = $db->pquery('SELECT max(sequence) as sequence FROM vtiger_app2tab WHERE appname=?', array('SUPPORT'));
 		$sequence = $db->query_result($seqResult, 0, 'sequence');
-		$db->pquery('INSERT INTO vtiger_app2tab(tabid,appname,sequence,visible) values(?,?,?,?)', array(getTabid('SMSNotifier'), 'SUPPORT', $sequence+11, 1));
+		$db->pquery('INSERT INTO vtiger_app2tab(tabid,appname,sequence,visible) values(?,?,?,?)', array(getTabid('SMSNotifier'), 'SUPPORT', (int)$sequence+11, 1));
 	}
 
 	$result = $db->pquery('SELECT tabid,name FROM vtiger_tab', array());
@@ -1804,7 +1819,9 @@ if(defined('VTIGER_UPGRADE')) {
 			array('description', 'description', 1),
 		);
 
+		/** @var string $potentialTab 標準モジュールなので tabid がある */
 		$potentialTab = getTabid('Potentials');
+		/** @var string $projectTab 標準モジュールなので tabid がある */
 		$projectTab = getTabid('Project');
 		$mapSql = 'INSERT INTO vtiger_convertpotentialmapping(potentialfid, projectfid, editable) values(?,?,?)';
 
@@ -2124,6 +2141,7 @@ if(defined('VTIGER_UPGRADE')) {
 	//Update other settings block sequence to last
 	$db->pquery('UPDATE vtiger_settings_blocks SET sequence=? WHERE label=?', array('10', 'LBL_OTHER_SETTINGS'));
 	$otheBlockResult = $db->pquery('SELECT blockid FROM vtiger_settings_blocks WHERE label=?', array('LBL_OTHER_SETTINGS'));
+	$otherBlockId = null;
 	if ($db->num_rows($otheBlockResult) > 0) {
 		$otherBlockId = $db->query_result($otheBlockResult, 0, 'blockid');
 	}
@@ -2135,6 +2153,7 @@ if(defined('VTIGER_UPGRADE')) {
 	$result = $db->pquery('SELECT cvid, entitytype FROM vtiger_customview WHERE viewname=?', array('All'));
 	if ($result && $db->num_rows($result) > 0) {
 		while ($row = $db->fetch_array($result)) {
+			/** @var string $cvId vtiger_customview.cvid（NOT NULL） */
 			$cvId = $row['cvid'];
 			$cvModel = CustomView_Record_Model::getInstanceById($cvId);
 			$cvSelectedFields = $cvModel->getSelectedFields();

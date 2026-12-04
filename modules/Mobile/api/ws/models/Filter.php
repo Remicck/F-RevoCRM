@@ -15,7 +15,7 @@ class Mobile_WS_FilterModel {
 	var $filterid;
 	/** @var string */
 	var $moduleName;
-	/** @var Users|false */
+	/** @var Users */
 	var $user;
 	/** @var CustomView */
 	protected $customView;
@@ -29,7 +29,7 @@ class Mobile_WS_FilterModel {
 	}
 	
 	/**
-	 * @param Users|false $userInstance
+	 * @param Users $userInstance
 	 * @return void
 	 */
 	function setUser($userInstance) {
@@ -37,7 +37,7 @@ class Mobile_WS_FilterModel {
 	}
 	
 	/**
-	 * @return Users|false
+	 * @return Users
 	 */
 	function getUser() {
 		return $this->user;

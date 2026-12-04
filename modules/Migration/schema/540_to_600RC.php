@@ -140,8 +140,10 @@ $potentailsWorkFlow->executionCondition = VTWorkflowManager::$ON_EVERY_SAVE;
 $potentailsWorkFlow->defaultworkflow = 1;
 $workflowManager->save($potentailsWorkFlow);
 
+/** @var int $potentailsWorkFlowId save() で採番された ID */
+$potentailsWorkFlowId = $potentailsWorkFlow->id;
 /** @var VTUpdateFieldsTask $task */
-$task = $taskManager->createTask('VTUpdateFieldsTask', $potentailsWorkFlow->id);
+$task = $taskManager->createTask('VTUpdateFieldsTask', $potentailsWorkFlowId);
 $task->active = true;
 $task->summary = 'LBL_UPDATE_ESTIMATED_AMOUNT';
 $task->field_value_mapping = '[{"fieldname":"forecast_amount","valuetype":"expression","value":"amount * probability / 100"}]';
@@ -261,6 +263,8 @@ Migration_Index_View::ExecuteQuery("ALTER TABLE vtiger_pricebookproductrel MODIF
 Migration_Index_View::ExecuteQuery("ALTER TABLE vtiger_inventoryproductrel MODIFY COLUMN listprice decimal(27,5)", array());
 Migration_Index_View::ExecuteQuery("ALTER TABLE vtiger_inventoryproductrel MODIFY COLUMN discount_amount decimal(27,5)", array());
 
+// 元のコードは未定義の $value を渡していた（null と同じ）
+$value = null;
 $currencyField = new CurrencyField($value);
 $result = $adb->pquery("SELECT fieldname,tablename,columnname FROM vtiger_field WHERE uitype IN (?,?)",array('71','72'));
 $count = $adb->num_rows($result);
@@ -386,10 +390,12 @@ $adb->getUniqueID("vtiger_inventoryproductrel");
 Migration_Index_View::ExecuteQuery("UPDATE vtiger_inventoryproductrel_seq SET id=coalesce((select max(lineitem_id) from vtiger_inventoryproductrel),0);",array());
 Migration_Index_View::ExecuteQuery("UPDATE vtiger_ws_entity SET handler_path='include/Webservices/LineItem/VtigerInventoryOperation.php',handler_class='VtigerInventoryOperation' where name in ('Invoice','Quotes','PurchaseOrder','SalesOrder');",array());
 
+/** @var string $purchaseOrderTabId 標準モジュールなので tabid がある */
 $purchaseOrderTabId = getTabid("PurchaseOrder");
 
 $purchaseOrderAddressInformationBlockId = getBlockId($purchaseOrderTabId, "LBL_ADDRESS_INFORMATION");
 
+/** @var string $invoiceTabId 標準モジュールなので tabid がある */
 $invoiceTabId = getTabid("Invoice");
 $invoiceTabIdAddressInformationBlockId = getBlockId($invoiceTabId, "LBL_ADDRESS_INFORMATION");
 Migration_Index_View::ExecuteQuery('UPDATE vtiger_field SET block=? where tabid=? and block=?;',
@@ -530,8 +536,10 @@ $eventsWorkflow->executionCondition = VTWorkflowManager::$ON_EVERY_SAVE;
 $eventsWorkflow->defaultworkflow = 1;
 $workflowManager->save($eventsWorkflow);
 
+/** @var int $eventsWorkflowId save() で採番された ID */
+$eventsWorkflowId = $eventsWorkflow->id;
 /** @var VTEmailTask $task */
-$task = $taskManager->createTask('VTEmailTask', $eventsWorkflow->id);
+$task = $taskManager->createTask('VTEmailTask', $eventsWorkflowId);
 $task->active = true;
 $task->summary = 'Send Notification Email to Record Owner';
 $task->recepient = "\$(assigned_user_id : (Users) email1)";
@@ -559,8 +567,10 @@ $calendarWorkflow->executionCondition = VTWorkflowManager::$ON_EVERY_SAVE;
 $calendarWorkflow->defaultworkflow = 1;
 $workflowManager->save($calendarWorkflow);
 
+/** @var int $calendarWorkflowId save() で採番された ID */
+$calendarWorkflowId = $calendarWorkflow->id;
 /** @var VTEmailTask $task */
-$task = $taskManager->createTask('VTEmailTask', $calendarWorkflow->id);
+$task = $taskManager->createTask('VTEmailTask', $calendarWorkflowId);
 $task->active = true;
 $task->summary = 'Send Notification Email to Record Owner';
 $task->recepient = "\$(assigned_user_id : (Users) email1)";
@@ -666,6 +676,7 @@ $home->addLink('DASHBOARDWIDGET', 'Open Tickets', 'index.php?module=HelpDesk&vie
 
 //Calendar and Events module clean up
 $calendarTabId = getTabid('Calendar');
+/** @var string $eventTabId 標準モジュールなので tabid がある */
 $eventTabId = getTabid('Events');
 Migration_Index_View::ExecuteQuery('UPDATE vtiger_blocks SET blocklabel ="LBL_DESCRIPTION_INFORMATION" WHERE blockid=20',array());
 Migration_Index_View::ExecuteQuery('UPDATE vtiger_field SET displaytype=1 WHERE fieldname="location" AND tabid = ?', array($calendarTabId));
@@ -730,15 +741,19 @@ $commentsWorkflow->executionCondition = VTWorkflowManager::$ON_FIRST_SAVE;
 $commentsWorkflow->defaultworkflow = 1;
 $workflowManager->save($commentsWorkflow);
 
+/** @var int $commentsWorkflowId save() で採番された ID */
+$commentsWorkflowId = $commentsWorkflow->id;
 /** @var VTEntityMethodTask $task */
-$task = $taskManager->createTask('VTEntityMethodTask', $commentsWorkflow->id);
+$task = $taskManager->createTask('VTEntityMethodTask', $commentsWorkflowId);
 $task->active = true;
 $task->summary = 'Customer commented from Portal';
 $task->methodName = "CustomerCommentFromPortal";
 $taskManager->saveTask($task);
 
+/** @var int $commentsWorkflowId save() で採番された ID */
+$commentsWorkflowId = $commentsWorkflow->id;
 /** @var VTEntityMethodTask $task1 */
-$task1 = $taskManager->createTask('VTEntityMethodTask', $commentsWorkflow->id);
+$task1 = $taskManager->createTask('VTEntityMethodTask', $commentsWorkflowId);
 $task1->active = true;
 $task1->summary = 'Notify Customer when commenting on a Ticket';
 $task1->methodName = "TicketOwnerComments";
@@ -850,7 +865,9 @@ do {
 		/**
 		 * TODO: Optimize underlying API to cache re-usable data, for speedy data.
 		 */
-		$labelInfo = getEntityName($row['setype'], array(intval($row['crmid'])), true);
+		/** @var string $entitySetype vtiger_crmentity.setype（NOT NULL） */
+		$entitySetype = $row['setype'];
+		$labelInfo = getEntityName($entitySetype, array(intval($row['crmid'])), true);
 
 		if ($labelInfo) {
 			$label = decode_html($labelInfo[$row['crmid']]);
@@ -884,15 +901,20 @@ if(file_exists('modules/ModTracker/ModTrackerUtils.php')) {
 	$modules = $adb->pquery('SELECT * FROM vtiger_tab WHERE isentitytype = 1', array());
 	$rows = $adb->num_rows($modules);
 	for($i=0; $i<$rows; $i++) {
+		/** @var string $tabid vtiger_tab.tabid（NOT NULL） */
 		$tabid=$adb->query_result($modules, $i, 'tabid');
 		ModTrackerUtils::modTrac_changeModuleVisibility($tabid, 'module_enable');
 	}
 }
 
 $operationId = vtws_addWebserviceOperation('retrieve_inventory', 'include/Webservices/LineItem/RetrieveInventory.php', 'vtws_retrieve_inventory', 'GET');
-vtws_addWebserviceOperationParam($operationId, 'id', 'String', 1);
+// 登録できなかったときは引数を登録しない
+if ($operationId !== null) {
+	vtws_addWebserviceOperationParam($operationId, 'id', 'String', 1);
+}
 
 $moduleInstance = Vtiger_Module::getInstance('Events');
+/** @var string $tabId 標準モジュールなので tabid がある */
 $tabId = getTabid('Events');
 
 // Update/Increment the sequence for the succeeding blocks of Events module, with starting sequence 3
@@ -910,6 +932,7 @@ Migration_Index_View::ExecuteQuery('UPDATE vtiger_field SET block=? WHERE fieldn
 
 // Update/Increment the sequence for the succeeding blocks of Users module, with starting sequence 2
 $moduleInstance = Vtiger_Module::getInstance('Users');
+/** @var string $tabId 標準モジュールなので tabid がある */
 $tabId = getTabid('Users');
 Migration_Index_View::ExecuteQuery('UPDATE vtiger_blocks SET sequence = sequence+1 WHERE tabid=? AND sequence >= 2', array($tabId));
 
@@ -983,6 +1006,7 @@ Migration_Index_View::ExecuteQuery('UPDATE vtiger_users SET hour_format = ? WHER
 Migration_Index_View::ExecuteQuery('UPDATE vtiger_users SET dayoftheweek = ?, callduration = ?, othereventduration = ?, start_hour = ? ', array('Sunday', 5, 5, '00:00'));
 
 $moduleInstance = Vtiger_Module::getInstance('Events');
+/** @var string $tabId 標準モジュールなので tabid がある */
 $tabId = getTabid('Events');
 
 // Update/Increment the sequence for the succeeding blocks of Events module, with starting sequence 4
@@ -1201,8 +1225,10 @@ $poWorkFlow->executionCondition = 3;
 $vtWorkFlow->save($poWorkFlow);
 
 $tm = new VTTaskManager($adb);
+/** @var int $poWorkFlowId save() で採番された ID */
+$poWorkFlowId = $poWorkFlow->id;
 /** @var VTEntityMethodTask $task */
-$task = $tm->createTask('VTEntityMethodTask', $poWorkFlow->id);
+$task = $tm->createTask('VTEntityMethodTask', $poWorkFlowId);
 $task->active = true;
 $task->summary = 'LBL_UPDATE_INVENTORY_PRODUCTS';
 $task->methodName = "UpdateInventory";
@@ -1567,7 +1593,8 @@ $numOfRows = $adb->num_rows($result);
 require_once 'modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc';
 for($i=0; $i<$numOfRows; $i++) {
 	$tm = new VTTaskManager($adb);
-	$task = $tm->retrieveTask($adb->query_result($result, $i, 'task_id'));
+	/** @var VTTask $task 取得した task_id のタスクなので見つかる */
+	$task = $tm->retrieveTask((string)$adb->query_result($result, $i, 'task_id'));
 
 	$sendNotificationTask = new VTSendNotificationTask();
 	$properties = get_object_vars($task);
@@ -1886,7 +1913,7 @@ $relatedToFieldSequence = $adb->query_result($result, 0, 'sequence');
 $relatedToFieldBlock = $adb->query_result($result, 0, 'block');
 
 Migration_Index_View::ExecuteQuery('UPDATE vtiger_field SET sequence = sequence+1 WHERE sequence > ? and tabid = ? and block = ?', array($relatedToFieldSequence, $potentialTabId, $relatedToFieldBlock));
-Migration_Index_View::ExecuteQuery('UPDATE vtiger_field SET sequence = ? WHERE fieldid = ?', array($relatedToFieldSequence+1, $contactField->id));
+Migration_Index_View::ExecuteQuery('UPDATE vtiger_field SET sequence = ? WHERE fieldid = ?', array((int)$relatedToFieldSequence+1, $contactField->id));
 
 $ticketsModule = Vtiger_Module::getInstance('HelpDesk');
 $ticketsTabId = getTabid('HelpDesk');
@@ -1899,7 +1926,7 @@ $relatedToFieldSequence = $adb->query_result($result, 0, 'sequence');
 $relatedToFieldBlock = $adb->query_result($result, 0, 'block');
 
 Migration_Index_View::ExecuteQuery('UPDATE vtiger_field SET sequence = sequence+1 WHERE sequence > ? and tabid = ? and block = ?', array($relatedToFieldSequence, $ticketsTabId, $relatedToFieldBlock));
-Migration_Index_View::ExecuteQuery('UPDATE vtiger_field SET sequence = ? WHERE fieldid = ?', array($relatedToFieldSequence+1, $contactField->id));
+Migration_Index_View::ExecuteQuery('UPDATE vtiger_field SET sequence = ? WHERE fieldid = ?', array((int)$relatedToFieldSequence+1, $contactField->id));
 
 $checkQuery = 'SELECT 1 FROM vtiger_currencies  WHERE currency_name=?';
 $checkResult = $adb->pquery($checkQuery,array('Maldivian Ruffiya'));
@@ -1960,6 +1987,7 @@ $numOfRows = $adb->num_rows($result);
 
 for ($i = 0; $i < $numOfRows; $i++) {
 	$wfs = new VTWorkflowManager($adb);
+	/** @var Workflow $workflowModel 取得した workflow_id のワークフローなので見つかる */
 	$workflowModel = $wfs->retrieve($adb->query_result($result, $i, 'workflow_id'));
 	$workflowModel->filtersavedinnew = 6;
 	$workflowModel->executionCondition = 3;
@@ -1984,6 +2012,7 @@ for ($i = 0; $i < $numOfRows; $i++) {
 	$tm = new VTTaskManager($adb);
 	$tasks = $tm->getTasksForWorkflow($workflowModel->id);
 	foreach ($tasks as $task) {
+		/** @var array{summary: string|null, active: bool, id: int|string, workflowId: int|string|null, methodName: string|null, ...<string, mixed>} $properties VTEntityMethodTask のプロパティ */
 		$properties = get_object_vars($task);
 
 		$emailTask = new VTEmailTask();
@@ -2160,12 +2189,14 @@ $numOfRows = $adb->num_rows($result);
 
 for ($i = 0; $i < $numOfRows; $i++) {
 	$wfs = new VTWorkflowManager($adb);
+	/** @var Workflow $workflowModel 取得した workflow_id のワークフローなので見つかる */
 	$workflowModel = $wfs->retrieve($adb->query_result($result, $i, 'workflow_id'));
 	$workflowModel->filtersavedinnew = 6;
 
 	$tm = new VTTaskManager($adb);
 	$tasks = $tm->getTasksForWorkflow($workflowModel->id);
 	foreach ($tasks as $task) {
+		/** @var array{summary: string|null, active: bool, id: int|string, workflowId: int|string|null, methodName: string|null, ...<string, mixed>} $properties VTEntityMethodTask のプロパティ */
 		$properties = get_object_vars($task);
 
 		$emailTask = new VTEmailTask();
@@ -2174,7 +2205,7 @@ for ($i = 0; $i < $numOfRows; $i++) {
 		$emailTask->active = $properties['active'];
 		switch ($properties['methodName']) {
 			case 'NotifyOnPortalTicketCreation' :
-				$oldCondtions = Migration_Index_View::transformAdvanceFilterToWorkFlowFilter(Zend_Json::decode($workflowModel->test));
+				$oldCondtions = Migration_Index_View::transformAdvanceFilterToWorkFlowFilter(Zend_Json::decode((string)$workflowModel->test));
 				$newConditions = array(
 					array('fieldname' => 'from_portal',
 						'operation' => 'is',
@@ -2218,13 +2249,13 @@ for ($i = 0; $i < $numOfRows; $i++) {
 
 
 			case 'NotifyParentOnTicketChange' :
-				$newWorkflowModel = $wfs->newWorkflow($workflowModel->moduleName);
+				$newWorkflowModel = $wfs->newWorkflow((string)$workflowModel->moduleName);
 				$workflowProperties = get_object_vars($workflowModel);
 				foreach ($workflowProperties as $workflowPropertyName => $workflowPropertyValue) {
 					$newWorkflowModel->$workflowPropertyName = $workflowPropertyValue;
 				}
 
-				$oldCondtions = Migration_Index_View::transformAdvanceFilterToWorkFlowFilter(Zend_Json::decode($newWorkflowModel->test));
+				$oldCondtions = Migration_Index_View::transformAdvanceFilterToWorkFlowFilter(Zend_Json::decode((string)$newWorkflowModel->test));
 				$newConditions = array(
 					array('fieldname' => 'ticketstatus',
 						'operation' => 'has changed to',
@@ -2360,13 +2391,13 @@ for ($i = 0; $i < $numOfRows; $i++) {
 			case 'NotifyOwnerOnTicketChange' :
 				$tm->deleteTask($task->id);
 
-				$newWorkflowModel = $wfs->newWorkflow($workflowModel->moduleName);
+				$newWorkflowModel = $wfs->newWorkflow((string)$workflowModel->moduleName);
 				$workflowProperties = get_object_vars($workflowModel);
 				foreach ($workflowProperties as $workflowPropertyName => $workflowPropertyValue) {
 					$newWorkflowModel->$workflowPropertyName = $workflowPropertyValue;
 				}
 
-				$oldCondtions = Migration_Index_View::transformAdvanceFilterToWorkFlowFilter(Zend_Json::decode($newWorkflowModel->test));
+				$oldCondtions = Migration_Index_View::transformAdvanceFilterToWorkFlowFilter(Zend_Json::decode((string)$newWorkflowModel->test));
 				$newConditions = array(
 					array('fieldname' => 'ticketstatus',
 						'operation' => 'has changed to',
@@ -2470,7 +2501,8 @@ $numOfRows = $adb->num_rows($result);
 
 for ($i = 0; $i < $numOfRows; $i++) {
 	$tm = new VTTaskManager($adb);
-	$task = $tm->retrieveTask($adb->query_result($result, $i, 'task_id'));
+	/** @var VTTask $task 取得した task_id のタスクなので見つかる */
+	$task = $tm->retrieveTask((string)$adb->query_result($result, $i, 'task_id'));
 
 	$emailTask = new VTEmailTask();
 	$properties = get_object_vars($task);

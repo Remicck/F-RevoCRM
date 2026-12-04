@@ -52,7 +52,8 @@ class Mobile_Index_Controller {
 				$requireLogin = false;
 			}
 			
-			if (preg_match("/[^a-zA-Z0-9_-]/", $module) ||
+			if (!is_string($module) || !is_string($view) ||
+				preg_match("/[^a-zA-Z0-9_-]/", $module) ||
 				preg_match("/[^a-zA-Z0-9_-]/", $view)) {
 				throw new Exception("Invalid access");
 			}
@@ -82,7 +83,7 @@ class Mobile_Index_Controller {
  * @return mixed
  */
 function stripslashes_recursive($value) {
-       $value = is_array($value) ? array_map('stripslashes_recursive', $value) : stripslashes($value);
+       $value = is_array($value) ? array_map('stripslashes_recursive', $value) : (is_string($value) ? stripslashes($value) : $value);
        return $value;
 }
 if (get_magic_quotes_gpc()) {

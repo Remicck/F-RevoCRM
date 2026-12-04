@@ -40,6 +40,7 @@ $resultRows = $db->num_rows($result);
 $appKey = array(); 
 for($i=0; $i<$resultRows; $i++) { 
         $stateValuesJson = $db->query_result($result, $i, 'stateencodedvalues'); 
+        /** @var array{synctrackerid: mixed} $stateValues 同期状態の JSON */
         $stateValues = Zend_Json::decode(decode_html($stateValuesJson)); 
         $appKey[] = $stateValues['synctrackerid']; 
 }

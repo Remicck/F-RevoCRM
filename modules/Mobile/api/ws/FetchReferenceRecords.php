@@ -19,12 +19,17 @@ class Mobile_WS_FetchReferenceRecords extends Mobile_WS_Controller {
     function process(Mobile_API_Request $request) {
         
         $response = new Mobile_API_Response();
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
         
         //fetch reference records request params
         $referenceModule = $request->get('module');
         $searchKey = $request->get('searchValue');
+        // モジュール名と検索語は文字列で届く
+        if (!is_string($referenceModule) || !is_string($searchKey)) {
+            throw new Exception('Invalid request');
+        }
         
+        /** @var array{labelFields: string} $describe */
         $describe = vtws_describe($referenceModule, $current_user);
         $labelFields = $describe['labelFields'];
         
@@ -41,13 +46,18 @@ class Mobile_WS_FetchReferenceRecords extends Mobile_WS_Controller {
         $wsresult = vtws_query($sql,$current_user);
         
         $referenceRecords = array();
-        foreach($wsresult as $result) {
-            $record = array();
+        // 問い合わせの解析に失敗したとき（文字列が返る）は 1 件も無い
+        foreach((is_array($wsresult) ? $wsresult : array()) as $result) {
+            $record = array('label' => '');
             foreach($labelFieldsArray as $labelField) {
-                $record['label'] .= $result[$labelField] . ' ';
+                /** @var string|null $labelValue 名前の項目の値 */
+                $labelValue = $result[$labelField];
+                $record['label'] .= $labelValue . ' ';
             }
             $record['label'] = trim($record['label']);
-            $record['value'] = decode_html($result['id']);
+            /** @var string $recordId webservice ID */
+            $recordId = $result['id'];
+            $record['value'] = decode_html($recordId);
             $referenceRecords[] = $record;
         }
         

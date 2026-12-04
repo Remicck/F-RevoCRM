@@ -15,9 +15,17 @@ class Mobile_WS_AddRecordComment extends Mobile_WS_SaveRecord {
 	 * @return Mobile_API_Response|false
 	 */
 	function process(Mobile_API_Request $request) {
-		$values = Zend_Json::decode($request->get('values','',false));
+		$valuesJSON = $request->get('values','',false);
+		// values は JSON 文字列で届く
+		if (!is_string($valuesJSON)) {
+			throw new Exception('Invalid values');
+		}
+		$values = Zend_Json::decode($valuesJSON);
+		if (!is_array($values)) {
+			$values = array();
+		}
 		
-		$user = $this->getActiveUser();
+		$user = $this->getLoggedInUser();
 		
 		$targetModule = 'ModComments';
 		

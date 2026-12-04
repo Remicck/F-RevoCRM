@@ -16,7 +16,7 @@ class Mobile_WS_TaxByType extends Mobile_WS_Controller{
     function process(Mobile_API_Request $request) {
 		global $current_user;
 		$response = new Mobile_API_Response();
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 
 		$taxType = $request->get('taxType');
         $recordId = $request->get('record');
@@ -33,7 +33,7 @@ class Mobile_WS_TaxByType extends Mobile_WS_Controller{
 	}
     
     /**
-     * @param string $taxType
+     * @param mixed $taxType リクエストの値（getTableName() で種類と比べる）
      * @return list<array<string, mixed>>|null
      */
     protected function getTaxDetails($taxType){
@@ -52,8 +52,8 @@ class Mobile_WS_TaxByType extends Mobile_WS_Controller{
     }
     
     /**
-     * @param int|string $recordId
-     * @return array<mixed>|false
+     * @param mixed $recordId リクエストの値（SQL のパラメータとして渡す）
+     * @return mixed 保存されている JSON を復元した値。無いときは false
      */
     protected function getCharges($recordId) {
 		global $adb;
@@ -73,7 +73,7 @@ class Mobile_WS_TaxByType extends Mobile_WS_Controller{
     }
     
     /**
-     * @param string $taxType
+     * @param mixed $taxType リクエストの値（種類の名前と比べる）
      * @return string|null
      */
     protected function getTableName($taxType){

@@ -67,7 +67,7 @@ class Install_Utils_Model {
 			$directiveValues['file_uploads'] = 'Off';
 		if (ini_get('register_globals') == '1' || stripos((string)ini_get('register_globals'), 'On') > -1)
 			$directiveValues['register_globals'] = 'On';
-		if (ini_get(('output_buffering') < '4096' && ini_get('output_buffering') != '0') || stripos(ini_get('output_buffering'), 'Off') > -1)
+		if (ini_get(('output_buffering') < '4096' && ini_get('output_buffering') != '0') || stripos((string)ini_get('output_buffering'), 'Off') > -1)
 			$directiveValues['output_buffering'] = 'Off';
 		if (ini_get('max_execution_time') != 0)
 			$directiveValues['max_execution_time'] = ini_get('max_execution_time');
@@ -319,6 +319,10 @@ class Install_Utils_Model {
 		$languageFolder = 'languages/';
 		$handle = opendir($languageFolder);
 		$language_list = array();
+		// ディレクトリを開けないときは空の一覧を返す
+		if ($handle === false) {
+			return $language_list;
+		}
 		while ($prefix = readdir($handle)) {
 			if (substr($prefix, 0, 1) === '.' || $prefix === 'Settings') {
 				continue;
@@ -346,8 +350,8 @@ class Install_Utils_Model {
 
 	/**
 	 * Function returns mysql version
-	 * @param array<mixed>|string $serverInfo ADOConnection::ServerInfo() の戻り値（version キーを持つ配列）
-	 * @return mixed
+	 * @param array<string>|string $serverInfo ADOConnection::ServerInfo() の戻り値（version キーを持つ配列）
+	 * @return string
 	 */
 	public static function getMySQLVersion($serverInfo) {
 		if(!is_array($serverInfo)) {
@@ -366,8 +370,10 @@ class Install_Utils_Model {
 	 */
 	public static function isMySQLSqlModeFriendly($conn) {
 		$rs = $conn->Execute("SHOW VARIABLES LIKE 'sql_mode'");
-		if ($rs && ($row = $rs->fetchRow())) {
-			$values = explode(',', strtoupper($row['Value']));
+		if ($rs instanceof ADORecordSet && ($row = $rs->fetchRow())) {
+			/** @var string $sqlMode SHOW VARIABLES の Value 列 */
+			$sqlMode = $row['Value'];
+			$values = explode(',', strtoupper($sqlMode));
 			$unsupported = array('ONLY_FULL_GROUP_BY', 'STRICT_TRANS_TABLES', 'NO_ZERO_IN_DATE', 'NO_ZERO_DATE');
 			foreach ($unsupported as $check) {
 				if (in_array($check, $values)) {
@@ -400,6 +406,7 @@ class Install_Utils_Model {
 		$db_exist_status = false; // does the database exist?
 		$db_utf8_support = false; // does the database support utf8?
 		$db_sqlmode_support = false; // does the database having friendly sql_mode?
+		$mysql_server_version = '';
 
 		//Checking for database connection parameters
 		if($db_type) {

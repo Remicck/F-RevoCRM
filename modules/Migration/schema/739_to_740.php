@@ -60,6 +60,7 @@ if (defined('VTIGER_UPGRADE')) {
                     AND vtiger_crmentity.deleted = 1
                     AND vtiger_modcomments.parent_comments = 0', array());
     $rows = $adb->num_rows($result);
+    $deletedparentId = array();
     for ($i = 0; $i < $rows; $i++) { // 削除済みの親コメントid
         $deletedparentId[] = $adb->query_result($result, $i, 'crmid');
     }

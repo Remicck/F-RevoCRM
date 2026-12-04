@@ -17,7 +17,7 @@ class Mobile_WS_FetchAllAlerts extends Mobile_WS_Controller {
 	function process(Mobile_API_Request $request) {
 		$response = new Mobile_API_Response();
 
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 		
 		$result = array();
 		$result['alerts'] = $this->getAlertDetails();

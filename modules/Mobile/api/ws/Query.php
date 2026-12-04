@@ -15,7 +15,7 @@ class Mobile_WS_Query extends Mobile_WS_FetchRecordWithGrouping {
 	
 	/**
 	 * @param array<string, mixed> $record
-	 * @param Users|false $user
+	 * @param Users $user
 	 * @return array<string, mixed>
 	 */
 	function processQueryResultRecord(&$record, $user) {
@@ -27,11 +27,15 @@ class Mobile_WS_Query extends Mobile_WS_FetchRecordWithGrouping {
 	 * @return Mobile_API_Response
 	 */
 	function process(Mobile_API_Request $request) {
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 		
 		$query = $request->get('query', '', false);
 		$nextPage = 0;
 		$queryResult = false;
+		// 問い合わせ文は文字列で届く
+		if (!is_string($query)) {
+			throw new Exception('Invalid query');
+		}
 		
 		if (preg_match("/(.*) LIMIT[^;]+;/i", $query)) {
 			$queryResult = vtws_query($query, $current_user);
@@ -39,13 +43,18 @@ class Mobile_WS_Query extends Mobile_WS_FetchRecordWithGrouping {
 			// Implicit limit and paging
 			$query = rtrim($query, ";");
 
-			$currentPage = intval($request->get('page', 0));
+			$currentPage = $request->get('page', 0);
+			$currentPage = is_scalar($currentPage) ? intval($currentPage) : 0;
 			/** @var int $FETCH_LIMIT */
 			$FETCH_LIMIT = Mobile::config('API_RECORD_FETCH_LIMIT'); 
 			$startLimit = $currentPage * $FETCH_LIMIT;
 			
 			$queryWithLimit = sprintf("%s LIMIT %u,%u;", $query, $startLimit, ($FETCH_LIMIT+1));
 			$queryResult = vtws_query($queryWithLimit, $current_user);
+			// 問い合わせの解析に失敗したときは文字列（エラーの内容）が返る
+			if (!is_array($queryResult)) {
+				throw new Exception($queryResult);
+			}
 			
 			// Determine paging
 			$hasNextPage = (count($queryResult) > $FETCH_LIMIT);
@@ -56,7 +65,7 @@ class Mobile_WS_Query extends Mobile_WS_FetchRecordWithGrouping {
 		}
 
 		$records = array();
-		if (!empty($queryResult)) {
+		if (!empty($queryResult) && is_array($queryResult)) {
 			foreach($queryResult as $recordValues) {
 				$records[] = $this->processQueryResultRecord($recordValues, $current_user);
 			}

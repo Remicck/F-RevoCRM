@@ -175,12 +175,14 @@ $numOfRows = $adb->num_rows($result);
 
 for($i=0; $i<$numOfRows; $i++) {
     $wfs = new VTWorkflowManager($adb);
+    /** @var Workflow $workflowModel 取得した workflow_id のワークフローなので見つかる */
     $workflowModel = $wfs->retrieve($adb->query_result($result, $i, 'workflow_id'));
     $workflowModel->filtersavedinnew = 6;
 
     $tm = new VTTaskManager($adb);
     $tasks = $tm->getTasksForWorkflow($workflowModel->id);
     foreach ($tasks as $task) {
+        /** @var array{summary: string|null, active: bool, id: int|string, workflowId: int|string|null, methodName: string|null, ...<string, mixed>} $properties VTEntityMethodTask のプロパティ */
         $properties = get_object_vars($task);
 
         $emailTask = new VTEmailTask();
@@ -189,13 +191,18 @@ for($i=0; $i<$numOfRows; $i++) {
         $emailTask->active = $properties['active'];
         switch($properties['methodName']) {
             case 'NotifyOnPortalTicketCreation' :
-                    $conditions = Zend_Json::decode($workflowModel->test);
+                    $conditions = Zend_Json::decode((string)$workflowModel->test);
                     $oldCondtions = array();
 
-                            if(!empty($conditions)) {
+                            if(!empty($conditions) && is_array($conditions)) {
                                     $previousConditionGroupId = 0;
                                     foreach($conditions as $condition) {
+                                            // 条件の形をしていない要素は処理しない
+                                            if (!is_array($condition)) {
+                                            	continue;
+                                            }
 
+                                            /** @var string $fieldName 条件の JSON の fieldname */
                                             $fieldName = $condition['fieldname'];
                                             $fieldNameContents = explode(' ', $fieldName);
                                             if (php7_count($fieldNameContents) > 1) {
@@ -278,19 +285,24 @@ for($i=0; $i<$numOfRows; $i++) {
                             break;
                 
                 case 'NotifyParentOnTicketChange'	:
-                            $newWorkflowModel = $wfs->newWorkflow($workflowModel->moduleName);
+                            $newWorkflowModel = $wfs->newWorkflow((string)$workflowModel->moduleName);
                             $workflowProperties = get_object_vars($workflowModel);
                             foreach ($workflowProperties as $workflowPropertyName => $workflowPropertyValue) {
                                     $newWorkflowModel->$workflowPropertyName = $workflowPropertyValue;
                             }
 
-                            $conditions = Zend_Json::decode($newWorkflowModel->test);
+                            $conditions = Zend_Json::decode((string)$newWorkflowModel->test);
                             $oldCondtions = array();
 
-                            if(!empty($conditions)) {
+                            if(!empty($conditions) && is_array($conditions)) {
                                     $previousConditionGroupId = 0;
                                     foreach($conditions as $condition) {
+                                            // 条件の形をしていない要素は処理しない
+                                            if (!is_array($condition)) {
+                                            	continue;
+                                            }
 
+                                            /** @var string $fieldName 条件の JSON の fieldname */
                                             $fieldName = $condition['fieldname'];
                                             $fieldNameContents = explode(' ', $fieldName);
                                             if (php7_count($fieldNameContents) > 1) {
@@ -468,19 +480,24 @@ for($i=0; $i<$numOfRows; $i++) {
                     case 'NotifyOwnerOnTicketChange'	:
                             $tm->deleteTask($task->id);
 
-                            $newWorkflowModel = $wfs->newWorkflow($workflowModel->moduleName);
+                            $newWorkflowModel = $wfs->newWorkflow((string)$workflowModel->moduleName);
                             $workflowProperties = get_object_vars($workflowModel);
                             foreach ($workflowProperties as $workflowPropertyName => $workflowPropertyValue) {
                                     $newWorkflowModel->$workflowPropertyName = $workflowPropertyValue;
                             }
 
-                            $conditions = Zend_Json::decode($newWorkflowModel->test);
+                            $conditions = Zend_Json::decode((string)$newWorkflowModel->test);
                             $oldCondtions = array();
 
-                            if(!empty($conditions)) {
+                            if(!empty($conditions) && is_array($conditions)) {
                                     $previousConditionGroupId = 0;
                                     foreach($conditions as $condition) {
+                                            // 条件の形をしていない要素は処理しない
+                                            if (!is_array($condition)) {
+                                            	continue;
+                                            }
 
+                                            /** @var string $fieldName 条件の JSON の fieldname */
                                             $fieldName = $condition['fieldname'];
                                             $fieldNameContents = explode(' ', $fieldName);
                                             if (php7_count($fieldNameContents) > 1) {
@@ -708,7 +725,8 @@ $result = $adb->pquery('SELECT task_id FROM com_vtiger_workflowtasks WHERE workf
 $numOfRows = $adb->num_rows($result);
 for ($i = 0; $i < $numOfRows; $i++) {
         $tm = new VTTaskManager($adb);
-        $task = $tm->retrieveTask($adb->query_result($result, $i, 'task_id'));
+        /** @var VTTask $task 取得した task_id のタスクなので見つかる */
+        $task = $tm->retrieveTask((string)$adb->query_result($result, $i, 'task_id'));
 
         $emailTask = new VTEmailTask();
         $properties = get_object_vars($task);
@@ -872,6 +890,7 @@ $userFields = array('user_name', 'email1', 'first_name', 'last_name', 'user_pass
                                         'dayoftheweek', 'start_hour', 'date_format', 'hour_format', 'time_zone', 'activity_view', 'callduration',
                                         'othereventduration', 'defaulteventstatus', 'defaultactivitytype', 'reminder_interval', 'calendarsharedtype',);
 $sequence = 0;
+/** @var string $usersTabId 標準モジュールなので tabid がある */
 $usersTabId = getTabId('Users');
 $blockIds = array();
 $blockIds[] = getBlockId($usersTabId, 'LBL_USERLOGIN_ROLE');
@@ -1028,6 +1047,7 @@ $dateFormat = '($_DATE_FORMAT_)';
 $timeZone = '($(general : (__VtigerMeta__) usertimezone))';
 foreach ($taskIdsList as $taskId => $taskModuleName) {
         $tm = new VTTaskManager($adb);
+        /** @var VTTask $task 取得した task_id のタスクなので見つかる */
         $task = $tm->retrieveTask($taskId);
 
         $emailTask = new VTEmailTask();
@@ -1181,6 +1201,7 @@ if ($adb->num_rows($result) <= 0) {
 $adb->query("CREATE TABLE IF NOT EXISTS vtiger_calendar_user_activitytypes (id INT(19), defaultid INT(19), userid INT(19), color VARCHAR(50), visible INT(19) default 1);");
 
 $result = Migration_Index_View::ExecuteQuery('SELECT * FROM vtiger_calendar_user_activitytypes', array());
+$activityIds = array();
 if ($adb->num_rows($result) <= 0) {
     $queryResult = Migration_Index_View::ExecuteQuery('SELECT id, defaultcolor FROM vtiger_calendar_default_activitytypes', array());
     $numRows = $adb->num_rows($queryResult);
@@ -1280,6 +1301,7 @@ if(!defined('INSTALLATION_MODE')) {
             $rows = $adb->num_rows($result);
 
             for ($i = 0; $i < $rows; $i++) {
+                /** @var array<int|string, string|null> $row 件数の範囲内の行 */
                 $row = $adb->query_result_rowdata($result, $i);
                 $crmid = $row['id'];
                 
@@ -1301,6 +1323,7 @@ if(!defined('INSTALLATION_MODE')) {
             $result = $adb->pquery($query, array());
             $params = array();
             $rowCount = $adb->num_rows($result);
+            $callstatus = null;
             for ($i = 0; $i < $rowCount; $i++) {
                 $pbxmanagerid = $adb->query_result($result, $i, 'pbxmanagerid');
                 $callfrom = $adb->query_result($result, $i, 'callfrom');

@@ -40,6 +40,7 @@ if (defined('VTIGER_UPGRADE')) {
     $usersResult = $db->pquery("SELECT id FROM vtiger_users", array());
     $usersCount = $db->num_rows($usersResult);
     for($i = 0; $i < $usersCount; $i++) {
+        /** @var string $userId vtiger_users.id（NOT NULL） */
         $userId = $db->query_result($usersResult, $i, 'id');
         createUserPrivilegesfile($userId); 
         createUserSharingPrivilegesfile($userId);
@@ -221,7 +222,10 @@ if (defined('VTIGER_UPGRADE')) {
 		$result = $db->pquery("SELECT 1 FROM vtiger_ws_operation WHERE name = ?", array($operationName));
 		if(!$db->num_rows($result)) {
 		    $operationId = vtws_addWebserviceOperation($operationName, $handler_path, $handler_method, $operation_type);
-		    vtws_addWebserviceOperationParam($operationId, 'id', 'string', 1);
+		    // 登録できなかったときは引数を登録しない
+		    if ($operationId !== null) {
+		        vtws_addWebserviceOperationParam($operationId, 'id', 'string', 1);
+		    }
 		}
 		//4537596 - END
     }

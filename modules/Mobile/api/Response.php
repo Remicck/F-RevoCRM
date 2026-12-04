@@ -60,7 +60,10 @@ class Mobile_API_Response {
 	 * @return void
 	 */
 	function addToResult($key, $value) {
-		$this->result[$key] = $value;
+		// 結果が未設定のときは配列として作る
+		$result = is_array($this->result) ? $this->result : array();
+		$result[$key] = $value;
+		$this->result = $result;
 	}
 	
 	/**
@@ -89,7 +92,7 @@ class Mobile_API_Response {
 	 * @return mixed
 	 */
 	function emitHTML() {
-		if($this->result === NULL) return (is_string($this->error))? $this->error : var_export($this->error, true);
+		if($this->result === NULL) return var_export($this->error, true);
 		return $this->result;
 	}
 	

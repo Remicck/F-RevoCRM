@@ -33,12 +33,20 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 	 * @return array<string, mixed>|false
 	 */
 	protected function processRetrieve(Mobile_API_Request $request) {
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 
 		$recordid = $request->get('record');
 		if($request->get('view_mode') == 'web'){
 			$module = $request->get('module');
+			// モジュール名は文字列、レコード ID は数値か文字列で届く
+			if (!is_string($module) || !(is_int($recordid) || is_string($recordid))) {
+				throw new Exception('Invalid record');
+			}
 			$recordid = vtws_getWebserviceEntityId($module, $recordid);
+		}
+		// webservice のレコード ID は文字列
+		if (!is_string($recordid)) {
+			throw new Exception('Invalid record');
 		}
 		$record = vtws_retrieve($recordid, $current_user);
 		
@@ -49,9 +57,9 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 	 * @return Mobile_API_Response
 	 */
 	function process(Mobile_API_Request $request) {
-		$current_user = $this->getActiveUser();
+		$current_user = $this->getLoggedInUser();
 		$mode = $request->get('mode');
-		if(!empty($mode) && method_exists($this, $mode)) {
+		if(!empty($mode) && is_string($mode) && method_exists($this, $mode)) {
 			$result = $this->$mode($request);
 			
 			$response = new Mobile_API_Response();
@@ -62,7 +70,10 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 		else{
 			$record = $this->processRetrieve($request);
 		
-			$this->resolveRecordValues($record, $current_user);
+			// 取得できなかったとき（false）は解決するものが無い
+			if ($record !== false) {
+				$this->resolveRecordValues($record, $current_user);
+			}
 		
 			$response = new Mobile_API_Response();
 			$response->setResult(array('record' => $record));
@@ -73,19 +84,25 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 	
 	/**
 	 * @param array<string, mixed> $record
-	 * @param Users|false $user
+	 * @param Users $user
 	 * @param bool $ignoreUnsetFields
 	 * @return array<string, mixed>|null
 	 */
 	public function resolveRecordValues(&$record, $user, $ignoreUnsetFields=false) {
 		if(empty($record)) return $record;
 
-        $fieldnamesToResolve = Mobile_WS_Utils::detectFieldnamesToResolve(
-			$this->detectModuleName($record['id']) );
+		$recordId = $record['id'];
+		$module = is_string($recordId) ? $this->detectModuleName($recordId) : false;
+		// モジュールが分からないときは解決する項目が無い
+		if ($module === false) {
+			return null;
+		}
+        $fieldnamesToResolve = Mobile_WS_Utils::detectFieldnamesToResolve($module);
 		
 		if(!empty($fieldnamesToResolve)) {
 			foreach($fieldnamesToResolve as $resolveFieldname) {
 				if ($ignoreUnsetFields === false || isset($record[$resolveFieldname])) {
+					/** @var string|null $fieldvalueid 参照項目の値（webservice ID） */
 					$fieldvalueid = $record[$resolveFieldname];
 					$fieldvalue = $this->fetchRecordLabelForId($fieldvalueid, $user);
 					$record[$resolveFieldname] = array('value' => $fieldvalueid, 'label'=>decode_html($fieldvalue));
@@ -96,8 +113,8 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 	}
 	
 	/**
-	 * @param int|string $id
-	 * @param Users|false $user
+	 * @param string|null $id webservice ID
+	 * @param Users $user
 	 * @return string
 	 */
 	function fetchRecordLabelForId($id, $user) {
@@ -106,7 +123,7 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
 		if (isset($this->resolvedValueCache[$id])) {
 			$value = $this->resolvedValueCache[$id];
 		} else if(!empty($id)) {
-			$value = trim(vtws_getName($id, $user));
+			$value = trim((string)vtws_getName($id, $user));
 			$this->resolvedValueCache[$id] = $value;
 		} else {
 			$value = $id;
@@ -134,7 +151,7 @@ class Mobile_WS_FetchRecord extends Mobile_WS_Controller {
                 continue;
             }
             $relationId = $relation->getId();
-			$relationListView = Vtiger_RelationListView_Model::getInstance($parentRecordModel, $relatedModuleName, $relation->get('label'),$relationId);
+			$relationListView = Vtiger_RelationListView_Model::getInstance($parentRecordModel, $relatedModuleName, $relation->get('label'));
 			$count = $relationListView->getRelatedEntriesCount();
 			$relatedLabel = vtranslate($relation->get('label'), $relatedModuleName);
 			$relatedRecordsCount[$relatedLabel] = array('count'=>$count,'relatedModule'=>$relatedModuleName);
