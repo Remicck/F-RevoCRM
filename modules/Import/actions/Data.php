@@ -732,6 +732,8 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 
 				$picklistValueInLowerCase = strtolower($fieldValue);
 				$allPicklistValuesInLowerCase = array_map('strtolower', $allPicklistValues);
+				// 選択肢が無いときは下の in_array() が false になり、使われない
+				$picklistDetails = array();
 				if (sizeof($allPicklistValuesInLowerCase) > 0 && sizeof($allPicklistValues) > 0) {
 					$picklistDetails = array_combine($allPicklistValuesInLowerCase, $allPicklistValues);
 				}
@@ -775,7 +777,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 					if(php7_count($valuesList) == 1) $fieldValue = '';
 					$fieldValue = getValidDBInsertDateTimeValue($fieldValue);
 					if (preg_match("/^[0-9]{2,4}[-][0-1]{1,2}?[0-9]{1,2}[-][0-3]{1,2}?[0-9]{1,2} ([0-1][0-9]|[2][0-3])([:][0-5][0-9]){1,2}$/",
-							$fieldValue) == 0) {
+							(string) $fieldValue) == 0) {
 						$fieldValue = '';
 					}
 					$fieldData[$fieldName] = $fieldValue;
@@ -944,7 +946,8 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 			$viewer->assign('IMPORT_RESULT', $importStatusCount);
 			$viewer->assign('MODULE', 'Import');
 			$importResult = $viewer->view('Import_Result_Details.tpl','Import',true);
-			$importResult = str_replace('align="center"', '', $importResult);
+			// 描画に失敗したとき（false）は、以前も str_replace() が '' として扱っていた
+			$importResult = str_replace('align="center"', '', (string) $importResult);
 
                         $emailData = getTranslatedString('LBL_IMPORT_COMPLETED', 'Import').' '.$importResult.getTranslatedString('LBL_CHECK_IMPORT_STATUS', 'Import');
 
@@ -1045,7 +1048,8 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 					continue;
 				}
 				$record = new Vtiger_Base_Model();
-				foreach ($importRecords['headers'] as $header) {
+				// 見出しが無いときは何もしない（以前も未定義のキーの foreach は何もしなかった）
+				foreach ($importRecords['headers'] ?? array() as $header) {
 					$record->set($header->getName(), $row[$header->getName()]);
 				}
 				if ($row['status'] == self::$IMPORT_RECORD_SKIPPED) {

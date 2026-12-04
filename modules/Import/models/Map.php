@@ -112,11 +112,16 @@ class Import_Map_Model extends Vtiger_Base_Model {
 		$map['content'] = "".$db->getEmptyBlob()."";
 		$columnNames = array_keys($map);
 		$columnValues = array_values($map);
-		if(count($map) > 0) {
-			$db->pquery('INSERT INTO '.self::$tableName.' ('. implode(',',$columnNames).') VALUES ('. generateQuestionMarks($columnValues).')', array($columnValues));
-			$db->updateBlob(self::$tableName,"content","name='". $db->sql_escape_string($this->getValue('name')).
-						"' AND module='".$db->sql_escape_string($this->getValue('module'))."'",$this->getStringifiedContent());
+		// content を入れたので $map は空にならない
+		$db->pquery('INSERT INTO '.self::$tableName.' ('. implode(',',$columnNames).') VALUES ('. generateQuestionMarks($columnValues).')', array($columnValues));
+		$mapName = $this->getValue('name');
+		$mapModule = $this->getValue('module');
+		// mysqli_real_escape_string() と同じく、スカラー・null は文字列にし、配列などは TypeError で止める
+		if ((!is_scalar($mapName) && $mapName !== null) || (!is_scalar($mapModule) && $mapModule !== null)) {
+			throw new TypeError('The map name and module must be strings');
 		}
+		$db->updateBlob(self::$tableName,"content","name='". $db->sql_escape_string((string) $mapName).
+					"' AND module='".$db->sql_escape_string((string) $mapModule)."'",$this->getStringifiedContent());
 	}
 
 	/**
@@ -138,7 +143,9 @@ class Import_Map_Model extends Vtiger_Base_Model {
 				continue;
 			}
 			$importMap = Import_Map_Model::getInstanceFromDb($row, $current_user);
-			$savedMaps[$importMap->getId()] = $importMap;
+			/** @var string $mapId DB から読んだマップの vtiger_import_maps.id（NOT NULL） */
+			$mapId = $importMap->getId();
+			$savedMaps[$mapId] = $importMap;
 		}
 
 		return $savedMaps;

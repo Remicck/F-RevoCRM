@@ -213,7 +213,8 @@ class Import_FileReader_Reader {
 		} else {
 			if (strpos((string)$fieldTypes[$fieldObject->get('column')], 'varchar') !== false) {
 				preg_match('/(?<=\().*?(?=\))/', (string)$fieldTypes[$fieldObject->get('column')], $match);
-				if (intval($match[0]) > 200) {
+				// 桁数が無いときは 0（以前も未定義のキーとして null を intval() していた）
+				if (intval($match[0] ?? null) > 200) {
 					$columnsListQuery .= ',' . $fieldName . ' text';
 				} else {
 					$columnsListQuery .= ',' . $fieldName . ' ' . $fieldTypes[$fieldObject->get('column')];

@@ -332,7 +332,8 @@ class VTUpdateFieldsTask extends VTTask {
 					/** @var string|null $referenceFieldWsId 参照項目の値（Webservice ID） */
 					$referenceFieldWsId = $entity->get((string) $referenceField);
 					$referenceFieldId = explode("x", (string) $referenceFieldWsId)[1];
-					if(strpos($fieldInfo['value'], 'aggregate') !== false && is_array($aggregateArray[$this->id][$fieldInfoKey][$fieldInfo['value']]) && in_array($referenceFieldId,$aggregateArray[$this->id][$fieldInfoKey][$fieldInfo['value']])) return;
+					// 実行済みの記録が無いとき（false・無いキー）は、以前も is_array() が false になっていた
+					if(strpos($fieldInfo['value'], 'aggregate') !== false && $aggregateArray !== false && isset($aggregateArray[$this->id][$fieldInfoKey][$fieldInfo['value']]) && in_array($referenceFieldId,$aggregateArray[$this->id][$fieldInfoKey][$fieldInfo['value']])) return;
 
 					require_once 'modules/com_vtiger_workflow/expression_engine/include.inc';
 					//Added to generate date value in user timezone.
@@ -361,6 +362,10 @@ class VTUpdateFieldsTask extends VTTask {
 						/** @var string|null $referenceFieldWsId 参照項目の値（Webservice ID） */
 						$referenceFieldWsId = $entity->get((string) $referenceField);
 						$referenceFieldId = explode("x", (string) $referenceFieldWsId)[1];
+						// 記録が無いとき（false）は配列にする（以前も false への書き込みで配列になっていた）
+						if ($aggregateArray === false) {
+							$aggregateArray = array();
+						}
 						$aggregateArray[$this->id][$fieldInfoKey][$fieldInfo['value']][] = $referenceFieldId;
 					}
 				} else {

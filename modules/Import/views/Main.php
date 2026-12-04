@@ -74,6 +74,11 @@ class Import_Main_View extends Vtiger_View_Controller{
 	 */
 	public function triggerImport($batchImport=false) {
 		$importInfo = Import_Queue_Action::getImportInfo($this->request->get('module'), $this->user);
+		// 直前に登録したインポートが無いときは処理を続けられない（showImportStatus() と同じく中断の画面を出す）
+		if ($importInfo === null) {
+			Import_Utils_Helper::showErrorPage(vtranslate('ERR_IMPORT_INTERRUPTED', 'Import'));
+			exit;
+		}
 		$importDataController = new Import_Data_Action($importInfo, $this->user);
 
 		if(!$batchImport) {
@@ -188,8 +193,9 @@ class Import_Main_View extends Vtiger_View_Controller{
 	 * @param mixed $enableCronStatus リクエストの enable_cron（テンプレートに渡すだけ）
 	 */
 	public static function showScheduledStatus($importInfo, $enableCronStatus) {
-		$moduleName = $importInfo['module'];
-		$importId = $importInfo['id'];
+		// インポートが無いときは null を渡す（以前も null から読んで null になっていた）
+		$moduleName = $importInfo['module'] ?? null;
+		$importId = $importInfo['id'] ?? null;
 
 		$viewer = new Vtiger_Viewer();
                 $viewer->assign('ENABLE_SCHEDULE_IMPORT_CRON', $enableCronStatus);
@@ -213,8 +219,14 @@ class Import_Main_View extends Vtiger_View_Controller{
 				return false;
 			}
 			$hasHeader = $fileReader->hasHeader();
+			// 見出しの項目が無いときは未定義のまま保存していた（null）
+			$saveMapping = null;
 			if($hasHeader) {
 				$firstRowData = $fileReader->getFirstRowData($hasHeader);
+				// ファイルを読めなかったときは、以前も array_keys() が TypeError で止まっていた
+				if (!is_array($firstRowData)) {
+					throw new TypeError('array_keys(): Argument #1 ($array) must be of type array, '.gettype($firstRowData).' given');
+				}
 				$headers = array_keys($firstRowData);
 				foreach($fieldMapping as $fieldName => $index) {
 					$saveMapping["$headers[$index]"] = $fieldName;

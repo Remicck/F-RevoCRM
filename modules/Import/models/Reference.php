@@ -309,8 +309,10 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 
 		// 照合に必要な列が揃っていなければキャッシュを使ってはならない。
 		// 列が欠けたまま照合すると「0件」と誤判定し、解決できたはずの参照が空になる
+		// キャッシュは空でない（上で確認した）ので、先頭の行は配列。
+		// ID の列名が文字列でないときは、以前も一致する列が無いものとして扱っていた
 		$firstRow = reset($cache[$module]);
-		if (!is_array($firstRow) || !array_key_exists($entityIdField, $firstRow)) {
+		if (!is_string($entityIdField) || !array_key_exists($entityIdField, $firstRow)) {
 			return null;
 		}
 		foreach ($allFieldNames as $fieldName) {

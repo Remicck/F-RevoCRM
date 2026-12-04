@@ -60,7 +60,7 @@ class Import_HistoryView_Model extends Vtiger_Base_Model {
 
 	/**
 	 * @param int|string $importid
-	 * @param string $moduleName
+	 * @param string|null $moduleName getTabname() の値（タブが無いときは null。比べるだけ）
 	 * @param Users_Record_Model $user
 	 * @return array<string, int>
 	 */
@@ -81,6 +81,7 @@ class Import_HistoryView_Model extends Vtiger_Base_Model {
 		$statusCount = array('TOTAL' => 0, 'IMPORTED' => 0, 'FAILED' => 0, 'PENDING' => 0, 'CREATED' => 0, 'SKIPPED' => 0, 'UPDATED' => 0, 'MERGED' => 0);
 
 		if ($result) {
+			/** @var int $noOfRows 結果があるときは件数を返す */
 			$noOfRows = $db->num_rows($result);
 			$statusCount['TOTAL'] = $noOfRows;
 			for ($i = 0; $i < $noOfRows; ++$i) {

@@ -21,6 +21,7 @@ class Import_ExportHistory_Action extends Vtiger_Action_Controller {
         $importid = $request->get('importid');
         $userid = $request->get('userid');
         if ($current_user->isAdminUser()) {
+			/** @var Users_Record_Model $importUser モジュールに Users を渡すと Users_Record_Model を返す */
 			$importUser = Users_Record_Model::getInstanceById($userid, 'Users');
         } else {
             $importUser = $current_user;
@@ -34,7 +35,12 @@ class Import_ExportHistory_Action extends Vtiger_Action_Controller {
 		$result = $db->pquery($query, array());
         $entries = array();
 		for ($j = 0; $j < $db->num_rows($result); $j++) {
-            $entries[] = $db->fetchByAssoc($result, $j);
+            $row = $db->fetchByAssoc($result, $j);
+            // 件数の範囲内の行は必ず取得できる
+            if (!is_array($row)) {
+                continue;
+            }
+            $entries[] = $row;
 		}
 
         for ($i = 0; $i < $j; $i++){

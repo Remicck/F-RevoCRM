@@ -101,11 +101,16 @@ class VTCreateTodoTask extends VTTask{
 		if($days == '') {
 			$days = '0';
 		}
+		// 日数は数値（数値でない文字列は、以前も下の計算が TypeError で止まっていた）
+		if (!is_numeric($days)) {
+			throw new TypeError('Unsupported operand types: string * int');
+		}
 		preg_match('/\d\d\d\d-\d\d-\d\d/', $baseDate, $match);
 		// 日付が無いときは以前も null（無いキー）を渡して false になっていた
 		$baseDate = strtotime($match[0] ?? '');
 //		$date = strftime('%Y-%m-%d', $baseDate+$days*24*60*60*(strtolower($this->direction)=='before'?-1:1));
-		$date = date('Y-m-d', $baseDate+$days*24*60*60*(strtolower((string) $this->direction)=='before'?-1:1));
+		// 小数の日数は、以前も date() が整数に切り捨てていた
+		$date = date('Y-m-d', (int) ($baseDate+$days*24*60*60*(strtolower((string) $this->direction)=='before'?-1:1)));
 		// Added to check if the user/group is active
 		if(!empty($this->assigned_user_id)) {
 			$userExists = $adb->pquery('SELECT 1 FROM vtiger_users WHERE id = ? AND status = ?', array($this->assigned_user_id, 'Active'));
@@ -180,12 +185,18 @@ class VTCreateTodoTask extends VTTask{
 			/** @var array{fields: list<array{name: string, type: array{name: string, refersTo?: list<string>}}>} $data vtws_describe() の結果（必要な部分だけ） */
 			$data = vtws_describe($moduleName, $adminUser);
 			$fieldInfo = $data['fields'];
+			// 項目が無いときは未定義（null）のまま読んでいた
+			$parentIdField = null;
 			foreach($fieldInfo as $field){
 				if($field['name']=='parent_id'){
 					$parentIdField = $field;
 				}
 			}
-			$refersTo = $parentIdField['type']['refersTo'];
+			$refersTo = $parentIdField['type']['refersTo'] ?? null;
+			// 関連先の一覧が無いときは、以前も in_array() が TypeError で止まっていた
+			if ($refersTo === null) {
+				throw new TypeError('in_array(): Argument #2 ($haystack) must be of type array, null given');
+			}
 
 			if(in_array($parentModuleName, $refersTo)){
 				$fields['parent_id'] = $id;
@@ -256,12 +267,13 @@ class VTCreateTodoTask extends VTTask{
 	static function conv12to24hour($timeStr){
 		$arr = array();
 		preg_match('/(\d{1,2}):(\d{1,2})(am|pm)/', $timeStr, $arr);
-		if($arr[3]=='am'){
-			$hours = ((int)$arr[1]) % 12;
+		// 一致しないときは各部分を null として扱う（以前も未定義のキーとして null を読んでいた）
+		if(($arr[3] ?? null)=='am'){
+			$hours = ((int)($arr[1] ?? null)) % 12;
 		}else{
-			$hours = ((int)$arr[1]) % 12 + 12;
+			$hours = ((int)($arr[1] ?? null)) % 12 + 12;
 		}
-		return str_pad((string) $hours, 2, '0', STR_PAD_LEFT).':'.str_pad($arr[2], 2, '0', STR_PAD_LEFT);
+		return str_pad((string) $hours, 2, '0', STR_PAD_LEFT).':'.str_pad($arr[2] ?? '', 2, '0', STR_PAD_LEFT);
 	}
 
 	/**

@@ -4538,12 +4538,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'headers\' might not exist on array\\{\\}\\|array\\{headers\\?\\: non\\-empty\\-list\\<mixed\\>, failed\\?\\: non\\-empty\\-list\\<Vtiger_Base_Model\\>, skipped\\?\\: non\\-empty\\-list\\<Vtiger_Base_Model\\>\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset mixed might not exist on array\\<string, mixed\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
@@ -4664,19 +4658,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$col of method PearDatabase\\:\\:query_result\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
@@ -4706,58 +4688,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$picklistDetails might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$queryGenerator might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$user of static method Import_Utils_Helper\\:\\:getDbTableName\\(\\) expects Users\\|Users_Record_Model, Vtiger_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/ExportHistory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function array_key_exists expects array, array\\<int\\|string, string\\|null\\>\\|false\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/ExportHistory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Users\\:\\:\\$id \\(int\\|string\\|null\\) does not accept int\\|string\\|Users\\|Users_Record_Model\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$current_user$#',
 	'identifier' => 'variable.undefined',
 	'count' => 8,
 	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Import_HistoryView_Model\\:\\:getImportStatusCount\\(\\) should return array\\<string, int\\> but returns array\\<string, int\\|null\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$moduleName of static method Import_HistoryView_Model\\:\\:getImportStatusCount\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Left side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.leftAlwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<string\\>\\|null given\\.$#',
@@ -4772,46 +4712,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Right side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.rightAlwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Comparison operation "\\>" between int\\<1, max\\> and 0 is always true\\.$#',
-	'identifier' => 'greater.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of method PearDatabase\\:\\:sql_escape_string\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#4 \\$data of method PearDatabase\\:\\:updateBlob\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array\\<string, string\\|null\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\=\\= between 1 and 1 will always evaluate to true\\.$#',
@@ -4832,12 +4736,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/readers/CSVReader.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/CSVReader.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Result of \\|\\| is always true\\.$#',
 	'identifier' => 'booleanOr.alwaysTrue',
 	'count' => 1,
@@ -4848,12 +4746,6 @@ $ignoreErrors[] = [
 	'identifier' => 'booleanAnd.rightAlwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/readers/CSVReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 0 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Return type \\(void\\) of method Import_List_View\\:\\:getPageCount\\(\\) should be compatible with return type \\(total\\) of method Vtiger_Popup_View\\:\\:getPageCount\\(\\)$#',
@@ -4898,38 +4790,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'id\' might not exist on array\\{id\\: string, module\\: string\\|null, field_mapping\\: array\\<string, int\\>\\|null, default_values\\: array\\<string, mixed\\>\\|null, merge_type\\: string\\|null, merge_fields\\: array\\<string, string\\>\\|string\\|null, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'module\' might not exist on array\\{id\\: string, module\\: string\\|null, field_mapping\\: array\\<string, int\\>\\|null, default_values\\: array\\<string, mixed\\>\\|null, merge_type\\: string\\|null, merge_fields\\: array\\<string, string\\>\\|string\\|null, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_keys expects array, array\\<int\\|string, bool\\|string\\>\\|bool\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$importInfo of class Import_Data_Action constructor expects array\\{id\\: string, module\\: string\\|null, field_mapping\\: array\\<string, int\\>\\|null, default_values\\: array\\<string, mixed\\>\\|null, merge_type\\: string\\|null, merge_fields\\: array\\<string, string\\>\\|string\\|null, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}, array\\{id\\: string, module\\: string\\|null, field_mapping\\: array\\<string, int\\>\\|null, default_values\\: array\\<string, mixed\\>\\|null, merge_type\\: string\\|null, merge_fields\\: array\\<string, string\\>\\|string\\|null, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$saveMapping might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
@@ -8546,12 +8408,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTWorkflowUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\-" between string and 1 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkFlowScheduler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -8565,18 +8421,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function vtlib_isModuleActive expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkflowComponents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$request of function vtJsonDependentModules expects array\\<string, string\\>, array\\<mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkflowComponents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$request of function vtJsonFields expects array\\<string, string\\>, array\\<mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkflowComponents.php',
@@ -8708,54 +8552,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\*" between int\\|non\\-empty\\-string and 24 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'refersTo\' might not exist on array\\{name\\: string, refersTo\\?\\: list\\<string\\>\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 3 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, numeric\\-string, numeric\\-string, \'am\'\\|\'pm\'\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$parentIdField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\*" between non\\-empty\\-string and 24 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'refersTo\' might not exist on array\\{name\\: string, refersTo\\?\\: list\\<string\\>\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 3 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, numeric\\-string, numeric\\-string, \'am\'\\|\'pm\'\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$parentIdField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'attachmentsid\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -8832,18 +8628,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\|string on array\\<int\\|string, array\\<int\\|string, array\\<string, list\\<string\\>\\>\\>\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method getChanged\\(\\) on array\\<string, string\\>\\.$#',

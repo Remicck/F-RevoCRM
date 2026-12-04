@@ -16,11 +16,15 @@ require_once 'modules/com_vtiger_workflow/expression_engine/VTExpressionsManager
 
 /**
  * @param PearDatabase $adb
- * @param array<string, string> $request
+ * @param array<mixed> $request $_REQUEST（modulename にモジュール名）
  * @return void
  */
 function vtJsonFields($adb, $request) {
 	$moduleName = $request['modulename'];
+	// モジュール名が文字列でないときは、以前も vtws_describe() が同じ例外を投げていた
+	if (!is_string($moduleName)) {
+		throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, 'Permission to perform the operation is denied for name : ');
+	}
 	$mem = new VTExpressionsManager($adb);
 	$fields = $mem->fields($moduleName);
 	echo Zend_Json::encode(array('moduleFields' => $fields));
@@ -38,7 +42,7 @@ function vtJsonFunctions($adb) {
 
 /**
  * @param PearDatabase $adb
- * @param array<string, string> $request
+ * @param array<mixed> $request $_REQUEST など（modulename にモジュール名。比べるだけ）
  * @return void
  */
 function vtJsonDependentModules($adb, $request) {

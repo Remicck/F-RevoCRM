@@ -72,7 +72,8 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 		$sortOrder = $this->get('sortorder');
 		if(!empty($orderBy)) {
 			$fieldModels = $queryGenerator->getModuleFields();
-			$orderByFieldModel = $fieldModels[$orderBy];
+			// 項目が無いときは null（以前も未定義のキーとして null になっていた）
+			$orderByFieldModel = $fieldModels[$orderBy] ?? null;
 			if($orderByFieldModel && ($orderByFieldModel->getFieldDataType() == Vtiger_Field_Model::REFERENCE_TYPE ||
 					$orderByFieldModel->getFieldDataType() == Vtiger_Field_Model::OWNER_TYPE)){
 				$queryGenerator->addWhereField($orderBy);

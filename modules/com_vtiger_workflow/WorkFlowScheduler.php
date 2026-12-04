@@ -366,6 +366,10 @@ class WorkFlowScheduler {
 				break;
 
 			case 'more than days ago' :		// less than (current date - givenValue)
+				// 日数は数値（数値でない文字列は、以前も引き算が TypeError で止まっていた）
+				if (!is_numeric($condition['value'])) {
+					throw new TypeError('Unsupported operand types: string - int');
+				}
 				$days = $condition['value']-1;
 				$value = date('Y-m-d', (int) strtotime('-'.$days.' days'));
 				break;
@@ -376,6 +380,10 @@ class WorkFlowScheduler {
 				break;
 
 			case 'in more than' :			// greater than future date(current date + givenValue)
+				// 日数は数値（数値でない文字列は、以前も引き算が TypeError で止まっていた）
+				if (!is_numeric($condition['value'])) {
+					throw new TypeError('Unsupported operand types: string - int');
+				}
 				$days = $condition['value']-1;
 				$value = date('Y-m-d', (int) strtotime('+'.$days.' days'));
 				break;
@@ -423,6 +431,10 @@ class WorkFlowScheduler {
                 break;
             
            case 'less than days later' :
+               // 日数は数値（数値でない文字列は、以前も引き算が TypeError で止まっていた）
+               if (!is_numeric($condition['value'])) {
+               	throw new TypeError('Unsupported operand types: string - int');
+               }
                $days = $condition['value']-1;
                if($fieldType[0] == 'DT'){
                    $value = date('Y-m-d', (int) strtotime('-'.$days.' days')).' '.'23:59:59';
@@ -432,6 +444,10 @@ class WorkFlowScheduler {
                 break;
 				
             case 'more than days later' :
+				// 日数は数値（数値でない文字列は、以前も引き算が TypeError で止まっていた）
+				if (!is_numeric($condition['value'])) {
+					throw new TypeError('Unsupported operand types: string - int');
+				}
 				$days = $condition['value']-1;
 				if($fieldType[0] == 'DT'){
 					$value = date('Y-m-d', (int) strtotime('+'.$days.' days')).' '.'23:59:59';

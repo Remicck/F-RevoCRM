@@ -31,7 +31,8 @@ class Import_CSVReader_Reader extends Import_FileReader_Reader {
 
 	protected function cleanUpCsvValue(string $value, bool $isStripHtml = false): string
     {
-        $value = preg_replace("/^\xEF\xBB\xBF/", "", $value);
+        // preg_replace() が失敗したとき（null）は、以前も str_replace() が '' として扱っていた
+        $value = (string) preg_replace("/^\xEF\xBB\xBF/", "", $value);
         $value = str_replace("\"", "", $value);
         
         return $isStripHtml ? trim(strip_tags(decode_html($value))) :  $value;

@@ -154,6 +154,9 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 			$user->id = $userid->getId();
 		} else if (is_object($userid) && !empty($userid->id)) {
 			$user->id = $userid->id;
+		} else if (is_object($userid)) {
+			// ID の無い利用者では表名を作れない（以前も表名を作るところで同じ Error になっていた）
+			throw new Error('Object of class '.get_class($userid).' could not be converted to string');
 		} else {
 			$user->id = $userid;
 		}
